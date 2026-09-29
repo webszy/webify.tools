@@ -1,11 +1,14 @@
 <script setup lang="ts">
+
 import type { Tool } from '~/data/tools'
 import { formatPopularity } from '~/utils/format-popularity'
+
+const { localePath } = useLocaleRoute()
 
 withDefaults(defineProps<Pick<Tool, 'name' | 'url' | 'description' | 'icon' | 'detail' | 'badge' | 'tone' | 'popularity'>>(), { icon: 'i-lucide-wrench', tone: 'neutral', popularity: 0 })
 </script>
 <template>
-  <NuxtLink :to="url" class="tool-card" :class="[badge ? 'tool-card-featured' : '', `tool-tone-${tone}`]">
+  <NuxtLink :to="localePath(url)" class="tool-card" :class="[badge ? 'tool-card-featured' : '', `tool-tone-${tone}`]">
     <div>
       <div class="flex items-center justify-between mb-4">
         <span class="tool-icon">
@@ -21,12 +24,32 @@ withDefaults(defineProps<Pick<Tool, 'name' | 'url' | 'description' | 'icon' | 'd
         <span aria-hidden="true">🔥</span> {{ formatPopularity(popularity) }}
       </span>
     </div>
-    <span v-if="badge" class="tool-badge" :class="badge === 'Privacy' ? 'tool-badge-private' : ''">{{ badge }}</span>
+    <span v-if="badge" class="tool-badge" :class="{ 'tool-badge-private': badge === 'Privacy', 'tool-badge-video': badge === 'Video', 'tool-badge-image': badge === 'Image' }">{{ badge }}</span>
     <UIcon name="i-lucide-chevron-right" class="tool-card-arrow" aria-hidden="true" />
   </NuxtLink>
 </template>
 
 <style scoped>
+.tool-tone-emerald .tool-badge-private {
+  background: #10b9811a;
+  color: #059669;
+}
+
+.tool-tone-purple .tool-badge-private {
+  background: #a855f71a;
+  color: #9333ea;
+}
+
+.tool-badge-image {
+  background: #3b82f61a;
+  color: #2563eb;
+}
+
+.tool-badge-video {
+  background: color-mix(in srgb, var(--color-primary-container) 10%, transparent);
+  color: var(--color-primary-container);
+}
+
 .tool-card {
   position: relative;
   padding-right: 60px;

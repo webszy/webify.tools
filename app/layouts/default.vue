@@ -1,12 +1,12 @@
 <script setup lang="ts">
-const route = useRoute()
+const { unprefixedPath } = useLocaleRoute()
 </script>
 <template>
   <div class="tools-layout">
     <SiteHeader />
-    <main :class="route.path === '/' ? 'flex-1' : 'container flex-1'">
+    <main :class="unprefixedPath === '/' ? 'flex-1' : 'container flex-1'">
       <slot />
     </main>
-    <SiteFooter v-if="route.path !== '/'" />
+    <SiteFooter v-if="unprefixedPath !== '/'" />
   </div>
 </template>

@@ -1,5 +1,8 @@
 <script setup lang="ts">
+
 import type { Tool } from '~/data/tools'
+
+const { localePath } = useLocaleRoute()
 
 defineProps<{ title: string, tools: Tool[], url?: string, description?: string, hint?: string, featured?: boolean }>()
 </script>
@@ -9,7 +12,7 @@ defineProps<{ title: string, tools: Tool[], url?: string, description?: string, 
       <div>
         <div class="flex items-center gap-3">
           <h2 class="text-headline-lg font-semibold">
-            <NuxtLink v-if="url" :to="url" class="hover:text-primary transition-colors">{{ title }}</NuxtLink>
+            <NuxtLink v-if="url" :to="localePath(url)" class="hover:text-primary transition-colors">{{ title }}</NuxtLink>
             <template v-else>{{ title }}</template>
           </h2>
           <span v-if="!featured" class="tool-count">{{ tools.length }} tools</span>

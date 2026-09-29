@@ -1,3 +1,6 @@
+<script setup lang="ts">
+const { localePath } = useLocaleRoute()
+</script>
 <template>
   <section class="w-full max-w-7xl mx-auto px-gutter-desktop mb-14">
     <div class="p-8 md:p-10 rounded-3xl bg-surface-container-lowest border border-outline-variant/60 shadow-sm">
@@ -44,7 +47,7 @@
             <span>Open source</span>
           </div>
         </div>
-        <NuxtLink class="inline-flex items-center gap-1 text-on-surface hover:text-primary font-body-sm text-body-sm font-medium transition-colors" to="/privacy">Learn about our privacy <UIcon class="shrink-0 text-[16px]" name="i-lucide-arrow-right"/>
+        <NuxtLink class="inline-flex items-center gap-1 text-on-surface hover:text-primary font-body-sm text-body-sm font-medium transition-colors" :to="localePath('/privacy')">Learn about our privacy <UIcon class="shrink-0 text-[16px]" name="i-lucide-arrow-right"/>
         </NuxtLink>
       </div>
     </div>

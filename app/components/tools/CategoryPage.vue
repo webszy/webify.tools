@@ -1,6 +1,9 @@
 <script setup lang="ts">
+
 import { toolCategories, type ToolCategorySlug } from '~/data/tool-categories'
 import { tools } from '~/data/tools'
+
+const { localePath } = useLocaleRoute()
 
 const props = defineProps<{ category: ToolCategorySlug }>()
 const config = useRuntimeConfig()
@@ -15,7 +18,7 @@ useSeoMeta({
 })
 useHead(() => ({
   titleTemplate: '%s',
-  link: [{ rel: 'canonical', href: new URL(`/${props.category}`, config.public.siteUrl).href }],
+  link: [{ rel: 'canonical', href: new URL(`/en/${props.category}`, config.public.siteUrl).href }],
 }))
 </script>
 
@@ -23,7 +26,7 @@ useHead(() => ({
   <div class="tools-home category-page">
     <nav aria-label="Breadcrumb" class="mb-7 text-body-md font-normal">
       <ol class="flex items-center gap-2 whitespace-nowrap">
-        <li><NuxtLink to="/" class="text-secondary hover:text-on-surface transition-colors">Home</NuxtLink></li>
+        <li><NuxtLink :to="localePath('/')" class="text-secondary hover:text-on-surface transition-colors">Home</NuxtLink></li>
         <li aria-hidden="true" class="text-outline">/</li>
         <li aria-current="page" class="text-on-surface-variant">{{ currentCategory.name }}</li>
       </ol>

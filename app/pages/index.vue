@@ -21,18 +21,18 @@ const imageTools = computed(() => filteredTools.value.filter(tool => tool.sectio
 const videoTools = computed(() => filteredTools.value.filter(tool => tool.section === 'video'))
 function clearFilters() { query.value = ''; category.value = 'all' }
 useSeoMeta({ title: 'Webify.tools — Browser Tools', description: 'Fast utilities for images, videos and everyday web tasks.' })
-useHead({ titleTemplate: '%s', link: [{ rel: 'canonical', href: new URL('/', config.public.siteUrl).href }] })
+useHead({ titleTemplate: '%s', link: [{ rel: 'canonical', href: new URL('/en/', config.public.siteUrl).href }] })
 </script>
 
 <template>
   <div class="tools-home pt-0">
     <HomeSearch />
     <section class="w-full max-w-7xl mx-auto px-gutter-desktop mb-8" aria-label="Filter tools">
-      <div class="flex flex-wrap items-center justify-between gap-3 p-1.5 rounded-xl bg-surface-container">
-        <div class="flex flex-wrap gap-2">
-          <button v-for="item in categories" :key="item.value" type="button" :aria-pressed="category === item.value" class="px-5 py-2.5 rounded-lg text-body-lg font-medium capitalize transition-colors" :class="category === item.value ? 'bg-on-surface text-white shadow-sm' : 'bg-white text-on-surface-variant hover:bg-surface-container-low'" @click="category = item.value">{{ item.label }}</button>
+      <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-6 border-b border-outline-variant/40">
+        <div class="flex w-full min-w-0 items-center gap-8 overflow-x-auto sm:w-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <button v-for="item in categories" :key="item.value" type="button" :aria-pressed="category === item.value" class="relative shrink-0 min-h-12 py-3 text-body-md transition-colors duration-150 focus-visible:outline-offset-[-2px] after:absolute after:inset-x-0 after:bottom-0 after:h-0.5" :class="category === item.value ? 'text-primary-container font-semibold after:bg-primary-container' : 'text-on-surface-variant font-medium hover:text-primary-container'" @click="category = item.value">{{ item.label }}</button>
         </div>
-        <span class="text-body-md text-black px-3" role="status" aria-live="polite">{{ filteredTools.length }} tools</span>
+        <span class="ml-auto shrink-0 py-2 text-body-md text-secondary font-normal" role="status" aria-live="polite">{{ filteredTools.length }} tools</span>
       </div>
     </section>
     <div v-if="!filteredTools.length" class="max-w-md mx-auto p-8 mb-14 rounded-2xl bg-white text-center">

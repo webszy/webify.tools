@@ -1,6 +1,21 @@
 const clerkConfigured = Boolean(process.env.NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY?.trim() && process.env.NUXT_CLERK_SECRET_KEY?.trim())
 const creemPaymentEnabled = process.env.NUXT_CREEM_PAYMENT_ENABLED === 'true'
 export default defineNuxtConfig({
+  hooks: {
+    'pages:extend'(pages) {
+      // Reuse each public page component with a dynamic locale parameter.
+      const publicPages = pages.filter(page => !/^\/(login|dashboard)(\/|$)/.test(page.path))
+      for (const page of publicPages) {
+        pages.push({
+          ...page,
+          name: `locale-${page.name}`,
+          path: `/:locale${page.path === '/' ? '/' : page.path}`,
+          meta: { ...page.meta, localeRoute: true },
+        })
+        page.meta = { ...page.meta, legacyLocaleRedirect: true }
+      }
+    },
+  },
   compatibilityDate: '2026-07-24',
   devtools: { enabled: true },
   modules: ['@nuxt/eslint', '@nuxt/ui', ...(clerkConfigured ? ['@clerk/nuxt'] : [])],

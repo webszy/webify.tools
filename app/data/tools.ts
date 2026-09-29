@@ -24,7 +24,7 @@ export const tools: Tool[] = [
     "icon": "i-lucide-film",
     "detail": "MP4 · WebM · MOV",
     "section": "popular",
-    "badge": "Popular",
+    "badge": "Video",
     "tone": "indigo"
   },
   {
@@ -48,7 +48,7 @@ export const tools: Tool[] = [
     "icon": "i-lucide-minimize-2",
     "detail": "JPG · PNG · WebP",
     "section": "popular",
-    "badge": "Popular",
+    "badge": "Image",
     "tone": "blue"
   },
   {
