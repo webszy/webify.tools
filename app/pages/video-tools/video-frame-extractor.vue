@@ -1,0 +1,457 @@
+<script setup lang="ts">
+import type { PreviewImage } from '~/components/image/types'
+import { ProcessingError } from '~/processing/errors'
+import type { ProcessingProgress } from '~/processing/types'
+import { VideoFrameExtractorProcessor } from '~/processing/video-frame-extractor/processor'
+import { readVideoMetadata } from '~/processing/video-frame-extractor/video'
+import { formatTimestamp, frameFilename, generateFrameTimestamps } from '~/processing/video-frame-extractor/timestamps'
+import type { ExtractedVideoFrame, FrameSelection, VideoMetadata } from '~/processing/video-frame-extractor/types'
+import { createZipArchive } from '~/utils/zip'
+
+// All browser resources are created in user actions, never during SSR.
+definePageMeta({ layout: 'default' })
+useSeoMeta({
+  title: 'Video Frame Extractor | Webify.tools',
+  description: 'Extract still frames from videos directly in your browser. Fast, private, and processed locally.',
+})
+const config = useRuntimeConfig()
+useHead({ titleTemplate: '%s', link: [{ rel: 'canonical', href: new URL('/en/video-tools/video-frame-extractor', config.public.siteUrl).href }] })
+const { localePath } = useLocaleRoute()
+
+const file = shallowRef<File | null>(null)
+const metadata = shallowRef<VideoMetadata | null>(null)
+const frames = shallowRef<(ExtractedVideoFrame & { url: string })[]>([])
+const previewOpen = ref(false)
+const previewIndex = ref(0)
+const previewItems = computed<PreviewImage[]>(() => frames.value.map((frame, index) => ({
+  id: frame.index,
+  src: frame.url,
+  alt: `Frame ${frame.index + 1} at ${formatTimestamp(frame.timestamp)}`,
+  label: formatTimestamp(frame.timestamp),
+  meta: `${index + 1} / ${frames.value.length}`,
+})))
+const previewFrame = computed(() => frames.value[previewIndex.value])
+
+function openPreview(index: number, event: MouseEvent) {
+  // WebKit does not focus buttons on pointer click; preserve the actual tile.
+  if (event.currentTarget instanceof HTMLElement) event.currentTarget.focus({ preventScroll: true })
+  previewIndex.value = index
+  previewOpen.value = true
+}
+
+const state = ref<'idle' | 'reading' | 'ready' | 'processing' | 'done' | 'cancelled' | 'error'>('idle')
+const mode = ref<'interval' | 'count'>('count')
+const frameCount = ref(10)
+const intervalSeconds = ref(1)
+const progress = ref<ProcessingProgress>({ value: 0 })
+const error = ref('')
+const downloading = ref(false)
+const downloadError = ref('')
+const pickerArea = useTemplateRef<HTMLElement>('pickerArea')
+let controller: AbortController | undefined
+let downloadController: AbortController | undefined
+let archiveUrl = ''
+let archiveTimer: ReturnType<typeof setTimeout> | undefined
+let generation = 0
+const processing = computed(() => state.value === 'processing')
+const selection = computed<FrameSelection>(() => mode.value === 'count'
+  ? { mode: 'count', frameCount: Number(frameCount.value) }
+  : { mode: 'interval', intervalSeconds: Number(intervalSeconds.value) })
+const plan = computed(() => {
+  if (!metadata.value) return { timestamps: [], error: '' }
+  try { return { timestamps: generateFrameTimestamps(metadata.value.duration, selection.value), error: '' } }
+  catch (cause) { return { timestamps: [], error: cause instanceof Error ? cause.message : 'Check your settings.' } }
+})
+const completed = computed(() => Math.round(progress.value.value * plan.value.timestamps.length))
+const fileSize = computed(() => {
+  const bytes = file.value?.size ?? 0
+  return bytes >= 1024 * 1024 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`
+})
+
+function clearFrames() {
+  // Close before the result owner releases its URLs, including re-extract/reset.
+  previewOpen.value = false
+  previewIndex.value = 0
+  downloadController?.abort()
+  downloadController = undefined
+  downloading.value = false
+  downloadError.value = ''
+  releaseArchive()
+  for (const frame of frames.value) URL.revokeObjectURL(frame.url)
+  frames.value = []
+}
+
+function releaseArchive() {
+  clearTimeout(archiveTimer)
+  if (archiveUrl) URL.revokeObjectURL(archiveUrl)
+  archiveUrl = ''
+}
+
+async function downloadAll() {
+  if (downloading.value || !frames.value.length) return
+  const current = new AbortController()
+  downloadController = current
+  downloading.value = true
+  downloadError.value = ''
+  const sourceName = file.value?.name.replace(/\.[^.]+$/, '') || 'video'
+  try {
+    const archive = await createZipArchive(frames.value.map(frame => ({
+      name: frameFilename(frame.index, frame.timestamp), blob: frame.blob,
+    })), current.signal)
+    if (current.signal.aborted) return
+    releaseArchive()
+    archiveUrl = URL.createObjectURL(archive)
+    const link = document.createElement('a')
+    link.href = archiveUrl
+    link.download = `${sourceName}-frames.zip`
+    document.body.append(link)
+    try { link.click() }
+    finally { link.remove() }
+    // Give the native download time to consume the URL; replacement/unmount also cleans it.
+    archiveTimer = setTimeout(releaseArchive, 60_000)
+  }
+  catch {
+    if (downloadController === current) releaseArchive()
+    if (!current.signal.aborted) downloadError.value = 'Unable to prepare the ZIP. Try again.'
+  }
+  finally {
+    if (downloadController === current) {
+      downloadController = undefined
+      downloading.value = false
+    }
+  }
+}
+
+function reset() {
+  generation++
+  controller?.abort()
+  controller = undefined
+  clearFrames()
+  file.value = null
+  metadata.value = null
+  error.value = ''
+  progress.value = { value: 0 }
+  state.value = 'idle'
+}
+
+async function replaceVideo() {
+  reset()
+  await nextTick()
+  pickerArea.value?.querySelector('button')?.focus()
+}
+
+function messageFor(cause: unknown) {
+  if (cause instanceof ProcessingError && ['unsupported-format', 'invalid-input'].includes(cause.code)) return cause.message
+  return 'Unable to extract frames from this video. Try again or choose another video.'
+}
+
+async function selectVideo(files: File[]) {
+  if (!files[0]) return
+  reset()
+  const token = generation
+  const current = new AbortController()
+  controller = current
+  file.value = files[0]
+  state.value = 'reading'
+  try {
+    const info = await readVideoMetadata(files[0], current.signal)
+    if (token !== generation || current.signal.aborted) return
+    metadata.value = info
+    state.value = 'ready'
+    mode.value = 'count'
+    frameCount.value = 10
+    await extract()
+  }
+  catch (cause) {
+    if (token !== generation) return
+    error.value = messageFor(cause)
+    file.value = null
+    state.value = 'error'
+  }
+  finally { if (token === generation) controller = undefined }
+}
+
+async function extract() {
+  if (!file.value || !metadata.value || processing.value || plan.value.error) return
+  const token = ++generation
+  const current = new AbortController()
+  controller = current
+  clearFrames()
+  error.value = ''
+  progress.value = { value: 0, message: 'Preparing video…' }
+  state.value = 'processing'
+  try {
+    const result = await new VideoFrameExtractorProcessor().process({ file: file.value, ...selection.value }, {
+      signal: current.signal,
+      onProgress: value => { if (token === generation && !current.signal.aborted) progress.value = value },
+    })
+    if (token !== generation || current.signal.aborted) return
+    const previews: (ExtractedVideoFrame & { url: string })[] = []
+    try {
+      for (const frame of result.frames) previews.push({ ...frame, url: URL.createObjectURL(frame.blob) })
+    }
+    catch (cause) { for (const preview of previews) URL.revokeObjectURL(preview.url); throw cause }
+    frames.value = previews
+    state.value = 'done'
+  }
+  catch (cause) {
+    if (token !== generation) return
+    if (cause instanceof ProcessingError && cause.code === 'cancelled') state.value = 'cancelled'
+    else { error.value = messageFor(cause); state.value = 'error' }
+  }
+  finally { if (token === generation) controller = undefined }
+}
+
+function cancel() { controller?.abort() }
+onBeforeUnmount(reset)
+</script>
+
+<template>
+  <div class="frame-tool">
+    <nav aria-label="Breadcrumb" class="frame-breadcrumb">
+      <NuxtLink :to="localePath('/video-tools')">Video Tools</NuxtLink>
+      <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
+      <span aria-current="page">Video Frame Extractor</span>
+    </nav>
+    <header class="frame-heading">
+      <h1>Video Frame Extractor</h1>
+      <p>Extract still frames from a video directly in your browser.</p>
+    </header>
+
+    <div v-if="!file" ref="pickerArea" class="frame-entrance">
+      <FilePicker accept="video/*" primary-text="Drop your video here" :multiple="false" :local-only="true" @select="selectVideo" />
+      <p class="frame-hint">Choose a video supported by your browser. Save up to 100 frames as full-resolution JPEGs.</p>
+    </div>
+
+    <section v-else class="frame-workspace" aria-label="Video workspace">
+      <div class="frame-media">
+        <div class="frame-stage">
+          <VideoSourcePreview :file="file" />
+        </div>
+        <div class="frame-source">
+          <div class="frame-source-copy">
+            <h2 :title="file.name">{{ file.name }}</h2>
+            <p v-if="metadata">{{ formatTimestamp(metadata.duration) }} <span aria-hidden="true">·</span> {{ metadata.videoWidth }} × {{ metadata.videoHeight }} <span aria-hidden="true">·</span> {{ fileSize }}</p>
+            <p v-else role="status">Reading video…</p>
+          </div>
+          <button type="button" class="frame-button frame-button-quiet" @click="replaceVideo">
+            <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />Replace video
+          </button>
+        </div>
+      </div>
+
+      <aside class="frame-inspector" aria-labelledby="frame-extraction-heading">
+        <h2 id="frame-extraction-heading">Extraction</h2>
+        <form v-if="metadata" class="frame-controls" @submit.prevent="extract">
+          <fieldset :disabled="processing">
+            <legend class="sr-only">Extraction mode</legend>
+            <div class="frame-segmented">
+              <label :class="{ selected: mode === 'interval' }">
+                <input v-model="mode" class="sr-only" type="radio" name="extraction-mode" value="interval">
+                Interval
+              </label>
+              <label :class="{ selected: mode === 'count' }">
+                <input v-model="mode" class="sr-only" type="radio" name="extraction-mode" value="count">
+                Frame count
+              </label>
+            </div>
+            <div class="frame-setting">
+              <template v-if="mode === 'interval'">
+                <label for="frame-interval">Every</label>
+                <div class="frame-number"><input id="frame-interval" v-model.number="intervalSeconds" type="number" min="0.1" step="any" required :aria-invalid="!!plan.error" :aria-describedby="plan.error ? 'frame-validation' : 'frame-plan'"><span>seconds</span></div>
+              </template>
+              <template v-else>
+                <label for="frame-count">Frames</label>
+                <div class="frame-number"><input id="frame-count" v-model.number="frameCount" type="number" min="1" max="100" step="1" required :aria-invalid="!!plan.error" :aria-describedby="plan.error ? 'frame-validation' : 'frame-plan'"></div>
+              </template>
+            </div>
+            <p v-if="plan.error" id="frame-validation" class="frame-error" role="alert">{{ plan.error }}</p>
+            <p v-else id="frame-plan" class="frame-plan">
+              <span>{{ plan.timestamps.length }} {{ plan.timestamps.length === 1 ? 'frame' : 'frames' }}</span>
+              <span>JPEG · Original resolution</span>
+            </p>
+          </fieldset>
+          <div class="frame-actions">
+            <button type="submit" class="frame-button frame-button-primary" :disabled="processing || !!plan.error">
+              <UIcon name="i-lucide-images" aria-hidden="true" />
+              {{ processing ? 'Extracting frames…' : 'Extract frames' }}
+            </button>
+            <div v-if="processing" class="frame-progress">
+              <p role="status" aria-live="polite">{{ progress.message || `Extracting frame ${completed} of ${plan.timestamps.length}` }}</p>
+              <progress :value="progress.value" max="1" :aria-label="progress.message || 'Extracting frames'" />
+              <button type="button" class="frame-button frame-button-quiet" @click="cancel">Cancel</button>
+            </div>
+            <span class="frame-local"><UIcon name="i-lucide-shield-check" aria-hidden="true" />Processed locally</span>
+          </div>
+        </form>
+        <p v-else class="frame-inspector-status" role="status">Reading video…</p>
+      </aside>
+    </section>
+
+    <p v-if="error" class="frame-error frame-notice" role="alert">{{ error }}</p>
+    <p v-if="state === 'cancelled'" class="frame-notice" role="status">Extraction cancelled. You can change the settings and try again.</p>
+
+    <section v-if="frames.length" class="frame-results" aria-labelledby="frame-results-heading">
+      <div class="frame-results-heading">
+        <div class="frame-results-title">
+          <h2 id="frame-results-heading">Extracted frames</h2>
+          <span>{{ frames.length }} {{ frames.length === 1 ? 'frame' : 'frames' }}</span>
+        </div>
+        <div class="frame-results-actions">
+          <button type="button" class="frame-button frame-button-quiet" aria-label="Clear results" @click="clearFrames">Clear</button>
+          <button type="button" class="frame-button frame-button-secondary" :disabled="downloading" :aria-busy="downloading" @click="downloadAll">
+            <UIcon name="i-lucide-download" aria-hidden="true" />{{ downloading ? 'Preparing ZIP…' : 'Download all' }}
+          </button>
+        </div>
+      </div>
+      <p v-if="downloadError" class="frame-error frame-download-error" role="alert">{{ downloadError }}</p>
+      <p class="sr-only" role="status">{{ frames.length }} frames ready to download.</p>
+      <div class="frame-grid">
+        <article v-for="(frame, index) in frames" :key="frame.url" class="frame-card">
+          <button type="button" class="frame-preview" :aria-label="`Preview frame ${frame.index + 1} at ${formatTimestamp(frame.timestamp)}`" @click="openPreview(index, $event)">
+            <ImageLoader :src="frame.url" :alt="`Frame ${frame.index + 1} at ${formatTimestamp(frame.timestamp)}`" aspect-ratio="16 / 9" fit="contain" loading="lazy" />
+          </button>
+          <div class="frame-card-actions">
+            <time class="frame-timestamp">{{ formatTimestamp(frame.timestamp) }}</time>
+            <a :href="frame.url" :download="frameFilename(frame.index, frame.timestamp)" class="frame-download" :aria-label="`Download frame at ${formatTimestamp(frame.timestamp)}`" :title="`Download frame at ${formatTimestamp(frame.timestamp)}`" @click.stop>
+              <UIcon name="i-lucide-download" aria-hidden="true" />
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <ImagePreviewer v-model:open="previewOpen" v-model:index="previewIndex" :items="previewItems">
+      <template #actions>
+        <a v-if="previewFrame" :href="previewFrame.url" :download="frameFilename(previewFrame.index, previewFrame.timestamp)" :aria-label="`Download frame at ${formatTimestamp(previewFrame.timestamp)}`" :title="`Download frame at ${formatTimestamp(previewFrame.timestamp)}`" @click.stop>
+          <UIcon name="i-lucide-download" aria-hidden="true" />
+        </a>
+      </template>
+    </ImagePreviewer>
+  </div>
+</template>
+
+<style scoped>
+.frame-tool { max-width: 1080px; margin-inline: auto; }
+.frame-breadcrumb { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--color-secondary); font-size: 12px; line-height: 18px; margin-bottom: 20px; }
+.frame-breadcrumb a { transition: color 180ms ease; }
+.frame-breadcrumb a:hover { color: var(--color-primary); }
+.frame-breadcrumb > .iconify { width: 13px; height: 13px; }
+.frame-tool .frame-heading h1 { font-size: 50px; font-weight: 700; line-height: 1.08; letter-spacing: -.035em; margin-bottom: 14px; }
+.frame-heading { margin-bottom: 36px; }
+.frame-tool p { margin: 0; color: var(--color-secondary); font-size: 14px; line-height: 1.6; }
+.frame-tool .frame-heading p { font-size: 15px; }
+.frame-entrance { max-width: 960px; margin-inline: auto; }
+.frame-entrance :deep(.file-picker-well) { padding-block: 32px; }
+.frame-tool .frame-hint { margin-top: 14px; font-size: 12px; }
+.frame-entrance > .frame-hint { text-align: center; }
+
+.frame-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 344px; align-items: stretch; gap: 0 28px; }
+.frame-media { display: contents; }
+.frame-stage { grid-column: 1; grid-row: 1; position: relative; min-width: 0; min-height: 320px; overflow: hidden; border: 1px solid rgb(255 255 255 / 8%); border-radius: 22px; background: #15191f; box-shadow: 0 4px 16px rgb(15 23 42 / 6%); }
+.frame-stage > :deep(video) { position: absolute; inset: 0; }
+.frame-stage > :deep(video:focus-visible) { outline-offset: -4px; }
+.frame-source { grid-column: 1; grid-row: 2; display: flex; align-items: center; gap: 16px; min-width: 0; padding: 14px 2px 0; }
+.frame-source-copy { flex: 1; min-width: 0; }
+.frame-tool .frame-source-copy h2 { margin: 0 0 4px; font-size: 14px; line-height: 20px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.frame-tool .frame-source-copy p { font-size: 12px; font-variant-numeric: tabular-nums; }
+.frame-source-copy p span { margin-inline: 4px; }
+.frame-source > button { flex-shrink: 0; }
+
+.frame-inspector { grid-column: 2; grid-row: 1; min-width: 0; padding: 24px; border: 1px solid color-mix(in srgb, var(--color-outline-variant) 55%, transparent); border-radius: 22px; background: rgb(255 255 255 / 92%); box-shadow: 0 2px 8px rgb(15 23 42 / 3%); }
+.frame-tool .frame-inspector > h2 { margin: 0 0 22px; font-size: 17px; line-height: 24px; font-weight: 600; letter-spacing: -.015em; }
+.frame-controls fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.frame-segmented { display: flex; gap: 3px; padding: 4px; border: 1px solid rgb(15 23 42 / 3%); border-radius: 12px; background: color-mix(in srgb, var(--color-background) 65%, #e8eaf0); }
+.frame-segmented label { position: relative; display: grid; place-items: center; flex: 1; min-width: 0; min-height: 36px; padding: 6px 8px; border-radius: 8px; text-align: center; font-size: 12px; font-weight: 500; color: var(--color-secondary); cursor: pointer; transition: color 180ms ease, background-color 180ms ease, box-shadow 180ms ease; }
+.frame-segmented label.selected { background: white; color: var(--color-primary); box-shadow: 0 1px 4px rgb(15 23 42 / 8%); }
+.frame-segmented label:has(input:focus-visible) { outline: 2px solid var(--color-primary-container); outline-offset: 2px; }
+.frame-controls fieldset:disabled label { cursor: default; }
+.frame-controls fieldset:disabled { opacity: .65; }
+.frame-setting { margin-top: 24px; }
+.frame-setting > label { display: block; margin-bottom: 8px; font-size: 13px; line-height: 20px; font-weight: 500; }
+.frame-number { display: flex; align-items: center; gap: 12px; color: var(--color-secondary); font-size: 13px; }
+.frame-number input { width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--color-outline-variant) 80%, transparent); border-radius: 10px; background: white; color: var(--color-on-surface); font-size: 15px; line-height: 22px; font-variant-numeric: tabular-nums; }
+.frame-number:has(span) input { width: 112px; }
+.frame-number input[aria-invalid='true'] { border-color: var(--color-error); }
+.frame-tool .frame-plan { display: flex; flex-direction: column; gap: 3px; margin-top: 20px; font-size: 12px; line-height: 19px; }
+.frame-plan > span:first-child { color: var(--color-on-surface); font-size: 14px; font-weight: 500; }
+.frame-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+.frame-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 10px 14px; border-radius: 10px; font-size: 13px; line-height: 20px; font-weight: 500; text-align: center; transition: background-color 180ms ease, color 180ms ease; }
+.frame-button > * { width: 17px; height: 17px; flex-shrink: 0; }
+.frame-button-primary { min-height: 46px; color: white; background: var(--color-primary-container); border: 1px solid transparent; }
+.frame-button-primary:hover:not(:disabled) { background: var(--color-primary); }
+.frame-button-secondary { color: var(--color-on-surface-variant); background: white; border: 1px solid color-mix(in srgb, var(--color-outline-variant) 70%, transparent); }
+.frame-button-secondary:hover:not(:disabled) { background: var(--color-surface-container-low); }
+.frame-button-quiet { color: var(--color-secondary); border: 1px solid transparent; background: transparent; }
+.frame-button-quiet:hover { color: var(--color-on-surface); background: var(--color-surface-container-low); }
+.frame-button:disabled { opacity: .6; cursor: default; }
+.frame-local { display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: var(--color-secondary); font-size: 11px; line-height: 18px; }
+.frame-local > * { width: 14px; height: 14px; }
+.frame-progress { text-align: center; }
+.frame-progress progress { display: block; width: 100%; height: 5px; margin-top: 10px; border: 0; border-radius: 99px; overflow: hidden; appearance: none; background: var(--color-surface-container-low); accent-color: var(--color-primary-container); }
+.frame-progress progress::-webkit-progress-bar { background: var(--color-surface-container-low); }
+.frame-progress progress::-webkit-progress-value { background: var(--color-primary-container); border-radius: 99px; }
+.frame-progress progress::-moz-progress-bar { background: var(--color-primary-container); }
+.frame-tool .frame-progress p, .frame-tool .frame-inspector-status { font-size: 12px; }
+.frame-progress > button { margin-top: 4px; }
+.frame-tool .frame-error { color: var(--color-error); font-size: 13px; margin-top: 12px; }
+.frame-tool .frame-notice { margin-top: 20px; padding: 14px 16px; border-radius: 12px; background: white; border: 1px solid var(--color-outline-variant); }
+
+.frame-results { margin-top: 56px; }
+.frame-results-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+.frame-results-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+.frame-tool .frame-results-title h2 { margin: 0; font-size: 21px; line-height: 28px; font-weight: 600; letter-spacing: -.02em; }
+.frame-results-title > span { color: var(--color-secondary); font-size: 12px; line-height: 18px; font-variant-numeric: tabular-nums; }
+.frame-results-actions { display: flex; align-items: center; flex-shrink: 0; gap: 8px; }
+.frame-tool .frame-download-error { margin: 0 0 20px; }
+.frame-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 20px; }
+.frame-card { position: relative; isolation: isolate; min-width: 0; border: 1px solid rgb(255 255 255 / 10%); border-radius: 17px; overflow: hidden; background: var(--color-media-background); box-shadow: 0 2px 5px rgb(15 23 42 / 8%); transition: transform 180ms ease-out, box-shadow 180ms ease-out, border-color 180ms ease-out; }
+.frame-preview { display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.frame-preview:focus-visible { outline: 2px solid #e2e8f0; outline-offset: -4px; border-radius: inherit; }
+.frame-preview :deep(.image-loader) { --color-background: var(--color-media-background); --color-secondary: #cbd5e1; --color-on-surface-variant: #cbd5e1; width: 100%; height: 100%; }
+.frame-card-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 10px 6px 12px; background: #080a0d; }
+.frame-timestamp { color: #f1f5f9; font-size: 11px; line-height: 16px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.frame-download { display: grid; place-items: center; flex-shrink: 0; width: 38px; height: 38px; border: 0; border-radius: 10px; background: transparent; color: #f1f5f9; cursor: pointer; transition: opacity 180ms ease-out, background-color 180ms ease-out; }
+.frame-download > * { width: 17px; height: 17px; }
+.frame-download:focus-visible { outline-color: white; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .frame-card:hover { transform: translateY(-2px); border-color: rgb(255 255 255 / 22%); box-shadow: 0 7px 18px rgb(15 23 42 / 14%); }
+  .frame-download { opacity: .72; }
+  .frame-card:hover .frame-download, .frame-card:focus-within .frame-download { opacity: 1; }
+  .frame-download:hover { background: rgb(255 255 255 / 8%); }
+}
+@media (max-width: 959px) {
+  .frame-workspace { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .frame-media { display: block; min-width: 0; }
+  .frame-inspector { grid-column: auto; grid-row: auto; }
+  .frame-stage { height: clamp(320px, 48vw, 400px); }
+  .frame-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 640px) and (max-width: 959px) {
+  .frame-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, .85fr); align-items: center; gap: 32px; }
+  .frame-actions { margin-top: 0; }
+}
+@media (max-width: 639px) {
+  .frame-breadcrumb { margin-bottom: 18px; font-size: 11px; gap: 6px; }
+  .frame-tool .frame-heading h1 { font-size: 36px; line-height: 1.1; }
+  .frame-heading { margin-bottom: 28px; }
+  .frame-tool .frame-heading p { font-size: 14px; }
+  .frame-entrance :deep(.file-picker-well) { padding-block: 24px; }
+  .frame-stage { min-height: 240px; height: clamp(240px, 62vw, 340px); border-radius: 18px; }
+  .frame-source { flex-wrap: wrap; gap: 4px 12px; padding-top: 12px; }
+  .frame-source-copy { flex-basis: 100%; }
+  .frame-source > button { margin-left: -12px; padding-inline: 12px; }
+  .frame-inspector { padding: 20px; border-radius: 20px; }
+  .frame-tool .frame-inspector > h2 { margin-bottom: 18px; }
+  .frame-results { margin-top: 48px; }
+  .frame-results-heading { flex-wrap: wrap; margin-bottom: 20px; }
+  .frame-results-title { gap: 4px 10px; }
+  .frame-tool .frame-results-title h2 { font-size: 19px; }
+  .frame-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .frame-download { width: 44px; height: 44px; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame-breadcrumb a, .frame-segmented label, .frame-button, .frame-card, .frame-download { transition: none; }
+  .frame-card:hover { transform: none; }
+}
+</style>

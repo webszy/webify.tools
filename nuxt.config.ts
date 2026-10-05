@@ -33,7 +33,23 @@ export default defineNuxtConfig({
       clerk: { publishableKey: '', signInUrl: '/login', signUpUrl: '/login', signInFallbackRedirectUrl: '/dashboard', signUpFallbackRedirectUrl: '/dashboard' },
     },
   },
-  app: { head: { htmlAttrs: { lang: 'en' }, viewport: 'width=device-width, initial-scale=1' } },
+  app: {
+    head: {
+      htmlAttrs: { lang: 'en' },
+      viewport: 'width=device-width, initial-scale=1',
+      meta: [{ name: 'theme-color', content: '#4f46e5' }],
+      link: [
+        { rel: 'icon', type: 'image/png', sizes: '128x128', href: '/favicon.png' },
+        { rel: 'apple-touch-icon', sizes: '512x512', href: '/pwa-512x512.png' },
+        { rel: 'manifest', href: '/site.webmanifest' },
+      ],
+    },
+  },
   typescript: { strict: true, typeCheck: true },
   ui: { fonts: false, colorMode: false },
+  icon: {
+    serverBundle: { collections: ['lucide'] },
+    clientBundle: { scan: { globInclude: ['app/**/*.{vue,ts}'] } },
+    fallbackToApi: false,
+  },
 })

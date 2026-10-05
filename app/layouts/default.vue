@@ -1,12 +1,25 @@
 <script setup lang="ts">
 const { unprefixedPath } = useLocaleRoute()
+const isToolPage = computed(() => /^\/(image|pdf|video|privacy|metadata)-tools\/[^/]+\/?$/.test(unprefixedPath.value))
 </script>
 <template>
-  <div class="tools-layout">
+  <div class="tools-layout" :class="{ 'tools-layout-tool': isToolPage }">
     <SiteHeader />
-    <main :class="unprefixedPath === '/' ? 'flex-1' : 'container flex-1'">
+    <main class="flex-1" :class="{ container: unprefixedPath !== '/' }">
       <slot />
     </main>
-    <SiteFooter v-if="unprefixedPath !== '/'" />
+    <HomeDockbar />
   </div>
 </template>
+
+<style scoped>
+.tools-layout > main {
+  padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px));
+}
+
+.tools-layout-tool {
+  --color-background: #fbfcfe;
+  --color-surface: #fbfcfe;
+  background: var(--color-background);
+}
+</style>

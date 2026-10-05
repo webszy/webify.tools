@@ -1,6 +1,7 @@
 <script setup lang="ts">
-definePageMeta({ layout: 'default' })
-useSeoMeta({ robots: 'noindex', title: "Extract Video Frames" })
+// Preserve saved links while the registry uses the canonical tool name.
+const { localePath } = useLocaleRoute()
+await navigateTo(localePath('/video-tools/video-frame-extractor'), { redirectCode: 301, replace: true })
 </script>
 
 <template>

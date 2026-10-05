@@ -7,6 +7,7 @@ const category = ref('all')
 const categories = [
   { value: 'all', label: 'All' },
   { value: 'image-tools', label: 'Image' },
+  { value: 'pdf-tools', label: 'PDF' },
   { value: 'video-tools', label: 'Video' },
   { value: 'privacy-tools', label: 'Privacy' },
   { value: 'metadata-tools', label: 'Metadata' },
@@ -18,6 +19,7 @@ const filteredTools = computed(() => {
 })
 const popularTools = computed(() => filteredTools.value.filter(tool => tool.section === 'popular'))
 const imageTools = computed(() => filteredTools.value.filter(tool => tool.section === 'image'))
+const pdfTools = computed(() => filteredTools.value.filter(tool => tool.section === 'pdf'))
 const videoTools = computed(() => filteredTools.value.filter(tool => tool.section === 'video'))
 function clearFilters() { query.value = ''; category.value = 'all' }
 useSeoMeta({ title: 'Webify.tools — Browser Tools', description: 'Fast utilities for images, videos and everyday web tasks.' })
@@ -48,6 +50,7 @@ useHead({ titleTemplate: '%s', link: [{ rel: 'canonical', href: new URL('/en/', 
         <div class="flex items-center gap-2 mt-4 pt-3 text-label-sm text-secondary"><span class="size-2 rounded-full bg-emerald-500" />Zero server upload · Fast processing</div>
       </div>
     </ToolsSection>
+    <ToolsSection v-if="pdfTools.length" title="PDF Tools" url="/pdf-tools" description="Organize documents and convert between PDFs and images." hint="Merge, split, and convert PDF files" :tools="pdfTools" />
     <ToolsSection v-if="videoTools.length" title="Video Tools" url="/video-tools" hint="H.264 &amp; WebM browser decoding" :tools="videoTools" />
     <HomePrivacy />
     <HomeArchitecture />

@@ -1,4 +1,6 @@
 export interface Tool {
+  /** Optional anchor for tools previewed on a category page. */
+  id?: string
   name: string
   url: string
   category: string
@@ -16,13 +18,14 @@ export interface Tool {
 
 export const tools: Tool[] = [
   {
-    "name": "Extract Video Frames",
-    "url": "/video-tools/extract-video-frames",
+    "name": "Video Frame Extractor",
+    "url": "/video-tools/video-frame-extractor",
+    "indexable": true,
     "category": "video-tools",
-    "description": "Extract crisp high-res stills from any video by timestamp, interval, or frame count.",
+    "description": "Extract still frames from a video directly in your browser.",
     "keywords": "Extract images from a video by interval or number of frames",
     "icon": "i-lucide-film",
-    "detail": "MP4 · WebM · MOV",
+    "detail": "Local processing · JPEG frames",
     "section": "popular",
     "badge": "Video",
     "tone": "indigo"
@@ -122,6 +125,58 @@ export const tools: Tool[] = [
     "section": "image",
     "badge": "",
     "tone": "neutral"
+  },
+  {
+    "id": "merge-pdf",
+    "name": "Merge PDF",
+    "url": "/pdf-tools#merge-pdf",
+    "category": "pdf-tools",
+    "description": "Combine multiple PDF files into one document, with pages arranged in your preferred order.",
+    "keywords": "merge combine join PDF documents pages",
+    "icon": "i-lucide-files",
+    "detail": "Combine documents",
+    "section": "pdf",
+    "badge": "Coming soon",
+    "tone": "indigo"
+  },
+  {
+    "id": "split-pdf",
+    "name": "Split PDF",
+    "url": "/pdf-tools#split-pdf",
+    "category": "pdf-tools",
+    "description": "Extract selected pages or divide a PDF into smaller documents by page range.",
+    "keywords": "split extract separate PDF pages ranges",
+    "icon": "i-lucide-scissors",
+    "detail": "Extract pages",
+    "section": "pdf",
+    "badge": "Coming soon",
+    "tone": "indigo"
+  },
+  {
+    "id": "pdf-to-images",
+    "name": "PDF to Images",
+    "url": "/pdf-tools#pdf-to-images",
+    "category": "pdf-tools",
+    "description": "Turn PDF pages into PNG or JPG images for sharing, previews, and everyday use.",
+    "keywords": "PDF to images PNG JPG JPEG convert export pages",
+    "icon": "i-lucide-images",
+    "detail": "PDF → PNG · JPG",
+    "section": "pdf",
+    "badge": "Coming soon",
+    "tone": "blue"
+  },
+  {
+    "id": "images-to-pdf",
+    "name": "Images to PDF",
+    "url": "/pdf-tools#images-to-pdf",
+    "category": "pdf-tools",
+    "description": "Arrange photos or screenshots into a single PDF, with one image on each page.",
+    "keywords": "images to PDF photos screenshots PNG JPG JPEG combine convert",
+    "icon": "i-lucide-file-image",
+    "detail": "Images → PDF",
+    "section": "pdf",
+    "badge": "Coming soon",
+    "tone": "blue"
   },
   {
     "name": "Video Thumbnail",

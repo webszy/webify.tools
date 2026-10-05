@@ -1,0 +1,72 @@
+/* Shared fullscreen environment, extracted from the Dock launcher. */
+:root {
+  --z-overlay-backdrop: 45;
+  --z-dock: 50;
+  --z-launcher: 60;
+  --z-image-preview: 70;
+  --webify-overlay-ease: cubic-bezier(.22, 1, .36, 1);
+  --color-media-background: #15191f;
+}
+
+.webify-overlay-backdrop {
+  --overlay-blur: 8px;
+  --overlay-reduced-blur: 3px;
+  --overlay-dim: 12%;
+  --overlay-duration: 280ms;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay-backdrop);
+  background: rgb(15 23 42 / var(--overlay-dim));
+  backdrop-filter: blur(var(--overlay-blur));
+  -webkit-backdrop-filter: blur(var(--overlay-blur));
+  transition: opacity var(--overlay-duration) var(--webify-overlay-ease), backdrop-filter var(--overlay-duration) var(--webify-overlay-ease), -webkit-backdrop-filter var(--overlay-duration) var(--webify-overlay-ease);
+}
+
+.webify-overlay-command {
+  --overlay-blur: 14px;
+  --overlay-reduced-blur: 5px;
+  --overlay-dim: 22%;
+  --overlay-duration: 220ms;
+}
+
+.webify-overlay-preview {
+  --overlay-blur: 14px;
+  --overlay-reduced-blur: 5px;
+  --overlay-dim: 48%;
+  --overlay-duration: 260ms;
+  z-index: var(--z-image-preview);
+}
+
+.webify-overlay-enter-from,
+.webify-overlay-leave-to {
+  opacity: 0;
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
+}
+
+/* Reka Presence keeps modal overlays mounted until these animations finish. */
+.webify-overlay-backdrop[data-state='open'] { animation: webify-overlay-in var(--overlay-duration) var(--webify-overlay-ease); }
+.webify-overlay-backdrop[data-state='closed'] { animation: webify-overlay-out var(--overlay-duration) ease-in forwards; }
+@keyframes webify-overlay-in {
+  from { opacity: 0; backdrop-filter: blur(0); -webkit-backdrop-filter: blur(0); }
+}
+@keyframes webify-overlay-out {
+  to { opacity: 0; backdrop-filter: blur(0); -webkit-backdrop-filter: blur(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .webify-overlay-backdrop {
+    --overlay-duration: 120ms;
+    backdrop-filter: blur(var(--overlay-reduced-blur));
+    -webkit-backdrop-filter: blur(var(--overlay-reduced-blur));
+    transition: opacity 120ms ease;
+  }
+  .webify-overlay-enter-from, .webify-overlay-leave-to {
+    backdrop-filter: blur(var(--overlay-reduced-blur));
+    -webkit-backdrop-filter: blur(var(--overlay-reduced-blur));
+  }
+  .webify-overlay-backdrop[data-state='open'] { animation-name: webify-overlay-fade-in; }
+  .webify-overlay-backdrop[data-state='closed'] { animation-name: webify-overlay-fade-out; }
+}
+@keyframes webify-overlay-fade-in { from { opacity: 0; } }
+@keyframes webify-overlay-fade-out { to { opacity: 0; } }

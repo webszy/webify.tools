@@ -1,0 +1,594 @@
+<script setup lang="ts">
+import dockCenterIcon from '~/assets/images/dock-center.webp'
+import { toolCategories } from '~/data/tool-categories'
+import { tools, type Tool } from '~/data/tools'
+
+const props = withDefaults(defineProps<{ items?: Tool[] }>(), { items: () => tools })
+const { localePath } = useLocaleRoute()
+const { recentToolUrls } = useRecentTools()
+const isOpen = ref(false)
+const mode = ref<'browse' | 'search'>('browse')
+const reducedMotion = ref(false)
+const query = ref('')
+const category = ref('all')
+const searchInput = useTemplateRef<HTMLInputElement>('searchInput')
+const toolGrid = useTemplateRef<HTMLElement>('toolGrid')
+const dockSurface = useTemplateRef<HTMLElement>('dockSurface')
+const launcherButton = computed(() => dockSurface.value?.querySelector<HTMLButtonElement>('.dockbar-toggle') ?? null)
+const panelTitle = computed(() => mode.value === 'search' ? 'Command search' : 'Tool launcher')
+let previousFocus: HTMLElement | null = null
+let motionPreference: MediaQueryList | undefined
+let hoverPreference: MediaQueryList | undefined
+let pointerX: number | null = null
+let magnificationFrame = 0
+let dockItems: { element: HTMLElement, center: number, spacing: number }[] = []
+const categories = [{ slug: 'all', name: 'All' }, ...toolCategories.map(item => ({
+  slug: item.slug,
+  name: item.name.replace(' Tools', ''),
+}))]
+const filteredTools = computed(() => {
+  const search = query.value.trim().toLowerCase()
+  return props.items.filter(tool => {
+    const matchesCategory = category.value === 'all'
+      || (category.value === 'popular-tools' ? tool.section === 'popular' : tool.category === category.value)
+    return matchesCategory && `${tool.name} ${tool.description ?? ''} ${tool.keywords ?? ''} ${tool.detail ?? ''} ${tool.category}`.toLowerCase().includes(search)
+  })
+})
+const defaultShortcuts = [
+  { url: '/image-tools/compress-image', label: 'Compress', hint: 'Fast batch' },
+  { url: '/image-tools/resize-image', label: 'Resize', hint: 'Smart ratio' },
+  { url: '/video-tools/video-frame-extractor', label: 'Frames', hint: 'Extract stills' },
+  { url: '/image-tools/heic-to-jpg', label: 'HEIC', hint: 'Apple photos' },
+  { url: '/privacy-tools/screenshot-redactor', label: 'Redactor', hint: 'Pixel privacy' },
+  { url: '/metadata-tools/remove-metadata', label: 'EXIF', hint: 'Scrub metadata' },
+]
+const shortcuts = computed(() => [...new Set([
+  ...recentToolUrls.value,
+  ...defaultShortcuts.map(item => item.url),
+])].flatMap(url => {
+  const tool = props.items.find(item => item.url === url)
+  const shortcut = defaultShortcuts.find(item => item.url === url)
+  return tool ? [{ url, label: shortcut?.label ?? tool.name, hint: shortcut?.hint ?? tool.detail, tool }] : []
+}).slice(0, 6).map((item, index) => ({ ...item, side: index < 3 ? 'left' : 'right', wideOnly: index === 2 || index === 3 })))
+
+function clearFilters() {
+  query.value = ''
+  category.value = 'all'
+  searchInput.value?.focus()
+}
+
+function focusSearch(event: Event) {
+  event.preventDefault()
+  searchInput.value?.focus({ preventScroll: true })
+}
+
+function restoreFocus(event: Event) {
+  // Reka calls this after its exit animation has finished.
+  event.preventDefault()
+  const target = mode.value === 'search' && previousFocus?.isConnected ? previousFocus : launcherButton.value
+  target?.focus({ preventScroll: true })
+}
+
+function updatePopoverOpen(open: boolean) {
+  if (open) {
+    mode.value = 'browse'
+    previousFocus = null
+  }
+  isOpen.value = open
+}
+
+function openCommandSearch() {
+  if (isOpen.value && mode.value === 'search') {
+    isOpen.value = false
+    return
+  }
+  // A focus inside the browse panel will disappear on close; use W in that case.
+  const active = document.activeElement
+  previousFocus = active instanceof HTMLElement && !active.closest('.dockbar-launcher') ? active : launcherButton.value
+  mode.value = 'search'
+  isOpen.value = true
+  nextTick(() => searchInput.value?.focus({ preventScroll: true }))
+}
+
+function navigateTools(event: KeyboardEvent) {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return
+  const links = Array.from(toolGrid.value?.querySelectorAll<HTMLAnchorElement>('a') ?? [])
+  if (!links.length) return
+  const current = links.indexOf(event.target as HTMLAnchorElement)
+  const fromSearch = event.target === searchInput.value
+  if (fromSearch && event.key === 'Enter') {
+    event.preventDefault()
+    links[0]?.click()
+    return
+  }
+  if (fromSearch && event.key !== 'ArrowDown') return
+  if (!fromSearch && current < 0) return
+
+  const grid = toolGrid.value
+  const columns = grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').length : 1
+  let next = current
+  switch (event.key) {
+    case 'ArrowDown': next = fromSearch ? 0 : Math.min(current + columns, links.length - 1); break
+    case 'ArrowUp':
+      if (current < columns) {
+        event.preventDefault()
+        searchInput.value?.focus()
+        return
+      }
+      next = current - columns
+      break
+    case 'ArrowRight': next = Math.min(current + 1, links.length - 1); break
+    case 'ArrowLeft': next = Math.max(current - 1, 0); break
+    case 'Home': next = 0; break
+    case 'End': next = links.length - 1; break
+    default: return
+  }
+  event.preventDefault()
+  links[next]?.focus()
+}
+
+function toggleWithShortcut(event: KeyboardEvent) {
+  if (event.defaultPrevented || event.repeat || event.isComposing) return
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    const dialog = document.activeElement?.closest('[role="dialog"]')
+    if (dialog && !dialog.classList.contains('dockbar-launcher')) return
+    event.preventDefault()
+    openCommandSearch()
+  }
+}
+
+function cacheDockItems() {
+  const items = Array.from(dockSurface.value?.querySelectorAll<HTMLElement>('[data-dock-item]') ?? [])
+    .map(element => ({ element, rect: element.getBoundingClientRect() }))
+    .filter(item => item.rect.width > 0)
+    .map(item => ({ element: item.element, center: item.rect.left + item.rect.width / 2 }))
+  dockItems = items.map((item, index) => {
+    const before = items[index - 1]
+    const after = items[index + 1]
+    const spacing = before && after ? (after.center - before.center) / 2
+      : after ? after.center - item.center : before ? item.center - before.center : 80
+    return { ...item, spacing }
+  })
+}
+
+function updateMagnification() {
+  magnificationFrame = 0
+  if (pointerX === null) return
+  for (const item of dockItems) {
+    const distance = Math.abs(pointerX - item.center) / item.spacing
+    const influence = distance < 2 ? Math.exp(-1.1 * distance * distance) : 0
+    const amount = item.element === launcherButton.value ? 0.06 : 0.16
+    item.element.style.setProperty('--dock-scale', (1 + amount * influence).toFixed(4))
+  }
+}
+
+function movePointer(event: PointerEvent) {
+  if (event.pointerType !== 'mouse') {
+    resetMagnification()
+    return
+  }
+  if (!hoverPreference?.matches || motionPreference?.matches) return
+  if (pointerX === null) cacheDockItems()
+  pointerX = event.clientX
+  if (!magnificationFrame) magnificationFrame = requestAnimationFrame(updateMagnification)
+}
+
+function resetMagnification() {
+  cancelAnimationFrame(magnificationFrame)
+  magnificationFrame = 0
+  pointerX = null
+  for (const item of dockItems) item.element.style.removeProperty('--dock-scale')
+}
+
+function updateMotionPreference() {
+  reducedMotion.value = motionPreference?.matches ?? false
+  resetMagnification()
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', toggleWithShortcut)
+  window.addEventListener('resize', resetMagnification)
+  motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+  hoverPreference = window.matchMedia('(hover: hover) and (pointer: fine)')
+  updateMotionPreference()
+  motionPreference.addEventListener('change', updateMotionPreference)
+  hoverPreference.addEventListener('change', resetMagnification)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', toggleWithShortcut)
+  window.removeEventListener('resize', resetMagnification)
+  motionPreference?.removeEventListener('change', updateMotionPreference)
+  hoverPreference?.removeEventListener('change', resetMagnification)
+  resetMagnification()
+})
+</script>
+
+<template>
+  <Teleport to="#teleports">
+    <Transition name="webify-overlay" :duration="reducedMotion ? 120 : mode === 'browse' ? 280 : 220">
+      <div v-if="isOpen" class="webify-overlay-backdrop" :class="{ 'webify-overlay-command': mode === 'search' }" aria-hidden="true" />
+    </Transition>
+    <div class="dockbar">
+      <nav ref="dockSurface" class="dockbar-surface" aria-label="Recent and quick tools" @pointerenter="movePointer" @pointermove="movePointer" @pointerleave="resetMagnification" @pointercancel="resetMagnification">
+        <div class="dockbar-flank">
+          <NuxtLink
+            v-for="shortcut in shortcuts.filter(item => item.side === 'left')"
+            :key="shortcut.url"
+            :to="localePath(shortcut.url)"
+            :aria-label="shortcut.tool.name"
+            class="dockbar-shortcut"
+            :class="{ 'dockbar-wide-only': shortcut.wideOnly }"
+            data-dock-item
+          >
+            <span class="dockbar-icon" :data-category="shortcut.tool.category">
+              <UIcon :name="shortcut.tool.icon || 'i-lucide-wrench'" class="size-4" aria-hidden="true" />
+            </span>
+            <span class="dockbar-shortcut-copy"><span>{{ shortcut.label }}</span><small>{{ shortcut.hint }}</small></span>
+          </NuxtLink>
+        </div>
+
+        <div class="dockbar-center" :data-open="isOpen">
+          <UPopover
+            :open="isOpen"
+            :modal="false"
+            :content="{ side: 'top', align: 'center', sideOffset: 24, collisionPadding: 16, onOpenAutoFocus: focusSearch, onCloseAutoFocus: restoreFocus }"
+            :ui="{ content: `dockbar-launcher ${mode === 'search' ? 'dockbar-command' : 'dockbar-browse'} bg-transparent rounded-3xl ring-0 shadow-none` }"
+            @update:open="updatePopoverOpen"
+          >
+            <button type="button" class="dockbar-toggle" aria-label="Tool launcher" aria-describedby="dockbar-tooltip" aria-keyshortcuts="Meta+K Control+K" data-dock-item>
+              <img :src="dockCenterIcon" class="dockbar-center-image" alt="" width="192" height="192" draggable="false">
+              <span v-if="isOpen" class="dockbar-active-dot" aria-hidden="true" />
+            </button>
+
+            <template #content>
+              <div class="dockbar-launcher-surface" @keydown="navigateTools">
+                <h2 class="sr-only">{{ panelTitle }}</h2>
+                <div class="dockbar-launcher-header">
+                  <div class="dockbar-search">
+                    <UIcon name="i-lucide-search" class="dockbar-search-icon size-5" aria-hidden="true" />
+                    <input ref="searchInput" v-model="query" type="search" aria-label="Search tools" placeholder="Search tools..." autocomplete="off" spellcheck="false">
+                    <div class="dockbar-search-actions">
+                      <button v-if="query" type="button" class="dockbar-clear" aria-label="Clear search" @click="query = ''; searchInput?.focus()">
+                        <UIcon name="i-lucide-x" class="size-4" aria-hidden="true" />
+                      </button>
+                      <kbd v-else class="dockbar-search-shortcut">⌘ / Ctrl K</kbd>
+                      <button type="button" class="dockbar-clear" :aria-label="`Close ${panelTitle.toLowerCase()}`" @click="isOpen = false">
+                        <UIcon :name="mode === 'search' ? 'i-lucide-x' : 'i-lucide-chevron-down'" class="size-4" aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
+                  <div class="dockbar-filter-row">
+                    <div class="dockbar-filters" role="group" aria-label="Tool categories">
+                      <button v-for="item in categories" :key="item.slug" type="button" :aria-pressed="category === item.slug" :class="{ 'is-active': category === item.slug }" @click="category = item.slug">
+                        <span v-if="category === item.slug" class="dockbar-filter-dot" aria-hidden="true" />
+                        {{ item.name }}
+                      </button>
+                    </div>
+                    <span class="dockbar-count" role="status" aria-live="polite">{{ filteredTools.length }} tools</span>
+                  </div>
+                </div>
+
+                <div ref="toolGrid" class="dockbar-tool-grid">
+                  <NuxtLink v-for="tool in filteredTools" :key="tool.url" :to="localePath(tool.url)" class="dockbar-tool" :title="tool.description" @click="isOpen = false">
+                    <span class="dockbar-icon dockbar-tool-icon" :data-category="tool.category">
+                      <UIcon :name="tool.icon || 'i-lucide-wrench'" class="size-5" aria-hidden="true" />
+                    </span>
+                    <span class="dockbar-tool-name">{{ tool.name }}</span>
+                    <span class="dockbar-tool-detail">{{ tool.detail }}</span>
+                  </NuxtLink>
+                  <div v-if="!filteredTools.length" class="dockbar-empty">
+                    <UIcon name="i-lucide-search-x" class="size-8" aria-hidden="true" />
+                    <p>No matching tools</p>
+                    <span>Try another search or category.</span>
+                    <button type="button" @click="clearFilters">Clear filters</button>
+                  </div>
+                </div>
+
+                <div class="dockbar-launcher-footer">
+                  <span><kbd>↑↓</kbd> Navigate</span>
+                  <span><kbd>↵</kbd> Open</span>
+                  <button type="button" @click="isOpen = false"><kbd>Esc</kbd> Close</button>
+                </div>
+              </div>
+              <span class="dockbar-bridge" aria-hidden="true" />
+            </template>
+          </UPopover>
+          <span id="dockbar-tooltip" role="tooltip" class="dockbar-tooltip">Explore tools · ⌘K</span>
+        </div>
+
+        <div class="dockbar-flank dockbar-flank-right">
+          <NuxtLink
+            v-for="shortcut in shortcuts.filter(item => item.side === 'right')"
+            :key="shortcut.url"
+            :to="localePath(shortcut.url)"
+            :aria-label="shortcut.tool.name"
+            class="dockbar-shortcut"
+            :class="{ 'dockbar-wide-only': shortcut.wideOnly }"
+            data-dock-item
+          >
+            <span class="dockbar-icon" :data-category="shortcut.tool.category">
+              <UIcon :name="shortcut.tool.icon || 'i-lucide-wrench'" class="size-4" aria-hidden="true" />
+            </span>
+            <span class="dockbar-shortcut-copy"><span>{{ shortcut.label }}</span><small>{{ shortcut.hint }}</small></span>
+          </NuxtLink>
+        </div>
+      </nav>
+      <div class="dockbar-hint">
+        <span class="dockbar-privacy"><span class="dockbar-status-dot" />Local processing</span>
+        <span aria-hidden="true">·</span>
+        <button type="button" @click="openCommandSearch">⌘ / Ctrl + K to explore tools</button>
+      </div>
+    </div>
+  </Teleport>
+</template>
+
+<style scoped>
+.dockbar {
+  position: fixed;
+  inset-inline: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-dock);
+  max-width: 940px;
+  margin-inline: auto;
+  color: var(--color-on-surface);
+}
+
+.dockbar-surface {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  border: 1px solid rgb(255 255 255 / 38%);
+  border-radius: 24px;
+  background: rgb(255 255 255 / 18%);
+  backdrop-filter: blur(22px) saturate(185%) contrast(105%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%) contrast(105%);
+  box-shadow: 0 16px 40px -12px rgb(15 23 42 / 20%), 0 4px 12px -4px rgb(15 23 42 / 10%), inset 1px 1px 1px rgb(255 255 255 / 75%), inset -1px -1px 1px rgb(104 125 160 / 18%), inset 0 -8px 16px -14px rgb(15 23 42 / 28%);
+}
+
+.dockbar-surface::before, .dockbar-launcher-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgb(255 255 255 / 95%), rgb(255 255 255 / 18%) 28%, rgb(255 255 255 / 65%) 52%, rgb(255 255 255 / 12%) 72%, rgb(255 255 255 / 80%));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.dockbar-surface::after, .dockbar-launcher-surface::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgb(255 255 255 / 30%), rgb(255 255 255 / 4%) 45%, transparent 65%), linear-gradient(115deg, rgb(255 255 255 / 18%), transparent 35%, transparent 65%, rgb(255 255 255 / 10%));
+  pointer-events: none;
+}
+
+.dockbar-surface::after { opacity: .65; }
+.dockbar-surface > * { position: relative; z-index: 1; }
+.dockbar-flank { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.dockbar-flank-right { justify-content: space-between; }
+.dockbar-shortcut { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 6px; border-radius: 12px; transform: scale(var(--dock-scale, 1)); transform-origin: center bottom; transition: transform 180ms cubic-bezier(.2, .8, .2, 1), background .2s; }
+.dockbar-shortcut:hover { background: rgb(255 255 255 / 40%); }
+.dockbar-shortcut-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; max-width: 110px; white-space: nowrap; font-size: 13px; font-weight: 500; line-height: 16px; }
+.dockbar-shortcut-copy > * { overflow: hidden; text-overflow: ellipsis; }
+.dockbar-shortcut-copy small { font-size: 10px; font-weight: 400; line-height: 12px; color: var(--color-secondary); }
+.dockbar-icon { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 12px; border: 1px solid rgb(255 255 255 / 65%); background: linear-gradient(145deg, rgb(255 255 255 / 50%), transparent 70%), rgb(219 234 254 / 45%); color: #2563eb; box-shadow: inset 0 1px 1px rgb(255 255 255 / 80%), 0 2px 5px rgb(15 23 42 / 5%); }
+.dockbar-icon[data-category="video-tools"] { background-color: rgb(237 233 254 / 45%); color: #7c3aed; }
+.dockbar-icon[data-category="privacy-tools"] { background-color: rgb(209 250 229 / 45%); color: #059669; }
+.dockbar-icon[data-category="metadata-tools"] { background-color: rgb(226 232 240 / 50%); color: #475569; }
+.dockbar-center { position: relative; flex-shrink: 0; }
+.dockbar-center::before { content: ''; position: absolute; inset: -8px; border-radius: 24px; background: var(--color-primary-container); filter: blur(16px); opacity: .16; pointer-events: none; transition: opacity .2s; }
+.dockbar-center[data-open="true"]::before { opacity: .5; }
+.dockbar-toggle { position: relative; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 16px; background: transparent; transform: scale(var(--dock-scale, 1)); transform-origin: center bottom; transition: transform 180ms cubic-bezier(.2, .8, .2, 1); }
+.dockbar-center-image { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 3px rgb(15 23 42 / 18%)) drop-shadow(0 7px 10px rgb(79 70 229 / 30%)); transition: filter 180ms ease-out; pointer-events: none; user-select: none; }
+.dockbar-toggle::after { content: ''; position: absolute; inset: 4px; border-radius: 14px; background: linear-gradient(135deg, rgb(255 255 255 / 28%), transparent 55%); opacity: 0; transition: opacity 180ms ease-out; pointer-events: none; }
+.dockbar-toggle:active { transform: scale(.95); }
+.dockbar-toggle:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; }
+.dockbar-active-dot { position: absolute; bottom: -3px; width: 6px; height: 6px; border-radius: 50%; background: white; box-shadow: 0 0 8px white; }
+.dockbar-hint { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 12px; width: fit-content; max-width: 100%; margin: 10px auto 0; padding: 6px 12px; border: 1px solid rgb(255 255 255 / 85%); border-radius: 999px; background: rgb(255 255 255 / 82%); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); box-shadow: 0 3px 12px rgb(15 23 42 / 8%), inset 0 1px 0 white; font-size: 11px; line-height: 16px; font-weight: 500; color: var(--color-on-surface-variant); }
+.dockbar-hint button { color: var(--color-primary); }
+.dockbar-privacy { display: inline-flex; align-items: center; gap: 8px; }
+.dockbar-status-dot { width: 6px; height: 6px; border-radius: 50%; background: #10b981; flex-shrink: 0; }
+.dockbar-tooltip { position: absolute; bottom: calc(100% + 14px); left: 50%; z-index: 3; width: max-content; padding: 6px 10px; border: 1px solid rgb(255 255 255 / 70%); border-radius: 9px; background: rgb(255 255 255 / 90%); box-shadow: 0 4px 12px rgb(15 23 42 / 8%); font-size: 11px; color: var(--color-on-surface-variant); transform: translateX(-50%); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 160ms ease, visibility 160ms; }
+
+@media (hover: hover) and (pointer: fine) {
+  .dockbar-center:hover::before { opacity: .36; }
+  .dockbar-center[data-open="true"]:hover::before { opacity: .56; }
+  .dockbar-toggle:hover { transform: scale(var(--dock-scale, 1.06)); }
+  .dockbar-toggle:hover .dockbar-center-image { filter: drop-shadow(0 3px 4px rgb(15 23 42 / 22%)) drop-shadow(0 9px 13px rgb(79 70 229 / 40%)); }
+  .dockbar-toggle:hover::after { opacity: 1; }
+  .dockbar-center[data-open="false"]:hover .dockbar-tooltip { opacity: 1; visibility: visible; transition-delay: 300ms; }
+}
+
+:global(.dockbar-launcher) {
+  z-index: var(--z-launcher);
+  width: min(760px, calc(100vw - 32px));
+  color: var(--color-on-surface);
+  font-family: Geist, Inter, ui-sans-serif, system-ui, sans-serif;
+  box-shadow: 0 24px 60px -12px rgb(15 23 42 / 18%), 0 1px 3px rgb(15 23 42 / 6%);
+  transform-origin: bottom center;
+}
+
+:global(.dockbar-browse[data-state="open"]) { animation: dockbar-browse-in 280ms cubic-bezier(.22, 1, .36, 1) both; }
+:global(.dockbar-browse[data-state="closed"]) { animation: dockbar-browse-out 280ms cubic-bezier(.4, 0, .2, 1) both; pointer-events: none; }
+:global([data-reka-popper-content-wrapper]:has(> .dockbar-command)) { position: fixed !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) !important; }
+:global(.dockbar-command) { transform-origin: center; }
+:global(.dockbar-command[data-state="open"]) { animation: dockbar-command-in 220ms cubic-bezier(.22, 1, .36, 1) both; }
+:global(.dockbar-command[data-state="closed"]) { animation: dockbar-command-out 220ms cubic-bezier(.4, 0, .2, 1) both; pointer-events: none; }
+:global(.dockbar-launcher.dockbar-browse .dockbar-tool-grid) { height: 300px; align-content: start; grid-auto-rows: max-content; }
+:global(.dockbar-launcher.dockbar-command .dockbar-launcher-surface) { max-height: min(560px, calc(100dvh - 48px)); }
+:global(.dockbar-launcher.dockbar-command .dockbar-tool-grid) { max-height: 380px; }
+:global(.dockbar-command .dockbar-bridge) { display: none; }
+
+@keyframes dockbar-browse-in { from { opacity: 0; transform: translateY(24px) scale(.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes dockbar-browse-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(24px) scale(.92); } }
+@keyframes dockbar-command-in { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes dockbar-command-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(8px) scale(.96); } }
+@keyframes dockbar-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dockbar-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+.dockbar-launcher-surface { position: relative; isolation: isolate; display: flex; flex-direction: column; max-height: min(480px, var(--reka-popover-content-available-height)); border-radius: 24px; overflow: hidden; background: rgb(255 255 255 / 58%); backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%); box-shadow: inset 1px 1px 1px rgb(255 255 255 / 75%), inset -1px -1px 1px rgb(104 125 160 / 15%); }
+.dockbar-launcher-header, .dockbar-tool-grid, .dockbar-launcher-footer { position: relative; z-index: 1; }
+.dockbar-launcher-header { flex-shrink: 0; padding: 20px 20px 12px; }
+.dockbar-search { position: relative; display: flex; align-items: center; }
+.dockbar-search-icon { position: absolute; left: 14px; color: var(--color-secondary); pointer-events: none; }
+.dockbar-search input { width: 100%; min-width: 0; height: 44px; padding: 0 142px 0 44px; border: 1px solid rgb(148 163 184 / 18%); border-radius: 12px; background: rgb(248 250 252 / 48%); font-size: 14px; transition: border-color .2s, background .2s, box-shadow .2s; }
+.dockbar-search input::placeholder { color: var(--color-secondary); }
+.dockbar-search input:focus { outline: none; border-color: rgb(99 102 241 / 48%); background: rgb(255 255 255 / 72%); box-shadow: 0 0 0 2px rgb(99 102 241 / 7%), 0 2px 8px rgb(79 70 229 / 4%); }
+.dockbar-search input::-webkit-search-cancel-button { display: none; }
+.dockbar-search-actions { position: absolute; right: 8px; display: flex; align-items: center; gap: 6px; }
+.dockbar-search-shortcut, .dockbar-launcher-footer kbd { border-radius: 4px; padding: 2px 6px; background: var(--color-surface-container); font-family: ui-monospace, monospace; font-size: 10px; line-height: 16px; color: var(--color-secondary); }
+.dockbar-clear { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 6px; color: var(--color-secondary); }
+.dockbar-clear:hover { background: var(--color-surface-container); color: var(--color-primary); }
+.dockbar-filter-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.dockbar-filters { display: flex; align-items: center; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+.dockbar-filters::-webkit-scrollbar { display: none; }
+.dockbar-filters button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex-shrink: 0; padding: 6px 12px; border-radius: 8px; color: var(--color-on-surface-variant); font-size: 13px; line-height: 18px; transition: background .2s, color .2s; }
+.dockbar-filters button:hover { background: rgb(255 255 255 / 35%); }
+.dockbar-filters button.is-active { background: rgb(99 102 241 / 10%); color: var(--color-primary); font-weight: 500; box-shadow: inset 0 0 0 1px rgb(99 102 241 / 12%); }
+.dockbar-filters button:focus-visible { outline-offset: -2px; }
+.dockbar-filter-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.dockbar-count { flex-shrink: 0; margin-left: auto; color: var(--color-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+.dockbar-tool-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; min-height: 0; max-height: 300px; padding: 4px 20px 20px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.dockbar-tool { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; padding: 12px 8px; border-radius: 16px; text-align: center; background: rgb(239 244 255 / 20%); transition: transform .2s, background .2s, box-shadow .2s; }
+.dockbar-tool:hover, .dockbar-tool:focus-visible { background: rgb(255 255 255 / 55%); box-shadow: 0 3px 12px rgb(15 23 42 / 4%); transform: translateY(-2px); }
+.dockbar-tool:focus-visible { outline-offset: -2px; }
+.dockbar-tool-icon { width: 44px; height: 44px; margin-bottom: 4px; }
+.dockbar-tool-name { font-size: 13px; line-height: 18px; font-weight: 500; overflow-wrap: anywhere; }
+.dockbar-tool-detail { font-size: 10px; line-height: 14px; color: var(--color-secondary); opacity: .72; }
+.dockbar-empty { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px 16px; color: var(--color-secondary); font-size: 13px; }
+.dockbar-empty p { color: var(--color-on-surface); font-weight: 500; }
+.dockbar-empty button { margin-top: 4px; padding: 6px 12px; border-radius: 8px; background: var(--color-surface-container-low); color: var(--color-primary); }
+.dockbar-launcher-footer { display: flex; flex-shrink: 0; align-items: center; justify-content: flex-end; gap: 16px; padding: 10px 20px; border-top: 1px solid rgb(255 255 255 / 30%); background: rgb(255 255 255 / 16%); color: var(--color-secondary); font-size: 11px; line-height: 16px; }
+.dockbar-launcher-footer button { white-space: nowrap; }
+.dockbar-launcher-footer kbd { background: rgb(255 255 255 / 50%); margin-right: 3px; }
+.dockbar-bridge {
+  position: absolute;
+  bottom: -13px;
+  left: calc(50% - 14px);
+  width: 28px;
+  height: 14px;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: rgb(255 255 255 / 64.72%);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.dockbar-bridge::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  transform: rotate(45deg);
+  border-right: 1px solid rgb(255 255 255 / 65%);
+  border-bottom: 1px solid rgb(255 255 255 / 65%);
+}
+
+:global(.dockbar-browse[data-side="top"] .dockbar-launcher-surface::before) {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, calc(50% + 14px) 100%, calc(50% + 14px) calc(100% - 2px), calc(50% - 14px) calc(100% - 2px), calc(50% - 14px) 100%, 0 100%);
+}
+
+:global(.dockbar-browse[data-side="top"] .dockbar-launcher-surface) {
+  box-shadow: inset 1px 1px 1px rgb(255 255 255 / 75%), inset -1px 0 1px rgb(104 125 160 / 15%);
+}
+
+:global(.dockbar-launcher[data-side="bottom"] .dockbar-bridge) { top: -13px; bottom: auto; transform: rotate(180deg); }
+:global(.dockbar-browse[data-side="bottom"] .dockbar-launcher-surface::before) {
+  clip-path: polygon(0 0, calc(50% - 14px) 0, calc(50% - 14px) 2px, calc(50% + 14px) 2px, calc(50% + 14px) 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Sample the glass backdrop once, across both the panel and its pointer. */
+@supports (clip-path: shape(from 0 0, line to 100% 0, line to 50% 100%, close)) {
+  :global(.dockbar-browse) { isolation: isolate; }
+  :global(.dockbar-browse::after) {
+    content: '';
+    position: absolute;
+    inset: 0 0 -13px;
+    z-index: -1;
+    pointer-events: none;
+    background: rgb(255 255 255 / 58%);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    clip-path: shape(from 24px 0,
+      line to calc(100% - 24px) 0,
+      curve to 100% 24px with 100% 0,
+      line to 100% calc(100% - 37px),
+      curve to calc(100% - 24px) calc(100% - 13px) with 100% calc(100% - 13px),
+      line to calc(50% + 14px) calc(100% - 13px),
+      line to 50% 100%,
+      line to calc(50% - 14px) calc(100% - 13px),
+      line to 24px calc(100% - 13px),
+      curve to 0 calc(100% - 37px) with 0 calc(100% - 13px),
+      line to 0 24px,
+      curve to 24px 0 with 0 0, close);
+  }
+  :global(.dockbar-browse .dockbar-launcher-surface) { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  :global(.dockbar-browse .dockbar-bridge) { background: rgb(255 255 255 / 16%); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  :global(.dockbar-browse[data-side="bottom"]::after) { inset: -13px 0 0; transform: rotate(180deg); }
+  :global(.dockbar-browse[data-side="bottom"] .dockbar-bridge) { background: rgb(255 255 255 / 30%); }
+}
+
+@media (max-width: 1023px) {
+  .dockbar-wide-only { display: none; }
+  .dockbar-flank { justify-content: flex-start; gap: 20px; }
+  .dockbar-flank-right { justify-content: flex-end; }
+}
+
+@media (max-width: 767px) {
+  .dockbar-shortcut-copy { display: none; }
+  .dockbar-flank { gap: 12px; }
+  .dockbar-tool-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  :global(.dockbar-launcher.dockbar-browse .dockbar-tool-grid) { height: 240px; }
+  .dockbar-count { display: none; }
+}
+
+@media (max-width: 479px) {
+  .dockbar { inset-inline: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .dockbar-surface { gap: 12px; padding: 10px; border-radius: 22px; }
+  .dockbar-flank { gap: 4px; }
+  .dockbar-shortcut { padding: 4px; }
+  .dockbar-toggle { width: 48px; height: 48px; border-radius: 14px; }
+  .dockbar-hint { margin-top: 8px; gap: 4px 8px; padding-inline: 10px; font-size: 10px; }
+  .dockbar-hint > span[aria-hidden] { display: none; }
+  .dockbar-launcher-header { padding: 16px 16px 10px; }
+  .dockbar-search input { padding-right: 76px; }
+  .dockbar-search-shortcut { display: none; }
+  .dockbar-filters button { padding-inline: 10px; }
+  .dockbar-tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px 16px 16px; }
+  .dockbar-launcher-footer { padding-inline: 16px; font-size: 10px; gap: 8px; }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .dockbar-surface, .dockbar-launcher-surface, .dockbar-bridge { background: rgb(255 255 255 / 95%); }
+  :global(.dockbar-browse::after) { background: rgb(255 255 255 / 95%); }
+  :global(.dockbar-browse .dockbar-bridge) { background: transparent; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .dockbar-surface, .dockbar-launcher-surface, .dockbar-hint, .dockbar-bridge { background: #f8f9ff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  :global(.dockbar-browse::after) { background: #f8f9ff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  :global(.dockbar-browse .dockbar-bridge) { background: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dockbar *, .dockbar *::before, .dockbar *::after, :global(.dockbar-launcher *) { transition: none !important; }
+  .dockbar-shortcut, .dockbar-toggle, .dockbar-toggle:hover, .dockbar-toggle:active, .dockbar-tool:hover, .dockbar-tool:focus-visible { transform: none; }
+  :global(.dockbar-launcher[data-state="open"]) { animation: dockbar-fade-in 120ms ease-out both; }
+  :global(.dockbar-launcher[data-state="closed"]) { animation: dockbar-fade-out 120ms ease-out both; }
+}
+</style>
