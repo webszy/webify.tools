@@ -20,6 +20,8 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: ['@nuxt/eslint', '@nuxt/ui', ...(clerkConfigured ? ['@clerk/nuxt'] : [])],
   build: { transpile: ['@clerk/nuxt'] },
+  // PNG's optimizer is dynamically imported inside the dedicated browser Worker.
+  vite: { worker: { format: 'es' } },
   css: ['~/assets/css/main.css'],
   nitro: { preset: 'cloudflare-module' },
   routeRules: { '/dashboard/**': { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } } },

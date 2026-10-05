@@ -12,6 +12,8 @@ export interface Tool {
   badge?: string
   tone?: string
   popularity?: number
+  /** This tool processes selected files entirely on the user's device. */
+  localOnly?: boolean
   /** Add a completed, indexable tool page to sitemap.xml. */
   indexable?: boolean
 }
@@ -45,11 +47,13 @@ export const tools: Tool[] = [
   {
     "name": "Compress Image",
     "url": "/image-tools/compress-image",
+    "indexable": true,
     "category": "image-tools",
-    "description": "Reduce image file weight by up to 85% with an immediate side-by-side visual preview.",
-    "keywords": "Reduce image file size directly in your browser with instant quality preview",
+    "description": "Compress JPEG, WebP, and PNG images directly in your browser.",
+    "keywords": "image compressor compress image jpeg compressor jpg compressor webp compressor png compressor",
     "icon": "i-lucide-minimize-2",
-    "detail": "JPG · PNG · WebP",
+    "detail": "Local processing · JPG · PNG · WebP",
+    "localOnly": true,
     "section": "popular",
     "badge": "Image",
     "tone": "blue"

@@ -258,7 +258,7 @@ onBeforeUnmount(reset)
             <div class="frame-setting">
               <template v-if="mode === 'interval'">
                 <label for="frame-interval">Every</label>
-                <div class="frame-number"><input id="frame-interval" v-model.number="intervalSeconds" type="number" min="0.1" step="any" required :aria-invalid="!!plan.error" :aria-describedby="plan.error ? 'frame-validation' : 'frame-plan'"><span>seconds</span></div>
+                <div class="frame-number"><input id="frame-interval" v-model.number="intervalSeconds" type="number" inputmode="decimal" min="0.1" step="0.1" required :aria-invalid="!!plan.error" :aria-describedby="plan.error ? 'frame-validation' : 'frame-plan'"><span>seconds</span></div>
               </template>
               <template v-else>
                 <label for="frame-count">Frames</label>

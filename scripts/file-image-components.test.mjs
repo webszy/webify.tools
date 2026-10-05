@@ -17,9 +17,10 @@ async function component(path) {
 const FilePicker = await component('../app/components/file/FilePicker.vue')
 const ImageLoader = await component('../app/components/image/ImageLoader.vue')
 const VideoSourcePreview = await component('../app/components/video/VideoSourcePreview.vue')
+const TransformToolLayout = await component('../app/components/tools/TransformToolLayout.vue')
 const icon = { render: () => h('span') }
 const flush = async () => { await nextTick(); await nextTick() }
-function mount(Component, initial = {}, setupElement = () => {}) {
+function mount(Component, initial = {}, setupElement = () => {}, slots = {}) {
   const make = tag => {
     const element = { tag, props: {}, children: [], parent: null, complete: false, naturalWidth: 0, clicks: 0, value: '', getAttribute(key) { return this.props[key] }, click() { this.clicks++ } }
     setupElement(element)
@@ -45,7 +46,7 @@ function mount(Component, initial = {}, setupElement = () => {}) {
   })
   const props = reactive(initial)
   const root = make('root')
-  const app = renderer.createApp({ render: () => h(Component, props) })
+  const app = renderer.createApp({ render: () => h(Component, props, slots) })
   app.component('UIcon', icon)
   app.mount(root)
   const all = (node = root) => [node, ...node.children.flatMap(child => all(child))]
@@ -55,6 +56,47 @@ const file = (name = 'photo.png', type = 'image/png', size = 4) => new File([new
 const event = extra => ({ defaultPrevented: false, preventDefault() { this.defaultPrevented = true }, stopPropagation() {}, ...extra })
 const drop = (view, files) => view.find('div').props.onDrop(event({ dataTransfer: { types: ['Files'], files } }))
 const loaded = image => { image.complete = true; image.naturalWidth = 640; image.props.onLoad({ target: image }) }
+
+test('TransformToolLayout preserves arbitrary slot content and actions through visual state changes', async (t) => {
+  let clicks = 0
+  const names = ['input', 'input-meta', 'output', 'output-meta', 'controls']
+  const view = mount(TransformToolLayout, { inputLabel: 'Source', outputLabel: 'Converted' }, undefined,
+    Object.fromEntries(names.map(name => [name, () => h('button', { 'data-slot': name, onClick: () => clicks++ }, name)])))
+  t.after(() => view.app.unmount())
+  const buttons = view.all().filter(node => node.props['data-slot'])
+  assert.deepEqual(buttons.map(node => node.props['data-slot']), names)
+  assert.deepEqual(view.all().filter(node => node.tag === 'h2').map(node => node.text), ['Source', 'Converted'])
+  const arrow = view.all().find(node => node.props['data-state'])
+  assert.equal(arrow.props['aria-hidden'], 'true')
+  assert.equal(arrow.props['data-state'], 'idle')
+  for (const status of ['ready', 'processing', 'success', 'processing', 'ready']) {
+    view.props.status = status
+    await flush()
+    assert.equal(arrow.props['data-state'], status)
+    assert.equal(arrow.props.class.includes('transform-arrow-entering'), status === 'ready')
+    assert.deepEqual(view.all().filter(node => node.props['data-slot']), buttons)
+  }
+  view.props.animateReady = false
+  await flush()
+  assert.equal(arrow.props.class.includes('transform-arrow-entering'), false)
+  for (const button of buttons) button.props.onClick()
+  assert.equal(clicks, names.length)
+})
+
+test('TransformToolLayout supports empty slots and unique accessible labels across SSR instances', async () => {
+  const app = createSSRApp({ render: () => h('main', [
+    h(TransformToolLayout, { inputLabel: 'HEIC', outputLabel: 'JPG' }),
+    h(TransformToolLayout, { inputLabel: 'Original', outputLabel: 'Cleaned', status: 'success' }),
+  ]) })
+  app.component('UIcon', icon)
+  const html = await renderToString(app)
+  const headings = [...html.matchAll(/<h2 id="([^"]+)"/g)].map(match => match[1])
+  const labels = [...html.matchAll(/aria-labelledby="([^"]+)"/g)].map(match => match[1])
+  assert.equal(new Set(headings).size, 4)
+  assert.deepEqual(labels, headings)
+  assert.ok(!html.includes('transform-controls-area'))
+  assert.ok(!html.includes('<button'))
+})
 
 test('FilePicker returns original files, resets input before emit, and permits repeat selection', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] })

@@ -1,6 +1,21 @@
-# Local file and image components
+# Local tool, file and image components
 
-Nuxt auto-imports these components as `FilePicker`, `ImageLoader` and `ImagePreviewer`.
+## TransformToolLayout
+
+`tools/TransformToolLayout.vue` is a reusable Input → Transform → Output workspace.
+Import it explicitly as `TransformToolLayout`. Required props: `inputLabel`,
+`outputLabel`; `status` defaults to `idle` (`idle | ready | processing | success`).
+Optional `animateReady = true` suppresses the ready entry sweep when false,
+allowing callers to return to ready after cancellation/error without replaying it.
+Slots: `input`, `input-meta`, `output`, `output-meta`, `controls`. No events.
+
+It owns equal panes, fixed preview surfaces, metadata spacing, the decorative
+CSS arrow, responsive stacking and controls placement. Preview slot content
+should fill its surface; callers own content, actions and busy/error semantics.
+Labels use instance-unique heading IDs. Page headers and page width stay outside.
+Compress Image is the integration example; no processing or media APIs are used.
+
+Nuxt auto-imports the file and image components as `FilePicker`, `ImageLoader` and `ImagePreviewer`.
 
 ## FilePicker
 
