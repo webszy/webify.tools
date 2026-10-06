@@ -310,3 +310,21 @@ test('video preview creates no browser resource during server rendering', async 
   assert.ok(html.includes('preload="metadata"'))
   assert.ok(!html.includes('src='))
 })
+
+
+test('image transform pages accept extension-only files before validating their contents', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  for (const path of ['image-tools/convert-image.vue', 'image-tools/resize-image.vue', 'image-tools/png-optimizer.vue', 'privacy-tools/remove-metadata.vue']) {
+    const source = await readFile(new URL(`../app/pages/${path}`, import.meta.url), 'utf8')
+    const accept = source.match(/accept="([^"]+)"/)[1]
+    const selections = [], errors = []
+    const view = mount(FilePicker, { accept, onSelect: files => selections.push(files), onInvalid: error => errors.push(error) })
+    try {
+      drop(view, [file('photo.png', '')])
+      assert.equal(selections.length, 1, path)
+      drop(view, [file('note.txt', '')])
+      assert.equal(errors.at(-1).code, 'type', path)
+    }
+    finally { view.app.unmount() }
+  }
+})

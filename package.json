@@ -13,6 +13,7 @@
     "lint": "eslint .",
     "typecheck": "node --env-file-if-exists=.env node_modules/nuxt/bin/nuxt.mjs typecheck",
     "test:video": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/video-frame-extractor/*.test.ts",
+    "test:images": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/image-transform/*.test.ts && node --test scripts/image-transform-output.test.mjs",
     "test:components": "node --test scripts/file-image-components.test.mjs scripts/image-preview-components.test.mjs",
     "db:generate": "drizzle-kit generate",
     "db:check": "drizzle-kit check",
@@ -32,6 +33,7 @@
     "@nuxt/ui": "4.10.0",
     "drizzle-orm": "0.45.2",
     "h3": "1.15.11",
+    "heic-decode": "2.1.0",
     "nuxt": "4.5.2",
     "vue": "3.5.40",
     "vue-router": "5.2.0"

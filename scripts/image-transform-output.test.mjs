@@ -1,0 +1,170 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import vm from 'node:vm'
+import test from 'node:test'
+import ts from 'typescript'
+import { ref, shallowRef, computed, watch, effectScope } from 'vue'
+import { parse } from 'vue/compiler-sfc'
+
+const source = await readFile(new URL('../app/composables/useImageTransformOutput.ts', import.meta.url), 'utf8')
+const compiled = ts.transpileModule(source.replace(/^import .*$/gm, '').replace('export function', 'function'), {
+  compilerOptions: { target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.None },
+}).outputText.replace(/^export \{\};?$/gm, '')
+
+function session(t, process) {
+  const created = [], revoked = [], anchors = [], cleanups = []
+  let disposed = 0
+  const output = vm.runInNewContext(compiled + '\nuseImageTransformOutput()', {
+    ref, shallowRef, computed, AbortController,
+    onBeforeUnmount: fn => cleanups.push(fn),
+    ImageTransformProcessor: class { process = process; dispose() { disposed++ } },
+    imageCompressionError: cause => cause,
+    transformFilename: () => 'photo-converted.jpg',
+    formatImageBytes: size => `${size} B`,
+    URL: {
+      createObjectURL(blob) { const url = `blob:review-${created.length}`; created.push({ url, blob }); return url },
+      revokeObjectURL: url => revoked.push(url),
+    },
+    document: {
+      createElement: () => ({ click() { anchors.push({ href: this.href, download: this.download }) }, remove() {} }),
+      body: { append() {} },
+    },
+    setTimeout, clearTimeout,
+  })
+  t.after(() => cleanups.forEach(fn => fn()))
+  return { output, created, revoked, anchors, disposed: () => disposed }
+}
+const input = { kind: 'convert', file: new File(['original'], 'photo.png'), mimeType: 'image/jpeg' }
+const result = { blob: new Blob(['converted'], { type: 'image/jpeg' }), mimeType: 'image/jpeg', width: 128, height: 128 }
+
+test('completed transforms download the actual output blob with a matching filename and release URLs on reset', async (t) => {
+  const view = session(t, async () => result)
+  await view.output.runTransform(input)
+  assert.equal(view.output.result.value.blob, result.blob)
+  assert.equal(view.output.processing.value, false)
+  view.output.downloadImage()
+  assert.equal(view.created[1].blob, result.blob)
+  assert.deepEqual(view.anchors, [{ href: 'blob:review-1', download: 'photo-converted.jpg' }])
+  view.output.outputPreviewOpen.value = true
+  view.output.resetOutput()
+  assert.equal(view.output.outputPreviewOpen.value, false)
+  assert.equal(view.output.result.value, null)
+  assert.deepEqual(view.revoked, ['blob:review-0', 'blob:review-1'])
+})
+
+test('cancelled or replaced transforms cannot publish late results or overwrite a newer result', async (t) => {
+  const jobs = []
+  const view = session(t, (_input, context) => new Promise(resolve => jobs.push({ resolve, signal: context.signal })))
+  const first = view.output.runTransform(input)
+  view.output.cancelTransform()
+  assert.equal(jobs[0].signal.aborted, true)
+  assert.equal(view.output.processing.value, false)
+  const second = view.output.runTransform(input)
+  jobs[1].resolve(result)
+  await second
+  jobs[0].resolve({ ...result, blob: new Blob(['old']) })
+  await first
+  assert.equal(view.output.result.value.blob, result.blob)
+  assert.equal(view.created.length, 1)
+  assert.ok(view.disposed() > 0)
+})
+
+test('processing errors preserve retry and successful retry clears the old error', async (t) => {
+  let attempts = 0
+  const view = session(t, async () => {
+    if (++attempts === 1) throw new Error('Unsupported encoder')
+    return result
+  })
+  await view.output.runTransform(input)
+  assert.equal(view.output.outputError.value, 'Unsupported encoder')
+  assert.equal(view.output.processing.value, false)
+  assert.equal(view.output.result.value, null)
+  await view.output.runTransform(input)
+  assert.equal(view.output.outputError.value, '')
+  assert.equal(view.output.result.value.blob, result.blob)
+})
+
+const pageSource = await readFile(new URL('../app/pages/image-tools/heic-to-jpg.vue', import.meta.url), 'utf8')
+const pageScript = parse(pageSource).descriptor.scriptSetup.content
+const compiledPage = ts.transpileModule(pageScript.replace(/^import .*$/gm, ''), {
+  compilerOptions: { target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.None },
+}).outputText.replace(/^export \{\};?$/gm, '')
+
+function previewSession(t, process) {
+  const created = [], revoked = [], conversions = []
+  let disposed = 0
+  const scope = effectScope()
+  const page = scope.run(() => vm.runInNewContext(compiledPage + '\n({selectImage, reset, convertImage, file, previewUrl, previewSize, previewOpen, reading, error, previewItems})', {
+    ref, shallowRef, computed, watch, AbortController, URL: class extends URL {
+      static createObjectURL(blob) { const url = `blob:preview-${created.length}`; created.push({ url, blob }); return url }
+      static revokeObjectURL(url) { revoked.push(url) }
+    },
+    useTemplateRef: () => ref(null),
+    definePageMeta() {}, useSeoMeta() {}, useHead() {}, onBeforeUnmount() {},
+    useRuntimeConfig: () => ({ public: { siteUrl: 'http://localhost:3001' } }),
+    ImageTransformProcessor: class { process = process; dispose() { disposed++ } },
+    imageCompressionError: cause => cause,
+    formatImageBytes: size => `${size} B`,
+    useImageTransformOutput: () => ({
+      result: ref(null), processing: ref(false), resetOutput() {},
+      runTransform: input => conversions.push(input),
+    }),
+  }))
+  t.after(() => { page.reset(); scope.stop() })
+  return { page, created, revoked, conversions, disposed: () => disposed }
+}
+
+test('HEIC selection displays a PNG preview while preserving the original file for JPEG conversion', async (t) => {
+  const original = new File(['heic'], 'photo.heic', { type: 'image/heic' })
+  const preview = { ...result, blob: new Blob(['preview'], { type: 'image/png' }), mimeType: 'image/png' }
+  const view = previewSession(t, async input => {
+    assert.equal(input.file, original)
+    assert.equal(input.kind, 'heic')
+    assert.equal(input.mimeType, 'image/png')
+    return preview
+  })
+  await view.page.selectImage([original])
+  assert.equal(view.created[0].blob, preview.blob)
+  assert.equal(view.page.file.value, original)
+  assert.equal(view.page.previewUrl.value, 'blob:preview-0')
+  assert.equal(view.page.previewSize.value.width, 128)
+  assert.equal(view.page.previewItems.value[0].label, 'photo.heic')
+  assert.equal(view.page.reading.value, false)
+  await view.page.convertImage()
+  assert.equal(view.conversions[0].file, original)
+  assert.equal(view.conversions[0].mimeType, 'image/jpeg')
+  view.page.previewOpen.value = true
+  view.page.reset()
+  assert.equal(view.page.previewOpen.value, false)
+  assert.equal(view.page.previewUrl.value, '')
+  assert.deepEqual(view.revoked, ['blob:preview-0'])
+})
+
+test('replacing HEIC during decode discards the old preview without disposing the new decode', async (t) => {
+  const jobs = []
+  const view = previewSession(t, (_input, context) => new Promise(resolve => jobs.push({ resolve, signal: context.signal })))
+  const first = view.page.selectImage([new File(['one'], 'first.heic')])
+  const second = view.page.selectImage([new File(['two'], 'second.heic')])
+  assert.equal(jobs[0].signal.aborted, true)
+  const disposedBeforeLateResult = view.disposed()
+  jobs[0].resolve(result)
+  await first
+  assert.equal(view.disposed(), disposedBeforeLateResult)
+  assert.equal(view.created.length, 0)
+  assert.equal(view.page.reading.value, true)
+  jobs[1].resolve(result)
+  await second
+  assert.equal(view.created.length, 1)
+  assert.equal(view.page.previewItems.value[0].label, 'second.heic')
+})
+
+test('HEIC preview errors settle loading and retain the original for replacement or retry', async (t) => {
+  const original = new File(['invalid'], 'broken.heic')
+  const view = previewSession(t, async () => { throw new Error('Unable to decode HEIC') })
+  await view.page.selectImage([original])
+  assert.equal(view.page.error.value, 'Unable to decode HEIC')
+  assert.equal(view.page.file.value, original)
+  assert.equal(view.page.reading.value, false)
+  assert.equal(view.page.previewUrl.value, '')
+  assert.equal(view.created.length, 0)
+})

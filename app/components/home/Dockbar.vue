@@ -40,7 +40,7 @@ const defaultShortcuts = [
   { url: '/video-tools/video-frame-extractor', label: 'Frames', hint: 'Extract stills' },
   { url: '/image-tools/heic-to-jpg', label: 'HEIC', hint: 'Apple photos' },
   { url: '/privacy-tools/screenshot-redactor', label: 'Redactor', hint: 'Pixel privacy' },
-  { url: '/metadata-tools/remove-metadata', label: 'EXIF', hint: 'Scrub metadata' },
+  { url: '/privacy-tools/remove-metadata', label: 'EXIF', hint: 'Scrub metadata' },
 ]
 const shortcuts = computed(() => [...new Set([
   ...recentToolUrls.value,
