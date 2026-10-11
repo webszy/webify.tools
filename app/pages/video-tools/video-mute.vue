@@ -1,6 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'default' })
-useSeoMeta({ robots: 'noindex', title: "Video Mute & Audio Strip" })
+const tool = useLocalizedTool('video-mute')
+usePageSeo({ title: () => tool.value.seoTitle, robots: 'noindex' })
 </script>
 
 <template>

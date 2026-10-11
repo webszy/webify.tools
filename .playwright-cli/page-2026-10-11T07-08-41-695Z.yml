@@ -1,0 +1,93 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - status [ref=e88]: スクリーンショット墨消し | Webify.tools
+    - generic [ref=e3]:
+      - banner [ref=e4]:
+        - generic [ref=e5]:
+          - link "Webify.tools ホーム" [ref=e6] [cursor=pointer]:
+            - /url: /ja/
+            - generic [ref=e7]: Webify.tools
+          - navigation "メインナビゲーション" [ref=e8]:
+            - button "ツール" [ref=e9] [cursor=pointer]
+            - link "利用規約" [ref=e11] [cursor=pointer]:
+              - /url: /ja/terms
+            - link "プライバシーポリシー" [ref=e12] [cursor=pointer]:
+              - /url: /ja/privacy
+            - link "このサイトについて" [ref=e13] [cursor=pointer]:
+              - /url: /ja/#about
+          - generic [ref=e14]:
+            - 'button "言語: 日本語" [expanded] [ref=e15] [cursor=pointer]':
+              - generic [ref=e17]: 日本語
+            - button "ログイン" [ref=e19] [cursor=pointer]
+      - main [ref=e20]:
+        - generic [ref=e21]:
+          - navigation "パンくずリスト" [ref=e22]:
+            - link "ホーム" [ref=e23] [cursor=pointer]:
+              - /url: /ja/
+            - link "プライバシーツール" [ref=e25] [cursor=pointer]:
+              - /url: /ja/privacy-tools
+            - generic [ref=e27]: スクリーンショット墨消し
+          - generic [ref=e28]:
+            - heading "スクリーンショット墨消し" [level=1] [ref=e29]
+            - paragraph [ref=e30]: スクリーンショットの機密部分を、ぼかし、モザイク、塗りつぶしで隠せます。
+          - generic [ref=e32]:
+            - button "ファイルを選択" [ref=e33] [cursor=pointer]:
+              - generic [ref=e36]: スクリーンショットをここにドロップ
+              - generic [ref=e37]: または端末から選択
+              - generic [ref=e38]: 端末から送信しません
+            - status [ref=e40]
+  - generic [ref=e41]:
+    - navigation "最近のツールとショートカット" [ref=e42]:
+      - generic [ref=e43]:
+        - link "スクリーンショット墨消し" [ref=e89] [cursor=pointer]:
+          - /url: /ja/privacy-tools/screenshot-redactor
+          - generic [ref=e92]:
+            - generic [ref=e93]: 墨消し
+            - generic [ref=e94]: モザイクで隠す
+        - link "画像を圧縮" [ref=e44] [cursor=pointer]:
+          - /url: /ja/image-tools/compress-image
+          - generic [ref=e47]:
+            - generic [ref=e48]: 圧縮
+            - generic [ref=e49]: 一括処理
+        - link "画像をリサイズ" [ref=e50] [cursor=pointer]:
+          - /url: /ja/image-tools/resize-image
+          - generic [ref=e53]:
+            - generic [ref=e54]: リサイズ
+            - generic [ref=e55]: 比率を維持
+      - button "ツールランチャー" [ref=e63] [cursor=pointer]
+      - generic [ref=e64]:
+        - link "動画フレーム抽出" [ref=e95] [cursor=pointer]:
+          - /url: /ja/video-tools/video-frame-extractor
+          - generic [ref=e98]:
+            - generic [ref=e99]: フレーム
+            - generic [ref=e100]: 静止画を抽出
+        - link "HEIC を JPG に" [ref=e65] [cursor=pointer]:
+          - /url: /ja/image-tools/heic-to-jpg
+          - generic [ref=e68]:
+            - generic [ref=e69]: HEIC
+            - generic [ref=e70]: Apple の写真
+        - link "メタデータを削除" [ref=e77] [cursor=pointer]:
+          - /url: /ja/privacy-tools/remove-metadata
+          - generic [ref=e80]:
+            - generic [ref=e81]: EXIF
+            - generic [ref=e82]: メタデータを除去
+    - generic [ref=e83]:
+      - generic [ref=e84]: ローカル処理
+      - generic [aria-hidden] [ref=e86]: ·
+      - button "⌘ / Ctrl + K でツールを探す" [ref=e87] [cursor=pointer]
+  - generic [ref=e101]:
+    - button "Toggle Nuxt DevTools" [ref=e102] [cursor=pointer]
+    - generic "Page load time" [ref=e106]:
+      - generic [ref=e107]: "67"
+      - generic [ref=e108]: ms
+    - button "Toggle Component Inspector" [ref=e110] [cursor=pointer]
+  - region "Notifications (F8)":
+    - list
+  - 'menu "言語: 日本語" [active] [ref=e116]':
+    - group "言語" [ref=e117]
+    - group [ref=e121]:
+      - menuitem "English" [ref=e122] [cursor=pointer]
+      - menuitem "简体中文" [ref=e125] [cursor=pointer]
+      - menuitem "繁體中文" [ref=e128] [cursor=pointer]
+      - menuitem "日本語" [ref=e131] [cursor=pointer]
+      - menuitem "Español" [ref=e135] [cursor=pointer]

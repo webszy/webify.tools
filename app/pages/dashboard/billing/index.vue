@@ -1,7 +1,8 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'dashboard' })
-useSeoMeta({ title: 'Billing' })
+const { t } = useI18n()
+usePageSeo({ title: () => t('billing.billingTitle'), robots: 'noindex, nofollow' })
 </script>
 <template>
-  <div><h1>Billing.</h1><BillingAccount /><BillingPlans />  </div>
+  <div><h1>{{ t('billing.billingHeading') }}</h1><BillingAccount /><BillingPlans />  </div>
 </template>

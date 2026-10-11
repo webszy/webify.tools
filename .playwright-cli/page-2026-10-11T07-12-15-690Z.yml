@@ -1,0 +1,94 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - link "Inicio de Webify.tools" [ref=e6] [cursor=pointer]:
+          - /url: /es/
+          - generic [ref=e7]: Webify.tools
+        - navigation "Navegación principal" [ref=e8]:
+          - button "Herramientas" [ref=e9] [cursor=pointer]
+          - link "Términos" [ref=e11] [cursor=pointer]:
+            - /url: /es/terms
+          - link "Política de privacidad" [ref=e12] [cursor=pointer]:
+            - /url: /es/privacy
+          - link "Acerca de nosotros" [ref=e13] [cursor=pointer]:
+            - /url: /es/#about
+        - generic [ref=e14]:
+          - 'button "Idioma: Español" [ref=e15] [cursor=pointer]':
+            - generic [ref=e17]: Español
+          - button "Iniciar sesión" [ref=e19] [cursor=pointer]
+    - main [ref=e20]:
+      - generic [ref=e21]:
+        - navigation "Ruta de navegación" [ref=e22]:
+          - link "Herramientas de imagen" [ref=e23] [cursor=pointer]:
+            - /url: /es/image-tools
+          - generic [ref=e25]: Comprimir imagen
+        - generic [ref=e26]:
+          - heading "Comprimir imagen" [level=1] [ref=e27]
+          - paragraph [ref=e28]: Comprime imágenes JPEG, WebP y PNG directamente en tu navegador.
+        - region "Espacio de trabajo de compresión de imagen" [ref=e29]:
+          - generic [ref=e30]:
+            - region [ref=e31]:
+              - heading "Original" [level=2] [ref=e32]
+              - generic [ref=e35]:
+                - button "Elige un archivo de tu dispositivo" [ref=e36] [cursor=pointer]:
+                  - generic [ref=e39]: Suelta tu imagen aquí
+                  - generic [ref=e40]: o elige de tu dispositivo
+                  - generic [ref=e41]: Permanece en tu dispositivo
+                - status [ref=e43]
+              - paragraph [ref=e45]: JPEG, WebP y PNG estático
+            - region [ref=e46]:
+              - heading "Comprimida" [level=2] [ref=e47]
+              - paragraph [ref=e52]: La imagen comprimida aparecerá aquí
+              - paragraph [ref=e54]: Esperando para comprimir
+          - generic [ref=e55]:
+            - form "Ajustes de compresión" [ref=e56]:
+              - generic [ref=e57]:
+                - group "Ajustes de compresión" [ref=e58]:
+                  - paragraph [ref=e60]: Los metadatos pueden quitarse durante la compresión.
+                  - generic [ref=e61]:
+                    - generic [ref=e62]: Calidad
+                    - slider "Calidad" [disabled] [ref=e63]: "82"
+                    - spinbutton "Calidad" [disabled] [ref=e64]: "82"
+                    - generic [ref=e65]: Equilibrado
+                - button "Comprimir imagen" [disabled] [ref=e67]
+            - status [ref=e69]
+  - generic [ref=e70]:
+    - navigation "Herramientas recientes y rápidas" [ref=e71]:
+      - generic [ref=e72]:
+        - link "Comprimir imagen" [ref=e73] [cursor=pointer]:
+          - /url: /es/image-tools/compress-image
+          - generic [ref=e76]:
+            - generic [ref=e77]: Comprimir
+            - generic [ref=e78]: Lote rápido
+        - link "Cambiar tamaño de imagen" [ref=e79] [cursor=pointer]:
+          - /url: /es/image-tools/resize-image
+          - generic [ref=e82]:
+            - generic [ref=e83]: Tamaño
+            - generic [ref=e84]: Proporción inteligente
+        - link "Extractor de fotogramas de vídeo" [ref=e85] [cursor=pointer]:
+          - /url: /es/video-tools/video-frame-extractor
+          - generic [ref=e88]:
+            - generic [ref=e89]: Fotogramas
+            - generic [ref=e90]: Extraer fotogramas
+      - button "Lanzador de herramientas" [ref=e92] [cursor=pointer]
+      - generic [ref=e93]:
+        - link "HEIC a JPG" [ref=e94] [cursor=pointer]:
+          - /url: /es/image-tools/heic-to-jpg
+          - generic [ref=e97]:
+            - generic [ref=e98]: HEIC
+            - generic [ref=e99]: Fotos de Apple
+        - link "Redactor de capturas de pantalla" [ref=e100] [cursor=pointer]:
+          - /url: /es/privacy-tools/screenshot-redactor
+          - generic [ref=e103]:
+            - generic [ref=e104]: Redactar
+            - generic [ref=e105]: Privacidad en píxeles
+        - link "Quitar metadatos" [ref=e106] [cursor=pointer]:
+          - /url: /es/privacy-tools/remove-metadata
+          - generic [ref=e109]:
+            - generic [ref=e110]: EXIF
+            - generic [ref=e111]: Limpiar metadatos
+    - generic [ref=e112]:
+      - generic [ref=e113]: Procesado en local
+      - generic [aria-hidden] [ref=e115]: ·
+      - button "⌘ / Ctrl + K para explorar herramientas" [ref=e116] [cursor=pointer]

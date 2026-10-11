@@ -1,4 +1,7 @@
-<script setup lang="ts">useSeoMeta({ title: 'Pricing' })</script>
+<script setup lang="ts">
+const { t } = useI18n()
+usePageSeo({ title: () => t('billing.pricingTitle'), description: () => t('billing.pricingBody') })
+</script>
 <template>
-  <div><h1>Simple, flexible pricing.</h1><p>One-time credit packs. Choose what works for you.</p><BillingPlans />  </div>
+  <div><h1>{{ t('billing.pricingHeading') }}</h1><p>{{ t('billing.pricingBody') }}</p><BillingPlans />  </div>
 </template>

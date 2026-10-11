@@ -6,12 +6,14 @@ import { formatImageBytes, imageCompressionError, readCompressionImageMetadata }
 import type { CompressionImageMetadata } from '~/processing/image-compression/types'
 
 definePageMeta({ layout: 'default' })
-useSeoMeta({
-  title: 'PNG Optimizer | Webify.tools',
-  description: 'Optimize PNG images without losing image quality.',
+const { t } = useI18n()
+const tool = useLocalizedTool('png-optimizer')
+const category = useCategoryCopy('image-tools')
+usePageSeo({
+  title: () => tool.value.seoTitle,
+  description: () => tool.value.seoDescription,
 })
-const config = useRuntimeConfig()
-useHead({ titleTemplate: '%s', link: [{ rel: 'canonical', href: new URL('/en/image-tools/png-optimizer', config.public.siteUrl).href }] })
+const userMessage = useUserMessage()
 
 const file = shallowRef<File | null>(null)
 const metadata = shallowRef<CompressionImageMetadata | null>(null)
@@ -22,6 +24,7 @@ const reading = ref(false)
 const error = ref('')
 const pickerArea = useTemplateRef<HTMLElement>('pickerArea')
 const { result, outputUrl, outputMeta, outputPreviewOpen, outputPreviewItems, processing, outputError, outputNotice, runTransform, cancelTransform, resetOutput, openOutputPreview, downloadImage } = useImageTransformOutput()
+const localizedOutputItems = computed(() => outputPreviewItems.value.map(item => ({ ...item, alt: t('common.processedImage') })))
 let controller: AbortController | undefined
 let generation = 0
 
@@ -29,7 +32,7 @@ const transformStatus = computed<TransformStatus>(() => processing.value ? 'proc
 const previewItems = computed<PreviewImage[]>(() => previewUrl.value && file.value && metadata.value ? [{
   id: previewUrl.value,
   src: previewUrl.value,
-  alt: `Original preview of ${file.value.name}`,
+  alt: t('common.originalPreview', { name: file.value.name }),
   label: file.value.name,
   meta: `PNG · ${metadata.value.width} × ${metadata.value.height} · ${formatImageBytes(file.value.size)}`,
 }] : [])
@@ -123,24 +126,24 @@ onBeforeUnmount(reset)
 
 <template>
   <TransformToolPage
-    title="PNG Optimizer"
-    description="Optimize PNG images without changing image pixels."
-    category-name="Image Tools"
+    :title="tool.name"
+    :description="tool.description"
+    :category-name="category.name"
     category-path="/image-tools"
   >
     <TransformToolLayout
-      input-label="Original"
-      output-label="Optimized"
+      :input-label="t('pages.compress.original')"
+      :output-label="t('pages.png.output')"
       :status="transformStatus"
       :animate-ready="state === 'selected' && !error"
       role="region"
-      aria-label="PNG optimization workspace"
+      :aria-label="t('pages.png.workspace')"
     >
       <template #input>
         <div v-if="!file" ref="pickerArea" class="tool-page-picker">
           <FilePicker
             accept="image/png,.png"
-            primary-text="Drop your PNG here"
+            :primary-text="t('pages.png.drop')"
             :multiple="false"
             :local-only="true"
             :paste="true"
@@ -149,10 +152,10 @@ onBeforeUnmount(reset)
           />
         </div>
         <div v-else class="tool-page-stage" :aria-busy="reading">
-          <button v-if="previewUrl" type="button" class="tool-page-zoom" :aria-label="'Preview original image: ' + file.name" @click="openPreview">
-            <ImageLoader :src="previewUrl" :alt="'Original preview of ' + file.name" fit="contain" />
+          <button v-if="previewUrl" type="button" class="tool-page-zoom" :aria-label="t('common.previewOriginalNamed', { name: file.name })" @click="openPreview">
+            <ImageLoader :src="previewUrl" :alt="t('common.originalPreview', { name: file.name })" fit="contain" />
           </button>
-          <div v-else class="tool-page-placeholder"><p>Reading image…</p></div>
+          <div v-else class="tool-page-placeholder"><p>{{ t('common.readingImage') }}</p></div>
         </div>
       </template>
       <template #input-meta>
@@ -160,58 +163,58 @@ onBeforeUnmount(reset)
           <div class="tool-page-file-row">
             <h3 :title="file.name">{{ file.name }}</h3>
             <button type="button" class="tool-page-button tool-page-button-quiet tool-page-file-action" @click="replaceImage">
-              <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />Replace image
+              <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />{{ t('common.replaceImage') }}
             </button>
           </div>
-          <p v-if="metadata" class="tool-page-file-meta">PNG <span aria-hidden="true">·</span> {{ metadata.width }} × {{ metadata.height }} <span aria-hidden="true">·</span> {{ formatImageBytes(file.size) }}</p>
+          <p v-if="metadata" class="tool-page-file-meta">{{ t('pages.png.format') }} <span aria-hidden="true">·</span> {{ metadata.width }} × {{ metadata.height }} <span aria-hidden="true">·</span> {{ formatImageBytes(file.size) }}</p>
         </template>
-        <p v-else class="tool-page-file-meta">PNG</p>
+        <p v-else class="tool-page-file-meta">{{ t('pages.png.format') }}</p>
       </template>
       <template #output>
         <div class="tool-page-stage" :aria-busy="processing">
-          <button v-if="outputUrl" type="button" class="tool-page-zoom" aria-label="Preview processed image" @click="openOutputPreview">
-            <ImageLoader :src="outputUrl" alt="Processed image" fit="contain" />
+          <button v-if="outputUrl" type="button" class="tool-page-zoom" :aria-label="t('common.previewProcessed')" @click="openOutputPreview">
+            <ImageLoader :src="outputUrl" :alt="t('common.processedImage')" fit="contain" />
           </button>
           <div v-else class="tool-page-placeholder">
             <UIcon name="i-lucide-image" class="tool-page-placeholder-icon" aria-hidden="true" />
-            <p>{{ processing ? 'Processing image…' : 'Optimized PNG will appear here' }}</p>
+            <p>{{ processing ? t('common.processingImage') : t('pages.png.placeholder') }}</p>
           </div>
         </div>
       </template>
       <template #output-meta>
-        <p class="tool-page-file-meta">{{ outputMeta || 'Waiting to optimize' }}</p>
+        <p class="tool-page-file-meta">{{ outputMeta ? userMessage(outputMeta) : t('pages.png.waiting') }}</p>
       </template>
       <template #controls>
-        <form aria-label="PNG optimization settings" @submit.prevent="optimizeImage">
+        <form :aria-label="t('pages.png.settings')" @submit.prevent="optimizeImage">
           <div class="tool-page-control-bar">
             <fieldset :disabled="!metadata || reading || processing" class="tool-page-settings">
-              <legend class="sr-only">Lossless optimization</legend>
+              <legend class="sr-only">{{ t('pages.png.legend') }}</legend>
               <div class="tool-page-note">
-                <strong>Lossless optimization</strong>
-                <p>Pixel-perfect <span aria-hidden="true">·</span> Transparency preserved</p>
-                <p>Static PNG</p>
+                <strong>{{ t('pages.png.title') }}</strong>
+                <p>{{ t('pages.png.pixelPerfect') }}</p>
+                <p>{{ t('pages.png.staticPng') }}</p>
               </div>
             </fieldset>
             <div class="tool-page-actions">
               <button type="submit" class="tool-page-button tool-page-button-primary" :disabled="!metadata || reading || processing">
-                <UIcon name="i-lucide-shrink" aria-hidden="true" />{{ processing ? 'Processing…' : 'Optimize PNG' }}
+                <UIcon name="i-lucide-shrink" aria-hidden="true" />{{ processing ? t('common.processing') : t('pages.png.action') }}
               </button>
-              <button v-if="processing" type="button" class="tool-page-button tool-page-button-quiet" @click="cancelTransform">Cancel</button>
+              <button v-if="processing" type="button" class="tool-page-button tool-page-button-quiet" @click="cancelTransform">{{ t('common.cancel') }}</button>
               <button v-if="result" type="button" class="tool-page-button tool-page-button-quiet" @click="downloadImage">
-                <UIcon name="i-lucide-download" aria-hidden="true" />Download
+                <UIcon name="i-lucide-download" aria-hidden="true" />{{ t('common.download') }}
               </button>
             </div>
           </div>
         </form>
-        <p v-if="outputNotice" class="tool-page-status" role="status" aria-live="polite">{{ outputNotice }}</p>
-        <p v-if="outputError" class="tool-page-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ outputError }}</p>
-        <p v-if="error" class="tool-page-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ error }}</p>
+        <p v-if="outputNotice" class="tool-page-status" role="status" aria-live="polite">{{ userMessage(outputNotice) }}</p>
+        <p v-if="outputError" class="tool-page-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ userMessage(outputError) }}</p>
+        <p v-if="error" class="tool-page-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ userMessage(error) }}</p>
       </template>
     </TransformToolLayout>
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems" />
-    <ImagePreviewer v-model:open="outputPreviewOpen" :items="outputPreviewItems">
+    <ImagePreviewer v-model:open="outputPreviewOpen" :items="localizedOutputItems">
       <template #actions>
-        <button type="button" class="tool-page-button tool-page-button-primary" @click.stop="downloadImage">Download</button>
+        <button type="button" class="tool-page-button tool-page-button-primary" @click.stop="downloadImage">{{ t('common.download') }}</button>
       </template>
     </ImagePreviewer>
   </TransformToolPage>

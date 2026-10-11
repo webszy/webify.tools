@@ -1,0 +1,75 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - link "Inicio de Webify.tools" [ref=e6] [cursor=pointer]:
+          - /url: /es/
+          - generic [ref=e7]: Webify.tools
+        - navigation "Navegación principal" [ref=e8]:
+          - button "Herramientas" [ref=e9] [cursor=pointer]
+          - link "Términos" [ref=e11] [cursor=pointer]:
+            - /url: /es/terms
+          - link "Política de privacidad" [ref=e12] [cursor=pointer]:
+            - /url: /es/privacy
+          - link "Acerca de nosotros" [ref=e13] [cursor=pointer]:
+            - /url: /es/#about
+        - generic [ref=e14]:
+          - 'button "Idioma: Español" [ref=e15] [cursor=pointer]':
+            - generic [ref=e17]: Español
+          - button "Iniciar sesión" [ref=e19] [cursor=pointer]
+    - main [ref=e20]:
+      - generic [ref=e21]:
+        - navigation "Ruta de navegación" [ref=e22]:
+          - link "Inicio" [ref=e23] [cursor=pointer]:
+            - /url: /es/
+          - link "Herramientas de documentos" [ref=e25] [cursor=pointer]:
+            - /url: /es/document-tools
+          - generic [ref=e27]: Dividir PDF
+        - generic [ref=e28]:
+          - heading "Dividir PDF" [level=1] [ref=e29]
+          - paragraph [ref=e30]: Divide un PDF por páginas o por rangos personalizados.
+        - generic [ref=e32]:
+          - button "Elige un archivo de tu dispositivo" [ref=e33] [cursor=pointer]:
+            - generic [ref=e36]: Suelta tu PDF aquí
+            - generic [ref=e37]: o elige de tu dispositivo
+            - generic [ref=e38]: Permanece en tu dispositivo
+          - status [ref=e40]
+  - generic [ref=e41]:
+    - navigation "Herramientas recientes y rápidas" [ref=e42]:
+      - generic [ref=e43]:
+        - link "Comprimir imagen" [ref=e44] [cursor=pointer]:
+          - /url: /es/image-tools/compress-image
+          - generic [ref=e47]:
+            - generic [ref=e48]: Comprimir
+            - generic [ref=e49]: Lote rápido
+        - link "Cambiar tamaño de imagen" [ref=e50] [cursor=pointer]:
+          - /url: /es/image-tools/resize-image
+          - generic [ref=e53]:
+            - generic [ref=e54]: Tamaño
+            - generic [ref=e55]: Proporción inteligente
+        - link "Extractor de fotogramas de vídeo" [ref=e56] [cursor=pointer]:
+          - /url: /es/video-tools/video-frame-extractor
+          - generic [ref=e59]:
+            - generic [ref=e60]: Fotogramas
+            - generic [ref=e61]: Extraer fotogramas
+      - button "Lanzador de herramientas" [ref=e63] [cursor=pointer]
+      - generic [ref=e64]:
+        - link "HEIC a JPG" [ref=e65] [cursor=pointer]:
+          - /url: /es/image-tools/heic-to-jpg
+          - generic [ref=e68]:
+            - generic [ref=e69]: HEIC
+            - generic [ref=e70]: Fotos de Apple
+        - link "Redactor de capturas de pantalla" [ref=e71] [cursor=pointer]:
+          - /url: /es/privacy-tools/screenshot-redactor
+          - generic [ref=e74]:
+            - generic [ref=e75]: Redactar
+            - generic [ref=e76]: Privacidad en píxeles
+        - link "Quitar metadatos" [ref=e77] [cursor=pointer]:
+          - /url: /es/privacy-tools/remove-metadata
+          - generic [ref=e80]:
+            - generic [ref=e81]: EXIF
+            - generic [ref=e82]: Limpiar metadatos
+    - generic [ref=e83]:
+      - generic [ref=e84]: Procesado en local
+      - generic [aria-hidden] [ref=e86]: ·
+      - button "⌘ / Ctrl + K para explorar herramientas" [ref=e87] [cursor=pointer]

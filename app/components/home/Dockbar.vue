@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import dockCenterIcon from '~/assets/images/dock-center.webp'
-import { toolCategories } from '~/data/tool-categories'
-import { tools, type Tool } from '~/data/tools'
+import type { LocalizedTool } from '~/composables/useLocalizedTools'
+import { NuxtLink } from '#components'
 
-const props = withDefaults(defineProps<{ items?: Tool[] }>(), { items: () => tools })
-const { localePath } = useLocaleRoute()
+const props = defineProps<{ items?: LocalizedTool[] }>()
+const { t, tp, localePath } = useI18n()
+const { localizedTools } = useLocalizedTools()
+const { localizedCategories } = useLocalizedCategories()
 const { recentToolUrls } = useRecentTools()
+const source = computed(() => props.items ?? localizedTools.value)
 const isOpen = ref(false)
 const mode = ref<'browse' | 'search'>('browse')
 const reducedMotion = ref(false)
@@ -15,40 +18,46 @@ const searchInput = useTemplateRef<HTMLInputElement>('searchInput')
 const toolGrid = useTemplateRef<HTMLElement>('toolGrid')
 const dockSurface = useTemplateRef<HTMLElement>('dockSurface')
 const launcherButton = computed(() => dockSurface.value?.querySelector<HTMLButtonElement>('.dockbar-toggle') ?? null)
-const panelTitle = computed(() => mode.value === 'search' ? 'Command search' : 'Tool launcher')
+const panelTitle = computed(() => mode.value === 'search' ? t('dock.command') : t('dock.launcher'))
 let previousFocus: HTMLElement | null = null
 let motionPreference: MediaQueryList | undefined
 let hoverPreference: MediaQueryList | undefined
 let pointerX: number | null = null
 let magnificationFrame = 0
 let dockItems: { element: HTMLElement, center: number, spacing: number }[] = []
-const categories = [{ slug: 'all', name: 'All' }, ...toolCategories.map(item => ({
-  slug: item.slug,
-  name: item.name.replace(' Tools', ''),
-}))]
+const categories = computed(() => [
+  { slug: 'all', name: t('home.all') },
+  ...localizedCategories.value.map(item => ({ slug: item.slug, name: item.short })),
+])
 const filteredTools = computed(() => {
   const search = query.value.trim().toLowerCase()
-  return props.items.filter(tool => {
+  return source.value.filter(tool => {
     const matchesCategory = category.value === 'all'
       || (category.value === 'popular-tools' ? tool.section === 'popular' : tool.category === category.value)
-    return matchesCategory && `${tool.name} ${tool.description ?? ''} ${tool.keywords ?? ''} ${tool.detail ?? ''} ${tool.category}`.toLowerCase().includes(search)
+    return matchesCategory && (!search || tool.searchText.includes(search))
   })
 })
-const defaultShortcuts = [
-  { url: '/image-tools/compress-image', label: 'Compress', hint: 'Fast batch' },
-  { url: '/image-tools/resize-image', label: 'Resize', hint: 'Smart ratio' },
-  { url: '/video-tools/video-frame-extractor', label: 'Frames', hint: 'Extract stills' },
-  { url: '/image-tools/heic-to-jpg', label: 'HEIC', hint: 'Apple photos' },
-  { url: '/privacy-tools/screenshot-redactor', label: 'Redactor', hint: 'Pixel privacy' },
-  { url: '/privacy-tools/remove-metadata', label: 'EXIF', hint: 'Scrub metadata' },
-]
+const shortcutKeys = {
+  '/image-tools/compress-image': 'compress',
+  '/image-tools/resize-image': 'resize',
+  '/video-tools/video-frame-extractor': 'frames',
+  '/image-tools/heic-to-jpg': 'heic',
+  '/privacy-tools/screenshot-redactor': 'redactor',
+  '/privacy-tools/remove-metadata': 'exif',
+} as const
 const shortcuts = computed(() => [...new Set([
   ...recentToolUrls.value,
-  ...defaultShortcuts.map(item => item.url),
-])].flatMap(url => {
-  const tool = props.items.find(item => item.url === url)
-  const shortcut = defaultShortcuts.find(item => item.url === url)
-  return tool ? [{ url, label: shortcut?.label ?? tool.name, hint: shortcut?.hint ?? tool.detail, tool }] : []
+  ...Object.keys(shortcutKeys),
+])].flatMap((url) => {
+  const tool = source.value.find(item => item.url === url)
+  if (!tool) return []
+  const key = shortcutKeys[url as keyof typeof shortcutKeys]
+  return [{
+    url,
+    label: key ? t(`dock.shortcuts.${key}.label`) : tool.name,
+    hint: key ? t(`dock.shortcuts.${key}.hint`) : tool.detail,
+    tool,
+  }]
 }).slice(0, 6).map((item, index) => ({ ...item, side: index < 3 ? 'left' : 'right', wideOnly: index === 2 || index === 3 })))
 
 function clearFilters() {
@@ -92,7 +101,7 @@ function openCommandSearch() {
 
 function navigateTools(event: KeyboardEvent) {
   if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return
-  const links = Array.from(toolGrid.value?.querySelectorAll<HTMLAnchorElement>('a') ?? [])
+  const links = Array.from(toolGrid.value?.querySelectorAll<HTMLAnchorElement>('a.dockbar-tool[href]') ?? [])
   if (!links.length) return
   const current = links.indexOf(event.target as HTMLAnchorElement)
   const fromSearch = event.target === searchInput.value
@@ -209,13 +218,16 @@ onBeforeUnmount(() => {
       <div v-if="isOpen" class="webify-overlay-backdrop" :class="{ 'webify-overlay-command': mode === 'search' }" aria-hidden="true" />
     </Transition>
     <div class="dockbar">
-      <nav ref="dockSurface" class="dockbar-surface" aria-label="Recent and quick tools" @pointerenter="movePointer" @pointermove="movePointer" @pointerleave="resetMagnification" @pointercancel="resetMagnification">
+      <nav ref="dockSurface" class="dockbar-surface" :aria-label="t('dock.recent')" @pointerenter="movePointer" @pointermove="movePointer" @pointerleave="resetMagnification" @pointercancel="resetMagnification">
         <div class="dockbar-flank">
-          <NuxtLink
+          <component
+            :is="shortcut.tool.status === 'coming' ? 'button' : NuxtLink"
             v-for="shortcut in shortcuts.filter(item => item.side === 'left')"
             :key="shortcut.url"
-            :to="localePath(shortcut.url)"
-            :aria-label="shortcut.tool.name"
+            :to="shortcut.tool.status === 'ready' ? localePath(shortcut.url) : undefined"
+            :type="shortcut.tool.status === 'coming' ? 'button' : undefined"
+            :disabled="shortcut.tool.status === 'coming' || undefined"
+            :aria-label="shortcut.tool.status === 'coming' ? t('dock.comingNamed', { name: shortcut.tool.name }) : shortcut.tool.name"
             class="dockbar-shortcut"
             :class="{ 'dockbar-wide-only': shortcut.wideOnly }"
             data-dock-item
@@ -223,8 +235,8 @@ onBeforeUnmount(() => {
             <span class="dockbar-icon" :data-category="shortcut.tool.category">
               <UIcon :name="shortcut.tool.icon || 'i-lucide-wrench'" class="size-4" aria-hidden="true" />
             </span>
-            <span class="dockbar-shortcut-copy"><span>{{ shortcut.label }}</span><small>{{ shortcut.hint }}</small></span>
-          </NuxtLink>
+            <span class="dockbar-shortcut-copy"><span>{{ shortcut.label }}</span><small>{{ shortcut.tool.status === 'coming' ? t('common.soon') : shortcut.hint }}</small></span>
+          </component>
         </div>
 
         <div class="dockbar-center" :data-open="isOpen">
@@ -235,7 +247,7 @@ onBeforeUnmount(() => {
             :ui="{ content: `dockbar-launcher ${mode === 'search' ? 'dockbar-command' : 'dockbar-browse'} bg-transparent rounded-3xl ring-0 shadow-none` }"
             @update:open="updatePopoverOpen"
           >
-            <button type="button" class="dockbar-toggle" aria-label="Tool launcher" aria-describedby="dockbar-tooltip" aria-keyshortcuts="Meta+K Control+K" data-dock-item>
+            <button type="button" class="dockbar-toggle" :aria-label="t('dock.launcher')" aria-describedby="dockbar-tooltip" aria-keyshortcuts="Meta+K Control+K" data-dock-item>
               <img :src="dockCenterIcon" class="dockbar-center-image" alt="" width="192" height="192" draggable="false">
               <span v-if="isOpen" class="dockbar-active-dot" aria-hidden="true" />
             </button>
@@ -246,62 +258,75 @@ onBeforeUnmount(() => {
                 <div class="dockbar-launcher-header">
                   <div class="dockbar-search">
                     <UIcon name="i-lucide-search" class="dockbar-search-icon size-5" aria-hidden="true" />
-                    <input ref="searchInput" v-model="query" type="search" aria-label="Search tools" placeholder="Search tools..." autocomplete="off" spellcheck="false">
+                    <input ref="searchInput" v-model="query" type="search" :aria-label="t('dock.searchLabel')" :placeholder="t('dock.searchPlaceholder')" autocomplete="off" spellcheck="false">
                     <div class="dockbar-search-actions">
-                      <button v-if="query" type="button" class="dockbar-clear" aria-label="Clear search" @click="query = ''; searchInput?.focus()">
+                      <button v-if="query" type="button" class="dockbar-clear" :aria-label="t('dock.clearSearch')" @click="query = ''; searchInput?.focus()">
                         <UIcon name="i-lucide-x" class="size-4" aria-hidden="true" />
                       </button>
-                      <kbd v-else class="dockbar-search-shortcut">⌘ / Ctrl K</kbd>
-                      <button type="button" class="dockbar-clear" :aria-label="`Close ${panelTitle.toLowerCase()}`" @click="isOpen = false">
+                      <kbd v-else class="dockbar-search-shortcut">{{ t('dock.shortcutKey') }}</kbd>
+                      <button type="button" class="dockbar-clear" :aria-label="t('dock.closePanel', { panel: panelTitle })" @click="isOpen = false">
                         <UIcon :name="mode === 'search' ? 'i-lucide-x' : 'i-lucide-chevron-down'" class="size-4" aria-hidden="true" />
                       </button>
                     </div>
                   </div>
                   <div class="dockbar-filter-row">
-                    <div class="dockbar-filters" role="group" aria-label="Tool categories">
+                    <div class="dockbar-filters" role="group" :aria-label="t('dock.categories')">
                       <button v-for="item in categories" :key="item.slug" type="button" :aria-pressed="category === item.slug" :class="{ 'is-active': category === item.slug }" @click="category = item.slug">
                         <span v-if="category === item.slug" class="dockbar-filter-dot" aria-hidden="true" />
                         {{ item.name }}
                       </button>
                     </div>
-                    <span class="dockbar-count" role="status" aria-live="polite">{{ filteredTools.length }} tools</span>
+                    <span class="dockbar-count" role="status" aria-live="polite">{{ tp('common.toolCount', filteredTools.length) }}</span>
                   </div>
                 </div>
 
                 <div ref="toolGrid" class="dockbar-tool-grid">
-                  <NuxtLink v-for="tool in filteredTools" :key="tool.url" :to="localePath(tool.url)" class="dockbar-tool" :title="tool.description" @click="isOpen = false">
+                  <component
+                    :is="tool.status === 'coming' ? 'button' : NuxtLink"
+                    v-for="tool in filteredTools"
+                    :key="tool.url"
+                    :to="tool.status === 'ready' ? localePath(tool.url) : undefined"
+                    :type="tool.status === 'coming' ? 'button' : undefined"
+                    :disabled="tool.status === 'coming' || undefined"
+                    class="dockbar-tool"
+                    :title="tool.description"
+                    @click="tool.status === 'ready' && (isOpen = false)"
+                  >
                     <span class="dockbar-icon dockbar-tool-icon" :data-category="tool.category">
                       <UIcon :name="tool.icon || 'i-lucide-wrench'" class="size-5" aria-hidden="true" />
                     </span>
                     <span class="dockbar-tool-name">{{ tool.name }}</span>
-                    <span class="dockbar-tool-detail">{{ tool.detail }}</span>
-                  </NuxtLink>
+                    <span class="dockbar-tool-detail">{{ tool.status === 'coming' ? t('common.soon') : tool.detail }}</span>
+                  </component>
                   <div v-if="!filteredTools.length" class="dockbar-empty">
                     <UIcon name="i-lucide-search-x" class="size-8" aria-hidden="true" />
-                    <p>No matching tools</p>
-                    <span>Try another search or category.</span>
-                    <button type="button" @click="clearFilters">Clear filters</button>
+                    <p>{{ t('dock.emptyTitle') }}</p>
+                    <span>{{ t('dock.emptyBody') }}</span>
+                    <button type="button" @click="clearFilters">{{ t('common.clearFilters') }}</button>
                   </div>
                 </div>
 
                 <div class="dockbar-launcher-footer">
-                  <span><kbd>↑↓</kbd> Navigate</span>
-                  <span><kbd>↵</kbd> Open</span>
-                  <button type="button" @click="isOpen = false"><kbd>Esc</kbd> Close</button>
+                  <span><kbd>↑↓</kbd> {{ t('dock.navigate') }}</span>
+                  <span><kbd>↵</kbd> {{ t('dock.open') }}</span>
+                  <button type="button" @click="isOpen = false"><kbd>Esc</kbd> {{ t('dock.close') }}</button>
                 </div>
               </div>
               <span class="dockbar-bridge" aria-hidden="true" />
             </template>
           </UPopover>
-          <span id="dockbar-tooltip" role="tooltip" class="dockbar-tooltip">Explore tools · ⌘K</span>
+          <span id="dockbar-tooltip" role="tooltip" class="dockbar-tooltip">{{ t('dock.explore') }}</span>
         </div>
 
         <div class="dockbar-flank dockbar-flank-right">
-          <NuxtLink
+          <component
+            :is="shortcut.tool.status === 'coming' ? 'button' : NuxtLink"
             v-for="shortcut in shortcuts.filter(item => item.side === 'right')"
             :key="shortcut.url"
-            :to="localePath(shortcut.url)"
-            :aria-label="shortcut.tool.name"
+            :to="shortcut.tool.status === 'ready' ? localePath(shortcut.url) : undefined"
+            :type="shortcut.tool.status === 'coming' ? 'button' : undefined"
+            :disabled="shortcut.tool.status === 'coming' || undefined"
+            :aria-label="shortcut.tool.status === 'coming' ? t('dock.comingNamed', { name: shortcut.tool.name }) : shortcut.tool.name"
             class="dockbar-shortcut"
             :class="{ 'dockbar-wide-only': shortcut.wideOnly }"
             data-dock-item
@@ -309,14 +334,14 @@ onBeforeUnmount(() => {
             <span class="dockbar-icon" :data-category="shortcut.tool.category">
               <UIcon :name="shortcut.tool.icon || 'i-lucide-wrench'" class="size-4" aria-hidden="true" />
             </span>
-            <span class="dockbar-shortcut-copy"><span>{{ shortcut.label }}</span><small>{{ shortcut.hint }}</small></span>
-          </NuxtLink>
+            <span class="dockbar-shortcut-copy"><span>{{ shortcut.label }}</span><small>{{ shortcut.tool.status === 'coming' ? t('common.soon') : shortcut.hint }}</small></span>
+          </component>
         </div>
       </nav>
       <div class="dockbar-hint">
-        <span class="dockbar-privacy"><span class="dockbar-status-dot" />Local processing</span>
+        <span class="dockbar-privacy"><span class="dockbar-status-dot" />{{ t('home.localProcessing') }}</span>
         <span aria-hidden="true">·</span>
-        <button type="button" @click="openCommandSearch">⌘ / Ctrl + K to explore tools</button>
+        <button type="button" @click="openCommandSearch">{{ t('dock.exploreHint') }}</button>
       </div>
     </div>
   </Teleport>
@@ -379,11 +404,12 @@ onBeforeUnmount(() => {
 .dockbar-flank { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
 .dockbar-flank-right { justify-content: space-between; }
 .dockbar-shortcut { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 6px; border-radius: 12px; transform: scale(var(--dock-scale, 1)); transform-origin: center bottom; transition: transform 180ms cubic-bezier(.2, .8, .2, 1), background .2s; }
-.dockbar-shortcut:hover { background: rgb(255 255 255 / 40%); }
+.dockbar-shortcut:not(:disabled):hover { background: rgb(255 255 255 / 40%); }
 .dockbar-shortcut-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; max-width: 110px; white-space: nowrap; font-size: 13px; font-weight: 500; line-height: 16px; }
 .dockbar-shortcut-copy > * { overflow: hidden; text-overflow: ellipsis; }
 .dockbar-shortcut-copy small { font-size: 10px; font-weight: 400; line-height: 12px; color: var(--color-secondary); }
 .dockbar-icon { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 12px; border: 1px solid rgb(255 255 255 / 65%); background: linear-gradient(145deg, rgb(255 255 255 / 50%), transparent 70%), rgb(219 234 254 / 45%); color: #2563eb; box-shadow: inset 0 1px 1px rgb(255 255 255 / 80%), 0 2px 5px rgb(15 23 42 / 5%); }
+.dockbar-icon[data-category="document-tools"] { background-color: rgb(224 231 255 / 50%); color: #4338ca; }
 .dockbar-icon[data-category="video-tools"] { background-color: rgb(237 233 254 / 45%); color: #7c3aed; }
 .dockbar-icon[data-category="privacy-tools"] { background-color: rgb(209 250 229 / 45%); color: #059669; }
 .dockbar-icon[data-category="metadata-tools"] { background-color: rgb(226 232 240 / 50%); color: #475569; }
@@ -462,8 +488,9 @@ onBeforeUnmount(() => {
 .dockbar-count { flex-shrink: 0; margin-left: auto; color: var(--color-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
 .dockbar-tool-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; min-height: 0; max-height: 300px; padding: 4px 20px 20px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .dockbar-tool { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; padding: 12px 8px; border-radius: 16px; text-align: center; background: rgb(239 244 255 / 20%); transition: transform .2s, background .2s, box-shadow .2s; }
-.dockbar-tool:hover, .dockbar-tool:focus-visible { background: rgb(255 255 255 / 55%); box-shadow: 0 3px 12px rgb(15 23 42 / 4%); transform: translateY(-2px); }
+.dockbar-tool:not(:disabled):hover, .dockbar-tool:focus-visible { background: rgb(255 255 255 / 55%); box-shadow: 0 3px 12px rgb(15 23 42 / 4%); transform: translateY(-2px); }
 .dockbar-tool:focus-visible { outline-offset: -2px; }
+.dockbar-tool:disabled, .dockbar-shortcut:disabled { cursor: not-allowed; filter: grayscale(1); opacity: .5; transform: none; }
 .dockbar-tool-icon { width: 44px; height: 44px; margin-bottom: 4px; }
 .dockbar-tool-name { font-size: 13px; line-height: 18px; font-weight: 500; overflow-wrap: anywhere; }
 .dockbar-tool-detail { font-size: 10px; line-height: 14px; color: var(--color-secondary); opacity: .72; }

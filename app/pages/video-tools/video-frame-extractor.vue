@@ -10,13 +10,14 @@ import { createZipArchive } from '~/utils/zip'
 
 // All browser resources are created in user actions, never during SSR.
 definePageMeta({ layout: 'default' })
-useSeoMeta({
-  title: 'Video Frame Extractor | Webify.tools',
-  description: 'Extract still frames from videos directly in your browser. Fast, private, and processed locally.',
+const { t, tp, localePath } = useI18n()
+const tool = useLocalizedTool('video-frame-extractor')
+const category = useCategoryCopy('video-tools')
+usePageSeo({
+  title: () => tool.value.seoTitle,
+  description: () => tool.value.seoDescription,
 })
-const config = useRuntimeConfig()
-useHead({ titleTemplate: '%s', link: [{ rel: 'canonical', href: new URL('/en/video-tools/video-frame-extractor', config.public.siteUrl).href }] })
-const { localePath } = useLocaleRoute()
+const userMessage = useUserMessage()
 
 const file = shallowRef<File | null>(null)
 const metadata = shallowRef<VideoMetadata | null>(null)
@@ -26,7 +27,7 @@ const previewIndex = ref(0)
 const previewItems = computed<PreviewImage[]>(() => frames.value.map((frame, index) => ({
   id: frame.index,
   src: frame.url,
-  alt: `Frame ${frame.index + 1} at ${formatTimestamp(frame.timestamp)}`,
+  alt: t('pages.frames.alt', { index: frame.index + 1, time: formatTimestamp(frame.timestamp) }),
   label: formatTimestamp(frame.timestamp),
   meta: `${index + 1} / ${frames.value.length}`,
 })))
@@ -208,22 +209,24 @@ onBeforeUnmount(reset)
 
 <template>
   <div class="frame-tool">
-    <nav aria-label="Breadcrumb" class="frame-breadcrumb">
-      <NuxtLink :to="localePath('/video-tools')">Video Tools</NuxtLink>
+    <nav :aria-label="t('common.breadcrumb')" class="frame-breadcrumb">
+      <NuxtLink :to="localePath('/')">{{ t('common.home') }}</NuxtLink>
       <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
-      <span aria-current="page">Video Frame Extractor</span>
+      <NuxtLink :to="localePath('/video-tools')">{{ category.name }}</NuxtLink>
+      <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
+      <span aria-current="page">{{ tool.name }}</span>
     </nav>
     <header class="frame-heading">
-      <h1>Video Frame Extractor</h1>
-      <p>Extract still frames from a video directly in your browser.</p>
+      <h1>{{ tool.name }}</h1>
+      <p>{{ tool.description }}</p>
     </header>
 
     <div v-if="!file" ref="pickerArea" class="frame-entrance">
-      <FilePicker accept="video/*" primary-text="Drop your video here" :multiple="false" :local-only="true" @select="selectVideo" />
-      <p class="frame-hint">Choose a video supported by your browser. Save up to 100 frames as full-resolution JPEGs.</p>
+      <FilePicker accept="video/*" :primary-text="t('pages.frames.drop')" :multiple="false" :local-only="true" @select="selectVideo" />
+      <p class="frame-hint">{{ t('pages.frames.hint') }}</p>
     </div>
 
-    <section v-else class="frame-workspace" aria-label="Video workspace">
+    <section v-else class="frame-workspace" :aria-label="t('pages.frames.workspace')">
       <div class="frame-media">
         <div class="frame-stage">
           <VideoSourcePreview :file="file" />
@@ -232,88 +235,88 @@ onBeforeUnmount(reset)
           <div class="frame-source-copy">
             <h2 :title="file.name">{{ file.name }}</h2>
             <p v-if="metadata">{{ formatTimestamp(metadata.duration) }} <span aria-hidden="true">·</span> {{ metadata.videoWidth }} × {{ metadata.videoHeight }} <span aria-hidden="true">·</span> {{ fileSize }}</p>
-            <p v-else role="status">Reading video…</p>
+            <p v-else role="status">{{ t('common.readingVideo') }}</p>
           </div>
           <button type="button" class="frame-button frame-button-quiet" @click="replaceVideo">
-            <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />Replace video
+            <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />{{ t('common.replaceVideo') }}
           </button>
         </div>
       </div>
 
       <aside class="frame-inspector" aria-labelledby="frame-extraction-heading">
-        <h2 id="frame-extraction-heading">Extraction</h2>
+        <h2 id="frame-extraction-heading">{{ t('pages.frames.extraction') }}</h2>
         <form v-if="metadata" class="frame-controls" @submit.prevent="extract">
           <fieldset :disabled="processing">
-            <legend class="sr-only">Extraction mode</legend>
+            <legend class="sr-only">{{ t('pages.frames.mode') }}</legend>
             <div class="frame-segmented">
               <label :class="{ selected: mode === 'interval' }">
                 <input v-model="mode" class="sr-only" type="radio" name="extraction-mode" value="interval">
-                Interval
+                {{ t('pages.frames.interval') }}
               </label>
               <label :class="{ selected: mode === 'count' }">
                 <input v-model="mode" class="sr-only" type="radio" name="extraction-mode" value="count">
-                Frame count
+                {{ t('pages.frames.frameCount') }}
               </label>
             </div>
             <div class="frame-setting">
               <template v-if="mode === 'interval'">
-                <label for="frame-interval">Every</label>
-                <div class="frame-number"><input id="frame-interval" v-model.number="intervalSeconds" type="number" inputmode="decimal" min="0.1" step="0.1" required :aria-invalid="!!plan.error" :aria-describedby="plan.error ? 'frame-validation' : 'frame-plan'"><span>seconds</span></div>
+                <label for="frame-interval">{{ t('pages.frames.every') }}</label>
+                <div class="frame-number"><input id="frame-interval" v-model.number="intervalSeconds" type="number" inputmode="decimal" min="0.1" step="0.1" required :aria-invalid="!!plan.error" :aria-describedby="plan.error ? 'frame-validation' : 'frame-plan'"><span>{{ t('pages.frames.seconds') }}</span></div>
               </template>
               <template v-else>
-                <label for="frame-count">Frames</label>
+                <label for="frame-count">{{ t('pages.frames.frames') }}</label>
                 <div class="frame-number"><input id="frame-count" v-model.number="frameCount" type="number" min="1" max="100" step="1" required :aria-invalid="!!plan.error" :aria-describedby="plan.error ? 'frame-validation' : 'frame-plan'"></div>
               </template>
             </div>
-            <p v-if="plan.error" id="frame-validation" class="frame-error" role="alert">{{ plan.error }}</p>
+            <p v-if="plan.error" id="frame-validation" class="frame-error" role="alert">{{ userMessage(plan.error) }}</p>
             <p v-else id="frame-plan" class="frame-plan">
-              <span>{{ plan.timestamps.length }} {{ plan.timestamps.length === 1 ? 'frame' : 'frames' }}</span>
-              <span>JPEG · Original resolution</span>
+              <span>{{ tp('common.frameCount', plan.timestamps.length) }}</span>
+              <span>{{ t('pages.frames.jpegOriginal') }}</span>
             </p>
           </fieldset>
           <div class="frame-actions">
             <button type="submit" class="frame-button frame-button-primary" :disabled="processing || !!plan.error">
               <UIcon name="i-lucide-images" aria-hidden="true" />
-              {{ processing ? 'Extracting frames…' : 'Extract frames' }}
+              {{ processing ? t('pages.frames.extracting') : t('pages.frames.extract') }}
             </button>
             <div v-if="processing" class="frame-progress">
-              <p role="status" aria-live="polite">{{ progress.message || `Extracting frame ${completed} of ${plan.timestamps.length}` }}</p>
-              <progress :value="progress.value" max="1" :aria-label="progress.message || 'Extracting frames'" />
-              <button type="button" class="frame-button frame-button-quiet" @click="cancel">Cancel</button>
+              <p role="status" aria-live="polite">{{ progress.message ? userMessage(progress.message) : t('errors.extractingFrame', { current: completed, total: plan.timestamps.length }) }}</p>
+              <progress :value="progress.value" max="1" :aria-label="progress.message ? userMessage(progress.message) : t('pages.frames.extractingProgress')" />
+              <button type="button" class="frame-button frame-button-quiet" @click="cancel">{{ t('common.cancel') }}</button>
             </div>
-            <span class="frame-local"><UIcon name="i-lucide-shield-check" aria-hidden="true" />Processed locally</span>
+            <span class="frame-local"><UIcon name="i-lucide-shield-check" aria-hidden="true" />{{ t('common.processedLocally') }}</span>
           </div>
         </form>
-        <p v-else class="frame-inspector-status" role="status">Reading video…</p>
+        <p v-else class="frame-inspector-status" role="status">{{ t('common.readingVideo') }}</p>
       </aside>
     </section>
 
-    <p v-if="error" class="frame-error frame-notice" role="alert">{{ error }}</p>
-    <p v-if="state === 'cancelled'" class="frame-notice" role="status">Extraction cancelled. You can change the settings and try again.</p>
+    <p v-if="error" class="frame-error frame-notice" role="alert">{{ userMessage(error) }}</p>
+    <p v-if="state === 'cancelled'" class="frame-notice" role="status">{{ t('pages.frames.cancelled') }}</p>
 
     <section v-if="frames.length" class="frame-results" aria-labelledby="frame-results-heading">
       <div class="frame-results-heading">
         <div class="frame-results-title">
-          <h2 id="frame-results-heading">Extracted frames</h2>
-          <span>{{ frames.length }} {{ frames.length === 1 ? 'frame' : 'frames' }}</span>
+          <h2 id="frame-results-heading">{{ t('pages.frames.results') }}</h2>
+          <span>{{ tp('common.frameCount', frames.length) }}</span>
         </div>
         <div class="frame-results-actions">
-          <button type="button" class="frame-button frame-button-quiet" aria-label="Clear results" @click="clearFrames">Clear</button>
+          <button type="button" class="frame-button frame-button-quiet" :aria-label="t('pages.frames.clear')" @click="clearFrames">{{ t('common.clear') }}</button>
           <button type="button" class="frame-button frame-button-secondary" :disabled="downloading" :aria-busy="downloading" @click="downloadAll">
-            <UIcon name="i-lucide-download" aria-hidden="true" />{{ downloading ? 'Preparing ZIP…' : 'Download all' }}
+            <UIcon name="i-lucide-download" aria-hidden="true" />{{ downloading ? t('pages.frames.preparingZip') : t('pages.frames.downloadAll') }}
           </button>
         </div>
       </div>
-      <p v-if="downloadError" class="frame-error frame-download-error" role="alert">{{ downloadError }}</p>
-      <p class="sr-only" role="status">{{ frames.length }} frames ready to download.</p>
+      <p v-if="downloadError" class="frame-error frame-download-error" role="alert">{{ userMessage(downloadError) }}</p>
+      <p class="sr-only" role="status">{{ t('pages.frames.ready', { count: frames.length }) }}</p>
       <div class="frame-grid">
         <article v-for="(frame, index) in frames" :key="frame.url" class="frame-card">
-          <button type="button" class="frame-preview" :aria-label="`Preview frame ${frame.index + 1} at ${formatTimestamp(frame.timestamp)}`" @click="openPreview(index, $event)">
-            <ImageLoader :src="frame.url" :alt="`Frame ${frame.index + 1} at ${formatTimestamp(frame.timestamp)}`" aspect-ratio="16 / 9" fit="contain" loading="lazy" />
+          <button type="button" class="frame-preview" :aria-label="t('pages.frames.preview', { index: frame.index + 1, time: formatTimestamp(frame.timestamp) })" @click="openPreview(index, $event)">
+            <ImageLoader :src="frame.url" :alt="t('pages.frames.alt', { index: frame.index + 1, time: formatTimestamp(frame.timestamp) })" aspect-ratio="16 / 9" fit="contain" loading="lazy" />
           </button>
           <div class="frame-card-actions">
             <time class="frame-timestamp">{{ formatTimestamp(frame.timestamp) }}</time>
-            <a :href="frame.url" :download="frameFilename(frame.index, frame.timestamp)" class="frame-download" :aria-label="`Download frame at ${formatTimestamp(frame.timestamp)}`" :title="`Download frame at ${formatTimestamp(frame.timestamp)}`" @click.stop>
+            <a :href="frame.url" :download="frameFilename(frame.index, frame.timestamp)" class="frame-download" :aria-label="t('pages.frames.download', { time: formatTimestamp(frame.timestamp) })" :title="t('pages.frames.download', { time: formatTimestamp(frame.timestamp) })" @click.stop>
               <UIcon name="i-lucide-download" aria-hidden="true" />
             </a>
           </div>
@@ -323,7 +326,7 @@ onBeforeUnmount(reset)
 
     <ImagePreviewer v-model:open="previewOpen" v-model:index="previewIndex" :items="previewItems">
       <template #actions>
-        <a v-if="previewFrame" :href="previewFrame.url" :download="frameFilename(previewFrame.index, previewFrame.timestamp)" :aria-label="`Download frame at ${formatTimestamp(previewFrame.timestamp)}`" :title="`Download frame at ${formatTimestamp(previewFrame.timestamp)}`" @click.stop>
+        <a v-if="previewFrame" :href="previewFrame.url" :download="frameFilename(previewFrame.index, previewFrame.timestamp)" :aria-label="t('pages.frames.download', { time: formatTimestamp(previewFrame.timestamp) })" :title="t('pages.frames.download', { time: formatTimestamp(previewFrame.timestamp) })" @click.stop>
           <UIcon name="i-lucide-download" aria-hidden="true" />
         </a>
       </template>
@@ -362,7 +365,7 @@ onBeforeUnmount(reset)
 .frame-tool .frame-inspector > h2 { margin: 0 0 22px; font-size: 17px; line-height: 24px; font-weight: 600; letter-spacing: -.015em; }
 .frame-controls fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .frame-segmented { display: flex; gap: 3px; padding: 4px; border: 1px solid rgb(15 23 42 / 3%); border-radius: 12px; background: color-mix(in srgb, var(--color-background) 65%, #e8eaf0); }
-.frame-segmented label { position: relative; display: grid; place-items: center; flex: 1; min-width: 0; min-height: 36px; padding: 6px 8px; border-radius: 8px; text-align: center; font-size: 12px; font-weight: 500; color: var(--color-secondary); cursor: pointer; transition: color 180ms ease, background-color 180ms ease, box-shadow 180ms ease; }
+.frame-segmented label { position: relative; display: grid; place-items: center; flex: 1; min-width: 0; min-height: 36px; padding: 6px 8px; border-radius: 8px; text-align: center; font-size: 12px; font-weight: 500; color: var(--color-secondary); white-space: normal; overflow-wrap: anywhere; cursor: pointer; transition: color 180ms ease, background-color 180ms ease, box-shadow 180ms ease; }
 .frame-segmented label.selected { background: white; color: var(--color-primary); box-shadow: 0 1px 4px rgb(15 23 42 / 8%); }
 .frame-segmented label:has(input:focus-visible) { outline: 2px solid var(--color-primary-container); outline-offset: 2px; }
 .frame-controls fieldset:disabled label { cursor: default; }

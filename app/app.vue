@@ -1,7 +1,8 @@
 <script setup lang="ts">
-const config = useRuntimeConfig()
-useHead({ titleTemplate: title => title ? `${title} · ${config.public.siteName}` : config.public.siteName })
-useSeoMeta({ description: () => config.public.siteDescription })
+const { messages } = useI18n()
+provide('webify-copy', computed(() => messages.value.components))
+useLocaleHead()
+useHead({ titleTemplate: title => title || 'Webify.tools' })
 </script>
 <template>
   <UApp><NuxtRouteAnnouncer /><AuthLoginModal /><NuxtLayout><NuxtPage /></NuxtLayout></UApp>

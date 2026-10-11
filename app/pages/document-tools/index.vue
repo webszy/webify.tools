@@ -3,5 +3,5 @@ definePageMeta({ layout: 'default' })
 </script>
 
 <template>
-  <ToolsCategoryPage category="pdf-tools" />
+  <ToolsCategoryPage category="document-tools" />
 </template>

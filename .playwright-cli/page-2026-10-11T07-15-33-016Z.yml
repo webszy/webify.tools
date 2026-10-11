@@ -1,0 +1,353 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - link "Webify.tools 首页" [ref=e6] [cursor=pointer]:
+          - /url: /zh-cn/
+          - generic [ref=e7]: Webify.tools
+        - navigation "主导航" [ref=e8]:
+          - button "工具" [ref=e9] [cursor=pointer]
+          - link "条款" [ref=e11] [cursor=pointer]:
+            - /url: /zh-cn/terms
+          - link "隐私政策" [ref=e12] [cursor=pointer]:
+            - /url: /zh-cn/privacy
+          - link "关于我们" [ref=e13] [cursor=pointer]:
+            - /url: /zh-cn/#about
+        - generic [ref=e14]:
+          - button "语言：简体中文" [ref=e15] [cursor=pointer]:
+            - generic [ref=e17]: 简体中文
+          - button "登录" [ref=e19] [cursor=pointer]
+    - main [ref=e20]:
+      - generic [ref=e21]:
+        - generic [ref=e23]:
+          - generic [ref=e24]: 在本地处理 · 文件不会离开你的设备
+          - heading "实用工具，就用 Webify。" [level=1] [ref=e27]:
+            - text: 实用工具，就用
+            - generic [ref=e28]: Webify。
+          - paragraph [ref=e29]: 快速、简单的图片、视频、隐私和日常网页工具。
+        - region "筛选工具" [ref=e30]:
+          - generic [ref=e31]:
+            - generic [ref=e32]:
+              - button "全部" [pressed] [ref=e33] [cursor=pointer]
+              - button "图片" [ref=e34] [cursor=pointer]
+              - button "文档" [ref=e35] [cursor=pointer]
+              - button "视频" [ref=e36] [cursor=pointer]
+              - button "隐私" [ref=e37] [cursor=pointer]
+              - button "元数据" [ref=e38] [cursor=pointer]
+            - status [ref=e39]: 17 个工具
+        - generic [ref=e40]:
+          - generic [ref=e42]:
+            - heading [level=2] [ref=e44]:
+              - link "热门工具" [ref=e45] [cursor=pointer]:
+                - /url: /zh-cn/popular-tools
+            - paragraph [ref=e46]: 最常用的工具，适合快速处理。
+          - generic [ref=e47]:
+            - link "视频帧提取 在浏览器中从视频提取静帧。 本地处理 · JPEG 帧 热度：0.0 视频" [ref=e48] [cursor=pointer]:
+              - /url: /zh-cn/video-tools/video-frame-extractor
+              - generic [ref=e49]:
+                - heading "视频帧提取" [level=3] [ref=e53]
+                - paragraph [ref=e54]: 在浏览器中从视频提取静帧。
+              - generic [ref=e55]:
+                - generic [ref=e56]: 本地处理 · JPEG 帧
+                - generic "热度：0.0" [ref=e57]: 🔥 0.0
+              - generic [ref=e58]: 视频
+            - link "截图遮盖 在浏览器中对截图的敏感区域进行模糊、像素化或遮盖。 本地处理 · JPG · PNG · WebP 热度：0.0 隐私" [ref=e59] [cursor=pointer]:
+              - /url: /zh-cn/privacy-tools/screenshot-redactor
+              - generic [ref=e60]:
+                - heading "截图遮盖" [level=3] [ref=e64]
+                - paragraph [ref=e65]: 在浏览器中对截图的敏感区域进行模糊、像素化或遮盖。
+              - generic [ref=e66]:
+                - generic [ref=e67]: 本地处理 · JPG · PNG · WebP
+                - generic "热度：0.0" [ref=e68]: 🔥 0.0
+              - generic [ref=e69]: 隐私
+            - link "压缩图片 在浏览器中压缩 JPEG、WebP 和 PNG 图片。 本地处理 · JPG · PNG · WebP 热度：0.0 图片" [ref=e70] [cursor=pointer]:
+              - /url: /zh-cn/image-tools/compress-image
+              - generic [ref=e71]:
+                - heading "压缩图片" [level=3] [ref=e75]
+                - paragraph [ref=e76]: 在浏览器中压缩 JPEG、WebP 和 PNG 图片。
+              - generic [ref=e77]:
+                - generic [ref=e78]: 本地处理 · JPG · PNG · WebP
+                - generic "热度：0.0" [ref=e79]: 🔥 0.0
+              - generic [ref=e80]: 图片
+            - link "移除元数据 在浏览器中移除图片元数据。 移除 GPS 与 EXIF 热度：0.0 隐私" [ref=e81] [cursor=pointer]:
+              - /url: /zh-cn/privacy-tools/remove-metadata
+              - generic [ref=e82]:
+                - heading "移除元数据" [level=3] [ref=e86]
+                - paragraph [ref=e87]: 在浏览器中移除图片元数据。
+              - generic [ref=e88]:
+                - generic [ref=e89]: 移除 GPS 与 EXIF
+                - generic "热度：0.0" [ref=e90]: 🔥 0.0
+              - generic [ref=e91]: 隐私
+        - generic [ref=e92]:
+          - generic [ref=e93]:
+            - generic [ref=e95]:
+              - heading [level=2] [ref=e96]:
+                - link "图片工具" [ref=e97] [cursor=pointer]:
+                  - /url: /zh-cn/image-tools
+              - generic [ref=e98]: 6 个工具
+            - generic [ref=e99]: 处理 PNG、JPG、WebP、SVG 和 HEIC
+          - generic [ref=e100]:
+            - link "调整图片尺寸 在浏览器中调整图片的宽高。 自定义尺寸 热度：0.0" [ref=e101] [cursor=pointer]:
+              - /url: /zh-cn/image-tools/resize-image
+              - generic [ref=e102]:
+                - heading "调整图片尺寸" [level=3] [ref=e106]
+                - paragraph [ref=e107]: 在浏览器中调整图片的宽高。
+              - generic [ref=e108]:
+                - generic [ref=e109]: 自定义尺寸
+                - generic "热度：0.0" [ref=e110]: 🔥 0.0
+            - link "图片转换 在浏览器中转换常见图片格式。 JPG · PNG · WebP 热度：0.0" [ref=e111] [cursor=pointer]:
+              - /url: /zh-cn/image-tools/convert-image
+              - generic [ref=e112]:
+                - heading "图片转换" [level=3] [ref=e116]
+                - paragraph [ref=e117]: 在浏览器中转换常见图片格式。
+              - generic [ref=e118]:
+                - generic [ref=e119]: JPG · PNG · WebP
+                - generic "热度：0.0" [ref=e120]: 🔥 0.0
+            - link "裁剪图片 按自定义范围、16:9、1:1、4:5 等比例，或精确坐标裁剪图片。 标准与自由比例 热度：0.0 即将" [ref=e121] [cursor=pointer]:
+              - /url: /zh-cn/image-tools/crop-image
+              - generic [ref=e122]:
+                - heading "裁剪图片" [level=3] [ref=e126]
+                - paragraph [ref=e127]: 按自定义范围、16:9、1:1、4:5 等比例，或精确坐标裁剪图片。
+              - generic [ref=e128]:
+                - generic [ref=e129]: 标准与自由比例
+                - generic "热度：0.0" [ref=e130]: 🔥 0.0
+              - generic [ref=e131]: 即将
+            - link "HEIC 转 JPG 在浏览器中把 HEIC 图片转为 JPG。 HEIC · HEIF → JPG 热度：0.0" [ref=e132] [cursor=pointer]:
+              - /url: /zh-cn/image-tools/heic-to-jpg
+              - generic [ref=e133]:
+                - heading "HEIC 转 JPG" [level=3] [ref=e137]
+                - paragraph [ref=e138]: 在浏览器中把 HEIC 图片转为 JPG。
+              - generic [ref=e139]:
+                - generic [ref=e140]: HEIC · HEIF → JPG
+                - generic "热度：0.0" [ref=e141]: 🔥 0.0
+            - link "PNG 优化 在不损失画质的情况下优化 PNG。 无损 · 静态 PNG 热度：0.0" [ref=e142] [cursor=pointer]:
+              - /url: /zh-cn/image-tools/png-optimizer
+              - generic [ref=e143]:
+                - heading "PNG 优化" [level=3] [ref=e147]
+                - paragraph [ref=e148]: 在不损失画质的情况下优化 PNG。
+              - generic [ref=e149]:
+                - generic [ref=e150]: 无损 · 静态 PNG
+                - generic "热度：0.0" [ref=e151]: 🔥 0.0
+            - link "SVG 优化 精简 SVG，清理矢量路径，并减小文件体积。 无损缩小矢量 热度：0.0 即将" [ref=e152] [cursor=pointer]:
+              - /url: /zh-cn/image-tools/svg-optimizer
+              - generic [ref=e153]:
+                - heading "SVG 优化" [level=3] [ref=e157]
+                - paragraph [ref=e158]: 精简 SVG，清理矢量路径，并减小文件体积。
+              - generic [ref=e159]:
+                - generic [ref=e160]: 无损缩小矢量
+                - generic "热度：0.0" [ref=e161]: 🔥 0.0
+              - generic [ref=e162]: 即将
+            - generic [ref=e163]:
+              - generic [ref=e164]:
+                - text: 隐私与离线
+                - heading "完全在浏览器中运行" [level=3] [ref=e165]
+                - paragraph [ref=e166]: 离线时，图片处理也能继续使用。
+              - generic [ref=e167]: 不会上传到 Webify 服务器 · 处理很快
+        - generic [ref=e169]:
+          - generic [ref=e170]:
+            - generic [ref=e171]:
+              - generic [ref=e172]:
+                - heading [level=2] [ref=e173]:
+                  - link "文档工具" [ref=e174] [cursor=pointer]:
+                    - /url: /zh-cn/document-tools
+                - generic [ref=e175]: 3 个工具
+              - paragraph [ref=e176]: 在浏览器中查看、合并、拆分和处理文档。
+            - generic [ref=e177]: 合并、拆分和预览
+          - generic [ref=e178]:
+            - link "合并 PDF 把多个 PDF 合并成一个。 本地处理 热度：0.0" [ref=e179] [cursor=pointer]:
+              - /url: /zh-cn/document-tools/merge-pdf
+              - generic [ref=e180]:
+                - heading "合并 PDF" [level=3] [ref=e184]
+                - paragraph [ref=e185]: 把多个 PDF 合并成一个。
+              - generic [ref=e186]:
+                - generic [ref=e187]: 本地处理
+                - generic "热度：0.0" [ref=e188]: 🔥 0.0
+            - link "拆分 PDF 按页或自定义范围拆分 PDF。 本地处理 热度：0.0" [ref=e189] [cursor=pointer]:
+              - /url: /zh-cn/document-tools/split-pdf
+              - generic [ref=e190]:
+                - heading "拆分 PDF" [level=3] [ref=e194]
+                - paragraph [ref=e195]: 按页或自定义范围拆分 PDF。
+              - generic [ref=e196]:
+                - generic [ref=e197]: 本地处理
+                - generic "热度：0.0" [ref=e198]: 🔥 0.0
+            - link "文档查看器 在浏览器中打开并预览文档。 即将推出 热度：0.0 即将" [ref=e199] [cursor=pointer]:
+              - /url: /zh-cn/document-tools/document-viewer
+              - generic [ref=e200]:
+                - heading "文档查看器" [level=3] [ref=e204]
+                - paragraph [ref=e205]: 在浏览器中打开并预览文档。
+              - generic [ref=e206]:
+                - generic [ref=e207]: 即将推出
+                - generic "热度：0.0" [ref=e208]: 🔥 0.0
+              - generic [ref=e209]: 即将
+        - generic [ref=e210]:
+          - generic [ref=e211]:
+            - generic [ref=e213]:
+              - heading [level=2] [ref=e214]:
+                - link "视频工具" [ref=e215] [cursor=pointer]:
+                  - /url: /zh-cn/video-tools
+              - generic [ref=e216]: 3 个工具
+            - generic [ref=e217]: 浏览器解码 H.264 与 WebM
+          - generic [ref=e218]:
+            - link "视频缩略图 从本地视频中选取一帧，保存为 PNG 或 JPG。 毫秒精度 热度：0.0 即将" [ref=e219] [cursor=pointer]:
+              - /url: /zh-cn/video-tools/video-thumbnail
+              - generic [ref=e220]:
+                - heading "视频缩略图" [level=3] [ref=e224]
+                - paragraph [ref=e225]: 从本地视频中选取一帧，保存为 PNG 或 JPG。
+              - generic [ref=e226]:
+                - generic [ref=e227]: 毫秒精度
+                - generic "热度：0.0" [ref=e228]: 🔥 0.0
+              - generic [ref=e229]: 即将
+            - link "视频联络表 生成带时间戳的帧网格，用来概览一段视频。 可配置网格 热度：0.0 即将" [ref=e230] [cursor=pointer]:
+              - /url: /zh-cn/video-tools/video-contact-sheet
+              - generic [ref=e231]:
+                - heading "视频联络表" [level=3] [ref=e235]
+                - paragraph [ref=e236]: 生成带时间戳的帧网格，用来概览一段视频。
+              - generic [ref=e237]:
+                - generic [ref=e238]: 可配置网格
+                - generic "热度：0.0" [ref=e239]: 🔥 0.0
+              - generic [ref=e240]: 即将
+            - link "视频静音与去音轨 从 MP4 或 WebM 中移除音轨，不重新编码视频。 快速分离 热度：0.0 即将" [ref=e241] [cursor=pointer]:
+              - /url: /zh-cn/video-tools/video-mute
+              - generic [ref=e242]:
+                - heading "视频静音与去音轨" [level=3] [ref=e246]
+                - paragraph [ref=e247]: 从 MP4 或 WebM 中移除音轨，不重新编码视频。
+              - generic [ref=e248]:
+                - generic [ref=e249]: 快速分离
+                - generic "热度：0.0" [ref=e250]: 🔥 0.0
+              - generic [ref=e251]: 即将
+        - generic [ref=e252]:
+          - generic [ref=e254]:
+            - generic [ref=e255]:
+              - heading [level=2] [ref=e256]:
+                - link "元数据工具" [ref=e257] [cursor=pointer]:
+                  - /url: /zh-cn/metadata-tools
+              - generic [ref=e258]: 1 个工具
+            - paragraph [ref=e259]: 在浏览器中查看图片元数据。
+          - link "EXIF 查看器 在浏览器中查看 EXIF 和图片元数据。 本地处理 · JPG · PNG · WebP 热度：0.0" [ref=e261] [cursor=pointer]:
+            - /url: /zh-cn/metadata-tools/exif-viewer
+            - generic [ref=e262]:
+              - heading "EXIF 查看器" [level=3] [ref=e266]
+              - paragraph [ref=e267]: 在浏览器中查看 EXIF 和图片元数据。
+            - generic [ref=e268]:
+              - generic [ref=e269]: 本地处理 · JPG · PNG · WebP
+              - generic "热度：0.0" [ref=e270]: 🔥 0.0
+        - generic [ref=e272]:
+          - generic [ref=e273]:
+            - generic [ref=e274]: 隐私优先
+            - heading "文件始终属于你。" [level=2] [ref=e275]
+            - paragraph [ref=e276]: 文件在浏览器本地处理，不会上传到 Webify 服务器。
+          - generic [ref=e277]:
+            - generic [ref=e278]:
+              - heading "默认本地处理" [level=3] [ref=e281]
+              - paragraph [ref=e282]: 照片和视频在此浏览器标签页中处理，不会上传到 Webify 服务器。
+            - generic [ref=e283]:
+              - heading "无需账户" [level=3] [ref=e286]
+              - paragraph [ref=e287]: 打开任意工具即可开始。无需登录、密码或邮箱。
+            - generic [ref=e288]:
+              - heading "即时处理" [level=3] [ref=e291]
+              - paragraph [ref=e292]: 没有上传队列。速度取决于你的电脑。
+          - generic [ref=e293]:
+            - generic [ref=e294]:
+              - generic [ref=e295]: 仅在本地运行
+              - generic [ref=e298]: 无 Webify 追踪
+              - generic [ref=e301]: 开源
+            - link "了解隐私做法" [ref=e304] [cursor=pointer]:
+              - /url: /zh-cn/privacy
+        - generic [ref=e307]:
+          - generic [ref=e308]:
+            - generic [ref=e309]: 架构优先
+            - heading "文件始终属于你。" [level=2] [ref=e310]
+            - paragraph [ref=e311]: 转换、遮盖和压缩都在浏览器中进行，使用现代 Web 标准。
+          - generic [ref=e312]:
+            - generic [ref=e313]:
+              - heading "本地处理" [level=3] [ref=e316]
+              - paragraph [ref=e317]: 文件通过 WebAssembly、WebCodecs 和 OffscreenCanvas 在浏览器中处理，不会上传到 Webify 服务器。
+            - generic [ref=e318]:
+              - heading "无需账户" [level=3] [ref=e321]
+              - paragraph [ref=e322]: 打开任意工具即可开始。无需登录，也不收集密码或邮箱。
+            - generic [ref=e323]:
+              - heading "为速度而设计" [level=3] [ref=e326]
+              - paragraph [ref=e327]: 没有上传队列，也不用等网络。处理在你的设备上完成。
+          - generic [ref=e328]:
+            - generic [ref=e329]:
+              - generic [ref=e330]: 核心开源
+              - generic [ref=e333]: WebAssembly (Wasm)
+              - generic [ref=e336]: 在浏览器中运行
+            - link "了解隐私架构" [ref=e339] [cursor=pointer]:
+              - /url: /zh-cn/privacy
+        - generic [ref=e341]:
+          - generic [ref=e342]:
+            - generic [ref=e343]:
+              - heading "更多工具" [level=2] [ref=e344]
+              - paragraph [ref=e345]: 即将推出、仍在试验的本地工具，用于日常处理。
+            - generic [ref=e346]: 即将推出
+          - generic [ref=e347]:
+            - generic [ref=e348]:
+              - generic [ref=e349]: JSON 格式化
+              - generic [ref=e352]: 开发中
+            - generic [ref=e353]:
+              - generic [ref=e354]: Base64 编码
+              - generic [ref=e357]: 开发中
+            - generic [ref=e358]:
+              - generic [ref=e359]: 配色提取
+              - generic [ref=e362]: 即将
+            - generic [ref=e363]:
+              - generic [ref=e364]: QR 生成
+              - generic [ref=e367]: 即将
+            - generic [ref=e368]:
+              - generic [ref=e369]: Markdown 转 HTML
+              - generic [ref=e372]: 即将
+            - generic [ref=e373]:
+              - generic [ref=e374]: Favicon 生成
+              - generic [ref=e377]: 即将
+            - generic [ref=e378]:
+              - generic [ref=e379]: CSS 压缩
+              - generic [ref=e382]: 即将
+            - generic [ref=e383]:
+              - generic [ref=e384]: UUID 生成
+              - generic [ref=e387]: 即将
+        - generic [ref=e389]:
+          - generic [ref=e392]:
+            - heading "缺一个想要的工具？" [level=4] [ref=e393]
+            - paragraph [ref=e394]: Webify 由社区推动，并优先考虑隐私。欢迎提议算法或模块。
+          - link "在 GitHub 上提议" [ref=e396] [cursor=pointer]:
+            - /url: https://github.com
+  - generic [ref=e397]:
+    - navigation "最近使用和快捷工具" [ref=e398]:
+      - generic [ref=e399]:
+        - link "压缩图片" [ref=e400] [cursor=pointer]:
+          - /url: /zh-cn/image-tools/compress-image
+          - generic [ref=e403]:
+            - generic [ref=e404]: 压缩
+            - generic [ref=e405]: 快速批量
+        - link "调整图片尺寸" [ref=e406] [cursor=pointer]:
+          - /url: /zh-cn/image-tools/resize-image
+          - generic [ref=e409]:
+            - generic [ref=e410]: 调整
+            - generic [ref=e411]: 保持比例
+        - link "视频帧提取" [ref=e412] [cursor=pointer]:
+          - /url: /zh-cn/video-tools/video-frame-extractor
+          - generic [ref=e415]:
+            - generic [ref=e416]: 帧
+            - generic [ref=e417]: 提取静帧
+      - button "工具启动器" [ref=e419] [cursor=pointer]
+      - generic [ref=e420]:
+        - link "HEIC 转 JPG" [ref=e421] [cursor=pointer]:
+          - /url: /zh-cn/image-tools/heic-to-jpg
+          - generic [ref=e424]:
+            - generic [ref=e425]: HEIC
+            - generic [ref=e426]: Apple 照片
+        - link "截图遮盖" [ref=e427] [cursor=pointer]:
+          - /url: /zh-cn/privacy-tools/screenshot-redactor
+          - generic [ref=e430]:
+            - generic [ref=e431]: 遮盖
+            - generic [ref=e432]: 遮盖隐私
+        - link "移除元数据" [ref=e433] [cursor=pointer]:
+          - /url: /zh-cn/privacy-tools/remove-metadata
+          - generic [ref=e436]:
+            - generic [ref=e437]: EXIF
+            - generic [ref=e438]: 清理元数据
+    - generic [ref=e439]:
+      - generic [ref=e440]: 本地处理
+      - generic [aria-hidden] [ref=e442]: ·
+      - button "⌘ / Ctrl + K 浏览工具" [ref=e443] [cursor=pointer]

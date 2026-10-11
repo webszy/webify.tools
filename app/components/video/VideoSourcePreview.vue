@@ -1,5 +1,12 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, inject, onBeforeUnmount, onMounted, ref, unref, watch, type ComputedRef } from 'vue'
+
+const videoFallback = {
+  selected: 'Selected video preview',
+  unsupported: 'Your browser does not support video playback.',
+}
+const injectedCopy = inject<ComputedRef<{ video?: Partial<typeof videoFallback> }> | null>('webify-copy', null)
+const videoCopy = computed(() => ({ ...videoFallback, ...unref(injectedCopy)?.video }))
 
 const props = defineProps<{ file: File }>()
 const video = ref<HTMLVideoElement | null>(null)
@@ -30,13 +37,13 @@ onBeforeUnmount(releaseSource)
     ref="video"
     class="video-source-preview"
     :src="sourceUrl || undefined"
-    aria-label="Selected video preview"
+    :aria-label="videoCopy.selected"
     preload="metadata"
     controls
     muted
     playsinline
   >
-    Your browser does not support video playback.
+    {{ videoCopy.unsupported }}
   </video>
 </template>
 

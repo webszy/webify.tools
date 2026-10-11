@@ -1,5 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'dashboard' })
-useSeoMeta({ title: 'Payment status' })
+const { t } = useI18n()
+usePageSeo({ title: () => t('billing.paymentStatus'), robots: 'noindex, nofollow' })
 </script>
 <template><BillingPaymentStatus /></template>

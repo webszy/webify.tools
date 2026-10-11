@@ -1,6 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'default' })
-useSeoMeta({ robots: 'noindex', title: "Video Contact Sheet" })
+const tool = useLocalizedTool('video-contact-sheet')
+usePageSeo({ title: () => tool.value.seoTitle, robots: 'noindex' })
 </script>
 
 <template>

@@ -8,12 +8,14 @@ import type { CompressionImageMetadata, ImageCompressionResult } from '~/process
 import type { ProcessingProgress } from '~/processing/types'
 
 definePageMeta({ layout: 'default' })
-useSeoMeta({
-  title: 'Compress Image | Webify.tools',
-  description: 'Compress JPEG, WebP, and PNG images directly in your browser. Fast, private, and processed locally.',
+const { t, htmlLang } = useI18n()
+const tool = useLocalizedTool('compress-image')
+const category = useCategoryCopy('image-tools')
+usePageSeo({
+  title: () => tool.value.seoTitle,
+  description: () => tool.value.seoDescription,
 })
-const config = useRuntimeConfig()
-useHead({ titleTemplate: '%s', link: [{ rel: 'canonical', href: new URL('/en/image-tools/compress-image', config.public.siteUrl).href }] })
+const userMessage = useUserMessage()
 const { localePath } = useLocaleRoute()
 
 // Resource creation is restricted to client-side user actions, including Worker
@@ -46,18 +48,18 @@ const processing = computed(() => state.value === 'processing')
 const transformStatus = computed<TransformStatus>(() => processing.value ? 'processing' : state.value === 'success' && result.value ? 'success' : metadata.value ? 'ready' : 'idle')
 const isPng = computed(() => (metadata.value?.mimeType ?? file.value?.type) === 'image/png')
 const formatLabel = computed(() => ({ 'image/jpeg': 'JPEG', 'image/webp': 'WebP', 'image/png': 'PNG' })[metadata.value?.mimeType ?? 'image/jpeg'])
-const qualityLabel = computed(() => quality.value < 60 ? 'Smaller' : quality.value < 85 ? 'Balanced' : 'Higher quality')
+const qualityLabel = computed(() => quality.value < 60 ? t('pages.compress.smaller') : quality.value < 85 ? t('pages.compress.balanced') : t('pages.compress.higher'))
 const savings = computed(() => result.value ? calculateSizeSavings(result.value.originalSize, result.value.compressedSize) : null)
 const savingsLabel = computed(() => {
   const ratio = savings.value?.savedRatio ?? 0
-  if (ratio < 0.001) return '<0.1% smaller'
+  if (ratio < 0.001) return t('pages.compress.underTenth')
   const percentage = Math.min(99.9, Math.round(ratio * 1000) / 10)
-  return `${new Intl.NumberFormat('en', { maximumFractionDigits: 1 }).format(percentage)}% smaller`
+  return t('pages.compress.percentSmaller', { percent: new Intl.NumberFormat(htmlLang.value, { maximumFractionDigits: 1 }).format(percentage) })
 })
 const settingsChanged = computed(() => !!result.value && !isPng.value && resultQuality.value !== quality.value)
-const actionLabel = computed(() => processing.value ? 'Compressing…' : result.value ? 'Recompress' : isPng.value ? 'Compress PNG' : 'Compress image')
-const downloadLabel = computed(() => savings.value?.isSmaller ? 'Download' : 'Download original')
-const outputMode = computed(() => result.value?.mimeType === 'image/png' ? 'Lossless PNG' : `Quality ${resultQuality.value}`)
+const actionLabel = computed(() => processing.value ? t('pages.compress.compressing') : result.value ? t('pages.compress.recompress') : isPng.value ? t('pages.compress.compressPng') : t('pages.compress.compressImage'))
+const downloadLabel = computed(() => savings.value?.isSmaller ? t('common.download') : t('pages.compress.downloadOriginal'))
+const outputMode = computed(() => result.value?.mimeType === 'image/png' ? t('pages.compress.losslessPng') : t('pages.compress.qualityMode', { value: resultQuality.value ?? '' }))
 const outputFilename = computed(() => {
   if (!result.value || !file.value) return ''
   return savings.value?.isSmaller ? compressedImageFilename(file.value.name, result.value.mimeType) : file.value.name
@@ -65,23 +67,23 @@ const outputFilename = computed(() => {
 const originalPreviewItems = computed<PreviewImage[]>(() => originalUrl.value && file.value && metadata.value ? [{
   id: originalUrl.value,
   src: originalUrl.value,
-  alt: `Original preview of ${file.value.name}`,
+  alt: t('pages.compress.altOriginal', { name: file.value.name }),
   label: file.value.name,
   meta: `${formatLabel.value} · ${metadata.value.width} × ${metadata.value.height} · ${formatImageBytes(file.value.size)}`,
 }] : [])
 const previewItems = computed<PreviewImage[]>(() => result.value && outputUrl.value ? [{
   id: outputUrl.value,
   src: outputUrl.value,
-  alt: `Compressed preview of ${file.value?.name ?? 'image'}`,
+  alt: t('pages.compress.altCompressed', { name: file.value?.name ?? '' }),
   label: file.value?.name,
   meta: `${result.value.width} × ${result.value.height} · ${formatImageBytes(result.value.compressedSize)} · ${outputMode.value}`,
 }] : [])
 const statusMessage = computed(() => {
-  if (reading.value) return 'Reading image…'
-  if (processing.value) return showProcessing.value ? progress.value.message || 'Compressing image…' : ''
-  if (notice.value) return notice.value
-  if (settingsChanged.value) return 'Settings changed. Recompress to update your result.'
-  if (result.value) return savings.value?.isSmaller ? `Compression complete. ${savingsLabel.value}. Download is ready.` : 'Already optimized. You can download the original image.'
+  if (reading.value) return t('pages.compress.reading')
+  if (processing.value) return showProcessing.value ? (progress.value.message ? userMessage(progress.value.message) : t('pages.compress.compressingImage')) : ''
+  if (notice.value) return userMessage(notice.value)
+  if (settingsChanged.value) return t('pages.compress.settingsChanged')
+  if (result.value) return savings.value?.isSmaller ? t('pages.compress.complete', { savings: savingsLabel.value }) : t('pages.compress.alreadyDownload')
   return ''
 })
 
@@ -293,29 +295,29 @@ onBeforeUnmount(reset)
 
 <template>
   <div class="compression-tool">
-    <nav aria-label="Breadcrumb" class="compression-breadcrumb">
-      <NuxtLink :to="localePath('/image-tools')">Image Tools</NuxtLink>
+    <nav :aria-label="t('common.breadcrumb')" class="compression-breadcrumb">
+      <NuxtLink :to="localePath('/image-tools')">{{ category.name }}</NuxtLink>
       <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
-      <span aria-current="page">Compress Image</span>
+      <span aria-current="page">{{ tool.name }}</span>
     </nav>
     <header class="compression-heading">
-      <h1>Compress Image</h1>
-      <p>Compress JPEG, WebP, and PNG images directly in your browser.</p>
+      <h1>{{ tool.name }}</h1>
+      <p>{{ tool.description }}</p>
     </header>
 
     <TransformToolLayout
-      input-label="Original"
-      output-label="Compressed"
+      :input-label="t('pages.compress.original')"
+      :output-label="t('pages.compress.compressed')"
       :status="transformStatus"
       :animate-ready="state === 'selected' && !notice && !error"
       role="region"
-      aria-label="Image compression workspace"
+      :aria-label="t('pages.compress.workspace')"
     >
       <template #input>
         <div v-if="!file" ref="pickerArea" class="compression-picker">
           <FilePicker
             accept="image/jpeg,image/png,image/webp"
-            primary-text="Drop your image here"
+            :primary-text="t('pages.compress.drop')"
             :multiple="false"
             :local-only="true"
             :paste="true"
@@ -324,10 +326,10 @@ onBeforeUnmount(reset)
           />
         </div>
         <div v-else class="compression-preview-content" :aria-busy="reading">
-          <button v-if="originalUrl" type="button" class="compression-preview" :aria-label="'Preview original image: ' + file.name" @click="openOriginalPreview">
-            <ImageLoader :src="originalUrl" :alt="'Original preview of ' + file.name" fit="contain" />
+          <button v-if="originalUrl" type="button" class="compression-preview" :aria-label="t('pages.compress.previewOriginal', { name: file.name })" @click="openOriginalPreview">
+            <ImageLoader :src="originalUrl" :alt="t('pages.compress.altOriginal', { name: file.name })" fit="contain" />
           </button>
-          <div v-else class="compression-placeholder"><p>Reading image…</p></div>
+          <div v-else class="compression-placeholder"><p>{{ t('pages.compress.reading') }}</p></div>
         </div>
       </template>
       <template #input-meta>
@@ -335,21 +337,21 @@ onBeforeUnmount(reset)
           <div class="compression-file-row">
             <h3 :title="file.name">{{ file.name }}</h3>
             <button type="button" class="compression-button compression-button-quiet compression-file-action" @click="replaceImage">
-              <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />Replace image
+              <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />{{ t('common.replaceImage') }}
             </button>
           </div>
           <p v-if="metadata" class="compression-file-meta">{{ formatLabel }} <span aria-hidden="true">·</span> {{ metadata.width }} × {{ metadata.height }} <span aria-hidden="true">·</span> {{ formatImageBytes(file.size) }}</p>
         </template>
-        <p v-else class="compression-file-meta">JPEG, WebP, and static PNG</p>
+        <p v-else class="compression-file-meta">{{ t('pages.compress.formats') }}</p>
       </template>
       <template #output>
         <div class="compression-preview-content" :aria-busy="processing">
-          <button v-if="outputUrl" type="button" class="compression-preview" :aria-label="'Preview compressed image: ' + file?.name" @click="openPreview">
-            <ImageLoader :src="outputUrl" :alt="'Compressed preview of ' + file?.name" fit="contain" />
+          <button v-if="outputUrl" type="button" class="compression-preview" :aria-label="t('pages.compress.previewCompressed', { name: file?.name ?? '' })" @click="openPreview">
+            <ImageLoader :src="outputUrl" :alt="t('pages.compress.altCompressed', { name: file?.name ?? '' })" fit="contain" />
           </button>
           <div v-else class="compression-placeholder">
             <UIcon name="i-lucide-image" class="compression-placeholder-icon" aria-hidden="true" />
-            <p>Compressed image will appear here</p>
+            <p>{{ t('pages.compress.placeholder') }}</p>
           </div>
         </div>
       </template>
@@ -362,26 +364,26 @@ onBeforeUnmount(reset)
             </button>
           </div>
           <p class="compression-file-meta">{{ formatLabel }} <span aria-hidden="true">·</span> {{ result.width }} × {{ result.height }} <span aria-hidden="true">·</span> {{ formatImageBytes(result.compressedSize) }}</p>
-          <p v-if="savings.isSmaller" class="compression-file-savings">{{ savingsLabel }} <span aria-hidden="true">·</span> Saved {{ formatImageBytes(savings.savedBytes) }}</p>
+          <p v-if="savings.isSmaller" class="compression-file-savings">{{ savingsLabel }} <span aria-hidden="true">·</span> {{ t('pages.compress.saved', { bytes: formatImageBytes(savings.savedBytes) }) }}</p>
           <div v-else class="compression-optimized">
-            <strong>Already optimized</strong>
-            <p>This image is already well optimized.</p>
+            <strong>{{ t('pages.compress.alreadyTitle') }}</strong>
+            <p>{{ t('pages.compress.alreadyBody') }}</p>
           </div>
         </template>
-        <p v-else class="compression-file-meta">{{ processing ? 'Compressing…' : 'Waiting to compress' }}</p>
+        <p v-else class="compression-file-meta">{{ processing ? t('pages.compress.compressing') : t('pages.compress.waiting') }}</p>
       </template>
       <template #controls>
-        <form aria-label="Compression settings" @submit.prevent="compress">
+        <form :aria-label="t('pages.compress.settings')" @submit.prevent="compress">
           <div class="compression-control-bar">
             <fieldset :disabled="!metadata || reading || processing" class="compression-settings">
-              <legend class="sr-only">Compression settings</legend>
-              <p id="compression-metadata-note" class="compression-metadata-note">Metadata may be removed during compression.</p>
+              <legend class="sr-only">{{ t('pages.compress.settings') }}</legend>
+              <p id="compression-metadata-note" class="compression-metadata-note">{{ t('pages.compress.metadataNote') }}</p>
               <div v-if="isPng" class="compression-lossless">
-                <strong>Lossless optimization</strong>
-                <p>Pixel-perfect <span aria-hidden="true">·</span> Transparency preserved</p>
+                <strong>{{ t('pages.compress.lossless') }}</strong>
+                <p>{{ t('pages.compress.pixelPerfect') }}</p>
               </div>
               <div v-else class="compression-quality">
-                <label id="compression-quality-label" for="compression-quality-value">Quality</label>
+                <label id="compression-quality-label" for="compression-quality-value">{{ t('pages.compress.quality') }}</label>
                 <input
                   id="compression-quality"
                   v-model.number="quality"
@@ -392,7 +394,7 @@ onBeforeUnmount(reset)
                   step="1"
                   aria-labelledby="compression-quality-label"
                   aria-describedby="compression-metadata-note"
-                  :aria-valuetext="quality + ', ' + qualityLabel"
+                  :aria-valuetext="t('pages.compress.qualityValue', { quality, label: qualityLabel })"
                   :style="{ '--quality-fill': (quality - 40) / 60 * 100 + '%' }"
                 >
                 <input
@@ -416,7 +418,7 @@ onBeforeUnmount(reset)
               <button type="submit" class="compression-button compression-button-primary" :disabled="!metadata || reading || processing">
                 <UIcon name="i-lucide-minimize-2" aria-hidden="true" />{{ actionLabel }}
               </button>
-              <button v-if="processing" type="button" class="compression-button compression-button-quiet" @click="cancel">Cancel</button>
+              <button v-if="processing" type="button" class="compression-button compression-button-quiet" @click="cancel">{{ t('common.cancel') }}</button>
             </div>
           </div>
         </form>
@@ -424,7 +426,7 @@ onBeforeUnmount(reset)
           <UIcon v-if="processing && showProcessing" name="i-lucide-loader-circle" class="compression-status-spinner" aria-hidden="true" />
           {{ statusMessage }}
         </p>
-        <p v-if="error" class="compression-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ error }}</p>
+        <p v-if="error" class="compression-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ userMessage(error) }}</p>
       </template>
     </TransformToolLayout>
 
@@ -494,7 +496,7 @@ onBeforeUnmount(reset)
 .compression-tool .compression-lossless p { margin-top: 3px; font-size: 12px; line-height: 20px; }
 .compression-lossless p > span { margin-inline: 3px; }
 .compression-actions { display: flex; align-items: center; flex-shrink: 0; gap: 4px; }
-.compression-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 10px 16px; border: 1px solid transparent; border-radius: 10px; font-size: 13px; line-height: 20px; font-weight: 500; white-space: nowrap; transition: background-color 180ms ease, color 180ms ease; }
+.compression-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; max-width: 100%; min-height: 44px; padding: 10px 16px; border: 1px solid transparent; border-radius: 10px; font-size: 13px; line-height: 20px; font-weight: 500; white-space: normal; overflow-wrap: anywhere; text-align: center; transition: background-color 180ms ease, color 180ms ease; }
 .compression-button > .iconify { flex-shrink: 0; width: 16px; height: 16px; }
 .compression-button-primary { color: white; background: var(--color-primary-container); box-shadow: 0 1px 2px rgb(79 70 229 / 10%); }
 .compression-button-primary:hover:not(:disabled) { background: var(--color-primary); }

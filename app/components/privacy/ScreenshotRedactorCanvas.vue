@@ -20,6 +20,14 @@ const emit = defineEmits<{
   error: []
 }>()
 
+const { t, tp } = useI18n()
+const userMessage = useUserMessage()
+const modeLabels = computed<Record<RedactionMode, string>>(() => ({
+  solid: t('pages.redactor.solid'),
+  blur: t('pages.redactor.blur'),
+  pixelate: t('pages.redactor.pixelate'),
+}))
+
 const stageEl = useTemplateRef<HTMLElement>('stage')
 const previewEl = useTemplateRef<HTMLCanvasElement>('preview')
 const overlayEl = useTemplateRef<HTMLCanvasElement>('overlay')
@@ -41,7 +49,8 @@ const coordinateDraft = computed(() => coordinatesOpen.value
   : null)
 const selectionAnnouncement = computed(() => {
   const index = props.regions.findIndex(region => region.id === props.selectedId)
-  return `${props.regions.length} redaction regions. ${index >= 0 ? regionLabel(props.regions[index]!, index) : 'No region selected.'}`
+  const selected = index >= 0 ? regionLabel(props.regions[index]!, index) : t('pages.redactor.noRegion')
+  return `${tp('common.regionCount', props.regions.length)}. ${selected}`
 })
 const contentStyle = computed(() => ({
   width: `${Math.max(viewport.width, bounds.x + bounds.width)}px`,
@@ -178,7 +187,10 @@ async function addCoordinates() {
 
 function regionLabel(region: RedactionRegion, index: number): string {
   const rect = normalizedToSourcePixels(region, sourceSize.width, sourceSize.height)
-  return `${index + 1}. ${modeLabels[region.type]}${rect ? ` · X ${rect.x}, Y ${rect.y}, ${rect.width} × ${rect.height} px` : ''}`
+  const mode = modeLabels.value[region.type]
+  const labelIndex = index + 1
+  if (!rect) return t('pages.redactor.regionLabelShort', { index: labelIndex, mode })
+  return t('pages.redactor.regionLabel', { index: labelIndex, mode, x: rect.x, y: rect.y, width: rect.width, height: rect.height })
 }
 
 function selectRegion(event: Event) {
@@ -280,12 +292,6 @@ function drawPreview() {
   context.drawImage(tileCanvas, tile.x - Math.round((viewport.x - bounds.x) * dpr), tile.y - Math.round((viewport.y - bounds.y) * dpr))
 }
 
-const modeLabels: Record<RedactionMode, string> = {
-  solid: 'Solid',
-  blur: 'Blur',
-  pixelate: 'Pixelate',
-}
-
 function strokeRegion(context: CanvasRenderingContext2D, region: NormalizedRect, provisional: boolean) {
   const x = bounds.x + region.x * bounds.width - viewport.x
   const y = bounds.y + region.y * bounds.height - viewport.y
@@ -309,7 +315,7 @@ function strokeRegion(context: CanvasRenderingContext2D, region: NormalizedRect,
 }
 
 function drawSelectionLabel(context: CanvasRenderingContext2D, region: RedactionRegion) {
-  const label = modeLabels[region.type]
+  const label = modeLabels.value[region.type]
   const x = bounds.x + region.x * bounds.width - viewport.x
   const y = bounds.y + region.y * bounds.height - viewport.y
   if (x > viewport.width || y > viewport.height || x + region.width * bounds.width < 0 || y + region.height * bounds.height < 0) return
@@ -507,9 +513,9 @@ defineExpose({ cancelDrawing })
 <template>
   <div class="redactor-editor">
     <div class="redactor-view-controls">
-      <label class="redactor-zoom">Zoom
+      <label class="redactor-zoom">{{ t('pages.redactor.zoom') }}
         <select :value="zoom ?? 'fit'" :disabled="!ready" @change="changeZoom">
-          <option value="fit">Fit</option>
+          <option value="fit">{{ t('pages.redactor.fit') }}</option>
           <option value="0.25">25%</option>
           <option value="0.5">50%</option>
           <option value="1">100%</option>
@@ -517,7 +523,7 @@ defineExpose({ cancelDrawing })
         </select>
       </label>
       <button type="button" class="redactor-editor-button" :aria-pressed="pan" :disabled="!ready || (bounds.width <= viewport.width && bounds.height <= viewport.height)" @click="cancelDrawing(); pan = !pan">
-        <UIcon name="i-lucide-hand" aria-hidden="true" />Pan
+        <UIcon name="i-lucide-hand" aria-hidden="true" />{{ t('pages.redactor.pan') }}
       </button>
     </div>
     <div
@@ -527,7 +533,7 @@ defineExpose({ cancelDrawing })
       :data-ready="ready"
       tabindex="0"
       role="group"
-      aria-label="Screenshot redaction editor"
+      :aria-label="t('pages.redactor.editor')"
       :aria-describedby="[describedBy, instructionId].filter(Boolean).join(' ')"
       @scroll="onScroll"
       @pointerdown="onPointerDown"
@@ -540,33 +546,33 @@ defineExpose({ cancelDrawing })
         <canvas ref="preview" class="redactor-layer" aria-hidden="true" :style="layerStyle" />
         <canvas ref="overlay" class="redactor-layer redactor-overlay" aria-hidden="true" :style="layerStyle" />
       </div>
-      <p v-if="!ready" class="redactor-stage-status" role="status">Preparing image…</p>
+      <p v-if="!ready" class="redactor-stage-status" role="status">{{ t('pages.redactor.preparing') }}</p>
     </div>
-    <p :id="instructionId" class="redactor-editor-hint">Use Pan or scroll to move around. For keyboard editing, add a region using coordinates below.</p>
+    <p :id="instructionId" class="redactor-editor-hint">{{ t('pages.redactor.panHint') }}</p>
     <div class="redactor-region-controls">
-      <label class="redactor-region-select">Selected region
+      <label class="redactor-region-select">{{ t('pages.redactor.selectedRegion') }}
         <select :value="selectedId ?? ''" :disabled="!regions.length" @change="selectRegion">
-          <option value="">None selected</option>
+          <option value="">{{ t('pages.redactor.noneSelected') }}</option>
           <option v-for="(region, index) in regions" :key="region.id" :value="region.id">{{ regionLabel(region, index) }}</option>
         </select>
       </label>
-      <button ref="coordinateToggle" type="button" class="redactor-editor-button" :disabled="!ready" :aria-expanded="coordinatesOpen" @click="openCoordinates">Add by coordinates</button>
+      <button ref="coordinateToggle" type="button" class="redactor-editor-button" :disabled="!ready" :aria-expanded="coordinatesOpen" @click="openCoordinates">{{ t('pages.redactor.addCoordinates') }}</button>
     </div>
     <form v-if="coordinatesOpen" ref="coordinateForm" class="redactor-coordinate-form" @submit.prevent="addCoordinates" @keydown.esc.prevent.stop="closeCoordinates">
       <fieldset>
-        <legend>New region · {{ modeLabels[mode] }}</legend>
+        <legend>{{ t('pages.redactor.newRegion', { mode: modeLabels[mode] }) }}</legend>
         <div class="redactor-coordinate-fields">
-          <label>X (px)<input v-model.number="coordinates.x" type="number" required min="0" :max="sourceSize.width - 1" step="1"></label>
-          <label>Y (px)<input v-model.number="coordinates.y" type="number" required min="0" :max="sourceSize.height - 1" step="1"></label>
-          <label>Width (px)<input v-model.number="coordinates.width" type="number" required min="1" :max="sourceSize.width - coordinates.x" step="1"></label>
-          <label>Height (px)<input v-model.number="coordinates.height" type="number" required min="1" :max="sourceSize.height - coordinates.y" step="1"></label>
+          <label>{{ t('pages.redactor.x') }}<input v-model.number="coordinates.x" type="number" required min="0" :max="sourceSize.width - 1" step="1"></label>
+          <label>{{ t('pages.redactor.y') }}<input v-model.number="coordinates.y" type="number" required min="0" :max="sourceSize.height - 1" step="1"></label>
+          <label>{{ t('pages.redactor.width') }}<input v-model.number="coordinates.width" type="number" required min="1" :max="sourceSize.width - coordinates.x" step="1"></label>
+          <label>{{ t('pages.redactor.height') }}<input v-model.number="coordinates.height" type="number" required min="1" :max="sourceSize.height - coordinates.y" step="1"></label>
         </div>
       </fieldset>
-      <p class="redactor-editor-hint">Coordinates start at the image’s top-left corner. Add the region to apply it.</p>
-      <p v-if="coordinateError" class="redactor-coordinate-error" role="alert">{{ coordinateError }}</p>
+      <p class="redactor-editor-hint">{{ t('pages.redactor.coordinateHint') }}</p>
+      <p v-if="coordinateError" class="redactor-coordinate-error" role="alert">{{ userMessage(coordinateError) }}</p>
       <div class="redactor-coordinate-actions">
-        <button type="submit" class="redactor-editor-button">Add region</button>
-        <button type="button" class="redactor-editor-button" @click="closeCoordinates">Cancel region</button>
+        <button type="submit" class="redactor-editor-button">{{ t('pages.redactor.addRegion') }}</button>
+        <button type="button" class="redactor-editor-button" @click="closeCoordinates">{{ t('pages.redactor.cancelRegion') }}</button>
       </div>
     </form>
     <p class="sr-only" role="status" aria-live="polite">{{ selectionAnnouncement }}</p>

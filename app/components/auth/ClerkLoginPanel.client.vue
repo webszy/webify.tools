@@ -9,5 +9,6 @@ const { close } = useLoginModal()
 watch([isLoaded, isSignedIn], ([loaded, signedIn]) => {
   if (loaded && signedIn) { close(); void navigateTo(destination.value) }
 }, { immediate: true })
+const { t } = useI18n()
 </script>
-<template><p v-if="!isLoaded" role="status">Loading sign in…</p><SignIn v-else-if="!isSignedIn" routing="hash" :with-sign-up="true" :transferable="true" :force-redirect-url="destination" :sign-up-force-redirect-url="destination" /></template>
+<template><p v-if="!isLoaded" role="status">{{ t('auth.loading') }}</p><SignIn v-else-if="!isSignedIn" routing="hash" :with-sign-up="true" :transferable="true" :force-redirect-url="destination" :sign-up-force-redirect-url="destination" /></template>

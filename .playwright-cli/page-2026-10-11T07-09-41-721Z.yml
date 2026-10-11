@@ -1,0 +1,449 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - status [ref=e444]: Webify.tools — ブラウザツール
+    - generic [ref=e3]:
+      - banner [ref=e4]:
+        - generic [ref=e5]:
+          - link "Webify.tools ホーム" [ref=e6] [cursor=pointer]:
+            - /url: /ja/
+            - generic [ref=e7]: Webify.tools
+          - navigation "メインナビゲーション" [ref=e8]:
+            - button "ツール" [ref=e9] [cursor=pointer]
+            - link "利用規約" [ref=e11] [cursor=pointer]:
+              - /url: /ja/terms
+            - link "プライバシーポリシー" [ref=e12] [cursor=pointer]:
+              - /url: /ja/privacy
+            - link "このサイトについて" [ref=e13] [cursor=pointer]:
+              - /url: /ja/#about
+          - generic [ref=e14]:
+            - 'button "言語: 日本語" [ref=e15] [cursor=pointer]':
+              - generic [ref=e17]: 日本語
+            - button "ログイン" [ref=e19] [cursor=pointer]
+      - main [ref=e20]:
+        - generic [ref=e21]:
+          - generic [ref=e23]:
+            - generic [ref=e24]: 端末内で処理 · ファイルはデバイスの外に出ません
+            - heading "必要なツールを、 Webify で。" [level=1] [ref=e27]:
+              - text: 必要なツールを、
+              - generic [ref=e28]: Webify で。
+            - paragraph [ref=e29]: 画像、動画、プライバシー、日常の作業に使えるシンプルなツール。
+          - region "ツールを絞り込む" [ref=e30]:
+            - generic [ref=e31]:
+              - generic [ref=e32]:
+                - button "すべて" [pressed] [ref=e33] [cursor=pointer]
+                - button "画像" [ref=e34] [cursor=pointer]
+                - button "ドキュメント" [ref=e35] [cursor=pointer]
+                - button "動画" [ref=e36] [cursor=pointer]
+                - button "プライバシー" [ref=e37] [cursor=pointer]
+                - button "メタデータ" [ref=e38] [cursor=pointer]
+              - status [ref=e39]: 17 件のツール
+          - generic [ref=e40]:
+            - generic [ref=e42]:
+              - heading [level=2] [ref=e44]:
+                - link "人気ツール" [ref=e45] [cursor=pointer]:
+                  - /url: /ja/popular-tools
+              - paragraph [ref=e46]: よく使う編集を、すぐ開いて使えます。
+            - generic [ref=e47]:
+              - 'link "動画フレーム抽出 動画から静止画をブラウザで抽出できます。 端末内で処理 · JPEG フレーム 人気度: 0.0 動画" [ref=e48] [cursor=pointer]':
+                - /url: /ja/video-tools/video-frame-extractor
+                - generic [ref=e49]:
+                  - heading "動画フレーム抽出" [level=3] [ref=e53]
+                  - paragraph [ref=e54]: 動画から静止画をブラウザで抽出できます。
+                - generic [ref=e55]:
+                  - generic [ref=e56]: 端末内で処理 · JPEG フレーム
+                  - 'generic "人気度: 0.0" [ref=e57]': 🔥 0.0
+                - generic [ref=e58]: 動画
+              - 'link "スクリーンショット墨消し スクリーンショットの機密部分を、ぼかし、モザイク、塗りつぶしで隠せます。 端末内で処理 · JPG · PNG · WebP 人気度: 0.0 プライバシー" [ref=e59] [cursor=pointer]':
+                - /url: /ja/privacy-tools/screenshot-redactor
+                - generic [ref=e60]:
+                  - heading "スクリーンショット墨消し" [level=3] [ref=e64]
+                  - paragraph [ref=e65]: スクリーンショットの機密部分を、ぼかし、モザイク、塗りつぶしで隠せます。
+                - generic [ref=e66]:
+                  - generic [ref=e67]: 端末内で処理 · JPG · PNG · WebP
+                  - 'generic "人気度: 0.0" [ref=e68]': 🔥 0.0
+                - generic [ref=e69]: プライバシー
+              - 'link "画像を圧縮 JPEG、WebP、PNG をブラウザで圧縮できます。 端末内で処理 · JPG · PNG · WebP 人気度: 0.0 画像" [ref=e70] [cursor=pointer]':
+                - /url: /ja/image-tools/compress-image
+                - generic [ref=e71]:
+                  - heading "画像を圧縮" [level=3] [ref=e75]
+                  - paragraph [ref=e76]: JPEG、WebP、PNG をブラウザで圧縮できます。
+                - generic [ref=e77]:
+                  - generic [ref=e78]: 端末内で処理 · JPG · PNG · WebP
+                  - 'generic "人気度: 0.0" [ref=e79]': 🔥 0.0
+                - generic [ref=e80]: 画像
+              - 'link "メタデータを削除 画像のメタデータをブラウザで削除できます。 GPS と EXIF を削除 人気度: 0.0 プライバシー" [ref=e81] [cursor=pointer]':
+                - /url: /ja/privacy-tools/remove-metadata
+                - generic [ref=e82]:
+                  - heading "メタデータを削除" [level=3] [ref=e86]
+                  - paragraph [ref=e87]: 画像のメタデータをブラウザで削除できます。
+                - generic [ref=e88]:
+                  - generic [ref=e89]: GPS と EXIF を削除
+                  - 'generic "人気度: 0.0" [ref=e90]': 🔥 0.0
+                - generic [ref=e91]: プライバシー
+          - generic [ref=e92]:
+            - generic [ref=e93]:
+              - generic [ref=e95]:
+                - heading [level=2] [ref=e96]:
+                  - link "画像ツール" [ref=e97] [cursor=pointer]:
+                    - /url: /ja/image-tools
+                - generic [ref=e98]: 6 件のツール
+              - generic [ref=e99]: PNG、JPG、WebP、SVG、HEIC を処理
+            - generic [ref=e100]:
+              - 'link "画像をリサイズ 画像の幅と高さをブラウザで変更できます。 サイズを指定 人気度: 0.0" [ref=e101] [cursor=pointer]':
+                - /url: /ja/image-tools/resize-image
+                - generic [ref=e102]:
+                  - heading "画像をリサイズ" [level=3] [ref=e106]
+                  - paragraph [ref=e107]: 画像の幅と高さをブラウザで変更できます。
+                - generic [ref=e108]:
+                  - generic [ref=e109]: サイズを指定
+                  - 'generic "人気度: 0.0" [ref=e110]': 🔥 0.0
+              - 'link "画像変換 一般的な形式のあいだで画像を変換できます。 JPG · PNG · WebP 人気度: 0.0" [ref=e111] [cursor=pointer]':
+                - /url: /ja/image-tools/convert-image
+                - generic [ref=e112]:
+                  - heading "画像変換" [level=3] [ref=e116]
+                  - paragraph [ref=e117]: 一般的な形式のあいだで画像を変換できます。
+                - generic [ref=e118]:
+                  - generic [ref=e119]: JPG · PNG · WebP
+                  - 'generic "人気度: 0.0" [ref=e120]': 🔥 0.0
+              - 'link "画像をトリミング 自由な範囲、16:9・1:1・4:5 などの比率、または座標で画像をトリミングできます。 定番比率と自由指定 人気度: 0.0 近日" [ref=e121] [cursor=pointer]':
+                - /url: /ja/image-tools/crop-image
+                - generic [ref=e122]:
+                  - heading "画像をトリミング" [level=3] [ref=e126]
+                  - paragraph [ref=e127]: 自由な範囲、16:9・1:1・4:5 などの比率、または座標で画像をトリミングできます。
+                - generic [ref=e128]:
+                  - generic [ref=e129]: 定番比率と自由指定
+                  - 'generic "人気度: 0.0" [ref=e130]': 🔥 0.0
+                - generic [ref=e131]: 近日
+              - 'link "HEIC を JPG に HEIC 画像をブラウザで JPG に変換できます。 HEIC · HEIF → JPG 人気度: 0.0" [ref=e132] [cursor=pointer]':
+                - /url: /ja/image-tools/heic-to-jpg
+                - generic [ref=e133]:
+                  - heading "HEIC を JPG に" [level=3] [ref=e137]
+                  - paragraph [ref=e138]: HEIC 画像をブラウザで JPG に変換できます。
+                - generic [ref=e139]:
+                  - generic [ref=e140]: HEIC · HEIF → JPG
+                  - 'generic "人気度: 0.0" [ref=e141]': 🔥 0.0
+              - 'link "PNG 最適化 画質を落とさずに PNG を最適化します。 可逆 · 静止 PNG 人気度: 0.0" [ref=e142] [cursor=pointer]':
+                - /url: /ja/image-tools/png-optimizer
+                - generic [ref=e143]:
+                  - heading "PNG 最適化" [level=3] [ref=e147]
+                  - paragraph [ref=e148]: 画質を落とさずに PNG を最適化します。
+                - generic [ref=e149]:
+                  - generic [ref=e150]: 可逆 · 静止 PNG
+                  - 'generic "人気度: 0.0" [ref=e151]': 🔥 0.0
+              - 'link "SVG 最適化 SVG を軽量化し、パスを整理してファイルサイズを減らします。 ベクターを可逆で縮小 人気度: 0.0 近日" [ref=e152] [cursor=pointer]':
+                - /url: /ja/image-tools/svg-optimizer
+                - generic [ref=e153]:
+                  - heading "SVG 最適化" [level=3] [ref=e157]
+                  - paragraph [ref=e158]: SVG を軽量化し、パスを整理してファイルサイズを減らします。
+                - generic [ref=e159]:
+                  - generic [ref=e160]: ベクターを可逆で縮小
+                  - 'generic "人気度: 0.0" [ref=e161]': 🔥 0.0
+                - generic [ref=e162]: 近日
+              - generic [ref=e163]:
+                - generic [ref=e164]:
+                  - text: オフライン対応
+                  - heading "ブラウザだけで完結" [level=3] [ref=e165]
+                  - paragraph [ref=e166]: オフラインでも、高品質な画像処理が使えます。
+                - generic [ref=e167]: Webify のサーバーには送信しません · 高速処理
+          - generic [ref=e169]:
+            - generic [ref=e170]:
+              - generic [ref=e171]:
+                - generic [ref=e172]:
+                  - heading [level=2] [ref=e173]:
+                    - link "ドキュメントツール" [ref=e174] [cursor=pointer]:
+                      - /url: /ja/document-tools
+                  - generic [ref=e175]: 3 件のツール
+                - paragraph [ref=e176]: ドキュメントの表示、結合、分割をブラウザで行えます。
+              - generic [ref=e177]: 結合、分割、プレビュー
+            - generic [ref=e178]:
+              - 'link "PDF を結合 複数の PDF を 1 つにまとめます。 端末内で処理 人気度: 0.0" [ref=e179] [cursor=pointer]':
+                - /url: /ja/document-tools/merge-pdf
+                - generic [ref=e180]:
+                  - heading "PDF を結合" [level=3] [ref=e184]
+                  - paragraph [ref=e185]: 複数の PDF を 1 つにまとめます。
+                - generic [ref=e186]:
+                  - generic [ref=e187]: 端末内で処理
+                  - 'generic "人気度: 0.0" [ref=e188]': 🔥 0.0
+              - 'link "PDF を分割 ページ単位、または範囲を指定して PDF を分割します。 端末内で処理 人気度: 0.0" [ref=e189] [cursor=pointer]':
+                - /url: /ja/document-tools/split-pdf
+                - generic [ref=e190]:
+                  - heading "PDF を分割" [level=3] [ref=e194]
+                  - paragraph [ref=e195]: ページ単位、または範囲を指定して PDF を分割します。
+                - generic [ref=e196]:
+                  - generic [ref=e197]: 端末内で処理
+                  - 'generic "人気度: 0.0" [ref=e198]': 🔥 0.0
+              - 'link "ドキュメントビューア ドキュメントをブラウザで開いてプレビューします。 近日公開 人気度: 0.0 近日" [ref=e199] [cursor=pointer]':
+                - /url: /ja/document-tools/document-viewer
+                - generic [ref=e200]:
+                  - heading "ドキュメントビューア" [level=3] [ref=e204]
+                  - paragraph [ref=e205]: ドキュメントをブラウザで開いてプレビューします。
+                - generic [ref=e206]:
+                  - generic [ref=e207]: 近日公開
+                  - 'generic "人気度: 0.0" [ref=e208]': 🔥 0.0
+                - generic [ref=e209]: 近日
+          - generic [ref=e210]:
+            - generic [ref=e211]:
+              - generic [ref=e213]:
+                - heading [level=2] [ref=e214]:
+                  - link "動画ツール" [ref=e215] [cursor=pointer]:
+                    - /url: /ja/video-tools
+                - generic [ref=e216]: 3 件のツール
+              - generic [ref=e217]: H.264 と WebM をブラウザでデコード
+            - generic [ref=e218]:
+              - 'link "動画サムネイル 手元の動画から 1 フレームを選び、PNG または JPG で保存します。 ミリ秒単位 人気度: 0.0 近日" [ref=e219] [cursor=pointer]':
+                - /url: /ja/video-tools/video-thumbnail
+                - generic [ref=e220]:
+                  - heading "動画サムネイル" [level=3] [ref=e224]
+                  - paragraph [ref=e225]: 手元の動画から 1 フレームを選び、PNG または JPG で保存します。
+                - generic [ref=e226]:
+                  - generic [ref=e227]: ミリ秒単位
+                  - 'generic "人気度: 0.0" [ref=e228]': 🔥 0.0
+                - generic [ref=e229]: 近日
+              - 'link "動画コンタクトシート タイムスタンプ付きで、動画をまとめたフレーム一覧を作ります。 グリッドを調整 人気度: 0.0 近日" [ref=e230] [cursor=pointer]':
+                - /url: /ja/video-tools/video-contact-sheet
+                - generic [ref=e231]:
+                  - heading "動画コンタクトシート" [level=3] [ref=e235]
+                  - paragraph [ref=e236]: タイムスタンプ付きで、動画をまとめたフレーム一覧を作ります。
+                - generic [ref=e237]:
+                  - generic [ref=e238]: グリッドを調整
+                  - 'generic "人気度: 0.0" [ref=e239]': 🔥 0.0
+                - generic [ref=e240]: 近日
+              - 'link "動画のミュートと音声削除 再エンコードせずに、MP4 または WebM から音声を削除します。 再エンコードなし 人気度: 0.0 近日" [ref=e241] [cursor=pointer]':
+                - /url: /ja/video-tools/video-mute
+                - generic [ref=e242]:
+                  - heading "動画のミュートと音声削除" [level=3] [ref=e246]
+                  - paragraph [ref=e247]: 再エンコードせずに、MP4 または WebM から音声を削除します。
+                - generic [ref=e248]:
+                  - generic [ref=e249]: 再エンコードなし
+                  - 'generic "人気度: 0.0" [ref=e250]': 🔥 0.0
+                - generic [ref=e251]: 近日
+          - generic [ref=e252]:
+            - generic [ref=e254]:
+              - generic [ref=e255]:
+                - heading [level=2] [ref=e256]:
+                  - link "メタデータツール" [ref=e257] [cursor=pointer]:
+                    - /url: /ja/metadata-tools
+                - generic [ref=e258]: 1 件のツール
+              - paragraph [ref=e259]: 画像のメタデータをブラウザで確認できます。
+            - 'link "EXIF ビューア EXIF と画像メタデータをブラウザで確認できます。 端末内で処理 · JPG · PNG · WebP 人気度: 0.0" [ref=e261] [cursor=pointer]':
+              - /url: /ja/metadata-tools/exif-viewer
+              - generic [ref=e262]:
+                - heading "EXIF ビューア" [level=3] [ref=e266]
+                - paragraph [ref=e267]: EXIF と画像メタデータをブラウザで確認できます。
+              - generic [ref=e268]:
+                - generic [ref=e269]: 端末内で処理 · JPG · PNG · WebP
+                - 'generic "人気度: 0.0" [ref=e270]': 🔥 0.0
+          - generic [ref=e272]:
+            - generic [ref=e273]:
+              - generic [ref=e274]: プライバシー優先
+              - heading "ファイルは、あなたの手元に。" [level=2] [ref=e275]
+              - paragraph [ref=e276]: ファイルはブラウザ内で処理され、Webify のサーバーには送信されません。
+            - generic [ref=e277]:
+              - generic [ref=e278]:
+                - heading "端末内で処理" [level=3] [ref=e281]
+                - paragraph [ref=e282]: 写真と動画はこのタブで処理され、Webify のサーバーには送信されません。
+              - generic [ref=e283]:
+                - heading "アカウント不要" [level=3] [ref=e286]
+                - paragraph [ref=e287]: ツールを開いてすぐ使えます。ログイン、パスワード、メール登録はありません。
+              - generic [ref=e288]:
+                - heading "待たずに処理" [level=3] [ref=e291]
+                - paragraph [ref=e292]: アップロードの待ち時間はありません。速度はお使いの端末次第です。
+            - generic [ref=e293]:
+              - generic [ref=e294]:
+                - generic [ref=e295]: ブラウザ内のみ
+                - generic [ref=e298]: Webify による追跡なし
+                - generic [ref=e301]: オープンソース
+              - link "プライバシーについて" [ref=e304] [cursor=pointer]:
+                - /url: /ja/privacy
+          - generic [ref=e307]:
+            - generic [ref=e308]:
+              - generic [ref=e309]: 設計から
+              - heading "ファイルは、あなたの手元に。" [level=2] [ref=e310]
+              - paragraph [ref=e311]: 変換、墨消し、圧縮はブラウザ内で、最新のウェブ標準を使って実行します。
+            - generic [ref=e312]:
+              - generic [ref=e313]:
+                - heading "ローカル処理" [level=3] [ref=e316]
+                - paragraph [ref=e317]: ファイルは WebAssembly、WebCodecs、OffscreenCanvas によりブラウザ内で処理されます。Webify のサーバーには送信されません。
+              - generic [ref=e318]:
+                - heading "アカウント不要" [level=3] [ref=e321]
+                - paragraph [ref=e322]: ツールを開いてすぐ使えます。ログイン画面、パスワード、メール収集はありません。
+              - generic [ref=e323]:
+                - heading "速さ重視" [level=3] [ref=e326]
+                - paragraph [ref=e327]: アップロード待ちも通信待ちもありません。処理はお使いの端末で行います。
+            - generic [ref=e328]:
+              - generic [ref=e329]:
+                - generic [ref=e330]: 中核はオープンソース
+                - generic [ref=e333]: WebAssembly (Wasm)
+                - generic [ref=e336]: ブラウザで動作
+              - link "プライバシーの仕組み" [ref=e339] [cursor=pointer]:
+                - /url: /ja/privacy
+          - generic [ref=e341]:
+            - generic [ref=e342]:
+              - generic [ref=e343]:
+                - heading "ほかのツール" [level=2] [ref=e344]
+                - paragraph [ref=e345]: 日常の作業向けに準備中の、ブラウザ内ツールです。
+              - generic [ref=e346]: 近日追加
+            - generic [ref=e347]:
+              - generic [ref=e348]:
+                - generic [ref=e349]: JSON フォーマッター
+                - generic [ref=e352]: 開発中
+              - generic [ref=e353]:
+                - generic [ref=e354]: Base64 エンコーダー
+                - generic [ref=e357]: 開発中
+              - generic [ref=e358]:
+                - generic [ref=e359]: パレット抽出
+                - generic [ref=e362]: 近日
+              - generic [ref=e363]:
+                - generic [ref=e364]: QR 生成
+                - generic [ref=e367]: 近日
+              - generic [ref=e368]:
+                - generic [ref=e369]: Markdown を HTML に
+                - generic [ref=e372]: 近日
+              - generic [ref=e373]:
+                - generic [ref=e374]: ファビコン生成
+                - generic [ref=e377]: 近日
+              - generic [ref=e378]:
+                - generic [ref=e379]: CSS 圧縮
+                - generic [ref=e382]: 近日
+              - generic [ref=e383]:
+                - generic [ref=e384]: UUID 生成
+                - generic [ref=e387]: 近日
+          - generic [ref=e389]:
+            - generic [ref=e392]:
+              - heading "欲しいツールがありませんか？" [level=4] [ref=e393]
+              - paragraph [ref=e394]: Webify はコミュニティで育ちます。アルゴリズムや機能の提案をどうぞ。
+            - link "GitHub でリクエスト" [ref=e396] [cursor=pointer]:
+              - /url: https://github.com
+  - generic [ref=e397]:
+    - navigation "最近のツールとショートカット" [ref=e398]:
+      - generic [ref=e399]:
+        - link "画像を圧縮" [ref=e400] [cursor=pointer]:
+          - /url: /ja/image-tools/compress-image
+          - generic [ref=e403]:
+            - generic [ref=e404]: 圧縮
+            - generic [ref=e405]: 一括処理
+        - link "画像をリサイズ" [ref=e406] [cursor=pointer]:
+          - /url: /ja/image-tools/resize-image
+          - generic [ref=e409]:
+            - generic [ref=e410]: リサイズ
+            - generic [ref=e411]: 比率を維持
+        - link "動画フレーム抽出" [ref=e412] [cursor=pointer]:
+          - /url: /ja/video-tools/video-frame-extractor
+          - generic [ref=e415]:
+            - generic [ref=e416]: フレーム
+            - generic [ref=e417]: 静止画を抽出
+      - button "ツールランチャー" [expanded] [ref=e419] [cursor=pointer]
+      - generic [ref=e420]:
+        - link "HEIC を JPG に" [ref=e421] [cursor=pointer]:
+          - /url: /ja/image-tools/heic-to-jpg
+          - generic [ref=e424]:
+            - generic [ref=e425]: HEIC
+            - generic [ref=e426]: Apple の写真
+        - link "スクリーンショット墨消し" [ref=e427] [cursor=pointer]:
+          - /url: /ja/privacy-tools/screenshot-redactor
+          - generic [ref=e430]:
+            - generic [ref=e431]: 墨消し
+            - generic [ref=e432]: モザイクで隠す
+        - link "メタデータを削除" [ref=e433] [cursor=pointer]:
+          - /url: /ja/privacy-tools/remove-metadata
+          - generic [ref=e436]:
+            - generic [ref=e437]: EXIF
+            - generic [ref=e438]: メタデータを除去
+    - generic [ref=e439]:
+      - generic [ref=e440]: ローカル処理
+      - generic [aria-hidden] [ref=e442]: ·
+      - button "⌘ / Ctrl + K でツールを探す" [ref=e443] [cursor=pointer]
+  - generic [ref=e445]:
+    - button "Toggle Nuxt DevTools" [ref=e446] [cursor=pointer]
+    - generic "Page load time" [ref=e450]:
+      - generic [ref=e451]: "95"
+      - generic [ref=e452]: ms
+    - button "Toggle Component Inspector" [ref=e454] [cursor=pointer]
+  - region "Notifications (F8)":
+    - list
+  - dialog "ツールランチャー" [ref=e462]:
+    - generic [ref=e463]:
+      - heading "ツールランチャー" [level=2] [ref=e464]
+      - generic [ref=e465]:
+        - generic [ref=e466]:
+          - searchbox "ツールを検索" [active] [ref=e467]
+          - generic [ref=e468]:
+            - generic [ref=e469]: ⌘ / Ctrl K
+            - button "ツールランチャー を閉じる" [ref=e470] [cursor=pointer]
+        - generic [ref=e472]:
+          - group "ツールカテゴリ" [ref=e473]:
+            - button "すべて" [pressed] [ref=e474] [cursor=pointer]
+            - button "人気" [ref=e476] [cursor=pointer]
+            - button "画像" [ref=e477] [cursor=pointer]
+            - button "ドキュメント" [ref=e478] [cursor=pointer]
+            - button "動画" [ref=e479] [cursor=pointer]
+            - button "プライバシー" [ref=e480] [cursor=pointer]
+            - button "メタデータ" [ref=e481] [cursor=pointer]
+          - status [ref=e482]: 17 件のツール
+      - generic [ref=e483]:
+        - link "EXIF ビューア 端末内で処理 · JPG · PNG · WebP" [ref=e484] [cursor=pointer]:
+          - /url: /ja/metadata-tools/exif-viewer
+          - generic [ref=e487]: EXIF ビューア
+          - generic [ref=e488]: 端末内で処理 · JPG · PNG · WebP
+        - link "動画フレーム抽出 端末内で処理 · JPEG フレーム" [ref=e489] [cursor=pointer]:
+          - /url: /ja/video-tools/video-frame-extractor
+          - generic [ref=e492]: 動画フレーム抽出
+          - generic [ref=e493]: 端末内で処理 · JPEG フレーム
+        - link "スクリーンショット墨消し 端末内で処理 · JPG · PNG · WebP" [ref=e494] [cursor=pointer]:
+          - /url: /ja/privacy-tools/screenshot-redactor
+          - generic [ref=e497]: スクリーンショット墨消し
+          - generic [ref=e498]: 端末内で処理 · JPG · PNG · WebP
+        - link "画像を圧縮 端末内で処理 · JPG · PNG · WebP" [ref=e499] [cursor=pointer]:
+          - /url: /ja/image-tools/compress-image
+          - generic [ref=e502]: 画像を圧縮
+          - generic [ref=e503]: 端末内で処理 · JPG · PNG · WebP
+        - link "メタデータを削除 GPS と EXIF を削除" [ref=e504] [cursor=pointer]:
+          - /url: /ja/privacy-tools/remove-metadata
+          - generic [ref=e507]: メタデータを削除
+          - generic [ref=e508]: GPS と EXIF を削除
+        - link "画像をリサイズ サイズを指定" [ref=e509] [cursor=pointer]:
+          - /url: /ja/image-tools/resize-image
+          - generic [ref=e512]: 画像をリサイズ
+          - generic [ref=e513]: サイズを指定
+        - link "画像変換 JPG · PNG · WebP" [ref=e514] [cursor=pointer]:
+          - /url: /ja/image-tools/convert-image
+          - generic [ref=e517]: 画像変換
+          - generic [ref=e518]: JPG · PNG · WebP
+        - button "画像をトリミング 近日" [disabled] [ref=e519]:
+          - generic [ref=e522]: 画像をトリミング
+          - generic [ref=e523]: 近日
+        - link "HEIC を JPG に HEIC · HEIF → JPG" [ref=e524] [cursor=pointer]:
+          - /url: /ja/image-tools/heic-to-jpg
+          - generic [ref=e527]: HEIC を JPG に
+          - generic [ref=e528]: HEIC · HEIF → JPG
+        - link "PNG 最適化 可逆 · 静止 PNG" [ref=e529] [cursor=pointer]:
+          - /url: /ja/image-tools/png-optimizer
+          - generic [ref=e532]: PNG 最適化
+          - generic [ref=e533]: 可逆 · 静止 PNG
+        - button "SVG 最適化 近日" [disabled] [ref=e534]:
+          - generic [ref=e537]: SVG 最適化
+          - generic [ref=e538]: 近日
+        - link "PDF を結合 端末内で処理" [ref=e539] [cursor=pointer]:
+          - /url: /ja/document-tools/merge-pdf
+          - generic [ref=e542]: PDF を結合
+          - generic [ref=e543]: 端末内で処理
+        - link "PDF を分割 端末内で処理" [ref=e544] [cursor=pointer]:
+          - /url: /ja/document-tools/split-pdf
+          - generic [ref=e547]: PDF を分割
+          - generic [ref=e548]: 端末内で処理
+        - button "ドキュメントビューア 近日" [disabled] [ref=e549]:
+          - generic [ref=e552]: ドキュメントビューア
+          - generic [ref=e553]: 近日
+        - button "動画サムネイル 近日" [disabled] [ref=e554]:
+          - generic [ref=e557]: 動画サムネイル
+          - generic [ref=e558]: 近日
+        - button "動画コンタクトシート 近日" [disabled] [ref=e559]:
+          - generic [ref=e562]: 動画コンタクトシート
+          - generic [ref=e563]: 近日
+        - button "動画のミュートと音声削除 近日" [disabled] [ref=e564]:
+          - generic [ref=e567]: 動画のミュートと音声削除
+          - generic [ref=e568]: 近日
+      - generic [ref=e569]:
+        - generic [ref=e570]: ↑↓ 移動
+        - generic [ref=e571]: ↵ 開く
+        - button "Esc 閉じる" [ref=e572] [cursor=pointer]

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, inject, onBeforeUnmount, onMounted, ref, unref, watch, type ComputedRef } from 'vue'
 import type { PreviewImage } from './types'
 
 const props = withDefaults(defineProps<{
@@ -62,12 +62,15 @@ function restoreFocus(event: Event) {
   previousFocus = null
 }
 
-const dialogContent = {
-  'aria-label': 'Image preview',
+const previewFallback = { title: 'Image preview', close: 'Close preview', previous: 'Previous image', next: 'Next image' }
+const injectedCopy = inject<ComputedRef<{ preview?: Partial<typeof previewFallback> }> | null>('webify-copy', null)
+const previewCopy = computed(() => ({ ...previewFallback, ...unref(injectedCopy)?.preview }))
+const dialogContent = computed(() => ({
+  'aria-label': previewCopy.value.title,
   'aria-modal': true,
   onOpenAutoFocus: enterFocus,
   onCloseAutoFocus: restoreFocus,
-}
+}))
 
 function syncKeyboard(isVisible: boolean, wasVisible = false) {
   document.removeEventListener('keydown', onKeydown, true)
@@ -101,7 +104,7 @@ onBeforeUnmount(() => {
 <template>
   <UModal
     :open="visible"
-    title="Image preview"
+    :title="previewCopy.title"
     :fullscreen="true"
     :transition="false"
     :close="false"
@@ -119,15 +122,15 @@ onBeforeUnmount(() => {
         <div v-if="item && $slots.actions" class="image-previewer-actions">
           <slot name="actions" :item="item" :index="activeIndex" />
         </div>
-        <button ref="closeButton" type="button" class="image-previewer-control" aria-label="Close preview" @click.stop="close">
+        <button ref="closeButton" type="button" class="image-previewer-control" :aria-label="previewCopy.close" @click.stop="close">
           <UIcon name="i-lucide-x" aria-hidden="true" />
         </button>
       </div>
       <template v-if="items.length > 1">
-        <button type="button" class="image-previewer-control image-previewer-previous" aria-label="Previous image" :disabled="!hasPrevious" @click.stop="navigate(-1)">
+        <button type="button" class="image-previewer-control image-previewer-previous" :aria-label="previewCopy.previous" :disabled="!hasPrevious" @click.stop="navigate(-1)">
           <UIcon name="i-lucide-chevron-left" aria-hidden="true" />
         </button>
-        <button type="button" class="image-previewer-control image-previewer-next" aria-label="Next image" :disabled="!hasNext" @click.stop="navigate(1)">
+        <button type="button" class="image-previewer-control image-previewer-next" :aria-label="previewCopy.next" :disabled="!hasNext" @click.stop="navigate(1)">
           <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
         </button>
       </template>

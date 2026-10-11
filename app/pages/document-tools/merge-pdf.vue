@@ -6,13 +6,14 @@ import { PDF_UNREADABLE_MESSAGE, readPdfInfo } from '~/processing/pdf/info'
 import type { ProcessingProgress } from '~/processing/types'
 
 definePageMeta({ layout: 'default' })
-useSeoMeta({
-  title: 'Merge PDF | Webify.tools',
-  description: 'Combine multiple PDF files into one directly in your browser. Fast, private, and processed locally.',
+const { t, tp, localePath } = useI18n()
+const tool = useLocalizedTool('merge-pdf')
+const category = useCategoryCopy('document-tools')
+usePageSeo({
+  title: () => tool.value.seoTitle,
+  description: () => tool.value.seoDescription,
 })
-const config = useRuntimeConfig()
-useHead({ titleTemplate: '%s', link: [{ rel: 'canonical', href: new URL('/en/pdf-tools/merge-pdf', config.public.siteUrl).href }] })
-const { localePath } = useLocaleRoute()
+const userMessage = useUserMessage()
 
 interface MergeItem {
   id: string
@@ -51,19 +52,17 @@ const pageTotal = computed(() => items.value.some(item => item.pageCount == null
   : items.value.reduce((sum, item) => sum + (item.pageCount ?? 0), 0))
 const totalSize = computed(() => items.value.reduce((sum, item) => sum + item.file.size, 0))
 const summary = computed(() => {
-  const count = items.value.length
-  const files = `${count} ${count === 1 ? 'PDF' : 'PDFs'}`
+  const files = tp('common.pdfFileCount', items.value.length)
   const size = formatImageBytes(totalSize.value)
-  if (pageTotal.value == null) return `${files} · ${size}`
-  const pages = `${pageTotal.value} ${pageTotal.value === 1 ? 'page' : 'pages'}`
-  return `${files} · ${pages} · ${size}`
+  if (pageTotal.value == null) return t('pages.merge.summaryShort', { files, size })
+  return t('pages.merge.summary', { files, pages: tp('common.pageCount', pageTotal.value), size })
 })
 const needsAnother = computed(() => {
   const only = items.value.length === 1 ? items.value[0] : undefined
   return !!only && !processing.value && !only.reading && !only.error && only.pageCount != null
 })
 const canMerge = computed(() => !processing.value && items.value.length >= 2 && items.value.every(item => item.pageCount != null && !item.error && !item.reading))
-const resultMeta = computed(() => result.value ? `${result.value.pageCount} ${result.value.pageCount === 1 ? 'page' : 'pages'} · ${formatImageBytes(result.value.size)}` : '')
+const resultMeta = computed(() => result.value ? `${tp('common.pageCount', result.value.pageCount)} · ${formatImageBytes(result.value.size)}` : '')
 const showProgress = computed(() => processing.value && progress.value.stage === 'combining' && progress.value.value > 0 && progress.value.value < 1)
 
 function createId() {
@@ -77,8 +76,8 @@ function messageFor(cause: unknown, fallback: string) {
 }
 
 function pagesLabel(item: MergeItem) {
-  if (item.pageCount == null) return 'Reading PDF…'
-  return item.pageCount === 1 ? '1 page' : `${item.pageCount} pages`
+  if (item.pageCount == null) return t('common.readingPdf')
+  return tp('common.pageCount', item.pageCount)
 }
 
 function clearResult() {
@@ -265,27 +264,29 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="merge-tool">
-    <nav aria-label="Breadcrumb" class="merge-breadcrumb">
-      <NuxtLink :to="localePath('/pdf-tools')">PDF Tools</NuxtLink>
+    <nav :aria-label="t('common.breadcrumb')" class="merge-breadcrumb">
+      <NuxtLink :to="localePath('/')">{{ t('common.home') }}</NuxtLink>
       <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
-      <span aria-current="page">Merge PDF</span>
+      <NuxtLink :to="localePath('/document-tools')">{{ category.name }}</NuxtLink>
+      <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
+      <span aria-current="page">{{ tool.name }}</span>
     </nav>
     <header class="merge-heading">
-      <h1>Merge PDF</h1>
-      <p>Combine multiple PDF files into one directly in your browser.</p>
+      <h1>{{ tool.name }}</h1>
+      <p>{{ tool.description }}</p>
     </header>
 
     <div v-if="!items.length" ref="pickerArea" class="merge-entry">
       <FilePicker
         accept="application/pdf,.pdf"
-        primary-text="Drop your PDFs here"
+        :primary-text="t('pages.merge.drop')"
         multiple
         local-only
         @select="addFiles"
       />
     </div>
 
-    <section v-else class="merge-workspace" :aria-busy="processing" aria-label="PDFs to merge">
+    <section v-else class="merge-workspace" :aria-busy="processing" :aria-label="t('pages.merge.workspace')">
       <div class="merge-surface">
         <ul ref="list" class="merge-list">
           <li
@@ -300,7 +301,7 @@ onBeforeUnmount(() => {
             @drop="onDrop(index)"
             @dragend="onDragEnd"
           >
-            <span class="merge-grip" :class="{ 'is-active': canDrag }" title="Drag to reorder" aria-hidden="true">
+            <span class="merge-grip" :class="{ 'is-active': canDrag }" :title="t('pages.merge.reorder')" aria-hidden="true">
               <UIcon name="i-lucide-grip-vertical" />
             </span>
             <span class="merge-index">{{ index + 1 }}</span>
@@ -309,17 +310,17 @@ onBeforeUnmount(() => {
                 <UIcon name="i-lucide-file-text" class="merge-doc" aria-hidden="true" />
                 <p class="merge-name" :title="item.file.name">{{ item.file.name }}</p>
               </div>
-              <p v-if="item.error" class="merge-meta is-error" role="alert">{{ item.error }}</p>
+              <p v-if="item.error" class="merge-meta is-error" role="alert">{{ userMessage(item.error) }}</p>
               <p v-else class="merge-meta">{{ pagesLabel(item) }} <span aria-hidden="true">·</span> {{ formatImageBytes(item.file.size) }}</p>
             </div>
             <div class="merge-row-actions">
-              <button type="button" class="merge-icon-button" data-move="up" :disabled="index === 0" :aria-label="`Move ${item.file.name} up`" @click="move(index, -1)">
+              <button type="button" class="merge-icon-button" data-move="up" :disabled="index === 0" :aria-label="t('pages.merge.moveUp', { name: item.file.name })" @click="move(index, -1)">
                 <UIcon name="i-lucide-chevron-up" aria-hidden="true" />
               </button>
-              <button type="button" class="merge-icon-button" data-move="down" :disabled="index === items.length - 1" :aria-label="`Move ${item.file.name} down`" @click="move(index, 1)">
+              <button type="button" class="merge-icon-button" data-move="down" :disabled="index === items.length - 1" :aria-label="t('pages.merge.moveDown', { name: item.file.name })" @click="move(index, 1)">
                 <UIcon name="i-lucide-chevron-down" aria-hidden="true" />
               </button>
-              <button type="button" class="merge-icon-button merge-remove" data-move="remove" :aria-label="`Remove ${item.file.name}`" @click="removeItem(item.id)">
+              <button type="button" class="merge-icon-button merge-remove" data-move="remove" :aria-label="t('pages.merge.remove', { name: item.file.name })" @click="removeItem(item.id)">
                 <UIcon name="i-lucide-x" aria-hidden="true" />
               </button>
             </div>
@@ -327,7 +328,7 @@ onBeforeUnmount(() => {
         </ul>
         <input ref="addInput" class="merge-file-input" type="file" accept="application/pdf,.pdf" multiple tabindex="-1" aria-hidden="true" @change="onAddFiles">
         <button type="button" class="merge-add" @click="addInput?.click()">
-          <UIcon name="i-lucide-plus" aria-hidden="true" />Add PDFs
+          <UIcon name="i-lucide-plus" aria-hidden="true" />{{ t('pages.merge.add') }}
         </button>
       </div>
 
@@ -335,23 +336,23 @@ onBeforeUnmount(() => {
         <p class="merge-summary">{{ summary }}</p>
         <div class="merge-bar-actions">
           <button type="button" class="merge-primary" :disabled="!canMerge" :aria-busy="processing" :aria-describedby="needsAnother ? 'merge-hint' : undefined" @click="merge">
-            {{ processing ? 'Merging…' : 'Merge PDFs' }}
+            {{ processing ? t('pages.merge.merging') : t('pages.merge.merge') }}
           </button>
-          <button v-if="processing" type="button" class="merge-quiet" @click="cancelMerge">Cancel</button>
+          <button v-if="processing" type="button" class="merge-quiet" @click="cancelMerge">{{ t('common.cancel') }}</button>
         </div>
       </div>
-      <p v-if="needsAnother" id="merge-hint" class="merge-hint">Add at least one more PDF.</p>
-      <p v-if="processing" class="merge-status" role="status">{{ progress.message || 'Merging…' }}</p>
+      <p v-if="needsAnother" id="merge-hint" class="merge-hint">{{ t('pages.merge.needAnother') }}</p>
+      <p v-if="processing" class="merge-status" role="status">{{ progress.message ? userMessage(progress.message) : t('pages.merge.merging') }}</p>
       <div v-if="showProgress" class="merge-progress" aria-hidden="true"><span :style="{ transform: `scaleX(${progress.value})` }" /></div>
-      <p v-if="actionError" class="merge-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ actionError }}</p>
+      <p v-if="actionError" class="merge-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ userMessage(actionError) }}</p>
 
       <div v-if="result" class="merge-result" role="status">
         <div class="merge-result-copy">
-          <p class="merge-result-title">Merged PDF ready</p>
+          <p class="merge-result-title">{{ t('pages.merge.ready') }}</p>
           <p class="merge-result-meta">{{ resultMeta }}</p>
         </div>
         <a class="merge-download" :href="result.url" download="merged.pdf">
-          <UIcon name="i-lucide-download" aria-hidden="true" />Download merged PDF
+          <UIcon name="i-lucide-download" aria-hidden="true" />{{ t('pages.merge.download') }}
         </a>
       </div>
     </section>

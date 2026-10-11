@@ -100,8 +100,9 @@
 .tool-tone-emerald .tool-icon { background: #10b9811a; color: #059669; }
 .tool-tone-blue .tool-icon { background: #3b82f61a; color: #2563eb; }
 .tool-tone-purple .tool-icon { background: #a855f71a; color: #9333ea; }
-.tool-badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; line-height: 14px; font-weight: 600; background: #f59e0b1a; color: #b45309; }
-.tool-badge-private { background: #10b9811a; color: #047857; }
+.tool-badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; line-height: 14px; font-weight: 600; background: #f59e0b1a; color: #b45309; overflow-wrap: anywhere; }
+.tool-badge-privacy, .tool-badge-private { background: #10b9811a; color: #047857; }
+.tool-card h3, .tool-card p { overflow-wrap: anywhere; }
 .tool-detail { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 20px; padding-top: 12px; font-size: 11px; line-height: 14px; color: #565e74; }
 .tool-count { padding: 2px 8px; border-radius: 999px; background: #e5eeff; font-size: 11px; line-height: 14px; color: #565e74; }
 @media (max-width: 639px) { .tools-home { padding-top: 24px; } .tools-home h1 { font-size: 30px; line-height: 38px; } .tools-home h2.text-headline-xl { font-size: 30px; line-height: 38px; } }

@@ -1,3 +1,5 @@
+import { legacyDocumentRedirectRules } from './app/utils/legacy-document-redirects'
+
 const clerkConfigured = Boolean(process.env.NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY?.trim() && process.env.NUXT_CLERK_SECRET_KEY?.trim())
 const creemPaymentEnabled = process.env.NUXT_CREEM_PAYMENT_ENABLED === 'true'
 export default defineNuxtConfig({
@@ -24,7 +26,10 @@ export default defineNuxtConfig({
   vite: { worker: { format: 'es' } },
   css: ['~/assets/css/main.css'],
   nitro: { preset: 'cloudflare-module' },
-  routeRules: { '/dashboard/**': { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } } },
+  routeRules: {
+    '/dashboard/**': { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } },
+    ...legacyDocumentRedirectRules(),
+  },
   runtimeConfig: {
     creemPaymentEnabled,
     wrangler: { configPath: './wrangler.jsonc', persistDir: './.wrangler/state/v3' },

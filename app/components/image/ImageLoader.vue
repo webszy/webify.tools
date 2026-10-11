@@ -1,5 +1,16 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, unref, watch, type ComputedRef } from 'vue'
+
+const loaderFallback = {
+  unable: 'Unable to load image',
+  unableNamed: 'Unable to load image: {alt}',
+  preparing: 'Preparing image…',
+}
+const injectedCopy = inject<ComputedRef<{ imageLoader?: Partial<typeof loaderFallback> }> | null>('webify-copy', null)
+const loaderCopy = computed(() => ({ ...loaderFallback, ...unref(injectedCopy)?.imageLoader }))
+function fillLoader(template: string, alt: string) {
+  return template.replaceAll('{alt}', alt)
+}
 
 const props = withDefaults(defineProps<{
   src: string
@@ -155,11 +166,11 @@ onBeforeUnmount(() => {
     >
     <div v-if="state === 'error'" class="image-loader-error">
       <UIcon name="i-lucide-image-off" class="image-loader-error-icon" aria-hidden="true" />
-      <span>Unable to load image</span>
+      <span>{{ loaderCopy.unable }}</span>
     </div>
     <!-- Keep the live region mounted so later status changes can be announced. -->
     <span class="image-loader-status" :class="{ 'image-loader-status-visible': preparing }" role="status" aria-live="polite" aria-atomic="true" :aria-busy="false">
-      {{ state === 'error' ? (alt ? `Unable to load image: ${alt}` : 'Unable to load image') : preparing ? 'Preparing image…' : '' }}
+      {{ state === 'error' ? (alt ? fillLoader(loaderCopy.unableNamed, alt) : loaderCopy.unable) : preparing ? loaderCopy.preparing : '' }}
     </span>
   </div>
 </template>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'dashboard' })
-useSeoMeta({ title: 'Dashboard' })
+const { t } = useI18n()
+usePageSeo({ title: () => t('auth.dashboard'), robots: 'noindex, nofollow' })
 </script>
 <template><DashboardOverview /></template>

@@ -3,9 +3,24 @@
 import type { Tool } from '~/data/tools'
 import { formatPopularity } from '~/utils/format-popularity'
 
-const { localePath } = useLocaleRoute()
+defineOptions({ inheritAttrs: false })
 
-withDefaults(defineProps<Pick<Tool, 'name' | 'url' | 'description' | 'icon' | 'detail' | 'badge' | 'tone' | 'popularity'>>(), { icon: 'i-lucide-wrench', tone: 'neutral', popularity: 0 })
+const { localePath } = useLocaleRoute()
+const { t } = useI18n()
+
+const props = withDefaults(defineProps<{
+  name: string
+  url: string
+  status?: Tool['status']
+  description?: string
+  icon?: string
+  detail?: string
+  badge?: string
+  badgeTone?: Tool['badgeTone']
+  tone?: Tool['tone']
+  popularity?: number
+}>(), { icon: 'i-lucide-wrench', tone: 'neutral', popularity: 0, status: 'ready', badge: '', description: '', detail: '', badgeTone: undefined })
+const badgeClass = computed(() => props.status !== 'coming' && props.badgeTone ? `tool-badge-${props.badgeTone}` : '')
 </script>
 <template>
   <NuxtLink :to="localePath(url)" class="tool-card" :class="[badge ? 'tool-card-featured' : '', `tool-tone-${tone}`]">
@@ -20,22 +35,22 @@ withDefaults(defineProps<Pick<Tool, 'name' | 'url' | 'description' | 'icon' | 'd
     </div>
     <div class="tool-detail">
       <span v-if="detail">{{ detail }}</span>
-      <span class="tool-popularity" :aria-label="`Popularity: ${formatPopularity(popularity)}`">
+      <span class="tool-popularity" :aria-label="t('common.popularity', { value: formatPopularity(popularity) })">
         <span aria-hidden="true">🔥</span> {{ formatPopularity(popularity) }}
       </span>
     </div>
-    <span v-if="badge" class="tool-badge" :class="{ 'tool-badge-private': badge === 'Privacy', 'tool-badge-video': badge === 'Video', 'tool-badge-image': badge === 'Image' }">{{ badge }}</span>
+    <span v-if="badge" class="tool-badge" :class="badgeClass">{{ badge }}</span>
     <UIcon name="i-lucide-chevron-right" class="tool-card-arrow" aria-hidden="true" />
   </NuxtLink>
 </template>
 
 <style scoped>
-.tool-tone-emerald .tool-badge-private {
+.tool-tone-emerald .tool-badge-privacy {
   background: #10b9811a;
   color: #059669;
 }
 
-.tool-tone-purple .tool-badge-private {
+.tool-tone-purple .tool-badge-privacy {
   background: #a855f71a;
   color: #9333ea;
 }
@@ -80,8 +95,11 @@ withDefaults(defineProps<Pick<Tool, 'name' | 'url' | 'description' | 'icon' | 'd
   top: 20px;
   right: 20px;
   width: max-content;
+  max-width: 7.5rem;
   text-align: center;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
 }
 
 .tool-detail {

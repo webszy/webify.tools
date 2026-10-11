@@ -1,10 +1,11 @@
 <script setup lang="ts">
 
-import type { Tool } from '~/data/tools'
+import type { LocalizedTool } from '~/composables/useLocalizedTools'
 
 const { localePath } = useLocaleRoute()
+const { tp } = useI18n()
 
-defineProps<{ title: string, tools: Tool[], url?: string, description?: string, hint?: string, featured?: boolean }>()
+defineProps<{ title: string, tools: LocalizedTool[], url?: string, description?: string, hint?: string, featured?: boolean }>()
 </script>
 <template>
   <section class="w-full max-w-7xl mx-auto px-gutter-desktop mb-14">
@@ -15,7 +16,7 @@ defineProps<{ title: string, tools: Tool[], url?: string, description?: string, 
             <NuxtLink v-if="url" :to="localePath(url)" class="hover:text-primary transition-colors">{{ title }}</NuxtLink>
             <template v-else>{{ title }}</template>
           </h2>
-          <span v-if="!featured" class="tool-count">{{ tools.length }} {{ tools.length === 1 ? 'tool' : 'tools' }}</span>
+          <span v-if="!featured" class="tool-count">{{ tp('common.toolCount', tools.length) }}</span>
         </div>
         <p v-if="description" class="text-body-sm text-secondary mt-0.5">{{ description }}</p>
       </div>

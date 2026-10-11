@@ -1,5 +1,43 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, useId, watch } from 'vue'
+import { computed, inject, onBeforeUnmount, ref, unref, useId, watch, type ComputedRef } from 'vue'
+
+type PickerCopy = {
+  dropToOpen: string
+  dropFile: string
+  dropFiles: string
+  chooseFile: string
+  chooseFiles: string
+  orChoose: string
+  ready: string
+  readyNamed: string
+  filesSelected: { one: string, other: string }
+  filesSelectedReady: { one: string, other: string }
+  staysOnDevice: string
+  unsupportedType: string
+  tooLarge: string
+  tooMany: string
+}
+
+const pickerFallback: PickerCopy = {
+  dropToOpen: 'Drop to open',
+  dropFile: 'Drop your file here',
+  dropFiles: 'Drop your files here',
+  chooseFile: 'Choose a file from your device',
+  chooseFiles: 'Choose files from your device',
+  orChoose: 'or choose from your device',
+  ready: 'Ready',
+  readyNamed: '{name}. Ready',
+  filesSelected: { one: '{count} file selected', other: '{count} files selected' },
+  filesSelectedReady: { one: '{count} file selected. Ready', other: '{count} files selected. Ready' },
+  staysOnDevice: 'Stays on your device',
+  unsupportedType: 'Unsupported file type',
+  tooLarge: 'This file is too large',
+  tooMany: 'Too many files',
+}
+
+function fillCopy(template: string, vars: Record<string, string | number>) {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) => key in vars ? String(vars[key]) : match)
+}
 
 const props = withDefaults(defineProps<{
   accept?: string
@@ -20,6 +58,8 @@ const emit = defineEmits<{
   invalid: [error: { code: 'type' | 'size' | 'count', message: string, files: File[] }]
 }>()
 
+const injectedCopy = inject<ComputedRef<{ filePicker?: Partial<PickerCopy> }> | null>('webify-copy', null)
+const copy = computed(() => ({ ...pickerFallback, ...unref(injectedCopy)?.filePicker }))
 const id = useId()
 const input = ref<HTMLInputElement | null>(null)
 const dragDepth = ref(0)
@@ -28,7 +68,7 @@ const accepted = ref('')
 const announcement = ref('')
 let acceptedTimer: ReturnType<typeof setTimeout> | undefined
 const state = computed(() => props.disabled ? 'disabled' : dragDepth.value > 0 ? 'drag-active' : error.value ? 'invalid' : accepted.value ? 'accepted' : 'idle')
-const primary = computed(() => state.value === 'drag-active' ? 'Drop to open' : state.value === 'accepted' ? accepted.value : props.primaryText ?? (props.multiple ? 'Drop your files here' : 'Drop your file here'))
+const primary = computed(() => state.value === 'drag-active' ? copy.value.dropToOpen : state.value === 'accepted' ? accepted.value : props.primaryText ?? (props.multiple ? copy.value.dropFiles : copy.value.dropFile))
 
 function choose() {
   if (!props.disabled) input.value?.click()
@@ -52,14 +92,15 @@ function receive(files: File[]) {
 
   // Validate the entire selection consistently for choose, drop and paste.
   if (code) {
-    error.value = { type: 'Unsupported file type', size: 'This file is too large', count: 'Too many files' }[code]
+    error.value = { type: copy.value.unsupportedType, size: copy.value.tooLarge, count: copy.value.tooMany }[code]
     announcement.value = error.value
     emit('invalid', { code, message: error.value, files })
     return
   }
 
-  accepted.value = files.length === 1 ? files[0]!.name : `${files.length} files selected`
-  announcement.value = `${accepted.value}. Ready`
+  const form = files.length === 1 ? 'one' : 'other'
+  accepted.value = files.length === 1 ? files[0]!.name : fillCopy(copy.value.filesSelected[form], { count: files.length })
+  announcement.value = files.length === 1 ? fillCopy(copy.value.readyNamed, { name: files[0]!.name }) : fillCopy(copy.value.filesSelectedReady[form], { count: files.length })
   acceptedTimer = setTimeout(() => { accepted.value = '' }, 300)
   // No delayed hand-off: the parent can replace/unmount this picker immediately.
   emit('select', files)
@@ -126,7 +167,7 @@ onBeforeUnmount(() => clearTimeout(acceptedTimer))
       type="button"
       class="file-picker-well"
       :disabled="disabled"
-      :aria-label="multiple ? 'Choose files from your device' : 'Choose a file from your device'"
+      :aria-label="multiple ? copy.chooseFiles : copy.chooseFile"
       :aria-describedby="[localOnly ? `${id}-trust` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined"
       @click="choose"
     >
@@ -134,10 +175,10 @@ onBeforeUnmount(() => clearTimeout(acceptedTimer))
         <UIcon :name="state === 'accepted' ? 'i-lucide-check' : 'i-lucide-file-plus-2'" />
       </span>
       <span class="file-picker-primary">{{ primary }}</span>
-      <span class="file-picker-secondary">{{ state === 'accepted' ? 'Ready' : 'or choose from your device' }}</span>
+      <span class="file-picker-secondary">{{ state === 'accepted' ? copy.ready : copy.orChoose }}</span>
       <span v-if="localOnly" :id="`${id}-trust`" class="file-picker-trust">
         <UIcon name="i-lucide-shield-check" aria-hidden="true" />
-        Stays on your device
+        {{ copy.staysOnDevice }}
       </span>
       <span v-if="error" :id="`${id}-error`" class="file-picker-error">{{ error }}</span>
     </button>

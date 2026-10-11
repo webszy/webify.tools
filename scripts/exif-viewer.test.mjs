@@ -28,6 +28,11 @@ function session(t, reader) {
     definePageMeta() {}, useSeoMeta() {}, useHead() {},
     useRuntimeConfig: () => ({ public: { siteUrl: 'http://localhost:3001' } }),
     useLocaleRoute: () => ({ localePath: path => `/en${path}` }),
+    useI18n: () => ({ t: (path) => path, tp: (_path, count) => String(count), htmlLang: { value: 'en' }, localePath: (path) => `/en${path}` }),
+    usePageSeo() {},
+    useLocalizedTool: () => ({ value: { name: 'EXIF Viewer', description: '', seoTitle: '', seoDescription: '', detail: '', badge: '', keywords: '' } }),
+    useCategoryCopy: () => ({ value: { name: 'Metadata Tools', description: '', short: 'Metadata', hint: '' } }),
+    useUserMessage: () => (message) => message,
     useTemplateRef: () => ref(null),
     onBeforeUnmount: fn => cleanups.push(fn),
   }))

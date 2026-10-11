@@ -1,15 +1,19 @@
+<script setup lang="ts">
+const { t } = useI18n()
+</script>
+
 <template>
   <section class="home-hero relative isolate overflow-hidden w-full max-w-7xl mx-auto px-gutter-desktop py-12">
     <div class="flex flex-col items-center text-center max-w-[1040px] mx-auto">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest shadow-sm mb-6 text-secondary border border-outline-variant/60">
+      <div class="inline-flex max-w-full items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest shadow-sm mb-6 text-secondary border border-outline-variant/60">
         <UIcon class="shrink-0 text-[15px] text-emerald-600" name="i-lucide-shield-check" aria-hidden="true" />
-        <span class="text-label-sm sm:text-body-sm font-medium">Processed locally · Files never leave your device</span>
+        <span class="text-label-sm sm:text-body-sm font-medium">{{ t('home.localBadge') }}</span>
       </div>
-      <h1 class="font-headline-xl text-[clamp(36px,8.5vw,42px)] md:text-[clamp(48px,6.5vw,52px)] lg:text-[clamp(56px,5vw,60px)] leading-[1.08] text-on-surface tracking-[-0.035em] font-bold max-w-full mb-5">
-        Useful tools. Just <span class="webify-brand bg-linear-to-r from-[#2563eb] via-primary-container to-primary bg-clip-text text-transparent">Webify.</span>
+      <h1 class="font-headline-xl text-[clamp(36px,8.5vw,42px)] md:text-[clamp(48px,6.5vw,52px)] lg:text-[clamp(56px,5vw,60px)] leading-[1.08] text-on-surface tracking-[-0.035em] font-bold max-w-full mb-5 overflow-wrap-anywhere">
+        {{ t('home.titleBefore') }}<span class="webify-brand bg-linear-to-r from-[#2563eb] via-primary-container to-primary bg-clip-text text-transparent">{{ t('home.titleBrand') }}</span>
       </h1>
       <p class="font-body-lg text-[16px] sm:text-[18px] lg:text-[19px] leading-[1.55] text-slate-600 font-normal max-w-[900px] mx-auto">
-        Fast, simple tools for images, videos, privacy, and everyday web tasks.
+        {{ t('home.subtitle') }}
       </p>
     </div>
   </section>
@@ -52,6 +56,8 @@
     filter: blur(16px);
   }
 }
+
+.overflow-wrap-anywhere { overflow-wrap: anywhere; }
 
 .webify-brand {
   position: relative;

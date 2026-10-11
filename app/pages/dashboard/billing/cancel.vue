@@ -1,5 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'dashboard' })
-useSeoMeta({ title: 'Checkout canceled' })
+const { t } = useI18n()
+usePageSeo({ title: () => t('billing.checkoutCanceled'), robots: 'noindex, nofollow' })
 </script>
-<template><section class="card"><h1>Checkout closed.</h1><p>If you completed a payment, check your billing history for its status.</p><UButton to="/dashboard/billing">Back to billing</UButton></section></template>
+<template><section class="card"><h1>{{ t('billing.checkoutClosed') }}</h1><p>{{ t('billing.checkoutBody') }}</p><UButton to="/dashboard/billing">{{ t('billing.backToBilling') }}</UButton></section></template>

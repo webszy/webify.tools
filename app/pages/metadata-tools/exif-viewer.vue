@@ -5,13 +5,14 @@ import { normalizeMetadata } from '~/processing/exif-viewer/presentation'
 import { readImageMetadata } from '~/processing/exif-viewer/reader'
 
 definePageMeta({ layout: 'default' })
-useSeoMeta({
-  title: 'EXIF Viewer | Webify.tools',
-  description: 'View EXIF and image metadata directly in your browser. Fast, private, and processed locally.',
+const { t, tp, localePath } = useI18n()
+const tool = useLocalizedTool('exif-viewer')
+const category = useCategoryCopy('metadata-tools')
+usePageSeo({
+  title: () => tool.value.seoTitle,
+  description: () => tool.value.seoDescription,
 })
-const config = useRuntimeConfig()
-useHead({ titleTemplate: '%s', link: [{ rel: 'canonical', href: new URL('/en/metadata-tools/exif-viewer', config.public.siteUrl).href }] })
-const { localePath } = useLocaleRoute()
+const userMessage = useUserMessage()
 
 const file = shallowRef<File | null>(null)
 const inspection = shallowRef<Awaited<ReturnType<typeof readImageMetadata>> | null>(null)
@@ -34,10 +35,28 @@ const view = computed(() => file.value && inspection.value ? normalizeMetadata(i
   height: inspection.value.height,
 }) : null)
 const fieldCount = computed(() => view.value?.allFields.length ?? 0)
+const EXIF_FIELD_KEYS = new Set([
+  'FileName', 'FileType', 'FileSize', 'Dimensions', 'ImageWidth', 'ImageHeight',
+  'Orientation', 'ColorSpace', 'BitDepth', 'BitsPerSample', 'ColorType', 'Resolution',
+  'Make', 'Model', 'LensMake', 'LensModel', 'Software', 'DateTimeOriginal', 'CreateDate',
+  'ModifyDate', 'ExposureTime', 'FNumber', 'ISO', 'FocalLength', 'ExposureCompensation',
+  'Flash', 'MeteringMode', 'WhiteBalance', 'latitude', 'longitude', 'GPSAltitude',
+  'GPSImgDirection', 'Artist', 'Copyright', 'ImageDescription', 'UserComment',
+])
+
+function exifFieldLabel(key: string, fallback: string) {
+  return EXIF_FIELD_KEYS.has(key) ? t(`exif.fields.${key}`) : fallback
+}
+
+function exifFieldValue(field: { key: string, value: string }) {
+  if (field.key !== 'GPSImgDirection') return field.value
+  return field.value.replace(' (true north)', t('exif.trueNorth')).replace(' (magnetic north)', t('exif.magneticNorth'))
+}
+
 const previewItems = computed<PreviewImage[]>(() => previewUrl.value && file.value ? [{
   id: previewUrl.value,
   src: previewUrl.value,
-  alt: `Preview of ${file.value.name}`,
+  alt: t('exif.previewOf', { name: file.value.name }),
   label: file.value.name,
   meta: inspection.value ? `${formatLabel.value} · ${inspection.value.width} × ${inspection.value.height} · ${formatImageBytes(file.value.size)}` : undefined,
 }] : [])
@@ -121,70 +140,72 @@ onBeforeUnmount(reset)
 
 <template>
   <div class="exif-tool">
-    <nav aria-label="Breadcrumb" class="exif-breadcrumb">
-      <NuxtLink :to="localePath('/metadata-tools')">Metadata Tools</NuxtLink>
+    <nav :aria-label="t('common.breadcrumb')" class="exif-breadcrumb">
+      <NuxtLink :to="localePath('/')">{{ t('common.home') }}</NuxtLink>
       <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
-      <span aria-current="page">EXIF Viewer</span>
+      <NuxtLink :to="localePath('/metadata-tools')">{{ category.name }}</NuxtLink>
+      <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
+      <span aria-current="page">{{ tool.name }}</span>
     </nav>
     <header class="exif-heading">
-      <h1>EXIF Viewer</h1>
-      <p>View EXIF and image metadata directly in your browser.</p>
+      <h1>{{ tool.name }}</h1>
+      <p>{{ tool.description }}</p>
     </header>
 
     <div v-if="!file" ref="pickerArea" class="exif-entry">
       <FilePicker
         accept="image/jpeg,image/png,image/webp"
-        primary-text="Drop your image here"
+        :primary-text="t('exif.drop')"
         :multiple="false"
         :local-only="true"
         @select="selectImage"
         @invalid="invalidSelection"
       />
-      <p v-if="error" class="exif-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ error }}</p>
+      <p v-if="error" class="exif-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ userMessage(error) }}</p>
     </div>
 
-    <div v-else class="exif-workspace" :aria-busy="reading" role="region" aria-label="EXIF inspection">
-      <section class="exif-preview-column" aria-label="Original image">
+    <div v-else class="exif-workspace" :aria-busy="reading" role="region" :aria-label="t('exif.inspection')">
+      <section class="exif-preview-column" :aria-label="t('exif.originalImage')">
         <div class="exif-surface">
-          <button v-if="previewUrl" type="button" class="exif-zoom" :aria-label="'Preview image: ' + file.name" @click="openPreview">
-            <ImageLoader :src="previewUrl" :alt="'Preview of ' + file.name" fit="contain" />
+          <button v-if="previewUrl" type="button" class="exif-zoom" :aria-label="t('exif.previewNamed', { name: file.name })" @click="openPreview">
+            <ImageLoader :src="previewUrl" :alt="t('exif.previewOf', { name: file.name })" fit="contain" />
           </button>
         </div>
         <div class="exif-file-row">
           <h2 class="exif-filename" :title="file.name">{{ file.name }}</h2>
           <button type="button" class="exif-replace" @click="replaceImage">
-            <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />Replace image
+            <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />{{ t('common.replaceImage') }}
           </button>
         </div>
         <p v-if="inspection" class="exif-file-meta">{{ formatLabel }} <span aria-hidden="true">·</span> {{ inspection.width }} × {{ inspection.height }} <span aria-hidden="true">·</span> {{ formatImageBytes(file.size) }}</p>
-        <p v-else-if="showReading" class="exif-status" role="status">Reading metadata…</p>
+        <p v-else-if="showReading" class="exif-status" role="status">{{ t('common.readingMetadata') }}</p>
       </section>
 
-      <aside v-if="view" class="exif-inspector" aria-label="Image metadata">
+      <aside v-if="view" class="exif-inspector" :aria-label="t('exif.imageMetadata')">
         <div class="exif-inspector-header">
-          <h2>Image metadata</h2>
-          <p v-if="fieldCount">{{ fieldCount }} {{ fieldCount === 1 ? 'field' : 'fields' }}</p>
+          <h2>{{ t('exif.imageMetadata') }}</h2>
+          <p v-if="fieldCount">{{ tp('common.fieldCount', fieldCount) }}</p>
         </div>
-        <p v-if="inspection?.metadataError" class="exif-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ inspection.metadataError }}</p>
+        <p v-if="inspection?.metadataError" class="exif-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ userMessage(inspection.metadataError) }}</p>
         <p v-if="view.hasLocation" class="exif-note">
-          This image contains location metadata.
-          <NuxtLink :to="localePath('/privacy-tools/remove-metadata')">Remove metadata →</NuxtLink>
+          {{ t('exif.locationNote') }}
+          <NuxtLink :to="localePath('/privacy-tools/remove-metadata')">{{ t('exif.removeLink') }}</NuxtLink>
         </p>
         <section v-for="section in view.sections" :key="section.id" class="exif-section">
-          <h3>{{ section.title }}</h3>
+          <h3>{{ t('exif.groups.' + section.id) }}</h3>
           <dl class="exif-fields">
             <div v-for="field in section.fields" :key="section.id + '-' + field.key" class="exif-field">
-              <dt>{{ field.label }}</dt>
-              <dd>{{ field.value }}</dd>
+              <dt>{{ exifFieldLabel(field.key, field.label) }}</dt>
+              <dd>{{ exifFieldValue(field) }}</dd>
             </div>
           </dl>
         </section>
         <div v-if="!inspection?.metadataError && !view.hasMetadata" class="exif-empty">
-          <p>No readable EXIF metadata found.</p>
-          <p>This image may have had its metadata removed.</p>
+          <p>{{ t('exif.emptyTitle') }}</p>
+          <p>{{ t('exif.emptyBody') }}</p>
         </div>
         <details v-if="view.allFields.length" class="exif-all">
-          <summary>All metadata <span>· {{ fieldCount }} {{ fieldCount === 1 ? 'field' : 'fields' }}</span></summary>
+          <summary>{{ t('exif.allMetadata') }} <span>· {{ tp('common.fieldCount', fieldCount) }}</span></summary>
           <dl class="exif-fields">
             <div v-for="field in view.allFields" :key="field.key" class="exif-field">
               <dt>{{ field.key }}</dt>
@@ -193,8 +214,8 @@ onBeforeUnmount(reset)
           </dl>
         </details>
       </aside>
-      <aside v-else-if="showReading" class="exif-inspector" aria-label="Image metadata">
-        <p class="exif-status" role="status">Reading metadata…</p>
+      <aside v-else-if="showReading" class="exif-inspector" :aria-label="t('exif.imageMetadata')">
+        <p class="exif-status" role="status">{{ t('common.readingMetadata') }}</p>
       </aside>
     </div>
 

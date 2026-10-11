@@ -1,6 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'default' })
-useSeoMeta({ robots: 'noindex', title: "Crop Image" })
+const tool = useLocalizedTool('crop-image')
+usePageSeo({ title: () => tool.value.seoTitle, robots: 'noindex' })
 </script>
 
 <template>

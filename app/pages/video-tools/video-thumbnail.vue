@@ -1,6 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'default' })
-useSeoMeta({ robots: 'noindex', title: "Video Thumbnail" })
+const tool = useLocalizedTool('video-thumbnail')
+usePageSeo({ title: () => tool.value.seoTitle, robots: 'noindex' })
 </script>
 
 <template>

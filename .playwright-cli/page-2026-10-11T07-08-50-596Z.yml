@@ -1,0 +1,85 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - status [ref=e88]: Redactor de capturas de pantalla | Webify.tools
+    - generic [ref=e3]:
+      - banner [ref=e4]:
+        - generic [ref=e5]:
+          - link "Inicio de Webify.tools" [ref=e138] [cursor=pointer]:
+            - /url: /es/
+            - generic [ref=e7]: Webify.tools
+          - navigation "Navegación principal" [ref=e139]:
+            - button "Herramientas" [ref=e140] [cursor=pointer]
+            - link "Términos" [ref=e141] [cursor=pointer]:
+              - /url: /es/terms
+            - link "Política de privacidad" [ref=e142] [cursor=pointer]:
+              - /url: /es/privacy
+            - link "Acerca de nosotros" [ref=e143] [cursor=pointer]:
+              - /url: /es/#about
+          - generic [ref=e14]:
+            - 'button "Idioma: Español" [active] [ref=e144] [cursor=pointer]':
+              - generic [ref=e17]: Español
+            - button "Iniciar sesión" [ref=e145] [cursor=pointer]
+      - main [ref=e20]:
+        - generic [ref=e146]:
+          - navigation "Ruta de navegación" [ref=e147]:
+            - link "Inicio" [ref=e148] [cursor=pointer]:
+              - /url: /es/
+            - link "Herramientas de privacidad" [ref=e150] [cursor=pointer]:
+              - /url: /es/privacy-tools
+            - generic [ref=e152]: Redactor de capturas de pantalla
+          - generic [ref=e153]:
+            - heading "Redactor de capturas de pantalla" [level=1] [ref=e154]
+            - paragraph [ref=e155]: Desenfoca, pixeliza o cubre zonas sensibles de capturas de pantalla directamente en tu navegador.
+          - generic [ref=e157]:
+            - button "Elige un archivo de tu dispositivo" [ref=e158] [cursor=pointer]:
+              - generic [ref=e161]: Suelta tu captura aquí
+              - generic [ref=e162]: o elige de tu dispositivo
+              - generic [ref=e163]: Permanece en tu dispositivo
+            - status [ref=e165]
+  - generic [ref=e41]:
+    - navigation "Herramientas recientes y rápidas" [ref=e166]:
+      - generic [ref=e43]:
+        - link "Redactor de capturas de pantalla" [ref=e167] [cursor=pointer]:
+          - /url: /es/privacy-tools/screenshot-redactor
+          - generic [ref=e92]:
+            - generic [ref=e93]: Redactar
+            - generic [ref=e94]: Privacidad en píxeles
+        - link "Comprimir imagen" [ref=e168] [cursor=pointer]:
+          - /url: /es/image-tools/compress-image
+          - generic [ref=e47]:
+            - generic [ref=e48]: Comprimir
+            - generic [ref=e49]: Lote rápido
+        - link "Cambiar tamaño de imagen" [ref=e169] [cursor=pointer]:
+          - /url: /es/image-tools/resize-image
+          - generic [ref=e53]:
+            - generic [ref=e54]: Tamaño
+            - generic [ref=e55]: Proporción inteligente
+      - button "Lanzador de herramientas" [ref=e170] [cursor=pointer]
+      - generic [ref=e64]:
+        - link "Extractor de fotogramas de vídeo" [ref=e171] [cursor=pointer]:
+          - /url: /es/video-tools/video-frame-extractor
+          - generic [ref=e98]:
+            - generic [ref=e99]: Fotogramas
+            - generic [ref=e100]: Extraer fotogramas
+        - link "HEIC a JPG" [ref=e172] [cursor=pointer]:
+          - /url: /es/image-tools/heic-to-jpg
+          - generic [ref=e68]:
+            - generic [ref=e69]: HEIC
+            - generic [ref=e70]: Fotos de Apple
+        - link "Quitar metadatos" [ref=e173] [cursor=pointer]:
+          - /url: /es/privacy-tools/remove-metadata
+          - generic [ref=e80]:
+            - generic [ref=e81]: EXIF
+            - generic [ref=e82]: Limpiar metadatos
+    - generic [ref=e83]:
+      - generic [ref=e84]: Procesado en local
+      - generic [aria-hidden] [ref=e86]: ·
+      - button "⌘ / Ctrl + K para explorar herramientas" [ref=e174] [cursor=pointer]
+  - generic [ref=e101]:
+    - button "Toggle Nuxt DevTools" [ref=e102] [cursor=pointer]
+    - generic "Page load time" [ref=e106]:
+      - generic [ref=e107]: "28"
+      - generic [ref=e108]: ms
+    - button "Toggle Component Inspector" [ref=e110] [cursor=pointer]
+  - region "Notifications (F8)":
+    - list

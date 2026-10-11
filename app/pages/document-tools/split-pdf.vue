@@ -7,13 +7,14 @@ import { everyPageGroups, parsePageRanges } from '~/processing/split-pdf/ranges'
 import type { ProcessingProgress } from '~/processing/types'
 
 definePageMeta({ layout: 'default' })
-useSeoMeta({
-  title: 'Split PDF | Webify.tools',
-  description: 'Split a PDF into separate files by page or custom ranges directly in your browser.',
+const { t, tp, localePath } = useI18n()
+const tool = useLocalizedTool('split-pdf')
+const category = useCategoryCopy('document-tools')
+usePageSeo({
+  title: () => tool.value.seoTitle,
+  description: () => tool.value.seoDescription,
 })
-const config = useRuntimeConfig()
-useHead({ titleTemplate: '%s', link: [{ rel: 'canonical', href: new URL('/en/pdf-tools/split-pdf', config.public.siteUrl).href }] })
-const { localePath } = useLocaleRoute()
+const userMessage = useUserMessage()
 
 interface SplitRow {
   name: string
@@ -45,20 +46,19 @@ const plan = computed(() => {
   if (!pageCount.value) return { count: 0, message: '', error: '' }
   if (mode.value === 'every') {
     const count = pageCount.value
-    return { count, message: `This will create ${count} PDF ${count === 1 ? 'file' : 'files'}.`, error: '' }
+    return { count, message: t('pages.split.willCreate', { count: tp('common.pdfFileCount', count) }), error: '' }
   }
   if (!rangeInput.value.trim()) return { count: 0, message: '', error: '' }
   if (!parsed.value.ok) return { count: 0, message: '', error: parsed.value.message }
   const count = parsed.value.groups.length
-  return { count, message: `${count} PDF ${count === 1 ? 'file' : 'files'} will be created.`, error: '' }
+  return { count, message: t('pages.split.willCreateRanges', { count: tp('common.pdfFileCount', count) }), error: '' }
 })
 const canSplit = computed(() => !!file.value && !!pageCount.value && !reading.value && !processing.value && !readError.value && plan.value.count > 0)
 const sourceMeta = computed(() => {
   if (!file.value || pageCount.value == null) return ''
-  const pages = pageCount.value === 1 ? '1 page' : `${pageCount.value} pages`
-  return `PDF · ${pages} · ${formatImageBytes(file.value.size)}`
+  return t('pages.split.source', { pages: tp('common.pageCount', pageCount.value), size: formatImageBytes(file.value.size) })
 })
-const resultCount = computed(() => `${outputs.value.length} PDF ${outputs.value.length === 1 ? 'file' : 'files'}`)
+const resultCount = computed(() => tp('common.pdfFileCount', outputs.value.length))
 const showProgress = computed(() => processing.value && progress.value.stage === 'creating' && progress.value.value > 0 && progress.value.value < 1)
 
 function messageFor(cause: unknown, fallback: string) {
@@ -67,8 +67,7 @@ function messageFor(cause: unknown, fallback: string) {
 }
 
 function resultMeta(row: SplitRow) {
-  const pages = row.pageCount === 1 ? '1 page' : `${row.pageCount} pages`
-  return `${row.pageLabel} · ${pages} · ${formatImageBytes(row.size)}`
+  return t('pages.split.resultMeta', { label: row.pageLabel, pages: tp('common.pageCount', row.pageCount), size: formatImageBytes(row.size) })
 }
 
 function clearOutputs() {
@@ -209,20 +208,22 @@ onBeforeUnmount(releasePage)
 
 <template>
   <div class="split-tool">
-    <nav aria-label="Breadcrumb" class="split-breadcrumb">
-      <NuxtLink :to="localePath('/pdf-tools')">PDF Tools</NuxtLink>
+    <nav :aria-label="t('common.breadcrumb')" class="split-breadcrumb">
+      <NuxtLink :to="localePath('/')">{{ t('common.home') }}</NuxtLink>
       <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
-      <span aria-current="page">Split PDF</span>
+      <NuxtLink :to="localePath('/document-tools')">{{ category.name }}</NuxtLink>
+      <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
+      <span aria-current="page">{{ tool.name }}</span>
     </nav>
     <header class="split-heading">
-      <h1>Split PDF</h1>
-      <p>Split a PDF into separate files by page or custom ranges directly in your browser.</p>
+      <h1>{{ tool.name }}</h1>
+      <p>{{ tool.description }}</p>
     </header>
 
     <div v-if="!file" ref="pickerArea" class="split-entry">
       <FilePicker
         accept="application/pdf,.pdf"
-        primary-text="Drop your PDF here"
+        :primary-text="t('pages.split.drop')"
         :multiple="false"
         local-only
         @select="selectPdf"
@@ -235,29 +236,29 @@ onBeforeUnmount(releasePage)
           <UIcon name="i-lucide-file-text" class="split-doc" aria-hidden="true" />
           <p class="split-filename" :title="file.name">{{ file.name }}</p>
           <button type="button" class="split-replace" @click="replacePdf">
-            <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />Replace
+            <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />{{ t('common.replace') }}
           </button>
         </div>
         <p v-if="sourceMeta" class="split-meta">{{ sourceMeta }}</p>
-        <p v-else-if="readError" class="split-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ readError }}</p>
-        <p v-else class="split-status" role="status">Reading PDF…</p>
+        <p v-else-if="readError" class="split-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ userMessage(readError) }}</p>
+        <p v-else class="split-status" role="status">{{ t('common.readingPdf') }}</p>
       </div>
 
       <form v-if="pageCount" class="split-options" @submit.prevent="runSplit">
-        <h2>Split options</h2>
-        <div class="split-segmented" role="radiogroup" aria-label="Split mode">
+        <h2>{{ t('pages.split.options') }}</h2>
+        <div class="split-segmented" role="radiogroup" :aria-label="t('pages.split.mode')">
           <label :class="{ selected: mode === 'every' }">
             <input v-model="mode" class="sr-only" type="radio" name="split-mode" value="every">
-            Every page
+            {{ t('pages.split.every') }}
           </label>
           <label :class="{ selected: mode === 'ranges' }">
             <input v-model="mode" class="sr-only" type="radio" name="split-mode" value="ranges">
-            Custom ranges
+            {{ t('pages.split.ranges') }}
           </label>
         </div>
 
         <div v-if="mode === 'ranges'" class="split-range">
-          <label :for="rangeId">Page ranges</label>
+          <label :for="rangeId">{{ t('pages.split.pageRanges') }}</label>
           <input
             :id="rangeId"
             v-model="rangeInput"
@@ -265,38 +266,38 @@ onBeforeUnmount(releasePage)
             inputmode="text"
             autocomplete="off"
             spellcheck="false"
-            placeholder="1-3, 4-7, 8-10"
+            :placeholder="t('pages.split.placeholder')"
             :aria-invalid="plan.error ? true : undefined"
             :aria-describedby="plan.error ? `${rangeId}-error ${rangeId}-help` : `${rangeId}-help`"
           >
-          <p :id="`${rangeId}-help`" class="split-help">Each range becomes a separate PDF. Pages not listed are not included.</p>
-          <p v-if="plan.error" :id="`${rangeId}-error`" class="split-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ plan.error }}</p>
+          <p :id="`${rangeId}-help`" class="split-help">{{ t('pages.split.help') }}</p>
+          <p v-if="plan.error" :id="`${rangeId}-error`" class="split-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ userMessage(plan.error) }}</p>
         </div>
 
         <p v-if="plan.message" class="split-plan">{{ plan.message }}</p>
         <div class="split-actions">
-          <button type="submit" class="split-primary" :disabled="!canSplit" :aria-busy="processing">{{ processing ? 'Splitting…' : 'Split PDF' }}</button>
-          <button v-if="processing" type="button" class="split-quiet" @click="cancelSplit">Cancel</button>
+          <button type="submit" class="split-primary" :disabled="!canSplit" :aria-busy="processing">{{ processing ? t('pages.split.splitting') : t('pages.split.split') }}</button>
+          <button v-if="processing" type="button" class="split-quiet" @click="cancelSplit">{{ t('common.cancel') }}</button>
         </div>
-        <p v-if="processing" class="split-status" role="status">{{ progress.message || 'Splitting…' }}</p>
+        <p v-if="processing" class="split-status" role="status">{{ progress.message ? userMessage(progress.message) : t('pages.split.splitting') }}</p>
         <div v-if="showProgress" class="split-progress" aria-hidden="true"><span :style="{ transform: `scaleX(${progress.value})` }" /></div>
-        <p v-if="actionError" class="split-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ actionError }}</p>
+        <p v-if="actionError" class="split-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ userMessage(actionError) }}</p>
       </form>
 
-      <section v-if="outputs.length" class="split-results" aria-label="Split PDF files">
+      <section v-if="outputs.length" class="split-results" :aria-label="t('pages.split.results')">
         <div class="split-results-header">
-          <h2>Split complete</h2>
+          <h2>{{ t('pages.split.completeTitle') }}</h2>
           <p>{{ resultCount }}</p>
         </div>
-        <p class="sr-only" role="status">Split complete. {{ resultCount }}.</p>
+        <p class="sr-only" role="status">{{ t('pages.split.complete', { count: resultCount }) }}</p>
         <ul>
           <li v-for="row in outputs" :key="row.url">
             <div class="split-result-copy">
               <p class="split-result-name" :title="row.name">{{ row.name }}</p>
               <p class="split-result-meta">{{ resultMeta(row) }}</p>
             </div>
-            <a class="split-download" :href="row.url" :download="row.name" :aria-label="`Download ${row.name}`">
-              <UIcon name="i-lucide-download" aria-hidden="true" />Download
+            <a class="split-download" :href="row.url" :download="row.name" :aria-label="t('pages.split.download', { name: row.name })">
+              <UIcon name="i-lucide-download" aria-hidden="true" />{{ t('common.download') }}
             </a>
           </li>
         </ul>
@@ -331,7 +332,7 @@ onBeforeUnmount(releasePage)
 .split-options { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; padding: 18px 18px 16px; }
 .split-tool .split-options h2, .split-tool .split-results-header h2 { margin: 0; color: var(--color-on-surface); font-size: 16px; font-weight: 600; line-height: 24px; letter-spacing: -.01em; }
 .split-segmented { display: flex; gap: 3px; width: 100%; padding: 4px; border: 1px solid rgb(15 23 42 / 4%); border-radius: 12px; background: color-mix(in srgb, var(--color-background) 65%, #e8eaf0); }
-.split-segmented label { display: grid; place-items: center; flex: 1; min-width: 0; min-height: 36px; padding: 6px 8px; border-radius: 8px; color: var(--color-secondary); font-size: 13px; font-weight: 550; line-height: 20px; text-align: center; cursor: pointer; }
+.split-segmented label { display: grid; place-items: center; flex: 1; min-width: 0; min-height: 36px; padding: 6px 8px; border-radius: 8px; color: var(--color-secondary); font-size: 13px; font-weight: 550; line-height: 20px; text-align: center; white-space: normal; overflow-wrap: anywhere; cursor: pointer; }
 .split-segmented label.selected { background: white; color: var(--color-primary); box-shadow: 0 1px 4px rgb(15 23 42 / 8%); }
 .split-segmented label:has(input:focus-visible) { outline: 2px solid var(--color-primary-container); outline-offset: 2px; }
 .split-range { display: flex; flex-direction: column; gap: 6px; min-width: 0; }

@@ -11,13 +11,14 @@ import { ScreenshotRedactionProcessor } from '~/processing/screenshot-redactor/p
 import type { RedactionMode, RedactionRegion, ScreenshotRedactionResult } from '~/processing/screenshot-redactor/types'
 
 definePageMeta({ layout: 'default' })
-useSeoMeta({
-  title: 'Screenshot Redactor | Webify.tools',
-  description: 'Blur, pixelate, or cover sensitive areas in screenshots directly in your browser.',
+const { t, localePath } = useI18n()
+const tool = useLocalizedTool('screenshot-redactor')
+const category = useCategoryCopy('privacy-tools')
+usePageSeo({
+  title: () => tool.value.seoTitle,
+  description: () => tool.value.seoDescription,
 })
-const config = useRuntimeConfig()
-useHead({ titleTemplate: '%s', link: [{ rel: 'canonical', href: new URL('/en/privacy-tools/screenshot-redactor', config.public.siteUrl).href }] })
-const { localePath } = useLocaleRoute()
+const userMessage = useUserMessage()
 
 const processor = new ScreenshotRedactionProcessor()
 const file = shallowRef<File | null>(null)
@@ -51,14 +52,14 @@ const regions = computed(() => history.value.present)
 const formatName = computed(() => metadata.value ? formatLabel(metadata.value.mimeType) : '')
 const canExport = computed(() => regions.value.length > 0 && !exporting.value && !reading.value)
 const modeGuidance = computed(() => {
-  if (mode.value === 'blur') return 'Visually obscures details.'
-  if (mode.value === 'pixelate') return 'Obscures details with large pixels.'
-  return 'For sensitive information, Solid provides the strongest redaction.'
+  if (mode.value === 'blur') return t('pages.redactor.blurGuidance')
+  if (mode.value === 'pixelate') return t('pages.redactor.pixelateGuidance')
+  return t('pages.redactor.solidGuidance')
 })
 const previewItems = computed<PreviewImage[]>(() => result.value && resultUrl.value ? [{
   id: resultUrl.value,
   src: resultUrl.value,
-  alt: `Redacted preview of ${resultName.value}`,
+  alt: t('pages.redactor.alt', { name: resultName.value }),
   label: resultName.value,
   meta: `${formatLabel(result.value.mimeType)} · ${result.value.width} × ${result.value.height} · ${formatImageBytes(result.value.blob.size)}`,
 }] : [])
@@ -323,30 +324,32 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="redactor-tool">
-    <nav aria-label="Breadcrumb" class="redactor-breadcrumb">
-      <NuxtLink :to="localePath('/privacy-tools')">Privacy Tools</NuxtLink>
+    <nav :aria-label="t('common.breadcrumb')" class="redactor-breadcrumb">
+      <NuxtLink :to="localePath('/')">{{ t('common.home') }}</NuxtLink>
       <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
-      <span aria-current="page">Screenshot Redactor</span>
+      <NuxtLink :to="localePath('/privacy-tools')">{{ category.name }}</NuxtLink>
+      <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
+      <span aria-current="page">{{ tool.name }}</span>
     </nav>
     <header class="redactor-heading">
-      <h1>Screenshot Redactor</h1>
-      <p>Blur, pixelate, or cover sensitive areas in screenshots directly in your browser.</p>
+      <h1>{{ tool.name }}</h1>
+      <p>{{ tool.description }}</p>
     </header>
 
     <div v-if="!file" ref="pickerArea" class="redactor-entry">
       <FilePicker
         accept="image/jpeg,image/png,image/webp"
-        primary-text="Drop your screenshot here"
+        :primary-text="t('pages.redactor.drop')"
         :multiple="false"
         :local-only="true"
         @select="selectImage"
         @invalid="invalidSelection"
       />
-      <p v-if="showReading" class="redactor-status" role="status">Reading image…</p>
-      <p v-if="error" class="redactor-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ error }}</p>
+      <p v-if="showReading" class="redactor-status" role="status">{{ t('common.readingImage') }}</p>
+      <p v-if="error" class="redactor-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ userMessage(error) }}</p>
     </div>
 
-    <section v-else class="redactor-workspace" aria-label="Screenshot editor">
+    <section v-else class="redactor-workspace" :aria-label="t('pages.redactor.workspace')">
       <div class="redactor-stage-column">
         <ScreenshotRedactorCanvas
           ref="editor"
@@ -364,7 +367,7 @@ onBeforeUnmount(() => {
           <div class="redactor-file-row">
             <p class="redactor-filename" :title="file.name">{{ file.name }}</p>
             <button type="button" class="redactor-button redactor-button-quiet" @click="replaceImage">
-              <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />Replace
+              <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />{{ t('common.replace') }}
             </button>
           </div>
           <p v-if="metadata" class="redactor-meta">{{ formatName }} <span aria-hidden="true">·</span> {{ metadata.width }} × {{ metadata.height }} <span aria-hidden="true">·</span> {{ formatImageBytes(file.size) }}</p>
@@ -372,75 +375,75 @@ onBeforeUnmount(() => {
       </div>
 
       <aside class="redactor-inspector" aria-labelledby="redactor-inspector-heading">
-        <h2 id="redactor-inspector-heading">Redaction</h2>
+        <h2 id="redactor-inspector-heading">{{ t('pages.redactor.redaction') }}</h2>
 
         <section class="redactor-section" aria-labelledby="redactor-modes-heading">
-          <h3 id="redactor-modes-heading">Modes</h3>
+          <h3 id="redactor-modes-heading">{{ t('pages.redactor.modes') }}</h3>
           <fieldset class="redactor-modes">
-            <legend class="sr-only">Redaction mode</legend>
-            <div class="redactor-segmented" role="radiogroup" aria-label="Redaction mode">
+            <legend class="sr-only">{{ t('pages.redactor.mode') }}</legend>
+            <div class="redactor-segmented" role="radiogroup" :aria-label="t('pages.redactor.mode')">
               <label :class="{ selected: mode === 'solid' }">
                 <input v-model="mode" class="sr-only" type="radio" name="screenshot-redaction-mode" value="solid">
-                Solid
+                {{ t('pages.redactor.solid') }}
               </label>
               <label :class="{ selected: mode === 'blur' }">
                 <input v-model="mode" class="sr-only" type="radio" name="screenshot-redaction-mode" value="blur">
-                Blur
+                {{ t('pages.redactor.blur') }}
               </label>
               <label :class="{ selected: mode === 'pixelate' }">
                 <input v-model="mode" class="sr-only" type="radio" name="screenshot-redaction-mode" value="pixelate">
-                Pixelate
+                {{ t('pages.redactor.pixelate') }}
               </label>
             </div>
           </fieldset>
           <p class="redactor-guidance">{{ modeGuidance }}</p>
-          <p id="redactor-instruction" :class="regions.length ? 'sr-only' : 'redactor-instruction'">Drag over an area to redact it.</p>
+          <p id="redactor-instruction" :class="regions.length ? 'sr-only' : 'redactor-instruction'">{{ t('pages.redactor.drag') }}</p>
         </section>
 
         <section class="redactor-section" aria-labelledby="redactor-history-heading">
-          <h3 id="redactor-history-heading">History</h3>
+          <h3 id="redactor-history-heading">{{ t('pages.redactor.history') }}</h3>
           <div class="redactor-pair">
-            <button type="button" class="redactor-button redactor-button-quiet" :disabled="!canUndo(history)" aria-label="Undo" @click="undo">
-              <UIcon name="i-lucide-undo-2" aria-hidden="true" />Undo
+            <button type="button" class="redactor-button redactor-button-quiet" :disabled="!canUndo(history)" :aria-label="t('pages.redactor.undo')" @click="undo">
+              <UIcon name="i-lucide-undo-2" aria-hidden="true" />{{ t('pages.redactor.undo') }}
             </button>
-            <button type="button" class="redactor-button redactor-button-quiet" :disabled="!canRedo(history)" aria-label="Redo" @click="redo">
-              <UIcon name="i-lucide-redo-2" aria-hidden="true" />Redo
+            <button type="button" class="redactor-button redactor-button-quiet" :disabled="!canRedo(history)" :aria-label="t('pages.redactor.redo')" @click="redo">
+              <UIcon name="i-lucide-redo-2" aria-hidden="true" />{{ t('pages.redactor.redo') }}
             </button>
           </div>
         </section>
 
         <section class="redactor-section" aria-labelledby="redactor-selection-heading">
-          <h3 id="redactor-selection-heading">Selection</h3>
+          <h3 id="redactor-selection-heading">{{ t('pages.redactor.selection') }}</h3>
           <div class="redactor-pair">
-            <button type="button" class="redactor-button redactor-button-quiet" :disabled="!selectedId" aria-label="Delete selected region" @click="deleteSelected">
-              <UIcon name="i-lucide-trash-2" aria-hidden="true" />Delete
+            <button type="button" class="redactor-button redactor-button-quiet" :disabled="!selectedId" :aria-label="t('pages.redactor.deleteRegion')" @click="deleteSelected">
+              <UIcon name="i-lucide-trash-2" aria-hidden="true" />{{ t('pages.redactor.delete') }}
             </button>
-            <button type="button" class="redactor-button redactor-button-quiet" :disabled="!regions.length" aria-label="Clear all redactions" @click="clearRegions">
-              <UIcon name="i-lucide-eraser" aria-hidden="true" />Clear all
+            <button type="button" class="redactor-button redactor-button-quiet" :disabled="!regions.length" :aria-label="t('pages.redactor.clearAllAria')" @click="clearRegions">
+              <UIcon name="i-lucide-eraser" aria-hidden="true" />{{ t('pages.redactor.clearAll') }}
             </button>
           </div>
         </section>
 
         <section class="redactor-section redactor-export" aria-labelledby="redactor-export-heading">
-          <h3 id="redactor-export-heading">Export</h3>
+          <h3 id="redactor-export-heading">{{ t('pages.redactor.export') }}</h3>
           <div v-if="result" class="redactor-result">
-            <p class="redactor-ready"><UIcon name="i-lucide-check" aria-hidden="true" />Redacted image ready</p>
-            <p class="redactor-meta">{{ formatImageBytes(result.blob.size) }} <span aria-hidden="true">·</span> Metadata removed on export.</p>
+            <p class="redactor-ready"><UIcon name="i-lucide-check" aria-hidden="true" />{{ t('pages.redactor.ready') }}</p>
+            <p class="redactor-meta">{{ formatImageBytes(result.blob.size) }} <span aria-hidden="true">·</span> {{ t('pages.redactor.metadataRemoved') }}</p>
             <div class="redactor-pair">
-              <button type="button" class="redactor-button redactor-button-quiet" @click="openPreview">Preview</button>
+              <button type="button" class="redactor-button redactor-button-quiet" @click="openPreview">{{ t('common.preview') }}</button>
               <button type="button" class="redactor-button redactor-button-secondary" @click="downloadImage">
-                <UIcon name="i-lucide-download" aria-hidden="true" />Download
+                <UIcon name="i-lucide-download" aria-hidden="true" />{{ t('common.download') }}
               </button>
             </div>
           </div>
           <button type="button" class="redactor-button redactor-button-primary" :disabled="!canExport" :aria-busy="exporting" @click="exportImage">
-            {{ exporting ? 'Exporting…' : result ? 'Export again' : 'Export image' }}
+            {{ exporting ? t('pages.redactor.exporting') : result ? t('pages.redactor.exportAgain') : t('pages.redactor.exportImage') }}
           </button>
-          <button v-if="exporting" type="button" class="redactor-button redactor-button-quiet" @click="invalidateExport(true)">Cancel</button>
+          <button v-if="exporting" type="button" class="redactor-button redactor-button-quiet" @click="invalidateExport(true)">{{ t('common.cancel') }}</button>
           <div class="redactor-feedback" aria-live="polite">
-            <p v-if="exporting" class="redactor-status" role="status">{{ exportMessage }}</p>
-            <p v-else-if="notice" class="redactor-status" role="status">{{ notice }}</p>
-            <p v-if="error" class="redactor-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ error }}</p>
+            <p v-if="exporting" class="redactor-status" role="status">{{ userMessage(exportMessage) }}</p>
+            <p v-else-if="notice" class="redactor-status" role="status">{{ t('pages.redactor.cancelled') }}</p>
+            <p v-if="error" class="redactor-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ userMessage(error) }}</p>
           </div>
         </section>
       </aside>
@@ -448,7 +451,7 @@ onBeforeUnmount(() => {
 
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems">
       <template #actions>
-        <button type="button" aria-label="Download redacted image" @click="downloadImage">
+        <button type="button" :aria-label="t('pages.redactor.download')" @click="downloadImage">
           <UIcon name="i-lucide-download" aria-hidden="true" />
         </button>
       </template>
@@ -483,7 +486,7 @@ onBeforeUnmount(() => {
 .redactor-entry .redactor-error { align-items: center; }
 .redactor-entry .redactor-error .iconify { margin-top: 0; }
 .redactor-segmented { display: flex; gap: 3px; width: 100%; padding: 4px; border: 1px solid rgb(15 23 42 / 4%); border-radius: 12px; background: color-mix(in srgb, var(--color-background) 65%, #e8eaf0); }
-.redactor-segmented label { position: relative; display: grid; place-items: center; flex: 1; min-width: 0; min-height: 36px; padding: 6px 8px; border-radius: 8px; color: var(--color-secondary); font-size: 13px; font-weight: 500; line-height: 20px; text-align: center; cursor: pointer; transition: color 180ms ease, background-color 180ms ease, box-shadow 180ms ease; }
+.redactor-segmented label { position: relative; display: grid; place-items: center; flex: 1; min-width: 0; min-height: 36px; padding: 6px 8px; border-radius: 8px; color: var(--color-secondary); font-size: 13px; font-weight: 500; line-height: 20px; text-align: center; white-space: normal; overflow-wrap: anywhere; cursor: pointer; transition: color 180ms ease, background-color 180ms ease, box-shadow 180ms ease; }
 .redactor-segmented label.selected { background: white; color: var(--color-primary); box-shadow: 0 1px 4px rgb(15 23 42 / 8%); }
 .redactor-segmented label:has(input:focus-visible) { outline: 2px solid var(--color-primary-container); outline-offset: 2px; }
 .redactor-guidance { max-width: 36ch; }
@@ -494,7 +497,7 @@ onBeforeUnmount(() => {
 .redactor-tool .redactor-ready { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--color-on-surface); font-size: 14px; font-weight: 600; line-height: 20px; }
 .redactor-ready > .iconify { width: 16px; height: 16px; flex-shrink: 0; color: var(--color-primary-container); }
 .redactor-tool .redactor-result .redactor-meta { margin: 0; }
-.redactor-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: 100%; min-height: 36px; padding: 8px 12px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--color-secondary); font: inherit; font-size: 13px; font-weight: 500; line-height: 20px; white-space: nowrap; }
+.redactor-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: 100%; min-width: 0; min-height: 36px; padding: 8px 12px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--color-secondary); font: inherit; font-size: 13px; font-weight: 500; line-height: 20px; white-space: normal; overflow-wrap: anywhere; text-align: center; }
 .redactor-source .redactor-button { width: auto; }
 .redactor-button > .iconify { width: 16px; height: 16px; flex-shrink: 0; }
 .redactor-button-quiet:hover:not(:disabled) { color: var(--color-on-surface); background: var(--color-surface-container-low); }

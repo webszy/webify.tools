@@ -1,6 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'default' })
-useSeoMeta({ robots: 'noindex', title: "SVG Optimizer" })
+const tool = useLocalizedTool('svg-optimizer')
+usePageSeo({ title: () => tool.value.seoTitle, robots: 'noindex' })
 </script>
 
 <template>

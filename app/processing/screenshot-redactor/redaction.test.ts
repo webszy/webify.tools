@@ -294,9 +294,9 @@ test('redaction sources re-encode pixels and do not upload or persist the image'
   }
   assert.equal(/TransformToolLayout|EditorToolLayout|fabric|konva|pixi/i.test(page + canvas), false)
   assert.match(page, /ImagePreviewer/)
-  assert.match(page, /Drop your screenshot here/)
-  assert.match(page, /For sensitive information, Solid provides the strongest redaction\./)
-  assert.match(page, /Metadata removed on export\./)
+  assert.match(page, /pages\.redactor\.drop/)
+  assert.match(page, /pages\.redactor\.solidGuidance/)
+  assert.match(page, /pages\.redactor\.metadataRemoved/)
   assert.match(canvas, /pointerToNormalized/)
   assert.match(canvas, /setPointerCapture/)
   assert.match(canvas, /touch-action:\s*none/)
