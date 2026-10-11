@@ -20,6 +20,19 @@ export interface Tool {
 
 export const tools: Tool[] = [
   {
+    "name": "EXIF Viewer",
+    "url": "/metadata-tools/exif-viewer",
+    "category": "metadata-tools",
+    "description": "View EXIF and image metadata directly in your browser.",
+    "keywords": "exif viewer metadata viewer image metadata photo metadata view exif exif data",
+    "icon": "i-lucide-file-search",
+    "detail": "Local processing · JPG · PNG · WebP",
+    "localOnly": true,
+    "indexable": true,
+    "section": "metadata",
+    "tone": "neutral"
+  },
+  {
     "name": "Video Frame Extractor",
     "url": "/video-tools/video-frame-extractor",
     "indexable": true,
@@ -36,10 +49,12 @@ export const tools: Tool[] = [
     "name": "Screenshot Redactor",
     "url": "/privacy-tools/screenshot-redactor",
     "category": "privacy-tools",
-    "description": "Blur, pixelate or block out tokens, passwords, and sensitive areas on screenshots.",
-    "keywords": "Blur pixelate or permanently hide sensitive information before sharing screenshots",
+    "description": "Blur, pixelate, or cover sensitive areas in screenshots directly in your browser.",
+    "keywords": "screenshot redactor redact screenshot blur screenshot pixelate screenshot hide sensitive information image redaction privacy image tool",
     "icon": "i-lucide-eye-off",
-    "detail": "Local processing",
+    "detail": "Local processing · JPG · PNG · WebP",
+    "localOnly": true,
+    "indexable": true,
     "section": "popular",
     "badge": "Privacy",
     "tone": "emerald"
@@ -148,29 +163,29 @@ export const tools: Tool[] = [
     "tone": "neutral"
   },
   {
-    "id": "merge-pdf",
     "name": "Merge PDF",
-    "url": "/pdf-tools#merge-pdf",
+    "url": "/pdf-tools/merge-pdf",
     "category": "pdf-tools",
-    "description": "Combine multiple PDF files into one document, with pages arranged in your preferred order.",
-    "keywords": "merge combine join PDF documents pages",
+    "description": "Combine multiple PDF files into one directly in your browser.",
+    "keywords": "merge pdf combine pdf join pdf pdf merger",
     "icon": "i-lucide-files",
-    "detail": "Combine documents",
+    "detail": "Local processing",
+    "localOnly": true,
+    "indexable": true,
     "section": "pdf",
-    "badge": "Coming soon",
     "tone": "indigo"
   },
   {
-    "id": "split-pdf",
     "name": "Split PDF",
-    "url": "/pdf-tools#split-pdf",
+    "url": "/pdf-tools/split-pdf",
     "category": "pdf-tools",
-    "description": "Extract selected pages or divide a PDF into smaller documents by page range.",
-    "keywords": "split extract separate PDF pages ranges",
+    "description": "Split a PDF into separate files by page or custom ranges directly in your browser.",
+    "keywords": "split pdf separate pdf pdf splitter split pdf pages",
     "icon": "i-lucide-scissors",
-    "detail": "Extract pages",
+    "detail": "Local processing",
+    "localOnly": true,
+    "indexable": true,
     "section": "pdf",
-    "badge": "Coming soon",
     "tone": "indigo"
   },
   {

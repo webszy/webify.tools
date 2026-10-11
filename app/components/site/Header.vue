@@ -31,7 +31,7 @@ const toolsActive = computed(() => unprefixedPath.value === '/' && route.hash !=
 
 <template>
   <header class="sticky top-0 w-full z-50 bg-surface-container-lowest border-b border-outline-variant/60">
-    <div class="h-14 max-w-7xl mx-auto px-gutter-desktop flex items-center justify-between gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+    <div class="h-14 max-w-7xl mx-auto px-gutter-desktop flex items-center justify-between gap-3 max-[359px]:gap-1 lg:grid lg:grid-cols-[1fr_auto_1fr]">
       <NuxtLink class="flex items-center gap-2 justify-self-start shrink-0" :to="localePath('/')" aria-label="Webify.tools home">
         <img src="/logo.png" srcset="/favicon.png 128w, /pwa-192x192.png 192w, /pwa-512x512.png 512w" sizes="32px" class="size-8 shrink-0 object-contain" width="32" height="32" alt="">
         <span class="font-headline-md text-headline-md text-on-surface tracking-tight font-semibold">Webify<span class="text-primary-container">.tools</span></span>
@@ -45,7 +45,7 @@ const toolsActive = computed(() => unprefixedPath.value === '/' && route.hash !=
         </UDropdownMenu>
         <NuxtLink v-for="item in navigation" :key="item.to" :to="item.to" class="text-body-sm font-medium py-space-sm hover:text-primary" :class="(item.to.includes('#') ? route.fullPath === item.to : route.path === item.to) ? 'text-primary' : 'text-on-surface-variant'">{{ item.label }}</NuxtLink>
       </nav>
-      <div class="flex items-center gap-3 justify-self-end">
+      <div class="flex items-center gap-3 max-[359px]:gap-1 justify-self-end">
         <nav aria-label="Mobile navigation" class="lg:hidden">
           <UDropdownMenu :items="mobileMenuItems" :content="{ align: 'end' }" :modal="false" :ui="{ content: 'w-52 bg-white rounded-xl shadow-lg' }">
             <button type="button" class="inline-flex items-center gap-1 py-space-sm text-body-sm font-medium text-on-surface-variant hover:text-primary">

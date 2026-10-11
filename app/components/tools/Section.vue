@@ -15,7 +15,7 @@ defineProps<{ title: string, tools: Tool[], url?: string, description?: string, 
             <NuxtLink v-if="url" :to="localePath(url)" class="hover:text-primary transition-colors">{{ title }}</NuxtLink>
             <template v-else>{{ title }}</template>
           </h2>
-          <span v-if="!featured" class="tool-count">{{ tools.length }} tools</span>
+          <span v-if="!featured" class="tool-count">{{ tools.length }} {{ tools.length === 1 ? 'tool' : 'tools' }}</span>
         </div>
         <p v-if="description" class="text-body-sm text-secondary mt-0.5">{{ description }}</p>
       </div>

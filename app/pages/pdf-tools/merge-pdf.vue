@@ -1,0 +1,440 @@
+<script setup lang="ts">
+import { formatImageBytes } from '~/processing/image-compression/image'
+import { ProcessingError } from '~/processing/errors'
+import { MergePdfProcessor } from '~/processing/merge-pdf/processor'
+import { PDF_UNREADABLE_MESSAGE, readPdfInfo } from '~/processing/pdf/info'
+import type { ProcessingProgress } from '~/processing/types'
+
+definePageMeta({ layout: 'default' })
+useSeoMeta({
+  title: 'Merge PDF | Webify.tools',
+  description: 'Combine multiple PDF files into one directly in your browser. Fast, private, and processed locally.',
+})
+const config = useRuntimeConfig()
+useHead({ titleTemplate: '%s', link: [{ rel: 'canonical', href: new URL('/en/pdf-tools/merge-pdf', config.public.siteUrl).href }] })
+const { localePath } = useLocaleRoute()
+
+interface MergeItem {
+  id: string
+  file: File
+  pageCount: number | null
+  error: string
+  reading: boolean
+}
+
+interface MergeReady {
+  url: string
+  pageCount: number
+  size: number
+}
+
+const items = shallowRef<MergeItem[]>([])
+const result = shallowRef<MergeReady | null>(null)
+const processing = ref(false)
+const progress = ref<ProcessingProgress>({ value: 0 })
+const actionError = ref('')
+const canDrag = ref(false)
+const dragFrom = ref(-1)
+const dragOver = ref(-1)
+const pickerArea = useTemplateRef<HTMLElement>('pickerArea')
+const list = useTemplateRef<HTMLElement>('list')
+const addInput = useTemplateRef<HTMLInputElement>('addInput')
+const merger = new MergePdfProcessor()
+const reads = new Map<string, AbortController>()
+let controller: AbortController | undefined
+let generation = 0
+let localId = 0
+let removeDragMedia: (() => void) | undefined
+
+const pageTotal = computed(() => items.value.some(item => item.pageCount == null)
+  ? null
+  : items.value.reduce((sum, item) => sum + (item.pageCount ?? 0), 0))
+const totalSize = computed(() => items.value.reduce((sum, item) => sum + item.file.size, 0))
+const summary = computed(() => {
+  const count = items.value.length
+  const files = `${count} ${count === 1 ? 'PDF' : 'PDFs'}`
+  const size = formatImageBytes(totalSize.value)
+  if (pageTotal.value == null) return `${files} · ${size}`
+  const pages = `${pageTotal.value} ${pageTotal.value === 1 ? 'page' : 'pages'}`
+  return `${files} · ${pages} · ${size}`
+})
+const needsAnother = computed(() => {
+  const only = items.value.length === 1 ? items.value[0] : undefined
+  return !!only && !processing.value && !only.reading && !only.error && only.pageCount != null
+})
+const canMerge = computed(() => !processing.value && items.value.length >= 2 && items.value.every(item => item.pageCount != null && !item.error && !item.reading))
+const resultMeta = computed(() => result.value ? `${result.value.pageCount} ${result.value.pageCount === 1 ? 'page' : 'pages'} · ${formatImageBytes(result.value.size)}` : '')
+const showProgress = computed(() => processing.value && progress.value.stage === 'combining' && progress.value.value > 0 && progress.value.value < 1)
+
+function createId() {
+  localId += 1
+  return globalThis.crypto?.randomUUID?.() ?? `pdf-${localId}`
+}
+
+function messageFor(cause: unknown, fallback: string) {
+  if (cause instanceof ProcessingError && cause.code !== 'cancelled' && cause.message && cause.message !== cause.code) return cause.message
+  return fallback
+}
+
+function pagesLabel(item: MergeItem) {
+  if (item.pageCount == null) return 'Reading PDF…'
+  return item.pageCount === 1 ? '1 page' : `${item.pageCount} pages`
+}
+
+function clearResult() {
+  if (result.value) URL.revokeObjectURL(result.value.url)
+  result.value = null
+}
+
+function cancelMerge() {
+  if (!processing.value && !controller) return
+  generation += 1
+  controller?.abort()
+  controller = undefined
+  processing.value = false
+  progress.value = { value: 0 }
+}
+
+function onListEdited() {
+  clearResult()
+  actionError.value = ''
+  cancelMerge()
+}
+
+function stopRead(id: string) {
+  reads.get(id)?.abort()
+  reads.delete(id)
+}
+
+function patch(id: string, partial: Partial<MergeItem>) {
+  if (!items.value.some(item => item.id === id)) return
+  items.value = items.value.map(item => item.id === id ? { ...item, ...partial } : item)
+}
+
+async function readItem(id: string, file: File) {
+  stopRead(id)
+  const current = new AbortController()
+  reads.set(id, current)
+  try {
+    const info = await readPdfInfo(file, current.signal)
+    if (reads.get(id) !== current || current.signal.aborted) return
+    patch(id, { reading: false, pageCount: info.pageCount, error: '' })
+  }
+  catch (cause) {
+    if (reads.get(id) !== current || current.signal.aborted) return
+    patch(id, { reading: false, pageCount: null, error: messageFor(cause, PDF_UNREADABLE_MESSAGE) })
+  }
+  finally {
+    if (reads.get(id) === current) reads.delete(id)
+  }
+}
+
+function addFiles(files: File[]) {
+  if (!files.length) return
+  onListEdited()
+  const added = files.map(file => ({ id: createId(), file, pageCount: null as number | null, error: '', reading: true }))
+  items.value = [...items.value, ...added]
+  for (const item of added) void readItem(item.id, item.file)
+}
+
+function onAddFiles(event: Event) {
+  const input = event.target
+  if (!(input instanceof HTMLInputElement)) return
+  const files = Array.from(input.files ?? [])
+  input.value = ''
+  addFiles(files)
+}
+
+function reorder(from: number, to: number) {
+  if (from === to || from < 0 || to < 0 || from >= items.value.length || to >= items.value.length) return
+  const next = items.value.slice()
+  const [item] = next.splice(from, 1)
+  if (!item) return
+  next.splice(to, 0, item)
+  items.value = next
+  onListEdited()
+}
+
+async function move(index: number, direction: -1 | 1) {
+  const target = index + direction
+  reorder(index, target)
+  await nextTick()
+  const row = list.value?.querySelector<HTMLElement>(`[data-row="${target}"]`)
+  const preferred = row?.querySelector<HTMLButtonElement>(`[data-move="${direction < 0 ? 'up' : 'down'}"]:not(:disabled)`)
+  const fallback = row?.querySelector<HTMLButtonElement>('[data-move="remove"]')
+  ;(preferred ?? fallback)?.focus()
+}
+
+async function removeItem(id: string) {
+  stopRead(id)
+  onListEdited()
+  items.value = items.value.filter(item => item.id !== id)
+  if (items.value.length) return
+  await nextTick()
+  pickerArea.value?.querySelector('button')?.focus()
+}
+
+function onDragStart(index: number, event: DragEvent) {
+  if (!canDrag.value || (event.target instanceof Element && event.target.closest('button, a, input'))) {
+    event.preventDefault()
+    return
+  }
+  dragFrom.value = index
+  event.dataTransfer?.setData('text/plain', String(index))
+  if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move'
+}
+
+function onDragOver(index: number, event: DragEvent) {
+  if (dragFrom.value < 0) return
+  event.preventDefault()
+  if (event.dataTransfer) event.dataTransfer.dropEffect = 'move'
+  dragOver.value = index
+}
+
+function onDrop(index: number) {
+  const from = dragFrom.value
+  dragFrom.value = -1
+  dragOver.value = -1
+  if (from >= 0) reorder(from, index)
+}
+
+function onDragEnd() {
+  dragFrom.value = -1
+  dragOver.value = -1
+}
+
+async function merge() {
+  if (!canMerge.value) return
+  const token = ++generation
+  controller?.abort()
+  const current = new AbortController()
+  controller = current
+  clearResult()
+  actionError.value = ''
+  progress.value = { value: 0, stage: 'reading', message: 'Reading PDFs…' }
+  processing.value = true
+  const files = items.value.map(item => item.file)
+  try {
+    const output = await merger.process({ files }, {
+      signal: current.signal,
+      onProgress: (value) => { if (token === generation && !current.signal.aborted) progress.value = value },
+    })
+    if (token !== generation || current.signal.aborted) return
+    const blob = new Blob([new Uint8Array(output.bytes)], { type: 'application/pdf' })
+    const url = URL.createObjectURL(blob)
+    if (token !== generation || current.signal.aborted) {
+      URL.revokeObjectURL(url)
+      return
+    }
+    result.value = { url, pageCount: output.pageCount, size: blob.size }
+  }
+  catch (cause) {
+    if (token !== generation) return
+    if (cause instanceof ProcessingError && cause.code === 'cancelled') return
+    actionError.value = messageFor(cause, 'Unable to merge these PDFs.')
+  }
+  finally {
+    if (token === generation) {
+      processing.value = false
+      if (controller === current) controller = undefined
+    }
+  }
+}
+
+function releasePage() {
+  generation += 1
+  controller?.abort()
+  controller = undefined
+  for (const id of [...reads.keys()]) stopRead(id)
+  merger.dispose()
+  clearResult()
+}
+
+onMounted(() => {
+  const media = window.matchMedia('(hover: hover) and (pointer: fine)')
+  const update = () => { canDrag.value = media.matches }
+  update()
+  media.addEventListener('change', update)
+  removeDragMedia = () => media.removeEventListener('change', update)
+})
+onBeforeUnmount(() => {
+  removeDragMedia?.()
+  releasePage()
+})
+</script>
+
+<template>
+  <div class="merge-tool">
+    <nav aria-label="Breadcrumb" class="merge-breadcrumb">
+      <NuxtLink :to="localePath('/pdf-tools')">PDF Tools</NuxtLink>
+      <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
+      <span aria-current="page">Merge PDF</span>
+    </nav>
+    <header class="merge-heading">
+      <h1>Merge PDF</h1>
+      <p>Combine multiple PDF files into one directly in your browser.</p>
+    </header>
+
+    <div v-if="!items.length" ref="pickerArea" class="merge-entry">
+      <FilePicker
+        accept="application/pdf,.pdf"
+        primary-text="Drop your PDFs here"
+        multiple
+        local-only
+        @select="addFiles"
+      />
+    </div>
+
+    <section v-else class="merge-workspace" :aria-busy="processing" aria-label="PDFs to merge">
+      <div class="merge-surface">
+        <ul ref="list" class="merge-list">
+          <li
+            v-for="(item, index) in items"
+            :key="item.id"
+            class="merge-row"
+            :class="{ 'is-dragging': dragFrom === index, 'is-drop': dragOver === index && dragFrom !== index, 'is-error': !!item.error }"
+            :data-row="index"
+            :draggable="canDrag"
+            @dragstart="onDragStart(index, $event)"
+            @dragover="onDragOver(index, $event)"
+            @drop="onDrop(index)"
+            @dragend="onDragEnd"
+          >
+            <span class="merge-grip" :class="{ 'is-active': canDrag }" title="Drag to reorder" aria-hidden="true">
+              <UIcon name="i-lucide-grip-vertical" />
+            </span>
+            <span class="merge-index">{{ index + 1 }}</span>
+            <div class="merge-main">
+              <div class="merge-name-wrap">
+                <UIcon name="i-lucide-file-text" class="merge-doc" aria-hidden="true" />
+                <p class="merge-name" :title="item.file.name">{{ item.file.name }}</p>
+              </div>
+              <p v-if="item.error" class="merge-meta is-error" role="alert">{{ item.error }}</p>
+              <p v-else class="merge-meta">{{ pagesLabel(item) }} <span aria-hidden="true">·</span> {{ formatImageBytes(item.file.size) }}</p>
+            </div>
+            <div class="merge-row-actions">
+              <button type="button" class="merge-icon-button" data-move="up" :disabled="index === 0" :aria-label="`Move ${item.file.name} up`" @click="move(index, -1)">
+                <UIcon name="i-lucide-chevron-up" aria-hidden="true" />
+              </button>
+              <button type="button" class="merge-icon-button" data-move="down" :disabled="index === items.length - 1" :aria-label="`Move ${item.file.name} down`" @click="move(index, 1)">
+                <UIcon name="i-lucide-chevron-down" aria-hidden="true" />
+              </button>
+              <button type="button" class="merge-icon-button merge-remove" data-move="remove" :aria-label="`Remove ${item.file.name}`" @click="removeItem(item.id)">
+                <UIcon name="i-lucide-x" aria-hidden="true" />
+              </button>
+            </div>
+          </li>
+        </ul>
+        <input ref="addInput" class="merge-file-input" type="file" accept="application/pdf,.pdf" multiple tabindex="-1" aria-hidden="true" @change="onAddFiles">
+        <button type="button" class="merge-add" @click="addInput?.click()">
+          <UIcon name="i-lucide-plus" aria-hidden="true" />Add PDFs
+        </button>
+      </div>
+
+      <div class="merge-bar">
+        <p class="merge-summary">{{ summary }}</p>
+        <div class="merge-bar-actions">
+          <button type="button" class="merge-primary" :disabled="!canMerge" :aria-busy="processing" :aria-describedby="needsAnother ? 'merge-hint' : undefined" @click="merge">
+            {{ processing ? 'Merging…' : 'Merge PDFs' }}
+          </button>
+          <button v-if="processing" type="button" class="merge-quiet" @click="cancelMerge">Cancel</button>
+        </div>
+      </div>
+      <p v-if="needsAnother" id="merge-hint" class="merge-hint">Add at least one more PDF.</p>
+      <p v-if="processing" class="merge-status" role="status">{{ progress.message || 'Merging…' }}</p>
+      <div v-if="showProgress" class="merge-progress" aria-hidden="true"><span :style="{ transform: `scaleX(${progress.value})` }" /></div>
+      <p v-if="actionError" class="merge-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ actionError }}</p>
+
+      <div v-if="result" class="merge-result" role="status">
+        <div class="merge-result-copy">
+          <p class="merge-result-title">Merged PDF ready</p>
+          <p class="merge-result-meta">{{ resultMeta }}</p>
+        </div>
+        <a class="merge-download" :href="result.url" download="merged.pdf">
+          <UIcon name="i-lucide-download" aria-hidden="true" />Download merged PDF
+        </a>
+      </div>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.merge-tool { width: 100%; }
+.merge-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; color: var(--color-secondary); font-size: 12px; line-height: 18px; }
+.merge-breadcrumb a { color: inherit; text-decoration: none; transition: color 180ms ease; }
+.merge-breadcrumb a:hover { color: var(--color-primary); }
+.merge-breadcrumb :deep(svg), .merge-breadcrumb .iconify { width: 13px; height: 13px; }
+.merge-heading { margin-bottom: 28px; }
+.merge-tool .merge-heading h1 { margin: 0 0 12px; color: var(--color-on-surface); font-size: 42px; line-height: 1.12; font-weight: 700; letter-spacing: -.035em; }
+.merge-tool .merge-heading p { margin: 0; color: var(--color-secondary); font-size: 15px; line-height: 1.6; }
+.merge-entry, .merge-workspace { width: 100%; max-width: 960px; margin-inline: auto; }
+.merge-surface { border: 1px solid color-mix(in srgb, var(--color-outline-variant) 55%, transparent); border-radius: 16px; background: white; box-shadow: 0 1px 2px rgb(11 28 48 / 5%); }
+.merge-list { margin: 0; padding: 0; list-style: none; }
+.merge-row { display: flex; align-items: center; gap: 10px; min-height: 62px; padding: 8px 10px 8px 12px; }
+.merge-row + .merge-row { border-top: 1px solid color-mix(in srgb, var(--color-outline-variant) 45%, transparent); }
+.merge-row.is-dragging { opacity: .55; }
+.merge-row.is-drop { background: color-mix(in srgb, var(--color-primary-container) 6%, white); }
+.merge-grip { display: grid; place-items: center; flex: 0 0 auto; width: 20px; color: var(--color-outline); }
+.merge-grip.is-active { cursor: grab; }
+.merge-grip :deep(svg), .merge-grip .iconify { width: 16px; height: 16px; }
+.merge-index { flex: 0 0 auto; width: 1.5rem; color: var(--color-secondary); font-size: 13px; font-variant-numeric: tabular-nums; line-height: 20px; text-align: right; }
+.merge-main { display: flex; align-items: center; gap: 16px; flex: 1 1 auto; min-width: 0; }
+.merge-name-wrap { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; }
+.merge-doc { flex: 0 0 auto; width: 18px; height: 18px; color: var(--color-primary-container); }
+.merge-tool .merge-name, .merge-tool .merge-meta, .merge-tool .merge-summary, .merge-tool .merge-hint, .merge-tool .merge-status, .merge-tool .merge-result-title, .merge-tool .merge-result-meta { margin: 0; }
+.merge-name { min-width: 0; overflow: hidden; color: var(--color-on-surface); font-size: 14px; font-weight: 550; line-height: 20px; text-overflow: ellipsis; white-space: nowrap; }
+.merge-meta { flex: 0 1 auto; max-width: 46%; color: var(--color-secondary); font-size: 12px; font-variant-numeric: tabular-nums; line-height: 18px; text-align: right; white-space: nowrap; }
+.merge-meta > span { margin-inline: 4px; }
+.merge-meta.is-error { color: var(--color-error); white-space: normal; text-align: left; }
+.merge-row.is-error .merge-main { flex-direction: column; align-items: stretch; gap: 2px; }
+.merge-row.is-error .merge-name-wrap { padding-top: 1px; }
+.merge-row.is-error .merge-meta { max-width: none; }
+.merge-row-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 2px; }
+.merge-icon-button, .merge-add, .merge-primary, .merge-quiet, .merge-download { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 0; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 550; line-height: 20px; text-decoration: none; }
+.merge-icon-button { width: 32px; height: 32px; padding: 0; background: transparent; color: var(--color-secondary); }
+.merge-icon-button :deep(svg), .merge-icon-button .iconify { width: 16px; height: 16px; }
+.merge-icon-button:hover:not(:disabled) { background: var(--color-surface-container-low); color: var(--color-on-surface); }
+.merge-remove:hover:not(:disabled) { color: var(--color-error); }
+.merge-icon-button:disabled { color: var(--color-outline); cursor: not-allowed; }
+.merge-file-input { display: none; }
+.merge-add { width: 100%; min-height: 48px; border-top: 1px solid color-mix(in srgb, var(--color-outline-variant) 45%, transparent); border-radius: 0 0 16px 16px; background: transparent; color: var(--color-primary); }
+.merge-add:hover { background: color-mix(in srgb, var(--color-primary-container) 4%, white); }
+.merge-add :deep(svg), .merge-add .iconify { width: 16px; height: 16px; }
+.merge-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; }
+.merge-summary { color: var(--color-secondary); font-size: 13px; font-variant-numeric: tabular-nums; line-height: 20px; }
+.merge-bar-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
+.merge-primary { min-height: 40px; padding: 8px 16px; background: var(--color-primary-container); color: white; }
+.merge-primary:hover:not(:disabled) { background: var(--color-primary); }
+.merge-primary:disabled { color: color-mix(in srgb, var(--color-primary-container) 55%, white); background: color-mix(in srgb, var(--color-primary-container) 28%, white); cursor: not-allowed; }
+.merge-quiet { min-height: 40px; padding: 8px 12px; background: transparent; color: var(--color-secondary); }
+.merge-quiet:hover { background: var(--color-surface-container-low); color: var(--color-on-surface); }
+.merge-hint, .merge-status { margin-top: 8px; color: var(--color-secondary); font-size: 13px; line-height: 20px; }
+.merge-progress { height: 2px; margin-top: 8px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--color-primary-container) 12%, white); }
+.merge-progress span { display: block; width: 100%; height: 100%; transform-origin: left center; background: var(--color-primary-container); }
+.merge-error { display: flex; align-items: flex-start; gap: 7px; margin: 10px 0 0; color: var(--color-error); font-size: 13px; line-height: 20px; }
+.merge-error :deep(svg), .merge-error .iconify { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 2px; }
+.merge-result { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; padding: 14px 14px 14px 16px; border: 1px solid color-mix(in srgb, var(--color-outline-variant) 55%, transparent); border-radius: 16px; background: white; box-shadow: 0 1px 2px rgb(11 28 48 / 5%); }
+.merge-result-title { color: var(--color-on-surface); font-size: 14px; font-weight: 600; line-height: 20px; }
+.merge-result-meta { margin-top: 2px; color: var(--color-secondary); font-size: 12px; font-variant-numeric: tabular-nums; line-height: 18px; }
+.merge-download { flex: 0 0 auto; min-height: 40px; padding: 8px 14px; background: var(--color-primary-container); color: white; }
+.merge-download:hover { background: var(--color-primary); }
+.merge-download :deep(svg), .merge-download .iconify { width: 16px; height: 16px; }
+@media (max-width: 719px) {
+  .merge-grip { display: none; }
+  .merge-main { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .merge-meta, .merge-row.is-error .merge-meta { max-width: none; text-align: left; white-space: normal; }
+  .merge-icon-button { width: 44px; height: 44px; }
+  .merge-bar, .merge-result { flex-direction: column; align-items: stretch; }
+  .merge-primary, .merge-download, .merge-quiet { width: 100%; }
+}
+@media (max-width: 639px) {
+  .merge-breadcrumb { gap: 6px; margin-bottom: 18px; font-size: 11px; }
+  .merge-tool .merge-heading h1 { font-size: 34px; line-height: 1.15; }
+  .merge-tool .merge-heading p { font-size: 14px; }
+  .merge-row { padding-inline: 8px; }
+  .merge-surface, .merge-result { border-radius: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .merge-breadcrumb a, .merge-icon-button, .merge-add, .merge-primary, .merge-quiet, .merge-download { transition: none; }
+}
+</style>

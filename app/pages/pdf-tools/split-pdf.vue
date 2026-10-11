@@ -1,0 +1,382 @@
+<script setup lang="ts">
+import { formatImageBytes } from '~/processing/image-compression/image'
+import { ProcessingError } from '~/processing/errors'
+import { PDF_UNREADABLE_MESSAGE, readPdfInfo } from '~/processing/pdf/info'
+import { SplitPdfProcessor } from '~/processing/split-pdf/processor'
+import { everyPageGroups, parsePageRanges } from '~/processing/split-pdf/ranges'
+import type { ProcessingProgress } from '~/processing/types'
+
+definePageMeta({ layout: 'default' })
+useSeoMeta({
+  title: 'Split PDF | Webify.tools',
+  description: 'Split a PDF into separate files by page or custom ranges directly in your browser.',
+})
+const config = useRuntimeConfig()
+useHead({ titleTemplate: '%s', link: [{ rel: 'canonical', href: new URL('/en/pdf-tools/split-pdf', config.public.siteUrl).href }] })
+const { localePath } = useLocaleRoute()
+
+interface SplitRow {
+  name: string
+  pageLabel: string
+  pageCount: number
+  size: number
+  url: string
+}
+
+const file = shallowRef<File | null>(null)
+const pageCount = ref<number | null>(null)
+const reading = ref(false)
+const readError = ref('')
+const mode = ref<'every' | 'ranges'>('every')
+const rangeInput = ref('')
+const outputs = shallowRef<SplitRow[]>([])
+const processing = ref(false)
+const progress = ref<ProcessingProgress>({ value: 0 })
+const actionError = ref('')
+const pickerArea = useTemplateRef<HTMLElement>('pickerArea')
+const rangeId = useId()
+const splitter = new SplitPdfProcessor()
+let controller: AbortController | undefined
+let generation = 0
+let applyingOptions = false
+
+const parsed = computed(() => pageCount.value ? parsePageRanges(rangeInput.value, pageCount.value) : { ok: false as const, message: '' })
+const plan = computed(() => {
+  if (!pageCount.value) return { count: 0, message: '', error: '' }
+  if (mode.value === 'every') {
+    const count = pageCount.value
+    return { count, message: `This will create ${count} PDF ${count === 1 ? 'file' : 'files'}.`, error: '' }
+  }
+  if (!rangeInput.value.trim()) return { count: 0, message: '', error: '' }
+  if (!parsed.value.ok) return { count: 0, message: '', error: parsed.value.message }
+  const count = parsed.value.groups.length
+  return { count, message: `${count} PDF ${count === 1 ? 'file' : 'files'} will be created.`, error: '' }
+})
+const canSplit = computed(() => !!file.value && !!pageCount.value && !reading.value && !processing.value && !readError.value && plan.value.count > 0)
+const sourceMeta = computed(() => {
+  if (!file.value || pageCount.value == null) return ''
+  const pages = pageCount.value === 1 ? '1 page' : `${pageCount.value} pages`
+  return `PDF · ${pages} · ${formatImageBytes(file.value.size)}`
+})
+const resultCount = computed(() => `${outputs.value.length} PDF ${outputs.value.length === 1 ? 'file' : 'files'}`)
+const showProgress = computed(() => processing.value && progress.value.stage === 'creating' && progress.value.value > 0 && progress.value.value < 1)
+
+function messageFor(cause: unknown, fallback: string) {
+  if (cause instanceof ProcessingError && cause.code !== 'cancelled' && cause.message && cause.message !== cause.code) return cause.message
+  return fallback
+}
+
+function resultMeta(row: SplitRow) {
+  const pages = row.pageCount === 1 ? '1 page' : `${row.pageCount} pages`
+  return `${row.pageLabel} · ${pages} · ${formatImageBytes(row.size)}`
+}
+
+function clearOutputs() {
+  for (const row of outputs.value) URL.revokeObjectURL(row.url)
+  outputs.value = []
+}
+
+function releasePage() {
+  generation += 1
+  controller?.abort()
+  controller = undefined
+  splitter.dispose()
+  clearOutputs()
+}
+
+function reset() {
+  generation += 1
+  controller?.abort()
+  controller = undefined
+  clearOutputs()
+  applyingOptions = true
+  rangeInput.value = ''
+  mode.value = 'every'
+  applyingOptions = false
+  file.value = null
+  pageCount.value = null
+  readError.value = ''
+  reading.value = false
+  processing.value = false
+  actionError.value = ''
+  progress.value = { value: 0 }
+}
+
+watch([mode, rangeInput], () => {
+  if (applyingOptions) return
+  clearOutputs()
+  actionError.value = ''
+  if (!processing.value) return
+  generation += 1
+  controller?.abort()
+  controller = undefined
+  processing.value = false
+  progress.value = { value: 0 }
+}, { flush: 'sync' })
+
+async function replacePdf() {
+  reset()
+  await nextTick()
+  pickerArea.value?.querySelector('button')?.focus()
+}
+
+async function selectPdf(files: File[]) {
+  const selected = files[0]
+  if (!selected) return
+  reset()
+  const token = generation
+  const current = new AbortController()
+  controller = current
+  file.value = selected
+  reading.value = true
+  try {
+    const info = await readPdfInfo(selected, current.signal)
+    if (token !== generation || current.signal.aborted) return
+    pageCount.value = info.pageCount
+  }
+  catch (cause) {
+    if (token !== generation || current.signal.aborted) return
+    readError.value = messageFor(cause, PDF_UNREADABLE_MESSAGE)
+  }
+  finally {
+    if (token === generation) {
+      reading.value = false
+      if (controller === current) controller = undefined
+    }
+  }
+}
+
+async function runSplit() {
+  if (!canSplit.value || !file.value || !pageCount.value) return
+  const groups = mode.value === 'every' ? everyPageGroups(pageCount.value) : parsed.value.ok ? parsed.value.groups : null
+  if (!groups?.length) return
+  const token = ++generation
+  controller?.abort()
+  const current = new AbortController()
+  controller = current
+  clearOutputs()
+  actionError.value = ''
+  progress.value = { value: 0, stage: 'reading', message: 'Reading PDF…' }
+  processing.value = true
+  try {
+    const output = await splitter.process({ file: file.value, pageCount: pageCount.value, groups }, {
+      signal: current.signal,
+      onProgress: (value) => { if (token === generation && !current.signal.aborted) progress.value = value },
+    })
+    if (token !== generation || current.signal.aborted) return
+    const rows: SplitRow[] = []
+    try {
+      for (const part of output.files) {
+        const blob = new Blob([new Uint8Array(part.bytes)], { type: 'application/pdf' })
+        rows.push({ name: part.name, pageLabel: part.pageLabel, pageCount: part.pageCount, size: blob.size, url: URL.createObjectURL(blob) })
+      }
+    }
+    catch (cause) {
+      for (const row of rows) URL.revokeObjectURL(row.url)
+      throw cause
+    }
+    if (token !== generation || current.signal.aborted) {
+      for (const row of rows) URL.revokeObjectURL(row.url)
+      return
+    }
+    outputs.value = rows
+  }
+  catch (cause) {
+    if (token !== generation) return
+    if (cause instanceof ProcessingError && cause.code === 'cancelled') return
+    actionError.value = messageFor(cause, 'Unable to split this PDF.')
+  }
+  finally {
+    if (token === generation) {
+      processing.value = false
+      if (controller === current) controller = undefined
+    }
+  }
+}
+
+function cancelSplit() {
+  if (!processing.value && !controller) return
+  generation += 1
+  controller?.abort()
+  controller = undefined
+  processing.value = false
+  progress.value = { value: 0 }
+  clearOutputs()
+}
+
+onBeforeUnmount(releasePage)
+</script>
+
+<template>
+  <div class="split-tool">
+    <nav aria-label="Breadcrumb" class="split-breadcrumb">
+      <NuxtLink :to="localePath('/pdf-tools')">PDF Tools</NuxtLink>
+      <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
+      <span aria-current="page">Split PDF</span>
+    </nav>
+    <header class="split-heading">
+      <h1>Split PDF</h1>
+      <p>Split a PDF into separate files by page or custom ranges directly in your browser.</p>
+    </header>
+
+    <div v-if="!file" ref="pickerArea" class="split-entry">
+      <FilePicker
+        accept="application/pdf,.pdf"
+        primary-text="Drop your PDF here"
+        :multiple="false"
+        local-only
+        @select="selectPdf"
+      />
+    </div>
+
+    <div v-else class="split-workspace" :aria-busy="reading || processing">
+      <div class="split-source">
+        <div class="split-source-row">
+          <UIcon name="i-lucide-file-text" class="split-doc" aria-hidden="true" />
+          <p class="split-filename" :title="file.name">{{ file.name }}</p>
+          <button type="button" class="split-replace" @click="replacePdf">
+            <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />Replace
+          </button>
+        </div>
+        <p v-if="sourceMeta" class="split-meta">{{ sourceMeta }}</p>
+        <p v-else-if="readError" class="split-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ readError }}</p>
+        <p v-else class="split-status" role="status">Reading PDF…</p>
+      </div>
+
+      <form v-if="pageCount" class="split-options" @submit.prevent="runSplit">
+        <h2>Split options</h2>
+        <div class="split-segmented" role="radiogroup" aria-label="Split mode">
+          <label :class="{ selected: mode === 'every' }">
+            <input v-model="mode" class="sr-only" type="radio" name="split-mode" value="every">
+            Every page
+          </label>
+          <label :class="{ selected: mode === 'ranges' }">
+            <input v-model="mode" class="sr-only" type="radio" name="split-mode" value="ranges">
+            Custom ranges
+          </label>
+        </div>
+
+        <div v-if="mode === 'ranges'" class="split-range">
+          <label :for="rangeId">Page ranges</label>
+          <input
+            :id="rangeId"
+            v-model="rangeInput"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="1-3, 4-7, 8-10"
+            :aria-invalid="plan.error ? true : undefined"
+            :aria-describedby="plan.error ? `${rangeId}-error ${rangeId}-help` : `${rangeId}-help`"
+          >
+          <p :id="`${rangeId}-help`" class="split-help">Each range becomes a separate PDF. Pages not listed are not included.</p>
+          <p v-if="plan.error" :id="`${rangeId}-error`" class="split-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ plan.error }}</p>
+        </div>
+
+        <p v-if="plan.message" class="split-plan">{{ plan.message }}</p>
+        <div class="split-actions">
+          <button type="submit" class="split-primary" :disabled="!canSplit" :aria-busy="processing">{{ processing ? 'Splitting…' : 'Split PDF' }}</button>
+          <button v-if="processing" type="button" class="split-quiet" @click="cancelSplit">Cancel</button>
+        </div>
+        <p v-if="processing" class="split-status" role="status">{{ progress.message || 'Splitting…' }}</p>
+        <div v-if="showProgress" class="split-progress" aria-hidden="true"><span :style="{ transform: `scaleX(${progress.value})` }" /></div>
+        <p v-if="actionError" class="split-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ actionError }}</p>
+      </form>
+
+      <section v-if="outputs.length" class="split-results" aria-label="Split PDF files">
+        <div class="split-results-header">
+          <h2>Split complete</h2>
+          <p>{{ resultCount }}</p>
+        </div>
+        <p class="sr-only" role="status">Split complete. {{ resultCount }}.</p>
+        <ul>
+          <li v-for="row in outputs" :key="row.url">
+            <div class="split-result-copy">
+              <p class="split-result-name" :title="row.name">{{ row.name }}</p>
+              <p class="split-result-meta">{{ resultMeta(row) }}</p>
+            </div>
+            <a class="split-download" :href="row.url" :download="row.name" :aria-label="`Download ${row.name}`">
+              <UIcon name="i-lucide-download" aria-hidden="true" />Download
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.split-tool { width: 100%; }
+.split-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; color: var(--color-secondary); font-size: 12px; line-height: 18px; }
+.split-breadcrumb a { color: inherit; text-decoration: none; transition: color 180ms ease; }
+.split-breadcrumb a:hover { color: var(--color-primary); }
+.split-breadcrumb :deep(svg), .split-breadcrumb .iconify { width: 13px; height: 13px; }
+.split-heading { margin-bottom: 28px; }
+.split-tool .split-heading h1 { margin: 0 0 12px; color: var(--color-on-surface); font-size: 42px; line-height: 1.12; font-weight: 700; letter-spacing: -.035em; }
+.split-tool .split-heading p { margin: 0; color: var(--color-secondary); font-size: 15px; line-height: 1.6; }
+.split-entry, .split-workspace { width: 100%; max-width: 960px; margin-inline: auto; }
+.split-source, .split-options, .split-results { border: 1px solid color-mix(in srgb, var(--color-outline-variant) 55%, transparent); border-radius: 16px; background: white; box-shadow: 0 1px 2px rgb(11 28 48 / 5%); }
+.split-source { padding: 14px 16px; }
+.split-source-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.split-doc { flex: 0 0 auto; width: 18px; height: 18px; color: var(--color-primary-container); }
+.split-tool .split-filename, .split-tool .split-meta, .split-tool .split-status, .split-tool .split-plan, .split-tool .split-help, .split-tool .split-result-name, .split-tool .split-result-meta, .split-tool .split-results-header p { margin: 0; }
+.split-filename { flex: 1 1 auto; min-width: 0; overflow: hidden; color: var(--color-on-surface); font-size: 14px; font-weight: 550; line-height: 20px; text-overflow: ellipsis; white-space: nowrap; }
+.split-replace, .split-primary, .split-quiet, .split-download { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 0; border-radius: 10px; background: transparent; font: inherit; font-size: 13px; font-weight: 550; line-height: 20px; text-decoration: none; }
+.split-replace { flex: 0 0 auto; min-height: 36px; padding: 6px 8px; color: var(--color-secondary); }
+.split-replace :deep(svg), .split-replace .iconify, .split-download :deep(svg), .split-download .iconify { width: 16px; height: 16px; }
+.split-replace:hover { background: var(--color-surface-container-low); color: var(--color-on-surface); }
+.split-meta, .split-status, .split-help, .split-plan { color: var(--color-secondary); font-size: 13px; line-height: 20px; }
+.split-meta { margin-top: 4px; font-variant-numeric: tabular-nums; }
+.split-status { margin-top: 8px; }
+.split-options { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; padding: 18px 18px 16px; }
+.split-tool .split-options h2, .split-tool .split-results-header h2 { margin: 0; color: var(--color-on-surface); font-size: 16px; font-weight: 600; line-height: 24px; letter-spacing: -.01em; }
+.split-segmented { display: flex; gap: 3px; width: 100%; padding: 4px; border: 1px solid rgb(15 23 42 / 4%); border-radius: 12px; background: color-mix(in srgb, var(--color-background) 65%, #e8eaf0); }
+.split-segmented label { display: grid; place-items: center; flex: 1; min-width: 0; min-height: 36px; padding: 6px 8px; border-radius: 8px; color: var(--color-secondary); font-size: 13px; font-weight: 550; line-height: 20px; text-align: center; cursor: pointer; }
+.split-segmented label.selected { background: white; color: var(--color-primary); box-shadow: 0 1px 4px rgb(15 23 42 / 8%); }
+.split-segmented label:has(input:focus-visible) { outline: 2px solid var(--color-primary-container); outline-offset: 2px; }
+.split-range { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.split-range label { color: var(--color-on-surface); font-size: 13px; font-weight: 550; line-height: 20px; }
+.split-range input { width: 100%; min-width: 0; min-height: 42px; padding: 8px 12px; border: 1px solid color-mix(in srgb, var(--color-outline-variant) 70%, transparent); border-radius: 10px; background: white; color: var(--color-on-surface); font: inherit; font-size: 16px; line-height: 24px; }
+.split-range input:focus { border-color: var(--color-primary-container); outline: 2px solid color-mix(in srgb, var(--color-primary-container) 25%, transparent); outline-offset: 1px; }
+.split-range input[aria-invalid='true'] { border-color: color-mix(in srgb, var(--color-error) 55%, white); }
+.split-help { font-size: 12px; line-height: 18px; }
+.split-actions { display: flex; align-items: center; gap: 8px; }
+.split-primary { min-height: 40px; padding: 8px 16px; background: var(--color-primary-container); color: white; }
+.split-primary:hover:not(:disabled) { background: var(--color-primary); }
+.split-primary:disabled { color: color-mix(in srgb, var(--color-primary-container) 55%, white); background: color-mix(in srgb, var(--color-primary-container) 28%, white); cursor: not-allowed; }
+.split-quiet { min-height: 40px; padding: 8px 12px; color: var(--color-secondary); }
+.split-quiet:hover { background: var(--color-surface-container-low); color: var(--color-on-surface); }
+.split-progress { height: 2px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--color-primary-container) 12%, white); }
+.split-progress span { display: block; width: 100%; height: 100%; transform-origin: left center; background: var(--color-primary-container); }
+.split-error { display: flex; align-items: flex-start; gap: 7px; margin: 0; color: var(--color-error); font-size: 13px; line-height: 20px; }
+.split-source .split-error { margin-top: 6px; }
+.split-error :deep(svg), .split-error .iconify { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 2px; }
+.split-results { margin-top: 16px; }
+.split-results-header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 16px 16px 0; }
+.split-results-header p { color: var(--color-secondary); font-size: 13px; line-height: 20px; }
+.split-results ul { margin: 0; padding: 0; list-style: none; }
+.split-results li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 62px; padding: 10px 12px 10px 16px; }
+.split-results li + li { border-top: 1px solid color-mix(in srgb, var(--color-outline-variant) 45%, transparent); }
+.split-result-copy { min-width: 0; }
+.split-result-name { min-width: 0; overflow: hidden; color: var(--color-on-surface); font-size: 14px; font-weight: 550; line-height: 20px; text-overflow: ellipsis; white-space: nowrap; }
+.split-result-meta { margin-top: 2px; color: var(--color-secondary); font-size: 12px; font-variant-numeric: tabular-nums; line-height: 18px; }
+.split-download { flex: 0 0 auto; min-height: 36px; padding: 6px 10px; border: 1px solid color-mix(in srgb, var(--color-outline-variant) 70%, transparent); background: white; color: var(--color-on-surface); }
+.split-download:hover { background: var(--color-surface-container-low); }
+@media (max-width: 719px) {
+  .split-actions, .split-results li { flex-direction: column; align-items: stretch; }
+  .split-primary, .split-quiet, .split-download { width: 100%; min-height: 44px; }
+  .split-replace { min-height: 44px; }
+  .split-segmented label { min-height: 44px; }
+  .split-results-header { align-items: flex-start; flex-direction: column; gap: 2px; }
+}
+@media (max-width: 639px) {
+  .split-breadcrumb { gap: 6px; margin-bottom: 18px; font-size: 11px; }
+  .split-tool .split-heading h1 { font-size: 34px; line-height: 1.15; }
+  .split-tool .split-heading p { font-size: 14px; }
+  .split-source, .split-options, .split-results { border-radius: 14px; }
+  .split-options { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .split-breadcrumb a, .split-replace, .split-primary, .split-quiet, .split-download, .split-segmented label { transition: none; }
+}
+</style>
