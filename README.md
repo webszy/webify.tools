@@ -4,10 +4,8 @@
 
 ## 已保留
 
-- `/` 通用首页、`/login` 登录/注册与全局登录弹窗。
-- `/dashboard` 登录后工作台；`/dashboard/billing` 余额、最近支付与额度流水。
-- `/pricing` 通用定价；`/dashboard/billing/success` 从服务端轮询订单状态；`/dashboard/billing/cancel` 返回页面。
-- Clerk 会话鉴权、D1 本地用户同步、安全登录返回地址。Clerk 控制台中配置的 OAuth/邮箱登录方式由 Clerk 组件承载。
+- `/` 通用首页。登录、注册与支付页面暂时下线；后台 Clerk 与 billing API 保留。
+- Clerk 会话鉴权与 D1 本地用户同步仍由受保护 API 使用。
 - Creem 一次性购买、商品价格校验、幂等订单、HMAC webhook 验签、原子发放额度、退款按比例回收、争议记录。
 - 可选 GA4，关闭默认自动 pageview，由 Nuxt 页面切换上报路径；查询参数和 hash 不传入 pageview。
 - D1 + Drizzle 初始迁移、离线可展示的页面、Worker 本地预览及部署脚本。
@@ -27,13 +25,13 @@ pnpm db:seed-local
 pnpm dev
 ```
 
-默认访问 `http://localhost:3000`。不填密钥也可查看首页、定价和法律页面；登录显示不可用，购买按钮禁用。默认 D1 使用占位 ID，仅用于本地模拟，不连接原项目数据库。
+默认访问 `http://localhost:3000`。不填密钥也可查看首页、工具和法律页面。默认 D1 使用占位 ID，仅用于本地模拟，不连接原项目数据库。
 
 `.env` 由 Nuxt 开发/构建脚本读取；`.dev.vars` 为 Wrangler 本地运行环境。不要把 `.env` 当作生产 Worker secrets，也不要提交这两个文件。Clerk 模块是否加载是在 Nuxt 启动/构建时确定的，所以配置后必须重启/重新构建。
 
 ## Clerk
 
-在 `.env` 和 `.dev.vars` 填入你自己的 `NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY`、`NUXT_CLERK_SECRET_KEY`，并在 Clerk 配置允许的应用域名和 OAuth 回调。登录后默认 `/dashboard`，定价页发起的登录返回 `/dashboard/billing`。
+在 `.env` 和 `.dev.vars` 填入你自己的 `NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY`、`NUXT_CLERK_SECRET_KEY`，并在 Clerk 配置允许的应用域名和 OAuth 回调。前端暂无登录入口；后台 API 仍依赖 Clerk 会话。
 
 D1 用户通过受保护 API 中的 `ensureLocalUser` 按需同步；`/api/me` 返回基本资料和有效额度。保留原项目 Clerk 2.6.21 的 runtimeConfig 合并 patch，版本已固定，升级 SDK 时应重新检查该 patch。
 
@@ -50,7 +48,7 @@ pnpm exec wrangler d1 execute DB --local --file /absolute/path/to/your-products.
 ```
 
 4. `.dev.vars` 设置 `CREEM_API_KEY`、`CREEM_WEBHOOK_SECRET`。仅 `APP_ENVIRONMENT=production` 使用正式 Creem API，其余环境使用测试 API。正式和测试环境应使用不同 D1 数据库及商品 ID。
-5. `.env` 与 `.dev.vars` 中同时设置 `NUXT_CREEM_PAYMENT_ENABLED=true` 和 `NUXT_PUBLIC_CREEM_PAYMENT_ENABLED=true`，重启应用。服务端开关控制是否允许创建订单，前端开关控制按钮。
+5. `.env` 与 `.dev.vars` 中同时设置 `NUXT_CREEM_PAYMENT_ENABLED=true` 和 `NUXT_PUBLIC_CREEM_PAYMENT_ENABLED=true`，重启应用。服务端开关控制是否允许创建订单。前端支付页暂时下线。
 6. 在 Creem 设置 webhook：`https://你的域名/api/webhooks/creem`；本地需要自备可被 Creem 访问的 HTTPS 地址。`APP_URL` 设置为应用可信 origin，不含路径/query/hash；用于服务端生成成功回跳地址。
 
 保留支持的事件：`checkout.completed`、`refund.created`、`dispute.created`。未知事件验签后确认接收，不提供订阅续费/取消功能。`billing_subscriptions` 表是现有支付关系的预留结构，不代表已实现订阅功能。退款处理是**处理 Creem 退款事件**，不提供用户主动调用 Creem 退款的接口；争议仅审计 opened 状态。
@@ -63,13 +61,13 @@ pnpm exec wrangler d1 execute DB --local --file /absolute/path/to/your-products.
 
 `.env` 配置站点名称、描述、`NUXT_PUBLIC_SITE_URL` 和可选 `NUXT_PUBLIC_GA_MEASUREMENT_ID=G-...`。生产环境通过 Worker vars 配置相同值。GA ID 为空不加载脚本。为避免重复 pageview，在 GA4 Enhanced Measurement 中关闭“基于浏览器历史事件的页面变化”自动追踪。
 
-`/sitemap.xml` 从首页、价格页、`app/data/tool-categories.ts` 中的分类和 `app/data/tools.ts` 中 `status: 'ready'` 且 `indexable: true` 的工具生成，覆盖所有五种语言；`/robots.txt` 指向该 sitemap。未上线工具保留 `noindex`，不进入 sitemap；工具上线并填充内容后，移除对应页面的 `noindex`，并在工具数据中设置 `indexable: true`。生产环境必须把 `NUXT_PUBLIC_SITE_URL` 配置为正式 HTTPS 域名。
+`/sitemap.xml` 从首页、`app/data/tool-categories.ts` 中的分类和 `app/data/tools.ts` 中 `status: 'ready'` 且 `indexable: true` 的工具生成，覆盖所有五种语言；`/robots.txt` 指向该 sitemap。未上线工具保留 `noindex`，不进入 sitemap；工具上线并填充内容后，移除对应页面的 `noindex`，并在工具数据中设置 `indexable: true`。生产环境必须把 `NUXT_PUBLIC_SITE_URL` 配置为正式 HTTPS 域名。
 
-所有页面通过 `usePageSeo` 提供必填的本地化 title 和 description，并统一输出 robots、Open Graph 与 Twitter 分享标签，分享图复用站点图标。`useLocaleHead` 输出 canonical、HTML lang 和公共页面的五语言 hreflang；登录与账单回调保持原路径，canonical 和分享 URL 不包含查询参数。
+所有页面通过 `usePageSeo` 提供必填的本地化 title 和 description，并统一输出 robots、Open Graph 与 Twitter 分享标签，分享图复用站点图标。`useLocaleHead` 输出 canonical、HTML lang 和公共页面的五语言 hreflang；canonical 和分享 URL 不包含查询参数。
 
-启动开发服务器后，运行 `pnpm check:seo http://localhost:3001 http://localhost:3000`，两个参数分别为请求地址和 `NUXT_PUBLIC_SITE_URL`。审计会检查每个页面在五种语言下实际返回的 HTML、分享图、旧路径的 301 重定向，以及 sitemap 与页面 canonical、robots、hreflang 的一致性和 robots.txt 中的 sitemap 地址；新增页面也必须加入审计列表。完整验证账户页时，使用已配置登录的本地环境，或仅在审计服务器上通过 `NUXT_PUBLIC_CLERK_CONFIGURED=true pnpm dev` 输出这些页面的服务端 meta；这个临时开关不提供登录能力。
+启动开发服务器后，运行 `pnpm check:seo http://localhost:3001 http://localhost:3000`，两个参数分别为请求地址和 `NUXT_PUBLIC_SITE_URL`。审计会检查每个页面在五种语言下实际返回的 HTML、分享图、旧路径的 301 重定向，以及 sitemap 与页面 canonical、robots、hreflang 的一致性和 robots.txt 中的 sitemap 地址；新增页面也必须加入审计列表。
 
-`/terms`、`/privacy`、`/refund-policy` 是明确的待发布占位页，没有复制原站法律条款，上线前填写自己的内容。UI 没有假称现有个人资料编辑页；账号管理使用 Clerk UserButton。
+`/terms`、`/privacy`、`/refund-policy` 是明确的待发布占位页，没有复制原站法律条款，上线前填写自己的内容。
 
 ## 部署到自己的 Worker / D1
 

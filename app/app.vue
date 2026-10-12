@@ -5,5 +5,5 @@ useLocaleHead()
 useHead({ titleTemplate: title => title || 'Webify.tools' })
 </script>
 <template>
-  <UApp><NuxtRouteAnnouncer /><AuthLoginModal /><NuxtLayout><NuxtPage /></NuxtLayout></UApp>
+  <UApp><NuxtRouteAnnouncer /><NuxtLayout><NuxtPage /></NuxtLayout></UApp>
 </template>

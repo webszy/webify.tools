@@ -49,13 +49,11 @@ test('category and tool ids resolve in every catalog', async () => {
   assert.equal(en.categories['document-tools'].name, 'Document Tools')
 })
 
-test('every language has nonempty SEO copy for home, categories, tools, legal and account pages', async () => {
+test('every language has nonempty SEO copy for home, categories, tools and legal pages', async () => {
   const seoKeys = [
     'home.seoTitle', 'home.seoDescription',
-    'nav.signIn', 'auth.loginDescription', 'auth.dashboard', 'auth.dashboardDescription',
-    'billing.pricingTitle', 'billing.pricingDescription', 'billing.billingTitle', 'billing.billingDescription',
-    'billing.paymentStatus', 'billing.paymentDescription', 'billing.checkoutCanceled', 'billing.checkoutDescription',
     'legal.privacyTitle', 'legal.privacyDescription', 'legal.termsTitle', 'legal.termsDescription',
+    'about.seoTitle', 'about.seoDescription',
     'legal.refundTitle', 'legal.refundDescription',
     ...toolCategories.flatMap(({ slug }) => [`categories.${slug}.name`, `categories.${slug}.description`]),
     ...tools.flatMap(({ id }) => [`tools.${id}.seoTitle`, `tools.${id}.seoDescription`]),

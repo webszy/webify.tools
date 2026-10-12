@@ -4,9 +4,9 @@ import { tools } from '../data/tools'
 /** Unprefixed public routes that have a locale-prefixed equivalent. */
 export const knownPublicPaths = [
   '/',
-  '/pricing',
   '/privacy',
   '/terms',
+  '/about',
   '/refund-policy',
   ...toolCategories.map(category => `/${category.slug}`),
   ...tools.map(tool => tool.url),

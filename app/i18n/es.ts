@@ -53,7 +53,6 @@ export const messages = {
     privacyPolicy: 'Política de privacidad',
     about: 'Acerca de',
     aboutUs: 'Acerca de nosotros',
-    signIn: 'Iniciar sesión',
     homeAria: 'Inicio de Webify.tools',
     mainNav: 'Navegación principal',
     mobileNav: 'Navegación móvil',
@@ -106,9 +105,9 @@ export const messages = {
     upcomingBody: 'Herramientas próximas y experimentales en el cliente, pensadas para la productividad de cada día.',
     comingNext: 'Lo próximo',
     wip: 'En curso',
-    feedbackTitle: '¿Falta alguna herramienta concreta para el navegador?',
-    feedbackBody: 'Webify está impulsado por la comunidad y prioriza la privacidad. Sugiere algoritmos o módulos de utilidades.',
-    requestGithub: 'Solicitar en GitHub',
+    feedbackTitle: '¿Tienes una idea de herramienta?',
+    feedbackBody: 'Cuéntanos qué necesitas. Tus sugerencias ayudan a decidir qué construimos después.',
+    suggestCta: 'Sugerir una herramienta',
     sponsor: 'Patrocinar',
     sponsorBody: 'Apoya herramientas web gratuitas y privadas',
     sponsorGithub: 'Patrocinar en GitHub',
@@ -124,6 +123,47 @@ export const messages = {
       css: 'Minificador de CSS',
       uuid: 'Generador de UUID',
     },
+  },
+  about: {
+    seoTitle: 'Acerca de Webify.tools',
+    seoDescription: 'Conoce por qué existe Webify.tools, cómo se construyen sus herramientas en el navegador y cómo seguir en X el desarrollo independiente de Webify.',
+    title: 'Acerca de Webify.tools',
+    lead: 'Herramientas pequeñas. Útiles al momento.',
+    intro: 'Webify.tools es un conjunto de utilidades de navegador, rápidas y concretas, para tareas cotidianas: imágenes, vídeos, documentos, privacidad, metadatos y más.',
+    idea: 'La idea es simple: una herramienta debe hacer bien un trabajo, abrirse rápido y no estorbar.',
+    local: 'Las herramientas de archivos actuales de Webify procesan los archivos directamente en el navegador, para que puedas completar tareas sencillas sin enviarlos primero a otro lugar.',
+    whyTitle: 'Por qué Webify',
+    whyBody: 'Muchos sitios de utilidades en línea se han vuelto más pesados: más cuentas, más ventanas, más redirecciones, más espera y más motivos para subir archivos. Webify se está construyendo en la dirección contraria.',
+    stripLocalTitle: 'En local',
+    stripLocalBody: 'El trabajo ocurre en el navegador',
+    stripFocusedTitle: 'Concreto',
+    stripFocusedBody: 'Una herramienta, un trabajo claro',
+    stripIndependentTitle: 'Independiente',
+    stripIndependentBody: 'Sin complejidad de más',
+    principleFastTitle: 'Rápido',
+    principleFastBody: 'Se abre enseguida y vas directo a la tarea.',
+    principleSimpleTitle: 'Simple',
+    principleSimpleBody: 'Interfaces claras, con menos pasos de más.',
+    principleLocalTitle: 'En local',
+    principleLocalBody: 'El procesamiento se queda en el navegador cuando es posible.',
+    principleFocusedTitle: 'Concreto',
+    principleFocusedBody: 'Cada herramienta hace bien un solo trabajo.',
+    philosophy: 'No toda herramienta necesita un servidor.\nNo todo flujo necesita IA.\n\nA veces la mejor herramienta es un programa pequeño que hace exactamente lo que pediste.',
+    independentTitle: 'Hecho de forma independiente',
+    independentLead: 'Webify.tools es un proyecto independiente creado y mantenido por {name}, un desarrollador en solitario.',
+    independentPersonal: 'Construyo herramientas a partir de problemas que realmente encuentro, y las mejoro con el uso real y los comentarios.',
+    independentGoal: 'Webify seguirá creciendo, pero el objetivo no es convertirse en una aplicación enorme que lo haga todo. El objetivo es reunir herramientas concretas que sigan siendo simples de usar.',
+    makerRole: 'Desarrollador en solitario',
+    makerLocation: 'Xi\'an, China',
+    makerNote: 'Construyendo Webify.tools y otros productos independientes.',
+    followTitle: 'Sigue el desarrollo',
+    followCta: 'Seguir a {name} en X',
+    moreFromWalter: 'Más proyectos de Walter',
+    followPending: 'El enlace público del perfil de X aún no está publicado.',
+    suggestTitle: '¿Tienes una idea para Webify?',
+    suggestBody: 'Envíame un correo y dime qué te gustaría ver a continuación.',
+    suggestCta: 'Escríbeme',
+    suggestPending: 'Todavía no hay un correo público.',
   },
   categories: {
     'popular-tools': {
@@ -748,82 +788,201 @@ export const messages = {
       planned: 'Compatibilidad prevista',
     },
   },
-  auth: {
-    loginDescription: 'Inicia sesión o crea una cuenta de Webify.tools para acceder a tu espacio de trabajo y gestionar la facturación.',
-    dashboardDescription: 'Consulta tu espacio de trabajo, saldo de créditos e información de cuenta en Webify.tools.',
-    welcome: 'Te damos la bienvenida de nuevo.',
-    welcomeTitle: 'Te damos la bienvenida de nuevo',
-    intro: 'Inicia sesión o crea una cuenta para empezar.',
-    continue: 'Inicia sesión o crea una cuenta para continuar.',
-    loading: 'Cargando el inicio de sesión…',
-    unavailable: 'El inicio de sesión aún no está disponible. Inténtalo más tarde.',
-    dashboard: 'Panel',
-    workspace: 'Espacio de trabajo',
-    overview: 'Resumen',
-    billing: 'Facturación',
-    loadingWorkspace: 'Cargando tu espacio de trabajo…',
-  },
-  billing: {
-    pricingDescription: 'Compara los paquetes de créditos de pago único de Webify.tools y elige los créditos que necesitas.',
-    billingDescription: 'Gestiona tu saldo de créditos en Webify.tools y consulta compras, historial de pagos y movimientos de créditos.',
-    paymentDescription: 'Consulta la confirmación del pago y el estado del pedido de tu compra de créditos en Webify.tools.',
-    checkoutDescription: 'Vuelve a la facturación de Webify.tools y consulta el estado del pago tras cerrar la página de pago.',
-    pricingTitle: 'Precios',
-    pricingHeading: 'Precios sencillos y flexibles.',
-    pricingBody: 'Paquetes de créditos de pago único. Elige el que te convenga.',
-    credits: '{count} créditos',
-    oneTime: 'Compra única',
-    validFor: 'Válido durante {days} días',
-    buyCredits: 'Comprar créditos',
-    purchasesUnavailable: 'Compras no disponibles',
-    billingTitle: 'Facturación',
-    billingHeading: 'Facturación.',
-    availableCredits: 'Créditos disponibles',
-    balanceError: 'No se pudo cargar tu saldo.',
-    refresh: 'Actualizar',
-    recentPayments: 'Pagos recientes',
-    historyError: 'No se pudo cargar tu historial de pagos.',
-    product: 'Producto',
-    amount: 'Importe',
-    status: 'Estado',
-    date: 'Fecha',
-    noPurchases: 'Aún no hay compras.',
-    recentActivity: 'Actividad reciente de créditos',
-    noActivity: 'Aún no hay actividad de créditos.',
-    activity: 'Actividad',
-    creditColumn: 'Créditos',
-    loadingHistory: 'Cargando historial…',
-    paymentStatus: 'Estado del pago',
-    paymentHeading: 'Estado del pago.',
-    backToBilling: 'Volver a facturación',
-    confirming: 'Confirmando tu pago…',
-    missingOrder: 'Este enlace no contiene un pedido. Consulta tu historial de facturación.',
-    confirmed: 'Pago confirmado. Tus créditos están listos.',
-    orderStatus: 'Estado del pedido: {status}.',
-    stillConfirming: 'Tu pago todavía se está confirmando. Puede tardar un momento.',
-    confirmRetry: 'Aún no pudimos confirmar el pago. Comprobando de nuevo…',
-    confirmSlow: 'La confirmación está tardando más de lo esperado. Consulta pronto tu historial de facturación.',
-    checkoutCanceled: 'Proceso de pago cancelado',
-    checkoutClosed: 'Proceso de pago cerrado.',
-    checkoutBody: 'Si completaste un pago, consulta su estado en tu historial de facturación.',
-    yourWorkspace: 'Tu espacio de trabajo.',
-    loadingAccount: 'Cargando tu cuenta…',
-    accountError: 'No pudimos cargar tu cuenta.',
-    welcomeNamed: 'Te damos la bienvenida, {name}',
-    welcomeGeneric: 'Te damos la bienvenida.',
-    workspaceReady: 'Tu espacio de trabajo está listo.',
-    manageBilling: 'Gestionar facturación',
-  },
   legal: {
-    privacyDescription: 'Política de privacidad de Webify.tools. Esta política aún no se ha publicado.',
-    termsDescription: 'Términos del servicio de Webify.tools. Estos términos aún no se han publicado.',
+    privacyDescription: 'Cómo Webify.tools trata los archivos en el navegador, qué revela una solicitud de página y cómo el sitio usa una cookie de idioma y el almacenamiento local.',
+    termsDescription: 'Reglas para usar las utilidades de navegador de Webify.tools, incluido el procesamiento local de archivos, sus archivos, el uso aceptable y los límites del servicio.',
     refundDescription: 'Política de reembolsos de Webify.tools. Esta política aún no se ha publicado.',
     privacyTitle: 'Política de privacidad',
     privacyHeading: 'Política de privacidad',
-    termsTitle: 'Términos del servicio',
-    termsHeading: 'Términos del servicio',
+    termsTitle: 'Términos de uso',
+    termsHeading: 'Términos de uso',
     refundTitle: 'Política de reembolsos',
     refundHeading: 'Política de reembolsos',
     unpublished: 'Esta política aún no se ha publicado.',
+    updated: 'Última actualización: {date}',
+    languageNotice: 'Las traducciones de esta página se ofrecen por comodidad. Si una versión traducida entra en conflicto con la versión en inglés, prevalece la versión en inglés en la medida en que lo permita la ley aplicable.',
+    newTab: '(se abre en una pestaña nueva)',
+    relatedLabel: 'Privacidad y términos',
+    contactUnavailable: 'No se ha publicado un correo de asistencia.',
+    contactByEmail: 'Contáctame por correo',
+    operatorUnavailable: 'No se ha publicado el nombre de una entidad jurídica para quien opera Webify.tools.',
+    operatorNamed: 'Quien opera el sitio es {name}.',
+    addressUnavailable: 'No se ha publicado un domicilio comercial.',
+    governingUnavailable: 'No se ha publicado una ley aplicable ni un tribunal.',
+    privacy: {
+      overviewTitle: '1. Descripción general',
+      overviewBody: `Webify.tools es un sitio de utilidades en el navegador para el trabajo cotidiano con imágenes, vídeo, documentos y metadatos. Las herramientas públicas no exigen una cuenta. Las páginas no piden su nombre, su correo electrónico ni una contraseña.
+
+No se han publicado el nombre de una entidad jurídica, un domicilio comercial ni un correo de asistencia de quien opera este sitio. Esta política describe el producto tal como está construido y configurado en el código actual. No describe otro servicio.
+
+Los archivos que usted selecciona se procesan en su navegador. No se suben a los servidores de Webify, y Webify no guarda su contenido. Abrir el sitio sí genera solicitudes de red ordinarias. Esas solicitudes son distintas del procesamiento de archivos y se describen más abajo.
+
+El cuadro de búsqueda de herramientas filtra la lista en su navegador. El texto que escribe no se envía a Webify ni a un proveedor de búsqueda.`,
+      filesTitle: '2. Procesamiento local de archivos',
+      filesBody: `Las herramientas disponibles ahora procesan los archivos seleccionados en su dispositivo. Eso incluye:
+
+- Compresión, conversión y cambio de tamaño de imágenes, HEIC a JPG y optimización de PNG
+- El visor EXIF y la eliminación de metadatos
+- El redactor de capturas de pantalla
+- Unir y dividir PDF
+- Extraer fotogramas de un vídeo
+
+El procesamiento usa capacidades del navegador, como canvas, workers y bibliotecas que viajan con la página. Los bytes del archivo, las vistas previas y los resultados permanecen en esa sesión del navegador, salvo que usted los descargue o los guarde. Al salir de la página se descartan los resultados que solo estaban en memoria. Webify no conserva una copia de la entrada ni de la salida.
+
+Las páginas marcadas como próximas no aceptan archivos. Si una herramienta futura envía archivos a un servidor, esa conducta se describirá por separado antes de ofrecerla. Esta política no promete que todas las herramientas futuras permanezcan en el dispositivo.
+
+Que un archivo pueda procesarse depende del navegador, del dispositivo y del archivo. Los [Términos de uso](terms) describen esos límites.`,
+      metadataTitle: '3. Metadatos',
+      metadataBody: `Algunas herramientas leen metadatos en local para mostrarlos o quitarlos. El visor EXIF puede leer los metadatos presentes en un archivo JPEG, PNG o WebP, incluidos EXIF, GPS, XMP e IPTC, y puede mostrar el nombre del archivo. Esos valores se muestran en la página. No se envían a Webify ni se escriben en analítica.
+
+La eliminación de metadatos de JPEG, PNG y WebP ocurre en el navegador. Quita metadatos no esenciales y puede conservar un perfil de color y el valor de orientación necesario para mostrar la foto. No afirma que haya desaparecido cualquier dato oculto posible.
+
+La compresión de JPEG y WebP, la conversión, el cambio de tamaño y HEIC a JPG codifican una imagen nueva a partir de los píxeles. Esa imagen nueva no incluye los segmentos originales de EXIF, GPS, XMP o IPTC. La optimización de PNG es distinta: usa un optimizador sin pérdida y no es una herramienta de eliminación de metadatos, así que un PNG puede seguir conteniendo metadatos después de optimizarse. Si el optimizador no puede reducir el archivo, se deja el original sin cambios.
+
+El redactor de capturas exporta una imagen nueva a partir de los píxeles. La exportación no copia EXIF, GPS, XMP ni IPTC. Aun así, revise el archivo antes de compartirlo. Unir y dividir PDF copia el contenido de las páginas en local. No son herramientas de eliminación de metadatos.
+
+Webify no recopila de forma intencionada valores de metadatos, coordenadas GPS ni nombres de archivo.`,
+      collectTitle: '4. Información que recopilamos',
+      collectBody: `El sitio público no recopila un perfil de cuenta, un correo electrónico ni datos de pago. No hay un formulario de comentarios ni un formulario de asistencia. El botón de sugerencias de la página de inicio y el botón de correo de la página Acerca de abren tu aplicación de correo dirigida a la dirección de contacto publicada. Webify no recibe ese mensaje salvo que lo envíes. No hay un formulario detrás.
+
+Lo que el sitio sí recibe es la información que un navegador envía al cargar una página o un recurso:
+
+- Dirección IP
+- Fecha y hora de la solicitud
+- La ruta de URL solicitada
+- Cabeceras ordinarias de la solicitud, como el agente de usuario y el idioma
+- Un referente, cuando su navegador lo envía
+
+El código de las herramientas de Webify no añade a esas solicitudes el contenido de los archivos, los valores de metadatos ni los nombres de archivo. La aplicación no escribe su dirección IP en su base de datos por usar una herramienta. El alojamiento sí ve la solicitud, como se describe en infraestructura.
+
+El software incluye código opcional de cuentas, pagos y analítica. En la configuración del código actual esas funciones están apagadas. No hay página de inicio de sesión, los pagos están desactivados y no hay un identificador de medición de analítica. No forman parte del uso de las herramientas. Si se activan, esta política tiene que actualizarse. Vea autenticación y analítica más abajo.`,
+      useTitle: '5. Cómo usamos la información',
+      useBody: `La información de las solicitudes se usa para:
+
+- Devolver las páginas y los archivos que usted pide
+- Recordar el idioma que eligió
+- Proteger y operar el servicio
+- Diagnosticar fallos de API de servidor que las herramientas de archivos no llaman
+
+Webify no usa el contenido de los archivos ni los metadatos para estos fines. Webify no vende información personal.`,
+      storageTitle: '6. Cookies y almacenamiento del navegador',
+      storageBody: `Webify usa una cookie propia y una entrada de localStorage. No son lo mismo y no guardan sus archivos.
+
+La cookie se llama webify-locale. Guarda el código de idioma que usted usa, como en o ja. Se establece al abrir una página localizada o al elegir un idioma, con ruta /, SameSite=Lax y una duración de hasta un año. No guarda archivos, nombres ni datos de cuenta.
+
+localStorage usa la clave webify:recent-tools. Recuerda hasta seis rutas de herramientas que usted abrió, para que el dock de este navegador pueda mostrarlas de nuevo. Los valores son solo rutas del sitio. No son nombres de archivo, contenido ni metadatos. Si el almacenamiento está bloqueado, el dock sigue funcionando durante la visita actual y no se escribe nada.
+
+El sitio público no usa sessionStorage ni IndexedDB.
+
+Puede borrar la cookie y la lista guardada en su navegador. Las herramientas siguen funcionando. El dock puede olvidar las herramientas recientes y el sitio puede usar un idioma predeterminado hasta que usted elija otro.
+
+La configuración del código actual no carga una cookie de analítica ni una cookie publicitaria. Google Analytics opcional, descrito más abajo, no está activo.`,
+      analyticsTitle: '7. Analítica',
+      analyticsBody: `Webify.tools no envía analítica en este momento. El software puede cargar Google Analytics 4 (gtag.js) solo cuando se configura un identificador de medición con la forma G-XXXXXXXX. La configuración del código actual deja ese identificador vacío, así que el script no se añade y las páginas vistas no se envían a Google.
+
+Si ese identificador se configurara, el código actual enviaría, tras una navegación, la ruta de la página, la ubicación de la página sin parámetros de consulta ni fragmentos, y el título del documento. No enviaría el contenido de los archivos, los nombres de archivo, los metadatos ni los parámetros de consulta de URL de pago o de autenticación. El código no activa un modo sin cookies. El script de Google puede establecer sus propias cookies y tratar esa visita según la [política de privacidad de Google](https://policies.google.com/privacy). Esa integración no está en marcha en la configuración del código actual.
+
+Esta política no es un diálogo de consentimiento. El sitio no le pide ahora que acepte cookies de analítica o de publicidad, porque esos scripts no se cargan. No hay otro producto de analítica instalado. Las páginas públicas no incluyen un SDK de supervisión de errores.`,
+      advertisingTitle: '8. Publicidad',
+      advertisingBody: 'Webify.tools no muestra publicidad de terceros en este momento. No carga Google AdSense ni ningún otro script publicitario. Ninguna página solicita una red de anuncios.',
+      authenticationTitle: '9. Autenticación y pagos',
+      authenticationBody: `Las herramientas no exigen una cuenta. Las páginas públicas no incluyen registro, inicio de sesión ni ajustes de cuenta, y no piden una contraseña ni un correo electrónico. Webify no guarda una contraseña por usted.
+
+La autenticación opcional con Clerk solo se compila cuando una clave publicable y una clave secreta están presentes en el momento de la compilación. Esas claves no forman parte de la configuración del sitio en el código actual, así que una compilación a partir de esa configuración no carga Clerk en las páginas públicas. La comprobación de despliegue del proyecto espera esas claves antes de un despliegue de producción. Proporcionarlas activa el módulo de Clerk en esa compilación aunque no se muestre un formulario de inicio de sesión. Si el sitio público se construye así, Clerk es un proveedor activo y esta sección debe leerse de ese modo.
+
+Si Clerk está activado, Clerk presta la autenticación y puede tratar datos de cuenta según la [política de privacidad de Clerk](https://clerk.com/legal/privacy). Webify no guarda la contraseña. Cuando se llama a una API autenticada, el servidor de Webify puede guardar un perfil local en su base de datos, incluido un correo, un nombre, un nombre de usuario, la URL de un avatar y marcas de tiempo. Las páginas de herramientas no llaman a esas API y no envían sus archivos a Clerk.
+
+Los pagos opcionales usan Creem. La configuración del código actual desactiva los pagos y no hay una página pública de pago. Webify no recopila ahora números de tarjeta ni direcciones de facturación. Si los pagos se activan más adelante, se aplica el [aviso de privacidad de Creem](https://www.creem.io/privacy), y esta política tiene que actualizarse antes de ofrecerlo como parte del producto.`,
+      infrastructureTitle: '10. Infraestructura y proveedores',
+      infrastructureBody: `El sitio está hecho para ejecutarse en Cloudflare Workers. Cloudflare es la infraestructura de alojamiento, CDN y seguridad. Cuando su navegador solicita una página, esa infraestructura puede tratar datos ordinarios de la solicitud: dirección IP, cabeceras, la URL y la hora de la solicitud. Cloudflare puede conservar registros operativos y de seguridad según la [política de privacidad de Cloudflare](https://www.cloudflare.com/privacypolicy/).
+
+La configuración del código actual también activa las trazas de Cloudflare Workers y muestrea alrededor del 1 % con fines operativos. Webify no ha publicado un plazo de conservación distinto para esos registros o trazas.
+
+Una base de datos Cloudflare D1 está vinculada al código opcional de cuentas y facturación. Usar una herramienta no escribe en esa base de datos el archivo seleccionado, su nombre ni sus metadatos.
+
+Que el procesamiento de archivos sea local no significa que el sitio no reciba ningún dato del lado del servidor. Las solicitudes de página siguen existiendo. El contenido de los archivos es otra cosa y no forma parte de esas solicitudes.
+
+Los proveedores nombrados en esta política son los que el software usa de verdad o puede activar de forma opcional. No es una lista especulativa de proveedores.`,
+      retentionTitle: '11. Conservación de los datos',
+      retentionBody: `Los archivos que usted procesa con las herramientas actuales no se suben y no se conservan en los servidores de Webify. Los resultados permanecen en su dispositivo salvo que usted los guarde. Los resultados que solo están en memoria se descartan al salir de la página. Usted puede borrar los archivos que ya haya descargado.
+
+La cookie de idioma dura hasta un año, o hasta que usted la borre. La lista de herramientas recientes permanece en localStorage hasta que usted la borre o se sustituya. Se guardan como máximo seis rutas.
+
+Webify no ha fijado un plazo de conservación para los registros de alojamiento, las trazas muestreadas ni los registros opcionales de cuenta y facturación. Esos registros no los crean las herramientas de archivos. Si más adelante se activan funciones de cuenta o de pago, su conservación tiene que indicarse aquí antes de pedirle que confíe en ella.`,
+      choicesTitle: '12. Sus opciones',
+      choicesBody: `Puede usar las herramientas publicadas sin crear una cuenta.
+
+Puede rechazar o borrar la cookie de idioma y limpiar los datos del sitio para este host en su navegador. Eso elimina el idioma guardado y la lista de herramientas recientes. No borra los archivos que usted ya descargó.
+
+El sitio publicado no usa cookies publicitarias, así que no ofrece una página de ajustes de publicidad. Los controles del navegador siguen disponibles si una versión posterior carga cookies de terceros. Esa versión debería decirlo primero en esta política.
+
+No hay un flujo de eliminación de cuenta dentro del producto, porque las herramientas públicas no crean una cuenta. Esta política no promete un flujo de eliminación que el producto no tiene.`,
+      securityTitle: '13. Seguridad',
+      securityBody: `Webify usa medidas razonables propias de este tipo de utilidad. Las herramientas de archivos actuales se ejecutan en el navegador, así que un archivo no tiene que enviarse a Webify para procesarse. El sitio de producción está pensado para servirse por HTTPS.
+
+El procesamiento local es una decisión de arquitectura. Reduce la necesidad de transmitir el contenido de los archivos. No es una garantía. No hace imposibles la pérdida, el uso indebido o un navegador comprometido. Ningún método de transmisión o almacenamiento es completamente seguro.`,
+      childrenTitle: '14. Privacidad de los menores',
+      childrenBody: 'Webify.tools es una utilidad de propósito general para un público amplio. No está dirigida a menores. Las herramientas públicas no recopilan a sabiendas información personal de menores y no les piden que creen una cuenta ni que envíen un correo electrónico.',
+      internationalTitle: '15. Uso internacional',
+      internationalBody: 'El sitio puede abrirse desde muchos países. Cloudflare, y cualquier proveedor opcional que un despliegue active más adelante, puede tratar datos de solicitudes o de cuentas en países distintos del suyo. Esta política no indica un mecanismo jurídico concreto de transferencia. Esos proveedores describen sus propias prácticas en las políticas enlazadas más arriba.',
+      changesTitle: '16. Cambios de esta política',
+      changesBody: 'Podemos actualizar esta política cuando cambien las prácticas de datos del producto. La fecha de la parte superior cambia cuando hay una revisión sustancial. No cambia en cada despliegue. Revise esa fecha cuando vuelva a esta página.',
+      contactTitle: '17. Contacto',
+      contactBody: 'Las preguntas sobre privacidad pueden dirigirse a quien opera el sitio mediante los datos de abajo. No hay un formulario de contacto en el sitio.',
+    },
+    terms: {
+      acceptanceTitle: '1. Aceptación de estos términos',
+      acceptanceBody: 'Al usar Webify.tools, usted acepta estos Términos de uso. La [Política de privacidad](privacy) explica cómo el sitio trata la información y se aplica a ese uso. Si no está de acuerdo, no use el sitio.',
+      aboutTitle: '2. Acerca de Webify.tools',
+      aboutBody: `Webify.tools ofrece utilidades en el navegador para trabajar con archivos y otras tareas web cotidianas. Los ejemplos incluyen imágenes, fotogramas de vídeo, documentos, herramientas de privacidad y metadatos. Una herramienta listada puede estar incompleta. Las páginas marcadas como próximas pueden no procesar un archivo todavía.
+
+Las herramientas pueden añadirse, cambiarse o retirarse. No prometemos que todas las funciones actuales o listadas sigan disponibles.`,
+      localTitle: '3. Procesamiento en el navegador y en local',
+      localBody: `Muchas herramientas procesan los archivos en su navegador y no en un servidor de Webify. El resultado puede depender de su navegador y de los formatos que admite, de la memoria del dispositivo, del rendimiento del dispositivo, del tamaño del archivo y del formato. Un vídeo grande, un PDF poco habitual o una imagen no admitida pueden fallar, o pueden ser demasiado grandes para que el navegador los decodifique.
+
+El procesamiento local no promete que todos los archivos funcionen, ni que el resultado coincida con otra aplicación. La [Política de privacidad](privacy) explica qué permanece en su dispositivo y qué sigue enviando una solicitud ordinaria de página.`,
+      filesTitle: '4. Sus archivos y su contenido',
+      filesBody: `Usted conserva la titularidad de los archivos y del demás contenido que procesa. Webify no adquiere la titularidad de un archivo por haberse procesado en local, y las herramientas actuales no reciben una copia de ese archivo.
+
+Usted es responsable de los archivos que elige, incluido tener los derechos o el permiso para usarlos. También es responsable de revisar el resultado antes de confiar en él o de compartirlo, y de conservar copias de los originales importantes. Esto importa en particular para la eliminación de metadatos, la conversión y compresión de imágenes, unir y dividir PDF, y la redacción.`,
+      acceptableTitle: '5. Uso aceptable',
+      acceptableBody: `No use Webify.tools para:
+
+- Infringir una ley que le sea aplicable
+- Vulnerar la propiedad intelectual, la privacidad u otros derechos de otra persona
+- Distribuir malware u otro código dañino
+- Interferir, sobrecargar, sondear o atacar el sitio o su infraestructura
+- Abusar del acceso automatizado al sitio o a su alojamiento
+
+Este es un sitio de utilidades. Estas reglas tratan el uso indebido del servicio. No son un código de moderación de contenido para archivos que permanecen en su dispositivo.`,
+      outputTitle: '6. El resultado de las herramientas y su responsabilidad',
+      outputBody: `El procesamiento puede fallar. También puede eliminar o cambiar metadatos, cambiar la codificación, reducir la calidad visual, aplanar la transparencia o producir un archivo que algunos programas no pueden abrir. Webify no garantiza un resultado sin pérdida ni una fidelidad perfecta. Conserve el original cuando el archivo importe.
+
+Los fotogramas extraídos de un vídeo son imágenes JPEG recién codificadas. No son el vídeo original, y el instante sigue lo que su navegador pueda decodificar.
+
+El redactor de capturas puede cubrir una zona con un color sólido, desenfocarla o pixelizarla. Para información sensible, una cobertura sólida y opaca suele ser más segura que el desenfoque o la pixelación. El desenfoque y la pixelación solo ocultan el detalle. No son adecuados para todos los usos sensibles, y el resultado a veces sigue siendo legible. La exportación es una imagen nueva codificada a partir de los píxeles, así que no copia EXIF, GPS, XMP ni IPTC. Eso no hace que la imagen en sí sea segura para compartir. Revise el archivo exportado antes de compartirlo. Webify no promete que una redacción sea completa o suficiente para su finalidad.`,
+      thirdPartiesTitle: '7. Servicios de terceros',
+      thirdPartiesBody: 'El alojamiento depende de Cloudflare. El software también contiene integraciones opcionales de Google Analytics 4, Clerk y pagos de Creem. En la configuración del código actual, la analítica y los pagos están apagados, y Clerk solo se incluye cuando sus claves se proporcionan en la compilación. La [Política de privacidad](privacy) indica cuáles de estos se aplican al sitio público. Cuando un tercero se usa de verdad, sus términos y su política de privacidad también se aplican a esa parte del servicio. Webify no controla esas prácticas independientes.',
+      intellectualPropertyTitle: '8. Propiedad intelectual',
+      intellectualPropertyBody: `Salvo los archivos que usted aporta, el sitio, el nombre y la marca Webify, la interfaz y el software escrito para Webify están sujetos a los derechos y las licencias que les correspondan. Usar una herramienta no le transfiere esos derechos. Tampoco le da un derecho a copiar el sitio, aparte de los derechos que usted ya tenga por la ley aplicable.
+
+Algunos componentes que acompañan al software son de código abierto y siguen bajo sus propias licencias. Incluyen bibliotecas usadas para PDF, metadatos de imagen, descodificación HEIC y optimización de PNG. Este repositorio no incluye una licencia que haga de código abierto el sitio web en su conjunto.`,
+      availabilityTitle: '9. Disponibilidad y cambios',
+      availabilityBody: 'Webify puede cambiar, añadir, retirar o suspender páginas, herramientas y otras funciones. No prometemos disponibilidad continua, compatibilidad permanente con un navegador o un formato de archivo, ni que una herramienta concreta siga en línea.',
+      disclaimerTitle: '10. Exención de responsabilidad',
+      disclaimerBody: `Webify.tools se ofrece tal como está disponible y como utilidad general. No garantizamos que cada resultado esté libre de errores, sea adecuado para un fin concreto o sea compatible con todos los archivos y programas.
+
+Las herramientas no son asesoramiento jurídico, financiero, médico ni de otro tipo profesional. No use un resultado como sustituto de su propia revisión, ni de un asesoramiento profesional cuando lo necesite.`,
+      liabilityTitle: '11. Limitación de responsabilidad',
+      liabilityBody: 'En la medida en que lo permita la ley aplicable, quien opera Webify.tools no responde de daños indirectos, incidentales, especiales o consecuentes, ni de la pérdida de datos, beneficios, fondo de comercio o negocio, derivados del uso del sitio o de un archivo que usted procese con él. Cuando se admita una reclamación directa, la responsabilidad se limita a lo que permita la ley aplicable. Estos términos no fijan un tope económico ni eligen un tribunal. No se ha publicado una entidad jurídica ni una jurisdicción, así que no se indica un tope propio de un país. Un límite que una ley no permita no se aplica bajo esa ley. Nada en estos términos excluye una responsabilidad que no pueda excluirse legalmente.',
+      suspensionTitle: '12. Suspensión del acceso',
+      suspensionBody: 'Podemos limitar o bloquear el acceso al sitio cuando consideremos de forma razonable que el uso abusa del servicio, ataca la infraestructura o incumple estos términos. El producto público no crea cuentas de usuario, así que estos términos no describen la suspensión ni la eliminación de una cuenta.',
+      governingTitle: '13. Ley aplicable',
+      governingBody: 'Estos términos no eligen una ley aplicable ni un tribunal. Cualquier ley o foro que se verifique más adelante se indicará abajo, y cambiará la fecha de la parte superior. Hasta entonces, no lea estos términos como si eligieran un país o un foro.',
+      changesTitle: '14. Cambios de estos términos',
+      changesBody: 'Podemos actualizar estos términos. La fecha de la parte superior cambia cuando los términos cambian de forma sustancial. No cambia solo porque el sitio se haya vuelto a desplegar. El uso del sitio después de publicarse los términos actualizados queda sujeto a esos términos.',
+      contactTitle: '15. Contacto',
+      contactBody: 'Las preguntas sobre estos términos pueden enviarse a quien opera el sitio mediante los datos de abajo.',
+    },
   },
 } satisfies Messages

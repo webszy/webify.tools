@@ -137,7 +137,7 @@ describe('buildCheckoutSuccessUrl', () => {
   it('builds a server-owned success URL with the local order id', () => {
     assert.equal(
       buildCheckoutSuccessUrl('https://example.com', 'order-1'),
-      'https://example.com/dashboard/billing/success?order=order-1',
+      'https://example.com/?order=order-1',
     )
   })
 })

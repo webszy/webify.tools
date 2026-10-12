@@ -1,0 +1,62 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - link "Webify.tools home" [ref=e6] [cursor=pointer]:
+          - /url: /en/
+          - generic [ref=e7]: Webify.tools
+        - navigation "Main navigation" [ref=e8]:
+          - button "Tools" [ref=e9] [cursor=pointer]
+          - link "Terms" [ref=e11] [cursor=pointer]:
+            - /url: /en/terms
+          - link "Privacy Policy" [ref=e12] [cursor=pointer]:
+            - /url: /en/privacy
+          - link "About Us" [ref=e13] [cursor=pointer]:
+            - /url: /en/#about
+        - generic [ref=e14]:
+          - 'button "Language: English" [ref=e15] [cursor=pointer]':
+            - generic [ref=e17]: English
+          - button "Sign in" [ref=e19] [cursor=pointer]
+    - main [ref=e20]:
+      - article [ref=e21]:
+        - heading "Privacy policy" [level=1] [ref=e22]
+        - paragraph [ref=e23]: This policy has not been published yet.
+  - generic [ref=e24]:
+    - navigation "Recent and quick tools" [ref=e25]:
+      - generic [ref=e26]:
+        - link "Compress Image" [ref=e27] [cursor=pointer]:
+          - /url: /en/image-tools/compress-image
+          - generic [ref=e30]:
+            - generic [ref=e31]: Compress
+            - generic [ref=e32]: Fast batch
+        - link "Resize Image" [ref=e33] [cursor=pointer]:
+          - /url: /en/image-tools/resize-image
+          - generic [ref=e36]:
+            - generic [ref=e37]: Resize
+            - generic [ref=e38]: Smart ratio
+        - link "Video Frame Extractor" [ref=e39] [cursor=pointer]:
+          - /url: /en/video-tools/video-frame-extractor
+          - generic [ref=e42]:
+            - generic [ref=e43]: Frames
+            - generic [ref=e44]: Extract stills
+      - button "Tool launcher" [ref=e46] [cursor=pointer]
+      - generic [ref=e47]:
+        - link "HEIC to JPG" [ref=e48] [cursor=pointer]:
+          - /url: /en/image-tools/heic-to-jpg
+          - generic [ref=e51]:
+            - generic [ref=e52]: HEIC
+            - generic [ref=e53]: Apple photos
+        - link "Screenshot Redactor" [ref=e54] [cursor=pointer]:
+          - /url: /en/privacy-tools/screenshot-redactor
+          - generic [ref=e57]:
+            - generic [ref=e58]: Redactor
+            - generic [ref=e59]: Pixel privacy
+        - link "Remove Metadata" [ref=e60] [cursor=pointer]:
+          - /url: /en/privacy-tools/remove-metadata
+          - generic [ref=e63]:
+            - generic [ref=e64]: EXIF
+            - generic [ref=e65]: Scrub metadata
+    - generic [ref=e66]:
+      - generic [ref=e67]: Local Processing
+      - generic [aria-hidden] [ref=e69]: ·
+      - button "⌘ / Ctrl + K to explore tools" [ref=e70] [cursor=pointer]

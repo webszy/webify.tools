@@ -19,7 +19,7 @@ test('sitemap includes categories and only completed tool pages', () => {
     ['en'],
   )
 
-  assert.deepEqual(paths, ['/en/', '/en/pricing', '/en/image-tools', '/en/popular-tools', '/en/image-tools/resize-image'])
+  assert.deepEqual(paths, ['/en/', '/en/privacy', '/en/terms', '/en/about', '/en/image-tools', '/en/popular-tools', '/en/image-tools/resize-image'])
 })
 
 test('sitemap lists Document Tools and does not keep PDF Tools as canonical', () => {
@@ -52,14 +52,17 @@ test('sitemap lists Document Tools and does not keep PDF Tools as canonical', ()
 
 test('sitemap covers all live public pages in every language and excludes noindex pages and redirects', () => {
   const paths = getSitemapPaths(toolCategories, tools, supportedLocales.map(locale => locale.code))
-  assert.equal(paths.length, 95)
+  assert.equal(paths.length, 105)
   assert.equal(new Set(paths).size, paths.length)
   for (const { code } of supportedLocales) {
-    assert.ok(paths.includes(`/${code}/pricing`))
+    assert.equal(paths.includes(`/${code}/pricing`), false)
     for (const tool of tools) {
       assert.equal(paths.includes(`/${code}${tool.url}`), tool.status === 'ready', `${code} ${tool.url}`)
     }
-    for (const path of ['/privacy', '/terms', '/refund-policy', '/video-tools/extract-video-frames', '/metadata-tools/remove-metadata']) {
+    for (const path of ['/privacy', '/terms', '/about']) {
+      assert.equal(paths.includes(`/${code}${path}`), true, `${code} ${path}`)
+    }
+    for (const path of ['/refund-policy', '/video-tools/extract-video-frames', '/metadata-tools/remove-metadata']) {
       assert.equal(paths.includes(`/${code}${path}`), false, `${code} ${path}`)
     }
   }
@@ -69,6 +72,9 @@ test('sitemap covers all live public pages in every language and excludes noinde
 test('localized sitemap agrees with self canonicals and hreflang', () => {
   const paths = getSitemapPaths(toolCategories, tools, supportedLocales.map(locale => locale.code))
   const xml = renderLocalizedSitemapXml('https://webify.tools', paths, supportedLocales)
+  assert.match(xml, /<loc>https:\/\/webify\.tools\/en\/privacy<\/loc>/)
+  assert.match(xml, /hreflang="x-default" href="https:\/\/webify\.tools\/en\/privacy"/)
+  assert.match(xml, /hreflang="zh-TW" href="https:\/\/webify\.tools\/zh-tw\/terms"/)
   assert.match(xml, /<loc>https:\/\/webify\.tools\/ja\/document-tools\/merge-pdf<\/loc>/)
   assert.match(xml, /hreflang="ja" href="https:\/\/webify\.tools\/ja\/document-tools\/merge-pdf"/)
   assert.match(xml, /hreflang="zh-CN" href="https:\/\/webify\.tools\/zh-cn\/document-tools\/merge-pdf"/)

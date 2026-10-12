@@ -112,7 +112,7 @@ export function buildCheckoutSuccessUrl(
   appOrigin: string,
   orderId: string,
 ): string {
-  return `${appOrigin}/dashboard/billing/success?order=${encodeURIComponent(orderId)}`
+  return `${appOrigin}/?order=${encodeURIComponent(orderId)}`
 }
 
 /**

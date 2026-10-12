@@ -4,7 +4,6 @@ import { toolCategories } from '~/data/tool-categories'
 import { localeCookieName, localeCookieOptions } from '~/utils/locale-cookie'
 
 const route = useRoute()
-const { open } = useLoginModal()
 const { t } = useI18n()
 const { currentLanguage, locale, localePath, unprefixedPath, switchLanguagePath } = useLocaleRoute()
 const { localizedCategories } = useLocalizedCategories()
@@ -20,9 +19,9 @@ const languageItems = computed(() => [
   })),
 ])
 const navigation = computed(() => [
+  { label: t('nav.privacy'), to: localePath('/privacy') },
   { label: t('nav.terms'), to: localePath('/terms') },
-  { label: t('nav.privacyPolicy'), to: localePath('/privacy') },
-  { label: t('nav.aboutUs'), to: localePath('/#about') },
+  { label: t('nav.about'), to: localePath('/about') },
 ])
 const toolMenuItems = computed(() => [
   [{ label: t('nav.allTools'), to: localePath('/'), exact: true }],
@@ -67,7 +66,6 @@ const toolsActive = computed(() => unprefixedPath.value === '/' && route.hash !=
             <UIcon name="i-lucide-chevron-down" class="hidden size-4 sm:inline" aria-hidden="true" />
           </button>
         </UDropdownMenu>
-        <button type="button" class="min-w-0 shrink truncate text-body-sm font-medium text-on-surface-variant hover:text-primary border border-outline-variant rounded-lg px-3 py-space-sm" @click="open()">{{ t('nav.signIn') }}</button>
       </div>
     </div>
   </header>

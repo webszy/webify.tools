@@ -1,0 +1,361 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - status [ref=e117]: Webify.tools — Browser Tools
+    - generic [ref=e3]:
+      - banner [ref=e4]:
+        - generic [ref=e5]:
+          - link "Webify.tools home" [ref=e6] [cursor=pointer]:
+            - /url: /en/
+            - generic [ref=e7]: Webify.tools
+          - navigation "Main navigation" [ref=e8]:
+            - button "Tools" [ref=e9] [cursor=pointer]
+            - link "Terms" [ref=e11] [cursor=pointer]:
+              - /url: /en/terms
+            - link "Privacy Policy" [ref=e12] [cursor=pointer]:
+              - /url: /en/privacy
+            - link "About Us" [active] [ref=e13] [cursor=pointer]:
+              - /url: /en/#about
+          - 'button "Language: English" [ref=e15] [cursor=pointer]':
+            - generic [ref=e17]: English
+      - main [ref=e20]:
+        - generic [ref=e574]:
+          - generic [ref=e576]:
+            - generic [ref=e577]: Processed locally · Files never leave your device
+            - heading "Useful tools. Just Webify." [level=1] [ref=e580]:
+              - text: Useful tools. Just
+              - generic [ref=e581]: Webify.
+            - paragraph [ref=e582]: Fast, simple tools for images, videos, privacy, and everyday web tasks.
+          - region "Filter tools" [ref=e583]:
+            - generic [ref=e584]:
+              - generic [ref=e585]:
+                - button "All" [pressed] [ref=e586] [cursor=pointer]
+                - button "Image" [ref=e587] [cursor=pointer]
+                - button "Document" [ref=e588] [cursor=pointer]
+                - button "Video" [ref=e589] [cursor=pointer]
+                - button "Privacy" [ref=e590] [cursor=pointer]
+                - button "Metadata" [ref=e591] [cursor=pointer]
+              - status [ref=e592]: 17 tools
+          - generic [ref=e593]:
+            - generic [ref=e595]:
+              - heading [level=2] [ref=e597]:
+                - link "Popular Tools" [ref=e598] [cursor=pointer]:
+                  - /url: /en/popular-tools
+              - paragraph [ref=e599]: The most frequently used tools for quick edits.
+            - generic [ref=e600]:
+              - 'link "Video Frame Extractor Extract still frames from a video directly in your browser. Local processing · JPEG frames Popularity: 0.0 Video" [ref=e601] [cursor=pointer]':
+                - /url: /en/video-tools/video-frame-extractor
+                - generic [ref=e602]:
+                  - heading "Video Frame Extractor" [level=3] [ref=e606]
+                  - paragraph [ref=e607]: Extract still frames from a video directly in your browser.
+                - generic [ref=e608]:
+                  - generic [ref=e609]: Local processing · JPEG frames
+                  - 'generic "Popularity: 0.0" [ref=e610]': 🔥 0.0
+                - generic [ref=e611]: Video
+              - 'link "Screenshot Redactor Blur, pixelate, or cover sensitive areas in screenshots directly in your browser. Local processing · JPG · PNG · WebP Popularity: 0.0 Privacy" [ref=e612] [cursor=pointer]':
+                - /url: /en/privacy-tools/screenshot-redactor
+                - generic [ref=e613]:
+                  - heading "Screenshot Redactor" [level=3] [ref=e617]
+                  - paragraph [ref=e618]: Blur, pixelate, or cover sensitive areas in screenshots directly in your browser.
+                - generic [ref=e619]:
+                  - generic [ref=e620]: Local processing · JPG · PNG · WebP
+                  - 'generic "Popularity: 0.0" [ref=e621]': 🔥 0.0
+                - generic [ref=e622]: Privacy
+              - 'link "Compress Image Compress JPEG, WebP, and PNG images directly in your browser. Local processing · JPG · PNG · WebP Popularity: 0.0 Image" [ref=e623] [cursor=pointer]':
+                - /url: /en/image-tools/compress-image
+                - generic [ref=e624]:
+                  - heading "Compress Image" [level=3] [ref=e628]
+                  - paragraph [ref=e629]: Compress JPEG, WebP, and PNG images directly in your browser.
+                - generic [ref=e630]:
+                  - generic [ref=e631]: Local processing · JPG · PNG · WebP
+                  - 'generic "Popularity: 0.0" [ref=e632]': 🔥 0.0
+                - generic [ref=e633]: Image
+              - 'link "Remove Metadata Remove metadata from images directly in your browser. Removes GPS & EXIF Popularity: 0.0 Privacy" [ref=e634] [cursor=pointer]':
+                - /url: /en/privacy-tools/remove-metadata
+                - generic [ref=e635]:
+                  - heading "Remove Metadata" [level=3] [ref=e639]
+                  - paragraph [ref=e640]: Remove metadata from images directly in your browser.
+                - generic [ref=e641]:
+                  - generic [ref=e642]: Removes GPS & EXIF
+                  - 'generic "Popularity: 0.0" [ref=e643]': 🔥 0.0
+                - generic [ref=e644]: Privacy
+          - generic [ref=e645]:
+            - generic [ref=e646]:
+              - generic [ref=e648]:
+                - heading [level=2] [ref=e649]:
+                  - link "Image Tools" [ref=e650] [cursor=pointer]:
+                    - /url: /en/image-tools
+                - generic [ref=e651]: 6 tools
+              - generic [ref=e652]: Process PNG, JPG, WebP, SVG, and HEIC
+            - generic [ref=e653]:
+              - 'link "Resize Image Resize image dimensions directly in your browser. Custom dimensions Popularity: 0.0" [ref=e654] [cursor=pointer]':
+                - /url: /en/image-tools/resize-image
+                - generic [ref=e655]:
+                  - heading "Resize Image" [level=3] [ref=e659]
+                  - paragraph [ref=e660]: Resize image dimensions directly in your browser.
+                - generic [ref=e661]:
+                  - generic [ref=e662]: Custom dimensions
+                  - 'generic "Popularity: 0.0" [ref=e663]': 🔥 0.0
+              - 'link "Image Converter Convert images between common formats directly in your browser. JPG · PNG · WebP Popularity: 0.0" [ref=e664] [cursor=pointer]':
+                - /url: /en/image-tools/convert-image
+                - generic [ref=e665]:
+                  - heading "Image Converter" [level=3] [ref=e669]
+                  - paragraph [ref=e670]: Convert images between common formats directly in your browser.
+                - generic [ref=e671]:
+                  - generic [ref=e672]: JPG · PNG · WebP
+                  - 'generic "Popularity: 0.0" [ref=e673]': 🔥 0.0
+              - 'link "Crop Image Crop images to custom bounds, social ratios such as 16:9, 1:1, and 4:5, or exact coordinates. Standard & freeform ratios Popularity: 0.0 Soon" [ref=e674] [cursor=pointer]':
+                - /url: /en/image-tools/crop-image
+                - generic [ref=e675]:
+                  - heading "Crop Image" [level=3] [ref=e679]
+                  - paragraph [ref=e680]: Crop images to custom bounds, social ratios such as 16:9, 1:1, and 4:5, or exact coordinates.
+                - generic [ref=e681]:
+                  - generic [ref=e682]: Standard & freeform ratios
+                  - 'generic "Popularity: 0.0" [ref=e683]': 🔥 0.0
+                - generic [ref=e684]: Soon
+              - 'link "HEIC to JPG Convert HEIC images to JPG directly in your browser. HEIC · HEIF → JPG Popularity: 0.0" [ref=e685] [cursor=pointer]':
+                - /url: /en/image-tools/heic-to-jpg
+                - generic [ref=e686]:
+                  - heading "HEIC to JPG" [level=3] [ref=e690]
+                  - paragraph [ref=e691]: Convert HEIC images to JPG directly in your browser.
+                - generic [ref=e692]:
+                  - generic [ref=e693]: HEIC · HEIF → JPG
+                  - 'generic "Popularity: 0.0" [ref=e694]': 🔥 0.0
+              - 'link "PNG Optimizer Optimize PNG images without losing image quality. Lossless · Static PNG Popularity: 0.0" [ref=e695] [cursor=pointer]':
+                - /url: /en/image-tools/png-optimizer
+                - generic [ref=e696]:
+                  - heading "PNG Optimizer" [level=3] [ref=e700]
+                  - paragraph [ref=e701]: Optimize PNG images without losing image quality.
+                - generic [ref=e702]:
+                  - generic [ref=e703]: Lossless · Static PNG
+                  - 'generic "Popularity: 0.0" [ref=e704]': 🔥 0.0
+              - 'link "SVG Optimizer Minify SVG files, clean vector paths, and reduce vector file size. Lossless vector shrink Popularity: 0.0 Soon" [ref=e705] [cursor=pointer]':
+                - /url: /en/image-tools/svg-optimizer
+                - generic [ref=e706]:
+                  - heading "SVG Optimizer" [level=3] [ref=e710]
+                  - paragraph [ref=e711]: Minify SVG files, clean vector paths, and reduce vector file size.
+                - generic [ref=e712]:
+                  - generic [ref=e713]: Lossless vector shrink
+                  - 'generic "Popularity: 0.0" [ref=e714]': 🔥 0.0
+                - generic [ref=e715]: Soon
+              - generic [ref=e716]:
+                - generic [ref=e717]:
+                  - text: Private & Offline
+                  - heading "Works entirely in browser" [level=3] [ref=e718]
+                  - paragraph [ref=e719]: High quality image processing that keeps working when you are offline.
+                - generic [ref=e720]: No upload to Webify servers · Fast processing
+          - generic [ref=e722]:
+            - generic [ref=e723]:
+              - generic [ref=e724]:
+                - generic [ref=e725]:
+                  - heading [level=2] [ref=e726]:
+                    - link "Document Tools" [ref=e727] [cursor=pointer]:
+                      - /url: /en/document-tools
+                  - generic [ref=e728]: 3 tools
+                - paragraph [ref=e729]: View, merge, split, and work with documents directly in your browser.
+              - generic [ref=e730]: Merge, split, and preview documents
+            - generic [ref=e731]:
+              - 'link "Merge PDF Combine multiple PDF files into one. Local processing Popularity: 0.0" [ref=e732] [cursor=pointer]':
+                - /url: /en/document-tools/merge-pdf
+                - generic [ref=e733]:
+                  - heading "Merge PDF" [level=3] [ref=e737]
+                  - paragraph [ref=e738]: Combine multiple PDF files into one.
+                - generic [ref=e739]:
+                  - generic [ref=e740]: Local processing
+                  - 'generic "Popularity: 0.0" [ref=e741]': 🔥 0.0
+              - 'link "Split PDF Split a PDF by page or custom ranges. Local processing Popularity: 0.0" [ref=e742] [cursor=pointer]':
+                - /url: /en/document-tools/split-pdf
+                - generic [ref=e743]:
+                  - heading "Split PDF" [level=3] [ref=e747]
+                  - paragraph [ref=e748]: Split a PDF by page or custom ranges.
+                - generic [ref=e749]:
+                  - generic [ref=e750]: Local processing
+                  - 'generic "Popularity: 0.0" [ref=e751]': 🔥 0.0
+              - 'link "Document Viewer Open and preview documents directly in your browser. Coming soon Popularity: 0.0 Soon" [ref=e752] [cursor=pointer]':
+                - /url: /en/document-tools/document-viewer
+                - generic [ref=e753]:
+                  - heading "Document Viewer" [level=3] [ref=e757]
+                  - paragraph [ref=e758]: Open and preview documents directly in your browser.
+                - generic [ref=e759]:
+                  - generic [ref=e760]: Coming soon
+                  - 'generic "Popularity: 0.0" [ref=e761]': 🔥 0.0
+                - generic [ref=e762]: Soon
+          - generic [ref=e763]:
+            - generic [ref=e764]:
+              - generic [ref=e766]:
+                - heading [level=2] [ref=e767]:
+                  - link "Video Tools" [ref=e768] [cursor=pointer]:
+                    - /url: /en/video-tools
+                - generic [ref=e769]: 3 tools
+              - generic [ref=e770]: H.264 & WebM browser decoding
+            - generic [ref=e771]:
+              - 'link "Video Thumbnail Pick a frame from a local video and save it as a PNG or JPG. Millisecond precision Popularity: 0.0 Soon" [ref=e772] [cursor=pointer]':
+                - /url: /en/video-tools/video-thumbnail
+                - generic [ref=e773]:
+                  - heading "Video Thumbnail" [level=3] [ref=e777]
+                  - paragraph [ref=e778]: Pick a frame from a local video and save it as a PNG or JPG.
+                - generic [ref=e779]:
+                  - generic [ref=e780]: Millisecond precision
+                  - 'generic "Popularity: 0.0" [ref=e781]': 🔥 0.0
+                - generic [ref=e782]: Soon
+              - 'link "Video Contact Sheet Build a grid of frames that summarizes a video, with timestamps. Configurable grids Popularity: 0.0 Soon" [ref=e783] [cursor=pointer]':
+                - /url: /en/video-tools/video-contact-sheet
+                - generic [ref=e784]:
+                  - heading "Video Contact Sheet" [level=3] [ref=e788]
+                  - paragraph [ref=e789]: Build a grid of frames that summarizes a video, with timestamps.
+                - generic [ref=e790]:
+                  - generic [ref=e791]: Configurable grids
+                  - 'generic "Popularity: 0.0" [ref=e792]': 🔥 0.0
+                - generic [ref=e793]: Soon
+              - 'link "Video Mute & Audio Strip Remove audio tracks from MP4 or WebM files without re-encoding the video. Fast demux Popularity: 0.0 Soon" [ref=e794] [cursor=pointer]':
+                - /url: /en/video-tools/video-mute
+                - generic [ref=e795]:
+                  - heading "Video Mute & Audio Strip" [level=3] [ref=e799]
+                  - paragraph [ref=e800]: Remove audio tracks from MP4 or WebM files without re-encoding the video.
+                - generic [ref=e801]:
+                  - generic [ref=e802]: Fast demux
+                  - 'generic "Popularity: 0.0" [ref=e803]': 🔥 0.0
+                - generic [ref=e804]: Soon
+          - generic [ref=e805]:
+            - generic [ref=e807]:
+              - generic [ref=e808]:
+                - heading [level=2] [ref=e809]:
+                  - link "Metadata Tools" [ref=e810] [cursor=pointer]:
+                    - /url: /en/metadata-tools
+                - generic [ref=e811]: 1 tool
+              - paragraph [ref=e812]: Inspect image metadata directly in your browser.
+            - 'link "EXIF Viewer View EXIF and image metadata directly in your browser. Local processing · JPG · PNG · WebP Popularity: 0.0" [ref=e814] [cursor=pointer]':
+              - /url: /en/metadata-tools/exif-viewer
+              - generic [ref=e815]:
+                - heading "EXIF Viewer" [level=3] [ref=e819]
+                - paragraph [ref=e820]: View EXIF and image metadata directly in your browser.
+              - generic [ref=e821]:
+                - generic [ref=e822]: Local processing · JPG · PNG · WebP
+                - 'generic "Popularity: 0.0" [ref=e823]': 🔥 0.0
+          - generic [ref=e825]:
+            - generic [ref=e826]:
+              - generic [ref=e827]: Privacy First
+              - heading "Your files stay yours." [level=2] [ref=e828]
+              - paragraph [ref=e829]: Files are processed locally in your browser and are not uploaded to Webify servers.
+            - generic [ref=e830]:
+              - generic [ref=e831]:
+                - heading "Private by design" [level=3] [ref=e834]
+                - paragraph [ref=e835]: Your photos and videos are processed in this browser tab and are not uploaded to Webify servers.
+              - generic [ref=e836]:
+                - heading "No Account Required" [level=3] [ref=e839]
+                - paragraph [ref=e840]: Open any tool and start right away. No login forms, passwords, or email capture.
+              - generic [ref=e841]:
+                - heading "Instant & Fast" [level=3] [ref=e844]
+                - paragraph [ref=e845]: No upload queue. Tools run at the speed of your computer.
+            - generic [ref=e846]:
+              - generic [ref=e847]:
+                - generic [ref=e848]: Client-side only
+                - generic [ref=e851]: No Webify tracking
+                - generic [ref=e854]: Open source
+              - link "Learn about our privacy" [ref=e857] [cursor=pointer]:
+                - /url: /en/privacy
+          - generic [ref=e860]:
+            - generic [ref=e861]:
+              - generic [ref=e862]: Architecture First
+              - heading "Your files stay yours." [level=2] [ref=e863]
+              - paragraph [ref=e864]: Conversion, redaction, and compression run in your browser using modern web standards.
+            - generic [ref=e865]:
+              - generic [ref=e866]:
+                - heading "Local Processing" [level=3] [ref=e869]
+                - paragraph [ref=e870]: Files are processed in your browser with WebAssembly, WebCodecs, and OffscreenCanvas. They are not uploaded to Webify servers.
+              - generic [ref=e871]:
+                - heading "No Account Required" [level=3] [ref=e874]
+                - paragraph [ref=e875]: Open any tool and start immediately. No login wall, password, or email collection.
+              - generic [ref=e876]:
+                - heading "Fast by Design" [level=3] [ref=e879]
+                - paragraph [ref=e880]: No upload queue and no network wait. Work runs on your device.
+            - generic [ref=e881]:
+              - generic [ref=e882]:
+                - generic [ref=e883]: Open Source Core
+                - generic [ref=e886]: WebAssembly (Wasm)
+                - generic [ref=e889]: Runs in your browser
+              - link "Read Privacy Architecture" [ref=e892] [cursor=pointer]:
+                - /url: /en/privacy
+          - generic [ref=e894]:
+            - generic [ref=e895]:
+              - generic [ref=e896]:
+                - heading "Explore more utilities" [level=2] [ref=e897]
+                - paragraph [ref=e898]: Upcoming and experimental client-side tools built for everyday productivity.
+              - generic [ref=e899]: Coming next
+            - generic [ref=e900]:
+              - generic [ref=e901]:
+                - generic [ref=e902]: JSON Formatter
+                - generic [ref=e905]: Wip
+              - generic [ref=e906]:
+                - generic [ref=e907]: Base64 Encoder
+                - generic [ref=e910]: Wip
+              - generic [ref=e911]:
+                - generic [ref=e912]: Palette Extractor
+                - generic [ref=e915]: Soon
+              - generic [ref=e916]:
+                - generic [ref=e917]: QR Generator
+                - generic [ref=e920]: Soon
+              - generic [ref=e921]:
+                - generic [ref=e922]: Markdown to HTML
+                - generic [ref=e925]: Soon
+              - generic [ref=e926]:
+                - generic [ref=e927]: Favicon Generator
+                - generic [ref=e930]: Soon
+              - generic [ref=e931]:
+                - generic [ref=e932]: CSS Minifier
+                - generic [ref=e935]: Soon
+              - generic [ref=e936]:
+                - generic [ref=e937]: UUID Generator
+                - generic [ref=e940]: Soon
+          - generic [ref=e942]:
+            - generic [ref=e945]:
+              - heading "Missing a specific browser tool?" [level=4] [ref=e946]
+              - paragraph [ref=e947]: Webify is community-driven and privacy-first. Suggest utility algorithms or modules.
+            - link "Request on GitHub" [ref=e949] [cursor=pointer]:
+              - /url: https://github.com
+  - generic [ref=e70]:
+    - navigation "Recent and quick tools" [ref=e71]:
+      - generic [ref=e72]:
+        - link "Compress Image" [ref=e73] [cursor=pointer]:
+          - /url: /en/image-tools/compress-image
+          - generic [ref=e76]:
+            - generic [ref=e77]: Compress
+            - generic [ref=e78]: Fast batch
+        - link "Resize Image" [ref=e79] [cursor=pointer]:
+          - /url: /en/image-tools/resize-image
+          - generic [ref=e82]:
+            - generic [ref=e83]: Resize
+            - generic [ref=e84]: Smart ratio
+        - link "Video Frame Extractor" [ref=e85] [cursor=pointer]:
+          - /url: /en/video-tools/video-frame-extractor
+          - generic [ref=e88]:
+            - generic [ref=e89]: Frames
+            - generic [ref=e90]: Extract stills
+      - button "Tool launcher" [ref=e92] [cursor=pointer]
+      - generic [ref=e93]:
+        - link "HEIC to JPG" [ref=e94] [cursor=pointer]:
+          - /url: /en/image-tools/heic-to-jpg
+          - generic [ref=e97]:
+            - generic [ref=e98]: HEIC
+            - generic [ref=e99]: Apple photos
+        - link "Screenshot Redactor" [ref=e100] [cursor=pointer]:
+          - /url: /en/privacy-tools/screenshot-redactor
+          - generic [ref=e103]:
+            - generic [ref=e104]: Redactor
+            - generic [ref=e105]: Pixel privacy
+        - link "Remove Metadata" [ref=e106] [cursor=pointer]:
+          - /url: /en/privacy-tools/remove-metadata
+          - generic [ref=e109]:
+            - generic [ref=e110]: EXIF
+            - generic [ref=e111]: Scrub metadata
+    - generic [ref=e112]:
+      - generic [ref=e113]: Local Processing
+      - generic [aria-hidden] [ref=e115]: ·
+      - button "⌘ / Ctrl + K to explore tools" [ref=e116] [cursor=pointer]
+  - generic [ref=e118]:
+    - button "Toggle Nuxt DevTools" [ref=e145] [cursor=pointer]
+    - generic "Page load time" [ref=e146]:
+      - generic [ref=e124]: "61"
+      - generic [ref=e125]: ms
+    - button "Toggle Component Inspector" [ref=e147] [cursor=pointer]
+  - region "Notifications (F8)":
+    - list

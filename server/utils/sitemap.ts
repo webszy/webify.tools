@@ -7,7 +7,9 @@ export function getSitemapPaths(
 ): string[] {
   const bases = [...new Set([
     '/',
-    '/pricing',
+    '/privacy',
+    '/terms',
+    '/about',
     ...categories.map(category => `/${category.slug}`),
     ...tools.filter(tool => tool.status === 'ready' && tool.indexable).map(tool => tool.url),
   ])]

@@ -15,9 +15,9 @@ for (const { code } of supportedLocales) {
 
 const publicPages = [
   { path: '/', title: 'home.seoTitle', description: 'home.seoDescription', branded: true },
-  { path: '/pricing', title: 'billing.pricingTitle', description: 'billing.pricingDescription' },
-  { path: '/privacy', title: 'legal.privacyTitle', description: 'legal.privacyDescription', robots: 'noindex' },
-  { path: '/terms', title: 'legal.termsTitle', description: 'legal.termsDescription', robots: 'noindex' },
+  { path: '/privacy', title: 'legal.privacyTitle', description: 'legal.privacyDescription' },
+  { path: '/terms', title: 'legal.termsTitle', description: 'legal.termsDescription' },
+  { path: '/about', title: 'about.seoTitle', description: 'about.seoDescription', branded: true },
   { path: '/refund-policy', title: 'legal.refundTitle', description: 'legal.refundDescription', robots: 'noindex' },
   ...toolCategories.map(({ slug }) => ({ path: `/${slug}`, title: `categories.${slug}.name`, description: `categories.${slug}.description` })),
   ...tools.map(({ id, url, status }) => ({
@@ -25,13 +25,6 @@ const publicPages = [
     robots: status === 'coming' ? 'noindex' : 'index, follow',
   })),
 ]
-const accountPages = [
-  { path: '/login', title: 'nav.signIn', description: 'auth.loginDescription' },
-  { path: '/dashboard', title: 'auth.dashboard', description: 'auth.dashboardDescription' },
-  { path: '/dashboard/billing', title: 'billing.billingTitle', description: 'billing.billingDescription' },
-  { path: '/dashboard/billing/success', title: 'billing.paymentStatus', description: 'billing.paymentDescription' },
-  { path: '/dashboard/billing/cancel', title: 'billing.checkoutCanceled', description: 'billing.checkoutDescription' },
-].map(page => ({ ...page, robots: 'noindex, nofollow' }))
 const redirects = [
   { path: '/video-tools/extract-video-frames', target: '/video-tools/video-frame-extractor' },
   { path: '/metadata-tools/remove-metadata', target: '/privacy-tools/remove-metadata' },
@@ -48,7 +41,7 @@ async function pagePaths(directory, prefix = '') {
 }
 assert.deepEqual(
   (await pagePaths(new URL('../app/pages/', import.meta.url))).sort(),
-  [...publicPages, ...accountPages, ...redirects].map(page => page.path).sort(),
+  [...publicPages, ...redirects].map(page => page.path).sort(),
   'Every page must be included in the SEO audit; add new routes to check-seo.mjs',
 )
 
@@ -67,7 +60,6 @@ function localizedPath(code, path) { return path === '/' ? `/${code}/` : `/${cod
 
 const cases = supportedLocales.flatMap(locale => [
   ...publicPages.map(page => ({ ...page, locale, path: localizedPath(locale.code, page.path), publicPath: page.path })),
-  ...accountPages.map(page => ({ ...page, locale })),
 ])
 const failures = []
 let checked = 0
@@ -75,7 +67,7 @@ async function checkPage(page) {
   const response = await fetch(new URL(`${page.path}?utm_source=seo-audit`, baseUrl), {
     redirect: 'manual', signal: AbortSignal.timeout(30000), headers: { cookie: `webify-locale=${page.locale.code}` },
   })
-  assert.equal(response.status, 200, `HTTP ${response.status}. Account routes require configured auth or NUXT_PUBLIC_CLERK_CONFIGURED=true on a local audit server.`)
+  assert.equal(response.status, 200, `HTTP ${response.status}`)
   const html = await response.text()
   const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/)?.[1]
   assert.ok(head, 'Missing <head>')

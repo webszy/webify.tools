@@ -6,7 +6,7 @@ export default defineNuxtConfig({
   hooks: {
     'pages:extend'(pages) {
       // Reuse each public page component with a dynamic locale parameter.
-      const publicPages = pages.filter(page => !/^\/(login|dashboard)(\/|$)/.test(page.path))
+      const publicPages = [...pages]
       for (const page of publicPages) {
         pages.push({
           ...page,
@@ -27,7 +27,6 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   nitro: { preset: 'cloudflare-module' },
   routeRules: {
-    '/dashboard/**': { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } },
     ...legacyDocumentRedirectRules(),
   },
   runtimeConfig: {
@@ -37,7 +36,7 @@ export default defineNuxtConfig({
     public: {
       siteName: 'SaaS Starter', siteUrl: 'http://localhost:3000', siteDescription: 'A simple starting point for your next product.',
       clerkConfigured, creemPaymentEnabled, gaMeasurementId: '',
-      clerk: { publishableKey: '', signInUrl: '/login', signUpUrl: '/login', signInFallbackRedirectUrl: '/dashboard', signUpFallbackRedirectUrl: '/dashboard' },
+      clerk: { publishableKey: '', signInUrl: '/', signUpUrl: '/', signInFallbackRedirectUrl: '/', signUpFallbackRedirectUrl: '/' },
     },
   },
   app: {

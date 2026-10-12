@@ -55,7 +55,6 @@ export const messages = {
     privacyPolicy: '隐私政策',
     about: '关于',
     aboutUs: '关于我们',
-    signIn: '登录',
     homeAria: 'Webify.tools 首页',
     mainNav: '主导航',
     mobileNav: '移动端导航',
@@ -108,9 +107,9 @@ export const messages = {
     upcomingBody: '即将推出、仍在试验的本地工具，用于日常处理。',
     comingNext: '即将推出',
     wip: '开发中',
-    feedbackTitle: '缺一个想要的工具？',
-    feedbackBody: 'Webify 由社区推动，并优先考虑隐私。欢迎提议算法或模块。',
-    requestGithub: '在 GitHub 上提议',
+    feedbackTitle: '有想要的工具？',
+    feedbackBody: '告诉我们你需要什么。你的建议会影响我们接下来做什么。',
+    suggestCta: '建议一个工具',
     sponsor: '赞助',
     sponsorBody: '支持免费、在本地处理的网页工具',
     sponsorGithub: '在 GitHub 上赞助',
@@ -126,6 +125,47 @@ export const messages = {
       css: 'CSS 压缩',
       uuid: 'UUID 生成',
     },
+  },
+  about: {
+    seoTitle: '关于 Webify.tools',
+    seoDescription: '了解 Webify.tools 为什么存在、这些浏览器工具如何制作，以及如何在 X 上关注 Webify 的独立开发。',
+    title: '关于 Webify.tools',
+    lead: '小工具，打开就能用。',
+    intro: 'Webify.tools 是一组快速、聚焦的浏览器工具，用来处理日常事务：图片、视频、文档、隐私、元数据，以及其他小事。',
+    idea: '想法很简单：一个工具做好一件事，打开要快，用完不挡路。',
+    local: 'Webify 目前的文件工具直接在浏览器里处理文件，因此处理这些简单任务时，不必先把文件发到别处。',
+    whyTitle: '为什么做 Webify',
+    whyBody: '很多在线工具站慢慢变重了：更多账号、更多弹窗、更多跳转、更多等待，也更常要求你先上传文件。Webify 正往相反的方向做。',
+    stripLocalTitle: '本地优先',
+    stripLocalBody: '在浏览器里处理',
+    stripFocusedTitle: '聚焦',
+    stripFocusedBody: '一个工具，一件事',
+    stripIndependentTitle: '独立',
+    stripIndependentBody: '不做多余的复杂',
+    principleFastTitle: '快',
+    principleFastBody: '打开就用，直接开始。',
+    principleSimpleTitle: '简单',
+    principleSimpleBody: '界面清楚，少一些多余步骤。',
+    principleLocalTitle: '本地优先',
+    principleLocalBody: '能在浏览器里做的，就留在浏览器里。',
+    principleFocusedTitle: '聚焦',
+    principleFocusedBody: '每个工具只做好一件事。',
+    philosophy: '不是每个工具都需要后端。\n不是每个流程都需要 AI。\n\n有时最好的工具，就是一小段软件，正好做你要求的那件事。',
+    independentTitle: '独立开发',
+    independentLead: 'Webify.tools 是由独立开发者 {name} 开发并维护的项目。',
+    independentPersonal: '我围绕自己真正遇到的问题做工具，再根据实际使用和反馈改进。',
+    independentGoal: 'Webify 还会继续增加工具，但目标不是变成一个庞大的全能应用。目标是做出一组聚焦、用起来仍然简单的工具。',
+    makerRole: '独立开发者',
+    makerLocation: '中国西安',
+    makerNote: '在做 Webify.tools，以及其他独立产品。',
+    followTitle: '关注开发过程',
+    followCta: '在 X 上关注 {name}',
+    moreFromWalter: 'Walter 的其他项目',
+    followPending: '公开的 X 主页链接尚未发布。',
+    suggestTitle: '对 Webify 有想法？',
+    suggestBody: '发一封邮件，告诉我你接下来希望看到什么。',
+    suggestCta: '发邮件给我',
+    suggestPending: '公开邮箱尚未发布。',
   },
   categories: {
     'popular-tools': {
@@ -750,82 +790,201 @@ export const messages = {
       planned: '计划支持',
     },
   },
-  auth: {
-    loginDescription: '登录或创建 Webify.tools 账户，访问工作区并管理账单。',
-    dashboardDescription: '查看 Webify.tools 工作区、积分余额和账户信息。',
-    welcome: '欢迎回来。',
-    welcomeTitle: '欢迎回来',
-    intro: '登录或创建账户后即可开始。',
-    continue: '登录或创建账户后即可继续。',
-    loading: '正在加载登录…',
-    unavailable: '登录暂不可用。请稍后再试。',
-    dashboard: '工作台',
-    workspace: '工作区',
-    overview: '概览',
-    billing: '账单',
-    loadingWorkspace: '正在加载工作区…',
-  },
-  billing: {
-    pricingDescription: '比较 Webify.tools 的一次性积分包，按需选择适合你的积分数量。',
-    billingDescription: '管理 Webify.tools 积分余额，查看购买记录、付款历史和积分变动。',
-    paymentDescription: '查看 Webify.tools 积分购买的付款确认进度和订单状态。',
-    checkoutDescription: '结账关闭后返回 Webify.tools 账单，查看付款状态。',
-    pricingTitle: '价格',
-    pricingHeading: '简单、灵活的价格。',
-    pricingBody: '一次性积分包。按需选择。',
-    credits: '{count} 积分',
-    oneTime: '一次性购买',
-    validFor: '有效期 {days} 天',
-    buyCredits: '购买积分',
-    purchasesUnavailable: '暂不可购买',
-    billingTitle: '账单',
-    billingHeading: '账单',
-    availableCredits: '可用积分',
-    balanceError: '无法加载余额。',
-    refresh: '刷新',
-    recentPayments: '最近付款',
-    historyError: '无法加载付款记录。',
-    product: '产品',
-    amount: '金额',
-    status: '状态',
-    date: '日期',
-    noPurchases: '还没有购买记录。',
-    recentActivity: '最近的积分记录',
-    noActivity: '还没有积分记录。',
-    activity: '活动',
-    creditColumn: '积分',
-    loadingHistory: '正在加载记录…',
-    paymentStatus: '付款状态',
-    paymentHeading: '付款状态',
-    backToBilling: '返回账单',
-    confirming: '正在确认付款…',
-    missingOrder: '此链接没有订单信息。请查看账单记录。',
-    confirmed: '付款已确认。积分可以使用了。',
-    orderStatus: '订单状态：{status}。',
-    stillConfirming: '付款仍在确认，可能需要一点时间。',
-    confirmRetry: '暂时无法确认付款。正在重新检查…',
-    confirmSlow: '确认时间比预期更长。请稍后查看账单记录。',
-    checkoutCanceled: '已取消结账',
-    checkoutClosed: '结账已关闭。',
-    checkoutBody: '如果已经完成付款，请在账单记录中查看状态。',
-    yourWorkspace: '你的工作区。',
-    loadingAccount: '正在加载账户…',
-    accountError: '无法加载账户。',
-    welcomeNamed: '欢迎，{name}',
-    welcomeGeneric: '欢迎。',
-    workspaceReady: '工作区已就绪。',
-    manageBilling: '管理账单',
-  },
   legal: {
-    privacyDescription: 'Webify.tools 隐私政策。此政策尚未发布。',
-    termsDescription: 'Webify.tools 服务条款。此条款尚未发布。',
+    privacyDescription: '说明 Webify.tools 如何在浏览器中处理文件、页面请求会暴露哪些信息，以及网站如何使用语言 Cookie 和本地存储。',
+    termsDescription: '使用 Webify.tools 浏览器工具的规则，包括本地文件处理、您的文件、可接受的使用方式，以及服务的限制。',
     refundDescription: 'Webify.tools 退款政策。此政策尚未发布。',
     privacyTitle: '隐私政策',
     privacyHeading: '隐私政策',
-    termsTitle: '服务条款',
-    termsHeading: '服务条款',
+    termsTitle: '使用条款',
+    termsHeading: '使用条款',
     refundTitle: '退款政策',
     refundHeading: '退款政策',
     unpublished: '此政策尚未发布。',
+    updated: '最近更新：{date}',
+    languageNotice: '本页译文仅为方便阅读。如果译文与英文版本不一致，在适用法律允许的范围内，以英文版本为准。',
+    newTab: '（在新标签页打开）',
+    relatedLabel: '隐私政策与使用条款',
+    contactUnavailable: '尚未公布支持邮箱。',
+    contactByEmail: '通过邮件联系我',
+    operatorUnavailable: '尚未公布 Webify.tools 运营者的法律实体名称。',
+    operatorNamed: '本网站运营者是 {name}。',
+    addressUnavailable: '尚未公布营业地址。',
+    governingUnavailable: '尚未公布适用法律或法院。',
+    privacy: {
+      overviewTitle: '1. 概述',
+      overviewBody: `Webify.tools 是一个提供浏览器工具的网站，用于处理图片、视频、文档和元数据等日常工作。公开工具不需要账户。页面不会向您索取姓名、电子邮箱或密码。
+
+本网站运营者的法律实体名称、营业地址和支持邮箱尚未公布。本政策描述的是当前代码库中实际构建和配置的产品，不描述另一项服务。
+
+您选择的文件在浏览器中处理。这些文件不会上传到 Webify 的服务器，Webify 也不会保存文件内容。打开网站仍会产生普通的网络请求。这些请求与文件处理是分开的，下文另行说明。
+
+工具搜索框只在您的浏览器里筛选列表。您输入的文字不会发送给 Webify，也不会发送给搜索服务提供方。`,
+      filesTitle: '2. 本地文件处理',
+      filesBody: `目前可用的工具在您的设备上处理所选文件，包括：
+
+- 图片压缩、格式转换、调整尺寸、HEIC 转 JPG，以及 PNG 优化
+- EXIF 查看器和元数据移除
+- Screenshot Redactor（截图遮盖）
+- 合并与拆分 PDF
+- 从视频中提取帧
+
+处理使用浏览器能力，包括 canvas、worker，以及随页面提供的库。除非您自行下载或保存，文件字节、预览和输出都留在该次浏览器会话中。离开页面后，仅保存在内存中的结果会被丢弃。Webify 不保留输入或输出的副本。
+
+标记为即将推出的页面不接受文件。如果将来某个工具把文件发送到服务器，会在提供该工具之前单独说明。本政策不承诺将来的每个工具都留在设备上。
+
+文件能否处理取决于浏览器、设备和文件本身。[使用条款](terms)说明这些限制。`,
+      metadataTitle: '3. 元数据',
+      metadataBody: `部分工具会在本地读取元数据，以便显示或移除。EXIF 查看器可以读取 JPEG、PNG 或 WebP 文件中存在的元数据，包括 EXIF、GPS、XMP 和 IPTC，也可以显示文件名。这些值只显示在页面上，不会发送给 Webify，也不会写入分析服务。
+
+JPEG、PNG 和 WebP 的元数据移除在浏览器中进行。它会移除非必要元数据，并可以保留色彩配置文件，以及正确显示照片所需的方向值。这并不表示每一种可能隐藏的数据都已被清除。
+
+JPEG 和 WebP 压缩、格式转换、调整尺寸，以及 HEIC 转 JPG，会根据像素重新编码一张新图片。新图片不包含原来的 EXIF、GPS、XMP 或 IPTC 区段。PNG 优化不同：它使用无损优化器，不是元数据移除工具，因此优化后的 PNG 仍可能包含元数据。如果优化器无法把文件变小，则保留原文件不变。
+
+Screenshot Redactor 从像素导出一张新图片。导出文件不复制 EXIF、GPS、XMP 或 IPTC。分享之前仍应检查该文件。PDF 合并与拆分在本地复制页面内容，它们不是元数据移除工具。
+
+Webify 不会有意收集元数据值、GPS 坐标或文件名。`,
+      collectTitle: '4. 我们收集的信息',
+      collectBody: `公开网站不收集账户资料、电子邮箱或付款信息。没有反馈表单，也没有支持表单。首页上的建议按钮和关于页面上的邮件按钮会打开邮件应用，收件人是已公布的联系邮箱。除非你发出这封邮件，Webify 不会收到内容。它们后面没有表单。
+
+网站实际收到的，是浏览器加载页面或资源时发送的信息：
+
+- IP 地址
+- 请求的日期和时间
+- 所请求的 URL 路径
+- 普通请求头，例如用户代理和语言
+- 引荐来源，如果您的浏览器发送了它
+
+Webify 的工具代码不会把文件内容、元数据值或文件名加入这些请求。使用工具时，应用程序不会把您的 IP 地址写入自己的数据库。托管方仍然能看到该请求，见下文基础设施部分。
+
+软件包含可选的账户、付款和分析代码。在当前代码库的配置中，这些功能是关闭的。没有登录页面，付款已禁用，也没有设置分析衡量 ID。它们不属于使用工具的一部分。如果以后打开，必须更新本政策。请参阅下面的身份验证和分析部分。`,
+      useTitle: '5. 我们如何使用信息',
+      useBody: `请求信息用于：
+
+- 返回您请求的页面和文件
+- 记住您选择的语言
+- 保护并运营服务
+- 诊断文件工具不会调用的服务器 API 故障
+
+Webify 不会为这些目的使用文件内容或元数据。Webify 不出售个人信息。`,
+      storageTitle: '6. Cookie 与浏览器存储',
+      storageBody: `Webify 使用一个第一方 Cookie 和一条 localStorage 记录。二者不是同一事物，也不保存您的文件。
+
+Cookie 的名称是 webify-locale。它保存您正在使用的语言代码，例如 en 或 ja。当您打开带语言前缀的页面或选择语言时会设置它，路径为 /，SameSite=Lax，有效期最长一年。它不保存文件、姓名或账户数据。
+
+localStorage 使用键 webify:recent-tools。它记住您打开过的最多六个工具路径，以便此浏览器上的底栏再次显示它们。保存的值只是网站路径，不是文件名、文件内容或元数据。如果存储被阻止，底栏在本次访问中仍然可用，并且不会写入任何内容。
+
+公开网站不使用 sessionStorage 或 IndexedDB。
+
+您可以在浏览器中删除该 Cookie 和已保存的列表。工具仍然可以运行。底栏可能会忘记最近使用的工具，在您再次选择之前，网站也可能使用默认语言。
+
+当前代码库的配置不会加载分析 Cookie 或广告 Cookie。下文所述的可选 Google Analytics 并未启用。`,
+      analyticsTitle: '7. 分析',
+      analyticsBody: `Webify.tools 目前不发送分析数据。只有在配置了形如 G-XXXXXXXX 的衡量 ID 时，软件才会加载 Google Analytics 4（gtag.js）。当前代码库的配置把该 ID 留空，因此不会加入脚本，也不会把页面浏览发送给 Google。
+
+如果配置了该 ID，当前代码会在导航后发送页面路径、不含查询参数或片段的页面地址，以及文档标题。它不会发送文件内容、文件名、元数据，也不会发送结账或身份验证 URL 中的查询参数。代码没有开启无 Cookie 模式。Google 的脚本可以设置自己的 Cookie，并按照 [Google 隐私政策](https://policies.google.com/privacy) 处理这次访问。该集成在当前代码库的配置中没有运行。
+
+本政策不是同意对话框。网站目前不会请您接受分析或广告 Cookie，因为这些脚本没有加载。没有安装其他分析产品。公开页面不包含错误监控 SDK。`,
+      advertisingTitle: '8. 广告',
+      advertisingBody: 'Webify.tools 目前不展示第三方广告。它不加载 Google AdSense 或任何其他广告脚本。没有页面会请求广告网络。',
+      authenticationTitle: '9. 身份验证与付款',
+      authenticationBody: `工具不需要账户。公开页面不包含注册、登录或账户设置，也不会向您索取密码或电子邮箱。Webify 不为您保存密码。
+
+只有在构建时同时存在可发布密钥和秘密密钥时，才会编译可选的 Clerk 身份验证。这些密钥不属于当前代码库中的站点配置，因此按该配置构建时，公开页面不会加载 Clerk。项目的部署检查要求在生产部署前提供这些密钥。提供密钥后，即使没有显示登录表单，该次构建也会启用 Clerk 模块。如果公开网站按这种方式构建，Clerk 就是实际启用的提供方，本节应按这一情况理解。
+
+如果启用了 Clerk，身份验证由 Clerk 提供。Clerk 可能按照 [Clerk 隐私政策](https://clerk.com/legal/privacy) 处理账户数据。Webify 不保存密码。当有人调用经过身份验证的 API 时，Webify 的服务器可以把本地资料存入数据库，包括电子邮箱、姓名、用户名、头像 URL 和时间戳。工具页面不会调用这些 API，也不会把您的文件发送给 Clerk。
+
+可选付款使用 Creem。当前代码库的配置关闭了付款，也没有公开的结账页面。Webify 目前不收集支付卡号或账单地址。如果以后启用付款，适用 [Creem 隐私声明](https://www.creem.io/privacy)，并且在将其作为产品的一部分提供之前，必须更新本政策。`,
+      infrastructureTitle: '10. 基础设施与服务提供方',
+      infrastructureBody: `本网站构建为运行在 Cloudflare Workers 上。Cloudflare 提供托管、CDN 和安全基础设施。当您的浏览器请求页面时，该基础设施可以处理标准请求数据：IP 地址、请求头、URL 和请求时间。Cloudflare 可能按照 [Cloudflare 隐私政策](https://www.cloudflare.com/privacypolicy/) 保留运营和安全日志。
+
+当前代码库的配置还开启了 Cloudflare Workers 追踪，并为运营抽样大约 1%。Webify 没有另行公布这些日志或追踪的保留期限。
+
+Cloudflare D1 数据库绑定用于可选的账户和账单代码。使用工具不会把所选文件、文件名或元数据写入该数据库。
+
+文件在本地处理，并不表示网站完全收不到服务器端数据。页面请求仍然存在。文件内容是另一回事，不属于这些请求。
+
+本政策点名的提供方，是软件实际使用或可以选择性启用的提供方。这不是一份推测性的供应商清单。`,
+      retentionTitle: '11. 数据保留',
+      retentionBody: `您用当前工具处理的文件不会被上传，也不会保留在 Webify 的服务器上。除非您自行保存，输出留在您的设备上。只保存在内存中的结果会在您离开页面时丢弃。您可以删除已经下载的文件。
+
+语言 Cookie 最长保留一年，或直到您删除它。最近工具列表留在 localStorage 中，直到您清除或它被替换。最多保留六条路径。
+
+Webify 没有为托管日志、抽样追踪或可选的账户与账单记录规定固定保留期限。这些记录不是由文件工具创建的。如果以后启用账户或付款功能，必须先在这里说明其保留方式，再请您依赖该说明。`,
+      choicesTitle: '12. 您的选择',
+      choicesBody: `您可以在不创建账户的情况下使用已发布的工具。
+
+您可以在浏览器中拒绝或删除语言 Cookie，并清除此主机的网站数据。这会移除已保存的语言和最近工具列表，但不会删除您已经下载的文件。
+
+当前发布的网站不使用广告 Cookie，因此不提供广告设置页面。如果以后的版本加载第三方 Cookie，浏览器控制仍然可用。该版本应先在本政策中说明。
+
+没有产品内的账户删除流程，因为公开工具不创建账户。本政策不承诺产品并不具备的删除流程。`,
+      securityTitle: '13. 安全',
+      securityBody: `Webify 采取与这类工具网站相称的合理措施。当前的文件工具在浏览器中运行，因此文件不必发送给 Webify 才能处理。生产网站预期通过 HTTPS 提供。
+
+本地处理是一种架构选择。它减少了传输文件内容的需要。它不是保证，也不能使丢失、滥用或浏览器被入侵变为不可能。没有任何传输或存储方式是完全安全的。`,
+      childrenTitle: '14. 儿童隐私',
+      childrenBody: 'Webify.tools 是面向广泛用户的通用工具网站。它并不以儿童为对象。公开工具不会有意收集儿童的个人信息，也不会要求儿童创建账户或发送电子邮箱。',
+      internationalTitle: '15. 国际使用',
+      internationalBody: '本网站可以从许多国家打开。Cloudflare，以及部署日后启用的任何可选提供方，可能在您所在国家以外处理请求或账户数据。本政策不陈述某一种具体的法律传输机制。这些提供方在上面链接的政策中说明自己的做法。',
+      changesTitle: '16. 本政策的变更',
+      changesBody: '当产品的数据处理方式发生变化时，我们可能会更新本政策。页首日期会在发生实质性修订时更改，不会在每次部署时更改。再次查看本页时，请核对该日期。',
+      contactTitle: '17. 联系',
+      contactBody: '隐私问题可以通过下面的信息联系运营者。网站内没有联系表单。',
+    },
+    terms: {
+      acceptanceTitle: '1. 接受本条款',
+      acceptanceBody: '使用 Webify.tools 即表示您同意本使用条款。[隐私政策](privacy)说明网站如何处理信息，并适用于该使用。如果您不同意，请不要使用本网站。',
+      aboutTitle: '2. 关于 Webify.tools',
+      aboutBody: `Webify.tools 提供基于浏览器的工具，用于处理文件和其他日常网页任务。例子包括图片、视频帧、文档、隐私工具和元数据。列出的工具可能尚未完成。标记为即将推出的页面可能还不能处理文件。
+
+工具可以被添加、更改或移除。我们不承诺每一项当前或列出的功能都会一直提供。`,
+      localTitle: '3. 基于浏览器的本地处理',
+      localBody: `许多工具在您的浏览器中处理文件，而不是在 Webify 的服务器上处理。结果可能取决于您的浏览器及其支持的格式、设备内存、设备性能、文件大小和文件格式。很大的视频、不常见的 PDF 或不支持的图片可能失败，也可能大到浏览器无法解码。
+
+本地处理并不承诺每个文件都能处理成功，也不承诺输出会与其他应用程序一致。[隐私政策](privacy)说明哪些内容留在您的设备上，以及普通页面请求仍会发送什么。`,
+      filesTitle: '4. 您的文件与内容',
+      filesBody: `您保留所处理文件和其他内容的所有权。Webify 不会因为文件在本地被处理就取得该文件的所有权，当前工具也不会收到该文件的副本。
+
+您对自己选择的文件负责，包括您有权或已获许可使用这些文件。在依赖或分享输出之前进行检查，并为重要原件保留备份，也由您负责。这一点对元数据移除、图片转换与压缩、PDF 合并与拆分，以及遮盖尤其重要。`,
+      acceptableTitle: '5. 可接受的使用',
+      acceptableBody: `不得使用 Webify.tools 从事以下行为：
+
+- 违反适用于您的法律
+- 侵犯他人的知识产权、隐私权或其他权利
+- 分发恶意软件或其他有害代码
+- 干扰、使超载、探测或攻击本网站或其基础设施
+- 滥用对本网站或其托管环境的自动化访问
+
+这是一个工具网站。这些规则针对的是滥用服务，不是一份适用于仍留在您设备上的文件的内容审核守则。`,
+      outputTitle: '6. 工具输出与您的责任',
+      outputBody: `处理可能失败。它也可能丢失或改变元数据、改变编码、降低画面质量、压平透明度，或生成某些软件无法打开的文件。Webify 不保证无损结果或完全一致的保真度。文件重要时，请保留原件。
+
+提取出的视频帧是重新编码的 JPEG 图片。它们不是原始视频，时间点取决于您的浏览器能够解码的结果。
+
+Screenshot Redactor 可以用纯色覆盖一个区域，也可以模糊或像素化。对于敏感信息，不透明的纯色覆盖通常比模糊或像素化更稳妥。模糊和像素化只是在视觉上遮住细节。它们并不适合每一种敏感用途，结果有时仍可辨认。导出文件是根据像素重新编码的新图片，因此不复制 EXIF、GPS、XMP 或 IPTC。这并不使图片本身可以安全分享。分享之前请检查导出的文件。Webify 不承诺遮盖是完整的，或足以满足您的目的。`,
+      thirdPartiesTitle: '7. 第三方服务',
+      thirdPartiesBody: '托管依赖 Cloudflare。软件还包含 Google Analytics 4、Clerk 和 Creem 付款的可选集成。在当前代码库的配置中，分析和付款是关闭的，只有在构建时提供密钥才会包含 Clerk。[隐私政策](privacy)说明其中哪些适用于公开网站。当某个第三方实际被使用时，其条款和隐私政策也适用于服务的那一部分。Webify 不控制这些独立做法。',
+      intellectualPropertyTitle: '8. 知识产权',
+      intellectualPropertyBody: `除您提供的文件外，本网站、Webify 名称与品牌、界面，以及为 Webify 编写的软件，受适用于它们的权利和许可约束。使用工具并不把这些权利转移给您，也不赋予您复制本网站的权利，但您根据适用法律已经享有的权利除外。
+
+随软件提供的部分组件是开源的，并继续受其各自许可约束。其中包括用于 PDF、图片元数据、HEIC 解码和 PNG 优化的库。本仓库不包含一份把整个网站变为开源的许可。`,
+      availabilityTitle: '9. 可用性与变更',
+      availabilityBody: 'Webify 可以更改、添加、移除或暂停页面、工具和其他功能。我们不承诺持续可用、与某种浏览器或文件格式永久兼容，或某个特定工具会一直在线。',
+      disclaimerTitle: '10. 免责声明',
+      disclaimerBody: `Webify.tools 按现有状态提供，并作为通用工具提供。我们不保证每一项输出都没有错误、适合特定目的，或与每一个文件和程序兼容。
+
+这些工具不是法律、财务、医疗或其他专业意见。不要把输出当作您自行检查的替代，也不要在需要专业意见时用它代替专业意见。`,
+      liabilityTitle: '11. 责任限制',
+      liabilityBody: '在适用法律允许的范围内，对于因您使用本网站或用它处理文件而产生的间接、附带、特殊或后果性损害，或数据、利润、商誉或业务损失，Webify.tools 的运营者不承担责任。在法律允许直接索赔的情况下，责任仅限于适用法律允许的范围。本条款不设定金额上限，也不选择法院。由于尚未公布法律实体或司法辖区，这里不写某个国家特有的赔偿上限。某项法律不允许的限制，在该法律下不予适用。本条款不排除法律上不能排除的责任。',
+      suspensionTitle: '12. 暂停访问',
+      suspensionBody: '当我们有合理理由认为某项使用在滥用服务、攻击基础设施或违反本条款时，我们可以限制或阻止对该网站的访问。公开产品不创建用户账户，因此本条款不描述暂停或删除账户。',
+      governingTitle: '13. 适用法律',
+      governingBody: '本条款不选择适用法律或法院。日后核实的法律或审理地会写在下面，页首日期也会随之更改。在此之前，不要把本条款理解为已经选择了某个国家或审理机构。',
+      changesTitle: '14. 本条款的变更',
+      changesBody: '我们可能会更新本条款。页首日期在条款发生实质性变更时更改，不会仅仅因为网站再次部署而更改。更新后的条款公布之后，对本网站的使用受这些条款约束。',
+      contactTitle: '15. 联系',
+      contactBody: '有关本条款的问题，可以通过下面的信息发送给运营者。',
+    },
   },
 } satisfies Messages

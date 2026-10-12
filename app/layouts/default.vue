@@ -1,11 +1,12 @@
 <script setup lang="ts">
 const { unprefixedPath } = useLocaleRoute()
 const isToolPage = computed(() => /^\/(image|document|video|privacy|metadata)-tools\/[^/]+\/?$/.test(unprefixedPath.value))
+const isContentPage = computed(() => ['/about', '/privacy', '/terms'].includes(unprefixedPath.value))
 </script>
 <template>
   <div class="tools-layout" :class="{ 'tools-layout-tool': isToolPage }">
     <SiteHeader />
-    <main class="flex-1" :class="{ container: unprefixedPath !== '/' }">
+    <main class="flex-1" :class="isContentPage ? 'content-page-main' : { container: unprefixedPath !== '/' }">
       <slot />
     </main>
     <HomeDockbar />
@@ -14,7 +15,14 @@ const isToolPage = computed(() => /^\/(image|document|video|privacy|metadata)-to
 
 <style scoped>
 .tools-layout > main {
-  padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: var(--dock-clearance);
+}
+
+.content-page-main {
+  width: min(80rem, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-top: 56px;
+  min-height: 65vh;
 }
 
 .tools-layout-tool {

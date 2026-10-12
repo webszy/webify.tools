@@ -1,5 +1,11 @@
 <script setup lang="ts">
-const { t } = useI18n()
-usePageSeo({ title: () => `${t('legal.termsTitle')} | Webify.tools`, description: () => t('legal.termsDescription'), robots: 'noindex' })
+const { title, description, updated, lead, sections } = useLegalDocument('terms')
+usePageSeo({
+  title: () => `${title.value} | Webify.tools`,
+  description,
+})
 </script>
-<template><article class="card"><h1>{{ t('legal.termsHeading') }}</h1><p>{{ t('legal.unpublished') }}</p></article></template>
+
+<template>
+  <LegalPage :title="title" :updated="updated" :lead="lead" :sections="sections" />
+</template>

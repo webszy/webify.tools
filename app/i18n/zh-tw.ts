@@ -55,7 +55,6 @@ export const messages = {
     privacyPolicy: '隱私權政策',
     about: '關於',
     aboutUs: '關於我們',
-    signIn: '登入',
     homeAria: 'Webify.tools 首頁',
     mainNav: '主要導覽',
     mobileNav: '行動版導覽',
@@ -108,9 +107,9 @@ export const messages = {
     upcomingBody: '即將推出與實驗中的用戶端工具，協助處理日常工作。',
     comingNext: '接下來',
     wip: '開發中',
-    feedbackTitle: '缺少某個瀏覽器工具？',
-    feedbackBody: 'Webify 由社群推動，並以隱私為先。歡迎提議工具演算法或模組。',
-    requestGithub: '在 GitHub 提出需求',
+    feedbackTitle: '有想要的工具？',
+    feedbackBody: '告訴我們你需要什麼。你的建議會影響我們接下來做什麼。',
+    suggestCta: '建議一個工具',
     sponsor: '贊助',
     sponsorBody: '支持免費、注重隱私的網頁工具',
     sponsorGithub: '在 GitHub 贊助',
@@ -126,6 +125,47 @@ export const messages = {
       css: 'CSS 最小化',
       uuid: 'UUID 產生器',
     },
+  },
+  about: {
+    seoTitle: '關於 Webify.tools',
+    seoDescription: '了解 Webify.tools 為什麼存在、這些瀏覽器工具如何製作，以及如何在 X 上關注 Webify 的獨立開發。',
+    title: '關於 Webify.tools',
+    lead: '小工具，打開就能用。',
+    intro: 'Webify.tools 是一組快速、聚焦的瀏覽器工具，用來處理日常事務：圖片、影片、文件、隱私、中繼資料，以及其他小事。',
+    idea: '想法很簡單：一個工具做好一件事，打開要快，用完不擋路。',
+    local: 'Webify 目前的檔案工具直接在瀏覽器裡處理檔案，因此處理這些簡單工作時，不必先把檔案傳到別處。',
+    whyTitle: '為什麼做 Webify',
+    whyBody: '很多線上工具網站慢慢變重了：更多帳號、更多彈出視窗、更多跳轉、更多等待，也更常要求你先上傳檔案。Webify 正往相反的方向做。',
+    stripLocalTitle: '本機優先',
+    stripLocalBody: '在瀏覽器裡處理',
+    stripFocusedTitle: '聚焦',
+    stripFocusedBody: '一個工具，一件事',
+    stripIndependentTitle: '獨立',
+    stripIndependentBody: '不做多餘的複雜',
+    principleFastTitle: '快',
+    principleFastBody: '打開就用，直接開始。',
+    principleSimpleTitle: '簡單',
+    principleSimpleBody: '介面清楚，少一些多餘步驟。',
+    principleLocalTitle: '本機優先',
+    principleLocalBody: '能在瀏覽器裡做的，就留在瀏覽器裡。',
+    principleFocusedTitle: '聚焦',
+    principleFocusedBody: '每個工具只做好一件事。',
+    philosophy: '不是每個工具都需要後端。\n不是每個流程都需要 AI。\n\n有時最好的工具，就是一小段軟體，正好做你要求的那件事。',
+    independentTitle: '獨立開發',
+    independentLead: 'Webify.tools 是由獨立開發者 {name} 開發並維護的專案。',
+    independentPersonal: '我圍繞自己真正遇到的問題做工具，再根據實際使用和回饋改進。',
+    independentGoal: 'Webify 還會繼續增加工具，但目標不是變成一個龐大的全能應用。目標是做出一組聚焦、用起來仍然簡單的工具。',
+    makerRole: '獨立開發者',
+    makerLocation: '中國西安',
+    makerNote: '在做 Webify.tools，以及其他獨立產品。',
+    followTitle: '關注開發過程',
+    followCta: '在 X 上關注 {name}',
+    moreFromWalter: 'Walter 的其他專案',
+    followPending: '公開的 X 個人頁連結尚未公布。',
+    suggestTitle: '對 Webify 有想法？',
+    suggestBody: '寄一封郵件，告訴我你接下來希望看到什麼。',
+    suggestCta: '寫信給我',
+    suggestPending: '公開電子郵件尚未公布。',
   },
   categories: {
     'popular-tools': {
@@ -750,82 +790,201 @@ export const messages = {
       planned: '預計支援',
     },
   },
-  auth: {
-    loginDescription: '登入或建立 Webify.tools 帳號，存取工作區並管理帳單。',
-    dashboardDescription: '檢視 Webify.tools 工作區、點數餘額與帳號資訊。',
-    welcome: '歡迎回來。',
-    welcomeTitle: '歡迎回來',
-    intro: '登入或建立帳號以開始使用。',
-    continue: '登入或建立帳號以繼續。',
-    loading: '正在載入登入畫面…',
-    unavailable: '登入尚未開放。請稍後再試。',
-    dashboard: '儀表板',
-    workspace: '工作區',
-    overview: '總覽',
-    billing: '帳單',
-    loadingWorkspace: '正在載入你的工作區…',
-  },
-  billing: {
-    pricingDescription: '比較 Webify.tools 的一次性點數包，依需求選擇適合你的點數數量。',
-    billingDescription: '管理 Webify.tools 點數餘額，檢視購買紀錄、付款歷史與點數異動。',
-    paymentDescription: '查看 Webify.tools 點數購買的付款確認進度與訂單狀態。',
-    checkoutDescription: '結帳關閉後返回 Webify.tools 帳單，查看付款狀態。',
-    pricingTitle: '定價',
-    pricingHeading: '簡單、彈性的價格。',
-    pricingBody: '一次性點數包。選擇適合你的方案。',
-    credits: '{count} 點數',
-    oneTime: '一次性購買',
-    validFor: '有效 {days} 天',
-    buyCredits: '購買點數',
-    purchasesUnavailable: '暫無法購買',
-    billingTitle: '帳單',
-    billingHeading: '帳單。',
-    availableCredits: '可用點數',
-    balanceError: '無法載入餘額。',
-    refresh: '重新整理',
-    recentPayments: '近期付款',
-    historyError: '無法載入付款紀錄。',
-    product: '產品',
-    amount: '金額',
-    status: '狀態',
-    date: '日期',
-    noPurchases: '尚無購買紀錄。',
-    recentActivity: '近期點數活動',
-    noActivity: '尚無點數活動。',
-    activity: '活動',
-    creditColumn: '點數',
-    loadingHistory: '正在載入紀錄…',
-    paymentStatus: '付款狀態',
-    paymentHeading: '付款狀態。',
-    backToBilling: '返回帳單',
-    confirming: '正在確認付款…',
-    missingOrder: '此連結沒有訂單。請查看帳單紀錄。',
-    confirmed: '付款已確認。點數已可使用。',
-    orderStatus: '訂單狀態：{status}。',
-    stillConfirming: '付款仍在確認中。可能需要一點時間。',
-    confirmRetry: '尚未確認付款。正在再次檢查…',
-    confirmSlow: '確認時間比預期久。請稍後查看帳單紀錄。',
-    checkoutCanceled: '已取消結帳',
-    checkoutClosed: '結帳已關閉。',
-    checkoutBody: '若你已完成付款，請到帳單紀錄查看狀態。',
-    yourWorkspace: '你的工作區。',
-    loadingAccount: '正在載入你的帳號…',
-    accountError: '無法載入你的帳號。',
-    welcomeNamed: '歡迎，{name}',
-    welcomeGeneric: '歡迎。',
-    workspaceReady: '你的工作區已就緒。',
-    manageBilling: '管理帳單',
-  },
   legal: {
-    privacyDescription: 'Webify.tools 隱私權政策。此政策尚未發布。',
-    termsDescription: 'Webify.tools 服務條款。此條款尚未發布。',
+    privacyDescription: '說明 Webify.tools 如何在瀏覽器中處理檔案、頁面請求會露出哪些資訊，以及網站如何使用語言 Cookie 與本地儲存。',
+    termsDescription: '使用 Webify.tools 瀏覽器工具的規則，包括本地檔案處理、您的檔案、可接受的使用方式，以及服務的限制。',
     refundDescription: 'Webify.tools 退款政策。此政策尚未發布。',
-    privacyTitle: '隱私權政策',
-    privacyHeading: '隱私權政策',
-    termsTitle: '服務條款',
-    termsHeading: '服務條款',
+    privacyTitle: '隱私政策',
+    privacyHeading: '隱私政策',
+    termsTitle: '使用條款',
+    termsHeading: '使用條款',
     refundTitle: '退款政策',
     refundHeading: '退款政策',
     unpublished: '此政策尚未發布。',
+    updated: '最近更新：{date}',
+    languageNotice: '本頁譯文僅為方便閱讀。如果譯文與英文版本不一致，在適用法律允許的範圍內，以英文版本為準。',
+    newTab: '（在新分頁開啟）',
+    relatedLabel: '隱私政策與使用條款',
+    contactUnavailable: '尚未公布支援電子郵件。',
+    contactByEmail: '透過郵件聯絡我',
+    operatorUnavailable: '尚未公布 Webify.tools 營運者的法律實體名稱。',
+    operatorNamed: '本網站營運者是 {name}。',
+    addressUnavailable: '尚未公布營業地址。',
+    governingUnavailable: '尚未公布準據法或法院。',
+    privacy: {
+      overviewTitle: '1. 概述',
+      overviewBody: `Webify.tools 是提供瀏覽器工具的網站，用來處理圖片、影片、文件與中繼資料等日常工作。公開工具不需要帳戶。頁面不會向您索取姓名、電子郵件或密碼。
+
+本網站營運者的法律實體名稱、營業地址與支援電子郵件尚未公布。本政策描述的是目前程式碼庫中實際建置與設定的產品，不描述另一項服務。
+
+您選擇的檔案在瀏覽器中處理。這些檔案不會上傳到 Webify 的伺服器，Webify 也不會保存檔案內容。開啟網站仍會產生一般的網路請求。這些請求與檔案處理是分開的，下文另外說明。
+
+工具搜尋框只在您的瀏覽器裡篩選清單。您輸入的文字不會傳送給 Webify，也不會傳送給搜尋服務提供者。`,
+      filesTitle: '2. 本地檔案處理',
+      filesBody: `目前可用的工具在您的裝置上處理所選檔案，包括：
+
+- 圖片壓縮、格式轉換、調整尺寸、HEIC 轉 JPG，以及 PNG 最佳化
+- EXIF 檢視器與移除中繼資料
+- 截圖遮蓋（Screenshot Redactor）
+- 合併與拆分 PDF
+- 從影片中擷取影格
+
+處理使用瀏覽器能力，包括 canvas、worker，以及隨頁面提供的程式庫。除非您自行下載或儲存，檔案位元組、預覽與輸出都留在該次瀏覽器工作階段中。離開頁面後，只保存在記憶體中的結果會被捨棄。Webify 不保留輸入或輸出的複本。
+
+標示為即將推出的頁面不接受檔案。如果將來某個工具把檔案傳送到伺服器，會在提供該工具之前單獨說明。本政策不承諾將來的每個工具都留在裝置上。
+
+檔案能否處理取決於瀏覽器、裝置與檔案本身。[使用條款](terms)說明這些限制。`,
+      metadataTitle: '3. 中繼資料',
+      metadataBody: `部分工具會在本地讀取中繼資料，以便顯示或移除。EXIF 檢視器可以讀取 JPEG、PNG 或 WebP 檔案中存在的中繼資料，包括 EXIF、GPS、XMP 與 IPTC，也可以顯示檔案名稱。這些值只顯示在頁面上，不會傳送給 Webify，也不會寫入分析服務。
+
+JPEG、PNG 與 WebP 的中繼資料移除在瀏覽器中進行。它會移除非必要中繼資料，並可以保留色彩描述檔，以及正確顯示相片所需的方向值。這並不表示每一種可能隱藏的資料都已被清除。
+
+JPEG 與 WebP 壓縮、格式轉換、調整尺寸，以及 HEIC 轉 JPG，會依據像素重新編碼一張新圖片。新圖片不包含原來的 EXIF、GPS、XMP 或 IPTC 區段。PNG 最佳化不同：它使用無損最佳化器，不是中繼資料移除工具，因此最佳化後的 PNG 仍可能包含中繼資料。如果最佳化器無法把檔案變小，則保留原檔不變。
+
+截圖遮蓋從像素匯出一張新圖片。匯出檔不複製 EXIF、GPS、XMP 或 IPTC。分享之前仍應檢查該檔案。PDF 合併與拆分在本地複製頁面內容，它們不是中繼資料移除工具。
+
+Webify 不會有意收集中繼資料值、GPS 座標或檔案名稱。`,
+      collectTitle: '4. 我們收集的資訊',
+      collectBody: `公開網站不收集帳戶資料、電子郵件或付款資訊。沒有意見回饋表單，也沒有支援表單。首頁上的建議按鈕和關於頁面上的郵件按鈕會開啟郵件應用程式，收件人是已公布的聯絡電子郵件。除非你寄出這封郵件，Webify 不會收到內容。它們後面沒有表單。
+
+網站實際收到的，是瀏覽器載入頁面或資源時傳送的資訊：
+
+- IP 位址
+- 請求的日期和時間
+- 所請求的 URL 路徑
+- 一般請求標頭，例如使用者代理和語言
+- 參照位址，如果您的瀏覽器傳送了它
+
+Webify 的工具程式不會把檔案內容、中繼資料值或檔案名稱加入這些請求。使用工具時，應用程式不會把您的 IP 位址寫入自己的資料庫。託管方仍然能看到該請求，見下文基礎設施一節。
+
+軟體包含可選的帳戶、付款和分析程式。在目前程式碼庫的設定中，這些功能是關閉的。沒有登入頁面，付款已停用，也沒有設定分析評估 ID。它們不屬於使用工具的一部分。如果以後開啟，必須更新本政策。請參閱下面的身分驗證和分析章節。`,
+      useTitle: '5. 我們如何使用資訊',
+      useBody: `請求資訊用於：
+
+- 傳回您請求的頁面和檔案
+- 記住您選擇的語言
+- 保護並營運服務
+- 診斷檔案工具不會呼叫的伺服器 API 故障
+
+Webify 不會為這些目的使用檔案內容或中繼資料。Webify 不出售個人資訊。`,
+      storageTitle: '6. Cookie 與瀏覽器儲存',
+      storageBody: `Webify 使用一個第一方 Cookie 和一筆 localStorage 紀錄。二者不是同一事物，也不保存您的檔案。
+
+Cookie 的名稱是 webify-locale。它保存您正在使用的語言代碼，例如 en 或 ja。當您開啟帶有語言前綴的頁面或選擇語言時會設定它，路徑為 /，SameSite=Lax，有效期最長一年。它不保存檔案、姓名或帳戶資料。
+
+localStorage 使用鍵 webify:recent-tools。它記住您開啟過的最多六個工具路徑，以便此瀏覽器上的底部工具列再次顯示它們。保存的值只是網站路徑，不是檔案名稱、檔案內容或中繼資料。如果儲存被封鎖，底部工具列在本次造訪中仍然可用，並且不會寫入任何內容。
+
+公開網站不使用 sessionStorage 或 IndexedDB。
+
+您可以在瀏覽器中刪除該 Cookie 和已保存的清單。工具仍然可以執行。底部工具列可能會忘記最近使用的工具，在您再次選擇之前，網站也可能使用預設語言。
+
+目前程式碼庫的設定不會載入分析 Cookie 或廣告 Cookie。下文所述的可選 Google Analytics 並未啟用。`,
+      analyticsTitle: '7. 分析',
+      analyticsBody: `Webify.tools 目前不傳送分析資料。只有在設定了形如 G-XXXXXXXX 的評估 ID 時，軟體才會載入 Google Analytics 4（gtag.js）。目前程式碼庫的設定把該 ID 留空，因此不會加入指令碼，也不會把頁面瀏覽傳送給 Google。
+
+如果設定了該 ID，目前程式會在導覽後傳送頁面路徑、不含查詢參數或片段的頁面位址，以及文件標題。它不會傳送檔案內容、檔案名稱、中繼資料，也不會傳送結帳或身分驗證 URL 中的查詢參數。程式沒有開啟無 Cookie 模式。Google 的指令碼可以設定自己的 Cookie，並按照 [Google 隱私權政策](https://policies.google.com/privacy) 處理這次存取。該整合在目前程式碼庫的設定中沒有執行。
+
+本政策不是同意對話框。網站目前不會請您接受分析或廣告 Cookie，因為這些指令碼沒有載入。沒有安裝其他分析產品。公開頁面不包含錯誤監控 SDK。`,
+      advertisingTitle: '8. 廣告',
+      advertisingBody: 'Webify.tools 目前不展示第三方廣告。它不載入 Google AdSense 或任何其他廣告指令碼。沒有頁面會請求廣告聯播網。',
+      authenticationTitle: '9. 身分驗證與付款',
+      authenticationBody: `工具不需要帳戶。公開頁面不包含註冊、登入或帳戶設定，也不會向您索取密碼或電子郵件。Webify 不為您保存密碼。
+
+只有在建置時同時存在可發布金鑰和秘密金鑰時，才會編譯可選的 Clerk 身分驗證。這些金鑰不屬於目前程式碼庫中的網站設定，因此按該設定建置時，公開頁面不會載入 Clerk。專案的部署檢查要求在生產部署前提供這些金鑰。提供金鑰後，即使沒有顯示登入表單，該次建置也會啟用 Clerk 模組。如果公開網站按這種方式建置，Clerk 就是實際啟用的提供者，本節應按這一情況理解。
+
+如果啟用了 Clerk，身分驗證由 Clerk 提供。Clerk 可能按照 [Clerk 隱私權政策](https://clerk.com/legal/privacy) 處理帳戶資料。Webify 不保存密碼。當有人呼叫經過身分驗證的 API 時，Webify 的伺服器可以把本地資料存入資料庫，包括電子郵件、姓名、使用者名稱、頭像 URL 和時間戳記。工具頁面不會呼叫這些 API，也不會把您的檔案傳送給 Clerk。
+
+可選付款使用 Creem。目前程式碼庫的設定關閉了付款，也沒有公開的結帳頁面。Webify 目前不收集支付卡號或帳單地址。如果以後啟用付款，適用 [Creem 隱私權聲明](https://www.creem.io/privacy)，並且在將其作為產品的一部分提供之前，必須更新本政策。`,
+      infrastructureTitle: '10. 基礎設施與服務提供者',
+      infrastructureBody: `本網站建置為執行於 Cloudflare Workers 上。Cloudflare 提供託管、CDN 和安全基礎設施。當您的瀏覽器請求頁面時，該基礎設施可以處理標準請求資料：IP 位址、請求標頭、URL 和請求時間。Cloudflare 可能按照 [Cloudflare 隱私權政策](https://www.cloudflare.com/privacypolicy/) 保留營運和安全紀錄。
+
+目前程式碼庫的設定也開啟了 Cloudflare Workers 追蹤，並為營運抽樣大約 1%。Webify 沒有另行公布這些紀錄或追蹤的保留期限。
+
+Cloudflare D1 資料庫繫結用於可選的帳戶和帳單程式。使用工具不會把所選檔案、檔案名稱或中繼資料寫入該資料庫。
+
+檔案在本地處理，並不表示網站完全收不到伺服器端資料。頁面請求仍然存在。檔案內容是另一回事，不屬於這些請求。
+
+本政策點名的提供者，是軟體實際使用或可以選擇性啟用的提供者。這不是一份推測性的供應商清單。`,
+      retentionTitle: '11. 資料保留',
+      retentionBody: `您用目前工具處理的檔案不會被上傳，也不會保留在 Webify 的伺服器上。除非您自行儲存，輸出留在您的裝置上。只保存在記憶體中的結果會在您離開頁面時捨棄。您可以刪除已經下載的檔案。
+
+語言 Cookie 最長保留一年，或直到您刪除它。最近工具清單留在 localStorage 中，直到您清除或它被替換。最多保留六條路徑。
+
+Webify 沒有為託管紀錄、抽樣追蹤或可選的帳戶與帳單紀錄規定固定保留期限。這些紀錄不是由檔案工具建立的。如果以後啟用帳戶或付款功能，必須先在這裡說明其保留方式，再請您依賴該說明。`,
+      choicesTitle: '12. 您的選擇',
+      choicesBody: `您可以在不建立帳戶的情況下使用已發布的工具。
+
+您可以在瀏覽器中拒絕或刪除語言 Cookie，並清除此主機的網站資料。這會移除已保存的語言和最近工具清單，但不會刪除您已經下載的檔案。
+
+目前發布的網站不使用廣告 Cookie，因此不提供廣告設定頁面。如果以後的版本載入第三方 Cookie，瀏覽器控制仍然可用。該版本應先在本政策中說明。
+
+沒有產品內的帳戶刪除流程，因為公開工具不建立帳戶。本政策不承諾產品並不具備的刪除流程。`,
+      securityTitle: '13. 安全',
+      securityBody: `Webify 採取與這類工具網站相稱的合理措施。目前的檔案工具在瀏覽器中執行，因此檔案不必傳送給 Webify 才能處理。生產網站預期透過 HTTPS 提供。
+
+本地處理是一種架構選擇。它減少了傳輸檔案內容的需要。它不是保證，也不能使遺失、濫用或瀏覽器被入侵變為不可能。沒有任何傳輸或儲存方式是完全安全的。`,
+      childrenTitle: '14. 兒童隱私',
+      childrenBody: 'Webify.tools 是面向廣泛使用者的通用工具網站。它並不以兒童為對象。公開工具不會有意收集兒童的個人資訊，也不會要求兒童建立帳戶或傳送電子郵件。',
+      internationalTitle: '15. 國際使用',
+      internationalBody: '本網站可以從許多國家開啟。Cloudflare，以及部署日後啟用的任何可選提供者，可能在您所在國家以外處理請求或帳戶資料。本政策不陳述某一種具體的法律傳輸機制。這些提供者在上面連結的政策中說明自己的做法。',
+      changesTitle: '16. 本政策的變更',
+      changesBody: '當產品的資料處理方式發生變化時，我們可能會更新本政策。頁首日期會在發生實質修訂時更改，不會在每次部署時更改。再次查看本頁時，請核對該日期。',
+      contactTitle: '17. 聯絡',
+      contactBody: '隱私問題可以透過下面的資訊聯絡營運者。網站內沒有聯絡表單。',
+    },
+    terms: {
+      acceptanceTitle: '1. 接受本條款',
+      acceptanceBody: '使用 Webify.tools 即表示您同意本使用條款。[隱私政策](privacy)說明網站如何處理資訊，並適用於該使用。如果您不同意，請不要使用本網站。',
+      aboutTitle: '2. 關於 Webify.tools',
+      aboutBody: `Webify.tools 提供以瀏覽器為基礎的工具，用來處理檔案和其他日常網頁任務。例子包括圖片、影片影格、文件、隱私工具和中繼資料。列出的工具可能尚未完成。標示為即將推出的頁面可能還不能處理檔案。
+
+工具可以被新增、變更或移除。我們不承諾每一項目前或列出的功能都會一直提供。`,
+      localTitle: '3. 以瀏覽器為基礎的本地處理',
+      localBody: `許多工具在您的瀏覽器中處理檔案，而不是在 Webify 的伺服器上處理。結果可能取決於您的瀏覽器及其支援的格式、裝置記憶體、裝置效能、檔案大小和檔案格式。很大的影片、不常見的 PDF 或不支援的圖片可能失敗，也可能大到瀏覽器無法解碼。
+
+本地處理並不承諾每個檔案都能處理成功，也不承諾輸出會與其他應用程式一致。[隱私政策](privacy)說明哪些內容留在您的裝置上，以及一般頁面請求仍會傳送什麼。`,
+      filesTitle: '4. 您的檔案與內容',
+      filesBody: `您保留所處理檔案和其他內容的所有權。Webify 不會因為檔案在本地被處理就取得該檔案的所有權，目前工具也不會收到該檔案的複本。
+
+您對自己選擇的檔案負責，包括您有權或已獲許可使用這些檔案。在依賴或分享輸出之前進行檢查，並為重要原件保留備份，也由您負責。這一點對移除中繼資料、圖片轉換與壓縮、PDF 合併與拆分，以及遮蓋尤其重要。`,
+      acceptableTitle: '5. 可接受的使用',
+      acceptableBody: `不得使用 Webify.tools 從事以下行為：
+
+- 違反適用於您的法律
+- 侵害他人的智慧財產權、隱私權或其他權利
+- 散布惡意軟體或其他有害程式碼
+- 干擾、使超載、探測或攻擊本網站或其基礎設施
+- 濫用對本網站或其託管環境的自動化存取
+
+這是一個工具網站。這些規則針對的是濫用服務，不是一份適用於仍留在您裝置上的檔案的內容審核守則。`,
+      outputTitle: '6. 工具輸出與您的責任',
+      outputBody: `處理可能失敗。它也可能遺失或改變中繼資料、改變編碼、降低畫面品質、壓平透明度，或產生某些軟體無法開啟的檔案。Webify 不保證無損結果或完全一致的保真度。檔案重要時，請保留原件。
+
+擷取出的影片影格是重新編碼的 JPEG 圖片。它們不是原始影片，時間點取決於您的瀏覽器能夠解碼的結果。
+
+截圖遮蓋可以用實心色彩覆蓋一個區域，也可以模糊或加上馬賽克。對於敏感資訊，不透明的實心覆蓋通常比模糊或馬賽克更穩妥。模糊和馬賽克只是在視覺上遮住細節。它們並不適合每一種敏感用途，結果有時仍可辨認。匯出檔是根據像素重新編碼的新圖片，因此不複製 EXIF、GPS、XMP 或 IPTC。這並不使圖片本身可以安全分享。分享之前請檢查匯出的檔案。Webify 不承諾遮蓋是完整的，或足以滿足您的目的。`,
+      thirdPartiesTitle: '7. 第三方服務',
+      thirdPartiesBody: '託管依賴 Cloudflare。軟體還包含 Google Analytics 4、Clerk 和 Creem 付款的可選整合。在目前程式碼庫的設定中，分析和付款是關閉的，只有在建置時提供金鑰才會包含 Clerk。[隱私政策](privacy)說明其中哪些適用於公開網站。當某個第三方實際被使用時，其條款和隱私權政策也適用於服務的那一部分。Webify 不控制這些獨立做法。',
+      intellectualPropertyTitle: '8. 智慧財產權',
+      intellectualPropertyBody: `除您提供的檔案外，本網站、Webify 名稱與品牌、介面，以及為 Webify 編寫的軟體，受適用於它們的權利和授權約束。使用工具並不把這些權利移轉給您，也不賦予您複製本網站的權利，但您根據適用法律已經享有的權利除外。
+
+隨軟體提供的部分元件是開源的，並繼續受其各自授權約束。其中包括用於 PDF、圖片中繼資料、HEIC 解碼和 PNG 最佳化的程式庫。本儲存庫不包含一份把整個網站變為開源的授權。`,
+      availabilityTitle: '9. 可用性與變更',
+      availabilityBody: 'Webify 可以變更、新增、移除或暫停頁面、工具和其他功能。我們不承諾持續可用、與某種瀏覽器或檔案格式永久相容，或某個特定工具會一直上線。',
+      disclaimerTitle: '10. 免責聲明',
+      disclaimerBody: `Webify.tools 依現況提供，並作為通用工具提供。我們不保證每一項輸出都沒有錯誤、適合特定目的，或與每一個檔案和程式相容。
+
+這些工具不是法律、財務、醫療或其他專業意見。不要把輸出當作您自行檢查的替代，也不要在需要專業意見時用它代替專業意見。`,
+      liabilityTitle: '11. 責任限制',
+      liabilityBody: '在適用法律允許的範圍內，對於因您使用本網站或用它處理檔案而產生的間接、附帶、特殊或衍生性損害，或資料、利潤、商譽或業務損失，Webify.tools 的營運者不承擔責任。在法律允許直接請求的情況下，責任僅限於適用法律允許的範圍。本條款不設定金額上限，也不選擇法院。由於尚未公布法律實體或管轄地區，這裡不寫某個國家特有的賠償上限。某項法律不允許的限制，在該法律下不予適用。本條款不排除法律上不能排除的責任。',
+      suspensionTitle: '12. 暫停存取',
+      suspensionBody: '當我們有合理理由認為某項使用在濫用服務、攻擊基礎設施或違反本條款時，我們可以限制或阻止對該網站的存取。公開產品不建立使用者帳戶，因此本條款不描述暫停或刪除帳戶。',
+      governingTitle: '13. 準據法',
+      governingBody: '本條款不選擇準據法或法院。日後查證的法律或審判地會寫在下面，頁首日期也會隨之更改。在此之前，不要把本條款理解為已經選擇了某個國家或審判機關。',
+      changesTitle: '14. 本條款的變更',
+      changesBody: '我們可能會更新本條款。頁首日期在條款發生實質變更時更改，不會僅僅因為網站再次部署而更改。更新後的條款公布之後，對本網站的使用受這些條款約束。',
+      contactTitle: '15. 聯絡',
+      contactBody: '有關本條款的問題，可以透過下面的資訊傳送給營運者。',
+    },
   },
 } satisfies Messages

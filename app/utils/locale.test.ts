@@ -15,12 +15,11 @@ test('all supported languages retain path, query and hash when switching', () =>
   }
 })
 
-test('locale prefix normalization does not alter identities or external/auth URLs', () => {
+test('locale prefix normalization does not alter identities or external URLs', () => {
   assert.equal(stripLocalePath('/zh-tw/image-tools/resize-image'), '/image-tools/resize-image')
   assert.equal(stripLocalePath('/en'), '/')
   assert.equal(switchLocalePath('/en?foo=bar#section', 'ja'), '/ja/?foo=bar#section')
-  assert.equal(buildLocalePath('ja', '/login?returnTo=/dashboard'), '/login?returnTo=/dashboard')
-  assert.equal(buildLocalePath('ja', '/dashboard/billing'), '/dashboard/billing')
+  assert.equal(buildLocalePath('ja', '/privacy'), '/ja/privacy')
   assert.equal(buildLocalePath('ja', 'https://example.com/'), 'https://example.com/')
   assert.equal(buildLocalePath('ja', '//example.com/'), '//example.com/')
   for (const code of ['fr', 'abc', 'test', undefined]) assert.equal(isSupportedLocale(code), false)
@@ -31,6 +30,9 @@ test('language switching keeps a known tool and falls back to its category', () 
     switchLocalePath('/en/image-tools/compress-image', 'ja', knownPublicPaths),
     '/ja/image-tools/compress-image',
   )
+  assert.equal(switchLocalePath('/ja/privacy', 'zh-cn', knownPublicPaths), '/zh-cn/privacy')
+  assert.equal(switchLocalePath('/ja/about#suggest', 'es', knownPublicPaths), '/es/about#suggest')
+  assert.equal(switchLocalePath('/es/terms?from=footer#contact', 'en', knownPublicPaths), '/en/terms?from=footer#contact')
   assert.equal(
     switchLocalePath('/ja/privacy-tools/screenshot-redactor', 'es', knownPublicPaths),
     '/es/privacy-tools/screenshot-redactor',
@@ -71,7 +73,6 @@ test('canonical and sharing URLs normalize locale paths and omit tracking or ret
       `https://webify.tools/${code}/image-tools/resize-image`,
     )
     assert.equal(pageCanonicalUrl('https://webify.tools', code, `/${code}?utm_source=test`, true), `https://webify.tools/${code}/`)
-    assert.equal(pageCanonicalUrl('https://webify.tools', code, '/login?returnTo=/dashboard#login', false), 'https://webify.tools/login')
-    assert.equal(pageCanonicalUrl('https://webify.tools', code, '/dashboard/billing/success/?orderId=private', false), 'https://webify.tools/dashboard/billing/success')
+    assert.equal(pageCanonicalUrl('https://webify.tools', code, '/privacy?utm_source=test#section', false), 'https://webify.tools/privacy')
   }
 })

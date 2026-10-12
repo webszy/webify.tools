@@ -10,8 +10,6 @@ export function stripLocalePath(path: string): string {
 export function buildLocalePath(locale: Locale, path: string): string {
   if (!path.startsWith('/') || path.startsWith('//')) return path
   const unprefixed = stripLocalePath(path)
-  // Authentication and billing keep their existing callback and return URLs.
-  if (/^\/(login|dashboard)(\/|[?#]|$)/.test(unprefixed)) return unprefixed
   return `/${locale}${unprefixed}`
 }
 
@@ -23,7 +21,7 @@ export function switchLocalePath(path: string, locale: Locale, knownPaths?: read
   const query = queryIndex >= 0 ? beforeHash.slice(queryIndex) : ''
   const pathname = queryIndex >= 0 ? beforeHash.slice(0, queryIndex) : beforeHash
   let target = stripLocalePath(pathname || '/')
-  if (knownPaths && !/^\/(login|dashboard)(\/|$)/.test(target)) {
+  if (knownPaths) {
     const normalize = (value: string) => value.length > 1 ? value.replace(/\/$/, '') : value
     const known = new Set(knownPaths.map(normalize))
     const normalized = normalize(target)
