@@ -751,6 +751,8 @@ export const messages = {
     },
   },
   auth: {
+    loginDescription: '登录或创建 Webify.tools 账户，访问工作区并管理账单。',
+    dashboardDescription: '查看 Webify.tools 工作区、积分余额和账户信息。',
     welcome: '欢迎回来。',
     welcomeTitle: '欢迎回来',
     intro: '登录或创建账户后即可开始。',
@@ -764,6 +766,10 @@ export const messages = {
     loadingWorkspace: '正在加载工作区…',
   },
   billing: {
+    pricingDescription: '比较 Webify.tools 的一次性积分包，按需选择适合你的积分数量。',
+    billingDescription: '管理 Webify.tools 积分余额，查看购买记录、付款历史和积分变动。',
+    paymentDescription: '查看 Webify.tools 积分购买的付款确认进度和订单状态。',
+    checkoutDescription: '结账关闭后返回 Webify.tools 账单，查看付款状态。',
     pricingTitle: '价格',
     pricingHeading: '简单、灵活的价格。',
     pricingBody: '一次性积分包。按需选择。',
@@ -811,6 +817,9 @@ export const messages = {
     manageBilling: '管理账单',
   },
   legal: {
+    privacyDescription: 'Webify.tools 隐私政策。此政策尚未发布。',
+    termsDescription: 'Webify.tools 服务条款。此条款尚未发布。',
+    refundDescription: 'Webify.tools 退款政策。此政策尚未发布。',
     privacyTitle: '隐私政策',
     privacyHeading: '隐私政策',
     termsTitle: '服务条款',

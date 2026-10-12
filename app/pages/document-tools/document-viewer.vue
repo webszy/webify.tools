@@ -8,6 +8,7 @@ const category = useCategoryCopy('document-tools')
 usePageSeo({
   title: () => tool.value.seoTitle,
   description: () => tool.value.seoDescription,
+  robots: 'noindex',
 })
 
 const plannedFormats = ['PDF', 'DOCX', 'XLSX', 'CSV', 'TXT', 'Markdown']

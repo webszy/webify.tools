@@ -2,13 +2,14 @@ import { stripLocalePath } from '../../app/utils/locale'
 
 export function getSitemapPaths(
   categories: readonly { slug: string }[],
-  tools: readonly { url: string, indexable?: boolean }[],
+  tools: readonly { url: string, status: 'ready' | 'coming', indexable?: boolean }[],
   locales: readonly string[],
 ): string[] {
   const bases = [...new Set([
     '/',
+    '/pricing',
     ...categories.map(category => `/${category.slug}`),
-    ...tools.filter(tool => tool.indexable).map(tool => tool.url),
+    ...tools.filter(tool => tool.status === 'ready' && tool.indexable).map(tool => tool.url),
   ])]
   return locales.flatMap(locale => bases.map(path => path === '/' ? `/${locale}/` : `/${locale}${path}`))
 }

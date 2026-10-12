@@ -751,6 +751,8 @@ export const messages = {
     },
   },
   auth: {
+    loginDescription: 'Webify.tools にログインするかアカウントを作成して、ワークスペースへのアクセスや請求の管理を行えます。',
+    dashboardDescription: 'Webify.tools のワークスペース、クレジット残高、アカウント情報を確認できます。',
     welcome: 'おかえりなさい。',
     welcomeTitle: 'おかえりなさい',
     intro: 'はじめるには、ログインするかアカウントを作成してください。',
@@ -764,6 +766,10 @@ export const messages = {
     loadingWorkspace: 'ワークスペースを読み込み中…',
   },
   billing: {
+    pricingDescription: 'Webify.tools の買い切りクレジットパックを比較し、必要なクレジット数を選べます。',
+    billingDescription: 'Webify.tools のクレジット残高を管理し、購入記録、支払い履歴、クレジットの利用状況を確認できます。',
+    paymentDescription: 'Webify.tools のクレジット購入に関する支払いの確認状況と注文状況を確認できます。',
+    checkoutDescription: '決済画面を閉じた後、Webify.tools の請求ページで支払い状況を確認できます。',
     pricingTitle: '料金',
     pricingHeading: 'シンプルな料金。',
     pricingBody: 'クレジットの買い切りです。必要な分を選べます。',
@@ -811,6 +817,9 @@ export const messages = {
     manageBilling: '請求を管理',
   },
   legal: {
+    privacyDescription: 'Webify.tools のプライバシーポリシー。このポリシーはまだ公開されていません。',
+    termsDescription: 'Webify.tools の利用規約。この規約はまだ公開されていません。',
+    refundDescription: 'Webify.tools の返金ポリシー。このポリシーはまだ公開されていません。',
     privacyTitle: 'プライバシーポリシー',
     privacyHeading: 'プライバシーポリシー',
     termsTitle: '利用規約',

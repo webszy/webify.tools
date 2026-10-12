@@ -63,7 +63,11 @@ pnpm exec wrangler d1 execute DB --local --file /absolute/path/to/your-products.
 
 `.env` 配置站点名称、描述、`NUXT_PUBLIC_SITE_URL` 和可选 `NUXT_PUBLIC_GA_MEASUREMENT_ID=G-...`。生产环境通过 Worker vars 配置相同值。GA ID 为空不加载脚本。为避免重复 pageview，在 GA4 Enhanced Measurement 中关闭“基于浏览器历史事件的页面变化”自动追踪。
 
-`/sitemap.xml` 从首页、`app/data/tool-categories.ts` 中的分类和 `app/data/tools.ts` 中已开放收录的工具生成；`/robots.txt` 指向该 sitemap。工具详情页目前是空页面，默认标记 `noindex` 且不进入 sitemap。工具上线并填充内容后，移除对应页面的 `noindex`，并在工具数据中设置 `indexable: true`。生产环境必须把 `NUXT_PUBLIC_SITE_URL` 配置为正式 HTTPS 域名。
+`/sitemap.xml` 从首页、价格页、`app/data/tool-categories.ts` 中的分类和 `app/data/tools.ts` 中 `status: 'ready'` 且 `indexable: true` 的工具生成，覆盖所有五种语言；`/robots.txt` 指向该 sitemap。未上线工具保留 `noindex`，不进入 sitemap；工具上线并填充内容后，移除对应页面的 `noindex`，并在工具数据中设置 `indexable: true`。生产环境必须把 `NUXT_PUBLIC_SITE_URL` 配置为正式 HTTPS 域名。
+
+所有页面通过 `usePageSeo` 提供必填的本地化 title 和 description，并统一输出 robots、Open Graph 与 Twitter 分享标签，分享图复用站点图标。`useLocaleHead` 输出 canonical、HTML lang 和公共页面的五语言 hreflang；登录与账单回调保持原路径，canonical 和分享 URL 不包含查询参数。
+
+启动开发服务器后，运行 `pnpm check:seo http://localhost:3001 http://localhost:3000`，两个参数分别为请求地址和 `NUXT_PUBLIC_SITE_URL`。审计会检查每个页面在五种语言下实际返回的 HTML、分享图、旧路径的 301 重定向，以及 sitemap 与页面 canonical、robots、hreflang 的一致性和 robots.txt 中的 sitemap 地址；新增页面也必须加入审计列表。完整验证账户页时，使用已配置登录的本地环境，或仅在审计服务器上通过 `NUXT_PUBLIC_CLERK_CONFIGURED=true pnpm dev` 输出这些页面的服务端 meta；这个临时开关不提供登录能力。
 
 `/terms`、`/privacy`、`/refund-policy` 是明确的待发布占位页，没有复制原站法律条款，上线前填写自己的内容。UI 没有假称现有个人资料编辑页；账号管理使用 Clerk UserButton。
 

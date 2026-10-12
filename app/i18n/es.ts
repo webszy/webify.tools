@@ -749,6 +749,8 @@ export const messages = {
     },
   },
   auth: {
+    loginDescription: 'Inicia sesión o crea una cuenta de Webify.tools para acceder a tu espacio de trabajo y gestionar la facturación.',
+    dashboardDescription: 'Consulta tu espacio de trabajo, saldo de créditos e información de cuenta en Webify.tools.',
     welcome: 'Te damos la bienvenida de nuevo.',
     welcomeTitle: 'Te damos la bienvenida de nuevo',
     intro: 'Inicia sesión o crea una cuenta para empezar.',
@@ -762,6 +764,10 @@ export const messages = {
     loadingWorkspace: 'Cargando tu espacio de trabajo…',
   },
   billing: {
+    pricingDescription: 'Compara los paquetes de créditos de pago único de Webify.tools y elige los créditos que necesitas.',
+    billingDescription: 'Gestiona tu saldo de créditos en Webify.tools y consulta compras, historial de pagos y movimientos de créditos.',
+    paymentDescription: 'Consulta la confirmación del pago y el estado del pedido de tu compra de créditos en Webify.tools.',
+    checkoutDescription: 'Vuelve a la facturación de Webify.tools y consulta el estado del pago tras cerrar la página de pago.',
     pricingTitle: 'Precios',
     pricingHeading: 'Precios sencillos y flexibles.',
     pricingBody: 'Paquetes de créditos de pago único. Elige el que te convenga.',
@@ -809,6 +815,9 @@ export const messages = {
     manageBilling: 'Gestionar facturación',
   },
   legal: {
+    privacyDescription: 'Política de privacidad de Webify.tools. Esta política aún no se ha publicado.',
+    termsDescription: 'Términos del servicio de Webify.tools. Estos términos aún no se han publicado.',
+    refundDescription: 'Política de reembolsos de Webify.tools. Esta política aún no se ha publicado.',
     privacyTitle: 'Política de privacidad',
     privacyHeading: 'Política de privacidad',
     termsTitle: 'Términos del servicio',

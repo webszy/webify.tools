@@ -1,33 +1,59 @@
-import { localeAlternates, absoluteLocaleUrl } from '~/utils/locale-seo'
+import { supportedLocales } from '~/config/locales'
+import { localeAlternates, pageCanonicalUrl } from '~/utils/locale-seo'
 import { stripLocalePath } from '~/utils/locale'
 
 export function usePageSeo(options: {
   title: MaybeRefOrGetter<string>
-  description?: MaybeRefOrGetter<string>
+  description: MaybeRefOrGetter<string>
   robots?: MaybeRefOrGetter<string | undefined>
 }) {
+  const route = useRoute()
+  const config = useRuntimeConfig()
+  const { locale, currentLanguage } = useI18n()
+  const title = () => toValue(options.title)
+  const description = () => toValue(options.description)
+  const image = new URL('/pwa-512x512.png', config.public.siteUrl).href
+
   useSeoMeta({
-    title: () => toValue(options.title),
-    description: options.description ? () => toValue(options.description) : undefined,
-    robots: options.robots ? () => toValue(options.robots) : undefined,
+    title,
+    description,
+    robots: () => (options.robots ? toValue(options.robots) : undefined) ?? 'index, follow',
+    ogTitle: title,
+    ogDescription: description,
+    ogType: 'website',
+    ogSiteName: 'Webify.tools',
+    ogUrl: () => pageCanonicalUrl(config.public.siteUrl, locale.value, route.path, Boolean(route.meta.localeRoute)),
+    ogLocale: () => currentLanguage.value.ogLocale,
+    ogLocaleAlternate: () => route.meta.localeRoute
+      ? supportedLocales.filter(item => item.code !== locale.value).map(item => item.ogLocale)
+      : undefined,
+    ogImage: image,
+    ogImageType: 'image/png',
+    ogImageWidth: 512,
+    ogImageHeight: 512,
+    ogImageAlt: 'Webify.tools',
+    twitterCard: 'summary',
+    twitterTitle: title,
+    twitterDescription: description,
+    twitterImage: image,
+    twitterImageAlt: 'Webify.tools',
   })
   useHead({ titleTemplate: '%s' })
 }
 
-/** Self canonical and hreflang for locale-prefixed public routes only. */
+/** Self canonicals for all pages; hreflang for locale-prefixed public routes. */
 export function useLocaleHead() {
   const route = useRoute()
   const config = useRuntimeConfig()
   const { locale, htmlLang } = useI18n()
   useHead(() => {
-    if (!route.meta.localeRoute) return { htmlAttrs: { lang: htmlLang.value } }
     const path = stripLocalePath(route.path)
     const siteUrl = config.public.siteUrl
     return {
       htmlAttrs: { lang: htmlLang.value },
       link: [
-        { rel: 'canonical' as const, href: absoluteLocaleUrl(siteUrl, locale.value, path) },
-        ...localeAlternates(siteUrl, path).map(alternate => ({
+        { rel: 'canonical' as const, href: pageCanonicalUrl(siteUrl, locale.value, route.path, Boolean(route.meta.localeRoute)) },
+        ...(route.meta.localeRoute ? localeAlternates(siteUrl, path) : []).map(alternate => ({
           rel: 'alternate' as const,
           hreflang: alternate.hreflang,
           href: alternate.href,

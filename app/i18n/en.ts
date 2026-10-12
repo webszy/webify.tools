@@ -753,6 +753,8 @@ export const en = {
     },
   },
   auth: {
+    loginDescription: 'Sign in or create a Webify.tools account to access your workspace and manage billing.',
+    dashboardDescription: 'View your Webify.tools workspace, credit balance, and account information.',
     welcome: 'Welcome back.',
     welcomeTitle: 'Welcome back',
     intro: 'Sign in or create an account to get started.',
@@ -766,6 +768,10 @@ export const en = {
     loadingWorkspace: 'Loading your workspace…',
   },
   billing: {
+    pricingDescription: 'Compare one-time credit packs for Webify.tools and choose the credits that fit your needs.',
+    billingDescription: 'Manage your Webify.tools credit balance and view purchases, payment history, and credit activity.',
+    paymentDescription: 'Check payment confirmation and order status for your Webify.tools credit purchase.',
+    checkoutDescription: 'Return to Webify.tools billing and check your payment status after checkout closes.',
     pricingTitle: 'Pricing',
     pricingHeading: 'Simple, flexible pricing.',
     pricingBody: 'One-time credit packs. Choose what works for you.',
@@ -813,6 +819,9 @@ export const en = {
     manageBilling: 'Manage billing',
   },
   legal: {
+    privacyDescription: 'Webify.tools privacy policy. This policy has not been published yet.',
+    termsDescription: 'Webify.tools terms of service. These terms have not been published yet.',
+    refundDescription: 'Webify.tools refund policy. This policy has not been published yet.',
     privacyTitle: 'Privacy policy',
     privacyHeading: 'Privacy policy',
     termsTitle: 'Terms of service',

@@ -4,7 +4,7 @@ import { supportedLocales, isSupportedLocale } from '../config/locales'
 import { en } from '../i18n/en'
 import { tools } from '../data/tools'
 import { knownPublicPaths } from './public-paths'
-import { localeAlternates } from './locale-seo'
+import { localeAlternates, pageCanonicalUrl } from './locale-seo'
 import { buildLocalePath, stripLocalePath, switchLocalePath } from './locale'
 
 test('all supported languages retain path, query and hash when switching', () => {
@@ -60,5 +60,18 @@ test('every registered tool has english display copy', () => {
     assert.equal(typeof copy.name, 'string')
     assert.match(copy.seoTitle, /\| Webify\.tools$/)
     assert.equal(copy.seoDescription.length > 0, true)
+  }
+})
+
+test('canonical and sharing URLs normalize locale paths and omit tracking or return parameters', () => {
+  for (const { code, ogLocale } of supportedLocales) {
+    assert.match(ogLocale, /^[a-z]{2}_[A-Z]{2}$/)
+    assert.equal(
+      pageCanonicalUrl('https://webify.tools', code, `/${code}/image-tools/resize-image/?utm_source=test#settings`, true),
+      `https://webify.tools/${code}/image-tools/resize-image`,
+    )
+    assert.equal(pageCanonicalUrl('https://webify.tools', code, `/${code}?utm_source=test`, true), `https://webify.tools/${code}/`)
+    assert.equal(pageCanonicalUrl('https://webify.tools', code, '/login?returnTo=/dashboard#login', false), 'https://webify.tools/login')
+    assert.equal(pageCanonicalUrl('https://webify.tools', code, '/dashboard/billing/success/?orderId=private', false), 'https://webify.tools/dashboard/billing/success')
   }
 })

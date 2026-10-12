@@ -1,9 +1,9 @@
 export const supportedLocales = [
-  { code: 'en', name: 'English', htmlLang: 'en' },
-  { code: 'zh-cn', name: '简体中文', htmlLang: 'zh-CN' },
-  { code: 'zh-tw', name: '繁體中文', htmlLang: 'zh-TW' },
-  { code: 'ja', name: '日本語', htmlLang: 'ja' },
-  { code: 'es', name: 'Español', htmlLang: 'es' },
+  { code: 'en', name: 'English', htmlLang: 'en', ogLocale: 'en_US' },
+  { code: 'zh-cn', name: '简体中文', htmlLang: 'zh-CN', ogLocale: 'zh_CN' },
+  { code: 'zh-tw', name: '繁體中文', htmlLang: 'zh-TW', ogLocale: 'zh_TW' },
+  { code: 'ja', name: '日本語', htmlLang: 'ja', ogLocale: 'ja_JP' },
+  { code: 'es', name: 'Español', htmlLang: 'es', ogLocale: 'es_ES' },
 ] as const
 
 export type Locale = typeof supportedLocales[number]['code']

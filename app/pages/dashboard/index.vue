@@ -1,6 +1,4 @@
 <script setup lang="ts">
-definePageMeta({ layout: 'dashboard' })
-const { t } = useI18n()
-usePageSeo({ title: () => t('auth.dashboard'), robots: 'noindex, nofollow' })
+definePageMeta({ layout: 'dashboard', seo: { title: 'auth.dashboard', description: 'auth.dashboardDescription' } })
 </script>
 <template><DashboardOverview /></template>

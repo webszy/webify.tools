@@ -2,8 +2,9 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { tools } from '../data/tools'
 import { toolCategories } from '../data/tool-categories'
+import { supportedLocales } from '../config/locales'
 import { en } from './en'
-import { messageKeys } from './translate'
+import { lookup, messageKeys } from './translate'
 
 const catalogs = {
   'zh-cn': () => import('./zh-cn'),
@@ -46,4 +47,29 @@ test('category and tool ids resolve in every catalog', async () => {
     }
   }
   assert.equal(en.categories['document-tools'].name, 'Document Tools')
+})
+
+test('every language has nonempty SEO copy for home, categories, tools, legal and account pages', async () => {
+  const seoKeys = [
+    'home.seoTitle', 'home.seoDescription',
+    'nav.signIn', 'auth.loginDescription', 'auth.dashboard', 'auth.dashboardDescription',
+    'billing.pricingTitle', 'billing.pricingDescription', 'billing.billingTitle', 'billing.billingDescription',
+    'billing.paymentStatus', 'billing.paymentDescription', 'billing.checkoutCanceled', 'billing.checkoutDescription',
+    'legal.privacyTitle', 'legal.privacyDescription', 'legal.termsTitle', 'legal.termsDescription',
+    'legal.refundTitle', 'legal.refundDescription',
+    ...toolCategories.flatMap(({ slug }) => [`categories.${slug}.name`, `categories.${slug}.description`]),
+    ...tools.flatMap(({ id }) => [`tools.${id}.seoTitle`, `tools.${id}.seoDescription`]),
+  ]
+  for (const { code } of supportedLocales) {
+    const messages = code === 'en' ? en : (await catalogs[code]()).messages
+    for (const key of seoKeys) {
+      const value = lookup(messages, key)
+      assert.equal(typeof value, 'string', `${code} ${key}`)
+      assert.ok(typeof value === 'string' && value.trim().length > 0, `${code} ${key} is empty`)
+      assert.doesNotMatch(String(value), /\{\w+\}/, `${code} ${key} has an unresolved placeholder`)
+      if (code !== 'en' && /description$/i.test(key)) {
+        assert.notEqual(value, lookup(en, key), `${code} ${key} must be translated`)
+      }
+    }
+  }
 })

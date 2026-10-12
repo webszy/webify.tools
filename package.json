@@ -12,6 +12,7 @@
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
     "typecheck": "node --env-file-if-exists=.env node_modules/nuxt/bin/nuxt.mjs typecheck",
+    "check:seo": "node --experimental-transform-types --import ./scripts/alias-register.mjs scripts/check-seo.mjs",
     "test:video": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/video-frame-extractor/*.test.ts",
     "test:images": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/image-transform/*.test.ts && node --test scripts/image-transform-output.test.mjs",
     "test:components": "node --test scripts/file-image-components.test.mjs scripts/image-preview-components.test.mjs",

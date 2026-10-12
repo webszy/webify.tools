@@ -751,6 +751,8 @@ export const messages = {
     },
   },
   auth: {
+    loginDescription: '登入或建立 Webify.tools 帳號，存取工作區並管理帳單。',
+    dashboardDescription: '檢視 Webify.tools 工作區、點數餘額與帳號資訊。',
     welcome: '歡迎回來。',
     welcomeTitle: '歡迎回來',
     intro: '登入或建立帳號以開始使用。',
@@ -764,6 +766,10 @@ export const messages = {
     loadingWorkspace: '正在載入你的工作區…',
   },
   billing: {
+    pricingDescription: '比較 Webify.tools 的一次性點數包，依需求選擇適合你的點數數量。',
+    billingDescription: '管理 Webify.tools 點數餘額，檢視購買紀錄、付款歷史與點數異動。',
+    paymentDescription: '查看 Webify.tools 點數購買的付款確認進度與訂單狀態。',
+    checkoutDescription: '結帳關閉後返回 Webify.tools 帳單，查看付款狀態。',
     pricingTitle: '定價',
     pricingHeading: '簡單、彈性的價格。',
     pricingBody: '一次性點數包。選擇適合你的方案。',
@@ -811,6 +817,9 @@ export const messages = {
     manageBilling: '管理帳單',
   },
   legal: {
+    privacyDescription: 'Webify.tools 隱私權政策。此政策尚未發布。',
+    termsDescription: 'Webify.tools 服務條款。此條款尚未發布。',
+    refundDescription: 'Webify.tools 退款政策。此政策尚未發布。',
     privacyTitle: '隱私權政策',
     privacyHeading: '隱私權政策',
     termsTitle: '服務條款',

@@ -3,20 +3,23 @@ import { test } from 'node:test'
 import { toolCategories } from '../../app/data/tool-categories.ts'
 import { tools } from '../../app/data/tools.ts'
 import { supportedLocales } from '../../app/config/locales.ts'
+import { localeAlternates, pageCanonicalUrl } from '../../app/utils/locale-seo.ts'
+import { stripLocalePath } from '../../app/utils/locale.ts'
 import { getSitemapPaths, renderLocalizedSitemapXml, renderSitemapXml } from './sitemap.ts'
 
 test('sitemap includes categories and only completed tool pages', () => {
   const paths = getSitemapPaths(
     [{ slug: 'image-tools' }, { slug: 'popular-tools' }],
     [
-      { url: '/image-tools/compress-image' },
-      { url: '/image-tools/resize-image', indexable: true },
-      { url: '/image-tools/resize-image', indexable: true },
+      { url: '/image-tools/compress-image', status: 'ready' },
+      { url: '/image-tools/resize-image', status: 'ready', indexable: true },
+      { url: '/image-tools/resize-image', status: 'ready', indexable: true },
+      { url: '/document-tools/document-viewer', status: 'coming', indexable: true },
     ],
     ['en'],
   )
 
-  assert.deepEqual(paths, ['/en/', '/en/image-tools', '/en/popular-tools', '/en/image-tools/resize-image'])
+  assert.deepEqual(paths, ['/en/', '/en/pricing', '/en/image-tools', '/en/popular-tools', '/en/image-tools/resize-image'])
 })
 
 test('sitemap lists Document Tools and does not keep PDF Tools as canonical', () => {
@@ -28,12 +31,12 @@ test('sitemap lists Document Tools and does not keep PDF Tools as canonical', ()
       `/${locale}/document-tools`,
       `/${locale}/document-tools/merge-pdf`,
       `/${locale}/document-tools/split-pdf`,
-      `/${locale}/document-tools/document-viewer`,
       `/${locale}/image-tools/compress-image`,
     ]) {
       assert.ok(paths.includes(path), path)
     }
-    assert.equal(paths.includes(`/${locale}/image-tools/resize-image`), false)
+    assert.equal(paths.includes(`/${locale}/image-tools/resize-image`), true)
+    assert.equal(paths.includes(`/${locale}/document-tools/document-viewer`), false)
   }
   assert.equal(paths.includes('/'), false)
   assert.equal(paths.includes('/document-tools'), false)
@@ -47,6 +50,22 @@ test('sitemap lists Document Tools and does not keep PDF Tools as canonical', ()
   )
 })
 
+test('sitemap covers all live public pages in every language and excludes noindex pages and redirects', () => {
+  const paths = getSitemapPaths(toolCategories, tools, supportedLocales.map(locale => locale.code))
+  assert.equal(paths.length, 95)
+  assert.equal(new Set(paths).size, paths.length)
+  for (const { code } of supportedLocales) {
+    assert.ok(paths.includes(`/${code}/pricing`))
+    for (const tool of tools) {
+      assert.equal(paths.includes(`/${code}${tool.url}`), tool.status === 'ready', `${code} ${tool.url}`)
+    }
+    for (const path of ['/privacy', '/terms', '/refund-policy', '/video-tools/extract-video-frames', '/metadata-tools/remove-metadata']) {
+      assert.equal(paths.includes(`/${code}${path}`), false, `${code} ${path}`)
+    }
+  }
+  assert.equal(paths.some(path => /\/(login|dashboard)(\/|$)/.test(path)), false)
+})
+
 test('localized sitemap agrees with self canonicals and hreflang', () => {
   const paths = getSitemapPaths(toolCategories, tools, supportedLocales.map(locale => locale.code))
   const xml = renderLocalizedSitemapXml('https://webify.tools', paths, supportedLocales)
@@ -57,6 +76,21 @@ test('localized sitemap agrees with self canonicals and hreflang', () => {
   assert.equal(xml.includes('/pdf-tools'), false)
   assert.equal(xml.includes('https://webify.tools/document-tools<'), false)
   assert.equal((xml.match(/<loc>https:\/\/webify\.tools\/<\/loc>/g) ?? []).length, 0)
+
+  const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match => match[1]!)
+  assert.equal(entries.length, paths.length)
+  const locations = entries.map(entry => entry.match(/<loc>([^<]+)<\/loc>/)![1]!)
+  assert.deepEqual(new Set(locations), new Set(paths.map(path => new URL(path, 'https://webify.tools').href)))
+  for (const entry of entries) {
+    const location = entry.match(/<loc>([^<]+)<\/loc>/)![1]!
+    const pathname = new URL(location).pathname
+    const locale = supportedLocales.find(item => pathname.startsWith(`/${item.code}/`))!
+    assert.equal(location, pageCanonicalUrl('https://webify.tools', locale.code, pathname, true))
+    const links = [...entry.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g)]
+      .map(([, hreflang, href]) => ({ hreflang, href }))
+    assert.deepEqual(links, localeAlternates('https://webify.tools', stripLocalePath(pathname)))
+    assert.ok(links.some(link => link.hreflang === locale.htmlLang && link.href === location))
+  }
 })
 
 test('sitemap emits absolute escaped URLs using the configured origin', () => {
