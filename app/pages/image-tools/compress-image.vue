@@ -8,15 +8,18 @@ import type { CompressionImageMetadata, ImageCompressionResult } from '~/process
 import type { ProcessingProgress } from '~/processing/types'
 
 definePageMeta({ layout: 'default' })
-const { t, htmlLang } = useI18n()
+const { t, htmlLang, localePath } = useI18n()
 const tool = useLocalizedTool('compress-image')
 const category = useCategoryCopy('image-tools')
 usePageSeo({
   title: () => tool.value.seoTitle,
   description: () => tool.value.seoDescription,
 })
+useBreadcrumbStructuredData(() => [
+  { name: category.value.name, path: localePath('/image-tools') },
+  { name: tool.value.name, path: localePath('/image-tools/compress-image') },
+])
 const userMessage = useUserMessage()
-const { localePath } = useLocaleRoute()
 
 // Resource creation is restricted to client-side user actions, including Worker
 // and WASM initialization. Large binary data stays outside Vue's deep reactivity.
@@ -436,6 +439,7 @@ onBeforeUnmount(reset)
         <button v-if="result" type="button" :aria-label="downloadLabel" :title="downloadLabel" @click.stop="downloadImage"><UIcon name="i-lucide-download" aria-hidden="true" /></button>
       </template>
     </ImagePreviewer>
+    <ToolsFacts id="compress-image" />
   </div>
 </template>
 

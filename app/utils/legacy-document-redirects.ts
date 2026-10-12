@@ -1,4 +1,11 @@
-import { supportedLocales } from '../config/locales'
+import { defaultLocale, isSupportedLocale, supportedLocales } from '../config/locales'
+import { tools } from '../data/tools'
+import { stripLocalePath } from './locale'
+
+export const legacyToolRedirects = [
+  { path: '/video-tools/extract-video-frames', target: tools.find(tool => tool.id === 'video-frame-extractor')!.url },
+  { path: '/metadata-tools/remove-metadata', target: tools.find(tool => tool.id === 'remove-metadata')!.url },
+]
 
 const legacyPdfPath = new RegExp(`^(/?(?:${supportedLocales.map(locale => locale.code).join('|')})?/)?pdf-tools(?=/|$|[?#])`)
 
@@ -7,11 +14,27 @@ export function migrateLegacyDocumentPath(path: string): string {
   return path.replace(legacyPdfPath, (_match, prefix: string | undefined) => `${prefix ?? '/'}document-tools`)
 }
 
+/** Resolve saved tool aliases before adding a locale, avoiding a redirect chain. */
+export function migrateLegacyPublicPath(path: string): string {
+  const migrated = migrateLegacyDocumentPath(path)
+  const [, pathname = '/', suffix = ''] = migrated.match(/^([^?#]*)(.*)$/) || []
+  const publicPath = stripLocalePath(pathname).replace(/\/+$/, '') || '/'
+  const redirect = legacyToolRedirects.find(item => item.path === publicPath)
+  if (!redirect) return migrated
+  const locale = pathname.split('/')[1]
+  return `${isSupportedLocale(locale) ? `/${locale}` : ''}${redirect.target}${suffix}`
+}
+
 /** Permanent route rules that move the old PDF Tools URLs onto Document Tools. */
 export function legacyDocumentRedirectRules(): Record<string, { redirect: { to: string, statusCode: 301 } }> {
   const prefixes = ['', ...supportedLocales.map(locale => `/${locale.code}`)]
+  const documentTools = tools.filter(tool => tool.category === 'document-tools')
   return Object.fromEntries(prefixes.flatMap(prefix => [
-    [`${prefix}/pdf-tools`, { redirect: { to: `${prefix}/document-tools`, statusCode: 301 as const } }],
-    [`${prefix}/pdf-tools/**`, { redirect: { to: `${prefix}/document-tools/**`, statusCode: 301 as const } }],
+    [`${prefix}/pdf-tools`, { redirect: { to: `${prefix || `/${defaultLocale}`}/document-tools`, statusCode: 301 as const } }],
+    [`${prefix}/pdf-tools/**`, { redirect: { to: `${prefix || `/${defaultLocale}`}/document-tools/**`, statusCode: 301 as const } }],
+    ...documentTools.map(tool => [
+      `${prefix}${tool.url.replace(/^\/document-tools\//, '/pdf-tools/')}/`,
+      { redirect: { to: `${prefix || `/${defaultLocale}`}${tool.url}`, statusCode: 301 as const } },
+    ]),
   ]))
 }

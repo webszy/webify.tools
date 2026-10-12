@@ -5,6 +5,7 @@ import { tools } from '../../app/data/tools.ts'
 import { supportedLocales } from '../../app/config/locales.ts'
 import { localeAlternates, pageCanonicalUrl } from '../../app/utils/locale-seo.ts'
 import { stripLocalePath } from '../../app/utils/locale.ts'
+import { isIndexablePublicPath } from '../../app/utils/public-paths.ts'
 import { getSitemapPaths, renderLocalizedSitemapXml, renderSitemapXml } from './sitemap.ts'
 
 test('sitemap includes categories and only completed tool pages', () => {
@@ -13,13 +14,31 @@ test('sitemap includes categories and only completed tool pages', () => {
     [
       { url: '/image-tools/compress-image', status: 'ready' },
       { url: '/image-tools/resize-image', status: 'ready', indexable: true },
+      { url: '/image-tools/private-preview', status: 'ready', indexable: false },
       { url: '/image-tools/resize-image', status: 'ready', indexable: true },
       { url: '/document-tools/document-viewer', status: 'coming', indexable: true },
     ],
     ['en'],
   )
 
-  assert.deepEqual(paths, ['/en/', '/en/privacy', '/en/terms', '/en/about', '/en/image-tools', '/en/popular-tools', '/en/image-tools/resize-image'])
+  assert.deepEqual(paths, ['/en/', '/en/privacy', '/en/terms', '/en/about', '/en/faq', '/en/image-tools', '/en/popular-tools', '/en/image-tools/resize-image'])
+})
+
+test('page language alternates and sitemap use the same indexability eligibility', () => {
+  const paths = getSitemapPaths(toolCategories, tools, supportedLocales.map(locale => locale.code))
+  for (const { code } of supportedLocales) {
+    for (const path of paths.filter(path => path.startsWith(`/${code}/`))) {
+      assert.equal(isIndexablePublicPath(`${path}?utm_source=test#section`), true, path)
+    }
+    for (const tool of tools) {
+      const path = `/${code}${tool.url}`
+      assert.equal(isIndexablePublicPath(path), paths.includes(path), path)
+      assert.equal(isIndexablePublicPath(`${path}/`), paths.includes(path), path)
+    }
+    for (const path of ['/refund-policy', '/pdf-tools', '/video-tools/extract-video-frames', '/metadata-tools/remove-metadata', '/not-a-page']) {
+      assert.equal(isIndexablePublicPath(`/${code}${path}`), false, path)
+    }
+  }
 })
 
 test('sitemap lists Document Tools and does not keep PDF Tools as canonical', () => {
@@ -52,14 +71,14 @@ test('sitemap lists Document Tools and does not keep PDF Tools as canonical', ()
 
 test('sitemap covers all live public pages in every language and excludes noindex pages and redirects', () => {
   const paths = getSitemapPaths(toolCategories, tools, supportedLocales.map(locale => locale.code))
-  assert.equal(paths.length, 105)
+  assert.equal(paths.length, 110)
   assert.equal(new Set(paths).size, paths.length)
   for (const { code } of supportedLocales) {
     assert.equal(paths.includes(`/${code}/pricing`), false)
     for (const tool of tools) {
       assert.equal(paths.includes(`/${code}${tool.url}`), tool.status === 'ready', `${code} ${tool.url}`)
     }
-    for (const path of ['/privacy', '/terms', '/about']) {
+    for (const path of ['/privacy', '/terms', '/about', '/faq']) {
       assert.equal(paths.includes(`/${code}${path}`), true, `${code} ${path}`)
     }
     for (const path of ['/refund-policy', '/video-tools/extract-video-frames', '/metadata-tools/remove-metadata']) {

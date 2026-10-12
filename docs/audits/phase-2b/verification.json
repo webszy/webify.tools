@@ -1,0 +1,97 @@
+{
+  "auditDate": "2026-10-12",
+  "liveSite": "https://webify.tools",
+  "productionDeploymentPerformed": false,
+  "liveObservations": {
+    "homeStatus": 200,
+    "homeJsonLdCount": 0,
+    "robots": "User-agent: *\nAllow: /\n\nSitemap: https://webify.tools/sitemap.xml\n",
+    "simulatedOaiSearchBotToolStatus": 200,
+    "llmsTxtStatus": 404,
+    "publicRuntime": {
+      "siteUrl": "https://webify.tools",
+      "clerkConfigured": false,
+      "creemPaymentEnabled": false,
+      "gaMeasurementId": ""
+    },
+    "browserObservedCloudflareScript": "https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920",
+    "networkErrorLoggingHeadersPresent": true,
+    "anonymousGitHubOriginApiStatus": 404
+  },
+  "validation": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "build": "passed",
+    "tests": {
+      "geo": 4,
+      "unit": 179,
+      "video": 11,
+      "images": 15,
+      "components": 21,
+      "metadata": 16,
+      "redactor": 20,
+      "pdf": 26
+    },
+    "renderedGeoCases": 140,
+    "renderedReadyToolFactBlocks": 55,
+    "technicalSeo": {
+      "pageLanguageCases": 145,
+      "redirects": 238,
+      "sitemapUrls": 110,
+      "notFoundResponses": 14
+    }
+  },
+  "browserFlows": {
+    "png": {
+      "inputBytes": 229111,
+      "outputBytes": 214404,
+      "outputDimensions": [
+        512,
+        512
+      ],
+      "downloadVerified": true
+    },
+    "mergePdf": {
+      "inputs": 2,
+      "inputPages": [
+        2,
+        1
+      ],
+      "outputPages": 3,
+      "downloadVerified": true
+    },
+    "video": {
+      "input": "synthetic 2-second WebM",
+      "dimensions": [
+        320,
+        240
+      ],
+      "outputFrames": 10,
+      "firstDownloadFilename": "frame-001-00m00s000.jpg",
+      "downloadBytesInspected": false
+    },
+    "pages": [
+      "home",
+      "about",
+      "privacy",
+      "terms",
+      "compress-image",
+      "merge-pdf",
+      "video-frame-extractor",
+      "zh-cn/convert-image"
+    ],
+    "mobileLayout": {
+      "observedClientWidth": 375,
+      "observedScrollWidth": 375
+    },
+    "clientNavigationSchemas": "tool -> About -> Privacy -> Terms -> home contained only the corresponding entity and visible breadcrumbs"
+  },
+  "notVerified": [
+    "real OAI-SearchBot traffic",
+    "Cloudflare dashboard bot/WAF/analytics settings",
+    "all browser request bodies and third-party payloads",
+    "offline network/cache behavior",
+    "legal and operational retention facts",
+    "whole-site open-source licensing"
+  ]
+}

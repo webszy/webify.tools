@@ -1,18 +1,17 @@
 import { defaultLocale, isSupportedLocale, type Locale } from '~/config/locales'
-import { migrateLegacyDocumentPath } from '~/utils/legacy-document-redirects'
+import { migrateLegacyPublicPath } from '~/utils/legacy-document-redirects'
 import { localeCookieName, localeCookieOptions } from '~/utils/locale-cookie'
-import { buildLocalePath } from '~/utils/locale'
+import { buildLocalePath, normalizePublicPath } from '~/utils/locale'
 
 export default defineNuxtRouteMiddleware(async (to) => {
-  const migrated = migrateLegacyDocumentPath(to.fullPath)
-  if (migrated !== to.fullPath) {
-    return navigateTo(migrated, { redirectCode: 301, replace: true })
-  }
-  if (to.meta.legacyLocaleRedirect) {
-    return navigateTo(buildLocalePath(defaultLocale, to.fullPath), { redirectCode: 301, replace: true })
-  }
   if (to.meta.localeRoute && !isSupportedLocale(to.params.locale)) {
     throw createError({ statusCode: 404, statusMessage: 'Page not found' })
+  }
+  const migrated = migrateLegacyPublicPath(to.fullPath)
+  const localized = to.meta.legacyLocaleRedirect ? buildLocalePath(defaultLocale, migrated) : migrated
+  const canonicalPath = to.meta.localeRoute || to.meta.legacyLocaleRedirect ? normalizePublicPath(localized) : localized
+  if (canonicalPath !== to.fullPath) {
+    return navigateTo(canonicalPath, { redirectCode: 301, replace: true })
   }
 
   const localeCookie = useCookie<string | null>(localeCookieName, localeCookieOptions)

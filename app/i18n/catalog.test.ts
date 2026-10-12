@@ -54,6 +54,7 @@ test('every language has nonempty SEO copy for home, categories, tools and legal
     'home.seoTitle', 'home.seoDescription',
     'legal.privacyTitle', 'legal.privacyDescription', 'legal.termsTitle', 'legal.termsDescription',
     'about.seoTitle', 'about.seoDescription',
+    'faq.seoTitle', 'faq.seoDescription',
     'legal.refundTitle', 'legal.refundDescription',
     ...toolCategories.flatMap(({ slug }) => [`categories.${slug}.name`, `categories.${slug}.description`]),
     ...tools.flatMap(({ id }) => [`tools.${id}.seoTitle`, `tools.${id}.seoDescription`]),

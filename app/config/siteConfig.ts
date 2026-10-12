@@ -23,6 +23,7 @@ export type PublishedProject = {
  * Other locales translate that English line. Order is the display order.
  */
 export const siteConfig = {
+  name: 'Webify',
   contact: {
     email: 'cycceme@gmail.com',
   },

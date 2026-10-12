@@ -5,7 +5,7 @@ import { en } from '../i18n/en'
 import { tools } from '../data/tools'
 import { knownPublicPaths } from './public-paths'
 import { localeAlternates, pageCanonicalUrl } from './locale-seo'
-import { buildLocalePath, stripLocalePath, switchLocalePath } from './locale'
+import { buildLocalePath, normalizePublicPath, stripLocalePath, switchLocalePath } from './locale'
 
 test('all supported languages retain path, query and hash when switching', () => {
   for (const { code } of supportedLocales) {
@@ -32,6 +32,9 @@ test('language switching keeps a known tool and falls back to its category', () 
   )
   assert.equal(switchLocalePath('/ja/privacy', 'zh-cn', knownPublicPaths), '/zh-cn/privacy')
   assert.equal(switchLocalePath('/ja/about#suggest', 'es', knownPublicPaths), '/es/about#suggest')
+  for (const { code } of supportedLocales) {
+    assert.equal(switchLocalePath('/en/faq?from=nav#feedback', code, knownPublicPaths), `/${code}/faq?from=nav#feedback`)
+  }
   assert.equal(switchLocalePath('/es/terms?from=footer#contact', 'en', knownPublicPaths), '/en/terms?from=footer#contact')
   assert.equal(
     switchLocalePath('/ja/privacy-tools/screenshot-redactor', 'es', knownPublicPaths),
@@ -75,4 +78,16 @@ test('canonical and sharing URLs normalize locale paths and omit tracking or ret
     assert.equal(pageCanonicalUrl('https://webify.tools', code, `/${code}?utm_source=test`, true), `https://webify.tools/${code}/`)
     assert.equal(pageCanonicalUrl('https://webify.tools', code, '/privacy?utm_source=test#section', false), 'https://webify.tools/privacy')
   }
+})
+
+test('public path redirects follow the canonical slash policy and retain query/hash', () => {
+  for (const { code } of supportedLocales) {
+    assert.equal(normalizePublicPath(`/${code}?utm_source=test#hero`), `/${code}/?utm_source=test#hero`)
+    assert.equal(normalizePublicPath(`/${code}/`), `/${code}/`)
+    assert.equal(normalizePublicPath(`/${code}/image-tools/compress-image/?mode=batch#settings`), `/${code}/image-tools/compress-image?mode=batch#settings`)
+    assert.equal(normalizePublicPath(`/${code}/privacy/`), `/${code}/privacy`)
+    assert.equal(normalizePublicPath(`/${code}/image-tools`), `/${code}/image-tools`)
+  }
+  assert.equal(normalizePublicPath('/?utm_source=test'), '/?utm_source=test')
+  assert.equal(normalizePublicPath('/image-tools/'), '/image-tools')
 })

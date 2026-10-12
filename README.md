@@ -59,7 +59,11 @@ pnpm exec wrangler d1 execute DB --local --file /absolute/path/to/your-products.
 
 ## GA4 和站点信息
 
-`.env` 配置站点名称、描述、`NUXT_PUBLIC_SITE_URL` 和可选 `NUXT_PUBLIC_GA_MEASUREMENT_ID=G-...`。生产环境通过 Worker vars 配置相同值。GA ID 为空不加载脚本。为避免重复 pageview，在 GA4 Enhanced Measurement 中关闭“基于浏览器历史事件的页面变化”自动追踪。
+GA4 已配置为 `G-01SV8MRTCG`，Nuxt 默认值、Worker vars 和本地环境示例使用相同 ID。可以通过 `NUXT_PUBLIC_GA_MEASUREMENT_ID` 覆盖；设为空字符串即可关闭并停止加载 Google 脚本。该 ID 是公开配置，不是密钥。`.env` 同时可配置站点名称、描述和 `NUXT_PUBLIC_SITE_URL`，生产环境通过 Worker vars 配置相同值。
+
+插件在首次页面就绪和 Nuxt 页面切换完成后发送一次 `page_view`，相同路径的查询参数或 hash 变化不重复计数。页面地址和引荐地址都去掉查询参数及 hash，标题取自已更新的页面；文件名、文件内容和元数据不参与上报。Google Signals 和广告个性化已关闭，GA4 仍可设置分析 Cookie。
+
+为避免与手动上报重复，在 GA4「管理 → 数据流 → Web 数据流 → 增强型衡量 → 页面浏览 → 显示高级设置」中关闭“基于浏览器历史事件的页面变化”。上线后可通过 GA4 实时报告检查访问，或启用调试模式后通过 DebugView 验证首次访问及客户端页面切换。
 
 `/sitemap.xml` 从首页、`app/data/tool-categories.ts` 中的分类和 `app/data/tools.ts` 中 `status: 'ready'` 且 `indexable: true` 的工具生成，覆盖所有五种语言；`/robots.txt` 指向该 sitemap。未上线工具保留 `noindex`，不进入 sitemap；工具上线并填充内容后，移除对应页面的 `noindex`，并在工具数据中设置 `indexable: true`。生产环境必须把 `NUXT_PUBLIC_SITE_URL` 配置为正式 HTTPS 域名。
 

@@ -2,12 +2,17 @@
 const { localePath } = useLocaleRoute()
 const { t } = useI18n()
 
-defineProps<{
+const props = defineProps<{
   title: string
   description: string
   categoryName: string
   categoryPath: string
 }>()
+const route = useRoute()
+useBreadcrumbStructuredData(() => [
+  { name: props.categoryName, path: localePath(props.categoryPath) },
+  { name: props.title, path: route.path },
+])
 </script>
 
 <template>

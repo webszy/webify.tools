@@ -12,6 +12,11 @@ usePageSeo({
   title: () => tool.value.seoTitle,
   description: () => tool.value.seoDescription,
 })
+useBreadcrumbStructuredData(() => [
+  { name: t('common.home'), path: localePath('/') },
+  { name: category.value.name, path: localePath('/metadata-tools') },
+  { name: tool.value.name, path: localePath('/metadata-tools/exif-viewer') },
+])
 const userMessage = useUserMessage()
 
 const file = shallowRef<File | null>(null)
@@ -220,6 +225,7 @@ onBeforeUnmount(reset)
     </div>
 
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems" />
+    <ToolsFacts id="exif-viewer" />
   </div>
 </template>
 

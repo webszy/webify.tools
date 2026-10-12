@@ -205,6 +205,8 @@ onBeforeUnmount(reset)
         <p v-if="error" class="tool-page-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ userMessage(error) }}</p>
       </template>
     </TransformToolLayout>
+
+    <ToolsFacts id="remove-metadata" />
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems" />
     <ImagePreviewer v-model:open="outputPreviewOpen" :items="localizedOutputItems">
       <template #actions>

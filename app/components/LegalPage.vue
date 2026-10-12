@@ -3,7 +3,7 @@ import { legalIdentity, publishedLegalEmail, publishedLegalValue } from '~/confi
 import { legalBlocks, parseLegalText, type LegalBlock, type LegalSegment } from '~/utils/legal-text'
 import type { LegalSection } from '~/composables/useLegalDocument'
 
-defineProps<{
+const props = defineProps<{
   title: string
   updated: string
   lead: string
@@ -11,6 +11,11 @@ defineProps<{
 }>()
 
 const { t, localePath, unprefixedPath } = useI18n()
+const route = useRoute()
+useBreadcrumbStructuredData(() => [
+  { name: t('common.home'), path: localePath('/') },
+  { name: props.title, path: route.path },
+])
 const operatorName = computed(() => publishedLegalValue(legalIdentity.operatorName))
 const contactEmail = computed(() => publishedLegalEmail(legalIdentity.contactEmail))
 const address = computed(() => publishedLegalValue(legalIdentity.address))

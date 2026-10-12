@@ -1,12 +1,14 @@
 import { supportedLocales } from '~/config/locales'
 import { localeAlternates, pageCanonicalUrl } from '~/utils/locale-seo'
 import { stripLocalePath } from '~/utils/locale'
+import { isIndexablePublicPath } from '~/utils/public-paths'
 
 export function usePageSeo(options: {
   title: MaybeRefOrGetter<string>
   description: MaybeRefOrGetter<string>
   robots?: MaybeRefOrGetter<string | undefined>
 }) {
+  usePageStructuredData()
   const route = useRoute()
   const config = useRuntimeConfig()
   const { locale, currentLanguage } = useI18n()
@@ -24,7 +26,7 @@ export function usePageSeo(options: {
     ogSiteName: 'Webify.tools',
     ogUrl: () => pageCanonicalUrl(config.public.siteUrl, locale.value, route.path, Boolean(route.meta.localeRoute)),
     ogLocale: () => currentLanguage.value.ogLocale,
-    ogLocaleAlternate: () => route.meta.localeRoute
+    ogLocaleAlternate: () => route.meta.localeRoute && isIndexablePublicPath(route.path)
       ? supportedLocales.filter(item => item.code !== locale.value).map(item => item.ogLocale)
       : undefined,
     ogImage: image,
@@ -41,7 +43,7 @@ export function usePageSeo(options: {
   useHead({ titleTemplate: '%s' })
 }
 
-/** Self canonicals for all pages; hreflang for locale-prefixed public routes. */
+/** Self canonicals for all pages; hreflang only for indexable public routes. */
 export function useLocaleHead() {
   const route = useRoute()
   const config = useRuntimeConfig()
@@ -53,7 +55,7 @@ export function useLocaleHead() {
       htmlAttrs: { lang: htmlLang.value },
       link: [
         { rel: 'canonical' as const, href: pageCanonicalUrl(siteUrl, locale.value, route.path, Boolean(route.meta.localeRoute)) },
-        ...(route.meta.localeRoute ? localeAlternates(siteUrl, path) : []).map(alternate => ({
+        ...(route.meta.localeRoute && isIndexablePublicPath(path) ? localeAlternates(siteUrl, path) : []).map(alternate => ({
           rel: 'alternate' as const,
           hreflang: alternate.hreflang,
           href: alternate.href,

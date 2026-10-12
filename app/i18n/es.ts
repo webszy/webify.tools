@@ -28,6 +28,8 @@ export const messages = {
     loading: 'Cargando…',
     popularity: 'Popularidad: {value}',
     toolCount: { one: '{count} herramienta', other: '{count} herramientas' },
+    availableToolCount: { one: '{count} herramienta disponible', other: '{count} herramientas disponibles' },
+    comingToolCount: { one: '{count} próximamente', other: '{count} próximamente' },
     fileCount: { one: '{count} archivo', other: '{count} archivos' },
     pageCount: { one: '{count} página', other: '{count} páginas' },
     pdfCount: { one: '{count} PDF', other: '{count} PDFs' },
@@ -52,6 +54,7 @@ export const messages = {
     privacy: 'Privacidad',
     privacyPolicy: 'Política de privacidad',
     about: 'Acerca de',
+    faq: 'Preguntas frecuentes',
     aboutUs: 'Acerca de nosotros',
     homeAria: 'Inicio de Webify.tools',
     mainNav: 'Navegación principal',
@@ -62,45 +65,28 @@ export const messages = {
   home: {
     seoTitle: 'Webify.tools — Herramientas para el navegador',
     seoDescription: 'Herramientas rápidas y sencillas para imágenes, vídeos, privacidad y tareas web de cada día. Procesado en local en tu navegador.',
-    localBadge: 'Procesado en local · Los archivos no salen de tu dispositivo',
-    titleBefore: 'Herramientas útiles. Solo ',
-    titleBrand: 'Webify.',
-    subtitle: 'Herramientas rápidas y sencillas para imágenes, vídeos, privacidad y tareas web de cada día.',
+    localBadge: 'Procesado local de archivos · Sin subir archivos',
+    titleBefore: 'Herramientas para imágenes, vídeos y PDF. ',
+    titleAccent: 'En tu navegador.',
+    subtitle: 'Comprime imágenes, convierte formatos, extrae fotogramas de vídeo, oculta datos en capturas y une o divide PDF — todo en tu navegador.',
     filterTools: 'Filtrar herramientas',
     all: 'Todas',
     emptyTitle: 'No se encontraron herramientas coincidentes',
     emptyBody: 'Prueba buscar imagen, vídeo o fotogramas.',
-    popularDescription: 'Las herramientas más usadas para ediciones rápidas.',
-    privateKicker: 'Privado y sin conexión',
-    privateTitle: 'Funciona por completo en el navegador',
-    privateBody: 'Procesado de imágenes de alta calidad que sigue funcionando sin conexión.',
-    privateMeta: 'Sin subida a los servidores de Webify · Procesado rápido',
-    documentDescription: 'Visualiza, combina, divide y trabaja con documentos directamente en tu navegador.',
+    featuredDescription: 'Una selección de herramientas útiles para tareas cotidianas con archivos.',
+    comingSoonDescription: 'Estas herramientas están en desarrollo y todavía no pueden procesar archivos.',
+    documentDescription: 'Une y divide PDF directamente en tu navegador.',
     metadataDescription: 'Inspecciona los metadatos de la imagen directamente en tu navegador.',
     privacyKicker: 'La privacidad, primero',
     privacyTitle: 'Tus archivos siguen siendo tuyos.',
-    privacyBody: 'Los archivos se procesan en local en tu navegador y no se suben a los servidores de Webify.',
-    privateByDesign: 'Privado por diseño',
-    privateByDesignBody: 'Tus fotos y vídeos se procesan en esta pestaña del navegador y no se suben a los servidores de Webify.',
+    privacyBody: 'Las herramientas actuales de archivos funcionan en tu dispositivo. El sitio sigue usando la red para cargar páginas y recursos.',
     noAccount: 'Sin cuenta',
-    noAccountBody: 'Abre cualquier herramienta y empieza de inmediato. Sin formularios de acceso, contraseñas ni recogida de correo electrónico.',
-    instant: 'Instantáneo y rápido',
-    instantBody: 'Sin cola de subida. Las herramientas van a la velocidad de tu equipo.',
-    clientSide: 'Solo en el cliente',
-    noTracking: 'Sin seguimiento de Webify',
-    openSource: 'Código abierto',
+    noAccountBody: 'Usa las herramientas disponibles sin iniciar sesión ni crear una cuenta.',
     learnPrivacy: 'Más sobre nuestra privacidad',
-    architectureKicker: 'La arquitectura, primero',
-    architectureBody: 'La conversión, la redacción y la compresión se ejecutan en tu navegador con estándares web modernos.',
     localProcessing: 'Procesado en local',
-    localProcessingBody: 'Los archivos se procesan en tu navegador con WebAssembly, WebCodecs y OffscreenCanvas. No se suben a los servidores de Webify.',
-    noAccountArchitecture: 'Abre cualquier herramienta y empieza de inmediato. Sin muro de inicio de sesión, contraseña ni recogida de correo electrónico.',
-    fastByDesign: 'Rápido por diseño',
-    fastByDesignBody: 'Sin cola de subida ni espera de red. El trabajo se ejecuta en tu dispositivo.',
-    openSourceCore: 'Núcleo de código abierto',
-    wasm: 'WebAssembly (Wasm)',
-    runsInBrowser: 'Se ejecuta en tu navegador',
-    readArchitecture: 'Leer la arquitectura de privacidad',
+    localProcessingBody: 'Las imágenes, los vídeos y los PDF seleccionados se procesan en esta pestaña sin subir su contenido.',
+    fastByDesign: 'Sin Espera de Subida',
+    fastByDesignBody: 'El procesado se realiza en tu dispositivo. La velocidad depende del navegador y del tamaño del archivo.',
     upcomingTitle: 'Explora más utilidades',
     upcomingBody: 'Herramientas próximas y experimentales en el cliente, pensadas para la productividad de cada día.',
     comingNext: 'Lo próximo',
@@ -122,6 +108,91 @@ export const messages = {
       favicon: 'Generador de favicon',
       css: 'Minificador de CSS',
       uuid: 'Generador de UUID',
+    },
+  },
+  faq: {
+    seoTitle: 'Preguntas frecuentes | Webify.tools',
+    seoDescription: 'Respuestas a preguntas habituales sobre Webify.tools, el procesamiento local de archivos, la privacidad, los navegadores y la compatibilidad de archivos.',
+    title: 'Preguntas frecuentes',
+    breadcrumb: 'Preguntas frecuentes',
+    lead: 'Respuestas breves sobre Webify, el procesamiento local de archivos, la privacidad, los navegadores y el funcionamiento de las herramientas.',
+    links: {
+      privacy: 'Más información en la Política de privacidad',
+      exifViewer: 'Visor EXIF',
+      removeMetadata: 'Eliminar metadatos',
+      screenshotRedactor: 'Abrir el censor de capturas',
+      email: 'Escríbeme por correo',
+    },
+    general: {
+      title: 'General',
+      whatIsWebify: {
+        question: '¿Qué es Webify.tools?',
+        answer: 'Webify.tools es una colección de herramientas de navegador para trabajar con imágenes, vídeos, documentos, privacidad, metadatos y otras tareas cotidianas de la web. El objetivo es que cada herramienta sea rápida, sencilla y específica, con procesamiento en el navegador cuando sea viable.',
+      },
+      account: {
+        question: '¿Necesito una cuenta para usar Webify?',
+        answer: 'Las herramientas públicas actuales se pueden usar sin iniciar sesión ni crear una cuenta. Abre una herramienta y empieza a trabajar con tus archivos.',
+      },
+    },
+    filesPrivacy: {
+      title: 'Archivos y privacidad',
+      uploads: {
+        question: '¿Se suben mis archivos?',
+        answer: 'Las herramientas locales actuales procesan los archivos seleccionados directamente en tu navegador, sin subir su contenido a los servidores de Webify. Cargar páginas y recursos sigue generando solicitudes de red normales, por lo que el procesamiento local no significa que el sitio no reciba ningún dato.',
+      },
+      storage: {
+        question: '¿Webify guarda mis archivos?',
+        answer: `Las herramientas locales actuales no guardan intencionadamente los archivos de entrada ni los resultados en los servidores de Webify. Los resultados que solo están en memoria se descartan al salir de la herramienta; las descargas permanecen donde las guardes.
+
+El navegador recuerda tu idioma y las rutas de las herramientas recientes. Los registros de infraestructura y los servicios de cuentas o analítica que se activen son independientes del contenido de los archivos.`,
+      },
+      metadata: {
+        question: '¿Qué ocurre con los metadatos de los archivos?',
+        answer: `El comportamiento depende de la herramienta. El visor EXIF lee los metadatos localmente; Eliminar metadatos elimina los metadatos no esenciales y puede conservar un perfil de color o la orientación de visualización.
+
+La conversión de imágenes, el cambio de tamaño, HEIC a JPG, la compresión JPEG/WebP y el censor de capturas vuelven a codificar los píxeles sin copiar los EXIF, GPS, XMP o IPTC originales. La optimización PNG sin pérdidas puede conservar metadatos, y la unión o división de PDF no son herramientas para eliminarlos.
+
+Conserva el archivo original si los metadatos son importantes para ti.`,
+      },
+    },
+    compatibility: {
+      title: 'Compatibilidad',
+      browsers: {
+        question: '¿Qué navegadores son compatibles?',
+        answer: 'Webify está diseñado para navegadores modernos. Algunas herramientas dependen de Web Workers, Canvas u OffscreenCanvas, WebAssembly y API de archivos modernas. La compatibilidad varía según el navegador y la versión, y ciertas herramientas o formatos pueden no estar disponibles.',
+      },
+      largeFiles: {
+        question: '¿Por qué puede fallar el procesamiento de un archivo grande?',
+        answer: 'El procesamiento local utiliza tu propio dispositivo y navegador. Las imágenes, vídeos, PDF o documentos muy grandes pueden superar la memoria disponible, las dimensiones de Canvas u otros límites del navegador. Prueba con un archivo más pequeño o un dispositivo con más memoria.',
+      },
+      mobile: {
+        question: '¿Webify funciona en el móvil?',
+        answer: 'Webify tiene diseños adaptables para navegadores móviles modernos. La compatibilidad de herramientas y formatos sigue dependiendo del navegador y del dispositivo; los archivos grandes o que requieren mucho cálculo pueden funcionar mejor en un ordenador.',
+      },
+      offline: {
+        question: '¿Webify funciona sin conexión?',
+        answer: 'Actualmente no se admite un uso completo sin conexión. Algunos procesos locales pueden continuar en una herramienta ya cargada, pero abrir el sitio o cargar scripts, códecs y otros recursos no almacenados en caché puede requerir conexión a internet.',
+      },
+    },
+    toolBehavior: {
+      title: 'Funcionamiento de las herramientas',
+      redactor: {
+        question: '¿El censor de capturas es seguro para información sensible?',
+        answer: `Para información sensible, usa el modo Sólido: sustituye el área seleccionada por un color opaco. Desenfoque y Pixelizar ocultan detalles visualmente y pueden dejar información legible, por lo que no deben considerarse una protección igual de fuerte.
+
+Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensibles y revisa el archivo exportado antes de compartirlo; Webify no garantiza que cada censura sea completa o suficiente para tu finalidad.`,
+      },
+      formats: {
+        question: '¿Por qué algunos formatos de archivo no son compatibles?',
+        answer: 'Webify prioriza formatos que se pueden procesar de forma fiable y local en un navegador. Algunos formatos necesitan funciones del navegador no disponibles, códecs complejos, compatibilidad con formatos propietarios o antiguos, o procesamiento en un servidor. Consulta los formatos de entrada y salida que acepta cada herramienta.',
+      },
+    },
+    feedback: {
+      title: 'Sugerencias',
+      requestTool: {
+        question: '¿Cómo puedo solicitar una nueva herramienta?',
+        answer: 'Envíame un correo y dime qué te gustaría que Webify creara a continuación. Describe la tarea, los formatos de archivo y qué haría que la herramienta te resultara útil.',
+      },
     },
   },
   about: {
@@ -167,28 +238,28 @@ export const messages = {
   },
   categories: {
     'popular-tools': {
-      name: 'Herramientas populares',
-      description: 'Acceso rápido a las herramientas más usadas en Webify. Rápidas, sencillas y listas para usar en tu navegador.',
-      short: 'Populares',
+      name: 'Herramientas destacadas',
+      description: 'Una selección de herramientas de navegador elegidas por Webify para las tareas cotidianas con archivos.',
+      short: 'Destacadas',
       hint: 'Ediciones rápidas',
     },
     'image-tools': {
       name: 'Herramientas de imagen',
-      description: 'Cambia el tamaño, comprime, recorta, convierte y procesa imágenes directamente en tu navegador.',
+      description: 'Comprime, redimensiona y convierte imágenes directamente en tu navegador.',
       short: 'Imagen',
-      hint: 'Procesa PNG, JPG, WebP, SVG y HEIC',
+      hint: 'Procesa PNG, JPG, WebP y HEIC',
     },
     'document-tools': {
       name: 'Herramientas de documentos',
-      description: 'Visualiza, combina, divide y trabaja con documentos directamente en tu navegador.',
+      description: 'Une y divide PDF directamente en tu navegador.',
       short: 'Documentos',
-      hint: 'Combina, divide y previsualiza documentos',
+      hint: 'Une y divide PDF',
     },
     'video-tools': {
       name: 'Herramientas de vídeo',
-      description: 'Extrae fotogramas, crea miniaturas y procesa vídeos en local en tu navegador.',
+      description: 'Extrae fotogramas JPEG de vídeos directamente en tu navegador.',
       short: 'Vídeo',
-      hint: 'Decodificación H.264 y WebM en el navegador',
+      hint: 'Formatos de vídeo compatibles con el navegador',
     },
     'privacy-tools': {
       name: 'Herramientas de privacidad',
@@ -198,13 +269,28 @@ export const messages = {
     },
     'metadata-tools': {
       name: 'Herramientas de metadatos',
-      description: 'Consulta, edita y quita EXIF, GPS y otros metadatos de tus archivos.',
+      description: 'Consulta EXIF, GPS y otros metadatos de imagen en tu navegador.',
       short: 'Metadatos',
       hint: 'EXIF y GPS',
     },
   },
+  toolFacts: {
+    title: '{name}: formatos y uso',
+    input: 'Formatos de entrada',
+    output: 'Resultado',
+    how: 'Cómo usar',
+    privacy: 'Privacidad de los archivos',
+    limitations: 'Limitaciones',
+    localProcessing: 'Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.',
+  },
   tools: {
     'exif-viewer': {
+      facts: {
+        input: 'JPEG, PNG y WebP.',
+        output: 'Una vista previa en la página y los campos de metadatos disponibles; no se genera un archivo convertido.',
+        how: 'Elija una imagen, revise los campos agrupados y abra Todos los metadatos para ver más detalles.',
+        limitations: 'Solo se muestran los metadatos presentes en el archivo. En WebP se lee EXIF, no XMP ni IPTC. Este visor no edita ni elimina metadatos.',
+      },
       name: 'Visor de EXIF',
       description: 'Consulta EXIF y los metadatos de la imagen directamente en tu navegador.',
       keywords: 'visor exif visor de metadatos metadatos de imagen metadatos de foto ver exif datos exif',
@@ -214,6 +300,12 @@ export const messages = {
       seoDescription: 'Consulta EXIF, GPS y los metadatos de la imagen en tu navegador. Los archivos permanecen en tu dispositivo.',
     },
     'video-frame-extractor': {
+      facts: {
+        input: 'Vídeos que su navegador pueda decodificar; la compatibilidad depende del contenedor y del códec.',
+        output: 'Fotogramas JPEG con la resolución original, descargables por separado o juntos en un ZIP.',
+        how: 'Elija un vídeo, establezca un intervalo o número de fotogramas, extraiga y descargue los resultados.',
+        limitations: 'Hasta 100 fotogramas por extracción. Los códecs no compatibles no se pueden decodificar. Los vídeos grandes y muchos fotogramas dependen de la memoria del dispositivo; no se garantiza una búsqueda exacta por fotograma.',
+      },
       name: 'Extractor de fotogramas de vídeo',
       description: 'Extrae fotogramas fijos de un vídeo directamente en tu navegador.',
       keywords: 'extraer fotogramas de vídeo vídeo a jpeg guardar fotogramas intervalo número de fotogramas',
@@ -223,6 +315,12 @@ export const messages = {
       seoDescription: 'Guarda fotogramas JPEG fijos de un vídeo en tu navegador. No se sube nada.',
     },
     'screenshot-redactor': {
+      facts: {
+        input: 'Capturas estáticas JPEG, PNG y WebP.',
+        output: 'Una imagen censurada en el formato de entrada, recodificada a partir de píxeles sin copiar EXIF, GPS, XMP ni IPTC originales.',
+        how: 'Elija una imagen, dibuje regiones, seleccione cobertura sólida, desenfoque o pixelado, y exporte y revise el resultado.',
+        limitations: 'APNG y WebP animado no son compatibles. El desenfoque y el pixelado pueden dejar información reconocible; use cobertura sólida para datos sensibles y revise la exportación. Las imágenes grandes pueden superar los límites del navegador.',
+      },
       name: 'Redactor de capturas de pantalla',
       description: 'Desenfoca, pixeliza o cubre zonas sensibles de capturas de pantalla directamente en tu navegador.',
       keywords: 'redactor de capturas redactar captura de pantalla desenfocar captura pixelizar captura ocultar información sensible privacidad',
@@ -232,6 +330,12 @@ export const messages = {
       seoDescription: 'Cubre, desenfoca o pixeliza las partes sensibles de una captura de pantalla en tu navegador.',
     },
     'compress-image': {
+      facts: {
+        input: 'Imágenes estáticas JPEG, PNG y WebP.',
+        output: 'Una imagen en el formato de entrada; se ofrece el original si la compresión no reduce su tamaño.',
+        how: 'Elija una imagen, ajuste la calidad de JPEG o WebP o use optimización PNG sin pérdidas, comprima y descargue.',
+        limitations: 'APNG y WebP animado no son compatibles. La compresión JPEG y WebP puede reducir la calidad visual. La optimización PNG puede conservar metadatos; no se garantiza una reducción de tamaño.',
+      },
       name: 'Comprimir imagen',
       description: 'Comprime imágenes JPEG, WebP y PNG directamente en tu navegador.',
       keywords: 'comprimir imagen reducir imagen compresor de imágenes reducir tamaño imagen compresor jpeg compresor jpg compresor webp compresor png',
@@ -241,6 +345,12 @@ export const messages = {
       seoDescription: 'Comprime imágenes JPEG, WebP y PNG en tu navegador. Los archivos no se suben.',
     },
     'remove-metadata': {
+      facts: {
+        input: 'Imágenes estáticas JPEG, PNG y WebP.',
+        output: 'Una imagen en el formato de entrada sin metadatos no esenciales, sin recodificar sus píxeles.',
+        how: 'Elija una imagen, elimine los metadatos y descargue y revise el archivo limpio.',
+        limitations: 'Se pueden conservar perfiles de color y orientación necesarios para mostrarla correctamente. APNG y WebP animado no son compatibles. No se garantiza la eliminación de todos los datos ocultos.',
+      },
       name: 'Quitar metadatos',
       description: 'Quita los metadatos de las imágenes directamente en tu navegador.',
       keywords: 'quitar metadatos eliminar metadatos de imagen exif gps privacidad',
@@ -250,6 +360,12 @@ export const messages = {
       seoDescription: 'Quita los metadatos EXIF y GPS de las imágenes en tu navegador antes de compartirlas.',
     },
     'resize-image': {
+      facts: {
+        input: 'Imágenes estáticas JPEG, PNG y WebP.',
+        output: 'Una imagen en el formato de entrada con el ancho y alto solicitados.',
+        how: 'Elija una imagen, introduzca las dimensiones, bloquee opcionalmente la proporción, cambie el tamaño y descargue.',
+        limitations: 'APNG y WebP animado no son compatibles. El cambio de tamaño recodifica los píxeles y no copia EXIF, GPS, XMP ni IPTC originales. Las dimensiones grandes pueden superar los límites del navegador.',
+      },
       name: 'Cambiar tamaño de imagen',
       description: 'Cambia las dimensiones de la imagen directamente en tu navegador.',
       keywords: 'cambiar tamaño de imagen redimensionar imagen ancho alto relación de aspecto',
@@ -259,6 +375,12 @@ export const messages = {
       seoDescription: 'Cambia el ancho y el alto de la imagen en tu navegador, con la relación de aspecto bloqueada de forma opcional.',
     },
     'convert-image': {
+      facts: {
+        input: 'Imágenes estáticas JPEG, PNG y WebP.',
+        output: 'Una imagen JPEG, PNG o WebP en el formato de salida elegido.',
+        how: 'Elija una imagen y el formato de salida, convierta y descargue.',
+        limitations: 'APNG y WebP animado no son compatibles. JPEG sustituye la transparencia por blanco. La conversión recodifica los píxeles y no copia los metadatos originales; los formatos de salida dependen del navegador.',
+      },
       name: 'Convertidor de imágenes',
       description: 'Convierte imágenes entre formatos habituales directamente en tu navegador.',
       keywords: 'convertir imagen convertidor de imágenes jpg png webp',
@@ -269,14 +391,20 @@ export const messages = {
     },
     'crop-image': {
       name: 'Recortar imagen',
-      description: 'Recorta imágenes con límites personalizados, proporciones para redes como 16:9, 1:1 y 4:5, o coordenadas exactas.',
+      description: 'Herramienta prevista: Recorta imágenes con límites personalizados, proporciones para redes como 16:9, 1:1 y 4:5, o coordenadas exactas.',
       keywords: 'recortar imagen relación de aspecto recorte para redes',
       detail: 'Proporciones estándar y libres',
       badge: '',
       seoTitle: 'Recortar imagen | Webify.tools',
-      seoDescription: 'Recorta imágenes a una proporción o a límites exactos en tu navegador.',
+      seoDescription: 'Próximamente: Recorta imágenes a una proporción o a límites exactos en tu navegador.',
     },
     'heic-to-jpg': {
+      facts: {
+        input: 'Archivos de imagen HEIC y HEIF.',
+        output: 'Una imagen JPEG.',
+        how: 'Elija una imagen HEIC o HEIF, espere a la vista previa, convierta a JPG y descargue.',
+        limitations: 'Requiere soporte de Worker en el navegador y memoria suficiente. El resultado es una imagen fija, no una secuencia, y no copia EXIF, GPS, XMP ni IPTC originales. Algunas codificaciones HEIF pueden no decodificarse.',
+      },
       name: 'HEIC a JPG',
       description: 'Convierte imágenes HEIC a JPG directamente en tu navegador.',
       keywords: 'heic a jpg heif convertir foto de apple',
@@ -286,6 +414,12 @@ export const messages = {
       seoDescription: 'Convierte fotos HEIC y HEIF a JPG en tu navegador.',
     },
     'png-optimizer': {
+      facts: {
+        input: 'Imágenes PNG estáticas.',
+        output: 'Un PNG optimizado sin pérdidas, o el original si la optimización no lo reduce.',
+        how: 'Elija un PNG, optimice y descargue el resultado.',
+        limitations: 'APNG no es compatible. Los metadatos PNG pueden conservarse; use Eliminar metadatos si lo necesita. Cargar el optimizador requiere conexión salvo que sus recursos estén en la caché. No se garantiza una reducción de tamaño.',
+      },
       name: 'Optimizador de PNG',
       description: 'Optimiza imágenes PNG sin perder calidad de imagen.',
       keywords: 'optimizador png optimizar png sin pérdida png estático',
@@ -296,14 +430,20 @@ export const messages = {
     },
     'svg-optimizer': {
       name: 'Optimizador de SVG',
-      description: 'Minifica archivos SVG, limpia los trazados vectoriales y reduce el tamaño del archivo vectorial.',
+      description: 'Herramienta prevista: Minifica archivos SVG, limpia los trazados vectoriales y reduce el tamaño del archivo vectorial.',
       keywords: 'optimizador svg minificar svg limpiar vector reducir svg',
       detail: 'Reducción vectorial sin pérdida',
       badge: '',
       seoTitle: 'Optimizador de SVG | Webify.tools',
-      seoDescription: 'Minifica el marcado SVG en tu navegador.',
+      seoDescription: 'Próximamente: Minifica el marcado SVG en tu navegador.',
     },
     'merge-pdf': {
+      facts: {
+        input: 'Dos o más archivos PDF sin cifrar.',
+        output: 'Un PDF con las páginas originales en el orden elegido de los archivos.',
+        how: 'Elija los PDF, reordénelos, únalos y descargue el documento combinado.',
+        limitations: 'Los PDF protegidos por contraseña o ilegibles no son compatibles. Los documentos grandes dependen de la memoria. La unión copia páginas; no elimina metadatos ni garantiza conservar funciones del documento como formularios, marcadores o firmas.',
+      },
       name: 'Combinar PDF',
       description: 'Combina varios archivos PDF en uno.',
       keywords: 'combinar pdf unir pdf fusionar pdf unir archivos pdf',
@@ -313,6 +453,12 @@ export const messages = {
       seoDescription: 'Combina archivos PDF en un documento en tu navegador. Los archivos no se suben.',
     },
     'split-pdf': {
+      facts: {
+        input: 'Un archivo PDF sin cifrar.',
+        output: 'PDF separados por cada página o rango personalizado.',
+        how: 'Elija un PDF, seleccione Cada página o introduzca rangos separados por comas como 1-3, 4-7, divida y descargue cada resultado.',
+        limitations: 'Los PDF protegidos por contraseña o ilegibles no son compatibles. Los rangos no pueden solaparse y se omiten las páginas no indicadas. Los documentos grandes dependen de la memoria. La división no elimina metadatos y puede no conservar funciones del documento.',
+      },
       name: 'Dividir PDF',
       description: 'Divide un PDF por páginas o por rangos personalizados.',
       keywords: 'dividir pdf separar pdf dividir páginas de pdf',
@@ -323,7 +469,7 @@ export const messages = {
     },
     'document-viewer': {
       name: 'Visor de documentos',
-      description: 'Abre y previsualiza documentos directamente en tu navegador.',
+      description: 'Herramienta prevista: Abre y previsualiza documentos directamente en tu navegador.',
       keywords: 'visor de documentos visor de archivos visor pdf visor word docx xlsx',
       detail: 'Próximamente',
       badge: '',
@@ -332,30 +478,30 @@ export const messages = {
     },
     'video-thumbnail': {
       name: 'Miniatura de vídeo',
-      description: 'Elige un fotograma de un vídeo local y guárdalo como PNG o JPG.',
+      description: 'Herramienta prevista: Elige un fotograma de un vídeo local y guárdalo como PNG o JPG.',
       keywords: 'miniatura de vídeo capturar fotograma png jpg',
       detail: 'Precisión de milisegundos',
       badge: '',
       seoTitle: 'Miniatura de vídeo | Webify.tools',
-      seoDescription: 'Guarda un fotograma de vídeo como PNG o JPG en tu navegador.',
+      seoDescription: 'Próximamente: Guarda un fotograma de vídeo como PNG o JPG en tu navegador.',
     },
     'video-contact-sheet': {
       name: 'Hoja de contactos de vídeo',
-      description: 'Crea una cuadrícula de fotogramas que resume un vídeo, con marcas de tiempo.',
+      description: 'Herramienta prevista: Crea una cuadrícula de fotogramas que resume un vídeo, con marcas de tiempo.',
       keywords: 'hoja de contactos de vídeo guion gráfico miniaturas',
       detail: 'Cuadrículas configurables',
       badge: '',
       seoTitle: 'Hoja de contactos de vídeo | Webify.tools',
-      seoDescription: 'Crea una hoja de contactos de fotogramas de vídeo en tu navegador.',
+      seoDescription: 'Próximamente: Crea una hoja de contactos de fotogramas de vídeo en tu navegador.',
     },
     'video-mute': {
       name: 'Silenciar vídeo y quitar audio',
-      description: 'Quita las pistas de audio de archivos MP4 o WebM sin recodificar el vídeo.',
+      description: 'Herramienta prevista: Quita las pistas de audio de archivos MP4 o WebM sin recodificar el vídeo.',
       keywords: 'silenciar vídeo quitar audio eliminar audio mp4 webm',
       detail: 'Demux rápido',
       badge: '',
       seoTitle: 'Silenciar vídeo y quitar audio | Webify.tools',
-      seoDescription: 'Quita el audio de un vídeo en tu navegador.',
+      seoDescription: 'Próximamente: Quita el audio de un vídeo en tu navegador.',
     },
   },
   dock: {
@@ -813,7 +959,7 @@ export const messages = {
       overviewTitle: '1. Descripción general',
       overviewBody: `Webify.tools es un sitio de utilidades en el navegador para el trabajo cotidiano con imágenes, vídeo, documentos y metadatos. Las herramientas públicas no exigen una cuenta. Las páginas no piden su nombre, su correo electrónico ni una contraseña.
 
-No se han publicado el nombre de una entidad jurídica, un domicilio comercial ni un correo de asistencia de quien opera este sitio. Esta política describe el producto tal como está construido y configurado en el código actual. No describe otro servicio.
+Quien opera este sitio no ha publicado el nombre de una entidad jurídica ni un domicilio comercial. El correo de contacto figura en la sección Contacto de abajo. Esta política describe el producto tal como está construido y configurado en el código actual. No describe otro servicio.
 
 Los archivos que usted selecciona se procesan en su navegador. No se suben a los servidores de Webify, y Webify no guarda su contenido. Abrir el sitio sí genera solicitudes de red ordinarias. Esas solicitudes son distintas del procesamiento de archivos y se describen más abajo.
 
@@ -833,7 +979,7 @@ Las páginas marcadas como próximas no aceptan archivos. Si una herramienta fut
 
 Que un archivo pueda procesarse depende del navegador, del dispositivo y del archivo. Los [Términos de uso](terms) describen esos límites.`,
       metadataTitle: '3. Metadatos',
-      metadataBody: `Algunas herramientas leen metadatos en local para mostrarlos o quitarlos. El visor EXIF puede leer los metadatos presentes en un archivo JPEG, PNG o WebP, incluidos EXIF, GPS, XMP e IPTC, y puede mostrar el nombre del archivo. Esos valores se muestran en la página. No se envían a Webify ni se escriben en analítica.
+      metadataBody: `Algunas herramientas leen metadatos en local para mostrarlos o quitarlos. El visor EXIF acepta JPEG, PNG y WebP y muestra el nombre del archivo y los metadatos legibles presentes. En JPEG admite EXIF, GPS, XMP e IPTC; en WebP solo lee EXIF, no XMP ni IPTC. Esos valores se muestran en la página. No se envían a Webify ni se escriben en analítica.
 
 La eliminación de metadatos de JPEG, PNG y WebP ocurre en el navegador. Quita metadatos no esenciales y puede conservar un perfil de color y el valor de orientación necesario para mostrar la foto. No afirma que haya desaparecido cualquier dato oculto posible.
 
@@ -855,7 +1001,7 @@ Lo que el sitio sí recibe es la información que un navegador envía al cargar 
 
 El código de las herramientas de Webify no añade a esas solicitudes el contenido de los archivos, los valores de metadatos ni los nombres de archivo. La aplicación no escribe su dirección IP en su base de datos por usar una herramienta. El alojamiento sí ve la solicitud, como se describe en infraestructura.
 
-El software incluye código opcional de cuentas, pagos y analítica. En la configuración del código actual esas funciones están apagadas. No hay página de inicio de sesión, los pagos están desactivados y no hay un identificador de medición de analítica. No forman parte del uso de las herramientas. Si se activan, esta política tiene que actualizarse. Vea autenticación y analítica más abajo.`,
+Google Analytics 4 está activado para medir el uso de las páginas. El software también incluye código opcional de cuentas y pagos. No hay página de inicio de sesión y los pagos están desactivados en la configuración del código actual. Las herramientas no requieren una cuenta ni un pago. Vea autenticación y analítica más abajo.`,
       useTitle: '5. Cómo usamos la información',
       useBody: `La información de las solicitudes se usa para:
 
@@ -866,7 +1012,7 @@ El software incluye código opcional de cuentas, pagos y analítica. En la confi
 
 Webify no usa el contenido de los archivos ni los metadatos para estos fines. Webify no vende información personal.`,
       storageTitle: '6. Cookies y almacenamiento del navegador',
-      storageBody: `Webify usa una cookie propia y una entrada de localStorage. No son lo mismo y no guardan sus archivos.
+      storageBody: `Las funciones de idioma y herramientas recientes de Webify usan una cookie propia y una entrada de localStorage. No son lo mismo y no guardan sus archivos.
 
 La cookie se llama webify-locale. Guarda el código de idioma que usted usa, como en o ja. Se establece al abrir una página localizada o al elegir un idioma, con ruta /, SameSite=Lax y una duración de hasta un año. No guarda archivos, nombres ni datos de cuenta.
 
@@ -876,13 +1022,13 @@ El sitio público no usa sessionStorage ni IndexedDB.
 
 Puede borrar la cookie y la lista guardada en su navegador. Las herramientas siguen funcionando. El dock puede olvidar las herramientas recientes y el sitio puede usar un idioma predeterminado hasta que usted elija otro.
 
-La configuración del código actual no carga una cookie de analítica ni una cookie publicitaria. Google Analytics opcional, descrito más abajo, no está activo.`,
+Google Analytics 4 también funciona en las páginas públicas y puede establecer cookies de analítica, como se describe más abajo. Webify no carga un script publicitario.`,
       analyticsTitle: '7. Analítica',
-      analyticsBody: `Webify.tools no envía analítica en este momento. El software puede cargar Google Analytics 4 (gtag.js) solo cuando se configura un identificador de medición con la forma G-XXXXXXXX. La configuración del código actual deja ese identificador vacío, así que el script no se añade y las páginas vistas no se envían a Google.
+      analyticsBody: `La aplicación carga Google Analytics 4 (gtag.js) para medir el uso de las páginas. El sitio desplegado también carga un beacon de medición de Cloudflare desde static.cloudflareinsights.com. Su configuración se gestiona fuera de este repositorio. Desactivar Google Analytics no desactiva esas mediciones del alojamiento.
 
-Si ese identificador se configurara, el código actual enviaría, tras una navegación, la ruta de la página, la ubicación de la página sin parámetros de consulta ni fragmentos, y el título del documento. No enviaría el contenido de los archivos, los nombres de archivo, los metadatos ni los parámetros de consulta de URL de pago o de autenticación. El código no activa un modo sin cookies. El script de Google puede establecer sus propias cookies y tratar esa visita según la [política de privacidad de Google](https://policies.google.com/privacy). Esa integración no está en marcha en la configuración del código actual.
+El código envía una página vista en la primera visita y después de navegar, con la ruta de la página, el título del documento, la ubicación de la página y el referente. Las direcciones de página y referente excluyen los parámetros de consulta y los fragmentos. La aplicación no añade el contenido de los archivos, sus nombres ni sus metadatos a la analítica. El código no activa un modo sin cookies. El script de Google puede establecer cookies de analítica y tratar la visita según la [política de privacidad de Google](https://policies.google.com/privacy). Google Signals y la personalización de anuncios están desactivados en la configuración de la aplicación.
 
-Esta política no es un diálogo de consentimiento. El sitio no le pide ahora que acepte cookies de analítica o de publicidad, porque esos scripts no se cargan. No hay otro producto de analítica instalado. Las páginas públicas no incluyen un SDK de supervisión de errores.`,
+Esta política no es un diálogo de consentimiento. Las páginas públicas no ofrecen un diálogo de consentimiento de analítica o publicidad. El código de la aplicación no instala otro producto de analítica ni un SDK de monitorización de errores de terceros. Las mediciones de Cloudflare se describen en Infraestructura.`,
       advertisingTitle: '8. Publicidad',
       advertisingBody: 'Webify.tools no muestra publicidad de terceros en este momento. No carga Google AdSense ni ningún otro script publicitario. Ninguna página solicita una red de anuncios.',
       authenticationTitle: '9. Autenticación y pagos',
@@ -902,7 +1048,9 @@ Una base de datos Cloudflare D1 está vinculada al código opcional de cuentas y
 
 Que el procesamiento de archivos sea local no significa que el sitio no reciba ningún dato del lado del servidor. Las solicitudes de página siguen existiendo. El contenido de los archivos es otra cosa y no forma parte de esas solicitudes.
 
-Los proveedores nombrados en esta política son los que el software usa de verdad o puede activar de forma opcional. No es una lista especulativa de proveedores.`,
+Los proveedores nombrados en esta política son los que el software usa de verdad o puede activar de forma opcional. No es una lista especulativa de proveedores.
+
+El sitio desplegado carga el beacon de medición de Cloudflare y puede enviar mediciones del sitio a Cloudflare. Las cabeceras también activan Network Error Logging para solicitudes fallidas del sitio en navegadores compatibles. Estos servicios tratan solicitudes y rendimiento del sitio, no el contenido de los archivos seleccionados en las herramientas. Sus campos, ajustes y plazos de conservación deben comprobarse en la configuración del alojamiento y en la [política de privacidad de Cloudflare](https://www.cloudflare.com/privacypolicy/).`,
       retentionTitle: '11. Conservación de los datos',
       retentionBody: `Los archivos que usted procesa con las herramientas actuales no se suben y no se conservan en los servidores de Webify. Los resultados permanecen en su dispositivo salvo que usted los guarde. Los resultados que solo están en memoria se descartan al salir de la página. Usted puede borrar los archivos que ya haya descargado.
 
@@ -934,13 +1082,15 @@ El procesamiento local es una decisión de arquitectura. Reduce la necesidad de 
       acceptanceTitle: '1. Aceptación de estos términos',
       acceptanceBody: 'Al usar Webify.tools, usted acepta estos Términos de uso. La [Política de privacidad](privacy) explica cómo el sitio trata la información y se aplica a ese uso. Si no está de acuerdo, no use el sitio.',
       aboutTitle: '2. Acerca de Webify.tools',
-      aboutBody: `Webify.tools ofrece utilidades en el navegador para trabajar con archivos y otras tareas web cotidianas. Los ejemplos incluyen imágenes, fotogramas de vídeo, documentos, herramientas de privacidad y metadatos. Una herramienta listada puede estar incompleta. Las páginas marcadas como próximas pueden no procesar un archivo todavía.
+      aboutBody: `Webify.tools ofrece utilidades en el navegador para trabajar con archivos y otras tareas web cotidianas. Los ejemplos incluyen imágenes, fotogramas de vídeo, documentos, herramientas de privacidad y metadatos. Una herramienta listada puede estar incompleta. Las páginas marcadas como próximas aún no procesan archivos.
 
 Las herramientas pueden añadirse, cambiarse o retirarse. No prometemos que todas las funciones actuales o listadas sigan disponibles.`,
       localTitle: '3. Procesamiento en el navegador y en local',
-      localBody: `Muchas herramientas procesan los archivos en su navegador y no en un servidor de Webify. El resultado puede depender de su navegador y de los formatos que admite, de la memoria del dispositivo, del rendimiento del dispositivo, del tamaño del archivo y del formato. Un vídeo grande, un PDF poco habitual o una imagen no admitida pueden fallar, o pueden ser demasiado grandes para que el navegador los decodifique.
+      localBody: `Las herramientas de archivos disponibles actualmente procesan los archivos en su navegador y no en un servidor de Webify. El resultado puede depender de su navegador y de los formatos que admite, de la memoria del dispositivo, del rendimiento del dispositivo, del tamaño del archivo y del formato. Un vídeo grande, un PDF poco habitual o una imagen no admitida pueden fallar, o pueden ser demasiado grandes para que el navegador los decodifique.
 
-El procesamiento local no promete que todos los archivos funcionen, ni que el resultado coincida con otra aplicación. La [Política de privacidad](privacy) explica qué permanece en su dispositivo y qué sigue enviando una solicitud ordinaria de página.`,
+El procesamiento local no promete que todos los archivos funcionen, ni que el resultado coincida con otra aplicación. La [Política de privacidad](privacy) explica qué permanece en su dispositivo y qué sigue enviando una solicitud ordinaria de página.
+
+Se necesita conexión para abrir páginas y cargar recursos de procesamiento que aún no estén en la caché. El procesamiento local de archivos no garantiza que las páginas o todas las herramientas puedan usarse sin conexión.`,
       filesTitle: '4. Sus archivos y su contenido',
       filesBody: `Usted conserva la titularidad de los archivos y del demás contenido que procesa. Webify no adquiere la titularidad de un archivo por haberse procesado en local, y las herramientas actuales no reciben una copia de ese archivo.
 
@@ -962,7 +1112,7 @@ Los fotogramas extraídos de un vídeo son imágenes JPEG recién codificadas. N
 
 El redactor de capturas puede cubrir una zona con un color sólido, desenfocarla o pixelizarla. Para información sensible, una cobertura sólida y opaca suele ser más segura que el desenfoque o la pixelación. El desenfoque y la pixelación solo ocultan el detalle. No son adecuados para todos los usos sensibles, y el resultado a veces sigue siendo legible. La exportación es una imagen nueva codificada a partir de los píxeles, así que no copia EXIF, GPS, XMP ni IPTC. Eso no hace que la imagen en sí sea segura para compartir. Revise el archivo exportado antes de compartirlo. Webify no promete que una redacción sea completa o suficiente para su finalidad.`,
       thirdPartiesTitle: '7. Servicios de terceros',
-      thirdPartiesBody: 'El alojamiento depende de Cloudflare. El software también contiene integraciones opcionales de Google Analytics 4, Clerk y pagos de Creem. En la configuración del código actual, la analítica y los pagos están apagados, y Clerk solo se incluye cuando sus claves se proporcionan en la compilación. La [Política de privacidad](privacy) indica cuáles de estos se aplican al sitio público. Cuando un tercero se usa de verdad, sus términos y su política de privacidad también se aplican a esa parte del servicio. Webify no controla esas prácticas independientes.',
+      thirdPartiesBody: 'El alojamiento depende de Cloudflare. El software también contiene integraciones opcionales de Google Analytics 4, Clerk y pagos de Creem. En la configuración del código actual, Google Analytics 4 está activado y los pagos están apagados. Clerk solo se incluye cuando sus claves se proporcionan en la compilación. La [Política de privacidad](privacy) indica cuáles de estos se aplican al sitio público. Cuando un tercero se usa de verdad, sus términos y su política de privacidad también se aplican a esa parte del servicio. Webify no controla esas prácticas independientes.',
       intellectualPropertyTitle: '8. Propiedad intelectual',
       intellectualPropertyBody: `Salvo los archivos que usted aporta, el sitio, el nombre y la marca Webify, la interfaz y el software escrito para Webify están sujetos a los derechos y las licencias que les correspondan. Usar una herramienta no le transfiere esos derechos. Tampoco le da un derecho a copiar el sitio, aparte de los derechos que usted ya tenga por la ley aplicable.
 

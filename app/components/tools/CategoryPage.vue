@@ -14,6 +14,10 @@ usePageSeo({
   title: () => `${categoryCopy.value.name} | Webify.tools`,
   description: () => categoryCopy.value.description,
 })
+useBreadcrumbStructuredData(() => [
+  { name: t('common.home'), path: localePath('/') },
+  { name: categoryCopy.value.name, path: localePath(`/${props.category}`) },
+])
 </script>
 
 <template>

@@ -2,6 +2,7 @@
 
 import type { Tool } from '~/data/tools'
 import { formatPopularity } from '~/utils/format-popularity'
+import { NuxtLink } from '#components'
 
 defineOptions({ inheritAttrs: false })
 
@@ -18,12 +19,15 @@ const props = withDefaults(defineProps<{
   badge?: string
   badgeTone?: Tool['badgeTone']
   tone?: Tool['tone']
-  popularity?: number
-}>(), { icon: 'i-lucide-wrench', tone: 'neutral', popularity: 0, status: 'ready', badge: '', description: '', detail: '', badgeTone: undefined })
+  popularity?: Tool['popularity']
+}>(), { icon: 'i-lucide-wrench', tone: 'neutral', popularity: null, status: 'ready', badge: '', description: '', detail: '', badgeTone: undefined })
+const displayBadge = computed(() => props.status === 'coming' ? t('common.comingSoon') : props.badge)
 const badgeClass = computed(() => props.status !== 'coming' && props.badgeTone ? `tool-badge-${props.badgeTone}` : '')
+// Popularity data is not connected yet; every card uses the no-data placeholder.
+const popularityDisplay = formatPopularity()
 </script>
 <template>
-  <NuxtLink :to="localePath(url)" class="tool-card" :class="[badge ? 'tool-card-featured' : '', `tool-tone-${tone}`]">
+  <component :is="status === 'coming' ? 'div' : NuxtLink" :to="status === 'coming' ? undefined : localePath(url)" class="tool-card" :class="[displayBadge ? 'tool-card-featured' : '', `tool-tone-${tone}`, { 'tool-card-coming': status === 'coming' }]">
     <div>
       <div class="flex items-center justify-between mb-4">
         <span class="tool-icon">
@@ -35,16 +39,20 @@ const badgeClass = computed(() => props.status !== 'coming' && props.badgeTone ?
     </div>
     <div class="tool-detail">
       <span v-if="detail">{{ detail }}</span>
-      <span class="tool-popularity" :aria-label="t('common.popularity', { value: formatPopularity(popularity) })">
-        <span aria-hidden="true">🔥</span> {{ formatPopularity(popularity) }}
+      <span class="tool-popularity" :aria-label="t('common.popularity', { value: popularityDisplay })">
+        <span aria-hidden="true">🔥</span> {{ popularityDisplay }}
       </span>
     </div>
-    <span v-if="badge" class="tool-badge" :class="badgeClass">{{ badge }}</span>
-    <UIcon name="i-lucide-chevron-right" class="tool-card-arrow" aria-hidden="true" />
-  </NuxtLink>
+    <span v-if="displayBadge" class="tool-badge" :class="badgeClass">{{ displayBadge }}</span>
+    <UIcon v-if="status !== 'coming'" name="i-lucide-chevron-right" class="tool-card-arrow" aria-hidden="true" />
+  </component>
 </template>
 
 <style scoped>
+.tool-card-coming {
+  opacity: 0.7;
+}
+
 .tool-tone-emerald .tool-badge-privacy {
   background: #10b9811a;
   color: #059669;

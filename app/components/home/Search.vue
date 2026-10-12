@@ -10,7 +10,7 @@ const { t } = useI18n()
         <span class="text-label-sm sm:text-body-sm font-medium">{{ t('home.localBadge') }}</span>
       </div>
       <h1 class="font-headline-xl text-[clamp(36px,8.5vw,42px)] md:text-[clamp(48px,6.5vw,52px)] lg:text-[clamp(56px,5vw,60px)] leading-[1.08] text-on-surface tracking-[-0.035em] font-bold max-w-full mb-5 overflow-wrap-anywhere">
-        {{ t('home.titleBefore') }}<span class="webify-brand bg-linear-to-r from-[#2563eb] via-primary-container to-primary bg-clip-text text-transparent">{{ t('home.titleBrand') }}</span>
+        {{ t('home.titleBefore') }}<span class="webify-brand bg-linear-to-r from-[#2563eb] via-primary-container to-primary bg-clip-text text-transparent">{{ t('home.titleAccent') }}</span>
       </h1>
       <p class="font-body-lg text-[16px] sm:text-[18px] lg:text-[19px] leading-[1.55] text-slate-600 font-normal max-w-[900px] mx-auto">
         {{ t('home.subtitle') }}

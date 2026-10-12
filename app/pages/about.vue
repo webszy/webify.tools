@@ -25,6 +25,10 @@ usePageSeo({
   title: () => t('about.seoTitle'),
   description: () => t('about.seoDescription'),
 })
+useBreadcrumbStructuredData(() => [
+  { name: t('common.home'), path: localePath('/') },
+  { name: t('about.title'), path: localePath('/about') },
+])
 </script>
 
 <template>

@@ -18,6 +18,11 @@ usePageSeo({
   title: () => tool.value.seoTitle,
   description: () => tool.value.seoDescription,
 })
+useBreadcrumbStructuredData(() => [
+  { name: t('common.home'), path: localePath('/') },
+  { name: category.value.name, path: localePath('/privacy-tools') },
+  { name: tool.value.name, path: localePath('/privacy-tools/screenshot-redactor') },
+])
 const userMessage = useUserMessage()
 
 const processor = new ScreenshotRedactionProcessor()
@@ -456,6 +461,7 @@ onBeforeUnmount(() => {
         </button>
       </template>
     </ImagePreviewer>
+    <ToolsFacts id="screenshot-redactor" />
   </div>
 </template>
 

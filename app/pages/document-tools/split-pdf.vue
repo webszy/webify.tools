@@ -14,6 +14,11 @@ usePageSeo({
   title: () => tool.value.seoTitle,
   description: () => tool.value.seoDescription,
 })
+useBreadcrumbStructuredData(() => [
+  { name: t('common.home'), path: localePath('/') },
+  { name: category.value.name, path: localePath('/document-tools') },
+  { name: tool.value.name, path: localePath('/document-tools/split-pdf') },
+])
 const userMessage = useUserMessage()
 
 interface SplitRow {
@@ -303,6 +308,7 @@ onBeforeUnmount(releasePage)
         </ul>
       </section>
     </div>
+    <ToolsFacts id="split-pdf" />
   </div>
 </template>
 

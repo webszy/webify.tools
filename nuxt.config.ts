@@ -35,7 +35,7 @@ export default defineNuxtConfig({
     clerk: { secretKey: '' },
     public: {
       siteName: 'SaaS Starter', siteUrl: 'http://localhost:3000', siteDescription: 'A simple starting point for your next product.',
-      clerkConfigured, creemPaymentEnabled, gaMeasurementId: '',
+      clerkConfigured, creemPaymentEnabled, gaMeasurementId: 'G-01SV8MRTCG',
       clerk: { publishableKey: '', signInUrl: '/', signUpUrl: '/', signInFallbackRedirectUrl: '/', signUpFallbackRedirectUrl: '/' },
     },
   },

@@ -30,6 +30,8 @@ export const messages = {
     loading: '載入中…',
     popularity: '熱門度：{value}',
     toolCount: plural('{count} 個工具'),
+    availableToolCount: plural('{count} 個可用工具'),
+    comingToolCount: plural('{count} 個即將推出'),
     fileCount: plural('{count} 個檔案'),
     pageCount: plural('{count} 頁'),
     pdfCount: plural('{count} 個 PDF'),
@@ -54,6 +56,7 @@ export const messages = {
     privacy: '隱私',
     privacyPolicy: '隱私權政策',
     about: '關於',
+    faq: '常見問題',
     aboutUs: '關於我們',
     homeAria: 'Webify.tools 首頁',
     mainNav: '主要導覽',
@@ -64,45 +67,28 @@ export const messages = {
   home: {
     seoTitle: 'Webify.tools — 瀏覽器工具',
     seoDescription: '快速、簡單的圖片、影片、隱私與日常網頁工具。在瀏覽器本地處理。',
-    localBadge: '在本地處理 · 檔案不會離開你的裝置',
-    titleBefore: '實用工具，就用 ',
-    titleBrand: 'Webify。',
-    subtitle: '快速、簡單的圖片、影片、隱私與日常網頁工具。',
+    localBadge: '檔案本地處理 · 無需上傳檔案',
+    titleBefore: '圖片、影片與 PDF 工具。',
+    titleAccent: '就在瀏覽器中。',
+    subtitle: '壓縮圖片、轉換格式、擷取影片影格、遮蓋截圖敏感資訊，以及合併或分割 PDF — 都在瀏覽器中完成。',
     filterTools: '篩選工具',
     all: '全部',
     emptyTitle: '找不到符合的工具',
     emptyBody: '試試搜尋圖片、影片或影格。',
-    popularDescription: '最常使用的工具，適合快速編輯。',
-    privateKicker: '隱私與離線',
-    privateTitle: '全程在瀏覽器中運作',
-    privateBody: '高品質的圖片處理，離線時也能繼續使用。',
-    privateMeta: '不上傳到 Webify 伺服器 · 處理快速',
-    documentDescription: '在瀏覽器中直接檢視、合併、分割與處理文件。',
+    featuredDescription: '為日常檔案處理精選的實用工具。',
+    comingSoonDescription: '這些工具仍在開發中，暫時無法處理檔案。',
+    documentDescription: '直接在瀏覽器中合併和分割 PDF。',
     metadataDescription: '在瀏覽器中直接查看圖片中繼資料。',
     privacyKicker: '隱私優先',
     privacyTitle: '你的檔案依然屬於你。',
-    privacyBody: '檔案在瀏覽器本地處理，不會上傳到 Webify 伺服器。',
-    privateByDesign: '以隱私為本',
-    privateByDesignBody: '你的相片與影片在這個瀏覽器分頁中處理，不會上傳到 Webify 伺服器。',
+    privacyBody: '目前的檔案工具在你的裝置上執行。網站仍需透過網路載入頁面和資源。',
     noAccount: '無需帳號',
-    noAccountBody: '開啟任一工具即可開始。沒有登入表單，也不收集密碼或電子郵件。',
-    instant: '即時快速',
-    instantBody: '沒有上傳佇列。工具以你電腦的速度執行。',
-    clientSide: '僅在用戶端',
-    noTracking: '沒有 Webify 追蹤',
-    openSource: '開放原始碼',
+    noAccountBody: '使用已上線的工具，無需登入或建立帳戶。',
     learnPrivacy: '了解我們的隱私做法',
-    architectureKicker: '架構優先',
-    architectureBody: '轉換、遮蓋與壓縮在瀏覽器中執行，使用現代網頁標準。',
     localProcessing: '本地處理',
-    localProcessingBody: '檔案透過 WebAssembly、WebCodecs 與 OffscreenCanvas 在瀏覽器中處理，不會上傳到 Webify 伺服器。',
-    noAccountArchitecture: '開啟任一工具即可開始。沒有登入門檻，也不收集密碼或電子郵件。',
-    fastByDesign: '以速度為本',
-    fastByDesignBody: '沒有上傳佇列，也不用等待網路。工作在你的裝置上進行。',
-    openSourceCore: '開放原始碼核心',
-    wasm: 'WebAssembly (Wasm)',
-    runsInBrowser: '在你的瀏覽器中執行',
-    readArchitecture: '閱讀隱私架構',
+    localProcessingBody: '所選圖片、影片和 PDF 在目前的瀏覽器分頁中處理，無需上傳檔案內容。',
+    fastByDesign: '無需等待上傳',
+    fastByDesignBody: '處理在你的裝置上完成，速度取決於瀏覽器和檔案大小。',
     upcomingTitle: '探索更多工具',
     upcomingBody: '即將推出與實驗中的用戶端工具，協助處理日常工作。',
     comingNext: '接下來',
@@ -124,6 +110,91 @@ export const messages = {
       favicon: 'Favicon 產生器',
       css: 'CSS 最小化',
       uuid: 'UUID 產生器',
+    },
+  },
+  faq: {
+    seoTitle: '常見問題 | Webify.tools',
+    seoDescription: '了解 Webify.tools、本機檔案處理、隱私、瀏覽器支援和檔案相容性的常見問題解答。',
+    title: '常見問題',
+    breadcrumb: '常見問題',
+    lead: '快速了解 Webify、本機檔案處理、隱私、瀏覽器支援及常見工具行為。',
+    links: {
+      privacy: '查看隱私權政策以了解更多',
+      exifViewer: 'EXIF 檢視器',
+      removeMetadata: '移除中繼資料',
+      screenshotRedactor: '開啟截圖遮蔽工具',
+      email: '寄信給我',
+    },
+    general: {
+      title: '關於 Webify',
+      whatIsWebify: {
+        question: 'Webify.tools 是什麼？',
+        answer: 'Webify.tools 匯集了一系列專注於圖片、影片、文件、隱私、中繼資料及其他日常網頁任務的瀏覽器工具。我們希望每個工具都快速、簡單、專注，並在可行時直接在瀏覽器中處理。',
+      },
+      account: {
+        question: '使用 Webify 需要帳戶嗎？',
+        answer: '目前公開的工具無需登入或建立帳戶即可使用。開啟工具就可以開始處理檔案。',
+      },
+    },
+    filesPrivacy: {
+      title: '檔案與隱私',
+      uploads: {
+        question: '我的檔案會被上傳嗎？',
+        answer: '目前的本機檔案工具直接在瀏覽器中處理您選擇的檔案，不會將檔案內容上傳到 Webify 伺服器。載入網頁和資源仍會產生正常的網路請求，因此本機檔案處理不代表網站完全不接收資料。',
+      },
+      storage: {
+        question: 'Webify 會儲存我的檔案嗎？',
+        answer: `目前的本機檔案工具不會主動將輸入檔案或產生的結果儲存到 Webify 伺服器。離開工具頁面後，僅保存在記憶體中的結果會被捨棄；下載的檔案保存在您選擇的位置。
+
+瀏覽器會記住您的語言和最近使用的工具路徑。基礎設施日誌以及啟用時的帳戶或分析服務與檔案內容是不同的。`,
+      },
+      metadata: {
+        question: '檔案中繼資料會如何處理？',
+        answer: `具體行為取決於工具。EXIF 檢視器在本機讀取中繼資料；移除中繼資料工具會刪除非必要中繼資料，但可能保留色彩描述檔或顯示方向資訊。
+
+圖片轉換、調整尺寸、HEIC 轉 JPG、JPEG/WebP 壓縮和截圖遮蔽工具會重新編碼像素，不複製原始 EXIF、GPS、XMP 或 IPTC。PNG 無損最佳化可能保留中繼資料，PDF 合併和分割也不是中繼資料清除工具。
+
+如果中繼資料對您很重要，請保留原始檔案。`,
+      },
+    },
+    compatibility: {
+      title: '相容性',
+      browsers: {
+        question: '支援哪些瀏覽器？',
+        answer: 'Webify 針對現代瀏覽器設計。部分工具依賴 Web Workers、Canvas 或 OffscreenCanvas、WebAssembly 和現代檔案 API。支援情況因瀏覽器及版本而異，某些工具或格式可能無法使用。',
+      },
+      largeFiles: {
+        question: '為什麼大檔案可能處理失敗？',
+        answer: '本機處理使用您自己的裝置和瀏覽器。非常大的圖片、影片、PDF 或文件可能超出可用記憶體、Canvas 尺寸或其他瀏覽器限制。可以嘗試較小的檔案或記憶體更充足的裝置。',
+      },
+      mobile: {
+        question: 'Webify 可以在手機上使用嗎？',
+        answer: 'Webify 提供適合現代手機瀏覽器的響應式版面。工具和格式支援仍取決於瀏覽器與裝置；大檔案或運算量大的檔案通常更適合在桌面裝置上處理。',
+      },
+      offline: {
+        question: 'Webify 可以離線使用嗎？',
+        answer: '目前不支援完整的離線使用。已載入的工具可能可以繼續進行部分本機處理，但開啟網站或載入尚未快取的指令碼、編解碼器和其他資源仍可能需要網路連線。',
+      },
+    },
+    toolBehavior: {
+      title: '工具行為',
+      redactor: {
+        question: '截圖遮蔽工具適合處理敏感資訊嗎？',
+        answer: `對於敏感資訊，請使用「實心」遮蔽：它會以不透明顏色取代選定區域。「模糊」和「馬賽克」只是在視覺上遮蔽細節，資訊仍可能可讀，因此不應視為同等強度的保護。
+
+遮蔽效果會被點陣化到匯出的圖片中。請覆蓋所有敏感區域，並在分享前檢查匯出的檔案；Webify 不保證每次遮蔽都完整或足以滿足您的用途。`,
+      },
+      formats: {
+        question: '為什麼不支援某些檔案格式？',
+        answer: 'Webify 優先支援能夠在瀏覽器中可靠、本機處理的格式。某些格式需要尚不可用的瀏覽器功能、複雜的編解碼器、專有或舊版格式支援，或伺服器處理。請查看各工具接受的輸入和輸出格式。',
+      },
+    },
+    feedback: {
+      title: '意見回饋',
+      requestTool: {
+        question: '如何建議開發新工具？',
+        answer: '寄信給我，告訴我您希望 Webify 接下來開發什麼。請描述要完成的任務、涉及的檔案格式，以及怎樣的功能會對您有幫助。',
+      },
     },
   },
   about: {
@@ -169,28 +240,28 @@ export const messages = {
   },
   categories: {
     'popular-tools': {
-      name: '熱門工具',
-      description: '快速開啟 Webify 上最常使用的工具。快速、簡單，在瀏覽器中即可使用。',
-      short: '熱門',
+      name: '精選工具',
+      description: 'Webify 為日常檔案處理精選的實用瀏覽器工具。',
+      short: '精選',
       hint: '快速編輯',
     },
     'image-tools': {
       name: '圖片工具',
-      description: '在瀏覽器中直接調整尺寸、壓縮、裁切、轉換與處理圖片。',
+      description: '直接在瀏覽器中壓縮、調整尺寸和轉換圖片。',
       short: '圖片',
-      hint: '處理 PNG、JPG、WebP、SVG 與 HEIC',
+      hint: '處理 PNG、JPG、WebP 和 HEIC',
     },
     'document-tools': {
       name: '文件工具',
-      description: '在瀏覽器中直接檢視、合併、分割與處理文件。',
+      description: '直接在瀏覽器中合併和分割 PDF。',
       short: '文件',
-      hint: '合併、分割與預覽文件',
+      hint: '合併和分割 PDF',
     },
     'video-tools': {
       name: '影片工具',
-      description: '在瀏覽器本地擷取影格、建立縮圖與處理影片。',
+      description: '直接在瀏覽器中從影片擷取 JPEG 影格。',
       short: '影片',
-      hint: 'H.264 與 WebM 瀏覽器解碼',
+      hint: '瀏覽器支援的影片格式',
     },
     'privacy-tools': {
       name: '隱私工具',
@@ -200,13 +271,28 @@ export const messages = {
     },
     'metadata-tools': {
       name: '中繼資料工具',
-      description: '查看、編輯並移除檔案中的 EXIF、GPS 與其他中繼資料。',
+      description: '在瀏覽器中查看圖片的 EXIF、GPS 及其他中繼資料。',
       short: '中繼資料',
       hint: 'EXIF 與 GPS',
     },
   },
+  toolFacts: {
+    title: '{name}：格式與用法',
+    input: '輸入格式',
+    output: '輸出結果',
+    how: '使用方法',
+    privacy: '檔案隱私',
+    limitations: '限制',
+    localProcessing: '所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。',
+  },
   tools: {
     'exif-viewer': {
+      facts: {
+        input: 'JPEG、PNG 和 WebP。',
+        output: '頁面內預覽及可讀取的中繼資料欄位；不產生轉換後的檔案。',
+        how: '選擇一張圖片，查看分組欄位，展開「全部中繼資料」了解更多詳情。',
+        limitations: '只能顯示檔案中已有的中繼資料。WebP 檢查讀取 EXIF，不讀取 XMP 或 IPTC。此檢視器不會編輯或移除中繼資料。',
+      },
       name: 'EXIF 檢視器',
       description: '在瀏覽器中直接查看 EXIF 與圖片中繼資料。',
       keywords: 'EXIF 檢視器 中繼資料檢視 圖片中繼資料 相片中繼資料 查看 EXIF EXIF 資料',
@@ -216,6 +302,12 @@ export const messages = {
       seoDescription: '在瀏覽器中查看 EXIF、GPS 與圖片中繼資料。檔案留在你的裝置上。',
     },
     'video-frame-extractor': {
+      facts: {
+        input: '瀏覽器可以解碼的影片檔案；支援情況取決於容器和編解碼器。',
+        output: '原始解析度的 JPEG 影格，可逐張下載或打包為 ZIP 下載。',
+        how: '選擇影片，設定時間間隔或影格數，擷取後下載結果。',
+        limitations: '每次最多擷取 100 個影格。不支援的編解碼器無法解碼。大型影片和多影格結果受裝置記憶體限制；定位不保證精確到單一影格。',
+      },
       name: '影片影格擷取',
       description: '在瀏覽器中直接從影片擷取靜態影格。',
       keywords: '影片擷取影格 影片轉 JPEG 儲存影格 間隔 影格數',
@@ -225,6 +317,12 @@ export const messages = {
       seoDescription: '在瀏覽器中從影片儲存靜態 JPEG 影格。不會上傳。',
     },
     'screenshot-redactor': {
+      facts: {
+        input: '靜態 JPEG、PNG 和 WebP 螢幕截圖。',
+        output: '與輸入格式相同的遮蓋後圖片，由像素重新編碼，不複製原始 EXIF、GPS、XMP 或 IPTC。',
+        how: '選擇圖片，繪製區域，選擇實色遮蓋、模糊或像素化，然後匯出並檢查結果。',
+        limitations: '不支援 APNG 和動畫 WebP。模糊和像素化後資訊仍可能被辨認；敏感資訊請用實色遮蓋並檢查匯出檔案。大型圖片可能超出瀏覽器限制。',
+      },
       name: '截圖遮蓋',
       description: '在瀏覽器中直接模糊、加上馬賽克，或遮蓋截圖中的敏感區域。',
       keywords: '截圖遮蓋 遮蓋截圖 模糊截圖 馬賽克截圖 隱藏敏感資訊 圖片遮蓋 隱私',
@@ -234,6 +332,12 @@ export const messages = {
       seoDescription: '在瀏覽器中遮蓋、模糊截圖的敏感部分，或加上馬賽克。',
     },
     'compress-image': {
+      facts: {
+        input: '靜態 JPEG、PNG 和 WebP 圖片。',
+        output: '與輸入格式相同的圖片；若壓縮未減小檔案體積，則提供原檔案下載。',
+        how: '選擇一張圖片，設定 JPEG 或 WebP 品質，或使用 PNG 無損最佳化，然後壓縮並下載。',
+        limitations: '不支援 APNG 和動畫 WebP。JPEG 和 WebP 壓縮可能降低視覺品質。PNG 最佳化可能保留中繼資料；不保證檔案一定變小。',
+      },
       name: '壓縮圖片',
       description: '在瀏覽器中直接壓縮 JPEG、WebP 與 PNG 圖片。',
       keywords: '圖片壓縮 壓縮圖片 JPEG 壓縮 JPG 壓縮 WebP 壓縮 PNG 壓縮',
@@ -243,6 +347,12 @@ export const messages = {
       seoDescription: '在瀏覽器中壓縮 JPEG、WebP 與 PNG 圖片。檔案不會上傳。',
     },
     'remove-metadata': {
+      facts: {
+        input: '靜態 JPEG、PNG 和 WebP 圖片。',
+        output: '移除非必要中繼資料後的同格式圖片，不重新編碼像素。',
+        how: '選擇一張圖片，移除中繼資料，然後下載並檢查清理後的檔案。',
+        limitations: '可能保留正確顯示所需的色彩設定檔和方向。不支援 APNG 和動畫 WebP。不保證清除所有隱藏資料。',
+      },
       name: '移除中繼資料',
       description: '在瀏覽器中直接移除圖片中繼資料。',
       keywords: '移除圖片中繼資料 EXIF GPS 隱私 清除中繼資料',
@@ -252,6 +362,12 @@ export const messages = {
       seoDescription: '分享前，在瀏覽器中移除圖片的 EXIF 與 GPS 中繼資料。',
     },
     'resize-image': {
+      facts: {
+        input: '靜態 JPEG、PNG 和 WebP 圖片。',
+        output: '按指定寬高產生的同格式圖片。',
+        how: '選擇一張圖片，輸入尺寸，可鎖定長寬比，然後調整並下載。',
+        limitations: '不支援 APNG 和動畫 WebP。調整尺寸會重新編碼像素，不複製原始 EXIF、GPS、XMP 或 IPTC。過大的尺寸可能超出瀏覽器限制。',
+      },
       name: '調整圖片尺寸',
       description: '在瀏覽器中直接調整圖片尺寸。',
       keywords: '調整圖片尺寸 寬度 高度 長寬比',
@@ -261,6 +377,12 @@ export const messages = {
       seoDescription: '在瀏覽器中變更圖片寬度與高度，可選擇鎖定長寬比。',
     },
     'convert-image': {
+      facts: {
+        input: '靜態 JPEG、PNG 和 WebP 圖片。',
+        output: '所選輸出格式的 JPEG、PNG 或 WebP 圖片。',
+        how: '選擇一張圖片，選擇輸出格式，轉換後下載。',
+        limitations: '不支援 APNG 和動畫 WebP。JPEG 會將透明區域填充為白色。轉換會重新編碼像素且不複製原始中繼資料；輸出格式支援取決於瀏覽器。',
+      },
       name: '圖片轉換',
       description: '在瀏覽器中直接在常見格式之間轉換圖片。',
       keywords: '轉換圖片 圖片轉換 JPG PNG WebP',
@@ -271,14 +393,20 @@ export const messages = {
     },
     'crop-image': {
       name: '裁切圖片',
-      description: '依自訂範圍、16:9、1:1、4:5 等社群比例，或精確座標裁切圖片。',
+      description: '計畫中的工具：依自訂範圍、16:9、1:1、4:5 等社群比例，或精確座標裁切圖片。',
       keywords: '裁切圖片 長寬比 社群比例裁切',
       detail: '標準與自由比例',
       badge: '',
       seoTitle: '裁切圖片 | Webify.tools',
-      seoDescription: '在瀏覽器中依比例或精確範圍裁切圖片。',
+      seoDescription: '即將推出：在瀏覽器中依比例或精確範圍裁切圖片。',
     },
     'heic-to-jpg': {
+      facts: {
+        input: 'HEIC 和 HEIF 圖片檔案。',
+        output: 'JPEG 圖片。',
+        how: '選擇一張 HEIC 或 HEIF 圖片，等待預覽後轉換為 JPG 並下載。',
+        limitations: '需要瀏覽器支援 Worker 並有足夠記憶體。輸出為靜態圖片，不是圖片序列，也不複製原始 EXIF、GPS、XMP 或 IPTC。部分 HEIF 編碼可能無法解碼。',
+      },
       name: 'HEIC 轉 JPG',
       description: '在瀏覽器中直接將 HEIC 圖片轉為 JPG。',
       keywords: 'HEIC 轉 JPG HEIF 轉換 Apple 相片',
@@ -288,6 +416,12 @@ export const messages = {
       seoDescription: '在瀏覽器中將 HEIC 與 HEIF 相片轉為 JPG。',
     },
     'png-optimizer': {
+      facts: {
+        input: '靜態 PNG 圖片。',
+        output: '無損最佳化的 PNG；若最佳化沒有減小體積，則提供原檔案。',
+        how: '選擇一張 PNG，執行最佳化並下載結果。',
+        limitations: '不支援 APNG。PNG 中繼資料可能保留；需要時請使用「移除中繼資料」。若最佳化工具資源尚未快取，載入需要連線。不保證檔案一定變小。',
+      },
       name: 'PNG 最佳化',
       description: '最佳化 PNG 圖片，不損失畫質。',
       keywords: 'PNG 最佳化 最佳化 PNG 無損 靜態 PNG',
@@ -298,14 +432,20 @@ export const messages = {
     },
     'svg-optimizer': {
       name: 'SVG 最佳化',
-      description: '精簡 SVG 檔案、清理向量路徑，並縮小向量檔案。',
+      description: '計畫中的工具：精簡 SVG 檔案、清理向量路徑，並縮小向量檔案。',
       keywords: 'SVG 最佳化 精簡 SVG 清理向量',
       detail: '無損縮小向量',
       badge: '',
       seoTitle: 'SVG 最佳化 | Webify.tools',
-      seoDescription: '在瀏覽器中精簡 SVG 標記。',
+      seoDescription: '即將推出：在瀏覽器中精簡 SVG 標記。',
     },
     'merge-pdf': {
+      facts: {
+        input: '至少兩份未加密的 PDF 檔案。',
+        output: '按所選檔案順序包含原始頁面的一份 PDF。',
+        how: '選擇 PDF，調整順序，合併並下載。',
+        limitations: '不支援密碼保護或無法讀取的 PDF。大型文件受裝置記憶體限制。合併複製頁面，不移除中繼資料，也不保證保留表單、書籤或簽章等文件層級功能。',
+      },
       name: '合併 PDF',
       description: '將多個 PDF 檔案合併為一個。',
       keywords: '合併 PDF 組合 PDF 連接 PDF PDF 合併',
@@ -315,6 +455,12 @@ export const messages = {
       seoDescription: '在瀏覽器中將多個 PDF 檔案合併成一份文件。檔案不會上傳。',
     },
     'split-pdf': {
+      facts: {
+        input: '一份未加密的 PDF 檔案。',
+        output: '按每頁或每個自訂範圍產生的獨立 PDF。',
+        how: '選擇 PDF，選擇「每一頁」或輸入以逗號分隔的範圍，例如 1-3, 4-7，分割後逐份下載。',
+        limitations: '不支援密碼保護或無法讀取的 PDF。自訂範圍不能重疊；未列出的頁面不會包含在結果中。大型文件受裝置記憶體限制。分割不會移除中繼資料，也可能無法保留文件層級功能。',
+      },
       name: '分割 PDF',
       description: '依頁面或自訂範圍分割 PDF。',
       keywords: '分割 PDF 拆分 PDF PDF 分割 分割 PDF 頁面',
@@ -325,7 +471,7 @@ export const messages = {
     },
     'document-viewer': {
       name: '文件檢視器',
-      description: '在瀏覽器中直接開啟並預覽文件。',
+      description: '計畫中的工具：在瀏覽器中直接開啟並預覽文件。',
       keywords: '文件檢視器 檔案檢視器 PDF 檢視器 Word 檢視器 DOCX XLSX',
       detail: '即將推出',
       badge: '',
@@ -334,30 +480,30 @@ export const messages = {
     },
     'video-thumbnail': {
       name: '影片縮圖',
-      description: '從本地影片挑選一個影格，並儲存為 PNG 或 JPG。',
+      description: '計畫中的工具：從本地影片挑選一個影格，並儲存為 PNG 或 JPG。',
       keywords: '影片縮圖 擷取影格 PNG JPG',
       detail: '毫秒精度',
       badge: '',
       seoTitle: '影片縮圖 | Webify.tools',
-      seoDescription: '在瀏覽器中將單一影片影格儲存為 PNG 或 JPG。',
+      seoDescription: '即將推出：在瀏覽器中將單一影片影格儲存為 PNG 或 JPG。',
     },
     'video-contact-sheet': {
       name: '影片分鏡表',
-      description: '建立附有時間戳記的影格格線，用來概覽影片。',
+      description: '計畫中的工具：建立附有時間戳記的影格格線，用來概覽影片。',
       keywords: '影片分鏡表 影片縮圖總覽 分鏡 縮圖',
       detail: '可調格線',
       badge: '',
       seoTitle: '影片分鏡表 | Webify.tools',
-      seoDescription: '在瀏覽器中建立影片影格分鏡表。',
+      seoDescription: '即將推出：在瀏覽器中建立影片影格分鏡表。',
     },
     'video-mute': {
       name: '影片靜音與去除音訊',
-      description: '從 MP4 或 WebM 檔案移除音軌，且不重新編碼影片。',
+      description: '計畫中的工具：從 MP4 或 WebM 檔案移除音軌，且不重新編碼影片。',
       keywords: '影片靜音 移除音訊 去除音軌 MP4 WebM',
       detail: '快速分離',
       badge: '',
       seoTitle: '影片靜音與去除音訊 | Webify.tools',
-      seoDescription: '在瀏覽器中移除影片音訊。',
+      seoDescription: '即將推出：在瀏覽器中移除影片音訊。',
     },
   },
   dock: {
@@ -815,7 +961,7 @@ export const messages = {
       overviewTitle: '1. 概述',
       overviewBody: `Webify.tools 是提供瀏覽器工具的網站，用來處理圖片、影片、文件與中繼資料等日常工作。公開工具不需要帳戶。頁面不會向您索取姓名、電子郵件或密碼。
 
-本網站營運者的法律實體名稱、營業地址與支援電子郵件尚未公布。本政策描述的是目前程式碼庫中實際建置與設定的產品，不描述另一項服務。
+營運者尚未公布法律實體名稱或營業地址。聯絡電子郵件已在下方「聯絡」部分公布。本政策描述的是目前程式碼庫中實際建置與設定的產品，不描述另一項服務。
 
 您選擇的檔案在瀏覽器中處理。這些檔案不會上傳到 Webify 的伺服器，Webify 也不會保存檔案內容。開啟網站仍會產生一般的網路請求。這些請求與檔案處理是分開的，下文另外說明。
 
@@ -835,7 +981,7 @@ export const messages = {
 
 檔案能否處理取決於瀏覽器、裝置與檔案本身。[使用條款](terms)說明這些限制。`,
       metadataTitle: '3. 中繼資料',
-      metadataBody: `部分工具會在本地讀取中繼資料，以便顯示或移除。EXIF 檢視器可以讀取 JPEG、PNG 或 WebP 檔案中存在的中繼資料，包括 EXIF、GPS、XMP 與 IPTC，也可以顯示檔案名稱。這些值只顯示在頁面上，不會傳送給 Webify，也不會寫入分析服務。
+      metadataBody: `部分工具會在本地讀取中繼資料，以便顯示或移除。EXIF 檢視器接受 JPEG、PNG 和 WebP，並顯示檔案名稱和檔案中可讀取的中繼資料。支援的 JPEG 欄位包括 EXIF、GPS、XMP 與 IPTC；WebP 檢查只讀取 EXIF，不讀取 XMP 或 IPTC。這些值只顯示在頁面上，不會傳送給 Webify，也不會寫入分析服務。
 
 JPEG、PNG 與 WebP 的中繼資料移除在瀏覽器中進行。它會移除非必要中繼資料，並可以保留色彩描述檔，以及正確顯示相片所需的方向值。這並不表示每一種可能隱藏的資料都已被清除。
 
@@ -857,7 +1003,7 @@ Webify 不會有意收集中繼資料值、GPS 座標或檔案名稱。`,
 
 Webify 的工具程式不會把檔案內容、中繼資料值或檔案名稱加入這些請求。使用工具時，應用程式不會把您的 IP 位址寫入自己的資料庫。託管方仍然能看到該請求，見下文基礎設施一節。
 
-軟體包含可選的帳戶、付款和分析程式。在目前程式碼庫的設定中，這些功能是關閉的。沒有登入頁面，付款已停用，也沒有設定分析評估 ID。它們不屬於使用工具的一部分。如果以後開啟，必須更新本政策。請參閱下面的身分驗證和分析章節。`,
+Google Analytics 4 已啟用，用於了解頁面的使用情況。軟體還包含可選的帳戶和付款程式。目前程式碼庫的設定沒有登入頁面，付款已停用。使用工具不需要帳戶或付款。請參閱下面的身分驗證和分析章節。`,
       useTitle: '5. 我們如何使用資訊',
       useBody: `請求資訊用於：
 
@@ -868,7 +1014,7 @@ Webify 的工具程式不會把檔案內容、中繼資料值或檔案名稱加�
 
 Webify 不會為這些目的使用檔案內容或中繼資料。Webify 不出售個人資訊。`,
       storageTitle: '6. Cookie 與瀏覽器儲存',
-      storageBody: `Webify 使用一個第一方 Cookie 和一筆 localStorage 紀錄。二者不是同一事物，也不保存您的檔案。
+      storageBody: `Webify 的語言和最近使用工具功能使用一個第一方 Cookie 和一筆 localStorage 紀錄。二者不是同一事物，也不保存您的檔案。
 
 Cookie 的名稱是 webify-locale。它保存您正在使用的語言代碼，例如 en 或 ja。當您開啟帶有語言前綴的頁面或選擇語言時會設定它，路徑為 /，SameSite=Lax，有效期最長一年。它不保存檔案、姓名或帳戶資料。
 
@@ -878,13 +1024,13 @@ localStorage 使用鍵 webify:recent-tools。它記住您開啟過的最多六�
 
 您可以在瀏覽器中刪除該 Cookie 和已保存的清單。工具仍然可以執行。底部工具列可能會忘記最近使用的工具，在您再次選擇之前，網站也可能使用預設語言。
 
-目前程式碼庫的設定不會載入分析 Cookie 或廣告 Cookie。下文所述的可選 Google Analytics 並未啟用。`,
+公開頁面還執行 Google Analytics 4，可能設定分析 Cookie，詳見下文。Webify 不載入廣告指令碼。`,
       analyticsTitle: '7. 分析',
-      analyticsBody: `Webify.tools 目前不傳送分析資料。只有在設定了形如 G-XXXXXXXX 的評估 ID 時，軟體才會載入 Google Analytics 4（gtag.js）。目前程式碼庫的設定把該 ID 留空，因此不會加入指令碼，也不會把頁面瀏覽傳送給 Google。
+      analyticsBody: `應用載入 Google Analytics 4（gtag.js），用於了解頁面的使用情況。已部署的網站還載入來自 static.cloudflareinsights.com 的 Cloudflare 統計 beacon，其設定在此程式碼庫之外管理。關閉 Google Analytics 不會關閉託管層的這些統計。
 
-如果設定了該 ID，目前程式會在導覽後傳送頁面路徑、不含查詢參數或片段的頁面位址，以及文件標題。它不會傳送檔案內容、檔案名稱、中繼資料，也不會傳送結帳或身分驗證 URL 中的查詢參數。程式沒有開啟無 Cookie 模式。Google 的指令碼可以設定自己的 Cookie，並按照 [Google 隱私權政策](https://policies.google.com/privacy) 處理這次存取。該整合在目前程式碼庫的設定中沒有執行。
+程式在首次造訪和頁面切換後傳送頁面瀏覽事件，包括頁面路徑、文件標題、頁面位址及參照位址。頁面位址和參照位址均去掉查詢參數和片段。應用不會把檔案內容、檔案名稱或中繼資料加入分析。程式沒有開啟無 Cookie 模式。Google 的指令碼可以設定分析 Cookie，並按照 [Google 隱私權政策](https://policies.google.com/privacy) 處理造訪。應用設定關閉了 Google Signals 和廣告個人化。
 
-本政策不是同意對話框。網站目前不會請您接受分析或廣告 Cookie，因為這些指令碼沒有載入。沒有安裝其他分析產品。公開頁面不包含錯誤監控 SDK。`,
+本政策不是同意對話框。公開頁面未提供分析或廣告同意對話框。應用程式碼未安裝其他分析產品或第三方錯誤監控 SDK。Cloudflare 統計見基礎設施部分。`,
       advertisingTitle: '8. 廣告',
       advertisingBody: 'Webify.tools 目前不展示第三方廣告。它不載入 Google AdSense 或任何其他廣告指令碼。沒有頁面會請求廣告聯播網。',
       authenticationTitle: '9. 身分驗證與付款',
@@ -904,7 +1050,9 @@ Cloudflare D1 資料庫繫結用於可選的帳戶和帳單程式。使用工具
 
 檔案在本地處理，並不表示網站完全收不到伺服器端資料。頁面請求仍然存在。檔案內容是另一回事，不屬於這些請求。
 
-本政策點名的提供者，是軟體實際使用或可以選擇性啟用的提供者。這不是一份推測性的供應商清單。`,
+本政策點名的提供者，是軟體實際使用或可以選擇性啟用的提供者。這不是一份推測性的供應商清單。
+
+已部署的網站載入 Cloudflare 統計 beacon，並可向 Cloudflare 傳送網站統計資料。回應標頭還為支援此功能的瀏覽器啟用失敗的網站請求的網路錯誤記錄。這些服務涉及網站請求與效能，不涉及工具中所選檔案的內容。具體欄位、設定和保留期限需要核對託管設定及 [Cloudflare 隱私權政策](https://www.cloudflare.com/privacypolicy/)。`,
       retentionTitle: '11. 資料保留',
       retentionBody: `您用目前工具處理的檔案不會被上傳，也不會保留在 Webify 的伺服器上。除非您自行儲存，輸出留在您的裝置上。只保存在記憶體中的結果會在您離開頁面時捨棄。您可以刪除已經下載的檔案。
 
@@ -936,13 +1084,15 @@ Webify 沒有為託管紀錄、抽樣追蹤或可選的帳戶與帳單紀錄規�
       acceptanceTitle: '1. 接受本條款',
       acceptanceBody: '使用 Webify.tools 即表示您同意本使用條款。[隱私政策](privacy)說明網站如何處理資訊，並適用於該使用。如果您不同意，請不要使用本網站。',
       aboutTitle: '2. 關於 Webify.tools',
-      aboutBody: `Webify.tools 提供以瀏覽器為基礎的工具，用來處理檔案和其他日常網頁任務。例子包括圖片、影片影格、文件、隱私工具和中繼資料。列出的工具可能尚未完成。標示為即將推出的頁面可能還不能處理檔案。
+      aboutBody: `Webify.tools 提供以瀏覽器為基礎的工具，用來處理檔案和其他日常網頁任務。例子包括圖片、影片影格、文件、隱私工具和中繼資料。列出的工具可能尚未完成。標示為即將推出的頁面尚不能處理檔案。
 
 工具可以被新增、變更或移除。我們不承諾每一項目前或列出的功能都會一直提供。`,
       localTitle: '3. 以瀏覽器為基礎的本地處理',
-      localBody: `許多工具在您的瀏覽器中處理檔案，而不是在 Webify 的伺服器上處理。結果可能取決於您的瀏覽器及其支援的格式、裝置記憶體、裝置效能、檔案大小和檔案格式。很大的影片、不常見的 PDF 或不支援的圖片可能失敗，也可能大到瀏覽器無法解碼。
+      localBody: `目前可用的檔案工具在您的瀏覽器中處理檔案，而不是在 Webify 的伺服器上處理。結果可能取決於您的瀏覽器及其支援的格式、裝置記憶體、裝置效能、檔案大小和檔案格式。很大的影片、不常見的 PDF 或不支援的圖片可能失敗，也可能大到瀏覽器無法解碼。
 
-本地處理並不承諾每個檔案都能處理成功，也不承諾輸出會與其他應用程式一致。[隱私政策](privacy)說明哪些內容留在您的裝置上，以及一般頁面請求仍會傳送什麼。`,
+本地處理並不承諾每個檔案都能處理成功，也不承諾輸出會與其他應用程式一致。[隱私政策](privacy)說明哪些內容留在您的裝置上，以及一般頁面請求仍會傳送什麼。
+
+開啟頁面和載入尚未快取的處理資源需要連線。本地檔案處理不保證頁面或每個工具都能離線使用。`,
       filesTitle: '4. 您的檔案與內容',
       filesBody: `您保留所處理檔案和其他內容的所有權。Webify 不會因為檔案在本地被處理就取得該檔案的所有權，目前工具也不會收到該檔案的複本。
 
@@ -964,7 +1114,7 @@ Webify 沒有為託管紀錄、抽樣追蹤或可選的帳戶與帳單紀錄規�
 
 截圖遮蓋可以用實心色彩覆蓋一個區域，也可以模糊或加上馬賽克。對於敏感資訊，不透明的實心覆蓋通常比模糊或馬賽克更穩妥。模糊和馬賽克只是在視覺上遮住細節。它們並不適合每一種敏感用途，結果有時仍可辨認。匯出檔是根據像素重新編碼的新圖片，因此不複製 EXIF、GPS、XMP 或 IPTC。這並不使圖片本身可以安全分享。分享之前請檢查匯出的檔案。Webify 不承諾遮蓋是完整的，或足以滿足您的目的。`,
       thirdPartiesTitle: '7. 第三方服務',
-      thirdPartiesBody: '託管依賴 Cloudflare。軟體還包含 Google Analytics 4、Clerk 和 Creem 付款的可選整合。在目前程式碼庫的設定中，分析和付款是關閉的，只有在建置時提供金鑰才會包含 Clerk。[隱私政策](privacy)說明其中哪些適用於公開網站。當某個第三方實際被使用時，其條款和隱私權政策也適用於服務的那一部分。Webify 不控制這些獨立做法。',
+      thirdPartiesBody: '託管依賴 Cloudflare。軟體還包含 Google Analytics 4、Clerk 和 Creem 付款的可選整合。在目前程式碼庫的設定中，Google Analytics 4 已啟用，付款是關閉的。只有在建置時提供金鑰才會包含 Clerk。[隱私政策](privacy)說明其中哪些適用於公開網站。當某個第三方實際被使用時，其條款和隱私權政策也適用於服務的那一部分。Webify 不控制這些獨立做法。',
       intellectualPropertyTitle: '8. 智慧財產權',
       intellectualPropertyBody: `除您提供的檔案外，本網站、Webify 名稱與品牌、介面，以及為 Webify 編寫的軟體，受適用於它們的權利和授權約束。使用工具並不把這些權利移轉給您，也不賦予您複製本網站的權利，但您根據適用法律已經享有的權利除外。
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const { unprefixedPath } = useLocaleRoute()
 const isToolPage = computed(() => /^\/(image|document|video|privacy|metadata)-tools\/[^/]+\/?$/.test(unprefixedPath.value))
-const isContentPage = computed(() => ['/about', '/privacy', '/terms'].includes(unprefixedPath.value))
+const isContentPage = computed(() => ['/about', '/faq', '/privacy', '/terms'].includes(unprefixedPath.value))
 </script>
 <template>
   <div class="tools-layout" :class="{ 'tools-layout-tool': isToolPage }">

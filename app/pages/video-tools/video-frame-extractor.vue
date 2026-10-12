@@ -17,6 +17,11 @@ usePageSeo({
   title: () => tool.value.seoTitle,
   description: () => tool.value.seoDescription,
 })
+useBreadcrumbStructuredData(() => [
+  { name: t('common.home'), path: localePath('/') },
+  { name: category.value.name, path: localePath('/video-tools') },
+  { name: tool.value.name, path: localePath('/video-tools/video-frame-extractor') },
+])
 const userMessage = useUserMessage()
 
 const file = shallowRef<File | null>(null)
@@ -331,6 +336,7 @@ onBeforeUnmount(reset)
         </a>
       </template>
     </ImagePreviewer>
+    <ToolsFacts id="video-frame-extractor" />
   </div>
 </template>
 

@@ -8,7 +8,8 @@ export interface Tool {
   section?: string
   badgeTone?: 'privacy' | 'video' | 'image'
   tone?: string
-  popularity?: number
+  /** Unset until real popularity data is available; zero is a valid count. */
+  popularity?: number | null
   /** This tool processes selected files entirely on the user's device. */
   localOnly?: boolean
   /** Add a ready, indexable tool page to sitemap.xml. */
@@ -17,7 +18,7 @@ export interface Tool {
 
 export const tools = [
   { id: 'exif-viewer', url: '/metadata-tools/exif-viewer', category: 'metadata-tools', status: 'ready', icon: 'i-lucide-file-search', localOnly: true, indexable: true, section: 'metadata', tone: 'neutral' },
-  { id: 'video-frame-extractor', url: '/video-tools/video-frame-extractor', indexable: true, category: 'video-tools', status: 'ready', icon: 'i-lucide-film', section: 'popular', badgeTone: 'video', tone: 'indigo' },
+  { id: 'video-frame-extractor', url: '/video-tools/video-frame-extractor', localOnly: true, indexable: true, category: 'video-tools', status: 'ready', icon: 'i-lucide-film', section: 'popular', badgeTone: 'video', tone: 'indigo' },
   { id: 'screenshot-redactor', url: '/privacy-tools/screenshot-redactor', category: 'privacy-tools', status: 'ready', icon: 'i-lucide-eye-off', localOnly: true, indexable: true, section: 'popular', badgeTone: 'privacy', tone: 'emerald' },
   { id: 'compress-image', url: '/image-tools/compress-image', indexable: true, category: 'image-tools', status: 'ready', icon: 'i-lucide-minimize-2', localOnly: true, section: 'popular', badgeTone: 'image', tone: 'blue' },
   { id: 'remove-metadata', url: '/privacy-tools/remove-metadata', category: 'privacy-tools', status: 'ready', localOnly: true, indexable: true, icon: 'i-lucide-braces', section: 'popular', badgeTone: 'privacy', tone: 'purple' },

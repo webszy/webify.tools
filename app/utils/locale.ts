@@ -13,6 +13,13 @@ export function buildLocalePath(locale: Locale, path: string): string {
   return `/${locale}${unprefixed}`
 }
 
+/** Locale homepages keep a slash; other public paths omit it. Preserve query/hash. */
+export function normalizePublicPath(path: string): string {
+  const [, pathname = '/', suffix = ''] = path.match(/^([^?#]*)(.*)$/) || []
+  const trimmed = pathname.replace(/\/+$/, '') || '/'
+  return `${isSupportedLocale(trimmed.slice(1)) ? `${trimmed}/` : trimmed}${suffix}`
+}
+
 export function switchLocalePath(path: string, locale: Locale, knownPaths?: readonly string[]): string {
   const hashIndex = path.indexOf('#')
   const hash = hashIndex >= 0 ? path.slice(hashIndex) : ''

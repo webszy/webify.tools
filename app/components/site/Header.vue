@@ -19,9 +19,10 @@ const languageItems = computed(() => [
   })),
 ])
 const navigation = computed(() => [
+  { label: t('nav.about'), to: localePath('/about') },
+  { label: t('nav.faq'), to: localePath('/faq') },
   { label: t('nav.privacy'), to: localePath('/privacy') },
   { label: t('nav.terms'), to: localePath('/terms') },
-  { label: t('nav.about'), to: localePath('/about') },
 ])
 const toolMenuItems = computed(() => [
   [{ label: t('nav.allTools'), to: localePath('/'), exact: true }],
