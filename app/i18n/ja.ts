@@ -69,7 +69,7 @@ export const messages = {
     seoDescription: '画像、動画、プライバシー、日常の作業に使えるシンプルなツール。ブラウザ内で処理し、Webify のサーバーには送信しません。',
     localBadge: '端末内でファイルを処理 · アップロード不要',
     titleBefore: '画像・動画・PDF ツール。',
-    titleAccent: 'ブラウザで、そのまま。',
+    titleAccent: 'すべては Webify。',
     subtitle: '画像の圧縮・形式変換、動画のフレーム抽出、スクリーンショットの墨消し、PDF の結合・分割を、すべてブラウザで。',
     filterTools: 'ツールを絞り込む',
     all: 'すべて',

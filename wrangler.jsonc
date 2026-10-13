@@ -10,6 +10,12 @@
     "binding": "ASSETS",
     "directory": ".output/public"
   },
+  "routes": [
+    {
+      "pattern": "webify.tools",
+      "custom_domain": true
+    }
+  ],
   "observability": {
     "enabled": true,
     "traces": {
@@ -18,19 +24,11 @@
     }
   },
   "vars": {
-    "APP_ENVIRONMENT": "development",
-    "APP_URL": "http://localhost:3000",
-    "NUXT_PUBLIC_SITE_URL": "http://localhost:3000",
+    "APP_ENVIRONMENT": "production",
+    "APP_URL": "https://webify.tools",
+    "NUXT_PUBLIC_SITE_URL": "https://webify.tools",
     "NUXT_PUBLIC_GA_MEASUREMENT_ID": "G-01SV8MRTCG",
     "NUXT_CREEM_PAYMENT_ENABLED": "false",
     "NUXT_PUBLIC_CREEM_PAYMENT_ENABLED": "false"
-  },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "webify-tools-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
-      "migrations_dir": "drizzle"
-    }
-  ]
+  }
 }

@@ -71,7 +71,7 @@ export const en = {
     seoDescription: 'Fast, simple tools for images, videos, privacy, and everyday web tasks. Processed locally in your browser.',
     localBadge: 'Local file processing · No file uploads',
     titleBefore: 'Image, video & PDF tools. ',
-    titleAccent: 'Right in your browser.',
+    titleAccent: 'All in Webify.',
     subtitle: 'Compress images, convert formats, extract video frames, redact screenshots, and merge or split PDFs — all in your browser.',
     filterTools: 'Filter tools',
     all: 'All',

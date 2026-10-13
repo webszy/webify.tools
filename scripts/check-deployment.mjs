@@ -1,13 +1,15 @@
 import { readFileSync } from 'node:fs'
 const config = JSON.parse(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'))
+const warnings = []
 const issues = []
-if (!config.d1_databases?.[0]?.database_id || config.d1_databases[0].database_id === '00000000-0000-0000-0000-000000000000') issues.push('Set your own D1 database_id in wrangler.jsonc.')
-if (config.vars.APP_ENVIRONMENT !== 'production') issues.push('Set APP_ENVIRONMENT=production for live deployment (development uses the Creem test API).')
+if (!config.d1_databases?.[0]?.database_id || config.d1_databases[0].database_id === '00000000-0000-0000-0000-000000000000') warnings.push('D1 database_id is not set in wrangler.jsonc. Billing and account APIs stay unavailable.')
+if (config.vars.APP_ENVIRONMENT !== 'production') warnings.push('APP_ENVIRONMENT is not production. Development uses the Creem test API.')
+if (!process.env.NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY || !process.env.NUXT_CLERK_SECRET_KEY) warnings.push('Clerk keys are not set in the build environment. Sign-in stays off until both keys are configured.')
 try {
   const origin = new URL(config.vars.APP_URL)
   if (origin.protocol !== 'https:' || origin.origin !== config.vars.APP_URL || origin.hostname === 'example.com') throw new Error()
 } catch { issues.push('Set APP_URL to your real HTTPS origin without a trailing slash or path.') }
-if (!process.env.NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY || !process.env.NUXT_CLERK_SECRET_KEY) issues.push('Set both Clerk keys in the build environment/.env, and separately in Worker secrets.')
 if (config.vars.NUXT_PUBLIC_SITE_URL !== config.vars.APP_URL) issues.push('NUXT_PUBLIC_SITE_URL must match APP_URL.')
+if (warnings.length) console.warn(warnings.join('\n'))
 if (issues.length) { console.error(issues.join('\n')); process.exit(1) }
-console.log('Deployment configuration checked. Ensure Worker secrets and D1 migrations are provisioned before deploying.')
+console.log('Deployment configuration checked.')

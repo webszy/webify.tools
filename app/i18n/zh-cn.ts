@@ -69,7 +69,7 @@ export const messages = {
     seoDescription: '快速、简单的图片、视频、隐私和日常网页工具。在浏览器本地处理，不会上传到 Webify 服务器。',
     localBadge: '文件本地处理 · 无需上传文件',
     titleBefore: '图片、视频与 PDF 工具。',
-    titleAccent: '就在浏览器中。',
+    titleAccent: '尽在 Webify。',
     subtitle: '压缩图片、转换格式、提取视频帧、遮盖截图敏感信息，以及合并或拆分 PDF — 都在浏览器中完成。',
     filterTools: '筛选工具',
     all: '全部',

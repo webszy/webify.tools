@@ -67,7 +67,7 @@ export const messages = {
     seoDescription: 'Herramientas rápidas y sencillas para imágenes, vídeos, privacidad y tareas web de cada día. Procesado en local en tu navegador.',
     localBadge: 'Procesado local de archivos · Sin subir archivos',
     titleBefore: 'Herramientas para imágenes, vídeos y PDF. ',
-    titleAccent: 'En tu navegador.',
+    titleAccent: 'Todo en Webify.',
     subtitle: 'Comprime imágenes, convierte formatos, extrae fotogramas de vídeo, oculta datos en capturas y une o divide PDF — todo en tu navegador.',
     filterTools: 'Filtrar herramientas',
     all: 'Todas',
