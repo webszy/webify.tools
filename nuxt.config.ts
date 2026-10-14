@@ -1,7 +1,8 @@
 import { legacyDocumentRedirectRules } from './app/utils/legacy-document-redirects'
 
-const clerkConfigured = Boolean(process.env.NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY?.trim() && process.env.NUXT_CLERK_SECRET_KEY?.trim())
-const creemPaymentEnabled = process.env.NUXT_CREEM_PAYMENT_ENABLED === 'true'
+const serverApiEnabled = process.env.NUXT_SERVER_API_ENABLED === 'true'
+const clerkConfigured = serverApiEnabled && Boolean(process.env.NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY?.trim() && process.env.NUXT_CLERK_SECRET_KEY?.trim())
+const creemPaymentEnabled = serverApiEnabled && process.env.NUXT_CREEM_PAYMENT_ENABLED === 'true'
 export default defineNuxtConfig({
   hooks: {
     'pages:extend'(pages) {
@@ -25,7 +26,11 @@ export default defineNuxtConfig({
   // PNG's optimizer is dynamically imported inside the dedicated browser Worker.
   vite: { worker: { format: 'es' } },
   css: ['~/assets/css/main.css'],
-  nitro: { preset: 'cloudflare-module' },
+  nitro: {
+    preset: 'cloudflare-module',
+    // Keep business API sources for later, without generating their Worker routes.
+    ignore: serverApiEnabled ? [] : ['api/**'],
+  },
   routeRules: {
     ...legacyDocumentRedirectRules(),
   },

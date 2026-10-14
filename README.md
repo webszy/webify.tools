@@ -4,7 +4,7 @@
 
 ## 已保留
 
-- `/` 通用首页。登录、注册与支付页面暂时下线；后台 Clerk 与 billing API 保留。
+- `/` 通用首页。登录、注册与支付页面暂时下线；Clerk 与 billing 源码保留，业务 API 默认不参与构建。
 - Clerk 会话鉴权与 D1 本地用户同步仍由受保护 API 使用。
 - Creem 一次性购买、商品价格校验、幂等订单、HMAC webhook 验签、原子发放额度、退款按比例回收、争议记录。
 - 可选 GA4，关闭默认自动 pageview，由 Nuxt 页面切换上报路径；查询参数和 hash 不传入 pageview。
@@ -28,6 +28,18 @@ pnpm dev
 默认访问 `http://localhost:3000`。不填密钥也可查看首页、工具和法律页面。默认 D1 使用占位 ID，仅用于本地模拟，不连接原项目数据库。
 
 `.env` 由 Nuxt 开发/构建脚本读取；`.dev.vars` 为 Wrangler 本地运行环境。不要把 `.env` 当作生产 Worker secrets，也不要提交这两个文件。Clerk 模块是否加载是在 Nuxt 启动/构建时确定的，所以配置后必须重启/重新构建。
+
+## 服务端 API 构建开关
+
+默认 `NUXT_SERVER_API_ENABLED=false`。Nitro 不扫描 `server/api/**`，因此 `/api/billing/**`、`/api/webhooks/creem` 和 `/api/me` 不生成路由，也不打包到 Worker；Clerk 模块和支付开关也停用。源码和测试保留，页面 SSR、`/sitemap.xml` 与 `/robots.txt` 正常构建。
+
+需要恢复业务 API 时，在 `.env` 中设置 `NUXT_SERVER_API_ENABLED=true`，配置所需的 Clerk、D1 和 Creem 后重新启动或构建。也可以一次性启用部署：
+
+```sh
+NUXT_SERVER_API_ENABLED=true pnpm run deploy
+```
+
+这是构建开关，仅修改 Cloudflare 的运行时环境变量不会恢复已经排除的接口。
 
 ## Clerk
 
@@ -75,16 +87,15 @@ GA4 已配置为 `G-01SV8MRTCG`，Nuxt 默认值、Worker vars 和本地环境�
 
 ## 部署到自己的 Worker / D1
 
-本模板未创建或部署任何云资源。先登录 Wrangler，创建你自己的 D1：
+默认工具站模式不需要 D1、Clerk 或 Creem。先登录 Wrangler：
 
 ```sh
 pnpm exec wrangler login
-pnpm exec wrangler d1 create your-app-db
 ```
 
-编辑 `wrangler.jsonc`：Worker name、D1 database_name/database_id；将 `APP_ENVIRONMENT` 改为 `production`、`APP_URL` 与 `NUXT_PUBLIC_SITE_URL` 改成自己的 HTTPS origin。按需添加自定义域名 routes，配置站点名称、GA ID、支付开关。现有配置未绑定原项目域名或资源。
+编辑 `wrangler.jsonc`：Worker name；将 `APP_ENVIRONMENT` 改为 `production`、`APP_URL` 与 `NUXT_PUBLIC_SITE_URL` 改成自己的 HTTPS origin。按需添加自定义域名 routes，配置站点名称、GA ID。启用业务 API 时，再创建并绑定你自己的 D1，配置支付开关。
 
-生产 secrets 使用 Wrangler 独立设置（不要提交到源码）：
+启用业务 API 时，生产 secrets 使用 Wrangler 独立设置（不要提交到源码）：
 
 ```sh
 pnpm exec wrangler secret put NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY
@@ -96,15 +107,18 @@ pnpm exec wrangler secret put CREEM_WEBHOOK_SECRET
 Clerk publishable key 是公开配置，也可作为 vars；secret key 和 Creem keys 必须保持服务端 secret。构建环境的 `.env`/CI 也需配置两个 Clerk keys，以启用 Clerk 模块。以上命令仅为操作说明，本次抽取未执行。
 
 ```sh
+# 以下数据库步骤仅在启用业务 API 时需要
 pnpm db:deploy
 pnpm db:seed
 # 在自己的远端 D1 执行正式商品映射 SQL
 pnpm cf-typegen
-pnpm deploy:check
-pnpm deploy
+
+# 默认工具站模式只需构建检查和部署
+pnpm run deploy:check
+pnpm run deploy
 ```
 
-`deploy` 包含占位 D1 ID、生产 origin 和 Clerk 构建配置检查。`deploy:check` 仅构建和 dry-run 打包，不验证远端 secrets、Clerk 登录或真实支付。生产部署不会自动上传本地 `.env`。
+`deploy` 检查生产 origin，仅在启用业务 API 时提示缺少 D1 或 Clerk 配置。`deploy:check` 仅构建和 dry-run 打包，不验证远端 secrets、Clerk 登录或真实支付。生产部署不会自动上传本地 `.env`。
 
 ## 验证和开发
 

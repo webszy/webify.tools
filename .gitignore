@@ -23,8 +23,4 @@ node_modules
 
 # Local code index
 .codegraph
-
-.env
-.env.*
-!.env.example
 coverage
