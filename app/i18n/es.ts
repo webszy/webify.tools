@@ -518,7 +518,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     navigate: 'Navegar',
     open: 'Abrir',
     close: 'Cerrar',
-    explore: 'Explorar herramientas · ⌘K',
+    explore: 'Haz clic para explorar todas las herramientas',
     exploreHint: '⌘ / Ctrl + K para explorar herramientas',
     shortcutKey: '⌘ / Ctrl K',
     comingNamed: '{name}: próximamente',

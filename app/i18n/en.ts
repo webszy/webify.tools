@@ -522,7 +522,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     navigate: 'Navigate',
     open: 'Open',
     close: 'Close',
-    explore: 'Explore tools · ⌘K',
+    explore: 'Click to explore All tools',
     exploreHint: '⌘ / Ctrl + K to explore tools',
     shortcutKey: '⌘ / Ctrl K',
     comingNamed: '{name}: coming',

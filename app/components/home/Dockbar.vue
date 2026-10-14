@@ -12,6 +12,10 @@ const source = computed(() => props.items ?? localizedTools.value)
 const isOpen = ref(false)
 const mode = ref<'browse' | 'search'>('browse')
 const reducedMotion = ref(false)
+const wCue = ref<'off' | 'intro' | 'idle'>('off')
+let introPlayed = false
+let introTimer = 0
+let idleTimer = 0
 const query = ref('')
 const category = ref('all')
 const searchInput = useTemplateRef<HTMLInputElement>('searchInput')
@@ -163,10 +167,12 @@ function cacheDockItems() {
 function updateMagnification() {
   magnificationFrame = 0
   if (pointerX === null) return
+  const launcher = launcherButton.value
+  const hoveringLauncher = launcher?.matches(':hover') ?? false
   for (const item of dockItems) {
     const distance = Math.abs(pointerX - item.center) / item.spacing
     const influence = distance < 2 ? Math.exp(-1.1 * distance * distance) : 0
-    const amount = item.element === launcherButton.value ? 0.06 : 0.16
+    const amount = item.element === launcher ? 0.06 : hoveringLauncher ? 0 : 0.16
     item.element.style.setProperty('--dock-scale', (1 + amount * influence).toFixed(4))
   }
 }
@@ -194,6 +200,64 @@ function updateMotionPreference() {
   resetMagnification()
 }
 
+function clearWCueTimers() {
+  window.clearTimeout(introTimer)
+  window.clearTimeout(idleTimer)
+  introTimer = 0
+  idleTimer = 0
+}
+
+function stopWCue() {
+  clearWCueTimers()
+  wCue.value = 'off'
+}
+
+function startIdleCue() {
+  clearWCueTimers()
+  wCue.value = reducedMotion.value || isOpen.value ? 'off' : 'idle'
+}
+
+function acknowledgeWCue() {
+  // Interaction already reveals the button; avoid stacking the intro with feedback.
+  introPlayed = true
+  startIdleCue()
+}
+
+function scheduleIntro() {
+  clearWCueTimers()
+  wCue.value = 'off'
+  if (reducedMotion.value || isOpen.value || introPlayed) return
+  introTimer = window.setTimeout(() => {
+    introTimer = 0
+    if (reducedMotion.value || isOpen.value) return
+    introPlayed = true
+    wCue.value = 'intro'
+    idleTimer = window.setTimeout(() => {
+      idleTimer = 0
+      startIdleCue()
+    }, 880)
+  }, 1200)
+}
+
+watch(isOpen, (open) => {
+  if (open) {
+    introPlayed = true
+    stopWCue()
+    return
+  }
+  startIdleCue()
+})
+
+watch(reducedMotion, (reduce) => {
+  if (reduce) {
+    stopWCue()
+    return
+  }
+  if (isOpen.value) return
+  if (introPlayed) startIdleCue()
+  else scheduleIntro()
+})
+
 onMounted(() => {
   window.addEventListener('keydown', toggleWithShortcut)
   window.addEventListener('resize', resetMagnification)
@@ -202,6 +266,7 @@ onMounted(() => {
   updateMotionPreference()
   motionPreference.addEventListener('change', updateMotionPreference)
   hoverPreference.addEventListener('change', resetMagnification)
+  scheduleIntro()
 })
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', toggleWithShortcut)
@@ -209,6 +274,7 @@ onBeforeUnmount(() => {
   motionPreference?.removeEventListener('change', updateMotionPreference)
   hoverPreference?.removeEventListener('change', resetMagnification)
   resetMagnification()
+  stopWCue()
 })
 </script>
 
@@ -239,7 +305,7 @@ onBeforeUnmount(() => {
           </component>
         </div>
 
-        <div class="dockbar-center" :data-open="isOpen">
+        <div class="dockbar-center" :data-open="isOpen" :data-cue="wCue">
           <UPopover
             :open="isOpen"
             :modal="false"
@@ -247,7 +313,7 @@ onBeforeUnmount(() => {
             :ui="{ content: `dockbar-launcher ${mode === 'search' ? 'dockbar-command' : 'dockbar-browse'} bg-transparent rounded-3xl ring-0 shadow-none` }"
             @update:open="updatePopoverOpen"
           >
-            <button type="button" class="dockbar-toggle" :aria-label="t('dock.launcher')" aria-describedby="dockbar-tooltip" aria-keyshortcuts="Meta+K Control+K" data-dock-item>
+            <button type="button" class="dockbar-toggle" :aria-label="t('dock.launcher')" aria-describedby="dockbar-tooltip" aria-keyshortcuts="Meta+K Control+K" data-dock-item @pointerenter="acknowledgeWCue" @focus="acknowledgeWCue" @pointerdown="acknowledgeWCue">
               <img :src="dockCenterIcon" class="dockbar-center-image" alt="" width="192" height="192" draggable="false">
               <span v-if="isOpen" class="dockbar-active-dot" aria-hidden="true" />
             </button>
@@ -348,8 +414,24 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+/* The teleported launcher needs the same glass tokens as the fixed Dock. */
+.dockbar, :global(.dockbar-launcher) {
+  --dock-glass-background: color-mix(in srgb, var(--color-surface-container-lowest) 88%, transparent);
+  --dock-glass-border: color-mix(in srgb, var(--color-outline-variant) 40%, var(--color-surface-container-lowest));
+  --dock-glass-blur: 22px;
+  --dock-glass-filter: blur(var(--dock-glass-blur)) saturate(140%);
+  --dock-glass-inset-shadow: inset 0 1px 0 var(--color-surface-container-lowest), inset 0 -1px 0 color-mix(in srgb, var(--color-outline-variant) 24%, transparent);
+}
+
 .dockbar {
+  /* Dock-only material: the teleported Launcher retains its existing tokens. */
+  --dock-glass-background: linear-gradient(180deg, color-mix(in srgb, var(--color-surface-container-lowest) 57%, transparent), color-mix(in srgb, var(--color-surface) 47%, transparent));
+  --dock-glass-border: rgb(255 255 255 / 60%);
+  --dock-glass-blur: 3px;
+  --dock-glass-filter: blur(var(--dock-glass-blur)) saturate(170%) brightness(0.9);
+  --dock-glass-inset-shadow: inset 0 1px 0 rgb(255 255 255 / 65%), inset 0 -1px 0 rgb(104 125 160 / 12%);
   position: fixed;
+  isolation: isolate;
   inset-inline: 16px;
   bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   z-index: var(--z-dock);
@@ -366,12 +448,12 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 16px;
   padding: 12px 24px;
-  border: 1px solid rgb(255 255 255 / 38%);
+  border: 1px solid var(--dock-glass-border);
   border-radius: 24px;
-  background: rgb(255 255 255 / 18%);
-  backdrop-filter: blur(22px) saturate(185%) contrast(105%);
-  -webkit-backdrop-filter: blur(22px) saturate(185%) contrast(105%);
-  box-shadow: 0 16px 40px -12px rgb(15 23 42 / 20%), 0 4px 12px -4px rgb(15 23 42 / 10%), inset 1px 1px 1px rgb(255 255 255 / 75%), inset -1px -1px 1px rgb(104 125 160 / 18%), inset 0 -8px 16px -14px rgb(15 23 42 / 28%);
+  background: var(--dock-glass-background);
+  backdrop-filter: var(--dock-glass-filter);
+  -webkit-backdrop-filter: var(--dock-glass-filter);
+  box-shadow: 0 18px 44px -12px color-mix(in srgb, var(--color-on-surface) 16%, transparent), 0 6px 18px -6px color-mix(in srgb, var(--color-on-surface) 7%, transparent), var(--dock-glass-inset-shadow);
 }
 
 .dockbar-surface::before, .dockbar-launcher-surface::before {
@@ -379,9 +461,9 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: 0;
   z-index: 2;
-  padding: 1.5px;
+  padding: 1px;
   border-radius: inherit;
-  background: linear-gradient(135deg, rgb(255 255 255 / 95%), rgb(255 255 255 / 18%) 28%, rgb(255 255 255 / 65%) 52%, rgb(255 255 255 / 12%) 72%, rgb(255 255 255 / 80%));
+  background: linear-gradient(135deg, var(--color-surface-container-lowest), var(--dock-glass-border) 36%, var(--color-surface-container-lowest) 70%, var(--dock-glass-border));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
@@ -395,54 +477,69 @@ onBeforeUnmount(() => {
   inset: 1px;
   z-index: 0;
   border-radius: inherit;
-  background: linear-gradient(180deg, rgb(255 255 255 / 30%), rgb(255 255 255 / 4%) 45%, transparent 65%), linear-gradient(115deg, rgb(255 255 255 / 18%), transparent 35%, transparent 65%, rgb(255 255 255 / 10%));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-surface-container-lowest) 24%, transparent), transparent 70%);
   pointer-events: none;
 }
 
-.dockbar-surface::after { opacity: .65; }
+.dockbar-surface::before { background: linear-gradient(180deg, rgb(255 255 255 / 55%), transparent 45%, rgb(104 125 160 / 10%)); }
+.dockbar-surface::after { background: linear-gradient(180deg, rgb(255 255 255 / 8%), transparent 35%); }
 .dockbar-surface > * { position: relative; z-index: 1; }
 .dockbar-flank { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
 .dockbar-flank-right { justify-content: space-between; }
 .dockbar-shortcut { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 6px; border-radius: 12px; transform: scale(var(--dock-scale, 1)); transform-origin: center bottom; transition: transform 180ms cubic-bezier(.2, .8, .2, 1), background .2s; }
-.dockbar-shortcut:not(:disabled):hover { background: rgb(255 255 255 / 40%); }
-.dockbar-shortcut-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; max-width: 110px; white-space: nowrap; font-size: 13px; font-weight: 500; line-height: 16px; }
+.dockbar-shortcut:not(:disabled):hover { background: var(--color-surface-container-low); }
+.dockbar-shortcut-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; max-width: 110px; white-space: nowrap; font-size: 13px; font-weight: 600; line-height: 16px; color: var(--color-on-surface); }
 .dockbar-shortcut-copy > * { overflow: hidden; text-overflow: ellipsis; }
 .dockbar-shortcut-copy small { font-size: 10px; font-weight: 400; line-height: 12px; color: var(--color-secondary); }
-.dockbar-icon { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 12px; border: 1px solid rgb(255 255 255 / 65%); background: linear-gradient(145deg, rgb(255 255 255 / 50%), transparent 70%), rgb(219 234 254 / 45%); color: #2563eb; box-shadow: inset 0 1px 1px rgb(255 255 255 / 80%), 0 2px 5px rgb(15 23 42 / 5%); }
-.dockbar-icon[data-category="document-tools"] { background-color: rgb(224 231 255 / 50%); color: #4338ca; }
-.dockbar-icon[data-category="video-tools"] { background-color: rgb(237 233 254 / 45%); color: #7c3aed; }
-.dockbar-icon[data-category="privacy-tools"] { background-color: rgb(209 250 229 / 45%); color: #059669; }
-.dockbar-icon[data-category="metadata-tools"] { background-color: rgb(226 232 240 / 50%); color: #475569; }
+.dockbar-icon { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 12px; border: 1px solid var(--dock-glass-border); background: linear-gradient(145deg, rgb(255 255 255 / 50%), transparent 70%), rgb(219 234 254 / 72%); color: #2563eb; box-shadow: inset 0 1px 1px rgb(255 255 255 / 80%), 0 2px 5px rgb(15 23 42 / 5%); }
+.dockbar-icon[data-category="document-tools"] { background-color: rgb(224 231 255 / 72%); color: #4338ca; }
+.dockbar-icon[data-category="video-tools"] { background-color: rgb(237 233 254 / 72%); color: #7c3aed; }
+.dockbar-icon[data-category="privacy-tools"] { background-color: rgb(209 250 229 / 72%); color: #059669; }
+.dockbar-icon[data-category="metadata-tools"] { background-color: rgb(226 232 240 / 72%); color: #475569; }
 .dockbar-center { position: relative; flex-shrink: 0; }
-.dockbar-center::before { content: ''; position: absolute; inset: -8px; border-radius: 24px; background: var(--color-primary-container); filter: blur(16px); opacity: .16; pointer-events: none; transition: opacity .2s; }
-.dockbar-center[data-open="true"]::before { opacity: .5; }
-.dockbar-toggle { position: relative; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 16px; background: transparent; transform: scale(var(--dock-scale, 1)); transform-origin: center bottom; transition: transform 180ms cubic-bezier(.2, .8, .2, 1); }
-.dockbar-center-image { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 3px rgb(15 23 42 / 18%)) drop-shadow(0 7px 10px rgb(79 70 229 / 30%)); transition: filter 180ms ease-out; pointer-events: none; user-select: none; }
+.dockbar-center::before { content: ''; position: absolute; inset: -8px; border-radius: 24px; background: var(--color-primary-container); filter: blur(12px); opacity: .16; pointer-events: none; transform-origin: center; transition: opacity 200ms cubic-bezier(.2, .8, .2, 1), transform 200ms cubic-bezier(.2, .8, .2, 1); }
+.dockbar-center[data-open="true"]::before { opacity: .5; animation: none; }
+.dockbar-toggle { position: relative; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 16px; background: transparent; cursor: pointer; transform: scale(var(--dock-scale, 1)); transform-origin: center bottom; transition: transform 200ms cubic-bezier(.2, .8, .2, 1); }
+.dockbar-center-image { display: block; width: 100%; height: 100%; object-fit: contain; transform-origin: center; filter: drop-shadow(0 2px 3px rgb(15 23 42 / 18%)) drop-shadow(0 7px 10px rgb(79 70 229 / 30%)); transition: filter 180ms ease-out; pointer-events: none; user-select: none; }
 .dockbar-toggle::after { content: ''; position: absolute; inset: 4px; border-radius: 14px; background: linear-gradient(135deg, rgb(255 255 255 / 28%), transparent 55%); opacity: 0; transition: opacity 180ms ease-out; pointer-events: none; }
-.dockbar-toggle:active { transform: scale(.95); }
 .dockbar-toggle:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; }
+.dockbar-center[data-open="false"] .dockbar-toggle:focus-visible { transform: translateY(-1px) scale(1.05); }
+.dockbar-center[data-open="false"]:has(.dockbar-toggle:focus-visible)::before { animation: none; opacity: .52; transform: scale(1.06); }
+.dockbar-center[data-open="false"]:has(.dockbar-toggle:focus-visible) .dockbar-tooltip { opacity: 1; visibility: visible; }
+.dockbar-center[data-open="false"][data-cue="intro"] .dockbar-center-image { animation: dock-w-intro 880ms cubic-bezier(.4, 0, .2, 1) both; }
+.dockbar-center[data-open="false"][data-cue="intro"]::before { animation: dock-w-intro-halo 880ms cubic-bezier(.4, 0, .2, 1) both; }
+.dockbar-center[data-open="false"][data-cue="idle"]::before { animation: dock-w-halo-breathe 6s ease-in-out infinite; }
+@keyframes dock-w-intro { 0% { transform: scale(1); } 42% { transform: scale(1.07); } 100% { transform: scale(1); } }
+@keyframes dock-w-intro-halo { 0% { transform: scale(1); opacity: .16; } 42% { transform: scale(1.2); opacity: .58; } 100% { transform: scale(1); opacity: .16; } }
+@keyframes dock-w-halo-breathe { 0%, 100% { transform: scale(1); opacity: .16; } 50% { transform: scale(1.12); opacity: .58; } }
 .dockbar-active-dot { position: absolute; bottom: -3px; width: 6px; height: 6px; border-radius: 50%; background: white; box-shadow: 0 0 8px white; }
-.dockbar-hint { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 12px; width: fit-content; max-width: 100%; margin: 10px auto 0; padding: 6px 12px; border: 1px solid rgb(255 255 255 / 85%); border-radius: 999px; background: rgb(255 255 255 / 82%); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); box-shadow: 0 3px 12px rgb(15 23 42 / 8%), inset 0 1px 0 white; font-size: 11px; line-height: 16px; font-weight: 500; color: var(--color-on-surface-variant); }
+.dockbar-hint { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 12px; width: fit-content; max-width: 100%; margin: var(--spacing-space-lg) auto 0; padding: 6px 12px; border: 1px solid var(--dock-glass-border); border-radius: 999px; background: color-mix(in srgb, var(--color-surface-container-lowest) 94%, transparent); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); box-shadow: 0 3px 10px color-mix(in srgb, var(--color-on-surface) 5%, transparent), inset 0 1px 0 var(--color-surface-container-lowest); font-size: 11px; line-height: 16px; font-weight: 400; color: var(--color-secondary); }
 .dockbar-hint button { color: var(--color-primary); }
 .dockbar-privacy { display: inline-flex; align-items: center; gap: 8px; }
 .dockbar-status-dot { width: 6px; height: 6px; border-radius: 50%; background: #10b981; flex-shrink: 0; }
 .dockbar-tooltip { position: absolute; bottom: calc(100% + 14px); left: 50%; z-index: 3; width: max-content; padding: 6px 10px; border: 1px solid rgb(255 255 255 / 70%); border-radius: 9px; background: rgb(255 255 255 / 90%); box-shadow: 0 4px 12px rgb(15 23 42 / 8%); font-size: 11px; color: var(--color-on-surface-variant); transform: translateX(-50%); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 160ms ease, visibility 160ms; }
 
 @media (hover: hover) and (pointer: fine) {
-  .dockbar-center:hover::before { opacity: .36; }
-  .dockbar-center[data-open="true"]:hover::before { opacity: .56; }
-  .dockbar-toggle:hover { transform: scale(var(--dock-scale, 1.06)); }
+  .dockbar-center[data-open="false"]:hover::before { animation: none; opacity: .52; transform: scale(1.08); }
+  .dockbar-center[data-open="true"]:hover::before { animation: none; opacity: .56; transform: none; }
+  .dockbar-toggle:hover { transform: translateY(-1.5px) scale(var(--dock-scale, 1.05)); }
   .dockbar-toggle:hover .dockbar-center-image { filter: drop-shadow(0 3px 4px rgb(15 23 42 / 22%)) drop-shadow(0 9px 13px rgb(79 70 229 / 40%)); }
   .dockbar-toggle:hover::after { opacity: 1; }
   .dockbar-center[data-open="false"]:hover .dockbar-tooltip { opacity: 1; visibility: visible; transition-delay: 300ms; }
 }
 
+.dockbar-center .dockbar-toggle:active,
+.dockbar-center .dockbar-toggle:hover:active,
+.dockbar-center[data-open="false"] .dockbar-toggle:focus-visible:active { transform: scale(.97); transition: transform 70ms ease-out; }
+
 :global(.dockbar-launcher) {
+  --dock-glass-blur: 30px;
+  isolation: isolate;
   z-index: var(--z-launcher);
   width: min(760px, calc(100vw - 32px));
   color: var(--color-on-surface);
   font-family: Geist, Inter, ui-sans-serif, system-ui, sans-serif;
-  box-shadow: 0 24px 60px -12px rgb(15 23 42 / 18%), 0 1px 3px rgb(15 23 42 / 6%);
+  box-shadow: 0 24px 60px -12px color-mix(in srgb, var(--color-on-surface) 22%, transparent), 0 4px 16px -4px color-mix(in srgb, var(--color-on-surface) 12%, transparent);
   transform-origin: bottom center;
 }
 
@@ -464,14 +561,14 @@ onBeforeUnmount(() => {
 @keyframes dockbar-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes dockbar-fade-out { from { opacity: 1; } to { opacity: 0; } }
 
-.dockbar-launcher-surface { position: relative; isolation: isolate; display: flex; flex-direction: column; max-height: min(480px, var(--reka-popover-content-available-height)); border-radius: 24px; overflow: hidden; background: rgb(255 255 255 / 58%); backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%); box-shadow: inset 1px 1px 1px rgb(255 255 255 / 75%), inset -1px -1px 1px rgb(104 125 160 / 15%); }
+.dockbar-launcher-surface { position: relative; isolation: isolate; display: flex; flex-direction: column; max-height: min(480px, var(--reka-popover-content-available-height)); border-radius: 24px; overflow: hidden; background: var(--dock-glass-background); backdrop-filter: var(--dock-glass-filter); -webkit-backdrop-filter: var(--dock-glass-filter); box-shadow: var(--dock-glass-inset-shadow); }
 .dockbar-launcher-header, .dockbar-tool-grid, .dockbar-launcher-footer { position: relative; z-index: 1; }
 .dockbar-launcher-header { flex-shrink: 0; padding: 20px 20px 12px; }
 .dockbar-search { position: relative; display: flex; align-items: center; }
 .dockbar-search-icon { position: absolute; left: 14px; color: var(--color-secondary); pointer-events: none; }
-.dockbar-search input { width: 100%; min-width: 0; height: 44px; padding: 0 142px 0 44px; border: 1px solid rgb(148 163 184 / 18%); border-radius: 12px; background: rgb(248 250 252 / 48%); font-size: 14px; transition: border-color .2s, background .2s, box-shadow .2s; }
+.dockbar-search input { width: 100%; min-width: 0; height: 44px; padding: 0 142px 0 44px; border: 1px solid var(--dock-glass-border); border-radius: 12px; background: color-mix(in srgb, var(--color-surface-container-low) 70%, transparent); font-size: 14px; transition: border-color .2s, background .2s, box-shadow .2s; }
 .dockbar-search input::placeholder { color: var(--color-secondary); }
-.dockbar-search input:focus { outline: none; border-color: rgb(99 102 241 / 48%); background: rgb(255 255 255 / 72%); box-shadow: 0 0 0 2px rgb(99 102 241 / 7%), 0 2px 8px rgb(79 70 229 / 4%); }
+.dockbar-search input:focus { outline: none; border-color: rgb(99 102 241 / 48%); background: var(--color-surface-container-lowest); box-shadow: 0 0 0 2px rgb(99 102 241 / 7%), 0 2px 8px rgb(79 70 229 / 4%); }
 .dockbar-search input::-webkit-search-cancel-button { display: none; }
 .dockbar-search-actions { position: absolute; right: 8px; display: flex; align-items: center; gap: 6px; }
 .dockbar-search-shortcut, .dockbar-launcher-footer kbd { border-radius: 4px; padding: 2px 6px; background: var(--color-surface-container); font-family: ui-monospace, monospace; font-size: 10px; line-height: 16px; color: var(--color-secondary); }
@@ -481,25 +578,25 @@ onBeforeUnmount(() => {
 .dockbar-filters { display: flex; align-items: center; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 2px; }
 .dockbar-filters::-webkit-scrollbar { display: none; }
 .dockbar-filters button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex-shrink: 0; padding: 6px 12px; border-radius: 8px; color: var(--color-on-surface-variant); font-size: 13px; line-height: 18px; transition: background .2s, color .2s; }
-.dockbar-filters button:hover { background: rgb(255 255 255 / 35%); }
+.dockbar-filters button:hover { background: var(--color-surface-container-low); }
 .dockbar-filters button.is-active { background: rgb(99 102 241 / 10%); color: var(--color-primary); font-weight: 500; box-shadow: inset 0 0 0 1px rgb(99 102 241 / 12%); }
 .dockbar-filters button:focus-visible { outline-offset: -2px; }
 .dockbar-filter-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .dockbar-count { flex-shrink: 0; margin-left: auto; color: var(--color-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
 .dockbar-tool-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; min-height: 0; max-height: 300px; padding: 4px 20px 20px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
-.dockbar-tool { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; padding: 12px 8px; border-radius: 16px; text-align: center; background: rgb(239 244 255 / 20%); transition: transform .2s, background .2s, box-shadow .2s; }
-.dockbar-tool:not(:disabled):hover, .dockbar-tool:focus-visible { background: rgb(255 255 255 / 55%); box-shadow: 0 3px 12px rgb(15 23 42 / 4%); transform: translateY(-2px); }
+.dockbar-tool { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; padding: 12px 8px; border-radius: 16px; text-align: center; background: color-mix(in srgb, var(--color-surface-container-low) 65%, transparent); transition: transform .2s, background .2s, box-shadow .2s; }
+.dockbar-tool:not(:disabled):hover, .dockbar-tool:focus-visible { background: var(--color-surface-container-lowest); box-shadow: 0 3px 12px rgb(15 23 42 / 6%); transform: translateY(-2px); }
 .dockbar-tool:focus-visible { outline-offset: -2px; }
 .dockbar-tool:disabled, .dockbar-shortcut:disabled { cursor: not-allowed; filter: grayscale(1); opacity: .5; transform: none; }
 .dockbar-tool-icon { width: 44px; height: 44px; margin-bottom: 4px; }
-.dockbar-tool-name { font-size: 13px; line-height: 18px; font-weight: 500; overflow-wrap: anywhere; }
-.dockbar-tool-detail { font-size: 10px; line-height: 14px; color: var(--color-secondary); opacity: .72; }
+.dockbar-tool-name { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--color-on-surface); overflow-wrap: anywhere; }
+.dockbar-tool-detail { font-size: 10px; line-height: 14px; color: var(--color-secondary); }
 .dockbar-empty { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px 16px; color: var(--color-secondary); font-size: 13px; }
 .dockbar-empty p { color: var(--color-on-surface); font-weight: 500; }
 .dockbar-empty button { margin-top: 4px; padding: 6px 12px; border-radius: 8px; background: var(--color-surface-container-low); color: var(--color-primary); }
-.dockbar-launcher-footer { display: flex; flex-shrink: 0; align-items: center; justify-content: flex-end; gap: 16px; padding: 10px 20px; border-top: 1px solid rgb(255 255 255 / 30%); background: rgb(255 255 255 / 16%); color: var(--color-secondary); font-size: 11px; line-height: 16px; }
+.dockbar-launcher-footer { display: flex; flex-shrink: 0; align-items: center; justify-content: flex-end; gap: 16px; padding: 10px 20px; border-top: 1px solid var(--dock-glass-border); background: color-mix(in srgb, var(--color-surface-container-low) 72%, transparent); color: var(--color-secondary); font-size: 11px; line-height: 16px; }
 .dockbar-launcher-footer button { white-space: nowrap; }
-.dockbar-launcher-footer kbd { background: rgb(255 255 255 / 50%); margin-right: 3px; }
+.dockbar-launcher-footer kbd { background: var(--color-surface-container-lowest); margin-right: 3px; }
 .dockbar-bridge {
   position: absolute;
   bottom: -13px;
@@ -507,9 +604,9 @@ onBeforeUnmount(() => {
   width: 28px;
   height: 14px;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
-  background: rgb(255 255 255 / 64.72%);
-  backdrop-filter: blur(30px) saturate(180%);
-  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  background: var(--dock-glass-background);
+  backdrop-filter: var(--dock-glass-filter);
+  -webkit-backdrop-filter: var(--dock-glass-filter);
   pointer-events: none;
   z-index: 3;
 }
@@ -522,8 +619,8 @@ onBeforeUnmount(() => {
   width: 20px;
   height: 20px;
   transform: rotate(45deg);
-  border-right: 1px solid rgb(255 255 255 / 65%);
-  border-bottom: 1px solid rgb(255 255 255 / 65%);
+  border-right: 1px solid var(--dock-glass-border);
+  border-bottom: 1px solid var(--dock-glass-border);
 }
 
 :global(.dockbar-browse[data-side="top"] .dockbar-launcher-surface::before) {
@@ -531,7 +628,7 @@ onBeforeUnmount(() => {
 }
 
 :global(.dockbar-browse[data-side="top"] .dockbar-launcher-surface) {
-  box-shadow: inset 1px 1px 1px rgb(255 255 255 / 75%), inset -1px 0 1px rgb(104 125 160 / 15%);
+  box-shadow: inset 0 1px 0 var(--color-surface-container-lowest);
 }
 
 :global(.dockbar-launcher[data-side="bottom"] .dockbar-bridge) { top: -13px; bottom: auto; transform: rotate(180deg); }
@@ -548,9 +645,9 @@ onBeforeUnmount(() => {
     inset: 0 0 -13px;
     z-index: -1;
     pointer-events: none;
-    background: rgb(255 255 255 / 58%);
-    backdrop-filter: blur(30px) saturate(180%);
-    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    background: var(--dock-glass-background);
+    backdrop-filter: var(--dock-glass-filter);
+    -webkit-backdrop-filter: var(--dock-glass-filter);
     clip-path: shape(from 24px 0,
       line to calc(100% - 24px) 0,
       curve to 100% 24px with 100% 0,
@@ -565,9 +662,16 @@ onBeforeUnmount(() => {
       curve to 24px 0 with 0 0, close);
   }
   :global(.dockbar-browse .dockbar-launcher-surface) { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
-  :global(.dockbar-browse .dockbar-bridge) { background: rgb(255 255 255 / 16%); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  :global(.dockbar-browse .dockbar-bridge) { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
   :global(.dockbar-browse[data-side="bottom"]::after) { inset: -13px 0 0; transform: rotate(180deg); }
-  :global(.dockbar-browse[data-side="bottom"] .dockbar-bridge) { background: rgb(255 255 255 / 30%); }
+}
+
+/* At 768px height the full Dock intersects the first Featured title row.
+   Keep tablet/mobile width rules; only desktop density responds to height. */
+@media (min-width: 1024px) and (max-height: 900px) {
+  .dockbar { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .dockbar-surface { padding-block: 6px; }
+  .dockbar-shortcut-copy small, .dockbar-hint { display: none; }
 }
 
 @media (max-width: 1023px) {
@@ -590,7 +694,7 @@ onBeforeUnmount(() => {
   .dockbar-flank { gap: 4px; }
   .dockbar-shortcut { padding: 4px; }
   .dockbar-toggle { width: 48px; height: 48px; border-radius: 14px; }
-  .dockbar-hint { margin-top: 8px; gap: 4px 8px; padding-inline: 10px; font-size: 10px; }
+  .dockbar-hint { margin-top: var(--spacing-space-md); gap: 4px 8px; padding-inline: 10px; font-size: 10px; }
   .dockbar-hint > span[aria-hidden] { display: none; }
   .dockbar-launcher-header { padding: 16px 16px 10px; }
   .dockbar-search input { padding-right: 76px; }
@@ -613,8 +717,9 @@ onBeforeUnmount(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dockbar *, .dockbar *::before, .dockbar *::after, :global(.dockbar-launcher *) { transition: none !important; }
-  .dockbar-shortcut, .dockbar-toggle, .dockbar-toggle:hover, .dockbar-toggle:active, .dockbar-tool:hover, .dockbar-tool:focus-visible { transform: none; }
+  .dockbar *, .dockbar *::before, .dockbar *::after, :global(.dockbar-launcher *) { transition: none !important; animation: none !important; }
+  .dockbar-shortcut, .dockbar-toggle, .dockbar-toggle:hover, .dockbar-toggle:focus-visible, .dockbar-toggle:active, .dockbar-center .dockbar-toggle:active, .dockbar-center .dockbar-toggle:hover:active, .dockbar-center[data-open="false"] .dockbar-toggle:focus-visible, .dockbar-center[data-open="false"] .dockbar-toggle:focus-visible:active, .dockbar-tool:hover, .dockbar-tool:focus-visible { transform: none; }
+  .dockbar-center::before, .dockbar-center[data-open="false"]:hover::before, .dockbar-center[data-open="false"]:has(.dockbar-toggle:focus-visible)::before { transform: none; }
   :global(.dockbar-launcher[data-state="open"]) { animation: dockbar-fade-in 120ms ease-out both; }
   :global(.dockbar-launcher[data-state="closed"]) { animation: dockbar-fade-out 120ms ease-out both; }
 }

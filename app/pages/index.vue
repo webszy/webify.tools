@@ -41,7 +41,7 @@ usePageSeo({
 <template>
   <div class="tools-home pt-0">
     <HomeSearch />
-    <section class="w-full max-w-7xl mx-auto px-gutter-desktop mb-8" :aria-label="t('home.filterTools')">
+    <section class="home-filters w-full max-w-7xl mx-auto px-gutter-desktop mb-8" :aria-label="t('home.filterTools')">
       <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-6 border-b border-outline-variant/40">
         <div class="flex w-full min-w-0 items-center gap-8 overflow-x-auto sm:w-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <button v-for="item in filterCategories" :key="item.value" type="button" :aria-pressed="category === item.value" class="relative shrink-0 min-h-12 py-3 text-body-md transition-colors duration-150 focus-visible:outline-offset-[-2px] after:absolute after:inset-x-0 after:bottom-0 after:h-0.5" :class="category === item.value ? 'text-primary-container font-semibold after:bg-primary-container' : 'text-on-surface-variant font-medium hover:text-primary-container'" @click="category = item.value">{{ item.label }}</button>
@@ -70,3 +70,9 @@ usePageSeo({
     <HomeFeedback />
   </div>
 </template>
+
+<style scoped>
+@media (min-width: 1024px) and (max-height: 900px) {
+  .home-filters { margin-bottom: 24px; }
+}
+</style>

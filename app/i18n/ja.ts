@@ -520,7 +520,7 @@ export const messages = {
     navigate: '移動',
     open: '開く',
     close: '閉じる',
-    explore: 'ツールを探す · ⌘K',
+    explore: 'クリックしてすべてのツールを探す',
     exploreHint: '⌘ / Ctrl + K でツールを探す',
     shortcutKey: '⌘ / Ctrl K',
     comingNamed: '{name}: 近日',

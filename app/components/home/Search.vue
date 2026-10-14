@@ -5,7 +5,7 @@ const { t } = useI18n()
 <template>
   <section class="home-hero relative isolate overflow-hidden w-full max-w-7xl mx-auto px-gutter-desktop py-12">
     <div class="flex flex-col items-center text-center max-w-[1040px] mx-auto">
-      <div class="inline-flex max-w-full items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest shadow-sm mb-6 text-secondary border border-outline-variant/60">
+      <div class="home-hero-badge inline-flex max-w-full items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest shadow-sm mb-6 text-secondary border border-outline-variant/60">
         <UIcon class="shrink-0 text-[15px] text-emerald-600" name="i-lucide-shield-check" aria-hidden="true" />
         <span class="text-label-sm sm:text-body-sm font-medium">{{ t('home.localBadge') }}</span>
       </div>
@@ -20,6 +20,12 @@ const { t } = useI18n()
 </template>
 
 <style scoped>
+@media (min-width: 1024px) and (max-height: 900px) {
+  .home-hero { padding-top: 28px; padding-bottom: 28px; }
+  .home-hero-badge { margin-bottom: 16px; }
+  .home-hero h1 { margin-bottom: 16px; }
+}
+
 .home-hero::before {
   content: '';
   position: absolute;

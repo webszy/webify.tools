@@ -520,7 +520,7 @@ export const messages = {
     navigate: '移動',
     open: '開啟',
     close: '關閉',
-    explore: '探索工具 · ⌘K',
+    explore: '點擊探索所有工具',
     exploreHint: '按 ⌘ / Ctrl + K 探索工具',
     shortcutKey: '⌘ / Ctrl K',
     comingNamed: '{name}：即將推出',
