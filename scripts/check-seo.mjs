@@ -103,7 +103,7 @@ async function checkPage(page) {
   if (!page.robots?.includes('noindex')) assert.doesNotMatch(robotsHeader, /\b(noindex|none)\b/i, 'Unexpected X-Robots-Tag')
   assert.equal(tags(html, 'html')[0]?.lang, page.locale.htmlLang, 'html lang')
   const canonical = new URL(page.path, siteUrl).href
-  const image = new URL('/pwa-512x512.png', siteUrl).href
+  const image = new URL('/og-share.png', siteUrl).href
   const expectedMeta = {
     description, robots: page.robots || 'index, follow',
     'og:title': title, 'og:description': description, 'og:type': 'website', 'og:site_name': 'Webify.tools',

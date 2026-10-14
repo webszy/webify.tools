@@ -14,7 +14,7 @@ export function usePageSeo(options: {
   const { locale, currentLanguage } = useI18n()
   const title = () => toValue(options.title)
   const description = () => toValue(options.description)
-  const image = new URL('/pwa-512x512.png', config.public.siteUrl).href
+  const image = new URL('/og-share.png', config.public.siteUrl).href
 
   useSeoMeta({
     title,
