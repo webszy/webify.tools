@@ -425,11 +425,11 @@ onBeforeUnmount(() => {
 
 .dockbar {
   /* Dock-only material: the teleported Launcher retains its existing tokens. */
-  --dock-glass-background: linear-gradient(180deg, color-mix(in srgb, var(--color-surface-container-lowest) 57%, transparent), color-mix(in srgb, var(--color-surface) 47%, transparent));
-  --dock-glass-border: rgb(255 255 255 / 60%);
-  --dock-glass-blur: 3px;
-  --dock-glass-filter: blur(var(--dock-glass-blur)) saturate(170%) brightness(0.9);
-  --dock-glass-inset-shadow: inset 0 1px 0 rgb(255 255 255 / 65%), inset 0 -1px 0 rgb(104 125 160 / 12%);
+  --dock-glass-background: linear-gradient(180deg, rgb(226 232 240 / 20%), rgb(203 213 225 / 12%));
+  --dock-glass-border: rgb(255 255 255 / 28%);
+  --dock-glass-blur: 26px;
+  --dock-glass-filter: blur(var(--dock-glass-blur)) saturate(150%);
+  --dock-glass-inset-shadow: inset 0 1px 1px rgb(255 255 255 / 52%), inset 0 -1px 1px rgb(71 85 105 / 16%), inset 1px 0 1px rgb(255 255 255 / 16%), inset -1px 0 1px rgb(255 255 255 / 10%);
   position: fixed;
   isolation: isolate;
   inset-inline: 16px;
@@ -453,7 +453,7 @@ onBeforeUnmount(() => {
   background: var(--dock-glass-background);
   backdrop-filter: var(--dock-glass-filter);
   -webkit-backdrop-filter: var(--dock-glass-filter);
-  box-shadow: 0 18px 44px -12px color-mix(in srgb, var(--color-on-surface) 16%, transparent), 0 6px 18px -6px color-mix(in srgb, var(--color-on-surface) 7%, transparent), var(--dock-glass-inset-shadow);
+  box-shadow: 0 18px 44px -12px color-mix(in srgb, var(--color-on-surface) 16.2%, transparent), 0 4px 12px -4px color-mix(in srgb, var(--color-on-surface) 9%, transparent), var(--dock-glass-inset-shadow);
 }
 
 .dockbar-surface::before, .dockbar-launcher-surface::before {
@@ -481,8 +481,8 @@ onBeforeUnmount(() => {
   pointer-events: none;
 }
 
-.dockbar-surface::before { background: linear-gradient(180deg, rgb(255 255 255 / 55%), transparent 45%, rgb(104 125 160 / 10%)); }
-.dockbar-surface::after { background: linear-gradient(180deg, rgb(255 255 255 / 8%), transparent 35%); }
+.dockbar-surface::before { background: linear-gradient(135deg, rgb(255 255 255 / 72%), rgb(255 255 255 / 12%) 28%, transparent 48%, rgb(148 163 184 / 20%) 72%, rgb(255 255 255 / 42%)); }
+.dockbar-surface::after { background: linear-gradient(180deg, rgb(255 255 255 / 5%), transparent 24%, transparent 76%, rgb(148 163 184 / 4%)); }
 .dockbar-surface > * { position: relative; z-index: 1; }
 .dockbar-flank { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
 .dockbar-flank-right { justify-content: space-between; }
