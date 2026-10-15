@@ -7,9 +7,11 @@ import { NuxtLink } from '#components'
 defineOptions({ inheritAttrs: false })
 
 const { localePath } = useLocaleRoute()
-const { t } = useI18n()
+const { t, htmlLang } = useI18n()
+const { data: stats } = useNuxtData<Record<string, number>>('tool-stats')
 
 const props = withDefaults(defineProps<{
+  id: Tool['id']
   name: string
   url: string
   status?: Tool['status']
@@ -19,12 +21,14 @@ const props = withDefaults(defineProps<{
   badge?: string
   badgeTone?: Tool['badgeTone']
   tone?: Tool['tone']
-  popularity?: Tool['popularity']
-}>(), { icon: 'i-lucide-wrench', tone: 'neutral', popularity: null, status: 'ready', badge: '', description: '', detail: '', badgeTone: undefined })
+}>(), { icon: 'i-lucide-wrench', tone: 'neutral', status: 'ready', badge: '', description: '', detail: '', badgeTone: undefined })
 const displayBadge = computed(() => props.status === 'coming' ? t('common.comingSoon') : props.badge)
 const badgeClass = computed(() => props.status !== 'coming' && props.badgeTone ? `tool-badge-${props.badgeTone}` : '')
-// Popularity data is not connected yet; every card uses the no-data placeholder.
-const popularityDisplay = formatPopularity()
+const openCount = computed(() => stats.value ? (stats.value[props.id] ?? 0) : null)
+const popularityDisplay = computed(() => formatPopularity(openCount.value))
+const popularityLabel = computed(() => t('common.popularity', {
+  value: openCount.value == null ? '—' : openCount.value.toLocaleString(htmlLang.value),
+}))
 </script>
 <template>
   <component :is="status === 'coming' ? 'div' : NuxtLink" :to="status === 'coming' ? undefined : localePath(url)" class="tool-card" :class="[displayBadge ? 'tool-card-featured' : '', `tool-tone-${tone}`, { 'tool-card-coming': status === 'coming' }]">
@@ -39,7 +43,7 @@ const popularityDisplay = formatPopularity()
     </div>
     <div class="tool-detail">
       <span v-if="detail">{{ detail }}</span>
-      <span class="tool-popularity" :aria-label="t('common.popularity', { value: popularityDisplay })">
+      <span v-if="status === 'ready'" class="tool-popularity" :aria-label="popularityLabel" :title="popularityLabel">
         <span aria-hidden="true">🔥</span> {{ popularityDisplay }}
       </span>
     </div>
@@ -125,5 +129,7 @@ const popularityDisplay = formatPopularity()
   flex-shrink: 0;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+  min-width: 7ch;
+  text-align: right;
 }
 </style>

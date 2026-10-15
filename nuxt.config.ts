@@ -28,8 +28,8 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   nitro: {
     preset: 'cloudflare-module',
-    // Keep business API sources for later, without generating their Worker routes.
-    ignore: serverApiEnabled ? [] : ['api/**'],
+    // Only the public counters are available when business APIs are disabled.
+    ignore: serverApiEnabled ? [] : ['api/billing/**', 'api/webhooks/**', 'api/me.get.ts'],
   },
   routeRules: {
     ...legacyDocumentRedirectRules(),

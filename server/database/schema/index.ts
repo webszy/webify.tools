@@ -26,6 +26,8 @@ import {
   grantCadences,
 } from '../../types/billing'
 
+export { toolStats } from './tool-stats'
+
 export const users = sqliteTable(
   'users',
   {

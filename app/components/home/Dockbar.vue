@@ -451,8 +451,8 @@ onBeforeUnmount(() => {
   border: 1px solid var(--dock-glass-border);
   border-radius: 24px;
   background: var(--dock-glass-background);
-  backdrop-filter: var(--dock-glass-filter);
   -webkit-backdrop-filter: var(--dock-glass-filter);
+  backdrop-filter: var(--dock-glass-filter);
   box-shadow: 0 18px 44px -12px color-mix(in srgb, var(--color-on-surface) 16.2%, transparent), 0 4px 12px -4px color-mix(in srgb, var(--color-on-surface) 9%, transparent), var(--dock-glass-inset-shadow);
 }
 
@@ -513,7 +513,7 @@ onBeforeUnmount(() => {
 @keyframes dock-w-intro-halo { 0% { transform: scale(1); opacity: .16; } 42% { transform: scale(1.2); opacity: .58; } 100% { transform: scale(1); opacity: .16; } }
 @keyframes dock-w-halo-breathe { 0%, 100% { transform: scale(1); opacity: .16; } 50% { transform: scale(1.12); opacity: .58; } }
 .dockbar-active-dot { position: absolute; bottom: -3px; width: 6px; height: 6px; border-radius: 50%; background: white; box-shadow: 0 0 8px white; }
-.dockbar-hint { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 12px; width: fit-content; max-width: 100%; margin: var(--spacing-space-lg) auto 0; padding: 6px 12px; border: 1px solid var(--dock-glass-border); border-radius: 999px; background: color-mix(in srgb, var(--color-surface-container-lowest) 94%, transparent); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); box-shadow: 0 3px 10px color-mix(in srgb, var(--color-on-surface) 5%, transparent), inset 0 1px 0 var(--color-surface-container-lowest); font-size: 11px; line-height: 16px; font-weight: 400; color: var(--color-secondary); }
+.dockbar-hint { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 12px; width: fit-content; max-width: 100%; margin: var(--spacing-space-lg) auto 0; padding: 6px 12px; border: 1px solid var(--dock-glass-border); border-radius: 999px; background: color-mix(in srgb, var(--color-surface-container-lowest) 94%, transparent); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); box-shadow: 0 3px 10px color-mix(in srgb, var(--color-on-surface) 5%, transparent), inset 0 1px 0 var(--color-surface-container-lowest); font-size: 11px; line-height: 16px; font-weight: 400; color: var(--color-secondary); }
 .dockbar-hint button { color: var(--color-primary); }
 .dockbar-privacy { display: inline-flex; align-items: center; gap: 8px; }
 .dockbar-status-dot { width: 6px; height: 6px; border-radius: 50%; background: #10b981; flex-shrink: 0; }
@@ -561,7 +561,7 @@ onBeforeUnmount(() => {
 @keyframes dockbar-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes dockbar-fade-out { from { opacity: 1; } to { opacity: 0; } }
 
-.dockbar-launcher-surface { position: relative; isolation: isolate; display: flex; flex-direction: column; max-height: min(480px, var(--reka-popover-content-available-height)); border-radius: 24px; overflow: hidden; background: var(--dock-glass-background); backdrop-filter: var(--dock-glass-filter); -webkit-backdrop-filter: var(--dock-glass-filter); box-shadow: var(--dock-glass-inset-shadow); }
+.dockbar-launcher-surface { position: relative; isolation: isolate; display: flex; flex-direction: column; max-height: min(480px, var(--reka-popover-content-available-height)); border-radius: 24px; overflow: hidden; background: var(--dock-glass-background); -webkit-backdrop-filter: var(--dock-glass-filter); backdrop-filter: var(--dock-glass-filter); box-shadow: var(--dock-glass-inset-shadow); }
 .dockbar-launcher-header, .dockbar-tool-grid, .dockbar-launcher-footer { position: relative; z-index: 1; }
 .dockbar-launcher-header { flex-shrink: 0; padding: 20px 20px 12px; }
 .dockbar-search { position: relative; display: flex; align-items: center; }
@@ -605,8 +605,8 @@ onBeforeUnmount(() => {
   height: 14px;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   background: var(--dock-glass-background);
-  backdrop-filter: var(--dock-glass-filter);
   -webkit-backdrop-filter: var(--dock-glass-filter);
+  backdrop-filter: var(--dock-glass-filter);
   pointer-events: none;
   z-index: 3;
 }
@@ -646,8 +646,8 @@ onBeforeUnmount(() => {
     z-index: -1;
     pointer-events: none;
     background: var(--dock-glass-background);
-    backdrop-filter: var(--dock-glass-filter);
     -webkit-backdrop-filter: var(--dock-glass-filter);
+    backdrop-filter: var(--dock-glass-filter);
     clip-path: shape(from 24px 0,
       line to calc(100% - 24px) 0,
       curve to 100% 24px with 100% 0,
@@ -661,8 +661,8 @@ onBeforeUnmount(() => {
       line to 0 24px,
       curve to 24px 0 with 0 0, close);
   }
-  :global(.dockbar-browse .dockbar-launcher-surface) { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
-  :global(.dockbar-browse .dockbar-bridge) { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  :global(.dockbar-browse .dockbar-launcher-surface) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :global(.dockbar-browse .dockbar-bridge) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
   :global(.dockbar-browse[data-side="bottom"]::after) { inset: -13px 0 0; transform: rotate(180deg); }
 }
 
@@ -711,8 +711,8 @@ onBeforeUnmount(() => {
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .dockbar-surface, .dockbar-launcher-surface, .dockbar-hint, .dockbar-bridge { background: #f8f9ff; backdrop-filter: none; -webkit-backdrop-filter: none; }
-  :global(.dockbar-browse::after) { background: #f8f9ff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .dockbar-surface, .dockbar-launcher-surface, .dockbar-hint, .dockbar-bridge { background: #f8f9ff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :global(.dockbar-browse::after) { background: #f8f9ff; -webkit-backdrop-filter: none; backdrop-filter: none; }
   :global(.dockbar-browse .dockbar-bridge) { background: transparent; }
 }
 

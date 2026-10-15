@@ -3,6 +3,7 @@
 import type { ToolCategorySlug } from '~/data/tool-categories'
 
 const props = defineProps<{ category: ToolCategorySlug }>()
+useToolStats()
 const { t, tp, localePath } = useI18n()
 const { localizedTools } = useLocalizedTools()
 const categoryCopy = useCategoryCopy(() => props.category)

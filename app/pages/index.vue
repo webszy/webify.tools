@@ -2,6 +2,7 @@
 import type { ToolCategorySlug } from '~/data/tool-categories'
 
 const { t, tp } = useI18n()
+useToolStats()
 const { localizedTools } = useLocalizedTools()
 const { localizedCategories } = useLocalizedCategories()
 const query = ref('')

@@ -26,7 +26,7 @@ export const messages = {
     back: 'Volver',
     tryAgain: 'Reintentar',
     loading: 'Cargando…',
-    popularity: 'Popularidad: {value}',
+    popularity: 'Aperturas de la herramienta: {value}',
     toolCount: { one: '{count} herramienta', other: '{count} herramientas' },
     availableToolCount: { one: '{count} herramienta disponible', other: '{count} herramientas disponibles' },
     comingToolCount: { one: '{count} próximamente', other: '{count} próximamente' },

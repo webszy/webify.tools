@@ -28,7 +28,7 @@ export const messages = {
     back: '戻る',
     tryAgain: '再試行',
     loading: '読み込み中…',
-    popularity: '人気度: {value}',
+    popularity: 'ツールを開いた回数: {value}',
     toolCount: plural('{count} 件のツール'),
     availableToolCount: plural('利用可能なツール {count} 件'),
     comingToolCount: plural('近日公開 {count} 件'),

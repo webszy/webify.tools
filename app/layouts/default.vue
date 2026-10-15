@@ -1,5 +1,9 @@
 <script setup lang="ts">
+import { tools } from '~/data/tools'
+
+const route = useRoute()
 const { unprefixedPath } = useLocaleRoute()
+const openTool = computed(() => tools.find(tool => tool.status === 'ready' && tool.url === unprefixedPath.value.replace(/\/+$/, '')))
 const isToolPage = computed(() => /^\/(image|document|video|privacy|metadata)-tools\/[^/]+\/?$/.test(unprefixedPath.value))
 const isContentPage = computed(() => ['/about', '/faq', '/privacy', '/terms'].includes(unprefixedPath.value))
 </script>
@@ -9,6 +13,7 @@ const isContentPage = computed(() => ['/about', '/faq', '/privacy', '/terms'].in
     <main class="flex-1" :class="isContentPage ? 'content-page-main' : { container: unprefixedPath !== '/' }">
       <slot />
     </main>
+    <ToolsOpenPixel v-if="openTool" :key="route.path" :tool-id="openTool.id" />
     <HomeDockbar />
   </div>
 </template>

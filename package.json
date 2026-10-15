@@ -15,6 +15,7 @@
     "check:seo": "node --experimental-transform-types --import ./scripts/alias-register.mjs scripts/check-seo.mjs",
     "check:geo": "node --experimental-transform-types --import ./scripts/alias-register.mjs scripts/check-geo.mjs",
     "test:analytics": "node --test scripts/analytics.test.mjs",
+    "test:tool-stats": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test scripts/tool-stats.test.mjs",
     "test:geo": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/utils/structured-data.test.ts",
     "test:video": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/video-frame-extractor/*.test.ts",
     "test:images": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/image-transform/*.test.ts && node --test scripts/image-transform-output.test.mjs",

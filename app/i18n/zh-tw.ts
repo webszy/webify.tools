@@ -28,7 +28,7 @@ export const messages = {
     back: '返回',
     tryAgain: '再試一次',
     loading: '載入中…',
-    popularity: '熱門度：{value}',
+    popularity: '工具開啟次數：{value}',
     toolCount: plural('{count} 個工具'),
     availableToolCount: plural('{count} 個可用工具'),
     comingToolCount: plural('{count} 個即將推出'),
