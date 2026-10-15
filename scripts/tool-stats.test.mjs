@@ -3,14 +3,14 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { createApp, createRouter, defineEventHandler, toWebHandler } from 'h3'
 import { getPlatformProxy } from 'wrangler'
-import pixelHandler from '../server/api/Stats/[tool].get.ts'
+import pixelHandler from '../server/api/stats/[tool].get.ts'
 import statsHandler from '../server/api/tool-stats.get.ts'
 
 function api(env) {
   const app = createApp()
   app.use(defineEventHandler((event) => { event.context.cloudflare = { env } }))
   const router = createRouter()
-  router.get('/api/Stats/:tool', pixelHandler)
+  router.get('/api/stats/:tool', pixelHandler)
   router.get('/api/tool-stats', statsHandler)
   app.use(router)
   const handle = toWebHandler(app)
@@ -34,7 +34,7 @@ test('pixel and batch stats use the real local D1 binding', async (t) => {
 
   await t.test('repeated opens atomically increment 0 -> 1 -> 2 -> 3 and return a transparent GIF', async () => {
     for (let count = 1; count <= 3; count++) {
-      const response = await request(`/api/Stats/compress-image?t=${count}`)
+      const response = await request(`/api/stats/compress-image?t=${count}`)
       assert.equal(response.status, 200)
       assert.equal(response.headers.get('content-type'), 'image/gif')
       assert.match(response.headers.get('cache-control'), /no-store/)
@@ -49,8 +49,8 @@ test('pixel and batch stats use the real local D1 binding', async (t) => {
   })
 
   await t.test('concurrent requests do not lose increments; different tools get different rows', async () => {
-    await Promise.all(Array.from({ length: 20 }, (_, i) => request(`/api/Stats/compress-image?t=parallel${i}`)))
-    await request('/api/Stats/resize-image?t=other')
+    await Promise.all(Array.from({ length: 20 }, (_, i) => request(`/api/stats/compress-image?t=parallel${i}`)))
+    await request('/api/stats/resize-image?t=other')
     assert.deepEqual(await (await request('/api/tool-stats')).json(), { 'compress-image': 23, 'resize-image': 1 })
   })
 
@@ -58,15 +58,15 @@ test('pixel and batch stats use the real local D1 binding', async (t) => {
     const rejected = ['random-garbage', 'crop-image', '__proto__', 'x'.repeat(101),
       '%27%3BDELETE%20FROM%20tool_stats%3B--']
     for (const tool of rejected) {
-      const response = await request(`/api/Stats/${tool}`)
+      const response = await request(`/api/stats/${tool}`)
       assert.equal(response.status, 200)
       assert.equal(response.headers.get('content-type'), 'image/gif')
     }
     // A localized path or an empty segment can never resolve to a ready tool ID.
-    for (const path of ['/api/Stats/', '/api/Stats/%2Fzh-cn%2Fimage-tools%2Fcompress-image']) {
+    for (const path of ['/api/stats/', '/api/stats/%2Fzh-cn%2Fimage-tools%2Fcompress-image']) {
       await request(path)
     }
-    await request('/api/Stats/compress-image', 'HEAD')
+    await request('/api/stats/compress-image', 'HEAD')
     assert.deepEqual((await db.prepare('SELECT tool_id, open_count FROM tool_stats ORDER BY tool_id').all()).results,
       [{ tool_id: 'compress-image', open_count: 23 }, { tool_id: 'resize-image', open_count: 1 }])
   })
@@ -82,7 +82,7 @@ test('pixel and batch stats use the real local D1 binding', async (t) => {
 
 test('unavailable D1 still serves the pixel; stats fail without exposing database errors', async () => {
   const request = api({})
-  const pixel = await request('/api/Stats/compress-image')
+  const pixel = await request('/api/stats/compress-image')
   assert.equal(pixel.status, 200)
   assert.equal(pixel.headers.get('content-type'), 'image/gif')
   const stats = await request('/api/tool-stats')

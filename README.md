@@ -30,7 +30,7 @@ pnpm dev
 
 ## 服务端 API 构建开关
 
-默认 `NUXT_SERVER_API_ENABLED=false`。仅公开 `/api/tool-open.gif` 和 `/api/tool-stats`；`/api/billing/**`、`/api/webhooks/creem` 和 `/api/me` 不生成路由，也不打包到 Worker。Clerk 模块和支付开关仍停用。源码和测试保留，页面 SSR、`/sitemap.xml` 与 `/robots.txt` 正常构建。
+默认 `NUXT_SERVER_API_ENABLED=false`。仅公开 `/api/stats/<工具ID>` 和 `/api/tool-stats`；`/api/billing/**`、`/api/webhooks/creem` 和 `/api/me` 不生成路由，也不打包到 Worker。Clerk 模块和支付开关仍停用。源码和测试保留，页面 SSR、`/sitemap.xml` 与 `/robots.txt` 正常构建。
 
 需要恢复业务 API 时，先为保留的用户、支付和权益表重新生成、审查并应用迁移，再执行所需的商品种子与商品映射。默认迁移只创建 `tool_stats`，仅打开开关不会创建业务表。数据库准备好后，在 `.env` 中设置 `NUXT_SERVER_API_ENABLED=true`，配置所需的 Clerk、D1 和 Creem 后重新启动或构建。也可以一次性启用部署：
 
@@ -129,14 +129,14 @@ pnpm run deploy
 
 真实 ready 工具页在浏览器挂载后，通过默认布局中的 `ToolsOpenPixel` 加载一次透明 1×1 GIF：
 
-`工具页 → /api/Stats/compress-image?t=<timestamp> → Drizzle 原子 upsert → D1`
+`工具页 → /api/stats/compress-image?t=<timestamp> → Drizzle 原子 upsert → D1`
 
 - ID 直接使用 `app/data/tools.ts` 的 `id`。布局先去除语言前缀，再匹配注册表 URL；刷新、重新进入、切换语言均可再次计数。首页、分类、卡片点击/hover、coming 页和 SSR 不计数。
 - `tool_stats` 只有 `tool_id` 主键、`open_count` 整数（默认 0）、`updated_at` Unix 秒时间戳；当前唯一迁移为 `drizzle/0001_tool_opens.sql`，不种入历史计数。默认 Drizzle schema 入口是 `server/database/schema/tool-stats.ts`，后续生成迁移不会自动带入暂不使用的业务表。
 - 旧用户、支付和权益建表迁移及对应快照已移除，计数迁移保留原文件名，避免已应用该迁移的数据库被重复建表。此整理不执行 `DROP TABLE`，也不清理已存在的业务表或迁移记录；已有数据库保持原状。
-- Pixel 返回 `image/gif`、`Cache-Control: no-store, no-cache, must-revalidate`、`Pragma: no-cache`、`Expires: 0`。仅接受注册表中 ready 的 ID（最长 100 字符）；缺失、重复或非法 ID 返回同一 GIF，但不写库。D1 写失败也返回 GIF，不重试。
+- 计数接口为 `GET /api/stats/:tool`，返回 `image/gif`、`Cache-Control: no-store, no-cache, must-revalidate`、`Pragma: no-cache`、`Expires: 0`。工具 ID 走路径参数，仅接受注册表中 ready 的 ID（最长 100 字符）；未知、coming、超长或含编码斜杠的 ID 返回同一 GIF，但不写库。D1 写失败也返回 GIF，不重试。
 - `GET /api/tool-stats` 是无鉴权的批量读取，响应如 `{"compress-image":128}`；只返回 ready 工具现有行。成功响应缓存为 `public, max-age=30, s-maxage=60`，没有额外缓存服务。失败返回 503、`no-store` 和 `{}`。
-- 首页和分类页通过 `useToolStats()` 各读取一次；卡片通过 `useNuxtData('tool-stats')` 共享数据，不独立请求。成功读取后缺失 ID 显示 `🔥 0`；加载/失败时显示 `🔥 —`；coming 卡片隐藏计数。大数使用 K/M，title 和无障碍名称提供本地化的完整数字。
+- 首页和分类页通过 `useToolStats()` 各读取一次；卡片通过 `useNuxtData('tool-stats')` 共享数据，不独立请求。成功读取后 0–9 次显示本地化的 `🔥 New`，10 次起显示数字，1000 起使用 K/M；加载/失败时显示 `🔥 —`，不会把未知数据当成 New；coming 卡片隐藏计数。title 和无障碍名称提供本地化的完整数字。
 - 像素请求只含工具 ID 和缓存时间参数，并设置 `referrerpolicy="no-referrer"`。不新增用户、会话、Cookie、localStorage、IP、来源历史或文件数据记录；D1 只存聚合计数。站点已有网络与 GA 行为不属于该计数器。
 
 本地复测：
@@ -153,7 +153,7 @@ pnpm preview:worker
 pnpm exec wrangler d1 execute DB --local --command "SELECT tool_id, open_count FROM tool_stats"
 ```
 
-检查另一 ready 工具单独计数、coming 页面不发像素、未知 ID 不建行、首页与分类页各只有一次 stats 请求。浏览器缓存允许数字延迟最多约一分钟；复测实时结果时在 DevTools 关闭缓存。检查 `0/9/99/999/1K/12.4K/1.2M` 排版、title 完整数值，以及阻断 stats 请求后卡片导航仍正常。`test:tool-stats` 使用隔离、非持久化本地 D1 验证增量、并发、无效输入和数据库失败，不访问远程绑定。
+检查另一 ready 工具单独计数、coming 页面不发像素、未知 ID 不建行、首页与分类页各只有一次 stats 请求。浏览器缓存允许数字延迟最多约一分钟；复测实时结果时在 DevTools 关闭缓存。检查 `New/9/99/999/1K/12.4K/1.2M` 排版、title 完整数值，以及阻断 stats 请求后卡片导航仍正常。`test:tool-stats` 使用隔离、非持久化本地 D1 验证增量、并发、无效输入和数据库失败，不访问远程绑定。
 
 回滚时可回退计数器代码并保留空闲 `tool_stats` 表及已有累计值，无需删除数据或回滚旧业务表。
 

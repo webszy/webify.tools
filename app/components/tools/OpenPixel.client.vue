@@ -2,7 +2,7 @@
 const props = defineProps<{ toolId: string }>()
 const src = ref('')
 onMounted(() => {
-  src.value = `/api/Stats/${encodeURIComponent(props.toolId)}?t=${Date.now()}`
+  src.value = `/api/stats/${encodeURIComponent(props.toolId)}?t=${Date.now()}`
 })
 </script>
 

@@ -31,6 +31,7 @@ export const en = {
     tryAgain: 'Try again',
     loading: 'Loading…',
     popularity: 'Tool opens: {value}',
+    popularityNew: 'New',
     toolCount: plural('{count} tool', '{count} tools'),
     availableToolCount: plural('{count} available tool', '{count} available tools'),
     comingToolCount: plural('{count} coming soon', '{count} coming soon'),

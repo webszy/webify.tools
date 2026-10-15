@@ -25,7 +25,7 @@ const props = withDefaults(defineProps<{
 const displayBadge = computed(() => props.status === 'coming' ? t('common.comingSoon') : props.badge)
 const badgeClass = computed(() => props.status !== 'coming' && props.badgeTone ? `tool-badge-${props.badgeTone}` : '')
 const openCount = computed(() => stats.value ? (stats.value[props.id] ?? 0) : null)
-const popularityDisplay = computed(() => formatPopularity(openCount.value))
+const popularityDisplay = computed(() => formatPopularity(openCount.value, t('common.popularityNew')))
 const popularityLabel = computed(() => t('common.popularity', {
   value: openCount.value == null ? '—' : openCount.value.toLocaleString(htmlLang.value),
 }))
