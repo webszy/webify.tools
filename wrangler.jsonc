@@ -13,7 +13,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "webify-tools-db",
+      "database_name": "webify-db",
+      "database_id": "5b6e439b-7866-40c9-96fa-b1a9753210eb",
       "migrations_dir": "drizzle"
     }
   ],

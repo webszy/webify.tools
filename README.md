@@ -24,7 +24,7 @@ pnpm db:deploy-local
 pnpm dev
 ```
 
-默认访问 `http://localhost:3001`。不填密钥也可查看首页、工具和法律页面。`DB` 绑定使用 `webify-tools-db`，开发时为本地模拟 D1；生产使用前需要配置自己的 `database_id`。
+默认访问 `http://localhost:3001`。不填密钥也可查看首页、工具和法律页面。`DB` 绑定使用 `webify-db`，开发时为本地模拟 D1；部署时使用 `wrangler.jsonc` 中配置的远端 `database_id`。
 
 `.env` 由 Nuxt 开发/构建脚本读取；`.dev.vars` 为 Wrangler 本地运行环境。不要把 `.env` 当作生产 Worker secrets，也不要提交这两个文件。Clerk 模块是否加载是在 Nuxt 启动/构建时确定的，所以配置后必须重启/重新构建。
 
@@ -94,10 +94,10 @@ pnpm exec wrangler login
 
 编辑 `wrangler.jsonc`：Worker name；将 `APP_ENVIRONMENT` 改为 `production`、`APP_URL` 与 `NUXT_PUBLIC_SITE_URL` 改成自己的 HTTPS origin。按需添加自定义域名 routes，配置站点名称、GA ID。
 
-第一次上线 Tool Opens 前，创建自己的数据库（已有 Webify 专用库则直接复用它的 ID）：
+当前已配置 `webify-db` 的 `DB` 绑定。新项目第一次上线 Tool Opens 前，创建自己的数据库（已有 Webify 专用库则直接复用它的 ID）：
 
 ```sh
-pnpm exec wrangler d1 create webify-tools-db
+pnpm exec wrangler d1 create webify-db
 ```
 
 把命令返回的 `database_id` 填入现有 `d1_databases` 的 `DB` 项，保留 `migrations_dir: "drizzle"`。随后运行 `pnpm db:deploy`，最后部署 Worker。不要绑定其他项目的数据库；不要把本地测试计数导入生产。
