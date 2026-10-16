@@ -1,6 +1,7 @@
 import { en, type ToolCopy } from '~/i18n/en'
 import { tools, type Tool, type ToolId } from '~/data/tools'
 import { toolCategories, type ToolCategorySlug } from '~/data/tool-categories'
+import { homeCategories } from '~/data/home-categories'
 import { localizeKnownMessage } from '~/i18n/localize-message'
 
 export interface LocalizedTool extends Tool {
@@ -47,6 +48,16 @@ export function useLocalizedCategories() {
 export function useCategoryCopy(slug: MaybeRefOrGetter<ToolCategorySlug>) {
   const { localizedCategories } = useLocalizedCategories()
   return computed(() => localizedCategories.value.find(category => category.slug === toValue(slug))!)
+}
+
+/** Homepage taxonomy, kept separate from the URL taxonomy in `localizedCategories`. */
+export function useLocalizedHomeCategories() {
+  const { messages } = useI18n()
+  const localizedHomeCategories = computed(() => homeCategories.map(category => ({
+    ...category,
+    ...messages.value.homeCategories[category.id],
+  })))
+  return { localizedHomeCategories }
 }
 
 export function useUserMessage() {

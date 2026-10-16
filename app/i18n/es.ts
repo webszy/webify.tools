@@ -76,8 +76,6 @@ export const messages = {
     emptyBody: 'Prueba buscar imagen, vídeo o fotogramas.',
     featuredDescription: 'Una selección de herramientas útiles para tareas cotidianas con archivos.',
     comingSoonDescription: 'Estas herramientas están en desarrollo y todavía no pueden procesar archivos.',
-    documentDescription: 'Une y divide PDF directamente en tu navegador.',
-    metadataDescription: 'Inspecciona los metadatos de la imagen directamente en tu navegador.',
     privacyKicker: 'La privacidad, primero',
     privacyTitle: 'Tus archivos siguen siendo tuyos.',
     privacyBody: 'Las herramientas actuales de archivos funcionan en tu dispositivo. El sitio sigue usando la red para cargar páginas y recursos.',
@@ -273,6 +271,32 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       description: 'Consulta EXIF, GPS y otros metadatos de imagen en tu navegador.',
       short: 'Metadatos',
       hint: 'EXIF y GPS',
+    },
+  },
+  homeCategories: {
+    image: {
+      name: 'Herramientas de imagen',
+      description: 'Comprime, redimensiona y convierte imágenes directamente en tu navegador.',
+      short: 'Imagen',
+      hint: 'Procesa PNG, JPG, WebP y HEIC',
+    },
+    document: {
+      name: 'Herramientas de documentos',
+      description: 'Une y divide PDF directamente en tu navegador.',
+      short: 'Documentos',
+      hint: 'Une y divide PDF',
+    },
+    privacy: {
+      name: 'Herramientas de privacidad',
+      description: 'Redacta zonas sensibles y limpia datos privados antes de compartir tus archivos.',
+      short: 'Privacidad',
+      hint: 'Redacta y limpia archivos',
+    },
+    others: {
+      name: 'Otras herramientas',
+      description: 'Más utilidades para vídeo, metadatos y tareas cotidianas con archivos.',
+      short: 'Otras',
+      hint: 'Vídeo, metadatos y más',
     },
   },
   toolFacts: {

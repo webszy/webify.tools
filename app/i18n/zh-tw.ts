@@ -78,8 +78,6 @@ export const messages = {
     emptyBody: '試試搜尋圖片、影片或影格。',
     featuredDescription: '為日常檔案處理精選的實用工具。',
     comingSoonDescription: '這些工具仍在開發中，暫時無法處理檔案。',
-    documentDescription: '直接在瀏覽器中合併和分割 PDF。',
-    metadataDescription: '在瀏覽器中直接查看圖片中繼資料。',
     privacyKicker: '隱私優先',
     privacyTitle: '你的檔案依然屬於你。',
     privacyBody: '目前的檔案工具在你的裝置上執行。網站仍需透過網路載入頁面和資源。',
@@ -275,6 +273,32 @@ export const messages = {
       description: '在瀏覽器中查看圖片的 EXIF、GPS 及其他中繼資料。',
       short: '中繼資料',
       hint: 'EXIF 與 GPS',
+    },
+  },
+  homeCategories: {
+    image: {
+      name: '圖片工具',
+      description: '直接在瀏覽器中壓縮、調整尺寸和轉換圖片。',
+      short: '圖片',
+      hint: '處理 PNG、JPG、WebP 和 HEIC',
+    },
+    document: {
+      name: '文件工具',
+      description: '直接在瀏覽器中合併和分割 PDF。',
+      short: '文件',
+      hint: '合併和分割 PDF',
+    },
+    privacy: {
+      name: '隱私工具',
+      description: '分享檔案前遮蓋敏感區域並清理私人資料。',
+      short: '隱私',
+      hint: '遮蓋並清理檔案',
+    },
+    others: {
+      name: '其他工具',
+      description: '影片、中繼資料及其他日常檔案工具。',
+      short: '其他',
+      hint: '影片、中繼資料等',
     },
   },
   toolFacts: {

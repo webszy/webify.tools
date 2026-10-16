@@ -24,3 +24,4 @@ node_modules
 # Local code index
 .codegraph
 coverage
+.workbuddy-ai
