@@ -1,4 +1,4 @@
-import { isSupportedLocale, type Locale } from '../config/locales'
+import { defaultLocale, isSupportedLocale, type Locale } from '../config/locales'
 
 export function stripLocalePath(path: string): string {
   const match = path.match(/^\/([^/?#]+)(.*)$/)
@@ -10,13 +10,15 @@ export function stripLocalePath(path: string): string {
 export function buildLocalePath(locale: Locale, path: string): string {
   if (!path.startsWith('/') || path.startsWith('//')) return path
   const unprefixed = stripLocalePath(path)
+  if (locale === defaultLocale && /^\/(?:[?#]|$)/.test(unprefixed)) return unprefixed
   return `/${locale}${unprefixed}`
 }
 
-/** Locale homepages keep a slash; other public paths omit it. Preserve query/hash. */
+/** English home uses /; other locale homes keep a slash. Preserve query/hash. */
 export function normalizePublicPath(path: string): string {
   const [, pathname = '/', suffix = ''] = path.match(/^([^?#]*)(.*)$/) || []
   const trimmed = pathname.replace(/\/+$/, '') || '/'
+  if (trimmed === `/${defaultLocale}`) return `/${suffix}`
   return `${isSupportedLocale(trimmed.slice(1)) ? `${trimmed}/` : trimmed}${suffix}`
 }
 

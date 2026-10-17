@@ -4,7 +4,8 @@ import { localeCookieName, localeCookieOptions } from '~/utils/locale-cookie'
 import { buildLocalePath, normalizePublicPath } from '~/utils/locale'
 
 export default defineNuxtRouteMiddleware(async (to) => {
-  if (to.meta.localeRoute && !isSupportedLocale(to.params.locale)) {
+  const routeLocale = to.path === '/' ? defaultLocale : to.params.locale
+  if (to.meta.localeRoute && !isSupportedLocale(routeLocale)) {
     throw createError({ statusCode: 404, statusMessage: 'Page not found' })
   }
   const migrated = migrateLegacyPublicPath(to.fullPath)
@@ -16,8 +17,8 @@ export default defineNuxtRouteMiddleware(async (to) => {
 
   const localeCookie = useCookie<string | null>(localeCookieName, localeCookieOptions)
   let locale: Locale = defaultLocale
-  if (to.meta.localeRoute && isSupportedLocale(to.params.locale)) {
-    locale = to.params.locale
+  if (to.meta.localeRoute && isSupportedLocale(routeLocale)) {
+    locale = routeLocale
     localeCookie.value = locale
   }
   else if (!to.meta.localeRoute && isSupportedLocale(localeCookie.value)) {

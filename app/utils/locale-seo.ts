@@ -1,5 +1,5 @@
 import { supportedLocales, type Locale } from '../config/locales'
-import { stripLocalePath } from './locale'
+import { buildLocalePath, stripLocalePath } from './locale'
 
 /** Canonical URLs omit query strings, hashes, and non-home trailing slashes. */
 export function pageCanonicalUrl(siteUrl: string, locale: Locale, path: string, localeRoute: boolean): string {
@@ -11,7 +11,7 @@ export function pageCanonicalUrl(siteUrl: string, locale: Locale, path: string, 
 export function absoluteLocaleUrl(siteUrl: string, locale: Locale, path: string): string {
   const normalized = path.startsWith('/') ? path : `/${path}`
   const suffix = normalized === '/' ? '/' : normalized.replace(/\/$/, '')
-  return new URL(`/${locale}${suffix === '/' ? '/' : suffix}`, siteUrl).href
+  return new URL(buildLocalePath(locale, suffix), siteUrl).href
 }
 
 export function localeAlternates(siteUrl: string, path: string) {

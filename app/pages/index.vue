@@ -7,7 +7,7 @@ const { localizedTools } = useLocalizedTools()
 const { localizedCategories } = useLocalizedCategories()
 const query = ref('')
 const category = ref('all')
-const filterSlugs = ['image-tools', 'document-tools', 'video-tools', 'privacy-tools', 'metadata-tools'] as const satisfies readonly ToolCategorySlug[]
+const filterSlugs = ['image-tools', 'document-tools', 'text-tools', 'video-tools', 'privacy-tools', 'metadata-tools'] as const satisfies readonly ToolCategorySlug[]
 const filterCategories = computed(() => [
   { value: 'all', label: t('home.all') },
   ...filterSlugs.map((slug) => {
@@ -29,6 +29,7 @@ const comingTools = computed(() => filteredTools.value.filter(tool => tool.statu
 const featuredTools = computed(() => availableTools.value.filter(tool => tool.section === 'popular'))
 const imageTools = computed(() => availableTools.value.filter(tool => tool.category === 'image-tools'))
 const documentTools = computed(() => availableTools.value.filter(tool => tool.category === 'document-tools'))
+const textTools = computed(() => availableTools.value.filter(tool => tool.category === 'text-tools'))
 const videoTools = computed(() => availableTools.value.filter(tool => tool.category === 'video-tools'))
 const privacyTools = computed(() => availableTools.value.filter(tool => tool.category === 'privacy-tools'))
 const metadataTools = computed(() => availableTools.value.filter(tool => tool.category === 'metadata-tools'))
@@ -62,6 +63,7 @@ usePageSeo({
     <ToolsSection v-if="featuredTools.length" :title="copyFor('popular-tools').name" url="/popular-tools" :description="t('home.featuredDescription')" :tools="featuredTools" featured />
     <ToolsSection v-if="imageTools.length" :title="copyFor('image-tools').name" url="/image-tools" :hint="copyFor('image-tools').hint" :tools="imageTools" />
     <ToolsSection v-if="documentTools.length" :title="copyFor('document-tools').name" url="/document-tools" :description="t('home.documentDescription')" :hint="copyFor('document-tools').hint" :tools="documentTools" />
+    <ToolsSection v-if="textTools.length" :title="copyFor('text-tools').name" url="/text-tools" :description="copyFor('text-tools').description" :hint="copyFor('text-tools').hint" :tools="textTools" />
     <ToolsSection v-if="videoTools.length" :title="copyFor('video-tools').name" url="/video-tools" :hint="copyFor('video-tools').hint" :tools="videoTools" />
     <ToolsSection v-if="privacyTools.length" :title="copyFor('privacy-tools').name" url="/privacy-tools" :hint="copyFor('privacy-tools').hint" :tools="privacyTools" />
     <ToolsSection v-if="metadataTools.length" :title="copyFor('metadata-tools').name" url="/metadata-tools" :description="t('home.metadataDescription')" :tools="metadataTools" />

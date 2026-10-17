@@ -4,7 +4,7 @@ import { tools } from '~/data/tools'
 const route = useRoute()
 const { unprefixedPath } = useLocaleRoute()
 const openTool = computed(() => tools.find(tool => tool.status === 'ready' && tool.url === unprefixedPath.value.replace(/\/+$/, '')))
-const isToolPage = computed(() => /^\/(image|document|video|privacy|metadata)-tools\/[^/]+\/?$/.test(unprefixedPath.value))
+const isToolPage = computed(() => /^\/(image|document|text|video|privacy|metadata)-tools\/[^/]+\/?$/.test(unprefixedPath.value))
 const isContentPage = computed(() => ['/about', '/faq', '/privacy', '/terms'].includes(unprefixedPath.value))
 </script>
 <template>

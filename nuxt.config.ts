@@ -15,7 +15,7 @@ export default defineNuxtConfig({
           path: `/:locale${page.path === '/' ? '/' : page.path}`,
           meta: { ...page.meta, localeRoute: true },
         })
-        page.meta = { ...page.meta, legacyLocaleRedirect: true }
+        page.meta = { ...page.meta, ...(page.path === '/' ? { localeRoute: true } : { legacyLocaleRedirect: true }) }
       }
     },
   },
@@ -26,6 +26,8 @@ export default defineNuxtConfig({
   // PNG's optimizer is dynamically imported inside the dedicated browser Worker.
   vite: { worker: { format: 'es' } },
   css: ['~/assets/css/main.css'],
+  // Include global and shared CSS in SSR HTML to avoid blocking first paint on stylesheet requests.
+  features: { inlineStyles: true },
   nitro: {
     preset: 'cloudflare-module',
     // Only the public counters are available when business APIs are disabled.
@@ -50,7 +52,7 @@ export default defineNuxtConfig({
       viewport: 'width=device-width, initial-scale=1',
       meta: [{ name: 'theme-color', content: '#4f46e5' }],
       link: [
-        { rel: 'icon', type: 'image/png', sizes: '128x128', href: '/favicon.png' },
+        { rel: 'icon', type: 'image/webp', sizes: '56x56', href: '/favicon.webp' },
         { rel: 'apple-touch-icon', sizes: '512x512', href: '/pwa-512x512.png' },
         { rel: 'manifest', href: '/site.webmanifest' },
       ],

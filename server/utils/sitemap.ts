@@ -1,19 +1,20 @@
-import { stripLocalePath } from '../../app/utils/locale'
+import { defaultLocale, type Locale } from '../../app/config/locales'
+import { buildLocalePath, stripLocalePath } from '../../app/utils/locale'
 import { getIndexablePublicPaths } from '../../app/utils/public-paths'
 
 export function getSitemapPaths(
   categories: readonly { slug: string }[],
   tools: readonly { url: string, status: 'ready' | 'coming', indexable?: boolean }[],
-  locales: readonly string[],
+  locales: readonly Locale[],
 ): string[] {
   const bases = getIndexablePublicPaths(categories, tools)
-  return locales.flatMap(locale => bases.map(path => path === '/' ? `/${locale}/` : `/${locale}${path}`))
+  return locales.flatMap(locale => bases.map(path => buildLocalePath(locale, path)))
 }
 
 export function renderLocalizedSitemapXml(
   siteUrl: string,
   paths: readonly string[],
-  locales: readonly { code: string, htmlLang: string }[],
+  locales: readonly { code: Locale, htmlLang: string }[],
 ): string {
   const origin = new URL('/', siteUrl)
   if (!['http:', 'https:'].includes(origin.protocol)) {
@@ -22,11 +23,11 @@ export function renderLocalizedSitemapXml(
   const codes = locales.map(locale => locale.code)
   const bases = [...new Set(paths.map(path => stripLocalePath(path)))]
   const urls = bases.flatMap((base) => codes.map((code) => {
-    const path = base === '/' ? `/${code}/` : `/${code}${base}`
+    const path = buildLocalePath(code, base)
     const location = escapeLocation(new URL(path, origin).href)
     const alternates = [
-      ...locales.map(locale => link(locale.htmlLang, escapeLocation(new URL(base === '/' ? `/${locale.code}/` : `/${locale.code}${base}`, origin).href))),
-      link('x-default', escapeLocation(new URL(base === '/' ? '/en/' : `/en${base}`, origin).href)),
+      ...locales.map(locale => link(locale.htmlLang, escapeLocation(new URL(buildLocalePath(locale.code, base), origin).href))),
+      link('x-default', escapeLocation(new URL(buildLocalePath(defaultLocale, base), origin).href)),
     ]
     return `  <url><loc>${location}</loc>\n${alternates.join('\n')}\n  </url>`
   }))

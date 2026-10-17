@@ -64,10 +64,10 @@ export const messages = {
     footerPrivacy: 'Archivos procesados en local en tu navegador',
   },
   home: {
-    seoTitle: 'Webify.tools — Herramientas para el navegador',
-    seoDescription: 'Herramientas rápidas y sencillas para imágenes, vídeos, privacidad y tareas web de cada día. Procesado en local en tu navegador.',
+    seoTitle: 'Herramientas online gratis de imagen, PDF y vídeo | Webify',
+    seoDescription: 'Herramientas online gratuitas para comprimir imágenes, convertir formatos, unir PDF y más. Utilidades sencillas y rápidas que se ejecutan en tu navegador.',
     localBadge: 'Procesado local de archivos · Sin subir archivos',
-    titleBefore: 'Herramientas para imágenes, vídeos y PDF. ',
+    titleBefore: 'Herramientas online gratis de imagen, PDF y vídeo. ',
     titleAccent: 'Todo en Webify.',
     subtitle: 'Comprime imágenes, convierte formatos, extrae fotogramas de vídeo, oculta datos en capturas y une o divide PDF — todo en tu navegador.',
     filterTools: 'Filtrar herramientas',
@@ -256,6 +256,12 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       short: 'Documentos',
       hint: 'Une y divide PDF',
     },
+    'text-tools': {
+      name: 'Herramientas de texto',
+      description: 'Cuenta palabras, caracteres y tiempo de lectura de un texto en tu navegador.',
+      short: 'Texto',
+      hint: 'Palabras y caracteres',
+    },
     'video-tools': {
       name: 'Herramientas de vídeo',
       description: 'Extrae fotogramas JPEG de vídeos directamente en tu navegador.',
@@ -297,8 +303,8 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       keywords: 'visor exif visor de metadatos metadatos de imagen metadatos de foto ver exif datos exif',
       detail: 'Procesado en local · JPG · PNG · WebP',
       badge: '',
-      seoTitle: 'Visor de EXIF | Webify.tools',
-      seoDescription: 'Consulta EXIF, GPS y los metadatos de la imagen en tu navegador. Los archivos permanecen en tu dispositivo.',
+      seoTitle: 'Visor de EXIF — Ver metadatos de imagen online | Webify',
+      seoDescription: 'Consulta los metadatos EXIF, GPS y de cámara de imágenes JPG, PNG y WebP en tu navegador. Los archivos no se suben nunca.',
     },
     'video-frame-extractor': {
       facts: {
@@ -312,8 +318,8 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       keywords: 'extraer fotogramas de vídeo vídeo a jpeg guardar fotogramas intervalo número de fotogramas',
       detail: 'Procesado en local · fotogramas JPEG',
       badge: 'Vídeo',
-      seoTitle: 'Extractor de fotogramas de vídeo | Webify.tools',
-      seoDescription: 'Guarda fotogramas JPEG fijos de un vídeo en tu navegador. No se sube nada.',
+      seoTitle: 'Extraer fotogramas de un vídeo online (JPG) | Webify',
+      seoDescription: 'Extrae fotogramas JPEG de un vídeo en tu navegador. Define un intervalo o un número de fotogramas y descárgalos en un ZIP.',
     },
     'screenshot-redactor': {
       facts: {
@@ -327,8 +333,8 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       keywords: 'redactor de capturas redactar captura de pantalla desenfocar captura pixelizar captura ocultar información sensible privacidad',
       detail: 'Procesado en local · JPG · PNG · WebP',
       badge: 'Privacidad',
-      seoTitle: 'Redactor de capturas de pantalla | Webify.tools',
-      seoDescription: 'Cubre, desenfoca o pixeliza las partes sensibles de una captura de pantalla en tu navegador.',
+      seoTitle: 'Redactar capturas de pantalla online | Webify',
+      seoDescription: 'Desenfoca, pixeliza o cubre las partes sensibles de una captura de pantalla en tu navegador. La edición ocurre en tu dispositivo.',
     },
     'compress-image': {
       facts: {
@@ -342,8 +348,8 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       keywords: 'comprimir imagen reducir imagen compresor de imágenes reducir tamaño imagen compresor jpeg compresor jpg compresor webp compresor png',
       detail: 'Procesado en local · JPG · PNG · WebP',
       badge: 'Imagen',
-      seoTitle: 'Comprimir imágenes | Webify.tools',
-      seoDescription: 'Comprime imágenes JPEG, WebP y PNG en tu navegador. Los archivos no se suben.',
+      seoTitle: 'Comprimir imágenes online gratis | Webify',
+      seoDescription: 'Comprime imágenes JPEG, PNG y WebP en tu navegador y reduce el tamaño del archivo sin subirlo a ningún servidor.',
     },
     'remove-metadata': {
       facts: {
@@ -357,8 +363,8 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       keywords: 'quitar metadatos eliminar metadatos de imagen exif gps privacidad',
       detail: 'Quita GPS y EXIF',
       badge: 'Privacidad',
-      seoTitle: 'Quitar metadatos | Webify.tools',
-      seoDescription: 'Quita los metadatos EXIF y GPS de las imágenes en tu navegador antes de compartirlas.',
+      seoTitle: 'Quitar metadatos EXIF y GPS de las fotos | Webify',
+      seoDescription: 'Elimina los metadatos EXIF, GPS y otros datos ocultos de las imágenes en tu navegador antes de compartirlas. Sin subidas ni cuentas.',
     },
     'resize-image': {
       facts: {
@@ -372,8 +378,8 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       keywords: 'cambiar tamaño de imagen redimensionar imagen ancho alto relación de aspecto',
       detail: 'Dimensiones personalizadas',
       badge: '',
-      seoTitle: 'Cambiar tamaño de imagen | Webify.tools',
-      seoDescription: 'Cambia el ancho y el alto de la imagen en tu navegador, con la relación de aspecto bloqueada de forma opcional.',
+      seoTitle: 'Cambiar el tamaño de una imagen online | Webify',
+      seoDescription: 'Ajusta el ancho y el alto de imágenes JPG, PNG y WebP a píxeles exactos en tu navegador, con relación de aspecto bloqueada opcional.',
     },
     'convert-image': {
       facts: {
@@ -387,8 +393,8 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       keywords: 'convertir imagen convertidor de imágenes jpg png webp',
       detail: 'JPG · PNG · WebP',
       badge: '',
-      seoTitle: 'Convertidor de imágenes | Webify.tools',
-      seoDescription: 'Convierte imágenes entre JPG, PNG y WebP en tu navegador.',
+      seoTitle: 'Convertidor de imágenes online gratis (JPG, PNG, WebP) | Webify',
+      seoDescription: 'Convierte imágenes entre JPG, PNG y WebP en tu navegador. Elige el formato de salida y descarga el archivo, sin subirlo.',
     },
     'crop-image': {
       name: 'Recortar imagen',
@@ -396,7 +402,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       keywords: 'recortar imagen relación de aspecto recorte para redes',
       detail: 'Proporciones estándar y libres',
       badge: '',
-      seoTitle: 'Recortar imagen | Webify.tools',
+      seoTitle: 'Recortar imagen | Webify',
       seoDescription: 'Próximamente: Recorta imágenes a una proporción o a límites exactos en tu navegador.',
     },
     'heic-to-jpg': {
@@ -411,8 +417,8 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       keywords: 'heic a jpg heif convertir foto de apple',
       detail: 'HEIC · HEIF → JPG',
       badge: '',
-      seoTitle: 'HEIC a JPG | Webify.tools',
-      seoDescription: 'Convierte fotos HEIC y HEIF a JPG en tu navegador.',
+      seoTitle: 'Convertir HEIC a JPG — Fotos de iPhone | Webify',
+      seoDescription: 'Convierte fotos HEIC y HEIF del iPhone a JPG en tu navegador. Gratis, privado y sin subir archivos.',
     },
     'png-optimizer': {
       facts: {
@@ -426,8 +432,8 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       keywords: 'optimizador png optimizar png sin pérdida png estático',
       detail: 'Sin pérdida · PNG estático',
       badge: '',
-      seoTitle: 'Optimizador de PNG | Webify.tools',
-      seoDescription: 'Optimiza sin pérdida imágenes PNG estáticas en tu navegador.',
+      seoTitle: 'Optimizador de PNG — Comprimir sin pérdida | Webify',
+      seoDescription: 'Optimiza imágenes PNG estáticas sin perder calidad. La compresión sin pérdida se ejecuta en tu navegador y los archivos no salen de tu dispositivo.',
     },
     'svg-optimizer': {
       name: 'Optimizador de SVG',
@@ -435,7 +441,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       keywords: 'optimizador svg minificar svg limpiar vector reducir svg',
       detail: 'Reducción vectorial sin pérdida',
       badge: '',
-      seoTitle: 'Optimizador de SVG | Webify.tools',
+      seoTitle: 'Optimizador de SVG | Webify',
       seoDescription: 'Próximamente: Minifica el marcado SVG en tu navegador.',
     },
     'merge-pdf': {
@@ -450,8 +456,8 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       keywords: 'combinar pdf unir pdf fusionar pdf unir archivos pdf',
       detail: 'Procesado en local',
       badge: '',
-      seoTitle: 'Combinar PDF | Webify.tools',
-      seoDescription: 'Combina archivos PDF en un documento en tu navegador. Los archivos no se suben.',
+      seoTitle: 'Unir archivos PDF online gratis | Webify',
+      seoDescription: 'Combina varios archivos PDF en un solo documento en tu navegador. Reordena los archivos, únelos y descarga el resultado, sin subir nada.',
     },
     'split-pdf': {
       facts: {
@@ -465,17 +471,35 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       keywords: 'dividir pdf separar pdf dividir páginas de pdf',
       detail: 'Procesado en local',
       badge: '',
-      seoTitle: 'Dividir PDF | Webify.tools',
-      seoDescription: 'Divide un PDF en archivos separados por página o por rangos personalizados, en tu navegador.',
+      seoTitle: 'Dividir PDF online — por páginas y rangos | Webify',
+      seoDescription: 'Divide un PDF en varios archivos por páginas o por rangos como 1-3 y 4-7. Se ejecuta en tu navegador, sin subir el archivo.',
     },
     'document-viewer': {
       name: 'Visor de documentos',
-      description: 'Herramienta prevista: Abre y previsualiza documentos directamente en tu navegador.',
-      keywords: 'visor de documentos visor de archivos visor pdf visor word docx xlsx',
-      detail: 'Próximamente',
+      description: 'Abre y lee archivos PDF, DOC, DOCX, TXT y Markdown en tu navegador, sin subir nada.',
+      keywords: 'visor de documentos visor de archivos abrir documento online visor pdf visor word visor docx visor txt vista previa markdown sin subir',
+      detail: 'PDF · DOC · DOCX · TXT · Markdown',
       badge: '',
-      seoTitle: 'Visor de documentos | Webify.tools',
-      seoDescription: 'Previsualiza documentos en tu navegador. Este visor aún no está disponible.',
+      seoTitle: 'Visor de documentos: abre PDF, Word y texto en el navegador | Webify',
+      seoDescription: 'Abre y previsualiza archivos PDF, DOC, DOCX, TXT y Markdown directamente en tu navegador. Los archivos se leen en tu dispositivo y nunca se suben, y se bloquean los scripts, las macros y las imágenes remotas.',
+    },
+    'word-counter': {
+      name: 'Contador de palabras en línea gratis',
+      description: 'Cuenta palabras, caracteres, oraciones, párrafos y tiempo de lectura al instante. Gratis, privado y procesado por completo en tu navegador.',
+      keywords: 'contador de palabras contador de caracteres contar palabras contar caracteres tiempo de lectura oraciones párrafos texto',
+      detail: 'Palabras · Caracteres · Lectura',
+      badge: '',
+      seoTitle: 'Contador de palabras online gratis | Webify',
+      seoDescription: 'Cuenta palabras, caracteres, frases, párrafos y tiempo de lectura al instante. Gratis, privado y procesado por completo en tu navegador.',
+    },
+    'file-text-count': {
+      name: 'Contador de palabras de archivos',
+      description: 'Cuenta palabras y caracteres en archivos PDF, DOC, DOCX, TXT y Markdown directamente en tu navegador. Gratis, privado y sin subir archivos.',
+      keywords: 'contador de palabras de archivos contar palabras en un archivo contador de palabras pdf word doc docx txt markdown documento',
+      detail: 'PDF · DOC · DOCX · TXT · MD',
+      badge: '',
+      seoTitle: 'Contador de palabras para PDF, DOC y DOCX | Webify',
+      seoDescription: 'Cuenta palabras y caracteres en archivos PDF, DOC, DOCX, TXT y Markdown directamente en tu navegador. Gratis, privado y sin subir archivos.',
     },
     'video-thumbnail': {
       name: 'Miniatura de vídeo',
@@ -483,7 +507,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       keywords: 'miniatura de vídeo capturar fotograma png jpg',
       detail: 'Precisión de milisegundos',
       badge: '',
-      seoTitle: 'Miniatura de vídeo | Webify.tools',
+      seoTitle: 'Miniatura de vídeo | Webify',
       seoDescription: 'Próximamente: Guarda un fotograma de vídeo como PNG o JPG en tu navegador.',
     },
     'video-contact-sheet': {
@@ -492,7 +516,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       keywords: 'hoja de contactos de vídeo guion gráfico miniaturas',
       detail: 'Cuadrículas configurables',
       badge: '',
-      seoTitle: 'Hoja de contactos de vídeo | Webify.tools',
+      seoTitle: 'Hoja de contactos de vídeo | Webify',
       seoDescription: 'Próximamente: Crea una hoja de contactos de fotogramas de vídeo en tu navegador.',
     },
     'video-mute': {
@@ -501,7 +525,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       keywords: 'silenciar vídeo quitar audio eliminar audio mp4 webm',
       detail: 'Demux rápido',
       badge: '',
-      seoTitle: 'Silenciar vídeo y quitar audio | Webify.tools',
+      seoTitle: 'Silenciar vídeo y quitar audio | Webify',
       seoDescription: 'Próximamente: Quita el audio de un vídeo en tu navegador.',
     },
   },
@@ -646,6 +670,19 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     preparingVideo: 'Preparando vídeo…',
     applyingRedactions: 'Aplicando la redacción…',
     encodingImage: 'Codificando imagen…',
+    unsupportedFileType: 'Formato de archivo no compatible. Elige un archivo PDF, DOC, DOCX, TXT o Markdown.',
+    fileTooLarge: 'Este archivo es demasiado grande para leerlo en el navegador.',
+    fileEmpty: 'Este archivo está vacío.',
+    fileReadFailed: 'No se pudo leer este archivo.',
+    pdfNoText: 'No se encontró texto extraíble. Puede que este PDF sea un escaneo o solo imágenes.',
+    documentNoText: 'No se encontró texto extraíble en este documento.',
+    docUnreadable: 'No se pudo leer este archivo DOC. Puede estar dañado.',
+    docxUnreadable: 'No se pudo leer este archivo DOCX. Puede estar dañado.',
+    docPassword: 'Este archivo DOC está protegido con contraseña y aún no es compatible.',
+    docxPassword: 'Este archivo DOCX está protegido con contraseña y aún no es compatible.',
+    viewerTypeMismatch: 'El contenido del archivo no coincide con su extensión, así que se bloqueó la vista previa.',
+    viewerUnsafe: 'No pudimos previsualizar este archivo de forma segura.',
+    viewerNoContent: 'Este documento no tiene contenido que se pueda previsualizar.',
   },
   exif: {
     groups: {

@@ -6,6 +6,9 @@
 .cache
 dist
 
+# Generated PDF.js data files, copied by scripts/copy-pdfjs-assets.mjs
+public/pdfjs
+
 # Dependencies
 node_modules
 .pnpm-store

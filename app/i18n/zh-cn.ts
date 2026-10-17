@@ -66,10 +66,10 @@ export const messages = {
     footerPrivacy: '文件在浏览器本地处理',
   },
   home: {
-    seoTitle: 'Webify.tools — 浏览器工具',
-    seoDescription: '快速、简单的图片、视频、隐私和日常网页工具。在浏览器本地处理，不会上传到 Webify 服务器。',
+    seoTitle: '免费在线图片、PDF 与视频工具 | Webify',
+    seoDescription: '免费在线工具：压缩图片、转换格式、合并 PDF 等。简单、快速的浏览器本地工具，处理日常文件任务。',
     localBadge: '文件本地处理 · 无需上传文件',
-    titleBefore: '图片、视频与 PDF 工具。',
+    titleBefore: '免费在线图片、PDF 与视频工具。',
     titleAccent: '尽在 Webify。',
     subtitle: '压缩图片、转换格式、提取视频帧、遮盖截图敏感信息，以及合并或拆分 PDF — 都在浏览器中完成。',
     filterTools: '筛选工具',
@@ -258,6 +258,12 @@ export const messages = {
       short: '文档',
       hint: '合并和拆分 PDF',
     },
+    'text-tools': {
+      name: '文本工具',
+      description: '直接在浏览器中统计文本的字数、字符数和阅读时间。',
+      short: '文本',
+      hint: '字数与字符',
+    },
     'video-tools': {
       name: '视频工具',
       description: '直接在浏览器中从视频提取 JPEG 帧。',
@@ -299,8 +305,8 @@ export const messages = {
       keywords: '查看 exif exif 查看器 图片元数据 照片信息 照片参数 exif 数据 gps',
       detail: '本地处理 · JPG · PNG · WebP',
       badge: '',
-      seoTitle: 'EXIF 查看器 | Webify.tools',
-      seoDescription: '在浏览器中查看 EXIF、GPS 和图片元数据。文件留在你的设备上。',
+      seoTitle: 'EXIF 查看器 — 在线查看图片元数据 | Webify',
+      seoDescription: '在浏览器中查看 JPG、PNG、WebP 图片的 EXIF、GPS 和相机信息，文件不会上传。',
     },
     'video-frame-extractor': {
       facts: {
@@ -314,8 +320,8 @@ export const messages = {
       keywords: '提取视频帧 视频截帧 视频转 jpeg 保存视频帧 按间隔提取 帧数',
       detail: '本地处理 · JPEG 帧',
       badge: '视频',
-      seoTitle: '视频帧提取 | Webify.tools',
-      seoDescription: '在浏览器中把视频静帧存为 JPEG。文件不会上传。',
+      seoTitle: '在线提取视频帧（JPG）| Webify',
+      seoDescription: '在浏览器中从视频提取 JPEG 静帧，可设置提取间隔或帧数，并打包成 ZIP 下载。',
     },
     'screenshot-redactor': {
       facts: {
@@ -329,8 +335,8 @@ export const messages = {
       keywords: '截图遮盖 截图打码 截图模糊 截图像素化 隐藏敏感信息 图片遮盖 隐私',
       detail: '本地处理 · JPG · PNG · WebP',
       badge: '隐私',
-      seoTitle: '截图遮盖 | Webify.tools',
-      seoDescription: '在浏览器中遮盖、模糊或像素化截图里的敏感内容。',
+      seoTitle: '在线遮盖截图 — 模糊或遮挡敏感内容 | Webify',
+      seoDescription: '在浏览器中模糊、打码或遮盖截图里的敏感内容，全部处理都在你的设备上完成。',
     },
     'compress-image': {
       facts: {
@@ -344,8 +350,8 @@ export const messages = {
       keywords: '压缩图片 图片压缩 jpeg 压缩 jpg 压缩 webp 压缩 png 压缩 减小图片',
       detail: '本地处理 · JPG · PNG · WebP',
       badge: '图片',
-      seoTitle: '压缩图片 | Webify.tools',
-      seoDescription: '在浏览器中压缩 JPEG、WebP 和 PNG。文件不会上传。',
+      seoTitle: '在线免费压缩图片 | Webify',
+      seoDescription: '在浏览器中压缩 JPEG、PNG 和 WebP 图片，缩小照片文件体积，无需上传文件。',
     },
     'remove-metadata': {
       facts: {
@@ -359,8 +365,8 @@ export const messages = {
       keywords: '移除元数据 删除图片元数据 清除 exif 删除 gps 去除 exif 图片隐私',
       detail: '移除 GPS 与 EXIF',
       badge: '隐私',
-      seoTitle: '移除元数据 | Webify.tools',
-      seoDescription: '分享前，在浏览器中移除图片的 EXIF 和 GPS 元数据。',
+      seoTitle: '在线移除照片的 EXIF 与 GPS 元数据 | Webify',
+      seoDescription: '分享前在浏览器中移除图片的 EXIF、GPS 等隐藏元数据，无需上传，也无需注册。',
     },
     'resize-image': {
       facts: {
@@ -374,8 +380,8 @@ export const messages = {
       keywords: '调整图片尺寸 修改图片大小 图片宽高 锁定宽高比 图片缩放',
       detail: '自定义尺寸',
       badge: '',
-      seoTitle: '调整图片尺寸 | Webify.tools',
-      seoDescription: '在浏览器中修改图片的宽度和高度，可以锁定宽高比。',
+      seoTitle: '在线调整图片尺寸 — 修改宽高像素 | Webify',
+      seoDescription: '在浏览器中把 JPG、PNG、WebP 图片调整为指定的像素宽高，可锁定宽高比后下载。',
     },
     'convert-image': {
       facts: {
@@ -389,8 +395,8 @@ export const messages = {
       keywords: '图片转换 图片格式转换 jpg 转 png png 转 webp webp 转 jpg',
       detail: 'JPG · PNG · WebP',
       badge: '',
-      seoTitle: '图片转换 | Webify.tools',
-      seoDescription: '在浏览器中将图片转换为 JPG、PNG 或 WebP。',
+      seoTitle: '免费在线图片格式转换（JPG / PNG / WebP）| Webify',
+      seoDescription: '在浏览器中把图片转换为 JPG、PNG 或 WebP。选择输出格式后直接下载转换结果，无需上传。',
     },
     'crop-image': {
       name: '裁剪图片',
@@ -398,7 +404,7 @@ export const messages = {
       keywords: '裁剪图片 图片裁剪 宽高比裁剪 社交比例 16:9 1:1',
       detail: '标准与自由比例',
       badge: '',
-      seoTitle: '裁剪图片 | Webify.tools',
+      seoTitle: '裁剪图片 | Webify',
       seoDescription: '即将推出：在浏览器中按比例或精确范围裁剪图片。',
     },
     'heic-to-jpg': {
@@ -413,8 +419,8 @@ export const messages = {
       keywords: 'heic 转 jpg heif 转 jpg heic转换 苹果照片转换 heic 转换',
       detail: 'HEIC · HEIF → JPG',
       badge: '',
-      seoTitle: 'HEIC 转 JPG | Webify.tools',
-      seoDescription: '在浏览器中将 HEIC 和 HEIF 照片转为 JPG。',
+      seoTitle: 'HEIC 转 JPG — 在线转换 iPhone 照片 | Webify',
+      seoDescription: '在浏览器中把 iPhone 的 HEIC、HEIF 照片转换为 JPG。免费、私密，文件不会上传。',
     },
     'png-optimizer': {
       facts: {
@@ -428,8 +434,8 @@ export const messages = {
       keywords: 'png 优化 优化 png 无损压缩 静态 png png压缩',
       detail: '无损 · 静态 PNG',
       badge: '',
-      seoTitle: 'PNG 优化 | Webify.tools',
-      seoDescription: '在浏览器中无损优化静态 PNG。',
+      seoTitle: 'PNG 优化 — 无损压缩 PNG 文件 | Webify',
+      seoDescription: '在浏览器中对静态 PNG 图片做无损优化，不损失画质，文件始终留在你的设备上。',
     },
     'svg-optimizer': {
       name: 'SVG 优化',
@@ -437,7 +443,7 @@ export const messages = {
       keywords: 'svg 优化 压缩 svg 精简 svg 清理矢量 svg压缩',
       detail: '无损缩小矢量',
       badge: '',
-      seoTitle: 'SVG 优化 | Webify.tools',
+      seoTitle: 'SVG 优化 | Webify',
       seoDescription: '即将推出：在浏览器中精简 SVG。',
     },
     'merge-pdf': {
@@ -452,8 +458,8 @@ export const messages = {
       keywords: '合并 pdf pdf 合并 多个 pdf 合成 pdf合并',
       detail: '本地处理',
       badge: '',
-      seoTitle: '合并 PDF | Webify.tools',
-      seoDescription: '在浏览器中把多个 PDF 合并成一个文档。文件不会上传。',
+      seoTitle: '在线免费合并 PDF 文件 | Webify',
+      seoDescription: '在浏览器中把多个 PDF 合并成一个文档。调整顺序后合并并下载，文件不会上传。',
     },
     'split-pdf': {
       facts: {
@@ -467,17 +473,35 @@ export const messages = {
       keywords: '拆分 pdf 分割 pdf 按页拆分 pdf拆分 pdf 分页',
       detail: '本地处理',
       badge: '',
-      seoTitle: '拆分 PDF | Webify.tools',
-      seoDescription: '在浏览器中按页或自定义范围拆分 PDF。',
+      seoTitle: '在线拆分 PDF — 按页或自定义范围 | Webify',
+      seoDescription: '在浏览器中把 PDF 拆分成单页文件，或按 1-3、4-7 这类自定义范围拆分，无需上传文件。',
     },
     'document-viewer': {
       name: '文档查看器',
-      description: '计划中的工具：在浏览器中打开并预览文档。',
-      keywords: '文档查看器 文件预览 pdf 查看 docx 查看 xlsx 查看 word 查看',
-      detail: '即将推出',
+      description: '在浏览器中打开并阅读 PDF、DOC、DOCX、TXT 和 Markdown 文件，无需上传任何内容。',
+      keywords: '文档查看器 文件查看器 在线打开文档 pdf 查看器 word 查看器 docx 查看器 txt 查看 markdown 预览 不上传',
+      detail: 'PDF · DOC · DOCX · TXT · Markdown',
       badge: '',
-      seoTitle: '文档查看器 | Webify.tools',
-      seoDescription: '在浏览器中预览文档。此查看器尚未推出。',
+      seoTitle: '文档查看器：在浏览器中打开 PDF、Word 与文本文件 | Webify',
+      seoDescription: '直接在浏览器中打开并预览 PDF、DOC、DOCX、TXT 和 Markdown 文件。文件全程在你的设备上读取、不会上传，脚本、宏和远程图片都会被拦截。',
+    },
+    'word-counter': {
+      name: '免费在线字数统计器',
+      description: '免费在线统计中文汉字、英文单词、字符数、句子、段落和阅读时间。支持中英文混合文本，所有内容均在浏览器本地处理。',
+      keywords: '字数统计 在线字数统计 字数统计器 字符统计 汉字统计 英文单词统计 阅读时间 段落统计 中英文字数',
+      detail: '字数 · 字符 · 阅读时间',
+      badge: '',
+      seoTitle: '在线字数统计器 — 免费统计中英文字数与字符 | Webify',
+      seoDescription: '免费在线统计中文汉字、英文单词、字符数、句子、段落和阅读时间。支持中英文混合文本，所有内容均在浏览器本地处理。',
+    },
+    'file-text-count': {
+      name: '文件字数统计',
+      description: '直接在浏览器中统计 PDF、DOC、DOCX、TXT 和 Markdown 文件的字数与字符数。免费、私密，文件无需上传。',
+      keywords: '文件字数统计 文档字数统计 PDF 字数统计 Word 字数统计 docx 字数统计 txt 字数统计 markdown 字数统计 统计文件字数',
+      detail: 'PDF · DOC · DOCX · TXT · MD',
+      badge: '',
+      seoTitle: '文件字数统计 — 统计 PDF、Word、TXT 字数 | Webify',
+      seoDescription: '直接在浏览器中统计 PDF、DOC、DOCX、TXT 和 Markdown 文件的字数与字符数。免费、私密，文件无需上传。',
     },
     'video-thumbnail': {
       name: '视频缩略图',
@@ -485,7 +509,7 @@ export const messages = {
       keywords: '视频缩略图 视频封面 截取视频帧 png jpg',
       detail: '毫秒精度',
       badge: '',
-      seoTitle: '视频缩略图 | Webify.tools',
+      seoTitle: '视频缩略图 | Webify',
       seoDescription: '即将推出：在浏览器中把单个视频帧存为 PNG 或 JPG。',
     },
     'video-contact-sheet': {
@@ -494,7 +518,7 @@ export const messages = {
       keywords: '视频联络表 视频分镜 故事板 缩略图网格 时间戳',
       detail: '可配置网格',
       badge: '',
-      seoTitle: '视频联络表 | Webify.tools',
+      seoTitle: '视频联络表 | Webify',
       seoDescription: '即将推出：在浏览器中生成视频帧联络表。',
     },
     'video-mute': {
@@ -503,7 +527,7 @@ export const messages = {
       keywords: '视频静音 去除音轨 删除音频 去掉声音 mp4 webm',
       detail: '快速分离',
       badge: '',
-      seoTitle: '视频静音与去音轨 | Webify.tools',
+      seoTitle: '视频静音与去音轨 | Webify',
       seoDescription: '即将推出：在浏览器中移除视频音轨。',
     },
   },
@@ -648,6 +672,19 @@ export const messages = {
     preparingVideo: '正在准备视频…',
     applyingRedactions: '正在应用遮盖…',
     encodingImage: '正在编码图片…',
+    unsupportedFileType: '不支持的文件类型。请选择 PDF、DOC、DOCX、TXT 或 Markdown 文件。',
+    fileTooLarge: '文件过大，浏览器无法读取。',
+    fileEmpty: '该文件是空的。',
+    fileReadFailed: '无法读取该文件。',
+    pdfNoText: '未找到可提取的文字。该 PDF 可能是扫描件或纯图片。',
+    documentNoText: '该文档中没有可提取的文字。',
+    docUnreadable: '无法读取该 DOC 文件，文件可能已损坏。',
+    docxUnreadable: '无法读取该 DOCX 文件，文件可能已损坏。',
+    docPassword: '该 DOC 文件受密码保护，暂不支持。',
+    docxPassword: '该 DOCX 文件受密码保护，暂不支持。',
+    viewerTypeMismatch: '文件内容与扩展名不一致，因此已阻止预览。',
+    viewerUnsafe: '我们无法安全地预览此文件。',
+    viewerNoContent: '该文档没有可预览的内容。',
   },
   exif: {
     groups: {

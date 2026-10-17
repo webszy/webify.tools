@@ -1,0 +1,9 @@
+Webify.tools file word counter fixture.
+
+This plain text file mixes English and Chinese so both counting rules are
+exercised in one file. The quick brown fox jumps over the lazy dog.
+
+这是一个用于测试的文件字数统计样例。
+中文按汉字计数，英文按单词计数。
+
+Numbers such as 2026 and 3.50 are counted as numeric tokens.

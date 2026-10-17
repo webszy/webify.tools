@@ -24,7 +24,7 @@ function decode(value) {
 }
 function textContent(html) { return decode(html.replace(/<!--[\s\S]*?-->|<[^>]*>/g, '')).replace(/\s+/g, ' ').trim() }
 function attrs(tag) { return Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map(([, key, value]) => [key, decode(value)])) }
-function localizedPath(code, path) { return `/${code}${path === '/' ? '/' : path}` }
+function localizedPath(code, path) { return path === '/' ? (code === 'en' ? '/' : `/${code}/`) : `/${code}${path}` }
 
 const results = []
 async function check(locale, path) {

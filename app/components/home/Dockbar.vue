@@ -496,6 +496,7 @@ onBeforeUnmount(() => {
 .dockbar-icon[data-category="video-tools"] { background-color: rgb(237 233 254 / 72%); color: #7c3aed; }
 .dockbar-icon[data-category="privacy-tools"] { background-color: rgb(209 250 229 / 72%); color: #059669; }
 .dockbar-icon[data-category="metadata-tools"] { background-color: rgb(226 232 240 / 72%); color: #475569; }
+.dockbar-icon[data-category="text-tools"] { background-color: rgb(207 250 254 / 72%); color: #0e7490; }
 .dockbar-center { position: relative; flex-shrink: 0; }
 .dockbar-center::before { content: ''; position: absolute; inset: -8px; border-radius: 24px; background: var(--color-primary-container); filter: blur(12px); opacity: .16; pointer-events: none; transform-origin: center; transition: opacity 200ms cubic-bezier(.2, .8, .2, 1), transform 200ms cubic-bezier(.2, .8, .2, 1); }
 .dockbar-center[data-open="true"]::before { opacity: .5; animation: none; }

@@ -57,7 +57,7 @@ function tags(html, name) {
     [...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map(([, key, value]) => [key, decode(value)]),
   ))
 }
-function localizedPath(code, path) { return path === '/' ? `/${code}/` : `/${code}${path}` }
+function localizedPath(code, path) { return path === '/' ? (code === 'en' ? '/' : `/${code}/`) : `/${code}${path}` }
 function textContent(html) { return decode(html.replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ').trim() }
 const requestOptions = () => ({ redirect: 'manual', signal: AbortSignal.timeout(30000), headers: { accept: 'text/html' } })
 
@@ -134,13 +134,31 @@ for (let offset = 0; offset < cases.length; offset += 4) {
   }))
 }
 
+// The root homepage always serves English, including for returning visitors.
 for (const { code } of supportedLocales) {
-  const titles = pageResults.filter(page => page.path.startsWith(`/${code}/`)).flatMap(page => page.title)
+  try {
+    const response = await fetch(new URL('/?utm_source=locale-audit', baseUrl), {
+      ...requestOptions(), headers: { accept: 'text/html', cookie: `webify-locale=${code}` },
+    })
+    assert.equal(response.status, 200, 'Root homepage does not redirect')
+    const html = await response.text()
+    assert.equal(tags(html, 'html')[0]?.lang, 'en', 'Root homepage ignores a previous locale cookie')
+    const links = tags(html, 'a').map(tag => tag.href)
+    assert.ok(links.includes('/'), 'English home navigation points to root')
+    assert.ok(links.includes('/en/image-tools/compress-image'), 'English tool links retain their locale prefix')
+    assert.equal(links.includes('/en/'), false, 'No navigation to the old English homepage URL')
+  }
+  catch (error) { failures.push(`Root homepage with ${code} cookie: ${error.message}`) }
+}
+
+for (const { code } of supportedLocales) {
+  const titles = pageResults.filter(page => (code === 'en' && page.path === '/') || page.path.startsWith(`/${code}/`)).flatMap(page => page.title)
   if (new Set(titles).size !== titles.length) failures.push(`${code}: Duplicate titles across distinct pages`)
 }
 
 const redirectCases = [
-  ...[...publicPages, ...redirects].map(({ path, target }) => ({ path, target: localizedPath('en', target || path) })),
+  ...[...publicPages, ...redirects].filter(page => page.path !== '/').map(({ path, target }) => ({ path, target: localizedPath('en', target || path) })),
+  { path: '/en/', target: '/' },
   ...supportedLocales.flatMap(locale => redirects.map(({ path, target }) => ({ path: localizedPath(locale.code, path), target: localizedPath(locale.code, target) }))),
   ...['', ...supportedLocales.map(locale => `/${locale.code}`)].flatMap(prefix => redirects.map(({ path, target }) => ({
     path: `${prefix}${path}/`, target: `${prefix || '/en'}${target}`,

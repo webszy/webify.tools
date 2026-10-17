@@ -10,9 +10,24 @@ import { buildLocalePath, normalizePublicPath, stripLocalePath, switchLocalePath
 test('all supported languages retain path, query and hash when switching', () => {
   for (const { code } of supportedLocales) {
     assert.equal(switchLocalePath('/en/image-tools/resize-image?mode=batch#settings', code), `/${code}/image-tools/resize-image?mode=batch#settings`)
-    assert.equal(buildLocalePath(code, '/'), `/${code}/`)
+    assert.equal(buildLocalePath(code, '/'), code === 'en' ? '/' : `/${code}/`)
     assert.equal(buildLocalePath(code, '/image-tools'), `/${code}/image-tools`)
   }
+})
+
+test('English home links and language switching use root while tool URLs keep en', () => {
+  for (const path of ['/', '/en', '/en/', '/ja/']) {
+    assert.equal(buildLocalePath('en', path), '/')
+    assert.equal(switchLocalePath(`${path}?from=nav#tools`, 'en', knownPublicPaths), '/?from=nav#tools')
+  }
+  assert.equal(buildLocalePath('en', '/?from=nav#tools'), '/?from=nav#tools')
+  assert.equal(switchLocalePath('/', 'zh-cn', knownPublicPaths), '/zh-cn/')
+  assert.equal(buildLocalePath('en', '/image-tools/resize-image'), '/en/image-tools/resize-image')
+  const links = localeAlternates('https://webify.tools', '/')
+  assert.equal(links.find(link => link.hreflang === 'en')?.href, 'https://webify.tools/')
+  assert.equal(links.find(link => link.hreflang === 'x-default')?.href, 'https://webify.tools/')
+  assert.equal(links.find(link => link.hreflang === 'zh-CN')?.href, 'https://webify.tools/zh-cn/')
+  assert.equal(pageCanonicalUrl('https://webify.tools', 'en', '/?utm_source=test', true), 'https://webify.tools/')
 })
 
 test('locale prefix normalization does not alter identities or external URLs', () => {
@@ -63,7 +78,7 @@ test('every registered tool has english display copy', () => {
   for (const tool of tools) {
     const copy = en.tools[tool.id]
     assert.equal(typeof copy.name, 'string')
-    assert.match(copy.seoTitle, /\| Webify\.tools$/)
+    assert.match(copy.seoTitle, /\| Webify(?:\.tools)?$/)
     assert.equal(copy.seoDescription.length > 0, true)
   }
 })
@@ -75,15 +90,15 @@ test('canonical and sharing URLs normalize locale paths and omit tracking or ret
       pageCanonicalUrl('https://webify.tools', code, `/${code}/image-tools/resize-image/?utm_source=test#settings`, true),
       `https://webify.tools/${code}/image-tools/resize-image`,
     )
-    assert.equal(pageCanonicalUrl('https://webify.tools', code, `/${code}?utm_source=test`, true), `https://webify.tools/${code}/`)
+    assert.equal(pageCanonicalUrl('https://webify.tools', code, `/${code}?utm_source=test`, true), code === 'en' ? 'https://webify.tools/' : `https://webify.tools/${code}/`)
     assert.equal(pageCanonicalUrl('https://webify.tools', code, '/privacy?utm_source=test#section', false), 'https://webify.tools/privacy')
   }
 })
 
 test('public path redirects follow the canonical slash policy and retain query/hash', () => {
   for (const { code } of supportedLocales) {
-    assert.equal(normalizePublicPath(`/${code}?utm_source=test#hero`), `/${code}/?utm_source=test#hero`)
-    assert.equal(normalizePublicPath(`/${code}/`), `/${code}/`)
+    assert.equal(normalizePublicPath(`/${code}?utm_source=test#hero`), code === 'en' ? '/?utm_source=test#hero' : `/${code}/?utm_source=test#hero`)
+    assert.equal(normalizePublicPath(`/${code}/`), code === 'en' ? '/' : `/${code}/`)
     assert.equal(normalizePublicPath(`/${code}/image-tools/compress-image/?mode=batch#settings`), `/${code}/image-tools/compress-image?mode=batch#settings`)
     assert.equal(normalizePublicPath(`/${code}/privacy/`), `/${code}/privacy`)
     assert.equal(normalizePublicPath(`/${code}/image-tools`), `/${code}/image-tools`)

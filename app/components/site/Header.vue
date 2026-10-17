@@ -39,7 +39,7 @@ const toolsActive = computed(() => unprefixedPath.value === '/' && route.hash !=
   <header class="sticky top-0 w-full z-50 bg-surface-container-lowest border-b border-outline-variant/60">
     <div class="h-14 max-w-7xl mx-auto px-gutter-desktop flex min-w-0 items-center justify-between gap-2 sm:gap-3 max-[359px]:gap-1 lg:grid lg:grid-cols-[1fr_auto_1fr]">
       <NuxtLink class="flex min-w-0 items-center gap-2 justify-self-start" :to="localePath('/')" :aria-label="t('nav.homeAria')">
-        <img src="/logo.png" srcset="/favicon.png 128w, /pwa-192x192.png 192w, /pwa-512x512.png 512w" sizes="32px" class="size-8 shrink-0 object-contain" width="32" height="32" alt="">
+        <img src="/favicon.webp" class="size-8 shrink-0 object-contain" width="32" height="32" alt="">
         <span class="min-w-0 truncate font-headline-md text-headline-md text-on-surface tracking-tight font-semibold">Webify<span class="text-primary-container">.tools</span></span>
       </NuxtLink>
       <nav :aria-label="t('nav.mainNav')" class="hidden lg:flex items-center gap-space-xl h-full">

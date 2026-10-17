@@ -66,10 +66,10 @@ export const messages = {
     footerPrivacy: 'ファイルはブラウザ内で処理されます',
   },
   home: {
-    seoTitle: 'Webify.tools — ブラウザツール',
-    seoDescription: '画像、動画、プライバシー、日常の作業に使えるシンプルなツール。ブラウザ内で処理し、Webify のサーバーには送信しません。',
+    seoTitle: '無料オンライン画像・PDF・動画ツール | Webify',
+    seoDescription: '画像の圧縮、形式変換、PDF の結合などができる無料オンラインツール。ブラウザ内で完結するシンプルで高速なユーティリティ。',
     localBadge: '端末内でファイルを処理 · アップロード不要',
-    titleBefore: '画像・動画・PDF ツール。',
+    titleBefore: '無料オンライン画像・PDF・動画ツール。',
     titleAccent: 'すべては Webify。',
     subtitle: '画像の圧縮・形式変換、動画のフレーム抽出、スクリーンショットの墨消し、PDF の結合・分割を、すべてブラウザで。',
     filterTools: 'ツールを絞り込む',
@@ -258,6 +258,12 @@ export const messages = {
       short: 'ドキュメント',
       hint: 'PDF の結合と分割',
     },
+    'text-tools': {
+      name: 'テキストツール',
+      description: 'テキストの単語数・文字数・読了時間をブラウザで数えます。',
+      short: 'テキスト',
+      hint: '単語数と文字数',
+    },
     'video-tools': {
       name: '動画ツール',
       description: '動画から JPEG フレームをブラウザで抽出できます。',
@@ -299,8 +305,8 @@ export const messages = {
       keywords: 'EXIF ビューア メタデータ確認 画像メタデータ 写真情報 EXIF データ GPS',
       detail: '端末内で処理 · JPG · PNG · WebP',
       badge: '',
-      seoTitle: 'EXIF ビューア | Webify.tools',
-      seoDescription: 'EXIF、GPS、画像メタデータをブラウザで確認。Webify のサーバーには送信しません。',
+      seoTitle: 'EXIF ビューア — 画像メタデータをオンラインで確認 | Webify',
+      seoDescription: 'JPG・PNG・WebP 画像の EXIF、GPS、撮影情報をブラウザで確認できます。ファイルは送信されません。',
     },
     'video-frame-extractor': {
       facts: {
@@ -314,8 +320,8 @@ export const messages = {
       keywords: '動画 フレーム抽出 動画から画像 JPEG フレーム保存 間隔 フレーム数',
       detail: '端末内で処理 · JPEG フレーム',
       badge: '動画',
-      seoTitle: '動画フレーム抽出 | Webify.tools',
-      seoDescription: '動画から JPEG の静止画をブラウザで保存。Webify のサーバーには送信しません。',
+      seoTitle: '動画からフレームをオンライン抽出（JPG）| Webify',
+      seoDescription: '動画から JPEG の静止画をブラウザで抽出できます。間隔やフレーム数を指定し、ZIP でまとめてダウンロードできます。',
     },
     'screenshot-redactor': {
       facts: {
@@ -329,8 +335,8 @@ export const messages = {
       keywords: 'スクリーンショット 墨消し ぼかし モザイク 個人情報を隠す 画像の墨消し プライバシー',
       detail: '端末内で処理 · JPG · PNG · WebP',
       badge: 'プライバシー',
-      seoTitle: 'スクリーンショット墨消し | Webify.tools',
-      seoDescription: 'スクリーンショットの機密部分を、塗りつぶし、ぼかし、モザイクで隠せます。',
+      seoTitle: 'スクリーンショットをオンラインで墨消し — ぼかし・塗りつぶし | Webify',
+      seoDescription: 'スクリーンショットの機密部分をぼかし、モザイク、塗りつぶしで隠せます。処理はすべて端末内で行われます。',
     },
     'compress-image': {
       facts: {
@@ -344,8 +350,8 @@ export const messages = {
       keywords: '画像圧縮 画像を圧縮 JPEG 圧縮 JPG 圧縮 WebP 圧縮 PNG 圧縮',
       detail: '端末内で処理 · JPG · PNG · WebP',
       badge: '画像',
-      seoTitle: '画像を圧縮 | Webify.tools',
-      seoDescription: 'JPEG、WebP、PNG をブラウザで圧縮。ファイルは送信されません。',
+      seoTitle: '画像を無料でオンライン圧縮 | Webify',
+      seoDescription: 'JPEG・PNG・WebP 画像をブラウザで圧縮し、ファイルサイズを削減します。アップロードは不要です。',
     },
     'remove-metadata': {
       facts: {
@@ -359,8 +365,8 @@ export const messages = {
       keywords: 'メタデータ削除 画像メタデータ EXIF 削除 GPS 削除 位置情報を削除',
       detail: 'GPS と EXIF を削除',
       badge: 'プライバシー',
-      seoTitle: 'メタデータを削除 | Webify.tools',
-      seoDescription: '共有前に、画像の EXIF と GPS をブラウザで削除できます。',
+      seoTitle: '写真から EXIF・GPS メタデータを削除 | Webify',
+      seoDescription: '共有する前に、画像の EXIF・GPS などの隠れたメタデータをブラウザで削除できます。アップロードも登録も不要です。',
     },
     'resize-image': {
       facts: {
@@ -374,8 +380,8 @@ export const messages = {
       keywords: '画像リサイズ 画像サイズ変更 幅 高さ 縦横比',
       detail: 'サイズを指定',
       badge: '',
-      seoTitle: '画像をリサイズ | Webify.tools',
-      seoDescription: '縦横比を固定したまま、画像の幅と高さをブラウザで変更できます。',
+      seoTitle: '画像をオンラインでリサイズ — 幅と高さを変更 | Webify',
+      seoDescription: 'JPG・PNG・WebP 画像を指定したピクセルサイズに変更できます。縦横比の固定にも対応し、そのままダウンロードできます。',
     },
     'convert-image': {
       facts: {
@@ -389,8 +395,8 @@ export const messages = {
       keywords: '画像変換 画像を変換 JPG PNG WebP 変換',
       detail: 'JPG · PNG · WebP',
       badge: '',
-      seoTitle: '画像変換 | Webify.tools',
-      seoDescription: 'JPG、PNG、WebP のあいだで画像を変換できます。',
+      seoTitle: '無料オンライン画像変換（JPG・PNG・WebP）| Webify',
+      seoDescription: 'JPG・PNG・WebP のあいだで画像を変換。出力形式を選んでそのままダウンロードでき、アップロードは不要です。',
     },
     'crop-image': {
       name: '画像をトリミング',
@@ -398,7 +404,7 @@ export const messages = {
       keywords: '画像トリミング 画像を切り抜く アスペクト比 SNS 用トリミング',
       detail: '定番比率と自由指定',
       badge: '',
-      seoTitle: '画像をトリミング | Webify.tools',
+      seoTitle: '画像をトリミング | Webify',
       seoDescription: '近日公開：比率や範囲を指定して、画像をブラウザでトリミングできます。',
     },
     'heic-to-jpg': {
@@ -413,8 +419,8 @@ export const messages = {
       keywords: 'HEIC を JPG に HEIF 変換 iPhone 写真 HEIC 変換',
       detail: 'HEIC · HEIF → JPG',
       badge: '',
-      seoTitle: 'HEIC を JPG に | Webify.tools',
-      seoDescription: 'HEIC と HEIF の写真をブラウザで JPG に変換できます。',
+      seoTitle: 'HEIC を JPG に変換 — iPhone 写真の変換 | Webify',
+      seoDescription: 'iPhone の HEIC・HEIF 写真をブラウザで JPG に変換できます。無料でプライベート、ファイルは送信されません。',
     },
     'png-optimizer': {
       facts: {
@@ -428,8 +434,8 @@ export const messages = {
       keywords: 'PNG 最適化 PNG 圧縮 可逆圧縮 画質を落とさない PNG',
       detail: '可逆 · 静止 PNG',
       badge: '',
-      seoTitle: 'PNG 最適化 | Webify.tools',
-      seoDescription: '静止 PNG をブラウザで可逆最適化します。',
+      seoTitle: 'PNG 最適化 — 画質を保って PNG を圧縮 | Webify',
+      seoDescription: '静止 PNG 画像を画質を落とさずに最適化します。可逆圧縮をブラウザ内で実行し、ファイルは端末の外に出ません。',
     },
     'svg-optimizer': {
       name: 'SVG 最適化',
@@ -437,7 +443,7 @@ export const messages = {
       keywords: 'SVG 最適化 SVG 圧縮 SVG 軽量化 ベクター整理',
       detail: 'ベクターを可逆で縮小',
       badge: '',
-      seoTitle: 'SVG 最適化 | Webify.tools',
+      seoTitle: 'SVG 最適化 | Webify',
       seoDescription: '近日公開：SVG をブラウザで軽量化します。',
     },
     'merge-pdf': {
@@ -452,8 +458,8 @@ export const messages = {
       keywords: 'PDF 結合 PDF を結合 PDF まとめ 複数 PDF',
       detail: '端末内で処理',
       badge: '',
-      seoTitle: 'PDF を結合 | Webify.tools',
-      seoDescription: '複数の PDF をブラウザで 1 つにまとめます。ファイルは送信されません。',
+      seoTitle: 'PDF を無料でオンライン結合 | Webify',
+      seoDescription: '複数の PDF をブラウザで 1 つの文書にまとめます。順番を並べ替えて結合し、そのままダウンロード。アップロードは不要です。',
     },
     'split-pdf': {
       facts: {
@@ -467,17 +473,35 @@ export const messages = {
       keywords: 'PDF 分割 PDF を分割 ページ分割 PDF ページ',
       detail: '端末内で処理',
       badge: '',
-      seoTitle: 'PDF を分割 | Webify.tools',
-      seoDescription: 'ページ単位または範囲指定で、PDF をブラウザで分割します。',
+      seoTitle: 'PDF をオンラインで分割 — ページ・範囲指定 | Webify',
+      seoDescription: 'PDF を 1 ページずつ、または 1-3、4-7 のような範囲指定で分割できます。ブラウザ内で処理され、アップロードは不要です。',
     },
     'document-viewer': {
       name: 'ドキュメントビューア',
-      description: '予定されているツール：ドキュメントをブラウザで開いてプレビューします。',
-      keywords: 'ドキュメントビューア PDF ビューア DOCX XLSX ファイルプレビュー',
-      detail: '近日公開',
+      description: 'PDF、DOC、DOCX、TXT、Markdown ファイルをブラウザで開いて読めます。アップロードは不要です。',
+      keywords: 'ドキュメントビューア ファイルビューア PDF ビューア Word ビューア DOCX ビューア TXT 表示 Markdown プレビュー アップロード不要',
+      detail: 'PDF · DOC · DOCX · TXT · Markdown',
       badge: '',
-      seoTitle: 'ドキュメントビューア | Webify.tools',
-      seoDescription: 'ドキュメントをブラウザでプレビュー。このビューアはまだ使えません。',
+      seoTitle: 'ドキュメントビューア：PDF・Word・テキストをブラウザで開く | Webify',
+      seoDescription: 'PDF、DOC、DOCX、TXT、Markdown ファイルをブラウザで直接開いてプレビューできます。ファイルは端末上で読み込まれ、アップロードされません。スクリプトやマクロ、外部画像はブロックされます。',
+    },
+    'word-counter': {
+      name: '無料オンライン文字数カウンター',
+      description: '単語数、文字数、文、段落、読了時間をその場で数えます。無料でプライベート、すべてブラウザ内で処理されます。',
+      keywords: '文字数カウンター 単語数 文字数 カウント 日本語 英語 読了時間 段落 文 テキスト',
+      detail: '単語 · 文字 · 読了時間',
+      badge: '',
+      seoTitle: '無料オンライン文字数カウンター — 単語数と文字数 | Webify',
+      seoDescription: '単語数、文字数、文、段落、読了時間をその場で数えます。無料でプライベート、すべてブラウザ内で処理されます。',
+    },
+    'file-text-count': {
+      name: 'ファイル文字数カウント',
+      description: 'PDF、DOC、DOCX、TXT、Markdown ファイルの単語数と文字数をブラウザ内で数えます。無料でプライベート、アップロードは不要です。',
+      keywords: 'ファイル 文字数 カウント PDF 文字数 Word 文字数 docx 文字数 txt 文字数 markdown 文字数 文書 単語数 カウント',
+      detail: 'PDF · DOC · DOCX · TXT · MD',
+      badge: '',
+      seoTitle: 'ファイル文字数カウント — PDF・Word・TXT の文字数 | Webify',
+      seoDescription: 'PDF、DOC、DOCX、TXT、Markdown ファイルの単語数と文字数をブラウザ内で数えます。無料でプライベート、アップロードは不要です。',
     },
     'video-thumbnail': {
       name: '動画サムネイル',
@@ -485,7 +509,7 @@ export const messages = {
       keywords: '動画サムネイル サムネイル作成 フレーム保存 PNG JPG',
       detail: 'ミリ秒単位',
       badge: '',
-      seoTitle: '動画サムネイル | Webify.tools',
+      seoTitle: '動画サムネイル | Webify',
       seoDescription: '近日公開：動画の 1 フレームを PNG または JPG で保存できます。',
     },
     'video-contact-sheet': {
@@ -494,7 +518,7 @@ export const messages = {
       keywords: '動画コンタクトシート ストーリーボード サムネイル一覧',
       detail: 'グリッドを調整',
       badge: '',
-      seoTitle: '動画コンタクトシート | Webify.tools',
+      seoTitle: '動画コンタクトシート | Webify',
       seoDescription: '近日公開：動画フレームのコンタクトシートをブラウザで作成します。',
     },
     'video-mute': {
@@ -503,7 +527,7 @@ export const messages = {
       keywords: '動画ミュート 音声削除 音声を消す MP4 WebM',
       detail: '再エンコードなし',
       badge: '',
-      seoTitle: '動画のミュートと音声削除 | Webify.tools',
+      seoTitle: '動画のミュートと音声削除 | Webify',
       seoDescription: '近日公開：動画の音声をブラウザで削除します。',
     },
   },
@@ -648,6 +672,19 @@ export const messages = {
     preparingVideo: '動画を準備中…',
     applyingRedactions: '墨消しを適用中…',
     encodingImage: '画像を書き出し中…',
+    unsupportedFileType: '対応していないファイル形式です。PDF、DOC、DOCX、TXT、Markdown のいずれかを選んでください。',
+    fileTooLarge: 'ファイルが大きすぎてブラウザで読み込めません。',
+    fileEmpty: 'このファイルは空です。',
+    fileReadFailed: 'このファイルを読み込めませんでした。',
+    pdfNoText: '抽出できるテキストが見つかりません。この PDF はスキャン画像の可能性があります。',
+    documentNoText: 'この文書には抽出できるテキストがありません。',
+    docUnreadable: 'この DOC ファイルを読み込めませんでした。ファイルが破損している可能性があります。',
+    docxUnreadable: 'この DOCX ファイルを読み込めませんでした。ファイルが破損している可能性があります。',
+    docPassword: 'この DOC ファイルはパスワード保護されているため、まだ対応していません。',
+    docxPassword: 'この DOCX ファイルはパスワード保護されているため、まだ対応していません。',
+    viewerTypeMismatch: 'ファイルの内容が拡張子と一致しないため、プレビューをブロックしました。',
+    viewerUnsafe: 'このファイルを安全にプレビューできませんでした。',
+    viewerNoContent: 'このドキュメントにはプレビューできる内容がありません。',
   },
   exif: {
     groups: {

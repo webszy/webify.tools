@@ -21,7 +21,7 @@ test('sitemap includes categories and only completed tool pages', () => {
     ['en'],
   )
 
-  assert.deepEqual(paths, ['/en/', '/en/privacy', '/en/terms', '/en/about', '/en/faq', '/en/image-tools', '/en/popular-tools', '/en/image-tools/resize-image'])
+  assert.deepEqual(paths, ['/', '/en/privacy', '/en/terms', '/en/about', '/en/faq', '/en/image-tools', '/en/popular-tools', '/en/image-tools/resize-image'])
 })
 
 test('page language alternates and sitemap use the same indexability eligibility', () => {
@@ -42,11 +42,11 @@ test('page language alternates and sitemap use the same indexability eligibility
 })
 
 test('sitemap lists Document Tools and does not keep PDF Tools as canonical', () => {
-  const locales = ['en', 'zh-cn', 'zh-tw', 'ja', 'es']
+  const locales = ['en', 'zh-cn', 'zh-tw', 'ja', 'es'] as const
   const paths = getSitemapPaths(toolCategories, tools, locales)
   for (const locale of locales) {
     for (const path of [
-      `/${locale}/`,
+      locale === 'en' ? '/' : `/${locale}/`,
       `/${locale}/document-tools`,
       `/${locale}/document-tools/merge-pdf`,
       `/${locale}/document-tools/split-pdf`,
@@ -57,7 +57,8 @@ test('sitemap lists Document Tools and does not keep PDF Tools as canonical', ()
     assert.equal(paths.includes(`/${locale}/image-tools/resize-image`), true)
     assert.equal(paths.includes(`/${locale}/document-tools/document-viewer`), false)
   }
-  assert.equal(paths.includes('/'), false)
+  assert.equal(paths.includes('/'), true)
+  assert.equal(paths.includes('/en/'), false)
   assert.equal(paths.includes('/document-tools'), false)
   assert.equal(paths.some(path => path.includes('pdf-tools')), false)
   const slugs = toolCategories.map(category => category.slug)
@@ -71,10 +72,12 @@ test('sitemap lists Document Tools and does not keep PDF Tools as canonical', ()
 
 test('sitemap covers all live public pages in every language and excludes noindex pages and redirects', () => {
   const paths = getSitemapPaths(toolCategories, tools, supportedLocales.map(locale => locale.code))
-  assert.equal(paths.length, 110)
+  assert.equal(paths.length, 120)
   assert.equal(new Set(paths).size, paths.length)
   for (const { code } of supportedLocales) {
     assert.equal(paths.includes(`/${code}/pricing`), false)
+    assert.equal(paths.includes(`/${code}/text-tools`), true, `${code} /text-tools`)
+    assert.equal(paths.includes(`/${code}/text-tools/word-counter`), true, `${code} /text-tools/word-counter`)
     for (const tool of tools) {
       assert.equal(paths.includes(`/${code}${tool.url}`), tool.status === 'ready', `${code} ${tool.url}`)
     }
@@ -100,7 +103,9 @@ test('localized sitemap agrees with self canonicals and hreflang', () => {
   assert.match(xml, /hreflang="x-default" href="https:\/\/webify\.tools\/en\/document-tools\/merge-pdf"/)
   assert.equal(xml.includes('/pdf-tools'), false)
   assert.equal(xml.includes('https://webify.tools/document-tools<'), false)
-  assert.equal((xml.match(/<loc>https:\/\/webify\.tools\/<\/loc>/g) ?? []).length, 0)
+  assert.equal((xml.match(/<loc>https:\/\/webify\.tools\/<\/loc>/g) ?? []).length, 1)
+  assert.equal(xml.includes('https://webify.tools/en/"'), false)
+  assert.equal(xml.includes('https://webify.tools/en/<'), false)
 
   const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match => match[1]!)
   assert.equal(entries.length, paths.length)
@@ -109,7 +114,7 @@ test('localized sitemap agrees with self canonicals and hreflang', () => {
   for (const entry of entries) {
     const location = entry.match(/<loc>([^<]+)<\/loc>/)![1]!
     const pathname = new URL(location).pathname
-    const locale = supportedLocales.find(item => pathname.startsWith(`/${item.code}/`))!
+    const locale = supportedLocales.find(item => pathname === '/' ? item.code === 'en' : pathname.startsWith(`/${item.code}/`))!
     assert.equal(location, pageCanonicalUrl('https://webify.tools', locale.code, pathname, true))
     const links = [...entry.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g)]
       .map(([, hreflang, href]) => ({ hreflang, href }))

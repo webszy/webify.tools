@@ -68,10 +68,10 @@ export const en = {
     footerPrivacy: 'Files processed locally in your browser',
   },
   home: {
-    seoTitle: 'Webify.tools — Browser Tools',
-    seoDescription: 'Fast, simple tools for images, videos, privacy, and everyday web tasks. Processed locally in your browser.',
+    seoTitle: 'Free Online Image, PDF & Video Tools | Webify',
+    seoDescription: 'Free online tools to compress images, convert formats, merge PDFs, and more. Simple, fast browser-based utilities for everyday tasks.',
     localBadge: 'Local file processing · No file uploads',
-    titleBefore: 'Image, video & PDF tools. ',
+    titleBefore: 'Free Online Image, PDF & Video Tools. ',
     titleAccent: 'All in Webify.',
     subtitle: 'Compress images, convert formats, extract video frames, redact screenshots, and merge or split PDFs — all in your browser.',
     filterTools: 'Filter tools',
@@ -260,6 +260,12 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       short: 'Document',
       hint: 'Merge and split PDFs',
     },
+    'text-tools': {
+      name: 'Text Tools',
+      description: 'Count words, characters, and reading time in text directly in your browser.',
+      short: 'Text',
+      hint: 'Words and characters',
+    },
     'video-tools': {
       name: 'Video Tools',
       description: 'Extract JPEG frames from videos directly in your browser.',
@@ -301,8 +307,8 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       keywords: 'exif viewer metadata viewer image metadata photo metadata view exif exif data',
       detail: 'Local processing · JPG · PNG · WebP',
       badge: '',
-      seoTitle: 'EXIF Viewer | Webify.tools',
-      seoDescription: 'View EXIF, GPS, and image metadata in your browser. Files stay on your device.',
+      seoTitle: 'EXIF Viewer — View Image Metadata Online | Webify',
+      seoDescription: 'View EXIF, GPS, and camera metadata in JPG, PNG, and WebP images right in your browser. Files are never uploaded.',
     },
     'video-frame-extractor': {
       facts: {
@@ -316,8 +322,8 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       keywords: 'extract frames from video video to jpeg save frames interval frame count',
       detail: 'Local processing · JPEG frames',
       badge: 'Video',
-      seoTitle: 'Video Frame Extractor | Webify.tools',
-      seoDescription: 'Save still JPEG frames from a video in your browser. Nothing is uploaded.',
+      seoTitle: 'Extract Frames From Video Online (JPG) | Webify',
+      seoDescription: 'Extract still JPEG frames from a video in your browser. Set an interval or frame count and download the frames as a ZIP.',
     },
     'screenshot-redactor': {
       facts: {
@@ -331,8 +337,8 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       keywords: 'screenshot redactor redact screenshot blur screenshot pixelate screenshot hide sensitive information image redaction privacy',
       detail: 'Local processing · JPG · PNG · WebP',
       badge: 'Privacy',
-      seoTitle: 'Screenshot Redactor | Webify.tools',
-      seoDescription: 'Cover, blur, or pixelate sensitive parts of a screenshot in your browser.',
+      seoTitle: 'Redact Screenshots Online — Blur or Cover Text | Webify',
+      seoDescription: 'Blur, pixelate, or cover sensitive parts of a screenshot in your browser. Redaction happens on your device.',
     },
     'compress-image': {
       facts: {
@@ -346,8 +352,8 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       keywords: 'image compressor compress image jpeg compressor jpg compressor webp compressor png compressor',
       detail: 'Local processing · JPG · PNG · WebP',
       badge: 'Image',
-      seoTitle: 'Compress Image | Webify.tools',
-      seoDescription: 'Compress JPEG, WebP, and PNG images in your browser. Files are not uploaded.',
+      seoTitle: 'Compress Images Online for Free | Webify',
+      seoDescription: 'Compress JPEG, PNG, and WebP images in your browser. Reduce photo file size without uploading your files.',
     },
     'remove-metadata': {
       facts: {
@@ -361,8 +367,8 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       keywords: 'remove image metadata exif gps privacy strip metadata',
       detail: 'Removes GPS & EXIF',
       badge: 'Privacy',
-      seoTitle: 'Remove Metadata | Webify.tools',
-      seoDescription: 'Remove EXIF and GPS metadata from images in your browser before you share them.',
+      seoTitle: 'Remove EXIF & GPS Metadata From Photos | Webify',
+      seoDescription: 'Strip EXIF, GPS, and other hidden metadata from images in your browser before you share them. No uploads, no account.',
     },
     'resize-image': {
       facts: {
@@ -376,8 +382,8 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       keywords: 'resize image width height aspect ratio',
       detail: 'Custom dimensions',
       badge: '',
-      seoTitle: 'Resize Image | Webify.tools',
-      seoDescription: 'Change image width and height in your browser, with an optional locked aspect ratio.',
+      seoTitle: 'Resize Images Online — Change Width & Height | Webify',
+      seoDescription: 'Resize JPG, PNG, and WebP images to exact pixel dimensions in your browser. Lock the aspect ratio and download the result.',
     },
     'convert-image': {
       facts: {
@@ -391,8 +397,8 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       keywords: 'convert image image converter jpg png webp',
       detail: 'JPG · PNG · WebP',
       badge: '',
-      seoTitle: 'Image Converter | Webify.tools',
-      seoDescription: 'Convert images between JPG, PNG, and WebP in your browser.',
+      seoTitle: 'Free Online Image Converter (JPG, PNG, WebP) | Webify',
+      seoDescription: 'Convert images between JPG, PNG, and WebP in your browser. Pick an output format and download the converted file, with no upload.',
     },
     'crop-image': {
       name: 'Crop Image',
@@ -400,7 +406,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       keywords: 'crop image aspect ratio social crop',
       detail: 'Standard & freeform ratios',
       badge: '',
-      seoTitle: 'Crop Image | Webify.tools',
+      seoTitle: 'Crop Image | Webify',
       seoDescription: 'Coming soon: Crop images to a ratio or exact bounds in your browser.',
     },
     'heic-to-jpg': {
@@ -415,8 +421,8 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       keywords: 'heic to jpg heif convert apple photo',
       detail: 'HEIC · HEIF → JPG',
       badge: '',
-      seoTitle: 'HEIC to JPG | Webify.tools',
-      seoDescription: 'Convert HEIC and HEIF photos to JPG in your browser.',
+      seoTitle: 'HEIC to JPG Converter — Convert iPhone Photos | Webify',
+      seoDescription: 'Convert HEIC and HEIF photos from iPhone to JPG in your browser. Free, private, and no files are uploaded.',
     },
     'png-optimizer': {
       facts: {
@@ -430,8 +436,8 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       keywords: 'png optimizer optimize png lossless static png',
       detail: 'Lossless · Static PNG',
       badge: '',
-      seoTitle: 'PNG Optimizer | Webify.tools',
-      seoDescription: 'Losslessly optimize static PNG images in your browser.',
+      seoTitle: 'PNG Optimizer — Losslessly Compress PNG Files | Webify',
+      seoDescription: 'Optimize static PNG images without losing quality. Lossless PNG compression runs in your browser, so files stay on your device.',
     },
     'svg-optimizer': {
       name: 'SVG Optimizer',
@@ -439,7 +445,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       keywords: 'svg optimizer minify svg clean vector',
       detail: 'Lossless vector shrink',
       badge: '',
-      seoTitle: 'SVG Optimizer | Webify.tools',
+      seoTitle: 'SVG Optimizer | Webify',
       seoDescription: 'Coming soon: Minify SVG markup in your browser.',
     },
     'merge-pdf': {
@@ -454,8 +460,8 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       keywords: 'merge pdf combine pdf join pdf pdf merger',
       detail: 'Local processing',
       badge: '',
-      seoTitle: 'Merge PDF | Webify.tools',
-      seoDescription: 'Combine PDF files into one document in your browser. Files are not uploaded.',
+      seoTitle: 'Merge PDF Files Online for Free | Webify',
+      seoDescription: 'Combine multiple PDF files into one document in your browser. Reorder the files, merge them, and download the result without uploading.',
     },
     'split-pdf': {
       facts: {
@@ -469,17 +475,35 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       keywords: 'split pdf separate pdf pdf splitter split pdf pages',
       detail: 'Local processing',
       badge: '',
-      seoTitle: 'Split PDF | Webify.tools',
-      seoDescription: 'Split a PDF into separate files by page or custom ranges, in your browser.',
+      seoTitle: 'Split PDF Online — Separate Pages & Ranges | Webify',
+      seoDescription: 'Split a PDF into separate files by every page or by custom ranges such as 1-3, 4-7. Runs in your browser with no upload.',
     },
     'document-viewer': {
       name: 'Document Viewer',
-      description: 'Planned tool: Open and preview documents directly in your browser.',
-      keywords: 'document viewer file viewer pdf viewer word viewer docx xlsx',
-      detail: 'Coming soon',
+      description: 'Open PDF, DOC, DOCX, TXT and Markdown files in your browser and read them without uploading anything.',
+      keywords: 'document viewer file viewer open document online pdf viewer word viewer docx viewer txt viewer markdown viewer no upload',
+      detail: 'PDF · DOC · DOCX · TXT · Markdown',
       badge: '',
-      seoTitle: 'Document Viewer | Webify.tools',
-      seoDescription: 'Preview documents in your browser. This viewer is not available yet.',
+      seoTitle: 'Document Viewer: Open PDF, Word & Text Files Privately | Webify',
+      seoDescription: 'Open and preview PDF, DOC, DOCX, TXT and Markdown files directly in your browser. Files are read on your device and never uploaded, and scripts, macros and remote images are blocked.',
+    },
+    'word-counter': {
+      name: 'Free Online Word Counter',
+      description: 'Count words, characters, sentences, paragraphs, and reading time instantly. Free, private, and processed entirely in your browser.',
+      keywords: 'word counter character counter count words count characters word count online chinese character count reading time sentence count paragraph count',
+      detail: 'Words · Characters · Reading time',
+      badge: '',
+      seoTitle: 'Free Online Word Counter – Count Words & Characters | Webify',
+      seoDescription: 'Count words, characters, sentences, paragraphs, and reading time instantly. Free, private, and processed entirely in your browser.',
+    },
+    'file-text-count': {
+      name: 'File Word Counter',
+      description: 'Count words and characters in PDF, DOC, DOCX, TXT, and Markdown files directly in your browser. Free, private, and no upload required.',
+      keywords: 'file word counter count words in a file document word counter pdf word counter doc word counter docx word counter txt word counter markdown word counter',
+      detail: 'PDF · DOC · DOCX · TXT · MD',
+      badge: '',
+      seoTitle: 'File Word Counter — Count Words in PDF, DOC & DOCX | Webify',
+      seoDescription: 'Count words and characters in PDF, DOC, DOCX, TXT, and Markdown files directly in your browser. Free, private, and no upload required.',
     },
     'video-thumbnail': {
       name: 'Video Thumbnail',
@@ -487,7 +511,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       keywords: 'video thumbnail grab frame png jpg',
       detail: 'Millisecond precision',
       badge: '',
-      seoTitle: 'Video Thumbnail | Webify.tools',
+      seoTitle: 'Video Thumbnail | Webify',
       seoDescription: 'Coming soon: Save a single video frame as PNG or JPG in your browser.',
     },
     'video-contact-sheet': {
@@ -496,7 +520,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       keywords: 'video contact sheet storyboard thumbnails',
       detail: 'Configurable grids',
       badge: '',
-      seoTitle: 'Video Contact Sheet | Webify.tools',
+      seoTitle: 'Video Contact Sheet | Webify',
       seoDescription: 'Coming soon: Create a contact sheet of video frames in your browser.',
     },
     'video-mute': {
@@ -505,7 +529,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       keywords: 'mute video remove audio strip audio mp4 webm',
       detail: 'Fast demux',
       badge: '',
-      seoTitle: 'Video Mute & Audio Strip | Webify.tools',
+      seoTitle: 'Video Mute & Audio Strip | Webify',
       seoDescription: 'Coming soon: Remove audio from a video in your browser.',
     },
   },
@@ -650,6 +674,19 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     preparingVideo: 'Preparing video…',
     applyingRedactions: 'Applying redactions…',
     encodingImage: 'Encoding image…',
+    unsupportedFileType: 'Unsupported file type. Choose a PDF, DOC, DOCX, TXT, or Markdown file.',
+    fileTooLarge: 'This file is too large to read in your browser.',
+    fileEmpty: 'This file is empty.',
+    fileReadFailed: 'Unable to read this file.',
+    pdfNoText: 'No extractable text found. This PDF may be scanned or image-based.',
+    documentNoText: 'No extractable text found in this document.',
+    docUnreadable: 'Unable to read this DOC file. It may be damaged.',
+    docxUnreadable: 'Unable to read this DOCX file. It may be damaged.',
+    docPassword: 'This DOC file is password-protected and isn’t supported yet.',
+    docxPassword: 'This DOCX file is password-protected and isn’t supported yet.',
+    viewerTypeMismatch: 'The file contents do not match its extension, so the preview was blocked.',
+    viewerUnsafe: 'We couldn’t safely preview this file.',
+    viewerNoContent: 'This document has no previewable content.',
   },
   exif: {
     groups: {

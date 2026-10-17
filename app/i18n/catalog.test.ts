@@ -43,7 +43,7 @@ test('category and tool ids resolve in every catalog', async () => {
     }
     for (const tool of tools) {
       assert.equal(typeof messages.tools[tool.id].name, 'string')
-      assert.match(messages.tools[tool.id].seoTitle, /\| Webify\.tools$/)
+      assert.match(messages.tools[tool.id].seoTitle, /\| Webify$/)
     }
   }
   assert.equal(en.categories['document-tools'].name, 'Document Tools')

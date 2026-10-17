@@ -2,6 +2,7 @@ export const toolCategories = [
   { slug: 'popular-tools' },
   { slug: 'image-tools' },
   { slug: 'document-tools' },
+  { slug: 'text-tools' },
   { slug: 'video-tools' },
   { slug: 'privacy-tools' },
   { slug: 'metadata-tools' },

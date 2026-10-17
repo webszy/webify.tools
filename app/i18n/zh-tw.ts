@@ -66,10 +66,10 @@ export const messages = {
     footerPrivacy: '檔案在你的瀏覽器本地處理',
   },
   home: {
-    seoTitle: 'Webify.tools — 瀏覽器工具',
-    seoDescription: '快速、簡單的圖片、影片、隱私與日常網頁工具。在瀏覽器本地處理。',
+    seoTitle: '免費線上圖片、PDF 與影片工具 | Webify',
+    seoDescription: '免費線上工具：壓縮圖片、轉換格式、合併 PDF 等。簡單、快速的瀏覽器本機工具，處理日常檔案任務。',
     localBadge: '檔案本地處理 · 無需上傳檔案',
-    titleBefore: '圖片、影片與 PDF 工具。',
+    titleBefore: '免費線上圖片、PDF 與影片工具。',
     titleAccent: '盡在 Webify。',
     subtitle: '壓縮圖片、轉換格式、擷取影片影格、遮蓋截圖敏感資訊，以及合併或分割 PDF — 都在瀏覽器中完成。',
     filterTools: '篩選工具',
@@ -258,6 +258,12 @@ export const messages = {
       short: '文件',
       hint: '合併和分割 PDF',
     },
+    'text-tools': {
+      name: '文字工具',
+      description: '直接在瀏覽器中統計文字的字數、字元數與閱讀時間。',
+      short: '文字',
+      hint: '字數與字元',
+    },
     'video-tools': {
       name: '影片工具',
       description: '直接在瀏覽器中從影片擷取 JPEG 影格。',
@@ -299,8 +305,8 @@ export const messages = {
       keywords: 'EXIF 檢視器 中繼資料檢視 圖片中繼資料 相片中繼資料 查看 EXIF EXIF 資料',
       detail: '本地處理 · JPG · PNG · WebP',
       badge: '',
-      seoTitle: 'EXIF 檢視器 | Webify.tools',
-      seoDescription: '在瀏覽器中查看 EXIF、GPS 與圖片中繼資料。檔案留在你的裝置上。',
+      seoTitle: 'EXIF 檢視器 — 線上查看圖片中繼資料 | Webify',
+      seoDescription: '在瀏覽器中查看 JPG、PNG、WebP 圖片的 EXIF、GPS 與相機資訊，檔案不會上傳。',
     },
     'video-frame-extractor': {
       facts: {
@@ -314,8 +320,8 @@ export const messages = {
       keywords: '影片擷取影格 影片轉 JPEG 儲存影格 間隔 影格數',
       detail: '本地處理 · JPEG 影格',
       badge: '影片',
-      seoTitle: '影片影格擷取 | Webify.tools',
-      seoDescription: '在瀏覽器中從影片儲存靜態 JPEG 影格。不會上傳。',
+      seoTitle: '線上擷取影片影格（JPG）| Webify',
+      seoDescription: '在瀏覽器中從影片擷取 JPEG 靜態影格，可設定間隔或影格數量，並打包成 ZIP 下載。',
     },
     'screenshot-redactor': {
       facts: {
@@ -329,8 +335,8 @@ export const messages = {
       keywords: '截圖遮蓋 遮蓋截圖 模糊截圖 馬賽克截圖 隱藏敏感資訊 圖片遮蓋 隱私',
       detail: '本地處理 · JPG · PNG · WebP',
       badge: '隱私',
-      seoTitle: '截圖遮蓋 | Webify.tools',
-      seoDescription: '在瀏覽器中遮蓋、模糊截圖的敏感部分，或加上馬賽克。',
+      seoTitle: '線上遮蓋截圖 — 模糊或遮蔽敏感內容 | Webify',
+      seoDescription: '在瀏覽器中模糊、馬賽克或遮蓋截圖的敏感內容，全部處理都在你的裝置上完成。',
     },
     'compress-image': {
       facts: {
@@ -344,8 +350,8 @@ export const messages = {
       keywords: '圖片壓縮 壓縮圖片 JPEG 壓縮 JPG 壓縮 WebP 壓縮 PNG 壓縮',
       detail: '本地處理 · JPG · PNG · WebP',
       badge: '圖片',
-      seoTitle: '壓縮圖片 | Webify.tools',
-      seoDescription: '在瀏覽器中壓縮 JPEG、WebP 與 PNG 圖片。檔案不會上傳。',
+      seoTitle: '線上免費壓縮圖片 | Webify',
+      seoDescription: '在瀏覽器中壓縮 JPEG、PNG 與 WebP 圖片，縮小相片檔案大小，不需上傳檔案。',
     },
     'remove-metadata': {
       facts: {
@@ -359,8 +365,8 @@ export const messages = {
       keywords: '移除圖片中繼資料 EXIF GPS 隱私 清除中繼資料',
       detail: '移除 GPS 與 EXIF',
       badge: '隱私',
-      seoTitle: '移除中繼資料 | Webify.tools',
-      seoDescription: '分享前，在瀏覽器中移除圖片的 EXIF 與 GPS 中繼資料。',
+      seoTitle: '線上移除相片的 EXIF 與 GPS 中繼資料 | Webify',
+      seoDescription: '分享前在瀏覽器中移除圖片的 EXIF、GPS 等隱藏中繼資料，不需上傳，也不需註冊。',
     },
     'resize-image': {
       facts: {
@@ -374,8 +380,8 @@ export const messages = {
       keywords: '調整圖片尺寸 寬度 高度 長寬比',
       detail: '自訂尺寸',
       badge: '',
-      seoTitle: '調整圖片尺寸 | Webify.tools',
-      seoDescription: '在瀏覽器中變更圖片寬度與高度，可選擇鎖定長寬比。',
+      seoTitle: '線上調整圖片尺寸 — 修改寬高像素 | Webify',
+      seoDescription: '在瀏覽器中將 JPG、PNG、WebP 圖片調整為指定的像素寬高，可鎖定長寬比後下載。',
     },
     'convert-image': {
       facts: {
@@ -389,8 +395,8 @@ export const messages = {
       keywords: '轉換圖片 圖片轉換 JPG PNG WebP',
       detail: 'JPG · PNG · WebP',
       badge: '',
-      seoTitle: '圖片轉換 | Webify.tools',
-      seoDescription: '在瀏覽器中於 JPG、PNG 與 WebP 之間轉換圖片。',
+      seoTitle: '免費線上圖片格式轉換（JPG / PNG / WebP）| Webify',
+      seoDescription: '在瀏覽器中將圖片轉換為 JPG、PNG 或 WebP。選擇輸出格式後直接下載轉換結果，不需上傳。',
     },
     'crop-image': {
       name: '裁切圖片',
@@ -398,7 +404,7 @@ export const messages = {
       keywords: '裁切圖片 長寬比 社群比例裁切',
       detail: '標準與自由比例',
       badge: '',
-      seoTitle: '裁切圖片 | Webify.tools',
+      seoTitle: '裁切圖片 | Webify',
       seoDescription: '即將推出：在瀏覽器中依比例或精確範圍裁切圖片。',
     },
     'heic-to-jpg': {
@@ -413,8 +419,8 @@ export const messages = {
       keywords: 'HEIC 轉 JPG HEIF 轉換 Apple 相片',
       detail: 'HEIC · HEIF → JPG',
       badge: '',
-      seoTitle: 'HEIC 轉 JPG | Webify.tools',
-      seoDescription: '在瀏覽器中將 HEIC 與 HEIF 相片轉為 JPG。',
+      seoTitle: 'HEIC 轉 JPG — 線上轉換 iPhone 相片 | Webify',
+      seoDescription: '在瀏覽器中將 iPhone 的 HEIC、HEIF 相片轉為 JPG。免費、私密，檔案不會上傳。',
     },
     'png-optimizer': {
       facts: {
@@ -428,8 +434,8 @@ export const messages = {
       keywords: 'PNG 最佳化 最佳化 PNG 無損 靜態 PNG',
       detail: '無損 · 靜態 PNG',
       badge: '',
-      seoTitle: 'PNG 最佳化 | Webify.tools',
-      seoDescription: '在瀏覽器中無損最佳化靜態 PNG 圖片。',
+      seoTitle: 'PNG 最佳化 — 無損壓縮 PNG 檔案 | Webify',
+      seoDescription: '在瀏覽器中對靜態 PNG 圖片做無損最佳化，不犧牲畫質，檔案始終留在你的裝置上。',
     },
     'svg-optimizer': {
       name: 'SVG 最佳化',
@@ -437,7 +443,7 @@ export const messages = {
       keywords: 'SVG 最佳化 精簡 SVG 清理向量',
       detail: '無損縮小向量',
       badge: '',
-      seoTitle: 'SVG 最佳化 | Webify.tools',
+      seoTitle: 'SVG 最佳化 | Webify',
       seoDescription: '即將推出：在瀏覽器中精簡 SVG 標記。',
     },
     'merge-pdf': {
@@ -452,8 +458,8 @@ export const messages = {
       keywords: '合併 PDF 組合 PDF 連接 PDF PDF 合併',
       detail: '本地處理',
       badge: '',
-      seoTitle: '合併 PDF | Webify.tools',
-      seoDescription: '在瀏覽器中將多個 PDF 檔案合併成一份文件。檔案不會上傳。',
+      seoTitle: '線上免費合併 PDF 檔案 | Webify',
+      seoDescription: '在瀏覽器中將多個 PDF 合併成一份文件。調整順序後合併並下載，檔案不會上傳。',
     },
     'split-pdf': {
       facts: {
@@ -467,17 +473,35 @@ export const messages = {
       keywords: '分割 PDF 拆分 PDF PDF 分割 分割 PDF 頁面',
       detail: '本地處理',
       badge: '',
-      seoTitle: '分割 PDF | Webify.tools',
-      seoDescription: '在瀏覽器中依頁面或自訂範圍，將 PDF 分成多個檔案。',
+      seoTitle: '線上分割 PDF — 依頁面或自訂範圍 | Webify',
+      seoDescription: '在瀏覽器中將 PDF 分割成單頁檔案，或依 1-3、4-7 這類自訂範圍分割，不需上傳檔案。',
     },
     'document-viewer': {
       name: '文件檢視器',
-      description: '計畫中的工具：在瀏覽器中直接開啟並預覽文件。',
-      keywords: '文件檢視器 檔案檢視器 PDF 檢視器 Word 檢視器 DOCX XLSX',
-      detail: '即將推出',
+      description: '在瀏覽器開啟並閱讀 PDF、DOC、DOCX、TXT 與 Markdown 檔案，不需上傳任何內容。',
+      keywords: '文件檢視器 檔案檢視器 線上開啟文件 PDF 檢視器 Word 檢視器 DOCX 檢視器 TXT 檢視 Markdown 預覽 不上傳',
+      detail: 'PDF · DOC · DOCX · TXT · Markdown',
       badge: '',
-      seoTitle: '文件檢視器 | Webify.tools',
-      seoDescription: '在瀏覽器中預覽文件。此檢視器尚未提供。',
+      seoTitle: '文件檢視器：在瀏覽器開啟 PDF、Word 與文字檔 | Webify',
+      seoDescription: '直接在瀏覽器開啟並預覽 PDF、DOC、DOCX、TXT 與 Markdown 檔案。檔案全程在你的裝置上讀取、不會上傳，指令碼、巨集與遠端圖片都會被封鎖。',
+    },
+    'word-counter': {
+      name: '免費線上身字數統計器',
+      description: '免費線上統計中文字數、英文字詞、字元數、句子、段落與閱讀時間。支援中英混合文字，所有內容都在瀏覽器本機處理。',
+      keywords: '字數統計 線上身字數統計 字數統計器 字元統計 中文統計 英文字詞統計 閱讀時間 段落統計',
+      detail: '字數 · 字元 · 閱讀時間',
+      badge: '',
+      seoTitle: '線上身字數統計器 — 免費統計中英文字數與字元 | Webify',
+      seoDescription: '免費線上統計中文字數、英文字詞、字元數、句子、段落與閱讀時間。支援中英混合文字，所有內容都在瀏覽器本機處理。',
+    },
+    'file-text-count': {
+      name: '檔案字數統計',
+      description: '直接在瀏覽器中統計 PDF、DOC、DOCX、TXT 與 Markdown 檔案的字數與字元數。免費、私密，檔案無需上傳。',
+      keywords: '檔案字數統計 文件字數統計 PDF 字數統計 Word 字數統計 docx 字數統計 txt 字數統計 markdown 字數統計 統計檔案字數',
+      detail: 'PDF · DOC · DOCX · TXT · MD',
+      badge: '',
+      seoTitle: '檔案字數統計 — 統計 PDF、Word、TXT 字數 | Webify',
+      seoDescription: '直接在瀏覽器中統計 PDF、DOC、DOCX、TXT 與 Markdown 檔案的字數與字元數。免費、私密，檔案無需上傳。',
     },
     'video-thumbnail': {
       name: '影片縮圖',
@@ -485,7 +509,7 @@ export const messages = {
       keywords: '影片縮圖 擷取影格 PNG JPG',
       detail: '毫秒精度',
       badge: '',
-      seoTitle: '影片縮圖 | Webify.tools',
+      seoTitle: '影片縮圖 | Webify',
       seoDescription: '即將推出：在瀏覽器中將單一影片影格儲存為 PNG 或 JPG。',
     },
     'video-contact-sheet': {
@@ -494,7 +518,7 @@ export const messages = {
       keywords: '影片分鏡表 影片縮圖總覽 分鏡 縮圖',
       detail: '可調格線',
       badge: '',
-      seoTitle: '影片分鏡表 | Webify.tools',
+      seoTitle: '影片分鏡表 | Webify',
       seoDescription: '即將推出：在瀏覽器中建立影片影格分鏡表。',
     },
     'video-mute': {
@@ -503,7 +527,7 @@ export const messages = {
       keywords: '影片靜音 移除音訊 去除音軌 MP4 WebM',
       detail: '快速分離',
       badge: '',
-      seoTitle: '影片靜音與去除音訊 | Webify.tools',
+      seoTitle: '影片靜音與去除音訊 | Webify',
       seoDescription: '即將推出：在瀏覽器中移除影片音訊。',
     },
   },
@@ -648,6 +672,19 @@ export const messages = {
     preparingVideo: '正在準備影片…',
     applyingRedactions: '正在套用遮蓋…',
     encodingImage: '正在編碼圖片…',
+    unsupportedFileType: '不支援的檔案類型。請選擇 PDF、DOC、DOCX、TXT 或 Markdown 檔案。',
+    fileTooLarge: '檔案過大，瀏覽器無法讀取。',
+    fileEmpty: '這個檔案是空的。',
+    fileReadFailed: '無法讀取這個檔案。',
+    pdfNoText: '找不到可擷取的文字。這個 PDF 可能是掃描檔或純圖片。',
+    documentNoText: '這份文件中沒有可擷取的文字。',
+    docUnreadable: '無法讀取這個 DOC 檔案，檔案可能已損毀。',
+    docxUnreadable: '無法讀取這個 DOCX 檔案，檔案可能已損毀。',
+    docPassword: '這個 DOC 檔案受密碼保護，暫不支援。',
+    docxPassword: '這個 DOCX 檔案受密碼保護，暫不支援。',
+    viewerTypeMismatch: '檔案內容與副檔名不一致，因此已阻止預覽。',
+    viewerUnsafe: '我們無法安全地預覽此檔案。',
+    viewerNoContent: '該文件沒有可預覽的內容。',
   },
   exif: {
     groups: {
