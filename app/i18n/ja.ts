@@ -78,8 +78,6 @@ export const messages = {
     emptyBody: '画像、動画、フレームなどで検索してみてください。',
     featuredDescription: '日々のファイル作業に役立つツールを選びました。',
     comingSoonDescription: 'これらのツールは開発中で、まだファイルを処理できません。',
-    documentDescription: 'PDF の結合・分割をブラウザで行えます。',
-    metadataDescription: '画像のメタデータをブラウザで確認できます。',
     privacyKicker: 'プライバシー優先',
     privacyTitle: 'ファイルは、あなたの手元に。',
     privacyBody: '現在のファイルツールは端末内で動作します。ウェブサイトのページやリソースの読み込みには通信が必要です。',
@@ -281,6 +279,32 @@ export const messages = {
       description: '画像の EXIF、GPS、その他のメタデータをブラウザで確認できます。',
       short: 'メタデータ',
       hint: 'EXIF と GPS',
+    },
+  },
+  homeCategories: {
+    image: {
+      name: '画像ツール',
+      description: '画像の圧縮・サイズ変更・形式変換をブラウザで行えます。',
+      short: '画像',
+      hint: 'PNG・JPG・WebP・HEIC を処理',
+    },
+    document: {
+      name: 'ドキュメントツール',
+      description: 'PDF の結合・分割をブラウザで行えます。',
+      short: 'ドキュメント',
+      hint: 'PDF の結合と分割',
+    },
+    privacy: {
+      name: 'プライバシーツール',
+      description: '共有前に、写り込んだ情報を隠し不要なデータを整理できます。',
+      short: 'プライバシー',
+      hint: '墨消しとデータ除去',
+    },
+    others: {
+      name: 'その他のツール',
+      description: '動画やメタデータなど、その他の日常的なファイルツール。',
+      short: 'その他',
+      hint: '動画・メタデータなど',
     },
   },
   toolFacts: {

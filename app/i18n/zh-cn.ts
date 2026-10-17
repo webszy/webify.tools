@@ -78,8 +78,6 @@ export const messages = {
     emptyBody: '试试搜索图片、视频或帧。',
     featuredDescription: '为日常文件处理精选的实用工具。',
     comingSoonDescription: '这些工具仍在开发中，暂时无法处理文件。',
-    documentDescription: '直接在浏览器中合并和拆分 PDF。',
-    metadataDescription: '在浏览器中查看图片元数据。',
     privacyKicker: '隐私优先',
     privacyTitle: '文件始终属于你。',
     privacyBody: '当前的文件工具在你的设备上运行。网站仍需通过网络加载页面和资源。',
@@ -281,6 +279,32 @@ export const messages = {
       description: '在浏览器中查看图片的 EXIF、GPS 及其他元数据。',
       short: '元数据',
       hint: 'EXIF 与 GPS',
+    },
+  },
+  homeCategories: {
+    image: {
+      name: '图片工具',
+      description: '直接在浏览器中压缩、调整尺寸和转换图片。',
+      short: '图片',
+      hint: '处理 PNG、JPG、WebP 和 HEIC',
+    },
+    document: {
+      name: '文档工具',
+      description: '直接在浏览器中合并和拆分 PDF。',
+      short: '文档',
+      hint: '合并和拆分 PDF',
+    },
+    privacy: {
+      name: '隐私工具',
+      description: '分享文件前遮盖敏感区域并清理隐私数据。',
+      short: '隐私',
+      hint: '遮盖并清理文件',
+    },
+    others: {
+      name: '其他工具',
+      description: '视频、元数据及其他日常文件工具。',
+      short: '其他',
+      hint: '视频、元数据等',
     },
   },
   toolFacts: {

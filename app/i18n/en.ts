@@ -1,4 +1,5 @@
 import type { ToolCategorySlug } from '~/data/tool-categories'
+import type { HomeCategory } from '~/data/home-categories'
 import type { ToolId } from '~/data/tools'
 import type { DeepString } from './translate'
 
@@ -80,8 +81,6 @@ export const en = {
     emptyBody: 'Try searching for image, video, or frames.',
     featuredDescription: 'A selection of useful tools for everyday file tasks.',
     comingSoonDescription: 'These tools are in development and cannot process files yet.',
-    documentDescription: 'Merge and split PDFs directly in your browser.',
-    metadataDescription: 'Inspect image metadata directly in your browser.',
     privacyKicker: 'Privacy First',
     privacyTitle: 'Your files stay yours.',
     privacyBody: 'Current file tools run on your device. The website still uses the network to load pages and resources.',
@@ -283,6 +282,34 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       description: 'Inspect EXIF, GPS, and other image metadata in your browser.',
       short: 'Metadata',
       hint: 'EXIF and GPS',
+    },
+  },
+  // Homepage taxonomy copy. Display names for `homeCategories` ids, independent
+  // from the URL category copy above.
+  homeCategories: {
+    image: {
+      name: 'Image Tools',
+      description: 'Compress, resize, and convert images directly in your browser.',
+      short: 'Image',
+      hint: 'Process PNG, JPG, WebP, and HEIC',
+    },
+    document: {
+      name: 'Document Tools',
+      description: 'Merge and split PDFs directly in your browser.',
+      short: 'Document',
+      hint: 'Merge and split PDFs',
+    },
+    privacy: {
+      name: 'Privacy Tools',
+      description: 'Redact sensitive areas and clean private data before you share your files.',
+      short: 'Privacy',
+      hint: 'Redact and clean files',
+    },
+    others: {
+      name: 'Other Tools',
+      description: 'More utilities for video, metadata, and everyday file tasks.',
+      short: 'Others',
+      hint: 'Video, metadata, and more',
     },
   },
   toolFacts: {
@@ -1199,7 +1226,11 @@ export interface CategoryCopy {
   hint: string
 }
 
+export type HomeCategoryCopy = CategoryCopy
+
 const _toolMessages: Record<ToolId, ToolCopy> = en.tools
 const _categoryMessages: Record<ToolCategorySlug, CategoryCopy> = en.categories
+const _homeCategoryMessages: Record<HomeCategory, HomeCategoryCopy> = en.homeCategories
 void _toolMessages
 void _categoryMessages
+void _homeCategoryMessages

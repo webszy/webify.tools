@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { tools } from '../data/tools'
 import { toolCategories } from '../data/tool-categories'
+import { homeCategories } from '../data/home-categories'
 import { supportedLocales } from '../config/locales'
 import { en } from './en'
 import { lookup, messageKeys } from './translate'
@@ -49,6 +50,24 @@ test('category and tool ids resolve in every catalog', async () => {
   assert.equal(en.categories['document-tools'].name, 'Document Tools')
 })
 
+test('every tool declares a homepage category that exists in every catalog', async () => {
+  const ids = homeCategories.map(category => category.id)
+  for (const tool of tools) {
+    assert.ok(ids.includes(tool.homeCategory), `${tool.id} has an unknown homeCategory: ${tool.homeCategory}`)
+  }
+  // `all` is an aggregate filter, never a stored tool property.
+  assert.equal(ids.some(id => (id as string) === 'all'), false)
+  assert.deepEqual(Object.keys(en.homeCategories).sort(), [...ids].sort())
+  for (const [code, load] of Object.entries(catalogs)) {
+    const { messages } = await load()
+    assert.deepEqual(Object.keys(messages.homeCategories).sort(), [...ids].sort(), code)
+    for (const id of ids) {
+      assert.equal(typeof messages.homeCategories[id].short, 'string', `${code} homeCategories.${id}.short`)
+      assert.equal(typeof messages.homeCategories[id].hint, 'string', `${code} homeCategories.${id}.hint`)
+    }
+  }
+})
+
 test('every language has nonempty SEO copy for home, categories, tools and legal pages', async () => {
   const seoKeys = [
     'home.seoTitle', 'home.seoDescription',
@@ -57,6 +76,7 @@ test('every language has nonempty SEO copy for home, categories, tools and legal
     'faq.seoTitle', 'faq.seoDescription',
     'legal.refundTitle', 'legal.refundDescription',
     ...toolCategories.flatMap(({ slug }) => [`categories.${slug}.name`, `categories.${slug}.description`]),
+    ...homeCategories.flatMap(({ id }) => [`homeCategories.${id}.name`, `homeCategories.${id}.description`]),
     ...tools.flatMap(({ id }) => [`tools.${id}.seoTitle`, `tools.${id}.seoDescription`]),
   ]
   for (const { code } of supportedLocales) {

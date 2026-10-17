@@ -207,8 +207,8 @@ optional restrained result metric
 
 ### Registry、routing、SEO
 
-- 复用 [tools.ts](../app/data/tools.ts) 和 [tool-categories.ts](../app/data/tool-categories.ts)；不重设计 schema。`category` 与首页展示用的 `section` 是两个不同字段。
-- [CategoryPage.vue](../app/components/tools/CategoryPage.vue) 与 Dock 来自 registry；[首页](../app/pages/index.vue)显式按 section 渲染。MUST 验证首页 All / 分类筛选、分类页和 command search，不能只验证分类页。
+- 复用 [tools.ts](../app/data/tools.ts)、[tool-categories.ts](../app/data/tool-categories.ts) 和 [home-categories.ts](../app/data/home-categories.ts)；不重设计 schema。`category`（URL / 路由 / SEO taxonomy）、`homeCategory`（首页分组 taxonomy）与 `section`（首页 Featured 位）是三个不同字段。首页分组 MUST 读取 `tool.homeCategory`，MUST NOT 从 URL 推断。
+- [CategoryPage.vue](../app/components/tools/CategoryPage.vue) 来自 URL taxonomy registry；Dock 与[首页](../app/pages/index.vue)按 `homeCategory` 分组与筛选（All / Image / Document / Privacy / Others，顺序来自配置）。MUST 验证首页 All / 分类筛选、分类页和 command search，不能只验证分类页。
 - 公共页面在 [nuxt.config.ts](../nuxt.config.ts) 经 pages:extend 增加 locale 路由；[locale middleware](../app/middleware/locale.global.ts) 将 legacy 路由 301 到默认 locale，拒绝不支持的 locale。
 - 内部链接使用 [useLocaleRoute().localePath](../app/composables/useLocaleRoute.ts)，不硬编码导航 `/en`。当前 completed tools 的 SEO canonical 使用默认 `/en/...`、`config.public.siteUrl`、`useSeoMeta` 和 `useHead({ titleTemplate: '%s' })`；不重复追加站点标题。
 - 已完成可索引工具按实际政策设置 `indexable`；[sitemap](../server/routes/sitemap.xml.ts)由 registry 生成。保持一个 canonical tool page；Metadata 下的 Remove Metadata 页面当前只是到 Privacy 路由的 redirect。

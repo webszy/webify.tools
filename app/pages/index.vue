@@ -1,38 +1,35 @@
 <script setup lang="ts">
 import type { ToolCategorySlug } from '~/data/tool-categories'
+import type { HomeCategory } from '~/data/home-categories'
 
 const { t, tp } = useI18n()
 useToolStats()
 const { localizedTools } = useLocalizedTools()
 const { localizedCategories } = useLocalizedCategories()
+const { localizedHomeCategories } = useLocalizedHomeCategories()
 const query = ref('')
-const category = ref('all')
-const filterSlugs = ['image-tools', 'document-tools', 'text-tools', 'video-tools', 'privacy-tools', 'metadata-tools'] as const satisfies readonly ToolCategorySlug[]
+const category = ref<'all' | HomeCategory>('all')
 const filterCategories = computed(() => [
-  { value: 'all', label: t('home.all') },
-  ...filterSlugs.map((slug) => {
-    const item = localizedCategories.value.find(entry => entry.slug === slug)!
-    return { value: slug, label: item.short }
-  }),
+  { value: 'all' as const, label: t('home.all') },
+  ...localizedHomeCategories.value.map(item => ({ value: item.id, label: item.short })),
 ])
 function copyFor(slug: ToolCategorySlug) {
   return localizedCategories.value.find(entry => entry.slug === slug)!
 }
 const filteredTools = computed(() => {
   const search = query.value.trim().toLowerCase()
-  return localizedTools.value.filter(tool => (category.value === 'all' || tool.category === category.value)
+  return localizedTools.value.filter(tool => (category.value === 'all' || tool.homeCategory === category.value)
     && (!search || tool.searchText.includes(search)))
 })
 const availableTools = computed(() => filteredTools.value.filter(tool => tool.status === 'ready'))
 const comingTools = computed(() => filteredTools.value.filter(tool => tool.status === 'coming'))
 // The existing section is a manual selection, independent of popularity data.
 const featuredTools = computed(() => availableTools.value.filter(tool => tool.section === 'popular'))
-const imageTools = computed(() => availableTools.value.filter(tool => tool.category === 'image-tools'))
-const documentTools = computed(() => availableTools.value.filter(tool => tool.category === 'document-tools'))
-const textTools = computed(() => availableTools.value.filter(tool => tool.category === 'text-tools'))
-const videoTools = computed(() => availableTools.value.filter(tool => tool.category === 'video-tools'))
-const privacyTools = computed(() => availableTools.value.filter(tool => tool.category === 'privacy-tools'))
-const metadataTools = computed(() => availableTools.value.filter(tool => tool.category === 'metadata-tools'))
+// Homepage groups come from tool.homeCategory. They are never derived from the URL taxonomy.
+const homeSections = computed(() => localizedHomeCategories.value.flatMap((item) => {
+  const tools = availableTools.value.filter(tool => tool.homeCategory === item.id)
+  return tools.length ? [{ ...item, tools }] : []
+}))
 function clearFilters() { query.value = ''; category.value = 'all' }
 usePageSeo({
   title: () => t('home.seoTitle'),
@@ -61,12 +58,7 @@ usePageSeo({
       <button type="button" class="px-4 py-2 rounded-lg bg-on-surface text-white" @click="clearFilters">{{ t('common.clearFilters') }}</button>
     </div>
     <ToolsSection v-if="featuredTools.length" :title="copyFor('popular-tools').name" url="/popular-tools" :description="t('home.featuredDescription')" :tools="featuredTools" featured />
-    <ToolsSection v-if="imageTools.length" :title="copyFor('image-tools').name" url="/image-tools" :hint="copyFor('image-tools').hint" :tools="imageTools" />
-    <ToolsSection v-if="documentTools.length" :title="copyFor('document-tools').name" url="/document-tools" :description="t('home.documentDescription')" :hint="copyFor('document-tools').hint" :tools="documentTools" />
-    <ToolsSection v-if="textTools.length" :title="copyFor('text-tools').name" url="/text-tools" :description="copyFor('text-tools').description" :hint="copyFor('text-tools').hint" :tools="textTools" />
-    <ToolsSection v-if="videoTools.length" :title="copyFor('video-tools').name" url="/video-tools" :hint="copyFor('video-tools').hint" :tools="videoTools" />
-    <ToolsSection v-if="privacyTools.length" :title="copyFor('privacy-tools').name" url="/privacy-tools" :hint="copyFor('privacy-tools').hint" :tools="privacyTools" />
-    <ToolsSection v-if="metadataTools.length" :title="copyFor('metadata-tools').name" url="/metadata-tools" :description="t('home.metadataDescription')" :tools="metadataTools" />
+    <ToolsSection v-for="group in homeSections" :key="group.id" :title="group.name" :url="group.url ?? undefined" :description="group.description" :hint="group.hint" :tools="group.tools" />
     <ToolsSection v-if="comingTools.length" :title="t('common.comingSoon')" :description="t('home.comingSoonDescription')" :tools="comingTools" />
     <HomePrivacy />
     <HomeUpcoming />

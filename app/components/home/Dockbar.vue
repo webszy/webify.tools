@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import dockCenterIcon from '~/assets/images/dock-center.webp'
 import type { LocalizedTool } from '~/composables/useLocalizedTools'
+import type { HomeCategory } from '~/data/home-categories'
 import { NuxtLink } from '#components'
 
 const props = defineProps<{ items?: LocalizedTool[] }>()
 const { t, tp, localePath } = useI18n()
 const { localizedTools } = useLocalizedTools()
-const { localizedCategories } = useLocalizedCategories()
+const { localizedHomeCategories } = useLocalizedHomeCategories()
 const { recentToolUrls } = useRecentTools()
 const source = computed(() => props.items ?? localizedTools.value)
 const isOpen = ref(false)
@@ -17,7 +18,7 @@ let introPlayed = false
 let introTimer = 0
 let idleTimer = 0
 const query = ref('')
-const category = ref('all')
+const category = ref<'all' | HomeCategory>('all')
 const searchInput = useTemplateRef<HTMLInputElement>('searchInput')
 const toolGrid = useTemplateRef<HTMLElement>('toolGrid')
 const dockSurface = useTemplateRef<HTMLElement>('dockSurface')
@@ -29,17 +30,15 @@ let hoverPreference: MediaQueryList | undefined
 let pointerX: number | null = null
 let magnificationFrame = 0
 let dockItems: { element: HTMLElement, center: number, spacing: number }[] = []
+// The launcher browses the same homepage taxonomy as the homepage filters.
 const categories = computed(() => [
-  { slug: 'all', name: t('home.all') },
-  ...localizedCategories.value.map(item => ({ slug: item.slug, name: item.short })),
+  { id: 'all' as const, name: t('home.all') },
+  ...localizedHomeCategories.value.map(item => ({ id: item.id, name: item.short })),
 ])
 const filteredTools = computed(() => {
   const search = query.value.trim().toLowerCase()
-  return source.value.filter(tool => {
-    const matchesCategory = category.value === 'all'
-      || (category.value === 'popular-tools' ? tool.section === 'popular' : tool.category === category.value)
-    return matchesCategory && (!search || tool.searchText.includes(search))
-  })
+  return source.value.filter(tool => (category.value === 'all' || tool.homeCategory === category.value)
+    && (!search || tool.searchText.includes(search)))
 })
 const shortcutKeys = {
   '/image-tools/compress-image': 'compress',
@@ -337,8 +336,8 @@ onBeforeUnmount(() => {
                   </div>
                   <div class="dockbar-filter-row">
                     <div class="dockbar-filters" role="group" :aria-label="t('dock.categories')">
-                      <button v-for="item in categories" :key="item.slug" type="button" :aria-pressed="category === item.slug" :class="{ 'is-active': category === item.slug }" @click="category = item.slug">
-                        <span v-if="category === item.slug" class="dockbar-filter-dot" aria-hidden="true" />
+                      <button v-for="item in categories" :key="item.id" type="button" :aria-pressed="category === item.id" :class="{ 'is-active': category === item.id }" @click="category = item.id">
+                        <span v-if="category === item.id" class="dockbar-filter-dot" aria-hidden="true" />
                         {{ item.name }}
                       </button>
                     </div>
