@@ -1,0 +1,139 @@
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { readFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
+import test from 'node:test'
+import { buildLocalePath } from '../app/utils/locale.ts'
+import { pageCanonicalUrl } from '../app/utils/locale-seo.ts'
+import { getIndexablePublicPaths } from '../app/utils/public-paths.ts'
+import { MAX_FRAMES } from '../app/processing/video-frame-extractor/timestamps.ts'
+import { createInventory, loadSources, renderDocuments, siteOrigin, validateDocuments, validateInventory, validateUrl } from './lib/llms.mjs'
+
+const sources = await loadSources()
+const inventory = createInventory(sources)
+const documents = renderDocuments(sources, inventory)
+
+test('all sitemap pages exist and each locale uses its authored SEO and tool facts', async () => {
+  await validateInventory(inventory, sources)
+  const bases = getIndexablePublicPaths(sources.categories, sources.registeredTools)
+  assert.equal(inventory.length, bases.length * sources.locales.length)
+  for (const locale of sources.locales) {
+    const pages = inventory.filter(page => page.locale === locale.code)
+    assert.deepEqual(pages.map(page => page.path), bases)
+    for (const page of pages) {
+      assert.equal(page.url, pageCanonicalUrl(siteOrigin, locale.code, buildLocalePath(locale.code, page.path), true))
+      if (page.tool) {
+        const copy = sources.catalogs[locale.code].tools[page.tool.id]
+        assert.equal(page.title, copy.seoTitle)
+        assert.equal(page.description, copy.seoDescription)
+        for (const fact of Object.values(copy.facts)) assert.ok(documents['llms-full.txt'].includes(fact), `${locale.code}/${page.tool.id}: missing authored fact`)
+      }
+    }
+  }
+})
+
+test('canonical URLs reject wrong hosts, credentials, queries, fragments and legacy homepage aliases', () => {
+  for (const url of [
+    'http://webify.tools/', 'https://other.example/', 'https://webify.tools.evil.example/',
+    'https://user@webify.tools/', 'https://webify.tools/?q=x', 'https://webify.tools/#section',
+    'https://webify.tools/en/', 'https://webify.tools/en/about/', 'https://webify.tools/a/../about',
+    '/en/about',
+  ]) assert.throws(() => validateUrl(url), undefined, url)
+  assert.equal(validateUrl('https://webify.tools/'), 'https://webify.tools/')
+  assert.equal(validateUrl('https://webify.tools/zh-cn/'), 'https://webify.tools/zh-cn/')
+})
+
+test('Coming Soon, noindex, redirects, private endpoints and unknown routes stay outside inventory', () => {
+  const paths = new Set(inventory.map(page => page.path))
+  for (const tool of sources.registeredTools.filter(tool => tool.status === 'coming')) {
+    assert.ok(!paths.has(tool.url))
+    assert.ok(!documents['llms.txt'].includes(tool.url))
+    assert.ok(!documents['llms-full.txt'].includes(`](${siteOrigin}/en${tool.url})`))
+    assert.ok(documents['llms-full.txt'].includes(`${sources.catalogs.en.tools[tool.id].name}** — Coming Soon.`))
+  }
+  for (const path of ['/refund-policy', '/pdf-tools', '/metadata-tools/remove-metadata', '/video-tools/extract-video-frames', '/api/me', '/dashboard', '/does-not-exist']) assert.ok(!paths.has(path))
+  const broken = structuredClone(sources)
+  broken.registeredTools.push({ id: 'test', url: '/missing', category: 'image-tools', status: 'ready', indexable: true })
+  assert.throws(() => createInventory(broken), /Missing content/)
+})
+
+test('missing facts, duplicate routes and unknown status fail instead of publishing incomplete documentation', () => {
+  const missing = structuredClone(sources)
+  delete missing.catalogs.ja.tools['exif-viewer'].facts.input
+  assert.throws(() => createInventory(missing), /Missing content/)
+  const duplicate = structuredClone(sources)
+  duplicate.registeredTools.push({ ...duplicate.registeredTools[0], id: 'other' })
+  assert.throws(() => createInventory(duplicate), /Duplicate tool route/)
+  const experimental = structuredClone(sources)
+  experimental.registeredTools[0].status = 'experimental'
+  assert.throws(() => createInventory(experimental), /Unknown availability/)
+})
+
+test('new eligible tools and status changes flow from the registry without a URL count constant', () => {
+  const changed = structuredClone(sources)
+  const planned = changed.registeredTools.find(tool => tool.status === 'coming')
+  planned.status = 'ready'
+  planned.indexable = true
+  planned.localOnly = true
+  for (const catalog of Object.values(changed.catalogs)) {
+    catalog.tools[planned.id].facts = catalog.tools['resize-image'].facts
+  }
+  const nextInventory = createInventory(changed)
+  assert.equal(nextInventory.length, inventory.length + sources.locales.length)
+  assert.ok(nextInventory.some(page => page.tool?.id === planned.id))
+  const hidden = changed.registeredTools.find(tool => tool.id === 'exif-viewer')
+  hidden.indexable = false
+  assert.ok(!createInventory(changed).some(page => page.tool?.id === hidden.id))
+})
+
+test('specific implementation and privacy boundaries survive generation', () => {
+  const full = documents['llms-full.txt']
+  assert.ok(full.includes(`Up to ${MAX_FRAMES} frames per extraction`))
+  for (const phrase of [
+    'No OCR', 'mismatched formats', 'scripts, macros and remote images are not loaded',
+    'use solid cover for sensitive details', 'PNG metadata may remain',
+    'it does not remove metadata', 'Full offline use is not currently supported',
+    'Loading pages and resources still makes normal network requests',
+    'WebP inspection reads EXIF, not XMP or IPTC',
+  ]) assert.ok(full.includes(phrase), phrase)
+  assert.ok(!full.includes('The viewer is built so that it cannot.'))
+  assert.ok(!full.includes('the viewer works offline once the page has loaded'))
+})
+
+test('UTF-8 Markdown output is deterministic, complete and synchronized with checked-in assets', async () => {
+  validateDocuments(documents, inventory)
+  assert.deepEqual(renderDocuments(sources), documents)
+  for (const [name, source] of Object.entries(documents)) {
+    const bytes = await readFile(new URL(`../public/${name}`, import.meta.url))
+    assert.equal(new TextDecoder('utf-8', { fatal: true }).decode(bytes), source, `${name} is stale`)
+  }
+  const duplicate = { ...documents, 'llms-full.txt': documents['llms-full.txt'] + `\n- Canonical URL: [${inventory[0].url}](${inventory[0].url})\n` }
+  assert.throws(() => validateDocuments(duplicate, inventory), /every URL exactly once/)
+  const stale = { ...documents, 'llms.txt': documents['llms.txt'] + '\n[Stale](https://webify.tools/en/missing)\n' }
+  assert.throws(() => validateDocuments(stale, inventory), /nonpublic or stale link/)
+})
+
+test('the complete CLI works with network, DNS and socket APIs disabled and no Nuxt server', () => {
+  const denyNetwork = `
+    import http from 'node:http'; import https from 'node:https';
+    import net from 'node:net'; import tls from 'node:tls';
+    import dns from 'node:dns'; import dnsPromises from 'node:dns/promises';
+    import { syncBuiltinESMExports } from 'node:module';
+    const deny = () => { throw new Error('Network is forbidden during llms generation') };
+    globalThis.fetch = deny; globalThis.WebSocket = class { constructor() { deny() } };
+    for (const module of [http, https]) { module.request = deny; module.get = deny; }
+    net.connect = deny; net.createConnection = deny; net.Socket.prototype.connect = deny;
+    tls.connect = deny;
+    for (const module of [dns, dnsPromises]) {
+      for (const name of Object.keys(module)) if (/^(lookup|resolve|reverse)/.test(name)) module[name] = deny;
+    }
+    syncBuiltinESMExports();
+  `
+  const result = spawnSync(process.execPath, [
+    '--import', `data:text/javascript,${encodeURIComponent(denyNetwork)}`,
+    '--experimental-transform-types', '--import', './scripts/alias-register.mjs',
+    'scripts/generate-llms.mjs', '--check',
+  ], { cwd: fileURLToPath(new URL('../', import.meta.url)), encoding: 'utf8', timeout: 30_000 })
+  assert.equal(result.status, 0, `${result.error ?? ''}\n${result.stderr}\n${result.stdout}`)
+  assert.ok(result.stdout.includes(`${inventory.length} unique public URLs`))
+})

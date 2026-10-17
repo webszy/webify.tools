@@ -1,4 +1,5 @@
 import { ProcessingError } from '../errors'
+import { decodeTextBytes } from '../document-viewer/text'
 import { analyzeText } from '../text-stats/analyze'
 import type { TextStats } from '../text-stats/types'
 import { detectFileFormat } from './detect'
@@ -45,7 +46,7 @@ async function readBytes(file: File): Promise<Uint8Array> {
 
 async function readText(file: File): Promise<string> {
   try {
-    return await file.text()
+    return decodeTextBytes(await readBytes(file))
   }
   catch (cause) {
     throw new ProcessingError('invalid-input', FILE_READ_FAILED_MESSAGE, { cause })

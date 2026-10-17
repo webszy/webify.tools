@@ -8,8 +8,9 @@ import {
   wordCounterCopy,
 } from './word-counter-content'
 
-test('every authored locale has complete copy for the page', () => {
-  for (const [locale, content] of Object.entries(wordCounterContent)) {
+test('every supported locale has complete copy for the page', () => {
+  for (const { code: locale } of supportedLocales) {
+    const content = wordCounterContent[locale]
     assert.ok(content, locale)
     for (const key of ['editorLabel', 'placeholder', 'paste', 'copy', 'copied', 'clear', 'pasteFailed', 'copyFailed', 'statsTitle', 'totalLabel', 'totalHint', 'charactersLabel', 'readingTimeLabel', 'readingTimeUnderMinute', 'readingTimeMinutes', 'totalNote', 'readingTimeNote', 'howToTitle', 'howItWorksTitle', 'faqTitle', 'relatedTitle'] as const) {
       assert.ok(content[key].trim().length > 0, `${locale} ${key}`)
@@ -37,12 +38,16 @@ test('the english source and the simplified chinese copy stay distinct', () => {
   assert.notEqual(chinese.totalNote, english.totalNote)
 })
 
-test('locales without authored copy fall back to english', () => {
+test('supported locales use authored copy and unknown locales fall back to english', () => {
   for (const { code } of supportedLocales) {
     const content = wordCounterCopy(code)
     assert.ok(content, code)
-    if (code === 'zh-cn') assert.equal(content.totalLabel, '总字数')
-    else if (code !== 'en') assert.equal(content, wordCounterContent.en, code)
+    assert.equal(content, wordCounterContent[code], code)
+    if (code !== 'en') {
+      for (const key of ['editorLabel', 'howToTitle', 'howItWorksTitle', 'faqTitle', 'relatedTitle'] as const) {
+        assert.notEqual(content[key], wordCounterContent.en[key], `${code} ${key}`)
+      }
+    }
   }
   assert.equal(wordCounterCopy('fr'), wordCounterContent.en)
   assert.equal(wordCounterCopy(''), wordCounterContent.en)

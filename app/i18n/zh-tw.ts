@@ -501,6 +501,12 @@ export const messages = {
       seoDescription: '在瀏覽器中將 PDF 分割成單頁檔案，或依 1-3、4-7 這類自訂範圍分割，不需上傳檔案。',
     },
     'document-viewer': {
+      facts: {
+        input: '單個 PDF、DOC、DOCX、TXT 或 Markdown 檔案，最大 50 MB。',
+        output: '瀏覽器內的文件預覽，不會修改原檔。',
+        how: '選擇檔案，閱讀預覽或捲動 PDF 頁面，完成後關閉或開啟其他檔案。',
+        limitations: '不支援密碼檔案或內容與副檔名不符的格式。舊版 DOC 只顯示正文，TXT 最多預覽 200,000 個字元。版面可能與原檔不同，不執行指令碼、巨集或載入遠端圖片。',
+      },
       name: '文件檢視器',
       description: '在瀏覽器開啟並閱讀 PDF、DOC、DOCX、TXT 與 Markdown 檔案，不需上傳任何內容。',
       keywords: '文件檢視器 檔案檢視器 線上開啟文件 PDF 檢視器 Word 檢視器 DOCX 檢視器 TXT 檢視 Markdown 預覽 不上傳',
@@ -510,15 +516,27 @@ export const messages = {
       seoDescription: '直接在瀏覽器開啟並預覽 PDF、DOC、DOCX、TXT 與 Markdown 檔案。檔案全程在你的裝置上讀取、不會上傳，指令碼、巨集與遠端圖片都會被封鎖。',
     },
     'word-counter': {
-      name: '免費線上身字數統計器',
+      facts: {
+        input: '在文字框中輸入或貼上的文字。',
+        output: '字數、字元數、句子、段落、行數與預估閱讀時間。',
+        how: '輸入或貼上文字後查看自動更新的統計；「複製」取得原文，「清空」重設文字框。',
+        limitations: '總字數為漢字、拉丁字母詞與數字項之和，並非通用多語言斷詞。閱讀時間以英文每分鐘 200 詞、中文每分鐘 300 字估算；長文字會延遲片刻更新。',
+      },
+      name: '免費線上字數統計器',
       description: '免費線上統計中文字數、英文字詞、字元數、句子、段落與閱讀時間。支援中英混合文字，所有內容都在瀏覽器本機處理。',
-      keywords: '字數統計 線上身字數統計 字數統計器 字元統計 中文統計 英文字詞統計 閱讀時間 段落統計',
+      keywords: '字數統計 線上字數統計 字數統計器 字元統計 中文統計 英文字詞統計 閱讀時間 段落統計',
       detail: '字數 · 字元 · 閱讀時間',
       badge: '',
-      seoTitle: '線上身字數統計器 — 免費統計中英文字數與字元 | Webify',
+      seoTitle: '線上字數統計器 — 免費統計中英文字數與字元 | Webify',
       seoDescription: '免費線上統計中文字數、英文字詞、字元數、句子、段落與閱讀時間。支援中英混合文字，所有內容都在瀏覽器本機處理。',
     },
     'file-text-count': {
+      facts: {
+        input: '單個 PDF、DOC、DOCX、TXT 或 Markdown 檔案，最大 50 MB。',
+        output: '以共享引擎統計文字，PDF 另顯示頁數。',
+        how: '選擇或拖入檔案，等待擷取文字後查看統計；可選擇其他檔案或重設。',
+        limitations: '不含 OCR，掃描或純圖片 PDF 沒有可統計的文字層。不支援密碼檔案，DOC 只擷取正文。總字數計算漢字、拉丁字母詞與數字，不是所有語言的斷詞結果。',
+      },
       name: '檔案字數統計',
       description: '直接在瀏覽器中統計 PDF、DOC、DOCX、TXT 與 Markdown 檔案的字數與字元數。免費、私密，檔案無需上傳。',
       keywords: '檔案字數統計 文件字數統計 PDF 字數統計 Word 字數統計 docx 字數統計 txt 字數統計 markdown 字數統計 統計檔案字數',

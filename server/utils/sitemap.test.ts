@@ -16,7 +16,7 @@ test('sitemap includes categories and only completed tool pages', () => {
       { url: '/image-tools/resize-image', status: 'ready', indexable: true },
       { url: '/image-tools/private-preview', status: 'ready', indexable: false },
       { url: '/image-tools/resize-image', status: 'ready', indexable: true },
-      { url: '/document-tools/document-viewer', status: 'coming', indexable: true },
+      { url: '/document-tools/planned-preview', status: 'coming', indexable: true },
     ],
     ['en'],
   )
@@ -55,7 +55,7 @@ test('sitemap lists Document Tools and does not keep PDF Tools as canonical', ()
       assert.ok(paths.includes(path), path)
     }
     assert.equal(paths.includes(`/${locale}/image-tools/resize-image`), true)
-    assert.equal(paths.includes(`/${locale}/document-tools/document-viewer`), false)
+    assert.equal(paths.includes(`/${locale}/document-tools/document-viewer`), true)
   }
   assert.equal(paths.includes('/'), true)
   assert.equal(paths.includes('/en/'), false)
@@ -72,12 +72,13 @@ test('sitemap lists Document Tools and does not keep PDF Tools as canonical', ()
 
 test('sitemap covers all live public pages in every language and excludes noindex pages and redirects', () => {
   const paths = getSitemapPaths(toolCategories, tools, supportedLocales.map(locale => locale.code))
-  assert.equal(paths.length, 120)
+  assert.equal(paths.length, 130)
   assert.equal(new Set(paths).size, paths.length)
   for (const { code } of supportedLocales) {
     assert.equal(paths.includes(`/${code}/pricing`), false)
     assert.equal(paths.includes(`/${code}/text-tools`), true, `${code} /text-tools`)
     assert.equal(paths.includes(`/${code}/text-tools/word-counter`), true, `${code} /text-tools/word-counter`)
+    assert.equal(paths.includes(`/${code}/text-tools/file-text-count`), true, `${code} /text-tools/file-text-count`)
     for (const tool of tools) {
       assert.equal(paths.includes(`/${code}${tool.url}`), tool.status === 'ready', `${code} ${tool.url}`)
     }

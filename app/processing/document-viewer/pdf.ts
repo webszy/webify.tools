@@ -127,9 +127,9 @@ export async function openPdf(bytes: Uint8Array, signal?: AbortSignal): Promise<
 
   const pageCount = document.numPages
   let destroyed = false
-  let activeRender: { cancel: () => void } | null = null
+  const activeRenders = new Map<HTMLCanvasElement, { cancel: () => void, promise: Promise<void> }>()
 
-  const onAbort = () => activeRender?.cancel()
+  const onAbort = () => { for (const render of activeRenders.values()) render.cancel() }
   signal?.addEventListener('abort', onAbort, { once: true })
 
   return {
@@ -137,6 +137,7 @@ export async function openPdf(bytes: Uint8Array, signal?: AbortSignal): Promise<
 
     async renderPage(pageNumber, canvas, targetWidth, renderSignal) {
       throwIfProcessingAborted(renderSignal)
+      throwIfProcessingAborted(signal)
       if (destroyed) throw new ProcessingError('cancelled', 'Processing cancelled')
       if (!Number.isInteger(pageNumber) || pageNumber < 1 || pageNumber > pageCount) {
         throw new ProcessingError('invalid-input', PDF_UNREADABLE_MESSAGE)
@@ -144,6 +145,16 @@ export async function openPdf(bytes: Uint8Array, signal?: AbortSignal): Promise<
 
       const page = await document.getPage(pageNumber)
       try {
+        // PDF.js must release the canvas before a resize or replacement render.
+        while (activeRenders.has(canvas)) {
+          const previous = activeRenders.get(canvas)!
+          previous.cancel()
+          await previous.promise.catch(() => {})
+          if (activeRenders.get(canvas) === previous) activeRenders.delete(canvas)
+        }
+        throwIfProcessingAborted(renderSignal)
+        throwIfProcessingAborted(signal)
+        if (destroyed) throw new ProcessingError('cancelled', 'Processing cancelled')
         const unscaled = page.getViewport({ scale: 1 })
         // Never enlarge: a small page scaled up is blurry, not more readable.
         const scale = targetWidth > 0 ? Math.min(targetWidth / unscaled.width, 4) : 1
@@ -163,12 +174,17 @@ export async function openPdf(bytes: Uint8Array, signal?: AbortSignal): Promise<
           annotationMode: ANNOTATION_MODE_DISABLE,
           transform: ratio === 1 ? undefined : [ratio, 0, 0, ratio, 0, 0],
         })
-        activeRender = renderTask
+        activeRenders.set(canvas, renderTask)
+        const cancelRender = () => renderTask.cancel()
+        renderSignal?.addEventListener('abort', cancelRender, { once: true })
         try {
           await renderTask.promise
+          throwIfProcessingAborted(renderSignal)
+          throwIfProcessingAborted(signal)
         }
         finally {
-          activeRender = null
+          renderSignal?.removeEventListener('abort', cancelRender)
+          if (activeRenders.get(canvas) === renderTask) activeRenders.delete(canvas)
         }
 
         const links = await readLinks(
@@ -178,7 +194,7 @@ export async function openPdf(bytes: Uint8Array, signal?: AbortSignal): Promise<
         return { width: viewport.width, height: viewport.height, links }
       }
       catch (cause) {
-        if (isCancelled(cause, renderSignal)) throw new ProcessingError('cancelled', 'Processing cancelled', { cause })
+        if (destroyed || isCancelled(cause, renderSignal) || isCancelled(cause, signal)) throw new ProcessingError('cancelled', 'Processing cancelled', { cause })
         if (cause instanceof ProcessingError) throw cause
         throw new ProcessingError('invalid-input', PDF_UNREADABLE_MESSAGE, { cause })
       }
@@ -191,7 +207,7 @@ export async function openPdf(bytes: Uint8Array, signal?: AbortSignal): Promise<
       if (destroyed) return
       destroyed = true
       signal?.removeEventListener('abort', onAbort)
-      activeRender?.cancel()
+      onAbort()
       await document.destroy()
     },
   }

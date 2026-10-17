@@ -1,0 +1,306 @@
+import assert from 'node:assert/strict'
+import { access, readFile } from 'node:fs/promises'
+import MarkdownIt from 'markdown-it'
+import ts from 'typescript'
+import { supportedLocales, defaultLocale } from '../../app/config/locales.ts'
+import { legalPolicyDate } from '../../app/config/legal.ts'
+import { tools } from '../../app/data/tools.ts'
+import { toolCategories } from '../../app/data/tool-categories.ts'
+import { documentViewerCopy } from '../../app/data/document-viewer-content.ts'
+import { fileTextCountCopy } from '../../app/data/file-text-count-content.ts'
+import { wordCounterCopy } from '../../app/data/word-counter-content.ts'
+import { en } from '../../app/i18n/en.ts'
+import { absoluteLocaleUrl } from '../../app/utils/locale-seo.ts'
+import { normalizePublicPath } from '../../app/utils/locale.ts'
+import { parseLegalText } from '../../app/utils/legal-text.ts'
+import { getIndexablePublicPaths, isIndexablePublicPath, knownPublicPaths } from '../../app/utils/public-paths.ts'
+import { getSitemapPaths, renderLocalizedSitemapXml } from '../../server/utils/sitemap.ts'
+
+export const siteOrigin = 'https://webify.tools'
+export const outputNames = ['llms.txt', 'llms-full.txt']
+const markdown = new MarkdownIt({ html: false })
+const root = new URL('../../', import.meta.url)
+
+/** Reject rather than silently repair a stale, external or noncanonical URL. */
+export function validateUrl(value) {
+  const url = new URL(value)
+  assert.equal(url.origin, siteOrigin, `Unexpected URL origin: ${value}`)
+  assert.equal(url.protocol, 'https:')
+  assert.ok(!url.username && !url.password && !value.includes('?') && !value.includes('#'), `Noncanonical URL: ${value}`)
+  assert.equal(url.href, value, `URL must already be normalized: ${value}`)
+  assert.equal(normalizePublicPath(url.pathname), url.pathname, `Noncanonical path: ${value}`)
+  return value
+}
+
+function inline(value) {
+  return String(value).replace(/[\\`*_[\]<>]/g, '\\$&').replace(/\n/g, ' ')
+}
+
+function link(label, url) {
+  return `[${inline(label)}](${validateUrl(url)})`
+}
+
+// Legal copy has structured inline links. Keep internal links canonical; retain
+// external references as text so these documents link only to Webify itself.
+function prose(value, locale) {
+  return String(value).split('\n').map(line => parseLegalText(line).map(segment => segment.type === 'internal'
+    ? link(segment.text, absoluteLocaleUrl(siteOrigin, locale, segment.href))
+    : inline(segment.text)).join('')).join('\n')
+}
+
+function requireText(value, context) {
+  assert.ok(typeof value === 'string' && value.trim(), `Missing content: ${context}`)
+  return value
+}
+
+export async function loadSources() {
+  const catalogs = { en }
+  for (const { code } of supportedLocales) {
+    if (code !== 'en') catalogs[code] = (await import(`../../app/i18n/${code}.ts`)).messages
+  }
+  // Use the existing JSONC parser dependency, not regex, to check the committed
+  // deployment origin. No .env, secrets, Nuxt server, or network is needed.
+  const config = ts.parseConfigFileTextToJson('wrangler.jsonc', await readFile(new URL('wrangler.jsonc', root), 'utf8'))
+  assert.ok(!config.error, 'Cannot parse wrangler.jsonc')
+  assert.equal(config.config.vars.NUXT_PUBLIC_SITE_URL, siteOrigin, 'Review the documentation origin after changing the deployment domain')
+  assert.equal(config.config.assets.directory, '.output/public', 'Review public asset delivery after changing the deployment directory')
+  return { catalogs, locales: supportedLocales, categories: toolCategories, registeredTools: tools }
+}
+
+export function createInventory({ catalogs, locales, categories, registeredTools }) {
+  assert.equal(new Set(locales.map(item => item.code)).size, locales.length, 'Duplicate locale')
+  assert.equal(new Set(categories.map(item => item.slug)).size, categories.length, 'Duplicate category')
+  assert.equal(new Set(registeredTools.map(item => item.id)).size, registeredTools.length, 'Duplicate tool ID')
+  assert.equal(new Set(registeredTools.map(item => item.url)).size, registeredTools.length, 'Duplicate tool route')
+  for (const tool of registeredTools) {
+    assert.ok(['ready', 'coming'].includes(tool.status), `Unknown availability: ${tool.id}`)
+    assert.ok(categories.some(category => category.slug === tool.category), `Unknown category: ${tool.id}`)
+  }
+  const bases = getIndexablePublicPaths(categories, registeredTools)
+  const inventory = locales.flatMap(({ code }) => bases.map((path) => {
+    const copy = catalogs[code]
+    assert.ok(copy, `Missing locale catalog: ${code}`)
+    const tool = registeredTools.find(item => item.url === path)
+    const category = categories.find(item => `/${item.slug}` === path)
+    let title, description, name, kind
+    if (tool) {
+      const localized = copy.tools[tool.id]
+      assert.ok(tool.status === 'ready' && tool.indexable, `Ineligible tool: ${path}`)
+      for (const field of ['input', 'output', 'how', 'limitations']) requireText(localized?.facts?.[field], `${code}/${tool.id}/facts/${field}`)
+      requireText(localized?.description, `${code}/${tool.id}/description`)
+      title = localized.seoTitle
+      description = localized.seoDescription
+      name = localized.name
+      kind = 'tool'
+    }
+    else if (category) {
+      name = copy.categories[category.slug]?.name
+      title = `${requireText(name, `${code}/${path}/name`)} | Webify.tools`
+      description = copy.categories[category.slug].description
+      kind = 'category'
+    }
+    else if (path === '/') {
+      title = copy.home.seoTitle
+      description = copy.home.seoDescription
+      name = copy.home.titleBefore + copy.home.titleAccent
+      kind = 'general'
+    }
+    else if (['/privacy', '/terms'].includes(path)) {
+      const key = path.slice(1)
+      name = copy.legal[`${key}Title`]
+      title = `${name} | Webify.tools`
+      description = copy.legal[`${key}Description`]
+      kind = 'general'
+    }
+    else {
+      const content = copy[path.slice(1)]
+      title = content?.seoTitle
+      description = content?.seoDescription
+      name = content?.title
+      kind = 'general'
+    }
+    for (const [field, value] of Object.entries({ title, description, name })) requireText(value, `${code}/${path}/${field}`)
+    return { locale: code, path, url: validateUrl(absoluteLocaleUrl(siteOrigin, code, path)), title, description, name, kind, tool, category }
+  }))
+  const urls = inventory.map(page => page.url)
+  assert.equal(new Set(urls).size, urls.length, 'Duplicate canonical inventory URL')
+  // Exercise the actual sitemap renderer as well as its path source. XML is
+  // parsed as XML, never scraped from Vue or fetched from a running website.
+  const sitemapPaths = getSitemapPaths(categories, registeredTools, locales.map(item => item.code))
+  assert.deepEqual([...urls].sort(), sitemapPaths.map(path => new URL(path, siteOrigin).href).sort(), 'Inventory differs from sitemap paths')
+  return inventory
+}
+
+/** Check real page files, eligibility, and the rendered sitemap without Nuxt. */
+export async function validateInventory(inventory, sources) {
+  const { JSDOM } = await import('jsdom')
+  const xml = renderLocalizedSitemapXml(siteOrigin, getSitemapPaths(sources.categories, sources.registeredTools, sources.locales.map(item => item.code)), sources.locales)
+  const dom = new JSDOM(xml, { contentType: 'application/xml' })
+  try {
+    const locations = [...dom.window.document.getElementsByTagName('loc')].map(node => node.textContent)
+    assert.deepEqual(locations.sort(), inventory.map(page => page.url).sort(), 'Inventory differs from rendered sitemap')
+  }
+  finally { dom.window.close() }
+  for (const path of new Set(inventory.map(page => page.path))) {
+    assert.ok(isIndexablePublicPath(path), `Not publicly indexable: ${path}`)
+    const relative = path === '/' ? 'index' : path.slice(1)
+    const candidates = [`app/pages/${relative}.vue`, `app/pages/${relative}/index.vue`]
+    const results = await Promise.allSettled(candidates.map(file => access(new URL(file, root))))
+    assert.ok(results.some(result => result.status === 'fulfilled'), `No page component for ${path}`)
+  }
+}
+
+function faqContent(copy, locale) {
+  return Object.values(copy).filter(value => value && typeof value === 'object' && value.title).flatMap(section => [
+    `###### ${inline(section.title)}`, '',
+    ...Object.values(section).filter(value => value && typeof value === 'object' && value.question && value.answer)
+      .flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']),
+  ])
+}
+
+function longToolContent(id, locale) {
+  const content = id === 'word-counter' ? wordCounterCopy(locale) : id === 'file-text-count' ? fileTextCountCopy(locale) : undefined
+  if (!content) return []
+  return [
+    `###### ${inline(content.howToTitle)}`, '', ...content.howToSteps.map((step, index) => `${index + 1}. ${inline(step)}`), '',
+    `###### ${inline(content.howItWorksTitle)}`, '', ...content.howItWorksParagraphs.flatMap(paragraph => [prose(paragraph, locale), '']),
+    `###### ${inline(content.faqTitle)}`, '', ...content.faqItems.flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']),
+  ]
+}
+
+function pageContent(page, copy) {
+  const { path, locale, tool } = page
+  if (tool) {
+    const facts = copy.tools[tool.id].facts
+    const lines = [
+      `- Status: Available`,
+      `- Category: ${inline(copy.categories[tool.category].name)}`,
+      `- Purpose: ${inline(copy.tools[tool.id].description)}`,
+      `- ${inline(copy.toolFacts.input)}: ${inline(facts.input)}`,
+      `- ${inline(copy.toolFacts.output)}: ${inline(facts.output)}`,
+      `- ${inline(copy.toolFacts.how)}: ${inline(facts.how)}`,
+      `- ${inline(copy.toolFacts.limitations)}: ${inline(facts.limitations)}`, '',
+    ]
+    if (tool.localOnly) lines.push(`**${inline(copy.toolFacts.privacy)}:** ${inline(copy.toolFacts.localProcessing)}`, '')
+    if (tool.id === 'document-viewer') {
+      const content = documentViewerCopy(locale)
+      lines.push(`###### ${inline(content.howToTitle)}`, '', ...content.howToSteps.map((step, index) => `${index + 1}. ${inline(step)}`), '',
+        `###### ${inline(content.securityTitle)}`, '', ...content.securityPoints.map(point => `- ${inline(point)}`), '')
+      // Do not propagate the old FAQ's absolute safety/offline promises. The
+      // concrete measures above and the shared FAQ describe the actual boundary.
+    }
+    return [...lines, ...longToolContent(tool.id, locale)]
+  }
+  if (path === '/') return [prose(copy.home.subtitle, locale), '', prose(copy.home.privacyBody, locale), '', prose(copy.home.noAccountBody, locale), '']
+  if (path === '/faq') return [prose(copy.faq.lead, locale), '', ...faqContent(copy.faq, locale)]
+  if (path === '/about') return ['lead', 'intro', 'idea', 'local', 'whyBody', 'independentGoal'].flatMap(key => [prose(copy.about[key], locale), ''])
+  if (['/privacy', '/terms'].includes(path)) {
+    const kind = path.slice(1)
+    const sections = copy.legal[kind]
+    return [`Policy date: ${legalPolicyDate}`, '', prose(copy.legal.languageNotice, locale), '',
+      ...Object.entries(sections).filter(([key]) => key.endsWith('Body')).flatMap(([key, body]) => [
+        `###### ${inline(sections[key.replace(/Body$/, 'Title')])}`, '', prose(body, locale), '',
+      ])]
+  }
+  return []
+}
+
+export function renderDocuments(sources, inventory = createInventory(sources)) {
+  const { catalogs, locales, categories, registeredTools } = sources
+  const english = catalogs[defaultLocale]
+  const available = registeredTools.filter(tool => tool.status === 'ready' && tool.indexable)
+  const canonical = path => absoluteLocaleUrl(siteOrigin, defaultLocale, path)
+  const generated = '> Generated locally with `pnpm generate:llms`. Do not edit this file by hand.'
+  const index = [
+    '# Webify.tools', '', generated, '', english.about.intro, '',
+    english.home.privacyBody, '', english.home.localProcessingBody, '', english.home.noAccountBody, '',
+  ]
+  for (const { slug } of categories.filter(category => category.slug !== 'popular-tools')) {
+    index.push(`## ${inline(english.categories[slug].name)}`, '',
+      `- ${link(english.categories[slug].name, canonical(`/${slug}`))}: ${inline(english.categories[slug].description)}`,
+      ...available.filter(tool => tool.category === slug).map(tool => `- ${link(english.tools[tool.id].name, canonical(tool.url))}: ${inline(english.tools[tool.id].description)}`), '')
+  }
+  index.push('## General Information', '',
+    ...['/popular-tools', '/about', '/faq', '/privacy', '/terms'].map(path => {
+      const page = inventory.find(item => item.locale === defaultLocale && item.path === path)
+      return `- ${link(page.name, page.url)}`
+    }),
+    `- ${link('Comprehensive documentation', `${siteOrigin}/llms-full.txt`)}`,
+    `- ${link('Complete URL inventory (sitemap)', `${siteOrigin}/sitemap.xml`)}`, '', '## Languages', '',
+    ...locales.map(locale => `- ${link(locale.name, absoluteLocaleUrl(siteOrigin, locale.code, '/'))}`), '')
+
+  const full = [
+    '# Webify.tools — Full Documentation', '', generated, '',
+    '## Site overview', '', english.about.intro, '', english.home.noAccountBody, '',
+    ...['uploads', 'storage', 'metadata'].flatMap(key => [english.faq.filesPrivacy[key].answer, '']),
+    ...['browsers', 'largeFiles', 'mobile', 'offline'].flatMap(key => [english.faq.compatibility[key].answer, '']),
+    'Technical behavior is shared across locales. Each inventory entry below uses the page’s authored title, SEO description, formats, usage and limitations. Navigation, footer and transient interface labels are omitted.', '',
+    '## Available tools', '',
+    ...categories.filter(category => category.slug !== 'popular-tools').flatMap(({ slug }) => [
+      `### ${inline(english.categories[slug].name)}`, '',
+      ...available.filter(tool => tool.category === slug).map(tool => `- ${link(english.tools[tool.id].name, canonical(tool.url))}: ${inline(english.tools[tool.id].description)}`), '',
+    ]),
+    '## Coming Soon', '',
+    'These planned tools cannot process files yet. No operational URLs are published here.', '',
+    ...registeredTools.filter(tool => tool.status === 'coming').map(tool => `- **${inline(english.tools[tool.id].name)}** — Coming Soon. ${inline(english.tools[tool.id].description)}`), '',
+    '### Other homepage ideas', '',
+    'The homepage also lists these ideas without an available tool registration or working URL:', '',
+    ...Object.values(english.home.upcoming).map(name => `- ${inline(name)}`), '',
+    '## Public page inventory', '',
+    `${inventory.length} unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.`, '',
+  ]
+  for (const locale of locales) {
+    const pages = inventory.filter(page => page.locale === locale.code)
+    full.push(`### ${inline(locale.name)} (${locale.code}) — ${pages.length} pages`, '')
+    for (const group of ['general', 'category', ...categories.map(category => category.slug)]) {
+      const entries = pages.filter(page => group === 'general' || group === 'category' ? page.kind === group : page.tool?.category === group)
+      if (!entries.length) continue
+      full.push(`#### ${group === 'general' ? 'General Information' : group === 'category' ? 'Category Pages' : inline(catalogs[locale.code].categories[group].name)}`, '')
+      for (const page of entries) {
+        full.push(`##### ${inline(page.name)}`, '',
+          `- Canonical URL: ${link(page.url, page.url)}`,
+          `- Title: ${inline(page.title)}`,
+          `- Description: ${inline(page.description)}`, '', ...pageContent(page, catalogs[locale.code]))
+      }
+    }
+  }
+  full.push('## Inventory exclusions', '',
+    'No eligible sitemap pages are omitted. The following known paths are outside the sitemap and are not canonical inventory entries:', '',
+    ...knownPublicPaths.filter(path => !isIndexablePublicPath(path)).map(path => `- \`${path}\`: ${registeredTools.some(tool => tool.url === path && tool.status === 'coming') ? 'Coming Soon; noindex.' : path === '/refund-policy' ? 'Unpublished policy; noindex.' : 'Legacy redirect to its registered canonical tool.'}`), '',
+    'Legacy /pdf-tools routes and unprefixed non-home routes redirect to canonical localized routes. The old /en/ homepage redirects to /. APIs, assets, account/billing endpoints, invalid locales and unknown paths are not public indexable pages.', '',
+    `- ${link('Sitemap', `${siteOrigin}/sitemap.xml`)}`,
+    `- ${link('Concise index', `${siteOrigin}/llms.txt`)}`, '')
+  return { 'llms.txt': index.join('\n'), 'llms-full.txt': full.join('\n') }
+}
+
+export function validateDocuments(documents, inventory) {
+  const eligibleUrls = new Set(inventory.map(page => page.url))
+  const assetUrls = new Set(outputNames.map(name => `${siteOrigin}/${name}`).concat(`${siteOrigin}/sitemap.xml`))
+  for (const name of outputNames) {
+    const source = documents[name]
+    assert.ok(source.startsWith('# Webify.tools') && source.endsWith('\n'), `${name}: missing Markdown heading or final newline`)
+    assert.equal(new TextDecoder('utf-8', { fatal: true }).decode(Buffer.from(source)), source, `${name}: invalid UTF-8`)
+    assert.ok(![...source].some(character => character.charCodeAt(0) < 32 && character !== '\n' && character !== '\t'), `${name}: control character`)
+    const placeholder = source.match(/\uFFFD|\b(?:TODO|TBD|PLACEHOLDER|undefined)\b|lorem ipsum|\{(?:name|count|date|page|total)\}/)
+    assert.ok(!placeholder, `${name}: unresolved content: ${placeholder?.[0]}`)
+    for (const [url] of source.matchAll(/\b[a-z][a-z\d+.-]*:\/\/[^\s<>"()]+/gi)) validateUrl(url)
+    const tokens = markdown.parse(source, {})
+    const links = []
+    const visit = (items) => {
+      for (const token of items) {
+        if (token.type === 'link_open') links.push(token.attrGet('href'))
+        assert.notEqual(token.type, 'image', `${name}: unexpected image resource`)
+        if (token.children) visit(token.children)
+      }
+    }
+    visit(tokens)
+    assert.ok(links.length, `${name}: no Markdown links`)
+    for (const href of links) {
+      validateUrl(href)
+      assert.ok(eligibleUrls.has(href) || assetUrls.has(href), `${name}: nonpublic or stale link: ${href}`)
+    }
+  }
+  const records = [...documents['llms-full.txt'].matchAll(/^- Canonical URL: \[([^\]]+)\]\(([^)]+)\)$/gm)]
+  assert.ok(records.every(([, label, target]) => label === target), 'Mismatched inventory URL label')
+  assert.deepEqual(records.map(([, , target]) => target).sort(), [...eligibleUrls].sort(), 'Rendered inventory must contain every URL exactly once')
+}

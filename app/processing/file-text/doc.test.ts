@@ -185,3 +185,11 @@ test('a password-protected document is reported as unsupported', async () => {
     message: DOC_PASSWORD_MESSAGE,
   })
 })
+
+test('decodes a large UTF-16 piece without overflowing the argument stack', () => {
+  const text = '中文😀'.repeat(50_000)
+  const bytes = new Uint8Array(Buffer.from(text, 'utf16le'))
+  const result = readPieces(bytes, [{ start: 0, end: text.length, offset: 0, bytesPerChar: 2 }])
+  assert.equal(result.text, text)
+  assert.equal(result.pieces[0]?.textEnd, text.length)
+})

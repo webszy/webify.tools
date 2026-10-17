@@ -501,6 +501,12 @@ export const messages = {
       seoDescription: '在浏览器中把 PDF 拆分成单页文件，或按 1-3、4-7 这类自定义范围拆分，无需上传文件。',
     },
     'document-viewer': {
+      facts: {
+        input: '单个 PDF、DOC、DOCX、TXT 或 Markdown 文件，最大 50 MB。',
+        output: '浏览器内的文档预览，不修改原文件。',
+        how: '选择文件，阅读预览或滚动浏览 PDF 页面，完成后关闭或打开其他文件。',
+        limitations: '不支持密码文件及内容与扩展名不符的文件。旧版 DOC 仅显示正文，TXT 最多预览 200,000 个字符。版式可能与原文不同，不执行脚本、宏或加载远程图片。',
+      },
       name: '文档查看器',
       description: '在浏览器中打开并阅读 PDF、DOC、DOCX、TXT 和 Markdown 文件，无需上传任何内容。',
       keywords: '文档查看器 文件查看器 在线打开文档 pdf 查看器 word 查看器 docx 查看器 txt 查看 markdown 预览 不上传',
@@ -510,6 +516,12 @@ export const messages = {
       seoDescription: '直接在浏览器中打开并预览 PDF、DOC、DOCX、TXT 和 Markdown 文件。文件全程在你的设备上读取、不会上传，脚本、宏和远程图片都会被拦截。',
     },
     'word-counter': {
+      facts: {
+        input: '在文本框中输入或粘贴的文字。',
+        output: '字数、字符数、句子、段落、行数及预计阅读时间。',
+        how: '输入或粘贴文本后查看自动更新的统计；“复制”取得原文，“清空”重置文本框。',
+        limitations: '总字数为汉字、拉丁字母词和数字项之和，不是通用多语言分词。阅读时间按英文每分钟 200 词、中文每分钟 300 字估算；较长文本会延迟片刻更新。',
+      },
       name: '免费在线字数统计器',
       description: '免费在线统计中文汉字、英文单词、字符数、句子、段落和阅读时间。支持中英文混合文本，所有内容均在浏览器本地处理。',
       keywords: '字数统计 在线字数统计 字数统计器 字符统计 汉字统计 英文单词统计 阅读时间 段落统计 中英文字数',
@@ -519,6 +531,12 @@ export const messages = {
       seoDescription: '免费在线统计中文汉字、英文单词、字符数、句子、段落和阅读时间。支持中英文混合文本，所有内容均在浏览器本地处理。',
     },
     'file-text-count': {
+      facts: {
+        input: '单个 PDF、DOC、DOCX、TXT 或 Markdown 文件，最大 50 MB。',
+        output: '使用共享统计引擎计算文字数据，PDF 额外显示页数。',
+        how: '选择或拖入文件，等待提取文字后查看统计；可重新选择文件或重置。',
+        limitations: '不包含 OCR，扫描件或纯图片 PDF 没有可统计的文字层。密码文件不支持，DOC 仅提取正文。总字数按汉字、拉丁字母词和数字计算，不是所有语言的分词结果。',
+      },
       name: '文件字数统计',
       description: '直接在浏览器中统计 PDF、DOC、DOCX、TXT 和 Markdown 文件的字数与字符数。免费、私密，文件无需上传。',
       keywords: '文件字数统计 文档字数统计 PDF 字数统计 Word 字数统计 docx 字数统计 txt 字数统计 markdown 字数统计 统计文件字数',

@@ -3,8 +3,8 @@
  * Plain-text surface.
  *
  * A text file is rendered with a text interpolation and nothing else. No element is
- * created to interpret the content, so `<script>alert(1)</script>` inside a `.txt`
- * file is displayed as those exact characters. This is the one renderer where the
+ * created to interpret the content, so script markup inside a `.txt`
+ * file is displayed as literal text. This is the one renderer where the
  * absence of a sanitizer is the guarantee rather than a gap.
  */
 

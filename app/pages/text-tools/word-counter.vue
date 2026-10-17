@@ -239,6 +239,8 @@ onBeforeUnmount(() => {
       </dl>
     </section>
 
+    <ToolsFacts id="word-counter" />
+
     <section class="wc-section wc-related">
       <h2>{{ content.relatedTitle }}</h2>
       <div class="wc-related-grid">
@@ -305,6 +307,14 @@ onBeforeUnmount(() => {
 .wc-faq dd { margin: 6px 0 0; color: var(--color-secondary); font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
 .wc-related { margin-bottom: 8px; }
 .wc-related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.wc-related-grid :deep(.tool-card h3),
+.wc-related-grid :deep(.tool-card p) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.wc-related-grid :deep(.tool-card h3) { -webkit-line-clamp: 2; }
+.wc-related-grid :deep(.tool-card p) { -webkit-line-clamp: 3; }
 
 @media (min-width: 880px) {
   .wc-workspace { grid-template-columns: minmax(0, 1fr) 340px; }

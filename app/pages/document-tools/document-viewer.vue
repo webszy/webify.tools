@@ -285,6 +285,8 @@ onBeforeUnmount(reset)
       </dl>
     </section>
 
+    <ToolsFacts id="document-viewer" />
+
     <section class="dv-section dv-related">
       <h2>{{ content.relatedTitle }}</h2>
       <div class="dv-related-grid">
@@ -349,6 +351,14 @@ onBeforeUnmount(reset)
 .dv-faq dd { margin: 6px 0 0; color: var(--color-secondary); font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
 .dv-related { margin-bottom: 8px; }
 .dv-related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.dv-related-grid :deep(.tool-card h3),
+.dv-related-grid :deep(.tool-card p) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.dv-related-grid :deep(.tool-card h3) { -webkit-line-clamp: 2; }
+.dv-related-grid :deep(.tool-card p) { -webkit-line-clamp: 3; }
 
 @media (min-width: 880px) {
   .dv-related-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }

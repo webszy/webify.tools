@@ -48,8 +48,12 @@ function isTableRow(line: string): boolean {
 
 function decodeEntities(text: string): string {
   return text.replace(/&(?:#(\d+)|#x([\da-f]+)|([a-z]+));/gi, (match, decimal: string, hex: string, named: string) => {
-    if (decimal) return String.fromCodePoint(Number(decimal))
-    if (hex) return String.fromCodePoint(Number.parseInt(hex, 16))
+    if (decimal || hex) {
+      const point = decimal ? Number(decimal) : Number.parseInt(hex, 16)
+      return Number.isInteger(point) && point > 0 && point <= 0x10ffff && !(point >= 0xd800 && point <= 0xdfff)
+        ? String.fromCodePoint(point)
+        : '\uFFFD'
+    }
     return ENTITIES[named.toLowerCase()] ?? match
   })
 }

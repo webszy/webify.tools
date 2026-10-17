@@ -16,8 +16,9 @@ const REQUIRED_TEXT_KEYS = [
   'faqTitle', 'relatedTitle',
 ] as const
 
-test('every authored locale has complete copy for the page', () => {
-  for (const [locale, content] of Object.entries(fileTextCountContent)) {
+test('every supported locale has complete copy for the page', () => {
+  for (const { code: locale } of supportedLocales) {
+    const content = fileTextCountContent[locale]
     assert.ok(content, locale)
     for (const key of REQUIRED_TEXT_KEYS) {
       assert.ok(content[key].trim().length > 0, `${locale} ${key}`)
@@ -60,12 +61,16 @@ test('the english source and the simplified chinese copy stay distinct', () => {
   assert.notEqual(chinese.privacyNote, english.privacyNote)
 })
 
-test('locales without authored copy fall back to english', () => {
+test('supported locales use authored copy and unknown locales fall back to english', () => {
   for (const { code } of supportedLocales) {
     const content = fileTextCountCopy(code)
     assert.ok(content, code)
-    if (code === 'zh-cn') assert.equal(content.totalLabel, '总字数')
-    else if (code !== 'en') assert.equal(content, fileTextCountContent.en, code)
+    assert.equal(content, fileTextCountContent[code], code)
+    if (code !== 'en') {
+      for (const key of ['drop', 'reading', 'howToTitle', 'howItWorksTitle', 'faqTitle', 'relatedTitle'] as const) {
+        assert.notEqual(content[key], fileTextCountContent.en[key], `${code} ${key}`)
+      }
+    }
   }
   assert.equal(fileTextCountCopy('fr'), fileTextCountContent.en)
   assert.equal(fileTextCountCopy(''), fileTextCountContent.en)

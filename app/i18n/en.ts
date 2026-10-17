@@ -506,6 +506,12 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       seoDescription: 'Split a PDF into separate files by every page or by custom ranges such as 1-3, 4-7. Runs in your browser with no upload.',
     },
     'document-viewer': {
+      facts: {
+        input: 'One PDF, DOC, DOCX, TXT or Markdown file, up to 50 MB.',
+        output: 'An in-browser document preview; the source file is not edited.',
+        how: 'Choose a file, read the preview or scroll through PDF pages, then close it or open another file.',
+        limitations: 'Password-protected files and mismatched formats are unsupported. Legacy DOC shows body text only. TXT previews are limited to 200,000 characters. Layout may differ from the original; scripts, macros and remote images are not loaded.',
+      },
       name: 'Document Viewer',
       description: 'Open PDF, DOC, DOCX, TXT and Markdown files in your browser and read them without uploading anything.',
       keywords: 'document viewer file viewer open document online pdf viewer word viewer docx viewer txt viewer markdown viewer no upload',
@@ -515,6 +521,12 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       seoDescription: 'Open and preview PDF, DOC, DOCX, TXT and Markdown files directly in your browser. Files are read on your device and never uploaded, and scripts, macros and remote images are blocked.',
     },
     'word-counter': {
+      facts: {
+        input: 'Text typed or pasted into the editor.',
+        output: 'Word and character counts, sentences, paragraphs, lines and estimated reading time.',
+        how: 'Type or paste text and read the automatically updated statistics. Copy returns the original text; Clear resets the editor.',
+        limitations: 'Total Words adds Han characters, Latin-script words and numeric tokens. It is not word segmentation for every language. Reading time uses 200 English words or 300 Chinese characters per minute; large inputs update with a short delay.',
+      },
       name: 'Free Online Word Counter',
       description: 'Count words, characters, sentences, paragraphs, and reading time instantly. Free, private, and processed entirely in your browser.',
       keywords: 'word counter character counter count words count characters word count online chinese character count reading time sentence count paragraph count',
@@ -524,6 +536,12 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       seoDescription: 'Count words, characters, sentences, paragraphs, and reading time instantly. Free, private, and processed entirely in your browser.',
     },
     'file-text-count': {
+      facts: {
+        input: 'One PDF, DOC, DOCX, TXT or Markdown file, up to 50 MB.',
+        output: 'Text statistics using the shared counter; PDFs also report their page count.',
+        how: 'Choose or drop a file, wait for text extraction and read the statistics. Choose another file or reset to start over.',
+        limitations: 'No OCR: scanned or image-only PDFs have no countable text. Password-protected files are unsupported. DOC extracts body text only. The word total counts Han characters, Latin-script words and numbers, not words in every language.',
+      },
       name: 'File Word Counter',
       description: 'Count words and characters in PDF, DOC, DOCX, TXT, and Markdown files directly in your browser. Free, private, and no upload required.',
       keywords: 'file word counter count words in a file document word counter pdf word counter doc word counter docx word counter txt word counter markdown word counter',

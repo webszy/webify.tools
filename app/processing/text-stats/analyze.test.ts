@@ -163,3 +163,14 @@ test('accepts an injected segmenter and works without Intl.Segmenter', () => {
   const fallback = analyzeText(FAMILY_EMOJI, { segmenter: null })
   assert.equal(fallback.characters, 7)
 })
+
+test('combining marks stay inside Latin words in either normalization form', () => {
+  for (const text of ['naïve', 'café-au-lait', 'ắ', 'a\u0308\u0301bc']) {
+    const composed = analyzeText(text.normalize('NFC'))
+    const decomposed = analyzeText(text.normalize('NFD'))
+    assert.equal(composed.englishWords, 1)
+    assert.equal(decomposed.englishWords, 1)
+    assert.equal(decomposed.totalWords, composed.totalWords)
+    assert.equal(decomposed.readingSeconds, composed.readingSeconds)
+  }
+})

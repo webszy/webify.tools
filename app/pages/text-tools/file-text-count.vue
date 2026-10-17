@@ -264,6 +264,8 @@ onBeforeUnmount(reset)
       </dl>
     </section>
 
+    <ToolsFacts id="file-text-count" />
+
     <section class="ftc-section ftc-related">
       <h2>{{ content.relatedTitle }}</h2>
       <div class="ftc-related-grid">
@@ -331,6 +333,14 @@ onBeforeUnmount(reset)
 .ftc-faq dd { margin: 6px 0 0; color: var(--color-secondary); font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
 .ftc-related { margin-bottom: 8px; }
 .ftc-related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ftc-related-grid :deep(.tool-card h3),
+.ftc-related-grid :deep(.tool-card p) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ftc-related-grid :deep(.tool-card h3) { -webkit-line-clamp: 2; }
+.ftc-related-grid :deep(.tool-card p) { -webkit-line-clamp: 3; }
 
 @media (min-width: 880px) {
   .ftc-related-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }

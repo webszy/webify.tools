@@ -13,7 +13,7 @@ const HAN_CHARACTER = /\p{Script=Han}/gu
  * Latin words keep internal apostrophes (`don't`, `don’t`) and internal hyphens
  * (`state-of-the-art`). Dashes such as `–` and `—` are separators, not joiners.
  */
-const LATIN_WORD = /[\p{Script=Latin}]+(?:['\u2019\u02BC\u2010\u2011-][\p{Script=Latin}]+)*/gu
+const LATIN_WORD = /\p{Script=Latin}[\p{Script=Latin}\p{M}]*(?:['\u2019\u02BC\u2010\u2011-]\p{Script=Latin}[\p{Script=Latin}\p{M}]*)*/gu
 /** `2026`, `3.50`, `1,234`. Each run of digits is a single numeric token. */
 const NUMERIC_TOKEN = /\d+(?:[.,]\d+)*/g
 /** A grapheme cluster that is entirely Unicode whitespace. */

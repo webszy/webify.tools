@@ -499,6 +499,12 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       seoDescription: 'Divide un PDF en varios archivos por páginas o por rangos como 1-3 y 4-7. Se ejecuta en tu navegador, sin subir el archivo.',
     },
     'document-viewer': {
+      facts: {
+        input: 'Un archivo PDF, DOC, DOCX, TXT o Markdown de hasta 50 MB.',
+        output: 'Vista previa en el navegador, sin editar el archivo original.',
+        how: 'Elige un archivo, lee la vista previa o recorre las páginas del PDF y ciérralo o abre otro al terminar.',
+        limitations: 'No admite archivos con contraseña ni formatos que no coincidan con la extensión. DOC solo muestra el cuerpo y TXT los primeros 200.000 caracteres. El diseño puede variar; no se ejecutan scripts, macros ni se cargan imágenes remotas.',
+      },
       name: 'Visor de documentos',
       description: 'Abre y lee archivos PDF, DOC, DOCX, TXT y Markdown en tu navegador, sin subir nada.',
       keywords: 'visor de documentos visor de archivos abrir documento online visor pdf visor word visor docx visor txt vista previa markdown sin subir',
@@ -508,6 +514,12 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       seoDescription: 'Abre y previsualiza archivos PDF, DOC, DOCX, TXT y Markdown directamente en tu navegador. Los archivos se leen en tu dispositivo y nunca se suben, y se bloquean los scripts, las macros y las imágenes remotas.',
     },
     'word-counter': {
+      facts: {
+        input: 'Texto escrito o pegado en el editor.',
+        output: 'Recuentos de palabras, caracteres, oraciones, párrafos, líneas y tiempo estimado de lectura.',
+        how: 'Escribe o pega texto para actualizar las estadísticas. Copiar obtiene el texto original y Borrar vacía el editor.',
+        limitations: 'El total suma caracteres Han, palabras con letras latinas y números; no segmenta palabras de todos los idiomas. El tiempo se estima a 200 palabras inglesas o 300 caracteres chinos por minuto. Los textos largos se actualizan con un breve retraso.',
+      },
       name: 'Contador de palabras en línea gratis',
       description: 'Cuenta palabras, caracteres, oraciones, párrafos y tiempo de lectura al instante. Gratis, privado y procesado por completo en tu navegador.',
       keywords: 'contador de palabras contador de caracteres contar palabras contar caracteres tiempo de lectura oraciones párrafos texto',
@@ -517,6 +529,12 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       seoDescription: 'Cuenta palabras, caracteres, frases, párrafos y tiempo de lectura al instante. Gratis, privado y procesado por completo en tu navegador.',
     },
     'file-text-count': {
+      facts: {
+        input: 'Un archivo PDF, DOC, DOCX, TXT o Markdown, con un máximo de 50 MB.',
+        output: 'Estadísticas del texto con el motor compartido y número de páginas en los PDF.',
+        how: 'Elige o arrastra el archivo, espera a la extracción y consulta las estadísticas. Puedes elegir otro archivo o restablecer.',
+        limitations: 'No incluye OCR: un PDF escaneado o solo de imágenes no tiene texto que contar. No admite contraseñas y DOC solo extrae el cuerpo. El total suma caracteres Han, palabras latinas y números, no palabras de todos los idiomas.',
+      },
       name: 'Contador de palabras de archivos',
       description: 'Cuenta palabras y caracteres en archivos PDF, DOC, DOCX, TXT y Markdown directamente en tu navegador. Gratis, privado y sin subir archivos.',
       keywords: 'contador de palabras de archivos contar palabras en un archivo contador de palabras pdf word doc docx txt markdown documento',

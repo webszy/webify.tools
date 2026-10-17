@@ -19,7 +19,6 @@ import {
  */
 
 const ZIP = [0x50, 0x4b, 0x03, 0x04]
-const OLE = [0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]
 
 /** Concatenate byte groups and ASCII strings into one buffer. */
 function bytes(...parts: Array<number[] | string>): Uint8Array {

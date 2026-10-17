@@ -146,3 +146,10 @@ test('the fixture counts the same as its plain text equivalent', () => {
     assert.equal(markdownToPlainText(source), plain)
   })
 })
+
+test('invalid numeric entities do not abort extraction', () => {
+  for (const entity of ['&#99999999;', '&#x110000;', '&#0;', '&#xD800;', '&#999999999999999999999999999;']) {
+    assert.equal(markdownToPlainText(`Hello ${entity} world`), 'Hello \uFFFD world')
+  }
+  assert.equal(markdownToPlainText('&#65; &#x1F600;'), 'A 😀')
+})

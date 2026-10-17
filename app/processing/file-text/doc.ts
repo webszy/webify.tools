@@ -59,9 +59,7 @@ function readUInt32LE(bytes: Uint8Array, offset: number): number {
 }
 
 function decodeUtf16Le(bytes: Uint8Array): string {
-  const units: number[] = []
-  for (let index = 0; index + 1 < bytes.length; index += 2) units.push(readUInt16LE(bytes, index))
-  return String.fromCharCode(...units)
+  return new TextDecoder('utf-16le', { ignoreBOM: true }).decode(bytes)
 }
 
 function decodeCp1252(bytes: Uint8Array): string {

@@ -233,8 +233,8 @@ test('an oversized file is rejected before it is read', async () => {
 })
 
 test('a file that cannot be read reports a read failure', async () => {
-  // Text formats go through `File.text()`, binary formats through `arrayBuffer()`.
-  const unreadableText = stub(file('broken.txt', 'text'), 'text', () => Promise.reject(new Error('boom')))
+  // Both paths read bytes; text decoding must respect the file's BOM.
+  const unreadableText = stub(file('broken.txt', 'text'), 'arrayBuffer', () => Promise.reject(new Error('boom')))
   await assert.rejects(analyzeFileText(unreadableText), { code: 'invalid-input', message: FILE_READ_FAILED_MESSAGE })
 
   const unreadableBinary = stub(file('broken.pdf', new Uint8Array([1, 2, 3])), 'arrayBuffer', () => Promise.reject(new Error('boom')))
@@ -279,4 +279,19 @@ test('the extraction phases are reported in order', async () => {
 
 test('the size guard matches the picker limit', async () => {
   assert.equal(FILE_TEXT_MAX_BYTES, 50 * 1024 * 1024)
+})
+
+test('UTF-16 BOM text and Markdown match UTF-8 statistics', async () => {
+  for (const extension of ['txt', 'md']) {
+    const text = 'Hello world 你好'
+    for (const bigEndian of [false, true]) {
+      const bytes = new Uint8Array(2 + text.length * 2)
+      bytes.set(bigEndian ? [0xfe, 0xff] : [0xff, 0xfe])
+      const view = new DataView(bytes.buffer)
+      for (let index = 0; index < text.length; index++) view.setUint16(2 + index * 2, text.charCodeAt(index), !bigEndian)
+      const result = await analyzeFileText(file(`sample.${extension}`, bytes))
+      assert.equal(result.text, text)
+      assert.deepEqual(result.stats, analyzeText(text))
+    }
+  }
 })
