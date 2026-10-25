@@ -1,0 +1,19 @@
+$ node --experimental-transform-types --import ./scripts/alias-register.mjs --test scripts/llms.test.mjs
+(node:68379) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ all sitemap pages exist and each locale uses its authored SEO and tool facts (1957.3525ms)
+✔ canonical URLs reject wrong hosts, credentials, queries, fragments and legacy homepage aliases (12.480958ms)
+✔ Coming Soon, noindex, redirects, private endpoints and unknown routes stay outside inventory (1.708416ms)
+✔ missing facts, duplicate routes and unknown status fail instead of publishing incomplete documentation (2.685792ms)
+✔ new eligible tools and status changes flow from the registry without a URL count constant (2.539875ms)
+✔ specific implementation and privacy boundaries survive generation (0.217792ms)
+✔ UTF-8 Markdown output is deterministic, complete and synchronized with checked-in assets (161.852458ms)
+✔ the complete CLI works with network, DNS and socket APIs disabled and no Nuxt server (2640.167583ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6282.397875

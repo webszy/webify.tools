@@ -21,6 +21,7 @@ function harness() {
     getAnnotations: async () => [],
     cleanup() {},
     render() {
+      // eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- The deferred PDF render task resolves without a value.
       const deferred = Promise.withResolvers<void>()
       const task = { ...deferred, cancellations: 0, cancel() { this.cancellations++ } }
       tasks.push(task)

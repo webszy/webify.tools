@@ -1,0 +1,15 @@
+$ node --test scripts/analytics.test.mjs
+(node:68678) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ initial hydration queues one page view with the rendered title and sanitized addresses (1.61125ms)
+✔ SPA navigation updates titles and referrers; query/hash changes do not duplicate views (1.66575ms)
+✔ blank or invalid measurement IDs do not load Google or register tracking (1.393834ms)
+✔ tracking preserves an existing dataLayer and rejects non-web or malformed referrers (0.988083ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 77.269583

@@ -1,0 +1,118 @@
+[
+  {
+    "path": "app/data/tools.ts",
+    "baseline": "workspace snapshot at review start"
+  },
+  {
+    "path": "app/i18n/en.ts",
+    "baseline": "workspace snapshot at review start"
+  },
+  {
+    "path": "app/i18n/es.ts",
+    "baseline": "workspace snapshot at review start"
+  },
+  {
+    "path": "app/i18n/ja.ts",
+    "baseline": "workspace snapshot at review start"
+  },
+  {
+    "path": "app/i18n/zh-cn.ts",
+    "baseline": "workspace snapshot at review start"
+  },
+  {
+    "path": "app/i18n/zh-tw.ts",
+    "baseline": "workspace snapshot at review start"
+  },
+  {
+    "path": "app/pages/video-tools/video-contact-sheet.vue",
+    "baseline": "workspace snapshot at review start"
+  },
+  {
+    "path": "app/pages/video-tools/video-mute.vue",
+    "baseline": "workspace snapshot at review start"
+  },
+  {
+    "path": "app/pages/video-tools/video-thumbnail.vue",
+    "baseline": "workspace snapshot at review start"
+  },
+  {
+    "path": "app/processing/video-contact-sheet/encode.ts",
+    "baseline": "workspace snapshot at review start"
+  },
+  {
+    "path": "app/processing/video-mute/inspect.test.ts",
+    "baseline": "workspace snapshot at review start"
+  },
+  {
+    "path": "app/processing/video-mute/inspect.ts",
+    "baseline": "workspace snapshot at review start"
+  },
+  {
+    "path": "app/processing/video-mute/logic.test.ts",
+    "baseline": "workspace snapshot at review start"
+  },
+  {
+    "path": "app/processing/video-mute/processor.ts",
+    "baseline": "workspace snapshot at review start"
+  },
+  {
+    "path": "app/processing/video-thumbnail/capture.ts",
+    "baseline": "workspace snapshot at review start"
+  },
+  {
+    "path": "app/processing/video-thumbnail/encode.ts",
+    "baseline": "workspace snapshot at review start"
+  },
+  {
+    "path": "app/processing/video-thumbnail/text.test.ts",
+    "baseline": "workspace snapshot at review start"
+  },
+  {
+    "path": "app/processing/video-thumbnail/text.ts",
+    "baseline": "workspace snapshot at review start"
+  },
+  {
+    "path": "public/llms-full.txt",
+    "baseline": "workspace snapshot at review start"
+  },
+  {
+    "path": "public/llms.txt",
+    "baseline": "workspace snapshot at review start"
+  },
+  {
+    "path": "scripts/contact-sheet.e2e.mjs",
+    "baseline": "workspace snapshot at review start"
+  },
+  {
+    "path": ".scratch/doc-build.mjs",
+    "baseline": "HEAD (clean at review start)"
+  },
+  {
+    "path": "app/processing/document-viewer/pdf.test.ts",
+    "baseline": "HEAD (clean at review start)"
+  },
+  {
+    "path": "app/processing/document-viewer/sanitize.ts",
+    "baseline": "HEAD (clean at review start)"
+  },
+  {
+    "path": "app/processing/document-viewer/text.ts",
+    "baseline": "HEAD (clean at review start)"
+  },
+  {
+    "path": "app/processing/file-text/doc.test.ts",
+    "baseline": "HEAD (clean at review start)"
+  },
+  {
+    "path": "app/processing/file-text/doc.ts",
+    "baseline": "HEAD (clean at review start)"
+  },
+  {
+    "path": "scripts/llms.test.mjs",
+    "baseline": "HEAD (clean at review start)"
+  },
+  {
+    "path": "scripts/video-tools-review.e2e.mjs",
+    "baseline": "new review regression suite"
+  }
+]

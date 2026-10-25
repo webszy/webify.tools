@@ -1,12 +1,12 @@
 import { ProcessingError } from '../errors'
+import { lastFrameTime } from '../video-frames/sampling'
 import type { FrameSelection } from './types'
 
 export const MAX_FRAMES = 100
 export const MIN_INTERVAL = 0.1
 
-export function lastFrameTime(duration: number): number {
-  return Math.max(0, duration - Math.min(0.001, duration / 1000))
-}
+// Shared with the contact sheet sampler; re-exported so existing imports hold.
+export { lastFrameTime }
 
 export function generateFrameTimestamps(duration: number, selection: FrameSelection): number[] {
   if (!Number.isFinite(duration) || duration <= 0) {

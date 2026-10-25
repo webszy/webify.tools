@@ -56,6 +56,7 @@ export function decodeTextBytes(bytes: Uint8Array): string {
 }
 
 /** Control characters other than tab and newline carry no meaning in a preview. */
+// eslint-disable-next-line no-control-regex -- Word/document controls are intentionally matched as data.
 const DISPLAY_CONTROLS = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g
 
 export interface TextPreview {

@@ -8,6 +8,8 @@ const exact: Record<string, string> = {
   'Unable to read image metadata.': 'errors.unableReadMetadata',
   'Unable to export this image.': 'errors.unableExportImage',
   'Unable to process this image.': 'errors.unableProcessImage',
+  'Unable to crop this image.': 'errors.unableCropImage',
+  'The crop area is invalid.': 'errors.invalidCrop',
   'Unable to download this image. Try again.': 'errors.unableDownloadImage',
   'Unable to compress this image.': 'errors.unableCompressImage',
   'Unable to compress this PNG.': 'errors.unableCompressPng',

@@ -76,6 +76,7 @@ const SAFE_IMAGE_DATA_URI = /^data:image\/(?:png|jpe?g|gif|webp|avif|bmp);base64
 const SAFE_BLOB_URI = /^blob:/i
 
 /** Tab, newline and other C0 controls are stripped before a URL is judged. */
+// eslint-disable-next-line no-control-regex -- Word/document controls are intentionally matched as data.
 const URL_NOISE = /[\u0000-\u0020\u007f]+/g
 
 /** Result of sanitizing document markup. */

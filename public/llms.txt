@@ -16,8 +16,11 @@ Use available tools without signing in or creating an account.
 - [Compress Image](https://webify.tools/en/image-tools/compress-image): Compress JPEG, WebP, and PNG images directly in your browser.
 - [Resize Image](https://webify.tools/en/image-tools/resize-image): Resize image dimensions directly in your browser.
 - [Image Converter](https://webify.tools/en/image-tools/convert-image): Convert images between common formats directly in your browser.
+- [Crop Image](https://webify.tools/en/image-tools/crop-image): Crop images to a free area or a fixed aspect ratio in your browser.
 - [HEIC to JPG](https://webify.tools/en/image-tools/heic-to-jpg): Convert HEIC images to JPG directly in your browser.
 - [PNG Optimizer](https://webify.tools/en/image-tools/png-optimizer): Optimize PNG images without losing image quality.
+- [App Icon Alpha Remover](https://webify.tools/en/image-tools/app-icon-alpha-remover): Remove alpha channels from PNG app icons. Create opaque RGB PNG files directly in your browser.
+- [SVG Optimizer](https://webify.tools/en/image-tools/svg-optimizer): Compress SVG files in your browser. Compare previews and code, choose precision, and download the result.
 
 ## Document Tools
 
@@ -36,6 +39,9 @@ Use available tools without signing in or creating an account.
 
 - [Video Tools](https://webify.tools/en/video-tools): Extract JPEG frames from videos directly in your browser.
 - [Video Frame Extractor](https://webify.tools/en/video-tools/video-frame-extractor): Extract still frames from a video directly in your browser.
+- [Video Thumbnail Generator](https://webify.tools/en/video-tools/video-thumbnail): Create custom video thumbnails from any frame. Crop, add text, and download your cover image — right in your browser.
+- [Video Contact Sheet Generator](https://webify.tools/en/video-tools/video-contact-sheet): Capture frames at even intervals from an MP4 or WebM video and combine them into one image with timestamps.
+- [Remove Audio from Video](https://webify.tools/en/video-tools/video-mute): Remove audio tracks from an MP4 or WebM video in your browser without re-encoding the picture.
 
 ## Privacy Tools
 

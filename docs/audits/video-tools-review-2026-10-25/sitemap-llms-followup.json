@@ -1,0 +1,71 @@
+{
+  "base": "http://localhost:3001",
+  "canonicalOrigin": "http://localhost:3000",
+  "productionDocumentationOrigin": "https://webify.tools",
+  "sitemap": {
+    "urls": 160,
+    "unique": 160,
+    "locales": 5,
+    "pagesPerLocale": 32,
+    "alternatesPerUrl": 6,
+    "matchesLlmsFullInventory": true
+  },
+  "toolCoverage": {
+    "video-mute": {
+      "sitemapLanguages": 5,
+      "llmsFullLanguages": 5,
+      "inEnglishIndex": true
+    },
+    "video-contact-sheet": {
+      "sitemapLanguages": 5,
+      "llmsFullLanguages": 5,
+      "inEnglishIndex": true
+    },
+    "video-thumbnail": {
+      "sitemapLanguages": 5,
+      "llmsFullLanguages": 5,
+      "inEnglishIndex": true
+    }
+  },
+  "delivery": {
+    "llms.txt": {
+      "status": 200,
+      "bytes": 5075,
+      "sourceEqualsServedAndBuild": true,
+      "sha256": "4e5db0b6c258893b466af31cdf04e4e8f1adf801ca23ff6e40041c38cd36d000"
+    },
+    "llms-full.txt": {
+      "status": 200,
+      "bytes": 323669,
+      "sourceEqualsServedAndBuild": true,
+      "sha256": "5a7004d052d62e39135e84a7b52abc65ed18a5f82e73bbf1e1db1f165b241b7b"
+    }
+  },
+  "responses": [
+    {
+      "name": "sitemap.xml",
+      "status": 200,
+      "contentType": "application/xml; charset=utf-8",
+      "cacheControl": "public, max-age=300"
+    },
+    {
+      "name": "robots.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "cacheControl": "public, max-age=300"
+    },
+    {
+      "name": "llms.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "cacheControl": "public, max-age=0"
+    },
+    {
+      "name": "llms-full.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "cacheControl": "public, max-age=0"
+    }
+  ],
+  "status": "passed"
+}

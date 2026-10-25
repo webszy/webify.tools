@@ -161,6 +161,7 @@ test('extracts a real Word 97-2003 file, ignoring tracked deletions', async () =
   assert.match(text, /This text has been inserted/)
   assert.match(text, /😀/)
   assert.match(text, /∀/)
+  // eslint-disable-next-line no-control-regex -- Word/document controls are intentionally matched as data.
   assert.doesNotMatch(text, /\u0000|\u0002|\u0013|\u0014|\u0015|\u001f/)
   assert.equal(text.length, 188)
 })

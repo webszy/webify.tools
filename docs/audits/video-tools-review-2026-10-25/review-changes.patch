@@ -1,0 +1,2535 @@
+--- a/app/data/tools.ts
++++ b/app/data/tools.ts
+@@ -22,7 +22,7 @@
+   indexable?: boolean
+ }
+
+-export const tools = [
++const toolDefinitions = [
+   { id: 'exif-viewer', url: '/metadata-tools/exif-viewer', category: 'metadata-tools', homeCategory: 'others', status: 'ready', icon: 'i-lucide-file-search', localOnly: true, indexable: true, tone: 'neutral' },
+   { id: 'video-frame-extractor', url: '/video-tools/video-frame-extractor', localOnly: true, indexable: true, category: 'video-tools', homeCategory: 'others', status: 'ready', icon: 'i-lucide-film', section: 'popular', badgeTone: 'video', tone: 'indigo' },
+   { id: 'screenshot-redactor', url: '/privacy-tools/screenshot-redactor', category: 'privacy-tools', homeCategory: 'privacy', status: 'ready', icon: 'i-lucide-eye-off', localOnly: true, indexable: true, section: 'popular', badgeTone: 'privacy', tone: 'emerald' },
+@@ -40,9 +40,12 @@
+   { id: 'document-viewer', url: '/document-tools/document-viewer', category: 'document-tools', homeCategory: 'document', status: 'ready', icon: 'i-lucide-file-text', localOnly: true, indexable: true, tone: 'neutral' },
+   { id: 'word-counter', url: '/text-tools/word-counter', category: 'text-tools', homeCategory: 'others', status: 'ready', icon: 'i-lucide-type', localOnly: true, indexable: true, tone: 'neutral' },
+   { id: 'file-text-count', url: '/text-tools/file-text-count', category: 'text-tools', homeCategory: 'others', status: 'ready', icon: 'i-lucide-file-type-2', localOnly: true, indexable: true, tone: 'neutral' },
+-  { id: 'video-thumbnail', url: '/video-tools/video-thumbnail', category: 'video-tools', homeCategory: 'others', status: 'coming', icon: 'i-lucide-image', localOnly: true, tone: 'neutral' },
++  { id: 'video-thumbnail', url: '/video-tools/video-thumbnail', category: 'video-tools', homeCategory: 'others', status: 'ready', icon: 'i-lucide-image', localOnly: true, indexable: true, tone: 'neutral' },
+   { id: 'video-contact-sheet', url: '/video-tools/video-contact-sheet', category: 'video-tools', homeCategory: 'others', status: 'ready', icon: 'i-lucide-layout-grid', localOnly: true, indexable: true, tone: 'neutral' },
+   { id: 'video-mute', url: '/video-tools/video-mute', category: 'video-tools', homeCategory: 'others', status: 'ready', icon: 'i-lucide-volume-x', localOnly: true, indexable: true, tone: 'neutral' },
+ ] as const satisfies readonly Tool[]
+
+-export type ToolId = typeof tools[number]['id']
++export type ToolId = typeof toolDefinitions[number]['id']
++// Keep IDs literal while retaining the public availability contract, including
++// when the last planned tool becomes ready and no current entry is "coming".
++export const tools: readonly (Tool & { id: ToolId })[] = toolDefinitions
+--- a/app/i18n/en.ts
++++ b/app/i18n/en.ts
+@@ -578,6 +578,12 @@
+       seoDescription: 'Count words and characters in PDF, DOC, DOCX, TXT, and Markdown files directly in your browser. Free, private, and no upload required.',
+     },
+     'video-thumbnail': {
++      facts: {
++        input: 'One local MP4 or WebM video that your browser can decode.',
++        output: 'One PNG or JPG thumbnail in the original ratio, 16:9, 9:16 or 1:1, with an optional title of up to 80 characters.',
++        how: 'Choose a video, select a frame, adjust the crop and title, generate the thumbnail, then preview and download it.',
++        limitations: 'No URLs or batch processing. Large source frames are scaled down to at most 4096 pixels per edge and 16 million pixels; images are never upscaled. Titles must fit within three lines.',
++      },
+       name: 'Video Thumbnail Generator',
+       description: 'Create custom video thumbnails from any frame. Crop, add text, and download your cover image — right in your browser.',
+       keywords: 'video thumbnail generator make thumbnail from video video cover image youtube thumbnail from frame thumbnail with text',
+@@ -587,17 +593,23 @@
+       seoDescription: 'Pick a frame from a local video, crop it to 16:9, 9:16 or 1:1, add a title, and export a PNG or JPG thumbnail in your browser. Nothing is uploaded.',
+     },
+     'video-contact-sheet': {
++      facts: {
++        input: 'One local MP4 or WebM video that your browser can decode.',
++        output: 'One PNG or JPG contact sheet with 4, 9, 16 or 25 evenly spaced frames, optional timestamps and frame numbers.',
++        how: 'Choose a video, set the frame count, columns, spacing and background, generate the sheet, then preview and download it.',
++        limitations: 'No URLs, batch processing, scene detection or custom sample times. Frames are not upscaled and are limited to 480 pixels on their longest edge. The output is limited to 4096 pixels per edge and 16 million pixels.',
++      },
+       name: 'Video Contact Sheet Generator',
+       description: 'Capture frames at even intervals from an MP4 or WebM video and combine them into one image with timestamps.',
+       keywords: 'video contact sheet generator contact sheet from video video thumbnail grid storyboard frame overview',
+       detail: 'Configurable grids',
+       badge: '',
+-      seoTitle: 'Video Contact Sheet Generator — Frame Grid from Any Video | Webify',
++      seoTitle: 'Video Contact Sheet Generator — MP4 & WebM Frame Grid | Webify',
+       seoDescription: 'Capture frames at even intervals from an MP4 or WebM video and combine them into one timestamped image. Choose 4–25 frames, grid columns, spacing and background, then download PNG or JPG. Nothing is uploaded.',
+     },
+     'video-mute': {
+       facts: {
+-        input: 'One MP4 or WebM video from your device. The limit is 100 MB when the browser reports a desktop with more than 4 GB of memory, and 50 MB on a phone or when the device class is unknown.',
++        input: 'One local MP4 or WebM video. The input limit is 50 MB or 100 MB, based on browser device information. Phones, low-memory devices and browsers without usable device hints use the 50 MB limit.',
+         output: 'A video in the same container. The first video stream is copied, not re-encoded. Audio, subtitle, and data streams are removed.',
+         how: 'Choose a video, wait for the audio-track check, remove the audio, then preview and download the result.',
+         limitations: 'MOV, AVI, MKV, web links, and batch files are unsupported. If the video stream cannot be copied, processing stops instead of re-encoding. Extra video streams are not kept. The FFmpeg engine (GPL-2.0-or-later) loads from this site when a video is checked; the video is not uploaded.',
+@@ -1274,7 +1286,14 @@
+       metadataFailed: 'Unable to load video metadata.',
+     },
+     thumbnail: {
+-      lead: 'Create beautiful thumbnails from your videos. Pick a frame, customize your cover, and download instantly.',
++      titleTooLong: 'This title cannot fit in the thumbnail. Shorten it, choose a smaller text size, or turn the title off.',
++      downloadFailed: 'Unable to download this image. Try again.',
++      exportFailed: 'Unable to export this image. Try again.',
++      cancelled: 'Generation cancelled. You can try again.',
++      generating: 'Generating thumbnail…',
++      staleNote: 'Settings changed. Generate again before downloading.',
++      ready: 'Thumbnail ready to preview and download.',
++      lead: 'Choose a video frame, adjust the crop and title, then download a PNG or JPG thumbnail.',
+       drop: 'Drop your video here',
+       browse: 'or click to browse files',
+       formats: 'MP4 · WebM',
+@@ -1296,7 +1315,7 @@
+       previewAlt: 'Thumbnail preview at {time} in {ratio}',
+       frameUnavailable: 'This frame cannot be previewed. Choose another time.',
+       frameLoading: 'Preparing frame preview…',
+-      previewNote: 'Editing preview built from the video element. The image file is created when the thumbnail is generated.',
++      previewNote: 'The preview and exported image use the same captured frame, crop and title.',
+       information: 'Video information',
+       fileName: 'File name',
+       fileSize: 'File size',
+@@ -1309,11 +1328,11 @@
+       aspectOriginal: 'Original',
+       aspectNote: 'The preview crops to this ratio. Your selected frame time stays the same.',
+       cropTitle: 'Crop Position',
+-      cropNote: 'The crop window follows the chosen ratio. Dragging the frame to reposition it comes with generation.',
++      cropNote: 'Drag the thumbnail to reposition the picture, or focus it and use the arrow keys. Original keeps the whole frame.',
+       cropWindow: 'Crop window for {ratio}',
+       textTitle: 'Text Overlay',
+       addTitle: 'Add Title',
+-      addTitleNote: 'Adds one line of text over the thumbnail.',
++      addTitleNote: 'Adds a title of up to 80 characters, wrapped over at most three lines.',
+       titleText: 'Title Text',
+       titlePlaceholder: 'Enter thumbnail title',
+       titleCount: '{count} characters left',
+@@ -1328,7 +1347,7 @@
+       sizeSmall: 'Small',
+       sizeMedium: 'Medium',
+       sizeLarge: 'Large',
+-      textPreviewNote: 'Text is previewed with CSS only. It is drawn into the image when the thumbnail is generated.',
++      textPreviewNote: 'The title is drawn into the image exactly as previewed. Shorten it if it cannot fit.',
+       exportTitle: 'Export',
+       formatTitle: 'Format',
+       quality: 'JPG Quality',
+@@ -1342,7 +1361,7 @@
+       notGenerated: 'Thumbnail not generated yet',
+       notGeneratedBody: 'Choose a frame and settings. Dimensions and file size appear once a thumbnail exists.',
+       generate: 'Generate Thumbnail',
+-      generateNote: 'Generation is not available yet. Frame capture, cropping and text drawing are still to come.',
++      generateNote: 'Creates a PNG or JPG image locally from the selected frame and current settings.',
+       download: 'Download Thumbnail',
+       downloadNote: 'Available once a thumbnail has been generated.',
+       unsupported: 'Choose an MP4 or WebM video.',
+--- a/app/i18n/es.ts
++++ b/app/i18n/es.ts
+@@ -571,6 +571,12 @@
+       seoDescription: 'Cuenta palabras y caracteres en archivos PDF, DOC, DOCX, TXT y Markdown directamente en tu navegador. Gratis, privado y sin subir archivos.',
+     },
+     'video-thumbnail': {
++      facts: {
++        input: 'Un vídeo MP4 o WebM local que tu navegador pueda decodificar.',
++        output: 'Una miniatura PNG o JPG con la proporción original, 16:9, 9:16 o 1:1 y un título opcional de hasta 80 caracteres.',
++        how: 'Elige un fotograma del vídeo, ajusta la posición del recorte y el título, genera la miniatura, previsualízala y descárgala.',
++        limitations: 'Sin URL ni lotes. Los fotogramas grandes se reducen a un máximo de 4096 píxeles por lado y 16 millones de píxeles; nunca se amplían. Los títulos deben caber en tres líneas.',
++      },
+       name: 'Generador de miniaturas de vídeo',
+       description: 'Crea miniaturas personalizadas a partir de cualquier fotograma del vídeo. Recorta, añade texto y descarga la portada en tu navegador.',
+       keywords: 'generador de miniaturas de vídeo crear miniatura de vídeo portada de vídeo miniatura con texto fotograma',
+@@ -580,17 +586,23 @@
+       seoDescription: 'Elige un fotograma de un vídeo local, recórtalo a 16:9, 9:16 o 1:1, añade un título y exporta la miniatura en PNG o JPG desde el navegador. Sin subir archivos.',
+     },
+     'video-contact-sheet': {
++      facts: {
++        input: 'Un vídeo MP4 o WebM local que tu navegador pueda decodificar.',
++        output: 'Una hoja PNG o JPG con 4, 9, 16 o 25 fotogramas a intervalos uniformes, con marcas de tiempo y números opcionales.',
++        how: 'Elige un vídeo, configura fotogramas, columnas, separación y fondo, genera la hoja, previsualízala y descárgala.',
++        limitations: 'Sin URL, lotes, detección de escenas ni tiempos personalizados. Los fotogramas no se amplían y su lado mayor no supera 480 píxeles. La imagen se limita a 4096 píxeles por lado y 16 millones de píxeles.',
++      },
+       name: 'Generador de hojas de contactos de vídeo',
+       description: 'Captura fotogramas a intervalos regulares de un vídeo MP4 o WebM y los combina en una sola imagen con marcas de tiempo.',
+       keywords: 'generador de hoja de contactos hoja de contactos de vídeo cuadrícula de fotogramas guion gráfico miniaturas',
+       detail: 'Cuadrículas configurables',
+       badge: '',
+-      seoTitle: 'Generador de hojas de contactos de vídeo — Fotogramas en una imagen | Webify',
++      seoTitle: 'Generador de hojas de contacto de vídeo MP4 y WebM | Webify',
+       seoDescription: 'Captura fotogramas a intervalos regulares de un vídeo MP4 o WebM y únelos en una hoja de contactos con marcas de tiempo. Elige de 4 a 25 fotogramas, columnas, espaciado y fondo, y descarga en PNG o JPG. No se sube nada.',
+     },
+     'video-mute': {
+       facts: {
+-        input: 'Un vídeo MP4 o WebM de tu dispositivo. El límite es 100 MB si el navegador identifica un equipo de escritorio con más de 4 GB de memoria, y 50 MB en un teléfono o cuando no se puede identificar el equipo.',
++        input: 'Un vídeo MP4 o WebM local. El límite es de 50 MB o 100 MB según la información del dispositivo que facilita el navegador. Los móviles, los equipos con poca memoria y los navegadores sin datos del dispositivo válidos usan el límite de 50 MB.',
+         output: 'Un vídeo en el mismo contenedor. Se copia el primer flujo de vídeo, sin recodificarlo. Se eliminan el audio, los subtítulos y los flujos de datos.',
+         how: 'Elige un vídeo, espera la comprobación de las pistas de audio, quita el audio y luego previsualiza y descarga el resultado.',
+         limitations: 'No se admiten MOV, AVI, MKV, enlaces ni lotes. Si el vídeo no se puede copiar, el proceso se detiene y no cambia a una recodificación con pérdida. No se conservan los flujos de vídeo adicionales. Al comprobar el vídeo se carga desde este sitio el motor FFmpeg (GPL-2.0-or-later); el vídeo no se sube.',
+@@ -1267,7 +1279,14 @@
+       metadataFailed: 'No se pudieron cargar los metadatos del vídeo.',
+     },
+     thumbnail: {
+-      lead: 'Crea miniaturas atractivas a partir de tus vídeos. Elige un fotograma, ajusta la portada y descárgala al instante.',
++      titleTooLong: 'El título no cabe en la miniatura. Acórtalo, reduce el tamaño de texto o desactívalo.',
++      downloadFailed: 'No se pudo descargar la imagen. Inténtalo de nuevo.',
++      exportFailed: 'No se pudo exportar la imagen. Inténtalo de nuevo.',
++      cancelled: 'Generación cancelada. Puedes intentarlo de nuevo.',
++      generating: 'Generando miniatura…',
++      staleNote: 'Los ajustes han cambiado. Genera de nuevo antes de descargar.',
++      ready: 'Miniatura lista para previsualizar y descargar.',
++      lead: 'Elige un fotograma, ajusta el recorte y el título y descarga una miniatura PNG o JPG.',
+       drop: 'Suelta tu vídeo aquí',
+       browse: 'o haz clic para buscar archivos',
+       formats: 'MP4 · WebM',
+@@ -1289,7 +1308,7 @@
+       previewAlt: 'Vista previa de la miniatura en {time} con proporción {ratio}',
+       frameUnavailable: 'No se puede previsualizar este fotograma. Elige otro momento.',
+       frameLoading: 'Preparando la vista previa del fotograma…',
+-      previewNote: 'Vista previa de edición creada desde el elemento de vídeo. El archivo de imagen se crea al generar la miniatura.',
++      previewNote: 'La vista previa y la imagen exportada usan el mismo fotograma, recorte y título.',
+       information: 'Información del vídeo',
+       fileName: 'Nombre del archivo',
+       fileSize: 'Tamaño del archivo',
+@@ -1302,11 +1321,11 @@
+       aspectOriginal: 'Original',
+       aspectNote: 'La vista previa se recorta a esta proporción. El tiempo del fotograma elegido no cambia.',
+       cropTitle: 'Posición del recorte',
+-      cropNote: 'La ventana de recorte sigue la proporción elegida. Arrastrar el fotograma para recolocarlo llegará con la generación.',
++      cropNote: 'Arrastra la miniatura para mover la imagen, o enfócala y usa las flechas. La proporción original conserva el fotograma completo.',
+       cropWindow: 'Ventana de recorte para {ratio}',
+       textTitle: 'Texto superpuesto',
+       addTitle: 'Añadir título',
+-      addTitleNote: 'Añade una línea de texto sobre la miniatura.',
++      addTitleNote: 'Añade un título de hasta 80 caracteres, distribuido en un máximo de tres líneas.',
+       titleText: 'Texto del título',
+       titlePlaceholder: 'Escribe el título de la miniatura',
+       titleCount: 'Quedan {count} caracteres',
+@@ -1321,7 +1340,7 @@
+       sizeSmall: 'Pequeño',
+       sizeMedium: 'Mediano',
+       sizeLarge: 'Grande',
+-      textPreviewNote: 'El texto solo se previsualiza con CSS. Se dibuja en la imagen al generar la miniatura.',
++      textPreviewNote: 'El título se dibuja en la imagen tal como aparece en la vista previa. Acórtalo si no cabe.',
+       exportTitle: 'Exportar',
+       formatTitle: 'Formato',
+       quality: 'Calidad JPG',
+@@ -1335,7 +1354,7 @@
+       notGenerated: 'Miniatura sin generar',
+       notGeneratedBody: 'Elige un fotograma y los ajustes. Las dimensiones y el tamaño aparecerán cuando exista una miniatura.',
+       generate: 'Generar miniatura',
+-      generateNote: 'La generación aún no está disponible. La captura del fotograma, el recorte y el dibujo del texto están por llegar.',
++      generateNote: 'Crea una imagen PNG o JPG en tu dispositivo con el fotograma y los ajustes elegidos.',
+       download: 'Descargar miniatura',
+       downloadNote: 'Disponible cuando se haya generado una miniatura.',
+       unsupported: 'Elige un vídeo MP4 o WebM.',
+--- a/app/i18n/ja.ts
++++ b/app/i18n/ja.ts
+@@ -573,6 +573,12 @@
+       seoDescription: 'PDF、DOC、DOCX、TXT、Markdown ファイルの単語数と文字数をブラウザ内で数えます。無料でプライベート、アップロードは不要です。',
+     },
+     'video-thumbnail': {
++      facts: {
++        input: 'ブラウザでデコードできる、端末内のMP4またはWebM動画1本。',
++        output: '元の比率、16:9、9:16、1:1のPNGまたはJPGサムネイル。80文字までのタイトルを追加できます。',
++        how: '動画からフレームを選び、切り抜き位置とタイトルを調整して生成し、プレビュー後に保存します。',
++        limitations: 'URLと一括処理には非対応。大きな元フレームは各辺4096ピクセル、合計1600万画素以内に縮小し、拡大はしません。タイトルは3行以内に収める必要があります。',
++      },
+       name: '動画サムネイル作成',
+       description: '動画の好きなフレームからオリジナルのサムネイルを作成。切り抜き、文字入れ、書き出しまでブラウザで完結します。',
+       keywords: '動画サムネイル 作成 サムネイル 作り方 動画 カバー画像 フレーム 文字入れ',
+@@ -582,17 +588,23 @@
+       seoDescription: '手元の動画からフレームを選び、16:9・9:16・1:1 に切り抜き、タイトルを入れて PNG または JPG で書き出します。アップロードはありません。',
+     },
+     'video-contact-sheet': {
++      facts: {
++        input: 'ブラウザでデコードできる、端末内のMP4またはWebM動画1本。',
++        output: '等間隔の4、9、16、25フレームを並べたPNGまたはJPG画像。タイムスタンプとフレーム番号を追加できます。',
++        how: '動画を選び、フレーム数、列数、間隔、背景を設定して生成し、プレビュー後に保存します。',
++        limitations: 'URL、一括処理、シーン検出、時刻の個別指定には非対応。フレームは拡大せず、長辺は最大480ピクセルです。出力は各辺4096ピクセル、合計1600万画素までです。',
++      },
+       name: '動画コンタクトシート生成ツール',
+       description: 'MP4 または WebM 動画から等間隔でフレームを取得し、タイムスタンプ付きの 1 枚の画像にまとめます。',
+       keywords: '動画コンタクトシート 生成 コンタクトシート 動画 フレーム一覧 サムネイル グリッド',
+       detail: 'グリッドを調整',
+       badge: '',
+-      seoTitle: '動画コンタクトシート生成ツール — フレームを 1 枚の画像に | Webify',
++      seoTitle: '動画コンタクトシート作成 — MP4・WebMのフレーム一覧 | Webify',
+       seoDescription: 'MP4 または WebM 動画から等間隔でフレームを取得し、タイムスタンプ付きのコンタクトシートにまとめます。4〜25 フレーム、列数、間隔、背景を選び、PNG または JPG で保存。すべてブラウザ内で処理されます。',
+     },
+     'video-mute': {
+       facts: {
+-        input: '端末内の MP4 または WebM を 1 本。メモリが 4 GB を超えるデスクトップだとブラウザが分かる場合は 100 MB まで、スマートフォンや端末の種類が分からない場合は 50 MB までです。',
++        input: '端末内のMP4またはWebM動画1本。ブラウザの端末情報に応じて上限は50 MBまたは100 MBです。スマートフォン、メモリの少ない端末、有効な端末情報を取得できないブラウザでは50 MBです。',
+         output: '同じコンテナの動画。最初の映像ストリームは再エンコードせずにコピーします。音声、字幕、データストリームは取り除きます。',
+         how: '動画を選び、音声トラックの確認を待ってから音声を削除し、結果をプレビューしてダウンロードします。',
+         limitations: 'MOV、AVI、MKV、動画の URL、複数ファイルの一括処理には対応していません。映像をそのままコピーできない場合は、画質を落とした再エンコードには切り替えず停止します。2 本目以降の映像ストリームは残りません。確認時にこのサイトから FFmpeg（GPL-2.0-or-later）を読み込みます。動画自体はアップロードされません。',
+@@ -1269,7 +1281,14 @@
+       metadataFailed: '動画のメタデータを読み込めません。',
+     },
+     thumbnail: {
+-      lead: '動画のワンシーンからサムネイルを作成。フレームを選び、カバーを整えて、そのままダウンロードできます。',
++      titleTooLong: 'タイトルが収まりません。短くするか、文字を小さくするか、タイトルをオフにしてください。',
++      downloadFailed: '画像をダウンロードできませんでした。再試行してください。',
++      exportFailed: '画像を書き出せませんでした。再試行してください。',
++      cancelled: '作成をキャンセルしました。再試行できます。',
++      generating: 'サムネイルを作成中…',
++      staleNote: '設定が変わりました。ダウンロード前に再作成してください。',
++      ready: 'サムネイルを作成しました。プレビューとダウンロードができます。',
++      lead: '動画のフレームを選び、切り抜きとタイトルを調整して、PNGまたはJPGのサムネイルを保存します。',
+       drop: 'ここに動画をドロップ',
+       browse: 'またはクリックしてファイルを選択',
+       formats: 'MP4 · WebM',
+@@ -1291,7 +1310,7 @@
+       previewAlt: '{time} のサムネイルプレビュー（{ratio}）',
+       frameUnavailable: 'このフレームはプレビューできません。別の時間を選んでください。',
+       frameLoading: 'フレームのプレビューを準備中…',
+-      previewNote: '動画要素から作る編集中のプレビューです。画像ファイルはサムネイル生成時に作成されます。',
++      previewNote: 'プレビューと書き出す画像には、同じフレーム、切り抜き範囲、タイトルを使います。',
+       information: '動画情報',
+       fileName: 'ファイル名',
+       fileSize: 'ファイルサイズ',
+@@ -1304,11 +1323,11 @@
+       aspectOriginal: '元の比率',
+       aspectNote: 'プレビューはこの比率で切り抜かれます。選択したフレームの時間は変わりません。',
+       cropTitle: '切り抜き位置',
+-      cropNote: '切り抜き枠は選んだ比率に合わせて変わります。フレームをドラッグして構図を調整する機能は生成時に追加されます。',
++      cropNote: 'サムネイルをドラッグして位置を調整します。フォーカス後に矢印キーでも移動できます。元の比率では全体を保持します。',
+       cropWindow: '{ratio} の切り抜き枠',
+       textTitle: 'テキスト',
+       addTitle: 'タイトルを追加',
+-      addTitleNote: 'サムネイルに 1 行のテキストを重ねます。',
++      addTitleNote: '80文字までのタイトルを、最大3行で追加します。',
+       titleText: 'タイトル文字',
+       titlePlaceholder: 'サムネイルのタイトルを入力',
+       titleCount: '残り {count} 文字',
+@@ -1323,7 +1342,7 @@
+       sizeSmall: '小',
+       sizeMedium: '中',
+       sizeLarge: '大',
+-      textPreviewNote: '文字は現在 CSS でのみプレビューされます。サムネイル生成時に画像へ描画されます。',
++      textPreviewNote: 'タイトルはプレビューと同じ配置で画像に描画されます。収まらない場合は短くしてください。',
+       exportTitle: '書き出し',
+       formatTitle: '書き出し形式',
+       quality: 'JPG 画質',
+@@ -1337,7 +1356,7 @@
+       notGenerated: 'サムネイルは未生成です',
+       notGeneratedBody: 'フレームと設定を選んでください。サイズとファイルサイズは生成後に表示されます。',
+       generate: 'サムネイルを生成',
+-      generateNote: '生成機能はまだ利用できません。フレームの切り出し、切り抜き、文字の描画は今後追加されます。',
++      generateNote: '選択したフレームと現在の設定から、PNGまたはJPG画像を端末内で作成します。',
+       download: 'サムネイルをダウンロード',
+       downloadNote: 'サムネイルを生成するとダウンロードできます。',
+       unsupported: 'MP4 または WebM の動画を選んでください。',
+--- a/app/i18n/zh-cn.ts
++++ b/app/i18n/zh-cn.ts
+@@ -573,6 +573,12 @@
+       seoDescription: '直接在浏览器中统计 PDF、DOC、DOCX、TXT 和 Markdown 文件的字数与字符数。免费、私密，文件无需上传。',
+     },
+     'video-thumbnail': {
++      facts: {
++        input: '一段本地 MP4 或 WebM 视频，需浏览器支持解码。',
++        output: '一张原始比例、16:9、9:16 或 1:1 的 PNG 或 JPG 缩略图，可添加最多 80 个字符的标题。',
++        how: '选择视频并选取一帧，调整裁剪位置与标题，生成缩略图后预览并下载。',
++        limitations: '不支持网址或批量处理。大尺寸源帧会缩小至每边最多 4096 像素、总像素最多 1600 万，图片不会放大；标题必须能在三行内完整显示。',
++      },
+       name: '视频封面生成器',
+       description: '从视频任意画面制作自定义封面。裁切、加字，在浏览器里直接下载封面图片。',
+       keywords: '视频封面生成器 视频缩略图 视频封面制作 视频截图封面 加文字封面',
+@@ -582,17 +588,23 @@
+       seoDescription: '从本地视频选一帧，裁成 16:9、9:16 或 1:1，加上标题，在浏览器中导出 PNG 或 JPG 封面。文件不会上传。',
+     },
+     'video-contact-sheet': {
++      facts: {
++        input: '一段本地 MP4 或 WebM 视频，需浏览器支持解码。',
++        output: '一张 PNG 或 JPG 联络表，包含 4、9、16 或 25 张等间隔截帧，可添加时间戳和帧编号。',
++        how: '选择视频，设置帧数、列数、间距和背景，生成联络表后预览并下载。',
++        limitations: '不支持网址、批量处理、场景检测或自定义采样时间。单帧不放大，最长边不超过 480 像素；输出每边不超过 4096 像素，总像素不超过 1600 万。',
++      },
+       name: '视频联络表生成器',
+       description: '按等间隔截取 MP4 或 WebM 视频画面，拼成一张带时间戳的图片。',
+       keywords: '视频联络表生成器 视频联络表 视频截图拼图 视频缩略图网格 分镜概览',
+       detail: '可配置网格',
+       badge: '',
+-      seoTitle: '视频联络表生成器 — 把视频画面拼成一张图 | Webify',
++      seoTitle: '视频联络表生成器 — MP4 / WebM 多帧总览 | Webify',
+       seoDescription: '按等间隔截取 MP4 或 WebM 视频画面，拼成一张带时间戳的联络表图片。可选 4–25 帧、列数、间距与背景，并导出 PNG 或 JPG，全程在浏览器本地完成。',
+     },
+     'video-mute': {
+       facts: {
+-        input: '本地的一个 MP4 或 WebM 视频。浏览器能确认是内存超过 4 GB 的桌面设备时，上限为 100 MB；手机或无法判断设备类型时，上限为 50 MB。',
++        input: '一段本地 MP4 或 WebM 视频。根据浏览器提供的设备信息，文件上限为 50 MB 或 100 MB；手机、低内存设备或无法提供有效设备信息的浏览器使用 50 MB 上限。',
+         output: '同一容器的视频。第一条视频流按原编码复制，不重新编码。音轨、字幕和数据流会被移除。',
+         how: '选择视频，等待音轨检测，移除音轨，然后预览并下载结果。',
+         limitations: '不支持 MOV、AVI、MKV、视频链接和批量文件。视频流无法直接复制时会停止，不会改成有损转码。多余的视频流不会保留。检测视频时会从本站加载 FFmpeg 引擎（GPL-2.0-or-later）；视频本身不会上传。',
+@@ -1269,7 +1281,14 @@
+       metadataFailed: '无法读取视频元数据。',
+     },
+     thumbnail: {
+-      lead: '用视频画面制作漂亮的封面。挑一帧、调整封面，直接下载。',
++      titleTooLong: '标题无法在缩略图内完整显示。请缩短标题、减小字号或关闭标题。',
++      downloadFailed: '无法下载图片，请重试。',
++      exportFailed: '无法导出图片，请重试。',
++      cancelled: '已取消生成，可以重新尝试。',
++      generating: '正在生成缩略图…',
++      staleNote: '设置已更改，请重新生成后再下载。',
++      ready: '缩略图已生成，可以预览和下载。',
++      lead: '选择视频帧，调整裁剪和标题，再下载 PNG 或 JPG 缩略图。',
+       drop: '把视频拖到这里',
+       browse: '或点击浏览文件',
+       formats: 'MP4 · WebM',
+@@ -1291,7 +1310,7 @@
+       previewAlt: '{time} 的封面预览，比例 {ratio}',
+       frameUnavailable: '无法预览这一帧，请换一个时间点。',
+       frameLoading: '正在准备画面预览…',
+-      previewNote: '这里是由视频元素构成的编辑预览，图片文件会在生成封面时创建。',
++      previewNote: '预览和导出图片使用同一张截帧、同一个裁剪区域及标题。',
+       information: '视频信息',
+       fileName: '文件名',
+       fileSize: '文件大小',
+@@ -1304,11 +1323,11 @@
+       aspectOriginal: '原始比例',
+       aspectNote: '预览会按这个比例裁切，已选择的时间点不会改变。',
+       cropTitle: '裁剪位置',
+-      cropNote: '裁剪窗口跟随所选比例。生成时可以用拖动画面来调整构图。',
++      cropNote: '拖动缩略图调整画面位置，也可聚焦后使用方向键。原始比例会保留完整画面。',
+       cropWindow: '{ratio} 的裁剪窗口',
+       textTitle: '文字叠加',
+       addTitle: '添加标题',
+-      addTitleNote: '在封面上叠加一行文字。',
++      addTitleNote: '添加最多 80 个字符的标题，自动换行，最多三行。',
+       titleText: '标题文字',
+       titlePlaceholder: '输入封面标题',
+       titleCount: '还可输入 {count} 个字符',
+@@ -1323,7 +1342,7 @@
+       sizeSmall: '小',
+       sizeMedium: '中',
+       sizeLarge: '大',
+-      textPreviewNote: '文字目前只用 CSS 预览，生成封面时会绘制到图片中。',
++      textPreviewNote: '标题将按预览效果绘制到图片中。无法完整显示时，请缩短标题。',
+       exportTitle: '导出',
+       formatTitle: '导出格式',
+       quality: 'JPG 质量',
+@@ -1337,7 +1356,7 @@
+       notGenerated: '尚未生成封面',
+       notGeneratedBody: '选好画面和设置，生成完成后才会显示尺寸和文件大小。',
+       generate: '生成封面',
+-      generateNote: '生成功能尚未接入，视频截图、裁剪和文字绘制还在开发中。',
++      generateNote: '根据所选帧和当前设置，在本地生成 PNG 或 JPG 图片。',
+       download: '下载封面',
+       downloadNote: '生成封面后即可下载。',
+       unsupported: '请选择 MP4 或 WebM 视频。',
+--- a/app/i18n/zh-tw.ts
++++ b/app/i18n/zh-tw.ts
+@@ -573,6 +573,12 @@
+       seoDescription: '直接在瀏覽器中統計 PDF、DOC、DOCX、TXT 與 Markdown 檔案的字數與字元數。免費、私密，檔案無需上傳。',
+     },
+     'video-thumbnail': {
++      facts: {
++        input: '一段本機 MP4 或 WebM 影片，需瀏覽器支援解碼。',
++        output: '一張原始比例、16:9、9:16 或 1:1 的 PNG 或 JPG 縮圖，可加入最多 80 個字元的標題。',
++        how: '選擇影片並選取影格，調整裁切位置與標題，產生縮圖後預覽並下載。',
++        limitations: '不支援網址或批次處理。大型來源影格會縮小至每邊最多 4096 像素、總像素最多 1600 萬，圖片不會放大；標題必須能在三行內完整顯示。',
++      },
+       name: '影片封面產生器',
+       description: '從影片任意畫面製作自訂封面。裁切、加字，在瀏覽器裡直接下載封面圖片。',
+       keywords: '影片封面產生器 影片縮圖 影片封面製作 影片截圖封面 加文字封面',
+@@ -582,17 +588,23 @@
+       seoDescription: '從本機影片挑一個影格，裁成 16:9、9:16 或 1:1，加上標題，在瀏覽器中匯出 PNG 或 JPG 封面。檔案不會上傳。',
+     },
+     'video-contact-sheet': {
++      facts: {
++        input: '一段本機 MP4 或 WebM 影片，需瀏覽器支援解碼。',
++        output: '一張 PNG 或 JPG 分鏡表，包含 4、9、16 或 25 張等間隔影格，可加入時間戳記和影格編號。',
++        how: '選擇影片，設定影格數、欄數、間距和背景，產生分鏡表後預覽並下載。',
++        limitations: '不支援網址、批次處理、場景偵測或自訂取樣時間。單一影格不放大，最長邊不超過 480 像素；輸出每邊不超過 4096 像素，總像素不超過 1600 萬。',
++      },
+       name: '影片分鏡表產生器',
+       description: '依等間隔擷取 MP4 或 WebM 影片畫面，拼成一張附時間戳記的圖片。',
+       keywords: '影片分鏡表產生器 影片分鏡表 影片截圖拼圖 影片縮圖格線 分鏡概覽',
+       detail: '可調格線',
+       badge: '',
+-      seoTitle: '影片分鏡表產生器 — 把影片畫面拼成一張圖 | Webify',
++      seoTitle: '影片分鏡表產生器 — MP4 / WebM 多影格總覽 | Webify',
+       seoDescription: '依等間隔擷取 MP4 或 WebM 影片畫面，拼成一張附時間戳記的分鏡表圖片。可選 4–25 個影格、欄數、間距與背景，並匯出 PNG 或 JPG，全程在瀏覽器本機完成。',
+     },
+     'video-mute': {
+       facts: {
+-        input: '裝置上的一個 MP4 或 WebM 影片。瀏覽器能確認是記憶體超過 4 GB 的桌面裝置時，上限為 100 MB；手機或無法判斷裝置類型時，上限為 50 MB。',
++        input: '一段本機 MP4 或 WebM 影片。依瀏覽器提供的裝置資訊，檔案上限為 50 MB 或 100 MB；手機、低記憶體裝置或無法提供有效裝置資訊的瀏覽器使用 50 MB 上限。',
+         output: '同一容器的影片。第一條視訊流依原編碼複製，不會重新編碼。音軌、字幕和資料流會被移除。',
+         how: '選擇影片，等待音軌檢測，移除音軌，然後預覽並下載結果。',
+         limitations: '不支援 MOV、AVI、MKV、影片連結和批次檔案。視訊流無法直接複製時會停止，不會改成有損轉碼。多餘的視訊流不會保留。檢測影片時會從本站載入 FFmpeg 引擎（GPL-2.0-or-later）；影片本身不會上傳。',
+@@ -1269,7 +1281,14 @@
+       metadataFailed: '無法讀取影片中繼資料。',
+     },
+     thumbnail: {
+-      lead: '用影片畫面製作好看的封面。挑一個影格、調整封面，直接下載。',
++      titleTooLong: '標題無法在縮圖內完整顯示。請縮短標題、減小字級或關閉標題。',
++      downloadFailed: '無法下載圖片，請重試。',
++      exportFailed: '無法匯出圖片，請重試。',
++      cancelled: '已取消產生，可以重新嘗試。',
++      generating: '正在產生縮圖…',
++      staleNote: '設定已變更，請重新產生後再下載。',
++      ready: '縮圖已產生，可以預覽和下載。',
++      lead: '選擇影片影格，調整裁切和標題，再下載 PNG 或 JPG 縮圖。',
+       drop: '把影片拖到這裡',
+       browse: '或點擊瀏覽檔案',
+       formats: 'MP4 · WebM',
+@@ -1291,7 +1310,7 @@
+       previewAlt: '{time} 的封面預覽，比例 {ratio}',
+       frameUnavailable: '無法預覽這個影格，請換一個時間點。',
+       frameLoading: '正在準備畫面預覽…',
+-      previewNote: '這裡是由影片元素構成的編輯預覽，圖片檔案會在產生封面時建立。',
++      previewNote: '預覽和匯出圖片使用同一張擷取影格、同一個裁切區域與標題。',
+       information: '影片資訊',
+       fileName: '檔案名稱',
+       fileSize: '檔案大小',
+@@ -1304,11 +1323,11 @@
+       aspectOriginal: '原始比例',
+       aspectNote: '預覽會依這個比例裁切，已選擇的時間點不會改變。',
+       cropTitle: '裁切位置',
+-      cropNote: '裁切視窗跟隨所選比例。產生時可以用拖曳畫面來調整構圖。',
++      cropNote: '拖曳縮圖調整畫面位置，也可聚焦後使用方向鍵。原始比例會保留完整畫面。',
+       cropWindow: '{ratio} 的裁切視窗',
+       textTitle: '文字疊加',
+       addTitle: '新增標題',
+-      addTitleNote: '在封面上疊加一行文字。',
++      addTitleNote: '加入最多 80 個字元的標題，自動換行，最多三行。',
+       titleText: '標題文字',
+       titlePlaceholder: '輸入封面標題',
+       titleCount: '還可輸入 {count} 個字元',
+@@ -1323,7 +1342,7 @@
+       sizeSmall: '小',
+       sizeMedium: '中',
+       sizeLarge: '大',
+-      textPreviewNote: '文字目前只用 CSS 預覽，產生封面時會繪製到圖片中。',
++      textPreviewNote: '標題會按預覽效果繪製到圖片中。無法完整顯示時，請縮短標題。',
+       exportTitle: '匯出',
+       formatTitle: '匯出格式',
+       quality: 'JPG 品質',
+@@ -1337,7 +1356,7 @@
+       notGenerated: '尚未產生封面',
+       notGeneratedBody: '選好畫面和設定，產生完成後才會顯示尺寸和檔案大小。',
+       generate: '產生封面',
+-      generateNote: '產生功能尚未接入，影片截圖、裁切和文字繪製還在開發中。',
++      generateNote: '根據所選影格和目前設定，在本機產生 PNG 或 JPG 圖片。',
+       download: '下載封面',
+       downloadNote: '產生封面後即可下載。',
+       unsupported: '請選擇 MP4 或 WebM 影片。',
+--- a/app/pages/video-tools/video-contact-sheet.vue
++++ b/app/pages/video-tools/video-contact-sheet.vue
+@@ -4,6 +4,7 @@
+ import type { ProcessingProgress } from '~/processing/types'
+ import type { VideoMetadata } from '~/processing/video-frame-extractor/types'
+ import { readVideoMetadata } from '~/processing/video-frame-extractor/video'
++import { isSupportedVideoSelection } from '~/processing/video-mute/accept'
+ import { detectVideoContainer, formatVideoDuration, type VideoContainer } from '~/processing/video-mute/inspect'
+ import { ContactSheetError } from '~/processing/video-contact-sheet/errors'
+ import { contactSheetFilename } from '~/processing/video-contact-sheet/filename'
+@@ -55,6 +56,7 @@
+   format: ContactSheetFormat
+   quality: number
+   frames: number
++  columns: number
+ }
+
+ const file = shallowRef<File | null>(null)
+@@ -82,6 +84,8 @@
+ const progress = ref(0)
+ const result = shallowRef<SheetResult | null>(null)
+ const downloadError = ref('')
++const previewOpen = ref(false)
++const previewItems = computed(() => result.value ? [{ src: result.value.url, alt: resultAlt.value, label: result.value.name }] : [])
+
+ const videoEl = useTemplateRef<HTMLVideoElement>('videoEl')
+ const replaceInput = useTemplateRef<HTMLInputElement>('replaceInput')
+@@ -126,8 +130,8 @@
+ }))
+ const resultAlt = computed(() => t('pages.contactSheet.resultLabel', {
+   frames: result.value?.frames ?? frameCount.value,
+-  columns: columns.value,
+-  rows: rows.value,
++  columns: result.value?.columns ?? columns.value,
++  rows: contactSheetRows(result.value?.frames ?? frameCount.value, result.value?.columns ?? columns.value),
+ }))
+
+ /** The exact settings a sheet would be built from right now. */
+@@ -183,6 +187,7 @@
+ }
+
+ function releaseResultUrl() {
++  previewOpen.value = false
+   if (result.value) URL.revokeObjectURL(result.value.url)
+   result.value = null
+ }
+@@ -224,7 +229,7 @@
+   return 'pages.contactSheet.generateFailed'
+ }
+
+-function publish(output: VideoContactSheetResult, format: ContactSheetFormat, qualityValue: number, name: string) {
++function publish(output: VideoContactSheetResult, format: ContactSheetFormat, qualityValue: number, name: string, columnCount: number) {
+   const url = URL.createObjectURL(output.blob)
+   releaseResultUrl()
+   result.value = {
+@@ -238,6 +243,7 @@
+     format,
+     quality: qualityValue,
+     frames: output.frames.length,
++    columns: columnCount,
+   }
+   view.value = 'sheet'
+ }
+@@ -260,6 +266,7 @@
+   downloadError.value = ''
+   progress.value = 0
+   phase.value = 'extracting'
++  releaseResultUrl()
+   generation.value = 'running'
+   engine ??= new VideoContactSheetProcessor()
+   const onProgress = (value: ProcessingProgress) => {
+@@ -275,7 +282,7 @@
+       ? await engine.reencode(format, qualityValue, { signal: current.signal, onProgress })
+       : await engine.process({ file: selected, settings: snapshot, format, quality: qualityValue }, { signal: current.signal, onProgress })
+     if (token !== runToken || current.signal.aborted) return
+-    publish(output, format, qualityValue, name)
++    publish(output, format, qualityValue, name, snapshot.columns)
+     generation.value = 'done'
+   }
+   catch (cause) {
+@@ -322,6 +329,10 @@
+ }
+
+ async function loadVideo(selected: File) {
++  if (!isSupportedVideoSelection(selected)) {
++    error.value = 'pages.contactSheet.unsupported'
++    return
++  }
+   const token = ++loadToken
+   controller?.abort()
+   // Replacing the video always stops an in-flight sheet: its frames are gone.
+@@ -348,6 +359,7 @@
+   try {
+     detected = await detectVideoContainer(selected)
+     if (token !== loadToken) return
++    if (detected !== 'MP4' && detected !== 'WebM') throw new ProcessingError('unsupported-format', 'Choose an MP4 or WebM video.')
+     const info = await readVideoMetadata(selected, current.signal)
+     if (token !== loadToken) return
+     commit(selected, info, detected)
+@@ -389,23 +401,12 @@
+   replaceInput.value?.click()
+ }
+
+-function isAcceptedVideo(selected: File) {
+-  const type = selected.type.toLowerCase()
+-  if (type === 'video/mp4' || type === 'video/webm') return true
+-  // Some drops arrive without a MIME type; the extension is only a hint.
+-  return !type && /\.(mp4|webm)$/i.test(selected.name)
+-}
+-
+ function onReplace(event: Event) {
+   const input = event.target
+   if (!(input instanceof HTMLInputElement)) return
+   const selected = input.files?.[0]
+   input.value = ''
+   if (!selected) return
+-  if (!isAcceptedVideo(selected)) {
+-    error.value = 'pages.contactSheet.unsupported'
+-    return
+-  }
+   void loadVideo(selected)
+ }
+
+@@ -547,6 +548,8 @@
+           </div>
+         </div>
+
++        <button v-if="result && view === 'sheet'" type="button" class="sheet-button sheet-button-quiet" @click="previewOpen = true">{{ t('common.preview') }}</button>
++
+         <div v-if="running" class="sheet-card sheet-progress-card" role="status" aria-live="polite">
+           <div class="sheet-progress-head">
+             <h2>{{ phaseTitle }}</h2>
+@@ -782,6 +785,8 @@
+         </div>
+       </aside>
+     </section>
++    <ToolsFacts id="video-contact-sheet" />
++    <ImagePreviewer v-model:open="previewOpen" :items="previewItems" />
+   </div>
+ </template>
+
+@@ -897,8 +902,8 @@
+
+ .sheet-divider { margin: 2px 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--color-outline-variant) 45%, transparent); }
+ .sheet-output { display: grid; gap: 8px; margin: 0; }
+-.sheet-output > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); gap: 12px; align-items: baseline; }
+-.sheet-output dt { color: var(--color-secondary); font-size: 12px; line-height: 18px; }
++.sheet-output > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: baseline; }
++.sheet-output dt { min-width: 0; color: var(--color-secondary); font-size: 12px; line-height: 18px; overflow-wrap: anywhere; }
+ .sheet-output dd { margin: 0; min-width: 0; color: var(--color-on-surface); font-size: 12px; line-height: 18px; font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; }
+ .sheet-output-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+--- a/app/pages/video-tools/video-mute.vue
++++ b/app/pages/video-tools/video-mute.vue
+@@ -238,7 +238,7 @@
+     const detected = await detectVideoContainer(selected)
+     if (!tasks.isCurrent(task.id)) return
+     containerHint.value = detected
+-    if (detected === 'MOV') {
++    if (detected !== 'MP4' && detected !== 'WebM') {
+       audioStatus.value = 'unable'
+       setError('unsupported')
+       return
+--- a/app/pages/video-tools/video-thumbnail.vue
++++ b/app/pages/video-tools/video-thumbnail.vue
+@@ -1,22 +1,25 @@
+ <script setup lang="ts">
++import type { CropRect } from '~/processing/image-crop/geometry'
+ import { formatImageBytes } from '~/processing/image-compression/image'
+ import { ProcessingError } from '~/processing/errors'
+ import type { VideoMetadata } from '~/processing/video-frame-extractor/types'
+ import { readVideoMetadata } from '~/processing/video-frame-extractor/video'
++import { isSupportedVideoSelection } from '~/processing/video-mute/accept'
+ import { detectVideoContainer, formatVideoDuration, type VideoContainer } from '~/processing/video-mute/inspect'
+-
+-// This step builds the cover editor only. Frame capture, cropping, text drawing
+-// and encoding land in the next phase; nothing here fakes a generated image.
+-// Every browser resource is created in a user action, never during SSR.
++import { FrameCapturer, type CapturedFrame } from '~/processing/video-thumbnail/capture'
++import { dragCrop, exportRect, initialCrop, sourceBounds, thumbnailOutputSize, THUMBNAIL_RATIOS } from '~/processing/video-thumbnail/crop'
++import { encodeThumbnail } from '~/processing/video-thumbnail/encode'
++import { ThumbnailError } from '~/processing/video-thumbnail/errors'
++import { thumbnailFilename } from '~/processing/video-thumbnail/filename'
++import { releaseCanvas, renderThumbnail } from '~/processing/video-thumbnail/render'
++import { TITLE_MAX_LENGTH } from '~/processing/video-thumbnail/text'
++import type { ThumbnailAspect, ThumbnailTitle } from '~/processing/video-thumbnail/types'
++
+ definePageMeta({ layout: 'default' })
+ const { t, localePath } = useI18n()
+ const tool = useLocalizedTool('video-thumbnail')
+ const category = useCategoryCopy('video-tools')
+-usePageSeo({
+-  title: () => tool.value.seoTitle,
+-  description: () => tool.value.seoDescription,
+-  robots: 'noindex',
+-})
++usePageSeo({ title: () => tool.value.seoTitle, description: () => tool.value.seoDescription })
+ useBreadcrumbStructuredData(() => [
+   { name: t('common.home'), path: localePath('/') },
+   { name: category.value.name, path: localePath('/video-tools') },
+@@ -25,13 +28,11 @@
+
+ const ACCEPT = 'video/mp4,video/webm,.mp4,.webm'
+ const FALLBACK_RATIO = 16 / 9
+-const TITLE_LIMIT = 80
+-const RATIOS = { '16:9': 16 / 9, '9:16': 9 / 16, '1:1': 1 } as const
+-
++const TITLE_LIMIT = TITLE_MAX_LENGTH
++const RATIOS = THUMBNAIL_RATIOS
+ type Stage = 'loading' | 'ready' | 'preview-error'
+-type AspectChoice = 'original' | keyof typeof RATIOS
+-/** Reserved: the canvas pipeline in the next phase owns the real transitions. */
+-type Generation = 'idle' | 'processing' | 'ready'
++type Generation = 'idle' | 'processing' | 'ready' | 'cancelled'
++interface ThumbnailResult { url: string, name: string, width: number, height: number, size: number, key: string }
+
+ const file = shallowRef<File | null>(null)
+ const metadata = shallowRef<VideoMetadata | null>(null)
+@@ -41,288 +42,308 @@
+ const previewUrl = ref('')
+ const previewError = ref('')
+ const error = ref('')
+-
+-// Frame selection: the player drives `scrubTime`, the user commits `selectedTime`.
+ const scrubTime = ref(0)
+ const scrubbing = ref(false)
+ const selectedTime = ref<number | null>(null)
+-const frameReady = ref(false)
+-const frameBroken = ref(false)
+-
+-// Thumbnail settings.
+-const aspect = ref<AspectChoice>('16:9')
++const frame = shallowRef<CapturedFrame | null>(null)
++const crop = shallowRef<CropRect | null>(null)
++const frameRevision = ref(0)
++const capturing = ref(false)
++const renderError = ref('')
++const aspect = ref<ThumbnailAspect>('16:9')
+ const titleEnabled = ref(false)
+ const titleText = ref('')
+-const titlePosition = ref<'top' | 'center' | 'bottom'>('bottom')
+-const titleColor = ref<'white' | 'black'>('white')
+-const titleSize = ref<'small' | 'medium' | 'large'>('large')
++const titlePosition = ref<ThumbnailTitle['position']>('bottom')
++const titleColor = ref<ThumbnailTitle['color']>('white')
++const titleSize = ref<ThumbnailTitle['size']>('large')
+ const exportFormat = ref<'png' | 'jpg'>('png')
+ const quality = ref(90)
+ const generation = ref<Generation>('idle')
+-
++const result = shallowRef<ThumbnailResult | null>(null)
++const previewOpen = ref(false)
+ const videoEl = useTemplateRef<HTMLVideoElement>('videoEl')
+-const frameEl = useTemplateRef<HTMLVideoElement>('frameEl')
++const previewCanvas = useTemplateRef<HTMLCanvasElement>('previewCanvas')
+ const replaceInput = useTemplateRef<HTMLInputElement>('replaceInput')
++const capturer = new FrameCapturer()
+ let loadToken = 0
+ let controller: AbortController | undefined
++let captureToken = 0
++let captureController: AbortController | undefined
++let runToken = 0
++let runController: AbortController | undefined
++let drag: { id: number, x: number, y: number, rect: CropRect, scaleX: number, scaleY: number } | undefined
+
+ const fileSize = computed(() => file.value ? formatImageBytes(file.value.size) : '')
+ const durationSeconds = computed(() => metadata.value?.duration ?? 0)
+ const unavailable = computed(() => t('pages.thumbnail.unavailable'))
+ const durationLabel = computed(() => metadata.value ? formatVideoDuration(metadata.value.duration) : undefined)
+ const resolutionLabel = computed(() => metadata.value ? `${metadata.value.videoWidth} × ${metadata.value.videoHeight}` : undefined)
+-const sourceRatio = computed(() => {
+-  const info = metadata.value
+-  return info && info.videoWidth > 0 && info.videoHeight > 0 ? info.videoWidth / info.videoHeight : FALLBACK_RATIO
+-})
++const sourceRatio = computed(() => metadata.value ? metadata.value.videoWidth / metadata.value.videoHeight : FALLBACK_RATIO)
+ const activeRatio = computed(() => aspect.value === 'original' ? sourceRatio.value : RATIOS[aspect.value])
+-const ratioLabel = computed(() => aspect.value === 'original'
+-  ? t('pages.thumbnail.aspectOriginal')
+-  : aspect.value)
++const ratioLabel = computed(() => aspect.value === 'original' ? t('pages.thumbnail.aspectOriginal') : aspect.value)
+ const scrubFill = computed(() => `${durationSeconds.value > 0 ? (scrubTime.value / durationSeconds.value) * 100 : 0}%`)
+ const qualityFill = computed(() => `${((quality.value - 40) / 60) * 100}%`)
+-const trimmedTitle = computed(() => titleText.value.trim())
+-const titleVisible = computed(() => titleEnabled.value && trimmedTitle.value.length > 0)
+ const titleRemaining = computed(() => TITLE_LIMIT - titleText.value.length)
+-
+-/** Source frame with the output window inside it: real geometry, no canvas. */
++const title = computed<ThumbnailTitle>(() => ({ enabled: titleEnabled.value, text: titleText.value, position: titlePosition.value, color: titleColor.value, size: titleSize.value }))
++const exportKey = computed(() => JSON.stringify([frameRevision.value, crop.value, title.value, exportFormat.value, exportFormat.value === 'jpg' ? quality.value : null]))
++const stale = computed(() => Boolean(result.value && result.value.key !== exportKey.value))
++const running = computed(() => generation.value === 'processing')
++const canGenerate = computed(() => Boolean(frame.value && crop.value) && stage.value === 'ready' && !reading.value && !capturing.value && !running.value && !renderError.value)
++const canDownload = computed(() => Boolean(result.value) && !stale.value && !running.value && !capturing.value && !reading.value)
++const formatLabel = computed(() => exportFormat.value === 'png' ? 'PNG' : 'JPG')
++const plannedName = computed(() => thumbnailFilename(file.value?.name ?? '', exportFormat.value))
++const outputSize = computed(() => result.value && !stale.value ? `${result.value.width} × ${result.value.height}` : unavailable.value)
++const outputBytes = computed(() => result.value && !stale.value ? formatImageBytes(result.value.size) : unavailable.value)
++const previewItems = computed(() => result.value ? [{ src: result.value.url, label: result.value.name, alt: previewAlt.value }] : [])
++const titleSummary = computed(() => selectedTime.value === null ? t('pages.thumbnail.noFrameSelected') : t('pages.thumbnail.selectedTime', { time: formatTimecode(selectedTime.value) }))
++const previewAlt = computed(() => t('pages.thumbnail.previewAlt', { time: formatTimecode(selectedTime.value ?? 0), ratio: ratioLabel.value }))
++const cropLabel = computed(() => t('pages.thumbnail.cropWindow', { ratio: ratioLabel.value }))
+ const cropWindow = computed(() => {
++  const bounds = frame.value
++  const rect = crop.value
++  if (bounds && rect) return { width: `${rect.width / bounds.width * 100}%`, height: `${rect.height / bounds.height * 100}%`, left: `${rect.x / bounds.width * 100}%`, top: `${rect.y / bounds.height * 100}%`, transform: 'none' }
+   const source = sourceRatio.value
+   const target = activeRatio.value
+-  return target < source
+-    ? { width: `${(target / source) * 100}%`, height: '100%' }
+-    : { width: '100%', height: `${(source / target) * 100}%` }
++  return target < source ? { width: `${target / source * 100}%`, height: '100%' } : { width: '100%', height: `${source / target * 100}%` }
+ })
+-const cropLabel = computed(() => t('pages.thumbnail.cropWindow', { ratio: ratioLabel.value }))
+-const previewAlt = computed(() => selectedTime.value === null
+-  ? t('pages.thumbnail.previewEmpty')
+-  : t('pages.thumbnail.previewAlt', { time: formatTimecode(selectedTime.value), ratio: ratioLabel.value }))
+-
+ const aspectOptions = computed(() => [
+   { value: 'original' as const, label: t('pages.thumbnail.aspectOriginal'), ratio: sourceRatio.value },
+   { value: '16:9' as const, label: '16:9', ratio: RATIOS['16:9'] },
+   { value: '9:16' as const, label: '9:16', ratio: RATIOS['9:16'] },
+   { value: '1:1' as const, label: '1:1', ratio: RATIOS['1:1'] },
+ ].map(option => ({ ...option, icon: ratioIcon(option.ratio) })))
+-const positionOptions = computed(() => [
+-  { value: 'top' as const, label: t('pages.thumbnail.posTop') },
+-  { value: 'center' as const, label: t('pages.thumbnail.posCenter') },
+-  { value: 'bottom' as const, label: t('pages.thumbnail.posBottom') },
+-])
+-const sizeOptions = computed(() => [
+-  { value: 'small' as const, label: t('pages.thumbnail.sizeSmall') },
+-  { value: 'medium' as const, label: t('pages.thumbnail.sizeMedium') },
+-  { value: 'large' as const, label: t('pages.thumbnail.sizeLarge') },
+-])
+-
+-const formatLabel = computed(() => exportFormat.value === 'png' ? 'PNG' : 'JPG')
+-const plannedName = computed(() => {
+-  const base = (file.value?.name ?? 'video').replace(/\.[^.]+$/, '') || 'video'
+-  return `${base}-thumbnail.${exportFormat.value}`
+-})
+-const titleSummary = computed(() => selectedTime.value === null
+-  ? t('pages.thumbnail.noFrameSelected')
+-  : t('pages.thumbnail.selectedTime', { time: formatTimecode(selectedTime.value) }))
+-
+-/** Local display helper: the scrubber and its labels share one time format. */
++const positionOptions = computed(() => ['top', 'center', 'bottom'].map(value => ({ value, label: t(`pages.thumbnail.pos${value[0]!.toUpperCase()}${value.slice(1)}`) })))
++const sizeOptions = computed(() => ['small', 'medium', 'large'].map(value => ({ value, label: t(`pages.thumbnail.size${value[0]!.toUpperCase()}${value.slice(1)}`) })))
++
+ function formatTimecode(seconds: number) {
+-  const total = Math.max(0, Math.floor(Number.isFinite(seconds) ? seconds : 0))
+-  const rest = String(total % 60).padStart(2, '0')
+-  const minutes = String(Math.floor(total / 60) % 60).padStart(2, '0')
+-  const hours = Math.floor(total / 3600)
++  const total = Math.floor(Math.max(0, Number.isFinite(seconds) ? seconds : 0) * 100) / 100
++  const whole = Math.floor(total)
++  const minutes = String(Math.floor(whole / 60) % 60).padStart(2, '0')
++  const rest = (total % 60).toFixed(2).padStart(5, '0')
++  const hours = Math.floor(whole / 3600)
+   return hours ? `${hours}:${minutes}:${rest}` : `${minutes}:${rest}`
+ }
+-
+-/** A 18px box keeps every ratio icon the same weight in the grid. */
+ function ratioIcon(ratio: number) {
+-  return ratio >= 1
+-    ? { width: '18px', height: `${Math.round((18 / ratio) * 10) / 10}px` }
+-    : { width: `${Math.round(18 * ratio * 10) / 10}px`, height: '18px' }
+-}
+-
++  return ratio >= 1 ? { width: '18px', height: `${18 / ratio}px` } : { width: `${18 * ratio}px`, height: '18px' }
++}
+ function releasePreview() {
+   videoEl.value?.pause()
+-  frameEl.value?.pause()
+   if (previewUrl.value) URL.revokeObjectURL(previewUrl.value)
+   previewUrl.value = ''
+ }
+-
++function releaseResult() {
++  previewOpen.value = false
++  if (result.value) URL.revokeObjectURL(result.value.url)
++  result.value = null
++}
++function invalidateEncoding() {
++  runToken++
++  runController?.abort()
++  runController = undefined
++  if (running.value) generation.value = 'idle'
++}
++function releaseFrame() {
++  captureToken++
++  captureController?.abort()
++  captureController = undefined
++  capturing.value = false
++  capturer.dispose()
++  frame.value?.dispose()
++  frame.value = null
++  crop.value = null
++  drag = undefined
++  releaseCanvas(previewCanvas.value)
++  renderError.value = ''
++  selectedTime.value = null
++  invalidateEncoding()
++}
++function failureKey(cause: unknown) {
++  if (cause instanceof ThumbnailError && cause.reason === 'title-too-long') return 'pages.thumbnail.titleTooLong'
++  if (cause instanceof ThumbnailError && ['encode', 'empty', 'mime', 'decode'].includes(cause.reason)) return 'pages.thumbnail.exportFailed'
++  return 'pages.thumbnail.frameUnavailable'
++}
++function drawPreview() {
++  const current = frame.value
++  const rect = crop.value
++  const canvas = previewCanvas.value
++  if (!current || !rect || !canvas) return
++  try {
++    const area = exportRect(rect, sourceBounds(current.width, current.height))
++    renderThumbnail(canvas, { source: current.image, crop: area, ...thumbnailOutputSize(area), title: title.value })
++    renderError.value = ''
++  }
++  catch (cause) { renderError.value = failureKey(cause) }
++}
++watch([frame, crop, title, previewCanvas], drawPreview, { flush: 'post' })
++watch(exportKey, () => { invalidateEncoding(); error.value = '' }, { flush: 'sync' })
++watch(aspect, () => {
++  if (frame.value) crop.value = initialCrop(sourceBounds(frame.value.width, frame.value.height), aspect.value)
++})
+ function onTimeUpdate() {
+-  const element = videoEl.value
+-  if (!element) return
+-  if (!scrubbing.value) scrubTime.value = element.currentTime
+-}
+-
++  if (videoEl.value && !scrubbing.value) scrubTime.value = videoEl.value.currentTime
++}
+ function onScrub(event: Event) {
+   const input = event.target
+   if (!(input instanceof HTMLInputElement)) return
+   const value = Number(input.value)
+   if (!Number.isFinite(value)) return
+   scrubTime.value = value
++  if (videoEl.value) { videoEl.value.pause(); videoEl.value.currentTime = value }
++}
++async function selectFrame() {
+   const element = videoEl.value
+-  if (element) element.currentTime = value
+-}
+-
+-function seekFrame(time: number) {
+-  const element = frameEl.value
+-  if (!element) return
+-  if (Math.abs(element.currentTime - time) < 0.001) {
+-    frameReady.value = true
+-    return
++  const selected = file.value
++  if (!element || !selected || stage.value !== 'ready' || reading.value) return
++  element.pause()
++  invalidateEncoding()
++  releaseResult()
++  const time = Number.isFinite(element.currentTime) ? Math.max(0, element.currentTime) : 0
++  const token = ++captureToken
++  captureController?.abort()
++  const current = new AbortController()
++  captureController = current
++  frame.value?.dispose()
++  frame.value = null
++  crop.value = null
++  selectedTime.value = time
++  capturing.value = true
++  renderError.value = ''
++  generation.value = 'idle'
++  try {
++    const captured = await capturer.capture(selected, time, current.signal)
++    if (token !== captureToken || current.signal.aborted) { captured.dispose(); return }
++    frame.value = captured
++    frameRevision.value++
++    crop.value = initialCrop(sourceBounds(captured.width, captured.height), aspect.value)
+   }
+-  frameReady.value = false
+-  element.currentTime = time
+-}
+-
+-function onFrameMetadata() {
+-  if (selectedTime.value === null) return
+-  seekFrame(selectedTime.value)
+-}
+-
+-function selectFrame() {
+-  const element = videoEl.value
+-  if (!element || stage.value !== 'ready') return
+-  // Pause first: the preview must show one stable frame, not a moving player.
+-  element.pause()
+-  const time = Number.isFinite(element.currentTime) ? Math.max(0, element.currentTime) : 0
+-  selectedTime.value = time
+-  frameBroken.value = false
+-  nextTick(() => seekFrame(time))
+-}
+-
+-function onFrameError(event: Event) {
+-  const element = event.currentTarget
+-  if (!(element instanceof HTMLVideoElement)) return
+-  if ((element.currentSrc || element.getAttribute('src') || '') !== previewUrl.value) return
+-  frameBroken.value = true
+-}
+-
+-watch(selectedTime, (time) => {
+-  if (time === null) return
+-  frameReady.value = false
+-  frameBroken.value = false
+-  seekFrame(time)
+-})
+-
++  catch (cause) {
++    if (token === captureToken && !current.signal.aborted) renderError.value = failureKey(cause)
++  }
++  finally {
++    if (token === captureToken) { capturing.value = false; captureController = undefined }
++  }
++}
++function startDrag(event: PointerEvent) {
++  const canvas = event.currentTarget
++  if (!(canvas instanceof HTMLCanvasElement) || !crop.value || !frame.value || aspect.value === 'original' || event.button !== 0) return
++  const box = canvas.getBoundingClientRect()
++  drag = { id: event.pointerId, x: event.clientX, y: event.clientY, rect: crop.value, scaleX: crop.value.width / box.width, scaleY: crop.value.height / box.height }
++  canvas.setPointerCapture(event.pointerId)
++  event.preventDefault()
++}
++function moveDrag(event: PointerEvent) {
++  if (!drag || drag.id !== event.pointerId || !frame.value) return
++  crop.value = dragCrop(drag.rect, (event.clientX - drag.x) * drag.scaleX, (event.clientY - drag.y) * drag.scaleY, sourceBounds(frame.value.width, frame.value.height))
++}
++function moveCrop(event: KeyboardEvent) {
++  if (!crop.value || !frame.value || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return
++  event.preventDefault()
++  const step = (event.shiftKey ? 10 : 1) * Math.max(1, Math.round(Math.min(crop.value.width, crop.value.height) / 100))
++  crop.value = dragCrop(crop.value, event.key === 'ArrowLeft' ? -step : event.key === 'ArrowRight' ? step : 0, event.key === 'ArrowUp' ? -step : event.key === 'ArrowDown' ? step : 0, sourceBounds(frame.value.width, frame.value.height))
++}
++async function generate() {
++  if (!canGenerate.value || !previewCanvas.value) return
++  drawPreview()
++  if (renderError.value) return
++  const token = ++runToken
++  const current = new AbortController()
++  runController = current
++  const key = exportKey.value
++  const name = plannedName.value
++  releaseResult()
++  generation.value = 'processing'
++  error.value = ''
++  try {
++    const encoded = await encodeThumbnail(previewCanvas.value, exportFormat.value, quality.value, current.signal)
++    if (token !== runToken || current.signal.aborted || key !== exportKey.value) return
++    result.value = { url: URL.createObjectURL(encoded.blob), name, width: encoded.width, height: encoded.height, size: encoded.blob.size, key }
++    generation.value = 'ready'
++  }
++  catch (cause) {
++    if (token === runToken && !current.signal.aborted) { error.value = failureKey(cause); generation.value = 'idle' }
++  }
++  finally { if (token === runToken) runController = undefined }
++}
++function cancelGeneration() {
++  if (capturing.value) releaseFrame()
++  invalidateEncoding()
++  generation.value = 'cancelled'
++}
++function download() {
++  if (!result.value || !canDownload.value) return
++  const link = document.createElement('a')
++  link.href = result.value.url
++  link.download = result.value.name
++  document.body.append(link)
++  try { link.click() }
++  catch { error.value = 'pages.thumbnail.downloadFailed' }
++  finally { link.remove() }
++}
+ function errorKey(cause: unknown) {
+   if (cause instanceof ProcessingError && cause.code === 'unsupported-format') return 'pages.thumbnail.unsupportedFormat'
+-  if (cause instanceof ProcessingError && cause.code === 'processing-failed') return 'pages.thumbnail.metadataFailed'
+   return 'pages.thumbnail.unreadable'
+ }
+-
+-function commit(selected: File, info: VideoMetadata, detected: VideoContainer | undefined) {
+-  releasePreview()
+-  file.value = selected
+-  metadata.value = info
+-  container.value = detected
+-  previewUrl.value = URL.createObjectURL(selected)
+-  stage.value = 'ready'
+-  // A new source always invalidates the old frame and the old cover draft.
+-  selectedTime.value = null
+-  scrubTime.value = 0
+-  frameReady.value = false
+-  frameBroken.value = false
+-  previewError.value = ''
+-  error.value = ''
+-  titleEnabled.value = false
+-  titleText.value = ''
+-}
+-
+ async function loadVideo(selected: File) {
++  if (!isSupportedVideoSelection(selected)) { error.value = 'pages.thumbnail.unsupported'; return }
+   const token = ++loadToken
+   controller?.abort()
++  releaseFrame()
++  releaseResult()
++  generation.value = 'idle'
+   const current = new AbortController()
+   controller = current
+   error.value = ''
+-  // A first file has no working preview to protect, so the workspace opens at once.
+   const initial = !file.value
+-  if (initial) {
+-    file.value = selected
+-    metadata.value = null
+-    container.value = undefined
+-    previewError.value = ''
+-    stage.value = 'loading'
+-  }
++  if (initial) { file.value = selected; metadata.value = null; container.value = undefined; previewError.value = ''; stage.value = 'loading' }
+   reading.value = true
+   let detected: VideoContainer | undefined
+   try {
+     detected = await detectVideoContainer(selected)
+     if (token !== loadToken) return
++    if (detected !== 'MP4' && detected !== 'WebM') throw new ProcessingError('unsupported-format', 'Choose an MP4 or WebM video.')
+     const info = await readVideoMetadata(selected, current.signal)
+     if (token !== loadToken) return
+-    commit(selected, info, detected)
++    releasePreview()
++    file.value = selected
++    metadata.value = info
++    container.value = detected
++    previewUrl.value = URL.createObjectURL(selected)
++    stage.value = 'ready'
++    previewError.value = ''
++    scrubTime.value = 0
++    scrubbing.value = false
++    generation.value = 'idle'
+   }
+   catch (cause) {
+-    if (token !== loadToken) return
+-    if (cause instanceof ProcessingError && cause.code === 'cancelled') return
+-    const key = errorKey(cause)
+-    if (initial) {
+-      // Keep the real file details, but never show a player that cannot play.
+-      container.value = detected
+-      previewError.value = key
+-      stage.value = 'preview-error'
+-    }
+-    else {
+-      // A failed replacement must not discard the video that already works.
+-      error.value = key
+-    }
++    if (token !== loadToken || current.signal.aborted) return
++    if (initial) { container.value = detected; previewError.value = errorKey(cause); stage.value = 'preview-error' }
++    else error.value = errorKey(cause)
+   }
+-  finally {
+-    if (token === loadToken) {
+-      reading.value = false
+-      controller = undefined
+-    }
+-  }
+-}
+-
+-function onSelect(files: File[]) {
+-  const selected = files[0]
+-  if (selected) void loadVideo(selected)
+-}
+-
+-function onInvalid() {
+-  error.value = 'pages.thumbnail.unsupported'
+-}
+-
+-function chooseReplacement() {
+-  if (reading.value) return
+-  replaceInput.value?.click()
+-}
+-
+-function isAcceptedVideo(selected: File) {
+-  const type = selected.type.toLowerCase()
+-  if (type === 'video/mp4' || type === 'video/webm') return true
+-  // Some drops arrive without a MIME type; the extension is only a hint.
+-  return !type && /\.(mp4|webm)$/i.test(selected.name)
+-}
+-
++  finally { if (token === loadToken) { reading.value = false; controller = undefined } }
++}
++function onSelect(files: File[]) { if (files[0]) void loadVideo(files[0]) }
++function onInvalid() { error.value = 'pages.thumbnail.unsupported' }
++function chooseReplacement() { if (!reading.value) replaceInput.value?.click() }
+ function onReplace(event: Event) {
+   const input = event.target
+   if (!(input instanceof HTMLInputElement)) return
+   const selected = input.files?.[0]
+   input.value = ''
+-  if (!selected) return
+-  if (!isAcceptedVideo(selected)) {
+-    error.value = 'pages.thumbnail.unsupported'
+-    return
+-  }
+-  void loadVideo(selected)
+-}
+-
++  if (selected) void loadVideo(selected)
++}
+ function onPreviewError(event: Event) {
+   const element = event.currentTarget
+   if (!(element instanceof HTMLVideoElement) || stage.value !== 'ready') return
+-  // Ignore a late error from a source this page already replaced.
+   if ((element.currentSrc || element.getAttribute('src') || '') !== previewUrl.value) return
+-  // Metadata was read successfully, so the file details stay accurate.
+   previewError.value = 'pages.thumbnail.unsupportedFormat'
+   stage.value = 'preview-error'
+ }
+-
+ function reset() {
+   loadToken++
+   controller?.abort()
+   controller = undefined
++  releaseFrame()
++  releaseResult()
+   releasePreview()
+   file.value = null
+   metadata.value = null
+@@ -331,15 +352,12 @@
+   error.value = ''
+   reading.value = false
+   stage.value = 'loading'
+-  selectedTime.value = null
+   scrubTime.value = 0
+-  frameReady.value = false
+-  frameBroken.value = false
++  scrubbing.value = false
+   titleEnabled.value = false
+   titleText.value = ''
+   generation.value = 'idle'
+ }
+-
+ onBeforeUnmount(reset)
+ </script>
+
+@@ -425,6 +443,7 @@
+               @pointerdown="scrubbing = true"
+               @pointerup="scrubbing = false"
+               @pointercancel="scrubbing = false"
++              @blur="scrubbing = false"
+               @input="onScrub"
+             >
+             <div class="thumb-scrub-times">
+@@ -459,38 +478,23 @@
+               <UIcon name="i-lucide-image" aria-hidden="true" />
+               <span>{{ t('pages.thumbnail.previewEmpty') }}</span>
+             </p>
+-            <p v-else-if="frameBroken" class="thumb-frame-empty">
+-              <UIcon name="i-lucide-image-off" aria-hidden="true" />
+-              <span>{{ t('pages.thumbnail.frameUnavailable') }}</span>
+-            </p>
+-            <div
+-              v-else
+-              class="thumb-frame"
+-              :style="{ '--thumb-ratio': activeRatio }"
+-              :aria-label="previewAlt"
+-              role="group"
+-            >
+-              <video
+-                ref="frameEl"
+-                class="thumb-frame-video"
+-                :src="previewUrl || undefined"
+-                preload="auto"
+-                muted
+-                playsinline
+-                tabindex="-1"
+-                aria-hidden="true"
+-                @loadedmetadata="onFrameMetadata"
+-                @seeked="frameReady = true"
+-                @error="onFrameError"
++            <div v-else class="thumb-frame" :style="{ '--thumb-ratio': activeRatio }">
++              <canvas
++                v-if="frame"
++                ref="previewCanvas"
++                class="thumb-frame-canvas"
++                role="img"
++                :aria-label="previewAlt"
++                aria-describedby="thumb-crop-help"
++                tabindex="0"
++                @pointerdown="startDrag"
++                @pointermove="moveDrag"
++                @pointerup="drag = undefined"
++                @pointercancel="drag = undefined"
++                @lostpointercapture="drag = undefined"
++                @keydown="moveCrop"
+               />
+-              <div
+-                v-if="titleVisible"
+-                class="thumb-title"
+-                :class="[`thumb-title-${titlePosition}`, `thumb-title-${titleColor}`, `thumb-title-${titleSize}`]"
+-              >{{ trimmedTitle }}</div>
+-              <p v-if="!frameReady" class="thumb-frame-status" role="status">
+-                {{ t('pages.thumbnail.frameLoading') }}
+-              </p>
++              <p v-if="capturing" class="thumb-frame-status" role="status">{{ t('pages.thumbnail.frameLoading') }}</p>
+             </div>
+           </div>
+           <p class="thumb-hint">{{ t('pages.thumbnail.previewNote') }}</p>
+@@ -528,8 +532,8 @@
+           </dl>
+         </div>
+
+-        <p v-if="error" class="thumb-error" role="alert">
+-          <UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ t(error) }}
++        <p v-if="error || renderError" class="thumb-error" role="alert">
++          <UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ t(error || renderError) }}
+         </p>
+       </div>
+
+@@ -558,7 +562,7 @@
+               </div>
+             </div>
+           </div>
+-          <p class="thumb-hint">{{ t('pages.thumbnail.cropNote') }}</p>
++          <p id="thumb-crop-help" class="thumb-hint">{{ t('pages.thumbnail.cropNote') }}</p>
+         </div>
+
+         <hr class="thumb-divider">
+@@ -673,7 +677,7 @@
+             </div>
+             <div>
+               <dt>{{ t('pages.thumbnail.outputSize') }}</dt>
+-              <dd>{{ unavailable }}</dd>
++              <dd>{{ outputSize }}</dd>
+             </div>
+             <div>
+               <dt>{{ t('pages.thumbnail.outputFormat') }}</dt>
+@@ -681,7 +685,7 @@
+             </div>
+             <div>
+               <dt>{{ t('pages.thumbnail.outputFileSize') }}</dt>
+-              <dd>{{ unavailable }}</dd>
++              <dd>{{ outputBytes }}</dd>
+             </div>
+           </dl>
+         </div>
+@@ -694,19 +698,26 @@
+               <span class="thumb-status-detail">{{ t('pages.thumbnail.notGeneratedBody') }}</span>
+             </span>
+           </p>
+-          <!-- Disabled on purpose: the canvas pipeline is not wired up in this step. -->
+-          <button type="button" class="thumb-button thumb-button-primary" disabled aria-describedby="thumb-generate-note">
++          <p v-if="stale" class="thumb-status" role="status">{{ t('pages.thumbnail.staleNote') }}</p>
++          <p v-else-if="generation === 'ready'" class="thumb-status" role="status">{{ t('pages.thumbnail.ready') }}</p>
++          <p v-else-if="generation === 'cancelled'" class="thumb-status" role="status">{{ t('pages.thumbnail.cancelled') }}</p>
++          <p v-if="running" class="thumb-status" role="status">{{ t('pages.thumbnail.generating') }}</p>
++          <button type="button" class="thumb-button thumb-button-primary" :disabled="!canGenerate" :aria-busy="running" aria-describedby="thumb-generate-note" @click="generate">
+             <UIcon name="i-lucide-image-plus" aria-hidden="true" />{{ t('pages.thumbnail.generate') }}
+           </button>
+           <p id="thumb-generate-note" class="thumb-hint">{{ t('pages.thumbnail.generateNote') }}</p>
+-          <button type="button" class="thumb-button thumb-button-secondary" disabled aria-describedby="thumb-download-note">
++          <button type="button" class="thumb-button thumb-button-secondary" :disabled="!canDownload" aria-describedby="thumb-download-note" @click="download">
+             <UIcon name="i-lucide-download" aria-hidden="true" />{{ t('pages.thumbnail.download') }}
+           </button>
+           <p id="thumb-download-note" class="thumb-hint">{{ t('pages.thumbnail.downloadNote') }}</p>
++          <button v-if="running || capturing" type="button" class="thumb-button thumb-button-quiet" @click="cancelGeneration">{{ t('common.cancel') }}</button>
++          <button v-if="canDownload" type="button" class="thumb-button thumb-button-quiet" @click="previewOpen = true">{{ t('common.preview') }}</button>
+           <span class="thumb-local"><UIcon name="i-lucide-shield-check" aria-hidden="true" />{{ t('common.processedLocally') }}</span>
+         </div>
+       </aside>
+     </section>
++    <ImagePreviewer v-model:open="previewOpen" :items="previewItems" />
++    <ToolsFacts id="video-thumbnail" />
+   </div>
+ </template>
+
+@@ -764,7 +775,9 @@
+   background: #15191f;
+   container-type: inline-size;
+ }
+-.thumb-frame-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
++.thumb-frame-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
++.thumb-frame-canvas:focus-visible { outline: 2px solid var(--color-primary-container); outline-offset: -3px; }
++.thumb-frame-canvas:active { cursor: grabbing; }
+ .thumb-tool .thumb-frame-status { position: absolute; inset: auto 0 0; margin: 0; padding: 6px 10px; background: rgb(15 23 42 / 62%); color: #e2e8f0; font-size: 11px; line-height: 16px; text-align: center; }
+ .thumb-title { position: absolute; left: 0; right: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; padding: 6cqw; font-weight: 700; line-height: 1.22; letter-spacing: -.01em; text-align: center; overflow-wrap: anywhere; }
+ .thumb-title-top { top: 0; }
+@@ -801,7 +814,7 @@
+ .thumb-ratio-grid label:has(input:focus-visible) { outline: 2px solid var(--color-primary-container); outline-offset: 2px; }
+ .thumb-ratio-icon { flex: 0 0 auto; border: 1.5px solid currentColor; border-radius: 2px; opacity: .75; }
+
+-/* Source frame with the output window inside it: structure only, no drag yet. */
++/* Source frame schematic mirrors the current crop position. */
+ .thumb-crop { display: grid; place-items: center; padding: 10px; border-radius: 12px; background: var(--color-surface-container-low); }
+ /* Capped so the schematic never becomes the tallest block in the panel. */
+ .thumb-crop-source { position: relative; width: 100%; max-width: 168px; border-radius: 6px; background: #e3e7f0; box-shadow: inset 0 0 0 1px rgb(15 23 42 / 8%); }
+@@ -843,8 +856,8 @@
+
+ .thumb-divider { margin: 2px 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--color-outline-variant) 45%, transparent); }
+ .thumb-output { display: grid; gap: 6px; margin: 0; }
+-.thumb-output > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); gap: 12px; align-items: baseline; }
+-.thumb-output dt { color: var(--color-secondary); font-size: 12px; line-height: 18px; }
++.thumb-output > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: baseline; }
++.thumb-output dt { min-width: 0; color: var(--color-secondary); font-size: 12px; line-height: 18px; overflow-wrap: anywhere; }
+ .thumb-output dd { margin: 0; min-width: 0; color: var(--color-on-surface); font-size: 12px; line-height: 18px; font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; }
+ .thumb-output-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+--- a/app/processing/video-contact-sheet/encode.ts
++++ b/app/processing/video-contact-sheet/encode.ts
+@@ -1,4 +1,5 @@
+ import { ProcessingError, throwIfProcessingAborted } from '../errors'
++import { openCompressionImage } from '../image-compression/image'
+ import { ContactSheetError } from './errors'
+ import type { ContactSheetFormat } from './types'
+
+@@ -38,30 +39,10 @@
+ }
+
+ /** Decode the encoded image and report its real pixel size. */
+-async function measureImage(blob: Blob): Promise<{ width: number, height: number }> {
+-  if (typeof createImageBitmap === 'function') {
+-    try {
+-      const bitmap = await createImageBitmap(blob)
+-      try { return { width: bitmap.width, height: bitmap.height } }
+-      finally { bitmap.close() }
+-    }
+-    catch {
+-      // Some browsers refuse large bitmaps; the <img> path below still verifies.
+-    }
+-  }
+-  return await new Promise((resolve, reject) => {
+-    const url = URL.createObjectURL(blob)
+-    const image = new Image()
+-    image.onload = () => {
+-      URL.revokeObjectURL(url)
+-      resolve({ width: image.naturalWidth, height: image.naturalHeight })
+-    }
+-    image.onerror = () => {
+-      URL.revokeObjectURL(url)
+-      reject(new ContactSheetError('decode', 'The exported image could not be decoded.'))
+-    }
+-    image.src = url
+-  })
++async function measureImage(blob: Blob, signal?: AbortSignal): Promise<{ width: number, height: number }> {
++  const source = await openCompressionImage(new File([blob], 'encoded-image', { type: blob.type }), signal)
++  try { return { width: source.width, height: source.height } }
++  finally { source.dispose() }
+ }
+
+ /**
+@@ -84,9 +65,10 @@
+   }
+   let measured: { width: number, height: number }
+   try {
+-    measured = await measureImage(blob)
++    measured = await measureImage(blob, signal)
+   }
+   catch (cause) {
++    if (cause instanceof ProcessingError && cause.code === 'cancelled') throw cause
+     if (cause instanceof ContactSheetError) throw cause
+     throw new ContactSheetError('decode', 'The exported image could not be decoded.', { cause })
+   }
+--- a/app/processing/video-mute/inspect.test.ts
++++ b/app/processing/video-mute/inspect.test.ts
+@@ -17,13 +17,16 @@
+   assert.equal(await detectVideoContainer(brand('isom')), 'MP4')
+   assert.equal(await detectVideoContainer(brand('mp42')), 'MP4')
+   assert.equal(await detectVideoContainer(brand('qt  ')), 'MOV')
+-  assert.equal(await detectVideoContainer(header(0x1a, 0x45, 0xdf, 0xa3)), 'WebM')
++  assert.equal(await detectVideoContainer(header(0x1a, 0x45, 0xdf, 0xa3, 0x87, 0x42, 0x82, 0x84, 0x77, 0x65, 0x62, 0x6d)), 'WebM')
+ })
+
+ test('container detection reports unknown headers instead of guessing', async () => {
+   assert.equal(await detectVideoContainer(header(0, 0, 0, 0)), undefined)
+   assert.equal(await detectVideoContainer(new Blob([])), undefined)
+   assert.equal(await detectVideoContainer(new Blob([new Uint8Array([0x66, 0x74, 0x79])])), undefined)
++  assert.equal(await detectVideoContainer(header(0x1a, 0x45, 0xdf, 0xa3)), undefined, 'EBML magic alone is not WebM')
++  const mkv = new TextEncoder().encode('matroska')
++  assert.equal(await detectVideoContainer(new Blob([new Uint8Array([0x1a, 0x45, 0xdf, 0xa3, 0x8b, 0x42, 0x82, 0x88, ...mkv])])), undefined)
+ })
+
+ test('duration uses minutes below an hour and hours above it', () => {
+--- a/app/processing/video-mute/inspect.ts
++++ b/app/processing/video-mute/inspect.ts
+@@ -5,25 +5,54 @@
+
+ export type VideoContainer = 'MP4' | 'WebM' | 'MOV'
+
+-/** "ftyp" + major brand, or the 4-byte EBML magic number. */
+-const HEADER_BYTES = 12
++/** Bounded ISO/EBML header read; never read the entire video to sniff it. */
++const HEADER_BYTES = 4096
+
+ function ascii(bytes: Uint8Array, start: number, end: number) {
+   return String.fromCharCode(...bytes.subarray(start, end))
+ }
+
++function vint(bytes: Uint8Array, offset: number, keepMarker = false) {
++  const first = bytes[offset] ?? 0
++  let length = 1
++  while (length <= 8 && !(first & (0x80 >> (length - 1)))) length++
++  if (length > 8 || offset + length > bytes.length) return undefined
++  let value = keepMarker ? first : first & (0xff >> length)
++  for (let index = 1; index < length; index++) value = value * 256 + bytes[offset + index]!
++  return Number.isSafeInteger(value) ? { length, value } : undefined
++}
++
++/** WebM and MKV share the EBML magic. Only the header's DocType distinguishes them. */
++function isWebm(bytes: Uint8Array) {
++  const header = vint(bytes, 4)
++  if (!header) return false
++  const end = 4 + header.length + header.value
++  if (end > bytes.length) return false
++  for (let offset = 4 + header.length; offset < end;) {
++    const id = vint(bytes, offset, true)
++    if (!id) return false
++    const size = vint(bytes, offset + id.length)
++    if (!size) return false
++    const start = offset + id.length + size.length
++    if (start + size.value > end) return false
++    if (id.value === 0x4282) return size.value === 4 && ascii(bytes, start, start + 4) === 'webm'
++    offset = start + size.value
++  }
++  return false
++}
++
+ /**
+  * Reads the first bytes of the file. An ISO base media header ("ftyp") is MP4
+- * unless the brand is QuickTime; an EBML header is the Matroska family, which
+- * browsers play as WebM. Never throws: an unreadable header is simply unknown.
++ * unless the brand is QuickTime; EBML must explicitly declare DocType webm.
++ * Never throws: an unreadable header is simply unknown.
+  */
+ export async function detectVideoContainer(file: Blob): Promise<VideoContainer | undefined> {
+   try {
+     const header = new Uint8Array(await file.slice(0, HEADER_BYTES).arrayBuffer())
+-    if (header.length >= HEADER_BYTES && ascii(header, 4, 8) === 'ftyp') {
++    if (header.length >= 12 && ascii(header, 4, 8) === 'ftyp') {
+       return ascii(header, 8, 12) === 'qt  ' ? 'MOV' : 'MP4'
+     }
+-    if (header.length >= 4 && header[0] === 0x1a && header[1] === 0x45 && header[2] === 0xdf && header[3] === 0xa3) return 'WebM'
++    if (header[0] === 0x1a && header[1] === 0x45 && header[2] === 0xdf && header[3] === 0xa3 && isWebm(header)) return 'WebM'
+     return undefined
+   }
+   catch {
+--- a/app/processing/video-mute/logic.test.ts
++++ b/app/processing/video-mute/logic.test.ts
+@@ -273,6 +273,20 @@
+   await assert.rejects(removeVideoAudio(new Uint8Array([1]), source, failed.engine), (error: unknown) => error instanceof VideoMuteError && error.code === 'copy-failed')
+   assert.equal(failed.files.size, 0)
+
++  const partial = fakeEngine(silent, 1)
++  const exec = partial.engine.exec
++  partial.engine.exec = async (args, options) => {
++    await exec(args, options)
++    partial.files.set('output.mp4', new Uint8Array([1, 2, 3]))
++    return 1
++  }
++  await assert.rejects(removeVideoAudio(new Uint8Array([1]), source, partial.engine), (error: unknown) => error instanceof VideoMuteError && error.code === 'copy-failed')
++  assert.equal(partial.files.size, 0)
++
++  const probeFailure = fakeEngine(silent, 0, 1)
++  await assert.rejects(inspectVideo(new Uint8Array([1]), 'MP4', probeFailure.engine), (error: unknown) => error instanceof VideoMuteError && error.code === 'corrupt')
++  assert.equal(probeFailure.files.size, 0)
++
+   const quirk = fakeEngine(probeBody({
+     streams: [{ codec_type: 'video', codec_name: 'h264', width: 160, height: 120, duration: '1.0' }],
+   }), -1, -1)
+--- a/app/processing/video-mute/processor.ts
++++ b/app/processing/video-mute/processor.ts
+@@ -59,7 +59,7 @@
+   // document is the result. An empty object plus a non-zero exit means
+   // FFprobe rejected the file ("moov atom not found"), which is corrupt input.
+   const trimmed = body.trim()
+-  const parsed = interpretProbe(trimmed.startsWith('{') ? 0 : exitCode, trimmed)
++  const parsed = interpretProbe(exitCode === -1 && trimmed.startsWith('{') ? 0 : exitCode, trimmed)
+   if (parsed.ok) return parsed.summary
+   if (parsed.code === 'unreadable' && exitCode !== 0) {
+     throw new VideoMuteError(kind === 'source' ? 'corrupt' : 'output-unreadable')
+@@ -109,6 +109,9 @@
+     onPhase?.('removing')
+     const exitCode = await engine.exec(removeAudioArgs(inputName, outputName, source.videoStreamIndex), { signal, onProgress })
+     throwIfAborted(signal)
++    // The pinned core also reports -1 on a completed command; positive codes
++    // and timeout codes are failures even if a partial output file exists.
++    if (exitCode !== 0 && exitCode !== -1) throw new VideoMuteError('copy-failed')
+     let produced: Uint8Array | undefined
+     try {
+       produced = await engine.readFile(outputName)
+--- a/app/processing/video-thumbnail/capture.ts
++++ b/app/processing/video-thumbnail/capture.ts
+@@ -3,6 +3,7 @@
+ import { openVideo, type VideoSource } from '../video-frames/open'
+ import { seekVideoFrame } from '../video-frames/seek'
+ import { ThumbnailError } from './errors'
++import { thumbnailOutputSize } from './crop'
+
+ export interface CapturedFrame {
+   /** Full-resolution snapshot of the frame that was on screen. */
+@@ -45,6 +46,7 @@
+ export class FrameCapturer {
+   private source?: VideoSource
+   private file?: File
++  private generation = 0
+   private probe?: (source: CanvasImageSource) => boolean
+   /** Captures are serialised: two seeks on one element would race. */
+   private chain: Promise<unknown> = Promise.resolve()
+@@ -59,6 +61,7 @@
+   }
+
+   dispose(): void {
++    this.generation++
+     this.source?.dispose()
+     this.source = undefined
+     this.file = undefined
+@@ -68,7 +71,12 @@
+     if (this.source && this.file === file) return this.source.video
+     // A different file invalidates the previous element and its Blob URL.
+     this.dispose()
++    const generation = this.generation
+     const source = await openVideo(file, signal, { attach: true })
++    if (generation !== this.generation || signal?.aborted) {
++      source.dispose()
++      throw new ProcessingError('cancelled', 'Processing cancelled')
++    }
+     this.source = source
+     this.file = file
+     return source.video
+@@ -94,10 +102,11 @@
+     if (presented === false) await settleAfterSeek()
+     throwIfProcessingAborted(signal)
+
+-    const { videoWidth: width, videoHeight: height } = video
+-    if (!Number.isSafeInteger(width) || !Number.isSafeInteger(height) || width < 1 || height < 1) {
++    const { videoWidth, videoHeight } = video
++    if (!Number.isSafeInteger(videoWidth) || !Number.isSafeInteger(videoHeight) || videoWidth < 1 || videoHeight < 1) {
+       throw new ThumbnailError('frame', 'This video frame has no usable size.')
+     }
++    const { width, height } = thumbnailOutputSize({ x: 0, y: 0, width: videoWidth, height: videoHeight })
+
+     this.probe ??= createFrameProbe()
+     // An element that never presented a frame draws nothing at all.
+--- a/app/processing/video-thumbnail/encode.ts
++++ b/app/processing/video-thumbnail/encode.ts
+@@ -1,4 +1,5 @@
+ import { ProcessingError, throwIfProcessingAborted } from '../errors'
++import { openCompressionImage } from '../image-compression/image'
+ import { ThumbnailError } from './errors'
+ import type { EncodedThumbnail, ThumbnailFormat } from './types'
+
+@@ -30,30 +31,10 @@
+ }
+
+ /** Decode the encoded image and report its real pixel size. */
+-async function measureImage(blob: Blob): Promise<{ width: number, height: number }> {
+-  if (typeof createImageBitmap === 'function') {
+-    try {
+-      const bitmap = await createImageBitmap(blob)
+-      try { return { width: bitmap.width, height: bitmap.height } }
+-      finally { bitmap.close() }
+-    }
+-    catch {
+-      // Some browsers refuse large bitmaps; the <img> path below still verifies.
+-    }
+-  }
+-  return await new Promise((resolve, reject) => {
+-    const url = URL.createObjectURL(blob)
+-    const image = new Image()
+-    image.onload = () => {
+-      URL.revokeObjectURL(url)
+-      resolve({ width: image.naturalWidth, height: image.naturalHeight })
+-    }
+-    image.onerror = () => {
+-      URL.revokeObjectURL(url)
+-      reject(new ThumbnailError('decode', 'The exported image could not be decoded.'))
+-    }
+-    image.src = url
+-  })
++async function measureImage(blob: Blob, signal?: AbortSignal): Promise<{ width: number, height: number }> {
++  const source = await openCompressionImage(new File([blob], 'encoded-image', { type: blob.type }), signal)
++  try { return { width: source.width, height: source.height } }
++  finally { source.dispose() }
+ }
+
+ /**
+@@ -78,9 +59,10 @@
+   }
+   let measured: { width: number, height: number }
+   try {
+-    measured = await measureImage(blob)
++    measured = await measureImage(blob, signal)
+   }
+   catch (cause) {
++    if (cause instanceof ProcessingError && cause.code === 'cancelled') throw cause
+     if (cause instanceof ThumbnailError) throw cause
+     throw new ThumbnailError('decode', 'The exported image could not be decoded.', { cause })
+   }
+--- a/app/processing/video-thumbnail/text.test.ts
++++ b/app/processing/video-thumbnail/text.test.ts
+@@ -152,6 +152,12 @@
+   assert.throws(() => layout('\n\t'), /title/i)
+ })
+
++test('oversized titles and text that cannot fit a tiny image are rejected', () => {
++  assert.throws(() => layout('A'.repeat(81)), /80 characters/)
++  assert.throws(() => layout('Title', { width: 64, height: 8 }), /too tall/)
++  assert.throws(() => layout('界', { width: 8, height: 64 }), /too long/)
++})
++
+ test('wrapping is stable for repeated calls with the same input', () => {
+   const first = wrapTitle('one two three four five six seven', 300, thumbnailFont(40), measure)
+   const second = wrapTitle('one two three four five six seven', 300, thumbnailFont(40), measure)
+--- a/app/processing/video-thumbnail/text.ts
++++ b/app/processing/video-thumbnail/text.ts
+@@ -154,7 +154,7 @@
+ function fits(text: string, width: number, fontSize: number, measure: TextMeasurer): string[] | null {
+   const font = thumbnailFont(fontSize)
+   const lines = wrapTitle(text, titleMaxWidth(width), font, measure)
+-  return lines.length <= TITLE_MAX_LINES ? lines : null
++  return lines.length <= TITLE_MAX_LINES && lines.every(line => measure(line, font) <= titleMaxWidth(width)) ? lines : null
+ }
+
+ /** Largest font size that keeps the whole title inside three lines. */
+@@ -191,10 +191,12 @@
+   // A single-line input still tolerates pasted newlines and tabs.
+   const trimmed = text.replace(/\s+/gu, ' ').trim()
+   if (!trimmed) throw new ProcessingError('invalid-input', 'Enter a title or turn the title off.')
++  if (trimmed.length > TITLE_MAX_LENGTH) throw new ThumbnailError('title-too-long', 'Use at most 80 characters for the title.')
+
+   const { lines, fontSize, font } = fitTitle(trimmed, width, height, size, measure)
+   const lineHeight = fontSize * LINE_HEIGHT_RATIO
+   const blockHeight = lines.length * lineHeight
++  if (blockHeight > height) throw new ThumbnailError('title-too-long', 'This title is too tall for the thumbnail.')
+   const margin = Math.max(MIN_VERTICAL_MARGIN, Math.round(height * VERTICAL_MARGIN_RATIO))
+   const requested = position === 'top'
+     ? margin
+--- a/public/llms-full.txt
++++ b/public/llms-full.txt
+@@ -57,6 +57,8 @@
+ ### Video Tools
+
+ - [Video Frame Extractor](https://webify.tools/en/video-tools/video-frame-extractor): Extract still frames from a video directly in your browser.
++- [Video Thumbnail Generator](https://webify.tools/en/video-tools/video-thumbnail): Create custom video thumbnails from any frame. Crop, add text, and download your cover image — right in your browser.
++- [Video Contact Sheet Generator](https://webify.tools/en/video-tools/video-contact-sheet): Capture frames at even intervals from an MP4 or WebM video and combine them into one image with timestamps.
+ - [Remove Audio from Video](https://webify.tools/en/video-tools/video-mute): Remove audio tracks from an MP4 or WebM video in your browser without re-encoding the picture.
+
+ ### Privacy Tools
+@@ -72,8 +74,6 @@
+
+ These planned tools cannot process files yet. No operational URLs are published here.
+
+-- **Video Thumbnail** — Coming Soon. Planned tool: Pick a frame from a local video and save it as a PNG or JPG.
+-- **Video Contact Sheet Generator** — Coming Soon. Planned tool: Capture frames at even intervals and combine them into one image, with optional timestamps.
+
+ ### Other homepage ideas
+
+@@ -90,9 +90,9 @@
+
+ ## Public page inventory
+
+-150 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
+-
+-### English (en) — 30 pages
++160 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
++
++### English (en) — 32 pages
+
+ #### General Information
+
+@@ -843,6 +843,38 @@
+
+ **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
++##### Video Thumbnail Generator
++
++- Canonical URL: [https://webify.tools/en/video-tools/video-thumbnail](https://webify.tools/en/video-tools/video-thumbnail)
++- Title: Video Thumbnail Generator — Make a Cover From Any Frame | Webify
++- Description: Pick a frame from a local video, crop it to 16:9, 9:16 or 1:1, add a title, and export a PNG or JPG thumbnail in your browser. Nothing is uploaded.
++
++- Status: Available
++- Category: Video Tools
++- Purpose: Create custom video thumbnails from any frame. Crop, add text, and download your cover image — right in your browser.
++- Input formats: One local MP4 or WebM video that your browser can decode.
++- Output: One PNG or JPG thumbnail in the original ratio, 16:9, 9:16 or 1:1, with an optional title of up to 80 characters.
++- How to use: Choose a video, select a frame, adjust the crop and title, generate the thumbnail, then preview and download it.
++- Limitations: No URLs or batch processing. Large source frames are scaled down to at most 4096 pixels per edge and 16 million pixels; images are never upscaled. Titles must fit within three lines.
++
++**File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
++
++##### Video Contact Sheet Generator
++
++- Canonical URL: [https://webify.tools/en/video-tools/video-contact-sheet](https://webify.tools/en/video-tools/video-contact-sheet)
++- Title: Video Contact Sheet Generator — MP4 & WebM Frame Grid | Webify
++- Description: Capture frames at even intervals from an MP4 or WebM video and combine them into one timestamped image. Choose 4–25 frames, grid columns, spacing and background, then download PNG or JPG. Nothing is uploaded.
++
++- Status: Available
++- Category: Video Tools
++- Purpose: Capture frames at even intervals from an MP4 or WebM video and combine them into one image with timestamps.
++- Input formats: One local MP4 or WebM video that your browser can decode.
++- Output: One PNG or JPG contact sheet with 4, 9, 16 or 25 evenly spaced frames, optional timestamps and frame numbers.
++- How to use: Choose a video, set the frame count, columns, spacing and background, generate the sheet, then preview and download it.
++- Limitations: No URLs, batch processing, scene detection or custom sample times. Frames are not upscaled and are limited to 480 pixels on their longest edge. The output is limited to 4096 pixels per edge and 16 million pixels.
++
++**File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
++
+ ##### Remove Audio from Video
+
+ - Canonical URL: [https://webify.tools/en/video-tools/video-mute](https://webify.tools/en/video-tools/video-mute)
+@@ -852,7 +884,7 @@
+ - Status: Available
+ - Category: Video Tools
+ - Purpose: Remove audio tracks from an MP4 or WebM video in your browser without re-encoding the picture.
+-- Input formats: One MP4 or WebM video from your device. The limit is 100 MB when the browser reports a desktop with more than 4 GB of memory, and 50 MB on a phone or when the device class is unknown.
++- Input formats: One local MP4 or WebM video. The input limit is 50 MB or 100 MB, based on browser device information. Phones, low-memory devices and browsers without usable device hints use the 50 MB limit.
+ - Output: A video in the same container. The first video stream is copied, not re-encoded. Audio, subtitle, and data streams are removed.
+ - How to use: Choose a video, wait for the audio-track check, remove the audio, then preview and download the result.
+ - Limitations: MOV, AVI, MKV, web links, and batch files are unsupported. If the video stream cannot be copied, processing stops instead of re-encoding. Extra video streams are not kept. The FFmpeg engine (GPL-2.0-or-later) loads from this site when a video is checked; the video is not uploaded.
+@@ -911,7 +943,7 @@
+
+ **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+-### 简体中文 (zh-cn) — 30 pages
++### 简体中文 (zh-cn) — 32 pages
+
+ #### General Information
+
+@@ -1662,6 +1694,38 @@
+
+ **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
++##### 视频封面生成器
++
++- Canonical URL: [https://webify.tools/zh-cn/video-tools/video-thumbnail](https://webify.tools/zh-cn/video-tools/video-thumbnail)
++- Title: 视频封面生成器 — 用任意画面制作视频封面 | Webify
++- Description: 从本地视频选一帧，裁成 16:9、9:16 或 1:1，加上标题，在浏览器中导出 PNG 或 JPG 封面。文件不会上传。
++
++- Status: Available
++- Category: 视频工具
++- Purpose: 从视频任意画面制作自定义封面。裁切、加字，在浏览器里直接下载封面图片。
++- 输入格式: 一段本地 MP4 或 WebM 视频，需浏览器支持解码。
++- 输出结果: 一张原始比例、16:9、9:16 或 1:1 的 PNG 或 JPG 缩略图，可添加最多 80 个字符的标题。
++- 使用方法: 选择视频并选取一帧，调整裁剪位置与标题，生成缩略图后预览并下载。
++- 限制: 不支持网址或批量处理。大尺寸源帧会缩小至每边最多 4096 像素、总像素最多 1600 万，图片不会放大；标题必须能在三行内完整显示。
++
++**文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
++
++##### 视频联络表生成器
++
++- Canonical URL: [https://webify.tools/zh-cn/video-tools/video-contact-sheet](https://webify.tools/zh-cn/video-tools/video-contact-sheet)
++- Title: 视频联络表生成器 — MP4 / WebM 多帧总览 | Webify
++- Description: 按等间隔截取 MP4 或 WebM 视频画面，拼成一张带时间戳的联络表图片。可选 4–25 帧、列数、间距与背景，并导出 PNG 或 JPG，全程在浏览器本地完成。
++
++- Status: Available
++- Category: 视频工具
++- Purpose: 按等间隔截取 MP4 或 WebM 视频画面，拼成一张带时间戳的图片。
++- 输入格式: 一段本地 MP4 或 WebM 视频，需浏览器支持解码。
++- 输出结果: 一张 PNG 或 JPG 联络表，包含 4、9、16 或 25 张等间隔截帧，可添加时间戳和帧编号。
++- 使用方法: 选择视频，设置帧数、列数、间距和背景，生成联络表后预览并下载。
++- 限制: 不支持网址、批量处理、场景检测或自定义采样时间。单帧不放大，最长边不超过 480 像素；输出每边不超过 4096 像素，总像素不超过 1600 万。
++
++**文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
++
+ ##### 去除视频音轨
+
+ - Canonical URL: [https://webify.tools/zh-cn/video-tools/video-mute](https://webify.tools/zh-cn/video-tools/video-mute)
+@@ -1671,7 +1735,7 @@
+ - Status: Available
+ - Category: 视频工具
+ - Purpose: 在浏览器中移除 MP4 或 WebM 视频的音轨，不重新编码画面。
+-- 输入格式: 本地的一个 MP4 或 WebM 视频。浏览器能确认是内存超过 4 GB 的桌面设备时，上限为 100 MB；手机或无法判断设备类型时，上限为 50 MB。
++- 输入格式: 一段本地 MP4 或 WebM 视频。根据浏览器提供的设备信息，文件上限为 50 MB 或 100 MB；手机、低内存设备或无法提供有效设备信息的浏览器使用 50 MB 上限。
+ - 输出结果: 同一容器的视频。第一条视频流按原编码复制，不重新编码。音轨、字幕和数据流会被移除。
+ - 使用方法: 选择视频，等待音轨检测，移除音轨，然后预览并下载结果。
+ - 限制: 不支持 MOV、AVI、MKV、视频链接和批量文件。视频流无法直接复制时会停止，不会改成有损转码。多余的视频流不会保留。检测视频时会从本站加载 FFmpeg 引擎（GPL-2.0-or-later）；视频本身不会上传。
+@@ -1730,7 +1794,7 @@
+
+ **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+-### 繁體中文 (zh-tw) — 30 pages
++### 繁體中文 (zh-tw) — 32 pages
+
+ #### General Information
+
+@@ -2481,6 +2545,38 @@
+
+ **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
++##### 影片封面產生器
++
++- Canonical URL: [https://webify.tools/zh-tw/video-tools/video-thumbnail](https://webify.tools/zh-tw/video-tools/video-thumbnail)
++- Title: 影片封面產生器 — 用任意畫面製作影片封面 | Webify
++- Description: 從本機影片挑一個影格，裁成 16:9、9:16 或 1:1，加上標題，在瀏覽器中匯出 PNG 或 JPG 封面。檔案不會上傳。
++
++- Status: Available
++- Category: 影片工具
++- Purpose: 從影片任意畫面製作自訂封面。裁切、加字，在瀏覽器裡直接下載封面圖片。
++- 輸入格式: 一段本機 MP4 或 WebM 影片，需瀏覽器支援解碼。
++- 輸出結果: 一張原始比例、16:9、9:16 或 1:1 的 PNG 或 JPG 縮圖，可加入最多 80 個字元的標題。
++- 使用方法: 選擇影片並選取影格，調整裁切位置與標題，產生縮圖後預覽並下載。
++- 限制: 不支援網址或批次處理。大型來源影格會縮小至每邊最多 4096 像素、總像素最多 1600 萬，圖片不會放大；標題必須能在三行內完整顯示。
++
++**檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
++
++##### 影片分鏡表產生器
++
++- Canonical URL: [https://webify.tools/zh-tw/video-tools/video-contact-sheet](https://webify.tools/zh-tw/video-tools/video-contact-sheet)
++- Title: 影片分鏡表產生器 — MP4 / WebM 多影格總覽 | Webify
++- Description: 依等間隔擷取 MP4 或 WebM 影片畫面，拼成一張附時間戳記的分鏡表圖片。可選 4–25 個影格、欄數、間距與背景，並匯出 PNG 或 JPG，全程在瀏覽器本機完成。
++
++- Status: Available
++- Category: 影片工具
++- Purpose: 依等間隔擷取 MP4 或 WebM 影片畫面，拼成一張附時間戳記的圖片。
++- 輸入格式: 一段本機 MP4 或 WebM 影片，需瀏覽器支援解碼。
++- 輸出結果: 一張 PNG 或 JPG 分鏡表，包含 4、9、16 或 25 張等間隔影格，可加入時間戳記和影格編號。
++- 使用方法: 選擇影片，設定影格數、欄數、間距和背景，產生分鏡表後預覽並下載。
++- 限制: 不支援網址、批次處理、場景偵測或自訂取樣時間。單一影格不放大，最長邊不超過 480 像素；輸出每邊不超過 4096 像素，總像素不超過 1600 萬。
++
++**檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
++
+ ##### 移除影片音軌
+
+ - Canonical URL: [https://webify.tools/zh-tw/video-tools/video-mute](https://webify.tools/zh-tw/video-tools/video-mute)
+@@ -2490,7 +2586,7 @@
+ - Status: Available
+ - Category: 影片工具
+ - Purpose: 在瀏覽器中移除 MP4 或 WebM 影片的音軌，不重新編碼畫面。
+-- 輸入格式: 裝置上的一個 MP4 或 WebM 影片。瀏覽器能確認是記憶體超過 4 GB 的桌面裝置時，上限為 100 MB；手機或無法判斷裝置類型時，上限為 50 MB。
++- 輸入格式: 一段本機 MP4 或 WebM 影片。依瀏覽器提供的裝置資訊，檔案上限為 50 MB 或 100 MB；手機、低記憶體裝置或無法提供有效裝置資訊的瀏覽器使用 50 MB 上限。
+ - 輸出結果: 同一容器的影片。第一條視訊流依原編碼複製，不會重新編碼。音軌、字幕和資料流會被移除。
+ - 使用方法: 選擇影片，等待音軌檢測，移除音軌，然後預覽並下載結果。
+ - 限制: 不支援 MOV、AVI、MKV、影片連結和批次檔案。視訊流無法直接複製時會停止，不會改成有損轉碼。多餘的視訊流不會保留。檢測影片時會從本站載入 FFmpeg 引擎（GPL-2.0-or-later）；影片本身不會上傳。
+@@ -2549,7 +2645,7 @@
+
+ **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+-### 日本語 (ja) — 30 pages
++### 日本語 (ja) — 32 pages
+
+ #### General Information
+
+@@ -3300,6 +3396,38 @@
+
+ **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
++##### 動画サムネイル作成
++
++- Canonical URL: [https://webify.tools/ja/video-tools/video-thumbnail](https://webify.tools/ja/video-tools/video-thumbnail)
++- Title: 動画サムネイル作成 — 好きなフレームからカバー画像 | Webify
++- Description: 手元の動画からフレームを選び、16:9・9:16・1:1 に切り抜き、タイトルを入れて PNG または JPG で書き出します。アップロードはありません。
++
++- Status: Available
++- Category: 動画ツール
++- Purpose: 動画の好きなフレームからオリジナルのサムネイルを作成。切り抜き、文字入れ、書き出しまでブラウザで完結します。
++- 入力形式: ブラウザでデコードできる、端末内のMP4またはWebM動画1本。
++- 出力: 元の比率、16:9、9:16、1:1のPNGまたはJPGサムネイル。80文字までのタイトルを追加できます。
++- 使い方: 動画からフレームを選び、切り抜き位置とタイトルを調整して生成し、プレビュー後に保存します。
++- 制限: URLと一括処理には非対応。大きな元フレームは各辺4096ピクセル、合計1600万画素以内に縮小し、拡大はしません。タイトルは3行以内に収める必要があります。
++
++**ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
++
++##### 動画コンタクトシート生成ツール
++
++- Canonical URL: [https://webify.tools/ja/video-tools/video-contact-sheet](https://webify.tools/ja/video-tools/video-contact-sheet)
++- Title: 動画コンタクトシート作成 — MP4・WebMのフレーム一覧 | Webify
++- Description: MP4 または WebM 動画から等間隔でフレームを取得し、タイムスタンプ付きのコンタクトシートにまとめます。4〜25 フレーム、列数、間隔、背景を選び、PNG または JPG で保存。すべてブラウザ内で処理されます。
++
++- Status: Available
++- Category: 動画ツール
++- Purpose: MP4 または WebM 動画から等間隔でフレームを取得し、タイムスタンプ付きの 1 枚の画像にまとめます。
++- 入力形式: ブラウザでデコードできる、端末内のMP4またはWebM動画1本。
++- 出力: 等間隔の4、9、16、25フレームを並べたPNGまたはJPG画像。タイムスタンプとフレーム番号を追加できます。
++- 使い方: 動画を選び、フレーム数、列数、間隔、背景を設定して生成し、プレビュー後に保存します。
++- 制限: URL、一括処理、シーン検出、時刻の個別指定には非対応。フレームは拡大せず、長辺は最大480ピクセルです。出力は各辺4096ピクセル、合計1600万画素までです。
++
++**ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
++
+ ##### 動画から音声を削除
+
+ - Canonical URL: [https://webify.tools/ja/video-tools/video-mute](https://webify.tools/ja/video-tools/video-mute)
+@@ -3309,7 +3437,7 @@
+ - Status: Available
+ - Category: 動画ツール
+ - Purpose: MP4 または WebM の音声トラックを、映像を再エンコードせずブラウザで削除します。
+-- 入力形式: 端末内の MP4 または WebM を 1 本。メモリが 4 GB を超えるデスクトップだとブラウザが分かる場合は 100 MB まで、スマートフォンや端末の種類が分からない場合は 50 MB までです。
++- 入力形式: 端末内のMP4またはWebM動画1本。ブラウザの端末情報に応じて上限は50 MBまたは100 MBです。スマートフォン、メモリの少ない端末、有効な端末情報を取得できないブラウザでは50 MBです。
+ - 出力: 同じコンテナの動画。最初の映像ストリームは再エンコードせずにコピーします。音声、字幕、データストリームは取り除きます。
+ - 使い方: 動画を選び、音声トラックの確認を待ってから音声を削除し、結果をプレビューしてダウンロードします。
+ - 制限: MOV、AVI、MKV、動画の URL、複数ファイルの一括処理には対応していません。映像をそのままコピーできない場合は、画質を落とした再エンコードには切り替えず停止します。2 本目以降の映像ストリームは残りません。確認時にこのサイトから FFmpeg（GPL-2.0-or-later）を読み込みます。動画自体はアップロードされません。
+@@ -3368,7 +3496,7 @@
+
+ **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+-### Español (es) — 30 pages
++### Español (es) — 32 pages
+
+ #### General Information
+
+@@ -4119,6 +4247,38 @@
+
+ **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
++##### Generador de miniaturas de vídeo
++
++- Canonical URL: [https://webify.tools/es/video-tools/video-thumbnail](https://webify.tools/es/video-tools/video-thumbnail)
++- Title: Generador de miniaturas de vídeo — Portada desde un fotograma | Webify
++- Description: Elige un fotograma de un vídeo local, recórtalo a 16:9, 9:16 o 1:1, añade un título y exporta la miniatura en PNG o JPG desde el navegador. Sin subir archivos.
++
++- Status: Available
++- Category: Herramientas de vídeo
++- Purpose: Crea miniaturas personalizadas a partir de cualquier fotograma del vídeo. Recorta, añade texto y descarga la portada en tu navegador.
++- Formatos de entrada: Un vídeo MP4 o WebM local que tu navegador pueda decodificar.
++- Resultado: Una miniatura PNG o JPG con la proporción original, 16:9, 9:16 o 1:1 y un título opcional de hasta 80 caracteres.
++- Cómo usar: Elige un fotograma del vídeo, ajusta la posición del recorte y el título, genera la miniatura, previsualízala y descárgala.
++- Limitaciones: Sin URL ni lotes. Los fotogramas grandes se reducen a un máximo de 4096 píxeles por lado y 16 millones de píxeles; nunca se amplían. Los títulos deben caber en tres líneas.
++
++**Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
++
++##### Generador de hojas de contactos de vídeo
++
++- Canonical URL: [https://webify.tools/es/video-tools/video-contact-sheet](https://webify.tools/es/video-tools/video-contact-sheet)
++- Title: Generador de hojas de contacto de vídeo MP4 y WebM | Webify
++- Description: Captura fotogramas a intervalos regulares de un vídeo MP4 o WebM y únelos en una hoja de contactos con marcas de tiempo. Elige de 4 a 25 fotogramas, columnas, espaciado y fondo, y descarga en PNG o JPG. No se sube nada.
++
++- Status: Available
++- Category: Herramientas de vídeo
++- Purpose: Captura fotogramas a intervalos regulares de un vídeo MP4 o WebM y los combina en una sola imagen con marcas de tiempo.
++- Formatos de entrada: Un vídeo MP4 o WebM local que tu navegador pueda decodificar.
++- Resultado: Una hoja PNG o JPG con 4, 9, 16 o 25 fotogramas a intervalos uniformes, con marcas de tiempo y números opcionales.
++- Cómo usar: Elige un vídeo, configura fotogramas, columnas, separación y fondo, genera la hoja, previsualízala y descárgala.
++- Limitaciones: Sin URL, lotes, detección de escenas ni tiempos personalizados. Los fotogramas no se amplían y su lado mayor no supera 480 píxeles. La imagen se limita a 4096 píxeles por lado y 16 millones de píxeles.
++
++**Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
++
+ ##### Quitar el audio de un vídeo
+
+ - Canonical URL: [https://webify.tools/es/video-tools/video-mute](https://webify.tools/es/video-tools/video-mute)
+@@ -4128,7 +4288,7 @@
+ - Status: Available
+ - Category: Herramientas de vídeo
+ - Purpose: Quita las pistas de audio de un vídeo MP4 o WebM en el navegador, sin recodificar la imagen.
+-- Formatos de entrada: Un vídeo MP4 o WebM de tu dispositivo. El límite es 100 MB si el navegador identifica un equipo de escritorio con más de 4 GB de memoria, y 50 MB en un teléfono o cuando no se puede identificar el equipo.
++- Formatos de entrada: Un vídeo MP4 o WebM local. El límite es de 50 MB o 100 MB según la información del dispositivo que facilita el navegador. Los móviles, los equipos con poca memoria y los navegadores sin datos del dispositivo válidos usan el límite de 50 MB.
+ - Resultado: Un vídeo en el mismo contenedor. Se copia el primer flujo de vídeo, sin recodificarlo. Se eliminan el audio, los subtítulos y los flujos de datos.
+ - Cómo usar: Elige un vídeo, espera la comprobación de las pistas de audio, quita el audio y luego previsualiza y descarga el resultado.
+ - Limitaciones: No se admiten MOV, AVI, MKV, enlaces ni lotes. Si el vídeo no se puede copiar, el proceso se detiene y no cambia a una recodificación con pérdida. No se conservan los flujos de vídeo adicionales. Al comprobar el vídeo se carga desde este sitio el motor FFmpeg (GPL-2.0-or-later); el vídeo no se sube.
+@@ -4192,8 +4352,6 @@
+ No eligible sitemap pages are omitted. The following known paths are outside the sitemap and are not canonical inventory entries:
+
+ - `/refund-policy`: Unpublished policy; noindex.
+-- `/video-tools/video-thumbnail`: Coming Soon; noindex.
+-- `/video-tools/video-contact-sheet`: Coming Soon; noindex.
+ - `/video-tools/extract-video-frames`: Legacy redirect to its registered canonical tool.
+ - `/metadata-tools/remove-metadata`: Legacy redirect to its registered canonical tool.
+
+--- a/public/llms.txt
++++ b/public/llms.txt
+@@ -39,6 +39,8 @@
+
+ - [Video Tools](https://webify.tools/en/video-tools): Extract JPEG frames from videos directly in your browser.
+ - [Video Frame Extractor](https://webify.tools/en/video-tools/video-frame-extractor): Extract still frames from a video directly in your browser.
++- [Video Thumbnail Generator](https://webify.tools/en/video-tools/video-thumbnail): Create custom video thumbnails from any frame. Crop, add text, and download your cover image — right in your browser.
++- [Video Contact Sheet Generator](https://webify.tools/en/video-tools/video-contact-sheet): Capture frames at even intervals from an MP4 or WebM video and combine them into one image with timestamps.
+ - [Remove Audio from Video](https://webify.tools/en/video-tools/video-mute): Remove audio tracks from an MP4 or WebM video in your browser without re-encoding the picture.
+
+ ## Privacy Tools
+--- a/scripts/contact-sheet.e2e.mjs
++++ b/scripts/contact-sheet.e2e.mjs
+@@ -117,6 +117,7 @@
+
+ async function openPage(page) {
+   await page.goto(pageUrl, { waitUntil: 'domcontentloaded' })
++  await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__?.$nuxt?.isHydrating === false)
+   await page.locator('.file-picker-input').waitFor({ state: 'attached' })
+ }
+
+@@ -161,7 +162,8 @@
+
+ /** Click Generate and wait for the freshly encoded image. */
+ async function generate(page) {
+-  const previous = await page.locator('.sheet-result').getAttribute('src').catch(() => null)
++  const image = page.locator('.sheet-result')
++  const previous = await image.count() ? await image.getAttribute('src') : null
+   await page.getByRole('button', { name: 'Generate Contact Sheet' }).click()
+   await page.waitForFunction(
+     before => {
+@@ -280,7 +282,6 @@
+     await configure(page, { frames: 16, columns: 5 })
+     await generate(page)
+     const layout = grid({ frames: 16, columns: 5, sourceWidth: 320, sourceHeight: 180 })
+-    const lastCell = layout.cell(15)
+     const emptySlot = layout.cell(16)
+     const result = await analyse(page, {
+       points: [layout.center(0), layout.center(15), [emptySlot.x + 40, emptySlot.y + 40]],
+@@ -361,7 +362,7 @@
+     assert.equal(png.width, layout.width)
+     assert.equal(png.height, layout.height)
+     const at = (x, y) => {
+-      const index = (y * png.width + x) * 4
++      const index = (y * png.width + x) * png.channels
+       return [png.data[index], png.data[index + 1], png.data[index + 2]]
+     }
+     assert.ok(matches(RED, at(layout.center(0)[0], layout.center(0)[1])))
+--- a/.scratch/doc-build.mjs
++++ b/.scratch/doc-build.mjs
+@@ -13,10 +13,9 @@
+ }
+
+ /** Build a Word 97 .doc with two pieces: UTF-16LE then compressed CP1252. */
+-function buildDoc({ encrypted = false, cp1252 = false } = {}) {
++function buildDoc({ encrypted = false } = {}) {
+   const latin = 'Second part.'
+   const unicode = 'First part. '
+-  const body = unicode + latin
+   const bodyChars = unicode.length + latin.length
+
+   const textOffset = 0x400
+--- a/app/processing/document-viewer/pdf.test.ts
++++ b/app/processing/document-viewer/pdf.test.ts
+@@ -21,6 +21,7 @@
+     getAnnotations: async () => [],
+     cleanup() {},
+     render() {
++      // eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- The deferred PDF render task resolves without a value.
+       const deferred = Promise.withResolvers<void>()
+       const task = { ...deferred, cancellations: 0, cancel() { this.cancellations++ } }
+       tasks.push(task)
+--- a/app/processing/document-viewer/sanitize.ts
++++ b/app/processing/document-viewer/sanitize.ts
+@@ -76,6 +76,7 @@
+ const SAFE_BLOB_URI = /^blob:/i
+
+ /** Tab, newline and other C0 controls are stripped before a URL is judged. */
++// eslint-disable-next-line no-control-regex -- Word/document controls are intentionally matched as data.
+ const URL_NOISE = /[\u0000-\u0020\u007f]+/g
+
+ /** Result of sanitizing document markup. */
+--- a/app/processing/document-viewer/text.ts
++++ b/app/processing/document-viewer/text.ts
+@@ -56,6 +56,7 @@
+ }
+
+ /** Control characters other than tab and newline carry no meaning in a preview. */
++// eslint-disable-next-line no-control-regex -- Word/document controls are intentionally matched as data.
+ const DISPLAY_CONTROLS = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g
+
+ export interface TextPreview {
+--- a/app/processing/file-text/doc.test.ts
++++ b/app/processing/file-text/doc.test.ts
+@@ -161,6 +161,7 @@
+   assert.match(text, /This text has been inserted/)
+   assert.match(text, /😀/)
+   assert.match(text, /∀/)
++  // eslint-disable-next-line no-control-regex -- Word/document controls are intentionally matched as data.
+   assert.doesNotMatch(text, /\u0000|\u0002|\u0013|\u0014|\u0015|\u001f/)
+   assert.equal(text.length, 188)
+ })
+--- a/app/processing/file-text/doc.ts
++++ b/app/processing/file-text/doc.ts
+@@ -252,19 +252,24 @@
+  * text matches what a reader sees.
+  */
+ export function cleanWordText(text: string): string {
++  // eslint-disable-next-line no-control-regex -- Word/document controls are intentionally matched as data.
+   let cleaned = text.replace(/[\u0002\u0005\u0008\u001f]/g, '')
+     // 0x07 ends a table cell, so it reads as a line break rather than a tab.
++    // eslint-disable-next-line no-control-regex -- Word/document controls are intentionally matched as data.
+     .replace(/[\u0007\u000a\u000b\u000c\u000d]/g, '\n')
++    // eslint-disable-next-line no-control-regex -- Word/document controls are intentionally matched as data.
+     .replace(/\u001e/g, '\u2011')
+   // Field result text is wrapped in 0x13 (begin) / 0x14 (separator) / 0x15 (end).
+   let replaced = true
+   while (replaced) {
+     replaced = false
++    // eslint-disable-next-line no-control-regex -- Word/document controls are intentionally matched as data.
+     cleaned = cleaned.replace(/\u0013[^\u0013\u0014\u0015]*\u0014?([^\u0013\u0014\u0015]*)\u0015/g, (_match, result: string) => {
+       replaced = true
+       return result
+     })
+   }
++  // eslint-disable-next-line no-control-regex -- Word/document controls are intentionally matched as data.
+   return cleaned.replace(/[\u0000-\u0008\u0013-\u0015\u001f]/g, '')
+ }
+
+--- a/scripts/llms.test.mjs
++++ b/scripts/llms.test.mjs
+@@ -71,7 +71,13 @@
+
+ test('new eligible tools and status changes flow from the registry without a URL count constant', () => {
+   const changed = structuredClone(sources)
+-  const planned = changed.registeredTools.find(tool => tool.status === 'coming')
++  // The live registry may contain only completed tools. Make the status-change
++  // fixture explicit so graduating its final placeholder cannot break this test.
++  const planned = changed.registeredTools.at(-1)
++  planned.status = 'coming'
++  planned.indexable = false
++  const before = createInventory(changed)
++  assert.ok(!before.some(page => page.tool?.id === planned.id))
+   planned.status = 'ready'
+   planned.indexable = true
+   planned.localOnly = true
+@@ -79,7 +85,7 @@
+     catalog.tools[planned.id].facts = catalog.tools['resize-image'].facts
+   }
+   const nextInventory = createInventory(changed)
+-  assert.equal(nextInventory.length, inventory.length + sources.locales.length)
++  assert.equal(nextInventory.length, before.length + sources.locales.length)
+   assert.ok(nextInventory.some(page => page.tool?.id === planned.id))
+   const hidden = changed.registeredTools.find(tool => tool.id === 'exif-viewer')
+   hidden.indexable = false
+--- /dev/null
++++ b/scripts/video-tools-review.e2e.mjs
+@@ -0,0 +1,313 @@
++import assert from 'node:assert/strict'
++import { execFileSync } from 'node:child_process'
++import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
++import { tmpdir } from 'node:os'
++import { join, resolve } from 'node:path'
++import { decode } from 'fast-png'
++import { chromium } from 'playwright-core'
++
++const origin = process.argv[2] ?? 'http://localhost:3001'
++const evidence = resolve(process.argv[3] ?? 'docs/audits/video-tools-review-2026-10-25')
++mkdirSync(evidence, { recursive: true })
++const temporary = mkdtempSync(join(tmpdir(), 'webify-video-review-'))
++const fixtures = resolve('app/processing/video-contact-sheet/fixtures')
++const spatial = join(temporary, 'webify-review-private-spatial.mp4')
++const audio = join(temporary, 'webify-review-private-audio.mp4')
++execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=red:s=320x180:r=12:d=2', '-vf', 'drawbox=x=160:y=0:w=160:h=180:color=blue:t=fill', '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', spatial])
++execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', spatial, '-f', 'lavfi', '-i', 'sine=frequency=440:duration=2', '-c:v', 'copy', '-c:a', 'aac', '-shortest', audio])
++const chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
++const browser = await chromium.launch({ executablePath: chrome, headless: true })
++const context = await browser.newContext({ acceptDownloads: true, viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' })
++await context.addInitScript(() => {
++  window.__reviewUrls = new Set()
++  window.__reviewDelayEncode = 0
++  window.__reviewFailEncode = false
++  const create = URL.createObjectURL.bind(URL)
++  const revoke = URL.revokeObjectURL.bind(URL)
++  URL.createObjectURL = blob => { const url = create(blob); window.__reviewUrls.add(url); return url }
++  URL.revokeObjectURL = url => { window.__reviewUrls.delete(url); revoke(url) }
++  const toBlob = HTMLCanvasElement.prototype.toBlob
++  HTMLCanvasElement.prototype.toBlob = function (callback, ...args) {
++    if (window.__reviewFailEncode) { window.__reviewFailEncode = false; setTimeout(() => callback(null), 0); return }
++    const delay = window.__reviewDelayEncode
++    return toBlob.call(this, blob => { if (delay) setTimeout(() => callback(blob), delay); else callback(blob) }, ...args)
++  }
++})
++const page = await context.newPage()
++page.setDefaultTimeout(20000)
++const report = { chrome, origin, browserVersion: browser.version(), checks: [], viewports: [], pageErrors: [], consoleErrors: [], unexpectedRequests: [], externalHosts: {} }
++page.on('pageerror', error => report.pageErrors.push(error.stack ?? String(error)))
++page.on('console', message => { if (message.type() === 'error') report.consoleErrors.push({ text: message.text(), url: message.location().url }) })
++page.on('request', request => {
++  const url = request.url()
++  if (!/^https?:/.test(url)) return
++  const parsed = new URL(url)
++  const body = request.postData() ?? ''
++  if (/webify-review-private|private-video-marker/i.test(`${url}\n${body}`)) report.unexpectedRequests.push({ kind: 'private-file-name', url })
++  if (parsed.origin !== origin) report.externalHosts[parsed.hostname] = (report.externalHosts[parsed.hostname] ?? 0) + 1
++  if (!['GET', 'HEAD'].includes(request.method()) && !/^https:\/\/(?:[a-z0-9.-]+\.)?(?:google-analytics\.com\/|google\.com\/g\/collect)/.test(url)) report.unexpectedRequests.push({ kind: 'unexpected-upload', method: request.method(), url, bytes: body.length })
++})
++function pass(name) { report.checks.push(name); console.log(`PASS ${name}`) }
++async function open(tool, locale = 'en') {
++  await page.goto(`${origin}/${locale}/video-tools/${tool}`, { waitUntil: 'domcontentloaded' })
++  await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__?.$nuxt?.isHydrating === false)
++}
++async function radio(name, value) { await page.locator(`label:has(input[name="${name}"][value="${value}"])`).click() }
++async function range(selector, value) {
++  await page.locator(selector).evaluate((input, next) => { input.value = String(next); input.dispatchEvent(new Event('input', { bubbles: true })) }, value)
++}
++async function seek(time) {
++  await page.locator('.thumb-video').evaluate((video, next) => new Promise((resolveSeek, reject) => {
++    video.pause()
++    let timer
++    const done = () => { if (!video.seeking && video.readyState >= 2) { clearTimeout(timer); video.removeEventListener('seeked', done); video.removeEventListener('loadeddata', done); resolveSeek() } }
++    timer = setTimeout(() => reject(new Error('player seek timed out')), 10000)
++    video.addEventListener('seeked', done)
++    video.addEventListener('loadeddata', done)
++    video.currentTime = next
++    done()
++  }), time)
++}
++async function capture(time) {
++  await seek(time)
++  await page.getByRole('button', { name: 'Select This Frame', exact: true }).click()
++  await page.locator('.thumb-frame-canvas').waitFor()
++  await page.waitForFunction(() => { const canvas = document.querySelector('.thumb-frame-canvas'); return canvas?.height === 180 || canvas?.height === 36 || canvas?.height === 320 })
++}
++async function generateThumbnail() {
++  await page.getByRole('button', { name: 'Generate Thumbnail', exact: true }).click()
++  await page.waitForFunction(() => [...document.querySelectorAll('button')].some(button => button.textContent.trim() === 'Download Thumbnail' && !button.disabled))
++}
++async function downloadThumbnail(name) {
++  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download Thumbnail', exact: true }).click()])
++  const path = join(evidence, name)
++  await download.saveAs(path)
++  return { path, name: download.suggestedFilename() }
++}
++async function imagePixels() {
++  return page.locator('.thumb-frame-canvas').evaluate(canvas => ({ width: canvas.width, height: canvas.height, pixels: [...canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data] }))
++}
++async function layout(tool, width, state) {
++  await page.setViewportSize({ width, height: width < 600 ? 844 : 1000 })
++  const geometry = await page.locator(`.${tool}-tool`).evaluate((root) => {
++    const entrance = root.querySelector('[class$="-entrance"]')?.getBoundingClientRect()
++    const badControls = [...root.querySelectorAll('button,input')].filter(element => {
++      const rect = element.getBoundingClientRect()
++      return rect.width > 5 && rect.height > 5 && (rect.left < -1 || rect.right > innerWidth + 1)
++    }).map(element => element.textContent?.trim() || element.getAttribute('aria-label') || element.tagName)
++    const badMetadata = [...root.querySelectorAll('[class$="-output"] dt')].filter(element => element.scrollWidth > element.clientWidth + 1).map(element => element.textContent.trim())
++    return { overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, entrance: entrance ? { width: entrance.width, left: entrance.left, right: entrance.right } : undefined, badControls, badMetadata }
++  })
++  assert.ok(geometry.overflow <= 1, `${tool} ${state} ${width}: overflow ${geometry.overflow}`)
++  assert.deepEqual(geometry.badControls, [], `${tool} ${state} ${width}: offscreen controls`)
++  assert.deepEqual(geometry.badMetadata, [], `${tool} ${state} ${width}: overlapping output labels`)
++  if (geometry.entrance) {
++    assert.ok(geometry.entrance.width <= 960.5)
++    assert.ok(Math.abs(geometry.entrance.left - (width - geometry.entrance.right)) <= 2, 'entrance must be centered')
++  }
++  report.viewports.push({ tool, width, state, ...geometry })
++  await page.evaluate(() => window.scrollTo(0, 0))
++  if (state === 'workspace' || width === 1440) await page.screenshot({ path: join(evidence, `${tool}-${state}-${width}.png`), fullPage: true, animations: 'disabled' })
++}
++async function imagePreview(width, name) {
++  await page.setViewportSize({ width, height: 844 })
++  const trigger = page.getByRole('button', { name: 'Preview', exact: true })
++  await trigger.click()
++  await page.getByRole('dialog').waitFor()
++  await page.locator('.image-previewer .image-loader-image').waitFor({ state: 'visible' })
++  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false)
++  await page.screenshot({ path: join(evidence, `${name}-modal-${width}.png`), animations: 'disabled' })
++  await page.keyboard.press('Escape')
++  await page.getByRole('dialog').waitFor({ state: 'hidden' })
++  await page.waitForFunction(() => document.activeElement?.textContent?.trim() === 'Preview')
++}
++try {
++  await open('video-thumbnail')
++  await page.locator('.file-picker-input').setInputFiles({ name: 'not-video.txt', mimeType: 'text/plain', buffer: Buffer.from('private-video-marker') })
++  assert.equal(await page.locator('.thumb-workspace').count(), 0)
++  await page.locator('.file-picker-input').setInputFiles({ name: 'broken.mp4', mimeType: 'video/mp4', buffer: Buffer.from('not a video') })
++  await page.locator('.thumb-stage-failed').waitFor()
++  assert.equal(await page.getByRole('button', { name: 'Generate Thumbnail', exact: true }).isDisabled(), true)
++  await page.locator('.thumb-replace-input').setInputFiles(join(fixtures, 'colors.mp4'))
++  await page.locator('.thumb-video').waitFor()
++  await capture(2.25)
++  await generateThumbnail()
++  const blue = await downloadThumbnail('thumbnail-blue.png')
++  const png = decode(readFileSync(blue.path))
++  assert.equal(png.width, 320)
++  assert.equal(png.height, 180)
++  const offset = (90 * png.width + 160) * png.channels
++  assert.ok(png.data[offset + 2] > 170 && png.data[offset] < 80, 'selected 2.25s frame must be blue')
++  assert.equal(blue.name, 'colors-thumbnail.png')
++  pass('Thumbnail rejects invalid/corrupt inputs, recovers, and downloads the selected real frame')
++
++  await page.locator('.thumb-replace-input').setInputFiles(spatial)
++  await page.locator('.thumb-video').waitFor()
++  await capture(0)
++  await radio('thumb-aspect', '9:16')
++  const canvas = page.locator('.thumb-frame-canvas')
++  await page.waitForFunction(() => document.querySelector('.thumb-frame-canvas')?.width < 110)
++  const before = await canvas.evaluate(element => element.toDataURL())
++  await canvas.focus()
++  await page.keyboard.press('Shift+ArrowRight')
++  await page.waitForFunction(value => document.querySelector('.thumb-frame-canvas')?.toDataURL() !== value, before)
++  const box = await canvas.boundingBox()
++  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
++  await page.mouse.down()
++  await page.mouse.move(box.x + box.width / 2 + 45, box.y + box.height / 2, { steps: 5 })
++  await page.mouse.up()
++  await generateThumbnail()
++  const raw = await imagePixels()
++  const cropped = decode(readFileSync((await downloadThumbnail('thumbnail-crop.png')).path))
++  assert.ok(Math.abs(cropped.width / cropped.height - 9 / 16) < 0.01)
++  assert.equal(cropped.width, raw.width)
++  assert.equal(cropped.height, raw.height)
++  for (let index = 0; index < cropped.width * cropped.height; index++) {
++    for (let channel = 0; channel < 3; channel++) assert.equal(cropped.data[index * cropped.channels + channel], raw.pixels[index * 4 + channel], 'export and preview pixels must match')
++  }
++  pass('Thumbnail crop supports keyboard and pointer movement; downloaded PNG matches preview pixels')
++
++  for (const value of ['1:1', 'original', '16:9']) {
++    await radio('thumb-aspect', value)
++    await generateThumbnail()
++    const pixels = await imagePixels()
++    assert.ok(value === '1:1' ? pixels.width === pixels.height : pixels.width === 320 && pixels.height === 180)
++  }
++  await page.locator('.thumb-switch').click()
++  await page.locator('#thumb-title-input').fill('<b>Plain 标题</b>')
++  for (const value of ['top', 'center', 'bottom']) { await radio('thumb-title-position', value); await generateThumbnail() }
++  for (const value of ['small', 'medium', 'large']) { await radio('thumb-title-size', value); await generateThumbnail() }
++  for (const value of ['black', 'white']) { await radio('thumb-title-color', value); await generateThumbnail() }
++  assert.equal(await page.locator('.thumb-frame b').count(), 0, 'title is plain canvas text')
++  const titled = await downloadThumbnail('thumbnail-title.png')
++  assert.ok(readFileSync(titled.path).length > readFileSync(blue.path).length)
++  await page.locator('#thumb-title-input').fill('A'.repeat(80))
++  await generateThumbnail()
++  await radio('thumb-format', 'jpg')
++  assert.equal(await page.getByRole('button', { name: 'Download Thumbnail', exact: true }).isDisabled(), true)
++  await range('#thumb-quality', 50)
++  await generateThumbnail()
++  const jpeg = await downloadThumbnail('thumbnail-quality-50.jpg')
++  assert.deepEqual([...readFileSync(jpeg.path).subarray(0, 3)], [255, 216, 255])
++  const measured = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height', '-of', 'json', jpeg.path], { encoding: 'utf8' }))
++  assert.equal(measured.streams[0].width, 320)
++  assert.equal(measured.streams[0].height, 180)
++  await range('#thumb-quality', 95)
++  await generateThumbnail()
++  const higherQuality = await downloadThumbnail('thumbnail-quality-95.jpg')
++  assert.notDeepEqual(readFileSync(higherQuality.path), readFileSync(jpeg.path), 'JPG quality must change the encoded bytes')
++  pass('Thumbnail ratios, title positions/sizes/colors, plain text, JPG quality and stale download guard')
++
++  await page.evaluate(() => { window.__reviewDelayEncode = 800 })
++  await page.getByRole('button', { name: 'Generate Thumbnail', exact: true }).click()
++  await page.getByRole('button', { name: 'Cancel', exact: true }).click()
++  await page.waitForTimeout(950)
++  assert.equal(await page.getByRole('button', { name: 'Download Thumbnail', exact: true }).isDisabled(), true)
++  await page.evaluate(() => { window.__reviewDelayEncode = 0; window.__reviewFailEncode = true })
++  await page.getByRole('button', { name: 'Generate Thumbnail', exact: true }).click()
++  await page.locator('.thumb-error', { hasText: 'Unable to export' }).waitFor()
++  await generateThumbnail()
++  pass('Thumbnail cancellation rejects late encoding results; encoding failure recovers on retry')
++
++  await page.evaluate(() => { window.__reviewDelayEncode = 800 })
++  await page.getByRole('button', { name: 'Generate Thumbnail', exact: true }).click()
++  await page.locator('.thumb-replace-input').setInputFiles(join(fixtures, 'tiny.mp4'))
++  await page.locator('.thumb-info-name', { hasText: 'tiny.mp4' }).waitFor()
++  await page.waitForTimeout(950)
++  assert.equal(await page.getByRole('button', { name: 'Download Thumbnail', exact: true }).isDisabled(), true, 'replacement invalidates pending exports')
++  await page.evaluate(() => { window.__reviewDelayEncode = 0 })
++  await capture(0)
++  await page.locator('#thumb-title-input').fill('界'.repeat(80))
++  await page.locator('.thumb-error', { hasText: 'This title cannot fit' }).waitFor()
++  assert.equal(await page.getByRole('button', { name: 'Generate Thumbnail', exact: true }).isDisabled(), true)
++  await page.locator('#thumb-title-input').fill('OK')
++  await generateThumbnail()
++  await imagePreview(320, 'thumb')
++  await page.locator('.thumb-replace-input').setInputFiles(join(fixtures, 'tiny.mp4'))
++  assert.equal(await page.locator('.thumb-replace-input').inputValue(), '')
++  await page.waitForFunction(() => !document.querySelector('.thumb-frame-canvas'))
++  assert.equal(await page.getByRole('button', { name: 'Download Thumbnail', exact: true }).isDisabled(), true)
++  await page.locator('.thumb-replace-input').setInputFiles({ name: 'fake.mp4', mimeType: 'video/mp4', buffer: Buffer.from('broken') })
++  await page.locator('.thumb-error').waitFor()
++  assert.equal(await page.locator('.thumb-info-name').textContent(), 'tiny.mp4')
++  await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Video Tools', exact: true }).click()
++  await page.waitForFunction(() => !document.querySelector('.thumb-tool'))
++  assert.equal(await page.evaluate(() => window.__reviewUrls.size), 0, 'thumbnail URLs must be released on SPA navigation')
++  pass('Thumbnail tiny-video/text limits, same-file reselection, failed replacement, modal/Esc/focus and URL cleanup')
++
++  await open('video-contact-sheet')
++  await page.locator('.file-picker-input').setInputFiles({ name: 'invalid.txt', mimeType: 'text/plain', buffer: Buffer.from('private-video-marker') })
++  assert.equal(await page.locator('.sheet-workspace').count(), 0)
++  await page.locator('.file-picker-input').setInputFiles({ name: 'fake.mp4', mimeType: 'video/mp4', buffer: Buffer.from('broken') })
++  await page.locator('.sheet-stage-failed').waitFor()
++  await page.locator('.sheet-replace-input').setInputFiles(join(fixtures, 'colors.mp4'))
++  await page.waitForFunction(() => ![...document.querySelectorAll('button')].find(button => button.textContent.includes('Generate Contact Sheet'))?.disabled)
++  await page.getByRole('button', { name: 'Generate Contact Sheet', exact: true }).click()
++  await page.locator('.sheet-result').waitFor()
++  await radio('contact-sheet-columns', '5')
++  assert.match(await page.locator('.sheet-result').getAttribute('alt'), /3 columns over 3 rows/)
++  assert.equal(await page.getByRole('button', { name: 'Download Contact Sheet', exact: true }).isDisabled(), true)
++  await imagePreview(390, 'sheet')
++  await page.locator('.sheet-replace-input').setInputFiles({ name: 'fake.mp4', mimeType: 'video/mp4', buffer: Buffer.from('broken') })
++  await page.locator('.sheet-error').waitFor()
++  assert.equal(await page.locator('.sheet-info-name').textContent(), 'colors.mp4')
++  await page.locator('.sheet-replace-input').setInputFiles(join(fixtures, 'colors.mp4'))
++  await page.waitForFunction(() => !document.querySelector('.sheet-result'))
++  assert.equal(await page.locator('.sheet-replace-input').inputValue(), '')
++  pass('Contact Sheet corrupt-input recovery, truthful stale-image label, same-file replacement and image modal')
++
++  for (const [tool, prefix] of [['video-mute', 'mute'], ['video-contact-sheet', 'sheet'], ['video-thumbnail', 'thumb']]) {
++    await open(tool)
++    for (const width of [1440, 768, 390, 320]) await layout(prefix, width, 'entry')
++    const name = `webify-review-private-${'very-long-name-'.repeat(12)}.mp4`
++    await page.locator('.file-picker-input').setInputFiles({ name, mimeType: 'video/mp4', buffer: readFileSync(tool === 'video-mute' ? audio : spatial) })
++    if (prefix === 'mute') {
++      await page.waitForFunction(() => document.querySelector('.mute-workspace')?.dataset.audioStatus === 'detected', undefined, { timeout: 120000 })
++      await page.locator('[data-action="remove-audio"]').click()
++      await page.locator('[data-action="download-video"]').waitFor({ timeout: 120000 })
++      await page.locator('.mute-replace-input').setInputFiles({ name, mimeType: 'video/mp4', buffer: readFileSync(audio) })
++      await page.waitForFunction(() => document.querySelector('.mute-workspace')?.dataset.audioStatus === 'detected', undefined, { timeout: 120000 })
++      assert.equal(await page.locator('.mute-replace-input').inputValue(), '')
++      assert.equal(await page.locator('[data-action="download-video"]').count(), 0)
++      await page.locator('[data-action="remove-audio"]').click()
++      await page.locator('[data-action="download-video"]').waitFor({ timeout: 120000 })
++    } else if (prefix === 'sheet') {
++      await page.getByRole('button', { name: 'Generate Contact Sheet', exact: true }).click()
++      await page.locator('.sheet-result').waitFor({ timeout: 90000 })
++    } else {
++      await page.locator('.thumb-video').waitFor()
++      await capture(0)
++      await page.locator('.thumb-switch').click()
++      await page.locator('#thumb-title-input').fill('Long title with 中文 and English for a narrow screen')
++      await generateThumbnail()
++    }
++    for (const width of [1440, 768, 390, 320]) await layout(prefix, width, 'workspace')
++    if (prefix !== 'mute') await imagePreview(320, prefix)
++    pass(`${tool}: centered entrance and usable long-name/result layouts at 1440/768/390/320px`)
++  }
++  await page.goto(`${origin}/`, { waitUntil: 'domcontentloaded' })
++  await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__?.$nuxt?.isHydrating === false)
++  for (const tool of ['video-mute', 'video-contact-sheet', 'video-thumbnail']) assert.ok(await page.locator(`a[href="/en/video-tools/${tool}"]`).count() > 0, `home links to ${tool}`)
++  await page.getByRole('button', { name: 'Others', exact: true }).click()
++  for (const tool of ['video-mute', 'video-contact-sheet', 'video-thumbnail']) assert.ok(await page.locator(`a[href="/en/video-tools/${tool}"]`).count() > 0)
++  await page.keyboard.press('Control+k')
++  const search = page.getByRole('searchbox', { name: 'Search tools', exact: true })
++  await search.waitFor()
++  await search.fill('Video Thumbnail Generator')
++  await page.locator('.dockbar-launcher-surface a[href="/en/video-tools/video-thumbnail"]').waitFor()
++  await page.keyboard.press('Escape')
++  pass('Homepage All/Others and command search expose the three completed tools')
++  assert.deepEqual(report.pageErrors, [])
++  assert.deepEqual(report.unexpectedRequests, [])
++  pass('No runtime exceptions, file names in requests, or unexpected uploads')
++} catch (error) {
++  report.failure = String(error.stack ?? error)
++  report.failureUrl = page.url()
++  report.failureText = (await page.locator('body').innerText().catch(() => '')).slice(0, 5000)
++  await page.screenshot({ path: join(evidence, 'failure.png'), fullPage: true }).catch(() => {})
++  throw error
++} finally {
++  writeFileSync(join(evidence, 'chrome-review.json'), JSON.stringify(report, null, 2))
++  await browser.close()
++  rmSync(temporary, { recursive: true, force: true })
++}

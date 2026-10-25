@@ -24,7 +24,15 @@ export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/ui', ...(clerkConfigured ? ['@clerk/nuxt'] : [])],
   build: { transpile: ['@clerk/nuxt'] },
   // PNG's optimizer is dynamically imported inside the dedicated browser Worker.
-  vite: { worker: { format: 'es' } },
+  // FFmpeg's own worker must stay an ES module. The packages are excluded from
+  // dependency pre-bundling so Vite can see that worker, and from the server
+  // bundle so SSR never loads the browser core. No COOP/COEP headers: Video Mute
+  // uses the single-thread core.
+  vite: {
+    worker: { format: 'es' },
+    optimizeDeps: { exclude: ['@ffmpeg/ffmpeg', '@ffmpeg/util', '@ffmpeg/core'] },
+    ssr: { external: ['@ffmpeg/ffmpeg', '@ffmpeg/util', '@ffmpeg/core'] },
+  },
   css: ['~/assets/css/main.css'],
   // Include global and shared CSS in SSR HTML to avoid blocking first paint on stylesheet requests.
   features: { inlineStyles: true },
@@ -35,6 +43,7 @@ export default defineNuxtConfig({
   },
   routeRules: {
     ...legacyDocumentRedirectRules(),
+    '/ffmpeg/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
   },
   runtimeConfig: {
     creemPaymentEnabled,

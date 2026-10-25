@@ -1,0 +1,4 @@
+# Gzipped FFmpeg core. Cache-Control for /ffmpeg/* is added from the Nuxt
+# route rule when Nitro builds this file. Video files are never stored here.
+/ffmpeg/0.12.10/ffmpeg-core.wasm.gz
+  Content-Type: application/gzip

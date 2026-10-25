@@ -37,8 +37,11 @@ Technical behavior is shared across locales. Each inventory entry below uses the
 - [Compress Image](https://webify.tools/en/image-tools/compress-image): Compress JPEG, WebP, and PNG images directly in your browser.
 - [Resize Image](https://webify.tools/en/image-tools/resize-image): Resize image dimensions directly in your browser.
 - [Image Converter](https://webify.tools/en/image-tools/convert-image): Convert images between common formats directly in your browser.
+- [Crop Image](https://webify.tools/en/image-tools/crop-image): Crop images to a free area or a fixed aspect ratio in your browser.
 - [HEIC to JPG](https://webify.tools/en/image-tools/heic-to-jpg): Convert HEIC images to JPG directly in your browser.
 - [PNG Optimizer](https://webify.tools/en/image-tools/png-optimizer): Optimize PNG images without losing image quality.
+- [App Icon Alpha Remover](https://webify.tools/en/image-tools/app-icon-alpha-remover): Remove alpha channels from PNG app icons. Create opaque RGB PNG files directly in your browser.
+- [SVG Optimizer](https://webify.tools/en/image-tools/svg-optimizer): Compress SVG files in your browser. Compare previews and code, choose precision, and download the result.
 
 ### Document Tools
 
@@ -54,6 +57,9 @@ Technical behavior is shared across locales. Each inventory entry below uses the
 ### Video Tools
 
 - [Video Frame Extractor](https://webify.tools/en/video-tools/video-frame-extractor): Extract still frames from a video directly in your browser.
+- [Video Thumbnail Generator](https://webify.tools/en/video-tools/video-thumbnail): Create custom video thumbnails from any frame. Crop, add text, and download your cover image — right in your browser.
+- [Video Contact Sheet Generator](https://webify.tools/en/video-tools/video-contact-sheet): Capture frames at even intervals from an MP4 or WebM video and combine them into one image with timestamps.
+- [Remove Audio from Video](https://webify.tools/en/video-tools/video-mute): Remove audio tracks from an MP4 or WebM video in your browser without re-encoding the picture.
 
 ### Privacy Tools
 
@@ -68,11 +74,6 @@ Technical behavior is shared across locales. Each inventory entry below uses the
 
 These planned tools cannot process files yet. No operational URLs are published here.
 
-- **Crop Image** — Coming Soon. Planned tool: Crop images to custom bounds, social ratios such as 16:9, 1:1, and 4:5, or exact coordinates.
-- **SVG Optimizer** — Coming Soon. Planned tool: Minify SVG files, clean vector paths, and reduce vector file size.
-- **Video Thumbnail** — Coming Soon. Planned tool: Pick a frame from a local video and save it as a PNG or JPG.
-- **Video Contact Sheet** — Coming Soon. Planned tool: Build a grid of frames that summarizes a video, with timestamps.
-- **Video Mute & Audio Strip** — Coming Soon. Planned tool: Remove audio tracks from MP4 or WebM files without re-encoding the video.
 
 ### Other homepage ideas
 
@@ -89,9 +90,9 @@ The homepage also lists these ideas without an available tool registration or wo
 
 ## Public page inventory
 
-130 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
+160 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
 
-### English (en) — 26 pages
+### English (en) — 32 pages
 
 #### General Information
 
@@ -552,6 +553,22 @@ Send me an email and tell me what you would like Webify to build next. Describe 
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
+##### Crop Image
+
+- Canonical URL: [https://webify.tools/en/image-tools/crop-image](https://webify.tools/en/image-tools/crop-image)
+- Title: Crop Image Online — Free JPG, PNG & WebP Cropper | Webify
+- Description: Crop JPG, PNG, and WebP images to a free area or a fixed ratio such as 1:1, 4:3, or 16:9. The crop runs in your browser and nothing is uploaded.
+
+- Status: Available
+- Category: Image Tools
+- Purpose: Crop images to a free area or a fixed aspect ratio in your browser.
+- Input formats: Static JPEG, PNG, and WebP images.
+- Output: A cropped JPEG, PNG, or WebP image at the selected crop size.
+- How to use: Choose one image, move or resize the crop, pick PNG, JPG, or WebP, then crop and download.
+- Limitations: APNG and animated WebP are unsupported. Cropping re-encodes pixels and does not copy source EXIF, GPS, XMP, or IPTC. JPEG fills transparency with white. The download uses the crop size, not a separate resize. Very large images can exceed browser canvas limits.
+
+**File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
 ##### HEIC to JPG
 
 - Canonical URL: [https://webify.tools/en/image-tools/heic-to-jpg](https://webify.tools/en/image-tools/heic-to-jpg)
@@ -581,6 +598,38 @@ Send me an email and tell me what you would like Webify to build next. Describe 
 - Output: A losslessly optimized PNG, or the original when optimization does not make it smaller.
 - How to use: Choose one PNG, run optimization, and download the result.
 - Limitations: APNG is unsupported. PNG metadata may remain; use Remove Metadata when needed. Loading the optimizer requires a connection unless its resources are cached. File-size reduction is not guaranteed.
+
+**File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+##### App Icon Alpha Remover
+
+- Canonical URL: [https://webify.tools/en/image-tools/app-icon-alpha-remover](https://webify.tools/en/image-tools/app-icon-alpha-remover)
+- Title: Remove Alpha Channel from PNG App Icons | Webify
+- Description: Remove the alpha channel from a PNG app icon and download an opaque 8-bit RGB PNG. The image stays in your browser.
+
+- Status: Available
+- Category: Image Tools
+- Purpose: Remove alpha channels from PNG app icons. Create opaque RGB PNG files directly in your browser.
+- Input formats: One static PNG, including an app icon with transparency.
+- Output: An opaque 8-bit RGB PNG composited onto a solid background, with no alpha channel.
+- How to use: Choose a PNG, pick white, black, or a custom background, then download the verified file.
+- Limitations: Animated PNG is unsupported. The tool does not resize, crop, round corners, keep 16-bit precision, or copy source metadata. The new file may be larger than the original. Very large images depend on device memory.
+
+**File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+##### SVG Optimizer
+
+- Canonical URL: [https://webify.tools/en/image-tools/svg-optimizer](https://webify.tools/en/image-tools/svg-optimizer)
+- Title: SVG Optimizer — Compress SVG Files in Your Browser | Webify
+- Description: Compress and minify SVG files with local processing. Compare previews and code, preserve coordinates or choose precision, and download or copy the optimized SVG.
+
+- Status: Available
+- Category: Image Tools
+- Purpose: Compress SVG files in your browser. Compare previews and code, choose precision, and download the result.
+- Input formats: One SVG file up to 5 MiB.
+- Output: An optimized and sanitized SVG file, which may be larger than the input.
+- How to use: Choose an SVG, compare the original and optimized previews or code, adjust settings, then download or copy the result.
+- Limitations: Coordinates are preserved by default. Rounding to 2–5 decimal places can change appearance. Scripts, SVG animation elements, embedded HTML and external resources are removed; DTD and entities are unsupported. Editor metadata and ordinary comments are removed only when requested; license comments stay. Code views are limited to 512 KiB. Browser Worker support and enough device memory are required.
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
@@ -794,6 +843,54 @@ No. Heading marks, list bullets, emphasis markers, code fences, and link targets
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
+##### Video Thumbnail Generator
+
+- Canonical URL: [https://webify.tools/en/video-tools/video-thumbnail](https://webify.tools/en/video-tools/video-thumbnail)
+- Title: Video Thumbnail Generator — Make a Cover From Any Frame | Webify
+- Description: Pick a frame from a local video, crop it to 16:9, 9:16 or 1:1, add a title, and export a PNG or JPG thumbnail in your browser. Nothing is uploaded.
+
+- Status: Available
+- Category: Video Tools
+- Purpose: Create custom video thumbnails from any frame. Crop, add text, and download your cover image — right in your browser.
+- Input formats: One local MP4 or WebM video that your browser can decode.
+- Output: One PNG or JPG thumbnail in the original ratio, 16:9, 9:16 or 1:1, with an optional title of up to 80 characters.
+- How to use: Choose a video, select a frame, adjust the crop and title, generate the thumbnail, then preview and download it.
+- Limitations: No URLs or batch processing. Large source frames are scaled down to at most 4096 pixels per edge and 16 million pixels; images are never upscaled. Titles must fit within three lines.
+
+**File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+##### Video Contact Sheet Generator
+
+- Canonical URL: [https://webify.tools/en/video-tools/video-contact-sheet](https://webify.tools/en/video-tools/video-contact-sheet)
+- Title: Video Contact Sheet Generator — MP4 & WebM Frame Grid | Webify
+- Description: Capture frames at even intervals from an MP4 or WebM video and combine them into one timestamped image. Choose 4–25 frames, grid columns, spacing and background, then download PNG or JPG. Nothing is uploaded.
+
+- Status: Available
+- Category: Video Tools
+- Purpose: Capture frames at even intervals from an MP4 or WebM video and combine them into one image with timestamps.
+- Input formats: One local MP4 or WebM video that your browser can decode.
+- Output: One PNG or JPG contact sheet with 4, 9, 16 or 25 evenly spaced frames, optional timestamps and frame numbers.
+- How to use: Choose a video, set the frame count, columns, spacing and background, generate the sheet, then preview and download it.
+- Limitations: No URLs, batch processing, scene detection or custom sample times. Frames are not upscaled and are limited to 480 pixels on their longest edge. The output is limited to 4096 pixels per edge and 16 million pixels.
+
+**File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+##### Remove Audio from Video
+
+- Canonical URL: [https://webify.tools/en/video-tools/video-mute](https://webify.tools/en/video-tools/video-mute)
+- Title: Remove Audio from Video | Webify
+- Description: Remove audio tracks from an MP4 or WebM video in your browser. The picture is copied without re-encoding, and the file stays on your device.
+
+- Status: Available
+- Category: Video Tools
+- Purpose: Remove audio tracks from an MP4 or WebM video in your browser without re-encoding the picture.
+- Input formats: One local MP4 or WebM video. The input limit is 50 MB or 100 MB, based on browser device information. Phones, low-memory devices and browsers without usable device hints use the 50 MB limit.
+- Output: A video in the same container. The first video stream is copied, not re-encoded. Audio, subtitle, and data streams are removed.
+- How to use: Choose a video, wait for the audio-track check, remove the audio, then preview and download the result.
+- Limitations: MOV, AVI, MKV, web links, and batch files are unsupported. If the video stream cannot be copied, processing stops instead of re-encoding. Extra video streams are not kept. The FFmpeg engine (GPL-2.0-or-later) loads from this site when a video is checked; the video is not uploaded.
+
+**File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
 #### Privacy Tools
 
 ##### Screenshot Redactor
@@ -846,7 +943,7 @@ No. Heading marks, list bullets, emphasis markers, code fences, and link targets
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
-### 简体中文 (zh-cn) — 26 pages
+### 简体中文 (zh-cn) — 32 pages
 
 #### General Information
 
@@ -1307,6 +1404,22 @@ Webify 优先支持能够在浏览器中可靠、本地处理的格式。某些�
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
+##### 裁剪图片
+
+- Canonical URL: [https://webify.tools/zh-cn/image-tools/crop-image](https://webify.tools/zh-cn/image-tools/crop-image)
+- Title: 在线裁剪图片 — JPG、PNG、WebP | Webify
+- Description: 在浏览器中裁剪 JPG、PNG 和 WebP 图片，可选自由区域或 1:1、4:3、16:9 等比例。文件不会上传。
+
+- Status: Available
+- Category: 图片工具
+- Purpose: 在浏览器中按自由区域或固定比例裁剪图片。
+- 输入格式: 静态 JPEG、PNG 和 WebP 图片。
+- 输出结果: 按所选裁剪区域导出的 JPEG、PNG 或 WebP 图片。
+- 使用方法: 选择一张图片，移动或调整裁剪框，选择 PNG、JPG 或 WebP 后裁剪并下载。
+- 限制: 不支持 APNG 和动态 WebP。裁剪会重新编码像素，不复制原始 EXIF、GPS、XMP 或 IPTC。JPEG 会用白色填充透明区域。下载尺寸等于裁剪区域，不能在这里另设输出分辨率。过大的图片可能超过浏览器画布限制。
+
+**文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
 ##### HEIC 转 JPG
 
 - Canonical URL: [https://webify.tools/zh-cn/image-tools/heic-to-jpg](https://webify.tools/zh-cn/image-tools/heic-to-jpg)
@@ -1336,6 +1449,38 @@ Webify 优先支持能够在浏览器中可靠、本地处理的格式。某些�
 - 输出结果: 无损优化的 PNG；若优化没有减小体积，则提供原文件。
 - 使用方法: 选择一张 PNG，执行优化并下载结果。
 - 限制: 不支持 APNG。PNG 元数据可能保留；需要时请使用“移除元数据”。若优化器资源尚未缓存，加载需要联网。不保证文件一定变小。
+
+**文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+##### 去除应用图标透明通道
+
+- Canonical URL: [https://webify.tools/zh-cn/image-tools/app-icon-alpha-remover](https://webify.tools/zh-cn/image-tools/app-icon-alpha-remover)
+- Title: 去除 PNG 图标透明通道 | Webify
+- Description: 移除 PNG 应用图标的 Alpha 通道，并下载不透明的 8 位 RGB PNG。图片只留在浏览器中。
+
+- Status: Available
+- Category: 图片工具
+- Purpose: 移除 PNG 应用图标中的 Alpha 通道，在浏览器中生成不透明的 RGB PNG。
+- 输入格式: 一张静态 PNG，可以是带透明区域的应用图标。
+- 输出结果: 合成到纯色背景上的不透明 8 位 RGB PNG，不含 Alpha 通道。
+- 使用方法: 选择 PNG，指定白色、黑色或自定义背景，然后下载已验证的文件。
+- 限制: 不支持动态 PNG。不会缩放、裁剪、添加圆角，也不保留 16 位精度或源文件元数据。新文件不一定更小。超大图片取决于设备内存。
+
+**文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+##### SVG 优化
+
+- Canonical URL: [https://webify.tools/zh-cn/image-tools/svg-optimizer](https://webify.tools/zh-cn/image-tools/svg-optimizer)
+- Title: SVG 压缩优化 — 浏览器本地处理 | Webify
+- Description: 在浏览器本地压缩、精简 SVG 文件，对比优化前后的预览和代码。默认保留坐标，也可调整数值精度，然后下载 SVG 或复制代码。
+
+- Status: Available
+- Category: 图片工具
+- Purpose: 在浏览器中压缩 SVG 文件。对比预览和代码，选择数值精度，再下载优化结果。
+- 输入格式: 一个不超过 5 MiB 的 SVG 文件。
+- 输出结果: 经过优化和安全清理的 SVG 文件，输出体积也可能比原文件更大。
+- 使用方法: 选择 SVG，对比原始与优化后的预览或代码，调整选项后下载文件或复制代码。
+- 限制: 默认保留坐标数值。选择保留 2–5 位小数可能改变视觉效果。脚本、SVG 动画元素、嵌入的 HTML 和外部资源会被移除；不支持 DTD 和实体。仅在勾选时移除编辑器元数据和普通注释，许可注释始终保留。代码视图限制为 512 KiB。需要浏览器支持 Worker，并有足够的设备内存。
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
@@ -1549,6 +1694,54 @@ TXT：默认按 UTF-8 读取，带 BOM 时也识别 UTF-16LE 或 UTF-16BE；Wind
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
+##### 视频封面生成器
+
+- Canonical URL: [https://webify.tools/zh-cn/video-tools/video-thumbnail](https://webify.tools/zh-cn/video-tools/video-thumbnail)
+- Title: 视频封面生成器 — 用任意画面制作视频封面 | Webify
+- Description: 从本地视频选一帧，裁成 16:9、9:16 或 1:1，加上标题，在浏览器中导出 PNG 或 JPG 封面。文件不会上传。
+
+- Status: Available
+- Category: 视频工具
+- Purpose: 从视频任意画面制作自定义封面。裁切、加字，在浏览器里直接下载封面图片。
+- 输入格式: 一段本地 MP4 或 WebM 视频，需浏览器支持解码。
+- 输出结果: 一张原始比例、16:9、9:16 或 1:1 的 PNG 或 JPG 缩略图，可添加最多 80 个字符的标题。
+- 使用方法: 选择视频并选取一帧，调整裁剪位置与标题，生成缩略图后预览并下载。
+- 限制: 不支持网址或批量处理。大尺寸源帧会缩小至每边最多 4096 像素、总像素最多 1600 万，图片不会放大；标题必须能在三行内完整显示。
+
+**文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+##### 视频联络表生成器
+
+- Canonical URL: [https://webify.tools/zh-cn/video-tools/video-contact-sheet](https://webify.tools/zh-cn/video-tools/video-contact-sheet)
+- Title: 视频联络表生成器 — MP4 / WebM 多帧总览 | Webify
+- Description: 按等间隔截取 MP4 或 WebM 视频画面，拼成一张带时间戳的联络表图片。可选 4–25 帧、列数、间距与背景，并导出 PNG 或 JPG，全程在浏览器本地完成。
+
+- Status: Available
+- Category: 视频工具
+- Purpose: 按等间隔截取 MP4 或 WebM 视频画面，拼成一张带时间戳的图片。
+- 输入格式: 一段本地 MP4 或 WebM 视频，需浏览器支持解码。
+- 输出结果: 一张 PNG 或 JPG 联络表，包含 4、9、16 或 25 张等间隔截帧，可添加时间戳和帧编号。
+- 使用方法: 选择视频，设置帧数、列数、间距和背景，生成联络表后预览并下载。
+- 限制: 不支持网址、批量处理、场景检测或自定义采样时间。单帧不放大，最长边不超过 480 像素；输出每边不超过 4096 像素，总像素不超过 1600 万。
+
+**文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+##### 去除视频音轨
+
+- Canonical URL: [https://webify.tools/zh-cn/video-tools/video-mute](https://webify.tools/zh-cn/video-tools/video-mute)
+- Title: 去除视频音轨 | Webify
+- Description: 在浏览器中移除 MP4 或 WebM 的音轨。画面按原编码复制，不会重新压缩，视频也不会上传。
+
+- Status: Available
+- Category: 视频工具
+- Purpose: 在浏览器中移除 MP4 或 WebM 视频的音轨，不重新编码画面。
+- 输入格式: 一段本地 MP4 或 WebM 视频。根据浏览器提供的设备信息，文件上限为 50 MB 或 100 MB；手机、低内存设备或无法提供有效设备信息的浏览器使用 50 MB 上限。
+- 输出结果: 同一容器的视频。第一条视频流按原编码复制，不重新编码。音轨、字幕和数据流会被移除。
+- 使用方法: 选择视频，等待音轨检测，移除音轨，然后预览并下载结果。
+- 限制: 不支持 MOV、AVI、MKV、视频链接和批量文件。视频流无法直接复制时会停止，不会改成有损转码。多余的视频流不会保留。检测视频时会从本站加载 FFmpeg 引擎（GPL-2.0-or-later）；视频本身不会上传。
+
+**文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
 #### 隐私工具
 
 ##### 截图遮盖
@@ -1601,7 +1794,7 @@ TXT：默认按 UTF-8 读取，带 BOM 时也识别 UTF-16LE 或 UTF-16BE；Wind
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
-### 繁體中文 (zh-tw) — 26 pages
+### 繁體中文 (zh-tw) — 32 pages
 
 #### General Information
 
@@ -2062,6 +2255,22 @@ Webify 優先支援能夠在瀏覽器中可靠、本機處理的格式。某些�
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
+##### 裁切圖片
+
+- Canonical URL: [https://webify.tools/zh-tw/image-tools/crop-image](https://webify.tools/zh-tw/image-tools/crop-image)
+- Title: 線上裁切圖片 — JPG、PNG、WebP | Webify
+- Description: 在瀏覽器中裁切 JPG、PNG 和 WebP 圖片，可選自由區域或 1:1、4:3、16:9 等比例。檔案不會上傳。
+
+- Status: Available
+- Category: 圖片工具
+- Purpose: 在瀏覽器中依自由區域或固定比例裁切圖片。
+- 輸入格式: 靜態 JPEG、PNG 和 WebP 圖片。
+- 輸出結果: 依所選裁切區域匯出的 JPEG、PNG 或 WebP 圖片。
+- 使用方法: 選擇一張圖片，移動或調整裁切框，選擇 PNG、JPG 或 WebP 後裁切並下載。
+- 限制: 不支援 APNG 和動態 WebP。裁切會重新編碼像素，不複製原始 EXIF、GPS、XMP 或 IPTC。JPEG 會以白色填滿透明區域。下載尺寸等於裁切區域，不能在這裡另設輸出解析度。過大的圖片可能超過瀏覽器畫布限制。
+
+**檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
 ##### HEIC 轉 JPG
 
 - Canonical URL: [https://webify.tools/zh-tw/image-tools/heic-to-jpg](https://webify.tools/zh-tw/image-tools/heic-to-jpg)
@@ -2091,6 +2300,38 @@ Webify 優先支援能夠在瀏覽器中可靠、本機處理的格式。某些�
 - 輸出結果: 無損最佳化的 PNG；若最佳化沒有減小體積，則提供原檔案。
 - 使用方法: 選擇一張 PNG，執行最佳化並下載結果。
 - 限制: 不支援 APNG。PNG 中繼資料可能保留；需要時請使用「移除中繼資料」。若最佳化工具資源尚未快取，載入需要連線。不保證檔案一定變小。
+
+**檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+##### 移除 App 圖示透明通道
+
+- Canonical URL: [https://webify.tools/zh-tw/image-tools/app-icon-alpha-remover](https://webify.tools/zh-tw/image-tools/app-icon-alpha-remover)
+- Title: 移除 PNG 圖示透明通道 | Webify
+- Description: 移除 PNG App 圖示的 Alpha 通道，並下載不透明的 8 位元 RGB PNG。圖片只留在瀏覽器中。
+
+- Status: Available
+- Category: 圖片工具
+- Purpose: 移除 PNG App 圖示中的 Alpha 通道，在瀏覽器中產生不透明的 RGB PNG。
+- 輸入格式: 一張靜態 PNG，可以是帶有透明區域的 App 圖示。
+- 輸出結果: 合成到純色背景上的不透明 8 位元 RGB PNG，不含 Alpha 通道。
+- 使用方法: 選擇 PNG，指定白色、黑色或自訂背景，然後下載已驗證的檔案。
+- 限制: 不支援動態 PNG。不會縮放、裁切、加上圓角，也不保留 16 位元精度或來源詮釋資料。新檔案不一定更小。超大圖片取決於裝置記憶體。
+
+**檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+##### SVG 最佳化
+
+- Canonical URL: [https://webify.tools/zh-tw/image-tools/svg-optimizer](https://webify.tools/zh-tw/image-tools/svg-optimizer)
+- Title: SVG 壓縮最佳化 — 瀏覽器本機處理 | Webify
+- Description: 在瀏覽器本機壓縮、精簡 SVG 檔案，比較最佳化前後的預覽與程式碼。預設保留座標，也可調整數值精度，然後下載 SVG 或複製程式碼。
+
+- Status: Available
+- Category: 圖片工具
+- Purpose: 在瀏覽器中壓縮 SVG 檔案。比較預覽與程式碼、選擇數值精度，再下載最佳化結果。
+- 輸入格式: 一個不超過 5 MiB 的 SVG 檔案。
+- 輸出結果: 經過最佳化及安全清理的 SVG 檔案，輸出也可能比原檔案更大。
+- 使用方法: 選擇 SVG，比較原始與最佳化後的預覽或程式碼，調整選項後下載檔案或複製程式碼。
+- 限制: 預設保留座標數值。選擇保留 2–5 位小數可能改變視覺效果。指令碼、SVG 動畫元素、嵌入的 HTML 及外部資源會被移除；不支援 DTD 與實體。僅在勾選時移除編輯器中繼資料及一般註解，授權註解一律保留。程式碼檢視限制為 512 KiB。需要瀏覽器支援 Worker，並有足夠的裝置記憶體。
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
@@ -2304,6 +2545,54 @@ TXT：預設以 UTF-8 讀取，遇到 BOM 時可辨識 UTF-16LE 或 UTF-16BE。W
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
+##### 影片封面產生器
+
+- Canonical URL: [https://webify.tools/zh-tw/video-tools/video-thumbnail](https://webify.tools/zh-tw/video-tools/video-thumbnail)
+- Title: 影片封面產生器 — 用任意畫面製作影片封面 | Webify
+- Description: 從本機影片挑一個影格，裁成 16:9、9:16 或 1:1，加上標題，在瀏覽器中匯出 PNG 或 JPG 封面。檔案不會上傳。
+
+- Status: Available
+- Category: 影片工具
+- Purpose: 從影片任意畫面製作自訂封面。裁切、加字，在瀏覽器裡直接下載封面圖片。
+- 輸入格式: 一段本機 MP4 或 WebM 影片，需瀏覽器支援解碼。
+- 輸出結果: 一張原始比例、16:9、9:16 或 1:1 的 PNG 或 JPG 縮圖，可加入最多 80 個字元的標題。
+- 使用方法: 選擇影片並選取影格，調整裁切位置與標題，產生縮圖後預覽並下載。
+- 限制: 不支援網址或批次處理。大型來源影格會縮小至每邊最多 4096 像素、總像素最多 1600 萬，圖片不會放大；標題必須能在三行內完整顯示。
+
+**檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+##### 影片分鏡表產生器
+
+- Canonical URL: [https://webify.tools/zh-tw/video-tools/video-contact-sheet](https://webify.tools/zh-tw/video-tools/video-contact-sheet)
+- Title: 影片分鏡表產生器 — MP4 / WebM 多影格總覽 | Webify
+- Description: 依等間隔擷取 MP4 或 WebM 影片畫面，拼成一張附時間戳記的分鏡表圖片。可選 4–25 個影格、欄數、間距與背景，並匯出 PNG 或 JPG，全程在瀏覽器本機完成。
+
+- Status: Available
+- Category: 影片工具
+- Purpose: 依等間隔擷取 MP4 或 WebM 影片畫面，拼成一張附時間戳記的圖片。
+- 輸入格式: 一段本機 MP4 或 WebM 影片，需瀏覽器支援解碼。
+- 輸出結果: 一張 PNG 或 JPG 分鏡表，包含 4、9、16 或 25 張等間隔影格，可加入時間戳記和影格編號。
+- 使用方法: 選擇影片，設定影格數、欄數、間距和背景，產生分鏡表後預覽並下載。
+- 限制: 不支援網址、批次處理、場景偵測或自訂取樣時間。單一影格不放大，最長邊不超過 480 像素；輸出每邊不超過 4096 像素，總像素不超過 1600 萬。
+
+**檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+##### 移除影片音軌
+
+- Canonical URL: [https://webify.tools/zh-tw/video-tools/video-mute](https://webify.tools/zh-tw/video-tools/video-mute)
+- Title: 移除影片音軌 | Webify
+- Description: 在瀏覽器中移除 MP4 或 WebM 的音軌。畫面依原編碼複製，不會重新壓縮，影片也不會上傳。
+
+- Status: Available
+- Category: 影片工具
+- Purpose: 在瀏覽器中移除 MP4 或 WebM 影片的音軌，不重新編碼畫面。
+- 輸入格式: 一段本機 MP4 或 WebM 影片。依瀏覽器提供的裝置資訊，檔案上限為 50 MB 或 100 MB；手機、低記憶體裝置或無法提供有效裝置資訊的瀏覽器使用 50 MB 上限。
+- 輸出結果: 同一容器的影片。第一條視訊流依原編碼複製，不會重新編碼。音軌、字幕和資料流會被移除。
+- 使用方法: 選擇影片，等待音軌檢測，移除音軌，然後預覽並下載結果。
+- 限制: 不支援 MOV、AVI、MKV、影片連結和批次檔案。視訊流無法直接複製時會停止，不會改成有損轉碼。多餘的視訊流不會保留。檢測影片時會從本站載入 FFmpeg 引擎（GPL-2.0-or-later）；影片本身不會上傳。
+
+**檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
 #### 隱私工具
 
 ##### 截圖遮蓋
@@ -2356,7 +2645,7 @@ TXT：預設以 UTF-8 讀取，遇到 BOM 時可辨識 UTF-16LE 或 UTF-16BE。W
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
-### 日本語 (ja) — 26 pages
+### 日本語 (ja) — 32 pages
 
 #### General Information
 
@@ -2817,6 +3106,22 @@ Webify は、ブラウザ内で安定してローカル処理できる形式を�
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
+##### 画像をトリミング
+
+- Canonical URL: [https://webify.tools/ja/image-tools/crop-image](https://webify.tools/ja/image-tools/crop-image)
+- Title: 画像をトリミング — JPG・PNG・WebP | Webify
+- Description: ブラウザで JPG、PNG、WebP 画像を自由な範囲や 1:1、4:3、16:9 の比率にトリミングできます。ファイルはアップロードされません。
+
+- Status: Available
+- Category: 画像ツール
+- Purpose: ブラウザで、自由な範囲または固定比率に画像をトリミングできます。
+- 入力形式: 静止画の JPEG、PNG、WebP。
+- 出力: 選んだ範囲の大きさで書き出した JPEG、PNG、または WebP。
+- 使い方: 画像を 1 枚選び、範囲を移動またはサイズ変更し、PNG・JPG・WebP を選んでトリミングしてダウンロードします。
+- 制限: APNG とアニメーション WebP には対応していません。トリミングはピクセルを再エンコードし、元の EXIF、GPS、XMP、IPTC はコピーしません。JPEG では透明部分を白で塗ります。ダウンロードサイズはトリミング範囲そのもので、別の出力解像度は指定できません。非常に大きい画像はブラウザの Canvas 制限を超えることがあります。
+
+**ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
 ##### HEIC を JPG に
 
 - Canonical URL: [https://webify.tools/ja/image-tools/heic-to-jpg](https://webify.tools/ja/image-tools/heic-to-jpg)
@@ -2846,6 +3151,38 @@ Webify は、ブラウザ内で安定してローカル処理できる形式を�
 - 出力: 可逆最適化した PNG。小さくならない場合は元のファイル。
 - 使い方: PNG を1枚選び、最適化して結果をダウンロードします。
 - 制限: APNG は非対応です。PNG のメタデータは残る場合があるため、必要ならメタデータ削除ツールを使ってください。最適化用リソースが未キャッシュの場合は接続が必要です。ファイルサイズの縮小は保証しません。
+
+**ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+##### アプリアイコンのアルファを削除
+
+- Canonical URL: [https://webify.tools/ja/image-tools/app-icon-alpha-remover](https://webify.tools/ja/image-tools/app-icon-alpha-remover)
+- Title: PNG アイコンのアルファチャンネルを削除 | Webify
+- Description: PNG アプリアイコンのアルファチャンネルを取り除き、不透明な 8-bit RGB PNG をダウンロードします。画像はブラウザの中だけに残ります。
+
+- Status: Available
+- Category: 画像ツール
+- Purpose: PNG アプリアイコンからアルファチャンネルを削除し、不透明な RGB PNG をブラウザで作成します。
+- 入力形式: 透過を含むアプリアイコンなど、静止画の PNG を 1 枚。
+- 出力: 単色の背景に合成した、アルファチャンネルのない不透明な 8-bit RGB PNG。
+- 使い方: PNG を選び、白、黒、または任意の背景色を指定して、検証済みのファイルをダウンロードします。
+- 制限: アニメーション PNG には対応しません。サイズ変更、切り抜き、角丸、16-bit の精度、元のメタデータは保持しません。新しいファイルが小さくなるとは限りません。大きな画像は端末のメモリに依存します。
+
+**ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+##### SVG 最適化
+
+- Canonical URL: [https://webify.tools/ja/image-tools/svg-optimizer](https://webify.tools/ja/image-tools/svg-optimizer)
+- Title: SVG 圧縮・最適化ツール — ブラウザで軽量化 | Webify
+- Description: SVG ファイルをブラウザ内で圧縮・軽量化。元の画像とコードを比較し、座標を保持するか精度を指定して、最適化した SVG を保存またはコピーできます。
+
+- Status: Available
+- Category: 画像ツール
+- Purpose: ブラウザで SVG を圧縮します。プレビューやコードを比較し、数値の精度を選んでダウンロードできます。
+- 入力形式: 5 MiB 以下の SVG ファイルを 1 つ。
+- 出力: 最適化して安全でない内容を除去した SVG。元のファイルより大きくなる場合もあります。
+- 使い方: SVG を選び、元のファイルと最適化後のプレビューやコードを比較します。設定を調整し、ダウンロードまたはコードのコピーを行います。
+- 制限: 既定では座標の数値を保持します。小数点以下 2～5 桁への丸めは見た目を変える場合があります。スクリプト、SVG のアニメーション要素、埋め込み HTML、外部リソースは削除します。DTD とエンティティは非対応です。エディターのメタデータと通常のコメントは選択時のみ削除し、ライセンスコメントは保持します。コード表示は 512 KiB までです。Worker 対応ブラウザと十分なメモリが必要です。
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
@@ -3059,6 +3396,54 @@ PDF、DOC、DOCX、TXT、Markdown です。パスワード付きの PDF、DOC、
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
+##### 動画サムネイル作成
+
+- Canonical URL: [https://webify.tools/ja/video-tools/video-thumbnail](https://webify.tools/ja/video-tools/video-thumbnail)
+- Title: 動画サムネイル作成 — 好きなフレームからカバー画像 | Webify
+- Description: 手元の動画からフレームを選び、16:9・9:16・1:1 に切り抜き、タイトルを入れて PNG または JPG で書き出します。アップロードはありません。
+
+- Status: Available
+- Category: 動画ツール
+- Purpose: 動画の好きなフレームからオリジナルのサムネイルを作成。切り抜き、文字入れ、書き出しまでブラウザで完結します。
+- 入力形式: ブラウザでデコードできる、端末内のMP4またはWebM動画1本。
+- 出力: 元の比率、16:9、9:16、1:1のPNGまたはJPGサムネイル。80文字までのタイトルを追加できます。
+- 使い方: 動画からフレームを選び、切り抜き位置とタイトルを調整して生成し、プレビュー後に保存します。
+- 制限: URLと一括処理には非対応。大きな元フレームは各辺4096ピクセル、合計1600万画素以内に縮小し、拡大はしません。タイトルは3行以内に収める必要があります。
+
+**ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+##### 動画コンタクトシート生成ツール
+
+- Canonical URL: [https://webify.tools/ja/video-tools/video-contact-sheet](https://webify.tools/ja/video-tools/video-contact-sheet)
+- Title: 動画コンタクトシート作成 — MP4・WebMのフレーム一覧 | Webify
+- Description: MP4 または WebM 動画から等間隔でフレームを取得し、タイムスタンプ付きのコンタクトシートにまとめます。4〜25 フレーム、列数、間隔、背景を選び、PNG または JPG で保存。すべてブラウザ内で処理されます。
+
+- Status: Available
+- Category: 動画ツール
+- Purpose: MP4 または WebM 動画から等間隔でフレームを取得し、タイムスタンプ付きの 1 枚の画像にまとめます。
+- 入力形式: ブラウザでデコードできる、端末内のMP4またはWebM動画1本。
+- 出力: 等間隔の4、9、16、25フレームを並べたPNGまたはJPG画像。タイムスタンプとフレーム番号を追加できます。
+- 使い方: 動画を選び、フレーム数、列数、間隔、背景を設定して生成し、プレビュー後に保存します。
+- 制限: URL、一括処理、シーン検出、時刻の個別指定には非対応。フレームは拡大せず、長辺は最大480ピクセルです。出力は各辺4096ピクセル、合計1600万画素までです。
+
+**ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+##### 動画から音声を削除
+
+- Canonical URL: [https://webify.tools/ja/video-tools/video-mute](https://webify.tools/ja/video-tools/video-mute)
+- Title: 動画から音声を削除 | Webify
+- Description: ブラウザ上で MP4 または WebM の音声トラックを削除します。映像は再エンコードせず、ファイルは端末内に残ります。
+
+- Status: Available
+- Category: 動画ツール
+- Purpose: MP4 または WebM の音声トラックを、映像を再エンコードせずブラウザで削除します。
+- 入力形式: 端末内のMP4またはWebM動画1本。ブラウザの端末情報に応じて上限は50 MBまたは100 MBです。スマートフォン、メモリの少ない端末、有効な端末情報を取得できないブラウザでは50 MBです。
+- 出力: 同じコンテナの動画。最初の映像ストリームは再エンコードせずにコピーします。音声、字幕、データストリームは取り除きます。
+- 使い方: 動画を選び、音声トラックの確認を待ってから音声を削除し、結果をプレビューしてダウンロードします。
+- 制限: MOV、AVI、MKV、動画の URL、複数ファイルの一括処理には対応していません。映像をそのままコピーできない場合は、画質を落とした再エンコードには切り替えず停止します。2 本目以降の映像ストリームは残りません。確認時にこのサイトから FFmpeg（GPL-2.0-or-later）を読み込みます。動画自体はアップロードされません。
+
+**ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
 #### プライバシーツール
 
 ##### スクリーンショット墨消し
@@ -3111,7 +3496,7 @@ PDF、DOC、DOCX、TXT、Markdown です。パスワード付きの PDF、DOC、
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
-### Español (es) — 26 pages
+### Español (es) — 32 pages
 
 #### General Information
 
@@ -3572,6 +3957,22 @@ Envíame un correo y dime qué te gustaría que Webify creara a continuación. D
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
 
+##### Recortar imagen
+
+- Canonical URL: [https://webify.tools/es/image-tools/crop-image](https://webify.tools/es/image-tools/crop-image)
+- Title: Recortar imagen online — JPG, PNG y WebP | Webify
+- Description: Recorta imágenes JPG, PNG y WebP en el navegador, en zona libre o en proporciones como 1:1, 4:3 y 16:9. No se sube ningún archivo.
+
+- Status: Available
+- Category: Herramientas de imagen
+- Purpose: Recorta imágenes en una zona libre o con una proporción fija, directamente en el navegador.
+- Formatos de entrada: Imágenes JPEG, PNG y WebP estáticas.
+- Resultado: Una imagen JPEG, PNG o WebP recortada al tamaño elegido.
+- Cómo usar: Elige una imagen, mueve o cambia el recorte, selecciona PNG, JPG o WebP, y descárgala.
+- Limitaciones: APNG y WebP animado no están disponibles. El recorte vuelve a codificar los píxeles y no copia el EXIF, GPS, XMP ni IPTC originales. JPEG rellena la transparencia con blanco. La descarga usa el tamaño del recorte, sin un cambio de resolución aparte. Las imágenes muy grandes pueden superar el límite del lienzo del navegador.
+
+**Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
 ##### HEIC a JPG
 
 - Canonical URL: [https://webify.tools/es/image-tools/heic-to-jpg](https://webify.tools/es/image-tools/heic-to-jpg)
@@ -3601,6 +4002,38 @@ Envíame un correo y dime qué te gustaría que Webify creara a continuación. D
 - Resultado: Un PNG optimizado sin pérdidas, o el original si la optimización no lo reduce.
 - Cómo usar: Elija un PNG, optimice y descargue el resultado.
 - Limitaciones: APNG no es compatible. Los metadatos PNG pueden conservarse; use Eliminar metadatos si lo necesita. Cargar el optimizador requiere conexión salvo que sus recursos estén en la caché. No se garantiza una reducción de tamaño.
+
+**Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+##### Quitar alfa de iconos de app
+
+- Canonical URL: [https://webify.tools/es/image-tools/app-icon-alpha-remover](https://webify.tools/es/image-tools/app-icon-alpha-remover)
+- Title: Quitar el canal alfa de iconos PNG | Webify
+- Description: Quita el canal alfa de un icono PNG y descarga un PNG RGB opaco de 8 bits. La imagen permanece en el navegador.
+
+- Status: Available
+- Category: Herramientas de imagen
+- Purpose: Quita el canal alfa de los iconos PNG y crea archivos PNG RGB opacos directamente en el navegador.
+- Formatos de entrada: Un PNG estático, incluido un icono de aplicación con transparencia.
+- Resultado: Un PNG RGB opaco de 8 bits compuesto sobre un fondo sólido, sin canal alfa.
+- Cómo usar: Elige un PNG, usa blanco, negro o un color personalizado y descarga el archivo verificado.
+- Limitaciones: El PNG animado no es compatible. La herramienta no cambia el tamaño, no recorta, no redondea esquinas, no conserva la precisión de 16 bits ni copia los metadatos de origen. El archivo nuevo puede ser más grande. Las imágenes muy grandes dependen de la memoria del dispositivo.
+
+**Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+##### Optimizador de SVG
+
+- Canonical URL: [https://webify.tools/es/image-tools/svg-optimizer](https://webify.tools/es/image-tools/svg-optimizer)
+- Title: Comprimir SVG online — Optimiza archivos en tu navegador | Webify
+- Description: Comprime y minifica SVG en tu navegador. Compara las vistas previas y el código, conserva las coordenadas o ajusta la precisión y descarga o copia el SVG optimizado.
+
+- Status: Available
+- Category: Herramientas de imagen
+- Purpose: Comprime archivos SVG en tu navegador. Compara las vistas previas y el código, elige la precisión y descarga el resultado.
+- Formatos de entrada: Un archivo SVG de hasta 5 MiB.
+- Resultado: Un SVG optimizado y saneado que puede ocupar más que el archivo original.
+- Cómo usar: Elige un SVG, compara la vista previa o el código original y optimizado, ajusta las opciones y descarga o copia el resultado.
+- Limitaciones: Las coordenadas se conservan de forma predeterminada. Redondear a 2–5 decimales puede cambiar la apariencia. Se eliminan scripts, elementos de animación SVG, HTML incrustado y recursos externos; no se admiten DTD ni entidades. Los metadatos del editor y los comentarios normales solo se quitan si lo eliges; se conservan los comentarios de licencia. La vista de código está limitada a 512 KiB. Se necesita un navegador con Worker y memoria suficiente.
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
 
@@ -3814,6 +4247,54 @@ No. Se eliminan marcadores de títulos, listas, énfasis, cercas de código y UR
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
 
+##### Generador de miniaturas de vídeo
+
+- Canonical URL: [https://webify.tools/es/video-tools/video-thumbnail](https://webify.tools/es/video-tools/video-thumbnail)
+- Title: Generador de miniaturas de vídeo — Portada desde un fotograma | Webify
+- Description: Elige un fotograma de un vídeo local, recórtalo a 16:9, 9:16 o 1:1, añade un título y exporta la miniatura en PNG o JPG desde el navegador. Sin subir archivos.
+
+- Status: Available
+- Category: Herramientas de vídeo
+- Purpose: Crea miniaturas personalizadas a partir de cualquier fotograma del vídeo. Recorta, añade texto y descarga la portada en tu navegador.
+- Formatos de entrada: Un vídeo MP4 o WebM local que tu navegador pueda decodificar.
+- Resultado: Una miniatura PNG o JPG con la proporción original, 16:9, 9:16 o 1:1 y un título opcional de hasta 80 caracteres.
+- Cómo usar: Elige un fotograma del vídeo, ajusta la posición del recorte y el título, genera la miniatura, previsualízala y descárgala.
+- Limitaciones: Sin URL ni lotes. Los fotogramas grandes se reducen a un máximo de 4096 píxeles por lado y 16 millones de píxeles; nunca se amplían. Los títulos deben caber en tres líneas.
+
+**Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+##### Generador de hojas de contactos de vídeo
+
+- Canonical URL: [https://webify.tools/es/video-tools/video-contact-sheet](https://webify.tools/es/video-tools/video-contact-sheet)
+- Title: Generador de hojas de contacto de vídeo MP4 y WebM | Webify
+- Description: Captura fotogramas a intervalos regulares de un vídeo MP4 o WebM y únelos en una hoja de contactos con marcas de tiempo. Elige de 4 a 25 fotogramas, columnas, espaciado y fondo, y descarga en PNG o JPG. No se sube nada.
+
+- Status: Available
+- Category: Herramientas de vídeo
+- Purpose: Captura fotogramas a intervalos regulares de un vídeo MP4 o WebM y los combina en una sola imagen con marcas de tiempo.
+- Formatos de entrada: Un vídeo MP4 o WebM local que tu navegador pueda decodificar.
+- Resultado: Una hoja PNG o JPG con 4, 9, 16 o 25 fotogramas a intervalos uniformes, con marcas de tiempo y números opcionales.
+- Cómo usar: Elige un vídeo, configura fotogramas, columnas, separación y fondo, genera la hoja, previsualízala y descárgala.
+- Limitaciones: Sin URL, lotes, detección de escenas ni tiempos personalizados. Los fotogramas no se amplían y su lado mayor no supera 480 píxeles. La imagen se limita a 4096 píxeles por lado y 16 millones de píxeles.
+
+**Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+##### Quitar el audio de un vídeo
+
+- Canonical URL: [https://webify.tools/es/video-tools/video-mute](https://webify.tools/es/video-tools/video-mute)
+- Title: Quitar el audio de un vídeo | Webify
+- Description: Elimina las pistas de audio de un vídeo MP4 o WebM en el navegador. La imagen se copia sin recodificar y el archivo no se sube.
+
+- Status: Available
+- Category: Herramientas de vídeo
+- Purpose: Quita las pistas de audio de un vídeo MP4 o WebM en el navegador, sin recodificar la imagen.
+- Formatos de entrada: Un vídeo MP4 o WebM local. El límite es de 50 MB o 100 MB según la información del dispositivo que facilita el navegador. Los móviles, los equipos con poca memoria y los navegadores sin datos del dispositivo válidos usan el límite de 50 MB.
+- Resultado: Un vídeo en el mismo contenedor. Se copia el primer flujo de vídeo, sin recodificarlo. Se eliminan el audio, los subtítulos y los flujos de datos.
+- Cómo usar: Elige un vídeo, espera la comprobación de las pistas de audio, quita el audio y luego previsualiza y descarga el resultado.
+- Limitaciones: No se admiten MOV, AVI, MKV, enlaces ni lotes. Si el vídeo no se puede copiar, el proceso se detiene y no cambia a una recodificación con pérdida. No se conservan los flujos de vídeo adicionales. Al comprobar el vídeo se carga desde este sitio el motor FFmpeg (GPL-2.0-or-later); el vídeo no se sube.
+
+**Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
 #### Herramientas de privacidad
 
 ##### Redactor de capturas de pantalla
@@ -3871,11 +4352,6 @@ No. Se eliminan marcadores de títulos, listas, énfasis, cercas de código y UR
 No eligible sitemap pages are omitted. The following known paths are outside the sitemap and are not canonical inventory entries:
 
 - `/refund-policy`: Unpublished policy; noindex.
-- `/image-tools/crop-image`: Coming Soon; noindex.
-- `/image-tools/svg-optimizer`: Coming Soon; noindex.
-- `/video-tools/video-thumbnail`: Coming Soon; noindex.
-- `/video-tools/video-contact-sheet`: Coming Soon; noindex.
-- `/video-tools/video-mute`: Coming Soon; noindex.
 - `/video-tools/extract-video-frames`: Legacy redirect to its registered canonical tool.
 - `/metadata-tools/remove-metadata`: Legacy redirect to its registered canonical tool.
 

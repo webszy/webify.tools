@@ -9,6 +9,9 @@ dist
 # Generated PDF.js data files, copied by scripts/copy-pdfjs-assets.mjs
 public/pdfjs
 
+# Generated FFmpeg core, copied by scripts/copy-ffmpeg-assets.mjs
+public/ffmpeg
+
 # Dependencies
 node_modules
 .pnpm-store

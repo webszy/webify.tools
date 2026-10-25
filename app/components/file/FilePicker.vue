@@ -51,7 +51,13 @@ const props = withDefaults(defineProps<{
   paste?: boolean
   /** Tool-specific idle copy; drag and accepted messages remain automatic. */
   primaryText?: string
-}>(), { accept: '', multiple: false, disabled: false, maxFiles: undefined, maxFileSize: undefined, localOnly: true, paste: false, primaryText: undefined })
+  /** Replaces the idle secondary line. Drag and accepted messages stay shared. */
+  secondaryText?: string
+  /** Optional format line between the secondary copy and the trust line. */
+  detailText?: string
+  /** Replaces the local-only trust line when this tool needs its own wording. */
+  trustText?: string
+}>(), { accept: '', multiple: false, disabled: false, maxFiles: undefined, maxFileSize: undefined, localOnly: true, paste: false, primaryText: undefined, secondaryText: undefined, detailText: undefined, trustText: undefined })
 
 const emit = defineEmits<{
   select: [files: File[]]
@@ -175,10 +181,11 @@ onBeforeUnmount(() => clearTimeout(acceptedTimer))
         <UIcon :name="state === 'accepted' ? 'i-lucide-check' : 'i-lucide-file-plus-2'" />
       </span>
       <span class="file-picker-primary">{{ primary }}</span>
-      <span class="file-picker-secondary">{{ state === 'accepted' ? copy.ready : copy.orChoose }}</span>
+      <span class="file-picker-secondary">{{ state === 'accepted' ? copy.ready : (secondaryText || copy.orChoose) }}</span>
+      <span v-if="detailText && state !== 'accepted'" class="file-picker-detail">{{ detailText }}</span>
       <span v-if="localOnly" :id="`${id}-trust`" class="file-picker-trust">
         <UIcon name="i-lucide-shield-check" aria-hidden="true" />
-        {{ copy.staysOnDevice }}
+        {{ trustText || copy.staysOnDevice }}
       </span>
       <span v-if="error" :id="`${id}-error`" class="file-picker-error">{{ error }}</span>
     </button>
@@ -214,6 +221,7 @@ onBeforeUnmount(() => clearTimeout(acceptedTimer))
 .file-picker-tile > * { width: 26px; height: 26px; }
 .file-picker-primary { max-width: 100%; font-size: 16px; font-weight: 500; line-height: 24px; }
 .file-picker-secondary { margin-top: 4px; color: var(--color-secondary); font-size: 13px; line-height: 20px; transition: color 220ms ease; }
+.file-picker-detail { margin-top: 8px; color: var(--color-secondary); font-size: 12px; line-height: 18px; }
 .file-picker-trust { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 22px; color: var(--color-secondary); font-size: 11px; line-height: 16px; }
 .file-picker-trust > * { width: 14px; height: 14px; flex-shrink: 0; }
 .file-picker-error { margin-top: 12px; color: var(--color-error); font-size: 13px; line-height: 20px; }

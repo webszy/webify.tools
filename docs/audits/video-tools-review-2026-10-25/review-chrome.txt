@@ -1,0 +1,11 @@
+PASS Thumbnail rejects invalid/corrupt inputs, recovers, and downloads the selected real frame
+PASS Thumbnail crop supports keyboard and pointer movement; downloaded PNG matches preview pixels
+PASS Thumbnail ratios, title positions/sizes/colors, plain text, JPG quality and stale download guard
+PASS Thumbnail cancellation rejects late encoding results; encoding failure recovers on retry
+PASS Thumbnail tiny-video/text limits, same-file reselection, failed replacement, modal/Esc/focus and URL cleanup
+PASS Contact Sheet corrupt-input recovery, truthful stale-image label, same-file replacement and image modal
+PASS video-mute: centered entrance and usable long-name/result layouts at 1440/768/390/320px
+PASS video-contact-sheet: centered entrance and usable long-name/result layouts at 1440/768/390/320px
+PASS video-thumbnail: centered entrance and usable long-name/result layouts at 1440/768/390/320px
+PASS Homepage All/Others and command search expose the three completed tools
+PASS No runtime exceptions, file names in requests, or unexpected uploads

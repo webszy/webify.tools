@@ -1,0 +1,17 @@
+STEP upload and cancel
+STEP retry analysis
+STEP remove audio
+STEP switch preview
+PREVIEW switch original=video result=video
+STEP mpeg4
+PREVIEW mpeg4 inputUnavailable=false resultUnavailable=true
+STEP vp8
+STEP vp9
+STEP silent
+STEP damaged
+STEP oversize
+DEVICE_LIMIT 100MB
+STEP avi
+STEP narrow viewport
+FFMPEG_REQUESTS 11
+WORKERS http://localhost:3001/_nuxt/@fs/Volumes/Development/Workspace/webify.tools/node_modules/.pnpm/@ffmpeg+ffmpeg@0.12.15/node_modules/@ffmpeg/ffmpeg/dist/esm/worker.js?worker_file&type=module

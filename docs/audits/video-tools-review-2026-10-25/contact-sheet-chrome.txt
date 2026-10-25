@@ -1,0 +1,29 @@
+▶ video contact sheet builds real images in Chrome
+  ✔ a four-frame sheet shows the right frames, in order, with labels (3085.28125ms)
+  ✔ frame numbers are painted on the sheet, and can be turned off (1344.574458ms)
+  ✔ timestamps off removes the strip and shrinks the image (1342.184ms)
+  ✔ spacing 0 packs the frames edge to edge (1319.862875ms)
+  ✔ white background paints the gaps and flips the label colour (1318.059542ms)
+  ✔ nine frames sample forward through a brightness ramp (1772.896792ms)
+  ✔ sixteen frames in five columns leave the last row empty, not faked (1434.587583ms)
+  ✔ portrait video keeps its aspect ratio (1623.769917ms)
+  ✔ a square video stays square (1566.522042ms)
+  ✔ a tiny video is never upscaled (1621.727042ms)
+  ✔ a 720p video is capped at 480px per frame (1696.680583ms)
+  ✔ WebM input produces a real sheet too (1563.391ms)
+  ✔ PNG downloads decode back to the exact sheet (47.317333ms)
+  ✔ JPG export re-encodes without seeking the video again (1622.599792ms)
+  ✔ changing the layout marks the sheet outdated and blocks the download (2997.602875ms)
+  ✔ generating twice in a row keeps the newest result (1415.556167ms)
+  ✔ cancelling stops the run without publishing a file (370.5655ms)
+  ✔ replacing the video mid-run cannot publish the old sheet (3206.041542ms)
+  ✔ leaving the page mid-run raises no errors (1566.271416ms)
+✔ video contact sheet builds real images in Chrome (68382.334792ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 68562.068708

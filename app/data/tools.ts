@@ -22,7 +22,7 @@ export interface Tool {
   indexable?: boolean
 }
 
-export const tools = [
+const toolDefinitions = [
   { id: 'exif-viewer', url: '/metadata-tools/exif-viewer', category: 'metadata-tools', homeCategory: 'others', status: 'ready', icon: 'i-lucide-file-search', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'video-frame-extractor', url: '/video-tools/video-frame-extractor', localOnly: true, indexable: true, category: 'video-tools', homeCategory: 'others', status: 'ready', icon: 'i-lucide-film', section: 'popular', badgeTone: 'video', tone: 'indigo' },
   { id: 'screenshot-redactor', url: '/privacy-tools/screenshot-redactor', category: 'privacy-tools', homeCategory: 'privacy', status: 'ready', icon: 'i-lucide-eye-off', localOnly: true, indexable: true, section: 'popular', badgeTone: 'privacy', tone: 'emerald' },
@@ -30,18 +30,22 @@ export const tools = [
   { id: 'remove-metadata', url: '/privacy-tools/remove-metadata', category: 'privacy-tools', homeCategory: 'privacy', status: 'ready', localOnly: true, indexable: true, icon: 'i-lucide-braces', section: 'popular', badgeTone: 'privacy', tone: 'purple' },
   { id: 'resize-image', url: '/image-tools/resize-image', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-ratio', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'convert-image', url: '/image-tools/convert-image', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-arrow-right-left', localOnly: true, indexable: true, tone: 'neutral' },
-  { id: 'crop-image', url: '/image-tools/crop-image', category: 'image-tools', homeCategory: 'image', status: 'coming', icon: 'i-lucide-crop', tone: 'neutral' },
+  { id: 'crop-image', url: '/image-tools/crop-image', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-crop', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'heic-to-jpg', url: '/image-tools/heic-to-jpg', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-smartphone', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'png-optimizer', url: '/image-tools/png-optimizer', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-file-check', localOnly: true, indexable: true, tone: 'neutral' },
-  { id: 'svg-optimizer', url: '/image-tools/svg-optimizer', category: 'image-tools', homeCategory: 'image', status: 'coming', icon: 'i-lucide-code', tone: 'neutral' },
+  { id: 'app-icon-alpha-remover', url: '/image-tools/app-icon-alpha-remover', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-layers', localOnly: true, indexable: true, tone: 'neutral' },
+  { id: 'svg-optimizer', url: '/image-tools/svg-optimizer', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-code', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'merge-pdf', url: '/document-tools/merge-pdf', category: 'document-tools', homeCategory: 'document', status: 'ready', icon: 'i-lucide-files', localOnly: true, indexable: true, tone: 'indigo' },
   { id: 'split-pdf', url: '/document-tools/split-pdf', category: 'document-tools', homeCategory: 'document', status: 'ready', icon: 'i-lucide-scissors', localOnly: true, indexable: true, tone: 'indigo' },
   { id: 'document-viewer', url: '/document-tools/document-viewer', category: 'document-tools', homeCategory: 'document', status: 'ready', icon: 'i-lucide-file-text', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'word-counter', url: '/text-tools/word-counter', category: 'text-tools', homeCategory: 'others', status: 'ready', icon: 'i-lucide-type', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'file-text-count', url: '/text-tools/file-text-count', category: 'text-tools', homeCategory: 'others', status: 'ready', icon: 'i-lucide-file-type-2', localOnly: true, indexable: true, tone: 'neutral' },
-  { id: 'video-thumbnail', url: '/video-tools/video-thumbnail', category: 'video-tools', homeCategory: 'others', status: 'coming', icon: 'i-lucide-image', tone: 'neutral' },
-  { id: 'video-contact-sheet', url: '/video-tools/video-contact-sheet', category: 'video-tools', homeCategory: 'others', status: 'coming', icon: 'i-lucide-layout-grid', tone: 'neutral' },
-  { id: 'video-mute', url: '/video-tools/video-mute', category: 'video-tools', homeCategory: 'others', status: 'coming', icon: 'i-lucide-volume-x', tone: 'neutral' },
+  { id: 'video-thumbnail', url: '/video-tools/video-thumbnail', category: 'video-tools', homeCategory: 'others', status: 'ready', icon: 'i-lucide-image', localOnly: true, indexable: true, tone: 'neutral' },
+  { id: 'video-contact-sheet', url: '/video-tools/video-contact-sheet', category: 'video-tools', homeCategory: 'others', status: 'ready', icon: 'i-lucide-layout-grid', localOnly: true, indexable: true, tone: 'neutral' },
+  { id: 'video-mute', url: '/video-tools/video-mute', category: 'video-tools', homeCategory: 'others', status: 'ready', icon: 'i-lucide-volume-x', localOnly: true, indexable: true, tone: 'neutral' },
 ] as const satisfies readonly Tool[]
 
-export type ToolId = typeof tools[number]['id']
+export type ToolId = typeof toolDefinitions[number]['id']
+// Keep IDs literal while retaining the public availability contract, including
+// when the last planned tool becomes ready and no current entry is "coming".
+export const tools: readonly (Tool & { id: ToolId })[] = toolDefinitions

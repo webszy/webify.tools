@@ -180,6 +180,26 @@ test('FilePicker paste is opt-in and scoped; local trust follows localOnly', asy
   assert.ok(!view.all().some(node => node.props.class === 'file-picker-trust'))
 })
 
+test('FilePicker can replace idle secondary, format, and trust copy without changing drag copy', async (t) => {
+  const view = mount(FilePicker, {
+    primaryText: 'Drop your image here',
+    secondaryText: 'or click to browse files',
+    detailText: 'JPG, PNG, WebP',
+    trustText: 'Your images stay on your device.',
+  })
+  t.after(() => view.app.unmount())
+  const text = () => view.all().map(node => node.text || '').join(' ')
+  assert.match(text(), /Drop your image here/)
+  assert.match(text(), /or click to browse files/)
+  assert.match(text(), /JPG, PNG, WebP/)
+  assert.match(text(), /Your images stay on your device\./)
+  view.find('div').props.onDragenter(event({ dataTransfer: { types: ['Files'] } }))
+  await flush()
+  assert.equal(view.state(), 'drag-active')
+  assert.match(text(), /Drop to open/)
+  assert.ok(view.all().some(node => node.props.class === 'file-picker-detail'))
+})
+
 test('ImageLoader waits for decode and skips ambient on fast images; effects are removed', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] })
   const view = mount(ImageLoader, { src: '/fast.png', alt: 'Preview' })

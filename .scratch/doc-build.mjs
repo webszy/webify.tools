@@ -13,10 +13,9 @@ function writeUInt32LE(bytes, offset, value) {
 }
 
 /** Build a Word 97 .doc with two pieces: UTF-16LE then compressed CP1252. */
-function buildDoc({ encrypted = false, cp1252 = false } = {}) {
+function buildDoc({ encrypted = false } = {}) {
   const latin = 'Second part.'
   const unicode = 'First part. '
-  const body = unicode + latin
   const bodyChars = unicode.length + latin.length
 
   const textOffset = 0x400

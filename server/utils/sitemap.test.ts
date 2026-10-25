@@ -72,13 +72,15 @@ test('sitemap lists Document Tools and does not keep PDF Tools as canonical', ()
 
 test('sitemap covers all live public pages in every language and excludes noindex pages and redirects', () => {
   const paths = getSitemapPaths(toolCategories, tools, supportedLocales.map(locale => locale.code))
-  assert.equal(paths.length, 130)
+  const publicTools = tools.filter(tool => tool.status === 'ready' && tool.indexable)
+  assert.equal(paths.length, (5 + toolCategories.length + publicTools.length) * supportedLocales.length)
   assert.equal(new Set(paths).size, paths.length)
   for (const { code } of supportedLocales) {
     assert.equal(paths.includes(`/${code}/pricing`), false)
     assert.equal(paths.includes(`/${code}/text-tools`), true, `${code} /text-tools`)
     assert.equal(paths.includes(`/${code}/text-tools/word-counter`), true, `${code} /text-tools/word-counter`)
     assert.equal(paths.includes(`/${code}/text-tools/file-text-count`), true, `${code} /text-tools/file-text-count`)
+    assert.equal(paths.includes(`/${code}/image-tools/svg-optimizer`), true, `${code} /image-tools/svg-optimizer`)
     for (const tool of tools) {
       assert.equal(paths.includes(`/${code}${tool.url}`), tool.status === 'ready', `${code} ${tool.url}`)
     }

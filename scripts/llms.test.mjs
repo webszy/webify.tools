@@ -71,7 +71,13 @@ test('missing facts, duplicate routes and unknown status fail instead of publish
 
 test('new eligible tools and status changes flow from the registry without a URL count constant', () => {
   const changed = structuredClone(sources)
-  const planned = changed.registeredTools.find(tool => tool.status === 'coming')
+  // The live registry may contain only completed tools. Make the status-change
+  // fixture explicit so graduating its final placeholder cannot break this test.
+  const planned = changed.registeredTools.at(-1)
+  planned.status = 'coming'
+  planned.indexable = false
+  const before = createInventory(changed)
+  assert.ok(!before.some(page => page.tool?.id === planned.id))
   planned.status = 'ready'
   planned.indexable = true
   planned.localOnly = true
@@ -79,7 +85,7 @@ test('new eligible tools and status changes flow from the registry without a URL
     catalog.tools[planned.id].facts = catalog.tools['resize-image'].facts
   }
   const nextInventory = createInventory(changed)
-  assert.equal(nextInventory.length, inventory.length + sources.locales.length)
+  assert.equal(nextInventory.length, before.length + sources.locales.length)
   assert.ok(nextInventory.some(page => page.tool?.id === planned.id))
   const hidden = changed.registeredTools.find(tool => tool.id === 'exif-viewer')
   hidden.indexable = false

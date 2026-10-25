@@ -252,19 +252,24 @@ export function mapFileRangesToText(
  * text matches what a reader sees.
  */
 export function cleanWordText(text: string): string {
+  // eslint-disable-next-line no-control-regex -- Word/document controls are intentionally matched as data.
   let cleaned = text.replace(/[\u0002\u0005\u0008\u001f]/g, '')
     // 0x07 ends a table cell, so it reads as a line break rather than a tab.
+    // eslint-disable-next-line no-control-regex -- Word/document controls are intentionally matched as data.
     .replace(/[\u0007\u000a\u000b\u000c\u000d]/g, '\n')
+    // eslint-disable-next-line no-control-regex -- Word/document controls are intentionally matched as data.
     .replace(/\u001e/g, '\u2011')
   // Field result text is wrapped in 0x13 (begin) / 0x14 (separator) / 0x15 (end).
   let replaced = true
   while (replaced) {
     replaced = false
+    // eslint-disable-next-line no-control-regex -- Word/document controls are intentionally matched as data.
     cleaned = cleaned.replace(/\u0013[^\u0013\u0014\u0015]*\u0014?([^\u0013\u0014\u0015]*)\u0015/g, (_match, result: string) => {
       replaced = true
       return result
     })
   }
+  // eslint-disable-next-line no-control-regex -- Word/document controls are intentionally matched as data.
   return cleaned.replace(/[\u0000-\u0008\u0013-\u0015\u001f]/g, '')
 }
 

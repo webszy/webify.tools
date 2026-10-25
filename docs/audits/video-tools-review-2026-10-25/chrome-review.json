@@ -1,0 +1,289 @@
+{
+  "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "origin": "http://localhost:3001",
+  "browserVersion": "155.0.8059.86",
+  "checks": [
+    "Thumbnail rejects invalid/corrupt inputs, recovers, and downloads the selected real frame",
+    "Thumbnail crop supports keyboard and pointer movement; downloaded PNG matches preview pixels",
+    "Thumbnail ratios, title positions/sizes/colors, plain text, JPG quality and stale download guard",
+    "Thumbnail cancellation rejects late encoding results; encoding failure recovers on retry",
+    "Thumbnail tiny-video/text limits, same-file reselection, failed replacement, modal/Esc/focus and URL cleanup",
+    "Contact Sheet corrupt-input recovery, truthful stale-image label, same-file replacement and image modal",
+    "video-mute: centered entrance and usable long-name/result layouts at 1440/768/390/320px",
+    "video-contact-sheet: centered entrance and usable long-name/result layouts at 1440/768/390/320px",
+    "video-thumbnail: centered entrance and usable long-name/result layouts at 1440/768/390/320px",
+    "Homepage All/Others and command search expose the three completed tools",
+    "No runtime exceptions, file names in requests, or unexpected uploads"
+  ],
+  "viewports": [
+    {
+      "tool": "mute",
+      "width": 1440,
+      "state": "entry",
+      "overflow": 0,
+      "entrance": {
+        "width": 960,
+        "left": 240,
+        "right": 1200
+      },
+      "badControls": [],
+      "badMetadata": []
+    },
+    {
+      "tool": "mute",
+      "width": 768,
+      "state": "entry",
+      "overflow": 0,
+      "entrance": {
+        "width": 728,
+        "left": 20,
+        "right": 748
+      },
+      "badControls": [],
+      "badMetadata": []
+    },
+    {
+      "tool": "mute",
+      "width": 390,
+      "state": "entry",
+      "overflow": 0,
+      "entrance": {
+        "width": 350,
+        "left": 20,
+        "right": 370
+      },
+      "badControls": [],
+      "badMetadata": []
+    },
+    {
+      "tool": "mute",
+      "width": 320,
+      "state": "entry",
+      "overflow": 0,
+      "entrance": {
+        "width": 280,
+        "left": 20,
+        "right": 300
+      },
+      "badControls": [],
+      "badMetadata": []
+    },
+    {
+      "tool": "mute",
+      "width": 1440,
+      "state": "workspace",
+      "overflow": 0,
+      "badControls": [],
+      "badMetadata": []
+    },
+    {
+      "tool": "mute",
+      "width": 768,
+      "state": "workspace",
+      "overflow": 0,
+      "badControls": [],
+      "badMetadata": []
+    },
+    {
+      "tool": "mute",
+      "width": 390,
+      "state": "workspace",
+      "overflow": 0,
+      "badControls": [],
+      "badMetadata": []
+    },
+    {
+      "tool": "mute",
+      "width": 320,
+      "state": "workspace",
+      "overflow": 0,
+      "badControls": [],
+      "badMetadata": []
+    },
+    {
+      "tool": "sheet",
+      "width": 1440,
+      "state": "entry",
+      "overflow": 0,
+      "entrance": {
+        "width": 960,
+        "left": 240,
+        "right": 1200
+      },
+      "badControls": [],
+      "badMetadata": []
+    },
+    {
+      "tool": "sheet",
+      "width": 768,
+      "state": "entry",
+      "overflow": 0,
+      "entrance": {
+        "width": 728,
+        "left": 20,
+        "right": 748
+      },
+      "badControls": [],
+      "badMetadata": []
+    },
+    {
+      "tool": "sheet",
+      "width": 390,
+      "state": "entry",
+      "overflow": 0,
+      "entrance": {
+        "width": 350,
+        "left": 20,
+        "right": 370
+      },
+      "badControls": [],
+      "badMetadata": []
+    },
+    {
+      "tool": "sheet",
+      "width": 320,
+      "state": "entry",
+      "overflow": 0,
+      "entrance": {
+        "width": 280,
+        "left": 20,
+        "right": 300
+      },
+      "badControls": [],
+      "badMetadata": []
+    },
+    {
+      "tool": "sheet",
+      "width": 1440,
+      "state": "workspace",
+      "overflow": 0,
+      "badControls": [],
+      "badMetadata": []
+    },
+    {
+      "tool": "sheet",
+      "width": 768,
+      "state": "workspace",
+      "overflow": 0,
+      "badControls": [],
+      "badMetadata": []
+    },
+    {
+      "tool": "sheet",
+      "width": 390,
+      "state": "workspace",
+      "overflow": 0,
+      "badControls": [],
+      "badMetadata": []
+    },
+    {
+      "tool": "sheet",
+      "width": 320,
+      "state": "workspace",
+      "overflow": 0,
+      "badControls": [],
+      "badMetadata": []
+    },
+    {
+      "tool": "thumb",
+      "width": 1440,
+      "state": "entry",
+      "overflow": 0,
+      "entrance": {
+        "width": 960,
+        "left": 240,
+        "right": 1200
+      },
+      "badControls": [],
+      "badMetadata": []
+    },
+    {
+      "tool": "thumb",
+      "width": 768,
+      "state": "entry",
+      "overflow": 0,
+      "entrance": {
+        "width": 728,
+        "left": 20,
+        "right": 748
+      },
+      "badControls": [],
+      "badMetadata": []
+    },
+    {
+      "tool": "thumb",
+      "width": 390,
+      "state": "entry",
+      "overflow": 0,
+      "entrance": {
+        "width": 350,
+        "left": 20,
+        "right": 370
+      },
+      "badControls": [],
+      "badMetadata": []
+    },
+    {
+      "tool": "thumb",
+      "width": 320,
+      "state": "entry",
+      "overflow": 0,
+      "entrance": {
+        "width": 280,
+        "left": 20,
+        "right": 300
+      },
+      "badControls": [],
+      "badMetadata": []
+    },
+    {
+      "tool": "thumb",
+      "width": 1440,
+      "state": "workspace",
+      "overflow": 0,
+      "badControls": [],
+      "badMetadata": []
+    },
+    {
+      "tool": "thumb",
+      "width": 768,
+      "state": "workspace",
+      "overflow": 0,
+      "badControls": [],
+      "badMetadata": []
+    },
+    {
+      "tool": "thumb",
+      "width": 390,
+      "state": "workspace",
+      "overflow": 0,
+      "badControls": [],
+      "badMetadata": []
+    },
+    {
+      "tool": "thumb",
+      "width": 320,
+      "state": "workspace",
+      "overflow": 0,
+      "badControls": [],
+      "badMetadata": []
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    {
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "url": "http://localhost:3001/api/tool-stats"
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "url": "http://localhost:3001/api/tool-stats"
+    }
+  ],
+  "unexpectedRequests": [],
+  "externalHosts": {
+    "www.googletagmanager.com": 6,
+    "www.google-analytics.com": 13,
+    "www.google.com": 8
+  }
+}
