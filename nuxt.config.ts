@@ -71,7 +71,7 @@ export default defineNuxtConfig({
   ui: { fonts: false, colorMode: false },
   icon: {
     serverBundle: { collections: ['lucide'] },
-    clientBundle: { scan: { globInclude: ['app/**/*.{vue,ts}'] } },
+    clientBundle: { scan: { globInclude: ['app/**/*.{vue,ts,js}'] } },
     fallbackToApi: false,
   },
 })

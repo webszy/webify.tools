@@ -6,6 +6,7 @@ import { supportedLocales, defaultLocale } from '../../app/config/locales.ts'
 import { legalPolicyDate } from '../../app/config/legal.ts'
 import { tools } from '../../app/data/tools.ts'
 import { toolCategories } from '../../app/data/tool-categories.ts'
+import { homeUpcomingTools } from '../../app/data/home-upcoming.js'
 import { documentViewerCopy } from '../../app/data/document-viewer-content.ts'
 import { fileTextCountCopy } from '../../app/data/file-text-count-content.ts'
 import { wordCounterCopy } from '../../app/data/word-counter-content.ts'
@@ -245,7 +246,7 @@ export function renderDocuments(sources, inventory = createInventory(sources)) {
     ...registeredTools.filter(tool => tool.status === 'coming').map(tool => `- **${inline(english.tools[tool.id].name)}** — Coming Soon. ${inline(english.tools[tool.id].description)}`), '',
     '### Other homepage ideas', '',
     'The homepage also lists these ideas without an available tool registration or working URL:', '',
-    ...Object.values(english.home.upcoming).map(name => `- ${inline(name)}`), '',
+    ...homeUpcomingTools.map(item => `- ${inline(requireText(english.home.upcoming[item.id], `home.upcoming.${item.id}`))}`), '',
     '## Public page inventory', '',
     `${inventory.length} unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.`, '',
   ]

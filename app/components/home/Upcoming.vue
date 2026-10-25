@@ -1,15 +1,12 @@
 <script setup lang="ts">
+import { homeUpcomingTools } from '~/data/home-upcoming.js'
+
 const { t } = useI18n()
-const items = computed(() => [
-  { icon: 'i-lucide-braces', name: t('home.upcoming.json'), badge: t('home.wip') },
-  { icon: 'i-lucide-hash', name: t('home.upcoming.base64'), badge: t('home.wip') },
-  { icon: 'i-lucide-palette', name: t('home.upcoming.palette'), badge: t('common.soon') },
-  { icon: 'i-lucide-qr-code', name: t('home.upcoming.qr'), badge: t('common.soon') },
-  { icon: 'i-lucide-file-code', name: t('home.upcoming.markdown'), badge: t('common.soon') },
-  { icon: 'i-lucide-app-window', name: t('home.upcoming.favicon'), badge: t('common.soon') },
-  { icon: 'i-lucide-file-code-2', name: t('home.upcoming.css'), badge: t('common.soon') },
-  { icon: 'i-lucide-fingerprint', name: t('home.upcoming.uuid'), badge: t('common.soon') },
-])
+const items = computed(() => homeUpcomingTools.map(item => ({
+  ...item,
+  name: t(`home.upcoming.${item.id}`),
+  badge: t(item.status === 'wip' ? 'home.wip' : 'common.soon'),
+})))
 </script>
 
 <template>
@@ -22,7 +19,7 @@ const items = computed(() => [
       <span class="font-label-sm text-label-sm text-outline">{{ t('home.comingNext') }}</span>
     </div>
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-      <div v-for="item in items" :key="item.name" class="p-3.5 rounded-xl bg-surface-container-lowest shadow-sm flex items-center justify-between gap-2 min-w-0">
+      <div v-for="item in items" :key="item.id" class="p-3.5 rounded-xl bg-surface-container-lowest shadow-sm flex items-center justify-between gap-2 min-w-0">
         <div class="flex items-center gap-2.5 min-w-0">
           <UIcon class="shrink-0 text-[18px] text-secondary" :name="item.icon" />
           <span class="font-body-sm text-body-sm text-on-surface font-medium truncate">{{ item.name }}</span>

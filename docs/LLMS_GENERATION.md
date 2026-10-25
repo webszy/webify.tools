@@ -36,6 +36,7 @@ use `pnpm check:geo` for the combined workflow.
 | --- | --- |
 | Add a tool, change its route/category/status | `app/data/tools.ts`; add the real page under `app/pages/` |
 | Add a URL category | `app/data/tool-categories.ts` and its page component |
+| Change homepage utility ideas, display order or badges | `app/data/home-upcoming.js`; localized names in `app/i18n/*.ts`: `home.upcoming` |
 | Change a tool's name, purpose, SEO, accepted/output formats, instructions or limitations | `app/i18n/*.ts`: `tools[id]`, including `facts.input`, `facts.output`, `facts.how`, `facts.limitations` |
 | Change general page titles/descriptions or FAQ | `app/i18n/*.ts`: `home`, `about`, `faq`, `legal`, `categories` |
 | Change detailed word-counter/file-counter instructions or FAQ | `app/data/word-counter-content.ts`, `app/data/file-text-count-content.ts` |
@@ -49,8 +50,9 @@ After any change, run the three commands above and review both generated diffs.
 Adding a tool without authored facts or adding a general page without metadata
 fails generation. New ready/indexable tool URLs and locale coverage are derived
 automatically; there is no fixed sitemap count. Coming Soon entries use registry
-status and publish no working links. Homepage ideas come from `home.upcoming`,
-are listed separately, and are not classified as operational or experimental.
+status and publish no working links. Homepage ideas and their display order come
+from `app/data/home-upcoming.js`, with names from `home.upcoming` in the catalogs.
+They are listed separately and are not classified as operational or experimental.
 The registry currently defines no experimental status; an unknown status fails.
 
 ## Audit and delivery
