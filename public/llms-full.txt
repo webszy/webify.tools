@@ -489,7 +489,7 @@ Send me an email and tell me what you would like Webify to build next. Describe 
 
 - Canonical URL: [https://webify.tools/en/video-tools](https://webify.tools/en/video-tools)
 - Title: Video Tools | Webify.tools
-- Description: Extract JPEG frames from videos directly in your browser.
+- Description: Extract frames, create thumbnails and contact sheets, and remove audio from videos in your browser.
 
 ##### Privacy Tools
 
@@ -1340,7 +1340,7 @@ Webify 优先支持能够在浏览器中可靠、本地处理的格式。某些�
 
 - Canonical URL: [https://webify.tools/zh-cn/video-tools](https://webify.tools/zh-cn/video-tools)
 - Title: 视频工具 | Webify.tools
-- Description: 直接在浏览器中从视频提取 JPEG 帧。
+- Description: 在浏览器中提取视频帧、生成缩略图和联络表，并移除视频声音。
 
 ##### 隐私工具
 
@@ -2191,7 +2191,7 @@ Webify 優先支援能夠在瀏覽器中可靠、本機處理的格式。某些�
 
 - Canonical URL: [https://webify.tools/zh-tw/video-tools](https://webify.tools/zh-tw/video-tools)
 - Title: 影片工具 | Webify.tools
-- Description: 直接在瀏覽器中從影片擷取 JPEG 影格。
+- Description: 在瀏覽器中擷取影片影格、製作縮圖與分鏡表，並移除影片聲音。
 
 ##### 隱私工具
 
@@ -3042,7 +3042,7 @@ Webify は、ブラウザ内で安定してローカル処理できる形式を�
 
 - Canonical URL: [https://webify.tools/ja/video-tools](https://webify.tools/ja/video-tools)
 - Title: 動画ツール | Webify.tools
-- Description: 動画から JPEG フレームをブラウザで抽出できます。
+- Description: 動画のフレーム抽出、サムネイルやコンタクトシートの作成、音声の削除をブラウザで行えます。
 
 ##### プライバシーツール
 
@@ -3893,7 +3893,7 @@ Envíame un correo y dime qué te gustaría que Webify creara a continuación. D
 
 - Canonical URL: [https://webify.tools/es/video-tools](https://webify.tools/es/video-tools)
 - Title: Herramientas de vídeo | Webify.tools
-- Description: Extrae fotogramas JPEG de vídeos directamente en tu navegador.
+- Description: Extrae fotogramas, crea miniaturas y hojas de contacto, y elimina el audio de tus vídeos en el navegador.
 
 ##### Herramientas de privacidad
 

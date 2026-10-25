@@ -264,9 +264,9 @@ export const messages = {
     },
     'video-tools': {
       name: '影片工具',
-      description: '直接在瀏覽器中從影片擷取 JPEG 影格。',
+      description: '在瀏覽器中擷取影片影格、製作縮圖與分鏡表，並移除影片聲音。',
       short: '影片',
-      hint: '瀏覽器支援的影片格式',
+      hint: '影格擷取、縮圖、分鏡表與靜音',
     },
     'privacy-tools': {
       name: '隱私工具',
@@ -294,6 +294,12 @@ export const messages = {
       short: '文件',
       hint: '合併和分割 PDF',
     },
+    video: {
+      name: '影片工具',
+      description: '在瀏覽器中擷取影片影格、製作縮圖與分鏡表，並移除影片聲音。',
+      short: '影片',
+      hint: '影格擷取、縮圖、分鏡表與靜音',
+    },
     privacy: {
       name: '隱私工具',
       description: '分享檔案前遮蓋敏感區域並清理私人資料。',
@@ -302,9 +308,9 @@ export const messages = {
     },
     others: {
       name: '其他工具',
-      description: '影片、中繼資料及其他日常檔案工具。',
+      description: '在瀏覽器中查看圖片中繼資料，統計文字或檔案內容的字數與字元數。',
       short: '其他',
-      hint: '影片、中繼資料等',
+      hint: '中繼資料、字數與字元統計',
     },
   },
   toolFacts: {

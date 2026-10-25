@@ -262,9 +262,9 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     },
     'video-tools': {
       name: 'Herramientas de vídeo',
-      description: 'Extrae fotogramas JPEG de vídeos directamente en tu navegador.',
+      description: 'Extrae fotogramas, crea miniaturas y hojas de contacto, y elimina el audio de tus vídeos en el navegador.',
       short: 'Vídeo',
-      hint: 'Formatos de vídeo compatibles con el navegador',
+      hint: 'Fotogramas, miniaturas, cuadrículas y silencio',
     },
     'privacy-tools': {
       name: 'Herramientas de privacidad',
@@ -292,6 +292,12 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       short: 'Documentos',
       hint: 'Une y divide PDF',
     },
+    video: {
+      name: 'Herramientas de vídeo',
+      description: 'Extrae fotogramas, crea miniaturas y hojas de contacto, y elimina el audio de tus vídeos en el navegador.',
+      short: 'Vídeo',
+      hint: 'Fotogramas, miniaturas, cuadrículas y silencio',
+    },
     privacy: {
       name: 'Herramientas de privacidad',
       description: 'Redacta zonas sensibles y limpia datos privados antes de compartir tus archivos.',
@@ -300,9 +306,9 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     },
     others: {
       name: 'Otras herramientas',
-      description: 'Más utilidades para vídeo, metadatos y tareas cotidianas con archivos.',
+      description: 'Consulta metadatos de imágenes y cuenta palabras y caracteres de textos o archivos en tu navegador.',
       short: 'Otras',
-      hint: 'Vídeo, metadatos y más',
+      hint: 'Metadatos, palabras y caracteres',
     },
   },
   toolFacts: {

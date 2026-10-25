@@ -264,9 +264,9 @@ export const messages = {
     },
     'video-tools': {
       name: '動画ツール',
-      description: '動画から JPEG フレームをブラウザで抽出できます。',
+      description: '動画のフレーム抽出、サムネイルやコンタクトシートの作成、音声の削除をブラウザで行えます。',
       short: '動画',
-      hint: 'ブラウザが対応する動画形式',
+      hint: 'フレーム・サムネイル・一覧画像・消音',
     },
     'privacy-tools': {
       name: 'プライバシーツール',
@@ -294,6 +294,12 @@ export const messages = {
       short: 'ドキュメント',
       hint: 'PDF の結合と分割',
     },
+    video: {
+      name: '動画ツール',
+      description: '動画のフレーム抽出、サムネイルやコンタクトシートの作成、音声の削除をブラウザで行えます。',
+      short: '動画',
+      hint: 'フレーム・サムネイル・一覧画像・消音',
+    },
     privacy: {
       name: 'プライバシーツール',
       description: '共有前に、写り込んだ情報を隠し不要なデータを整理できます。',
@@ -302,9 +308,9 @@ export const messages = {
     },
     others: {
       name: 'その他のツール',
-      description: '動画やメタデータなど、その他の日常的なファイルツール。',
+      description: '画像のメタデータ確認や、テキスト・ファイル内の単語数と文字数の集計をブラウザで行えます。',
       short: 'その他',
-      hint: '動画・メタデータなど',
+      hint: 'メタデータ・単語数・文字数',
     },
   },
   toolFacts: {

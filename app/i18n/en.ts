@@ -267,9 +267,9 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     },
     'video-tools': {
       name: 'Video Tools',
-      description: 'Extract JPEG frames from videos directly in your browser.',
+      description: 'Extract frames, create thumbnails and contact sheets, and remove audio from videos in your browser.',
       short: 'Video',
-      hint: 'Browser-supported video formats',
+      hint: 'Frames, thumbnails, grids, and mute',
     },
     'privacy-tools': {
       name: 'Privacy Tools',
@@ -299,6 +299,12 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       short: 'Document',
       hint: 'Merge and split PDFs',
     },
+    video: {
+      name: 'Video Tools',
+      description: 'Extract frames, create thumbnails and contact sheets, and remove audio from videos in your browser.',
+      short: 'Video',
+      hint: 'Frames, thumbnails, grids, and mute',
+    },
     privacy: {
       name: 'Privacy Tools',
       description: 'Redact sensitive areas and clean private data before you share your files.',
@@ -307,9 +313,9 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     },
     others: {
       name: 'Other Tools',
-      description: 'More utilities for video, metadata, and everyday file tasks.',
+      description: 'Inspect image metadata and count text or file contents in your browser.',
       short: 'Others',
-      hint: 'Video, metadata, and more',
+      hint: 'Metadata, words, and characters',
     },
   },
   toolFacts: {

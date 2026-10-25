@@ -264,9 +264,9 @@ export const messages = {
     },
     'video-tools': {
       name: '视频工具',
-      description: '直接在浏览器中从视频提取 JPEG 帧。',
+      description: '在浏览器中提取视频帧、生成缩略图和联络表，并移除视频声音。',
       short: '视频',
-      hint: '浏览器支持的视频格式',
+      hint: '截帧、缩略图、联络表与静音',
     },
     'privacy-tools': {
       name: '隐私工具',
@@ -294,6 +294,12 @@ export const messages = {
       short: '文档',
       hint: '合并和拆分 PDF',
     },
+    video: {
+      name: '视频工具',
+      description: '在浏览器中提取视频帧、生成缩略图和联络表，并移除视频声音。',
+      short: '视频',
+      hint: '截帧、缩略图、联络表与静音',
+    },
     privacy: {
       name: '隐私工具',
       description: '分享文件前遮盖敏感区域并清理隐私数据。',
@@ -302,9 +308,9 @@ export const messages = {
     },
     others: {
       name: '其他工具',
-      description: '视频、元数据及其他日常文件工具。',
+      description: '在浏览器中查看图片元数据，统计文本或文件内容的字数与字符数。',
       short: '其他',
-      hint: '视频、元数据等',
+      hint: '元数据、字数与字符统计',
     },
   },
   toolFacts: {
