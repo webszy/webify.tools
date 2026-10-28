@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { tools } from '~/data/tools'
+import type Dockbar from '~/components/home/Dockbar.vue'
+import { dockSearchKey } from '~/composables/useDockSearch'
 
+const dockbar = useTemplateRef<InstanceType<typeof Dockbar>>('dockbar')
+provide(dockSearchKey, () => dockbar.value?.openDockSearch())
 const route = useRoute()
 const { unprefixedPath } = useLocaleRoute()
 const openTool = computed(() => tools.find(tool => tool.status === 'ready' && tool.url === unprefixedPath.value.replace(/\/+$/, '')))
@@ -14,7 +18,7 @@ const isContentPage = computed(() => ['/about', '/faq', '/privacy', '/terms'].in
       <slot />
     </main>
     <ToolsOpenPixel v-if="openTool" :key="route.path" :tool-id="openTool.id" />
-    <HomeDockbar />
+    <HomeDockbar ref="dockbar" />
   </div>
 </template>
 

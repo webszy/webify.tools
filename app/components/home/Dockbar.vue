@@ -89,18 +89,20 @@ function updatePopoverOpen(open: boolean) {
   isOpen.value = open
 }
 
-function openCommandSearch() {
-  if (isOpen.value && mode.value === 'search') {
-    isOpen.value = false
-    return
+function openDockSearch() {
+  if (!isOpen.value || mode.value !== 'search') {
+    // A focus inside the browse panel will disappear on close; use W in that case.
+    const active = document.activeElement
+    previousFocus = active instanceof HTMLElement && !active.closest('.dockbar-launcher') ? active : launcherButton.value
   }
-  // A focus inside the browse panel will disappear on close; use W in that case.
-  const active = document.activeElement
-  previousFocus = active instanceof HTMLElement && !active.closest('.dockbar-launcher') ? active : launcherButton.value
   mode.value = 'search'
   isOpen.value = true
-  nextTick(() => searchInput.value?.focus({ preventScroll: true }))
+  nextTick(() => {
+    if (isOpen.value && mode.value === 'search') searchInput.value?.focus({ preventScroll: true })
+  })
 }
+
+defineExpose({ openDockSearch })
 
 function navigateTools(event: KeyboardEvent) {
   if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return
@@ -139,13 +141,13 @@ function navigateTools(event: KeyboardEvent) {
   links[next]?.focus()
 }
 
-function toggleWithShortcut(event: KeyboardEvent) {
+function openWithShortcut(event: KeyboardEvent) {
   if (event.defaultPrevented || event.repeat || event.isComposing) return
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
     const dialog = document.activeElement?.closest('[role="dialog"]')
     if (dialog && !dialog.classList.contains('dockbar-launcher')) return
     event.preventDefault()
-    openCommandSearch()
+    openDockSearch()
   }
 }
 
@@ -258,7 +260,7 @@ watch(reducedMotion, (reduce) => {
 })
 
 onMounted(() => {
-  window.addEventListener('keydown', toggleWithShortcut)
+  window.addEventListener('keydown', openWithShortcut)
   window.addEventListener('resize', resetMagnification)
   motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
   hoverPreference = window.matchMedia('(hover: hover) and (pointer: fine)')
@@ -268,7 +270,7 @@ onMounted(() => {
   scheduleIntro()
 })
 onBeforeUnmount(() => {
-  window.removeEventListener('keydown', toggleWithShortcut)
+  window.removeEventListener('keydown', openWithShortcut)
   window.removeEventListener('resize', resetMagnification)
   motionPreference?.removeEventListener('change', updateMotionPreference)
   hoverPreference?.removeEventListener('change', resetMagnification)
@@ -406,7 +408,7 @@ onBeforeUnmount(() => {
       <div class="dockbar-hint">
         <span class="dockbar-privacy"><span class="dockbar-status-dot" />{{ t('home.localProcessing') }}</span>
         <span aria-hidden="true">·</span>
-        <button type="button" @click="openCommandSearch">{{ t('dock.exploreHint') }}</button>
+        <button type="button" @click="openDockSearch">{{ t('dock.exploreHint') }}</button>
       </div>
     </div>
   </Teleport>

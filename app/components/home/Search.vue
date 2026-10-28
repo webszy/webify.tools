@@ -1,29 +1,101 @@
 <script setup lang="ts">
 const { t } = useI18n()
+const { openDockSearch } = useDockSearch()
+const shortcutModifier = ref('Ctrl')
+onMounted(() => {
+  shortcutModifier.value = /Mac|iPhone|iPad|iPod/i.test(navigator.platform) ? '⌘' : 'Ctrl'
+})
 </script>
 
 <template>
-  <section class="home-hero relative isolate overflow-hidden w-full max-w-7xl mx-auto px-gutter-desktop py-12">
+  <section class="home-hero relative isolate overflow-hidden w-full max-w-7xl mx-auto px-gutter-desktop">
     <div class="flex flex-col items-center text-center max-w-[1040px] mx-auto">
-      <div class="home-hero-badge inline-flex max-w-full items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest shadow-sm mb-6 text-secondary border border-outline-variant/60">
+      <div class="home-hero-badge inline-flex max-w-full items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest shadow-sm mb-3 text-secondary border border-outline-variant/60">
         <UIcon class="shrink-0 text-[15px] text-emerald-600" name="i-lucide-shield-check" aria-hidden="true" />
         <span class="text-label-sm sm:text-body-sm font-medium">{{ t('home.localBadge') }}</span>
       </div>
-      <h1 class="font-headline-xl text-[clamp(36px,8.5vw,42px)] md:text-[clamp(48px,6.5vw,52px)] lg:text-[clamp(56px,5vw,60px)] leading-[1.08] text-on-surface tracking-[-0.035em] font-bold max-w-full mb-5 overflow-wrap-anywhere">
-        {{ t('home.titleBefore') }}<span class="webify-brand bg-linear-to-r from-[#2563eb] via-primary-container to-primary bg-clip-text text-transparent">{{ t('home.titleAccent') }}</span>
+      <h1 class="home-hero-title font-headline-xl text-on-surface tracking-[-0.035em] font-bold max-w-full mb-3 overflow-wrap-anywhere">
+        {{ t('home.titleBefore') }}<br><span class="webify-brand bg-linear-to-r from-[#2563eb] via-primary-container to-primary bg-clip-text text-transparent">{{ t('home.titleAccent') }}</span>
       </h1>
-      <p class="font-body-lg text-[16px] sm:text-[18px] lg:text-[19px] leading-[1.55] text-slate-600 font-normal max-w-[900px] mx-auto">
+      <p class="font-body-lg text-[16px] sm:text-[18px] leading-[1.55] text-slate-600 font-normal max-w-full mx-auto">
         {{ t('home.subtitle') }}
       </p>
+      <button type="button" class="home-hero-search" :aria-label="t('dock.searchLabel')" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K" @click="openDockSearch">
+        <UIcon name="i-lucide-search" class="size-5 shrink-0" aria-hidden="true" />
+        <span class="min-w-0 flex-1 text-left">{{ t('dock.searchPlaceholder') }}</span>
+        <kbd class="hidden md:inline-flex shrink-0" aria-hidden="true">{{ shortcutModifier }} K</kbd>
+      </button>
     </div>
   </section>
 </template>
 
 <style scoped>
-@media (min-width: 1024px) and (max-height: 900px) {
-  .home-hero { padding-top: 28px; padding-bottom: 28px; }
-  .home-hero-badge { margin-bottom: 16px; }
-  .home-hero h1 { margin-bottom: 16px; }
+.home-hero { padding-top: 24px; padding-bottom: 20px; }
+.home-hero-title { font-size: 32px; line-height: 1.12; }
+
+@media (min-width: 768px) {
+  .home-hero-title { font-size: 38px; }
+}
+
+@media (min-width: 1024px) {
+  .home-hero-title { font-size: 44px; }
+}
+
+@media (min-width: 1440px) {
+  .home-hero-title { font-size: 48px; }
+}
+
+.home-hero-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 600px;
+  min-height: 52px;
+  margin-top: 20px;
+  padding: 12px 16px;
+  border: 1px solid color-mix(in srgb, var(--color-outline-variant) 50%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-surface-container-lowest) 72%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: 0 3px 12px rgb(15 23 42 / 4%), inset 0 1px 0 var(--color-surface-container-lowest);
+  color: var(--color-secondary);
+  font-size: 15px;
+  line-height: 24px;
+  transition: background .15s, border-color .15s;
+}
+
+.home-hero-search:hover {
+  border-color: color-mix(in srgb, var(--color-outline-variant) 80%, transparent);
+  background: color-mix(in srgb, var(--color-surface-container-lowest) 92%, transparent);
+}
+
+.home-hero-search:focus-visible {
+  outline: 2px solid var(--color-primary-container);
+  outline-offset: 4px;
+}
+
+.home-hero-search kbd {
+  padding: 1px 7px;
+  border: 1px solid color-mix(in srgb, var(--color-outline-variant) 40%, transparent);
+  border-radius: 6px;
+  background: var(--color-surface-container-low);
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+@media (max-width: 767px) {
+  .home-hero-search { min-height: 48px; padding-block: 10px; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .home-hero-search { background: var(--color-surface-container-lowest); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-search { transition: none; }
 }
 
 .home-hero::before {
