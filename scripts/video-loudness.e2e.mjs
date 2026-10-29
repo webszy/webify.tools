@@ -248,7 +248,7 @@ try {
   await upload(quiet)
   await upload(quiet)
   await page.locator('[data-action="process"]').click()
-  await page.locator('[data-action="cancel"]').click({ force: true })
+  await page.locator('[data-action="cancel"]').evaluate(button => button.click())
   await settle()
   assert.equal(await page.locator('[data-action="download"]').count(), 0)
   if (await page.locator('[data-action="retry"]').count()) {
@@ -285,7 +285,7 @@ try {
   await drop.dispose()
   await page.locator('[data-action="reset"]').click()
   await page.locator('.loudness-entrance input[type=file]').setInputFiles(quiet)
-  await page.locator('[data-action="cancel"]').click({ force: true })
+  await page.locator('[data-action="cancel"]').evaluate(button => button.click())
   await settle()
   assert.equal(await page.locator('[data-loudness-error]').getAttribute('data-loudness-error'), 'cancelled')
   await upload(quiet)
