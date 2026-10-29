@@ -190,6 +190,13 @@ function pageContent(page, copy) {
       // Do not propagate the old FAQ's absolute safety/offline promises. The
       // concrete measures above and the shared FAQ describe the actual boundary.
     }
+    const authored = copy.tools[tool.id].content
+    if ((tool.id === 'increase-video-volume' || tool.id === 'decrease-video-volume') && authored) {
+      for (const key of ['intro', 'how', 'lufs', 'safety']) lines.push(`###### ${inline(authored[`${key}Title`])}`, '', prose(authored[`${key}Body`], locale), '')
+      lines.push(`###### ${inline(authored.faqTitle)}`, '',
+        `**${inline(authored.faqOneQuestion)}**`, '', prose(authored.faqOneAnswer, locale), '',
+        `**${inline(authored.faqTwoQuestion)}**`, '', prose(authored.faqTwoAnswer, locale), '')
+    }
     return [...lines, ...longToolContent(tool.id, locale)]
   }
   if (path === '/') return [prose(copy.home.subtitle, locale), '', prose(copy.home.privacyBody, locale), '', prose(copy.home.noAccountBody, locale), '']

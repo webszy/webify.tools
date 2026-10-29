@@ -60,6 +60,8 @@ Technical behavior is shared across locales. Each inventory entry below uses the
 - [Video Thumbnail Generator](https://webify.tools/en/video-tools/video-thumbnail): Create custom video thumbnails from any frame. Crop, add text, and download your cover image — right in your browser.
 - [Video Contact Sheet Generator](https://webify.tools/en/video-tools/video-contact-sheet): Capture frames at even intervals from an MP4 or WebM video and combine them into one image with timestamps.
 - [Remove Audio from Video](https://webify.tools/en/video-tools/video-mute): Remove audio tracks from an MP4 or WebM video in your browser without re-encoding the picture.
+- [Increase Video Volume Online](https://webify.tools/en/increase-video-volume): Make quiet videos louder with LUFS-based volume normalization. Adjust audio locally in your browser without uploading your video.
+- [Decrease Video Volume Online](https://webify.tools/en/decrease-video-volume): Reduce loud video audio with LUFS-based normalization. Set a target loudness and process your video privately in your browser.
 
 ### Privacy Tools
 
@@ -90,9 +92,9 @@ The homepage also lists these ideas without an available tool registration or wo
 
 ## Public page inventory
 
-160 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
+170 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
 
-### English (en) — 32 pages
+### English (en) — 34 pages
 
 #### General Information
 
@@ -891,6 +893,90 @@ No. Heading marks, list bullets, emphasis markers, code fences, and link targets
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
+##### Increase Video Volume Online
+
+- Canonical URL: [https://webify.tools/en/increase-video-volume](https://webify.tools/en/increase-video-volume)
+- Title: Increase Video Volume Online – Free LUFS Volume Booster | Webify
+- Description: Make quiet videos louder with LUFS-based volume normalization. Adjust audio locally in your browser without uploading your video.
+
+- Status: Available
+- Category: Video Tools
+- Purpose: Make quiet videos louder with LUFS-based volume normalization. Adjust audio locally in your browser without uploading your video.
+- Input formats: One H.264 MP4 or VP8/VP9 WebM video with a decodable audio track, up to 10 minutes. The input limit is 50 MB or 100 MB according to browser device information.
+- Output: The same video container with copied video and a normalized primary audio track: AAC for MP4 or Opus for WebM, at 48 kHz.
+- How to use: Select a video, wait for Integrated LUFS analysis, choose a louder target between −36 and −5 LUFS, normalize, compare the measured result, and download.
+- Limitations: Only boosts audio below the selected target. Silence and missing audio cannot be boosted. The first video and primary audio track are kept; additional streams are omitted. True Peak protection and audio encoding can cause target differences. No video re-encoding, batch processing or server uploads.
+
+**File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+###### What Is a Video Volume Booster?
+
+A video volume booster makes quiet audio easier to hear. This tool measures Integrated LUFS and normalizes the primary audio track while copying the video picture without re-encoding it.
+
+###### How to Increase Video Volume
+
+Select an MP4 or WebM video and wait for analysis. Choose −14, −16 or −23 LUFS, or enter a custom target. The target must be louder than the original. Process the video, compare the actual output measurement and download the result.
+
+###### What Is LUFS?
+
+LUFS measures perceived loudness over time. −16 LUFS is louder than −24 LUFS. Two-pass loudness normalization uses the measured audio rather than a volume percentage to aim for your target.
+
+###### How to Avoid Audio Distortion
+
+The −1.5 dBTP True Peak ceiling helps control peaks. Dynamic normalization may be required when a linear boost cannot respect that ceiling. The final encoded file is measured again, and its actual loudness may differ from your target.
+
+###### Frequently Asked Questions
+
+**Can every quiet video reach the target?**
+
+No. Peak limits, silence, short or changing audio and encoding can affect the result. The output is measured honestly, and this mode never deliberately lowers already-loud audio.
+
+**Does changing volume reduce video quality?**
+
+The supported video stream is copied without re-encoding, preserving its resolution. The primary audio is re-encoded to AAC or Opus. Extra audio/video tracks, subtitles and data streams are omitted.
+
+##### Decrease Video Volume Online
+
+- Canonical URL: [https://webify.tools/en/decrease-video-volume](https://webify.tools/en/decrease-video-volume)
+- Title: Decrease Video Volume Online – Free LUFS Volume Reducer | Webify
+- Description: Reduce loud video audio with LUFS-based normalization. Set a target loudness and process your video privately in your browser.
+
+- Status: Available
+- Category: Video Tools
+- Purpose: Reduce loud video audio with LUFS-based normalization. Set a target loudness and process your video privately in your browser.
+- Input formats: One H.264 MP4 or VP8/VP9 WebM video with a decodable audio track, up to 10 minutes. The input limit is 50 MB or 100 MB according to browser device information.
+- Output: The same video container with copied video and a quieter primary audio track: AAC for MP4 or Opus for WebM, at 48 kHz.
+- How to use: Select a video, wait for Integrated LUFS analysis, choose a quieter target between −36 and −5 LUFS, normalize, review the measured output and download.
+- Limitations: Only reduces audio above the selected target. Audio already at or below the target is not raised. The first video and primary audio track are kept; additional streams are omitted. True Peak protection and encoding can cause target differences. No video re-encoding, batch processing or server uploads.
+
+**File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+###### How to Lower Video Volume
+
+Reduce an overly loud video by choosing a lower Integrated LUFS target. The primary audio is processed locally, and the picture is copied without re-encoding. Lower means a more negative LUFS number.
+
+###### How to Use the Video Volume Reducer
+
+Choose an MP4 or WebM video and let its audio be measured. Select a preset or a custom target below the original loudness. Process, compare before and after, then download the quieter video.
+
+###### LUFS-Based Volume Reduction
+
+Integrated LUFS estimates perceived loudness across the audio. A −16 LUFS target reduces a −10 LUFS source. Two-pass normalization uses measured loudness, range and peaks; the exported audio is then measured again.
+
+###### Why Consistent Loudness Matters
+
+A consistent listening level reduces the need to change playback volume between clips. A True Peak ceiling of −1.5 dBTP helps control peaks, though encoding and changing audio can keep the actual output from matching a target exactly.
+
+###### Frequently Asked Questions
+
+**Will this tool make a quiet video louder?**
+
+This page only lowers audio above the selected target. If the original is already at or below the target, choose a lower target or use Increase Video Volume to make it louder.
+
+**Which tracks and formats are exported?**
+
+The first H.264 video stream in MP4 or VP8/VP9 stream in WebM is copied. Only the primary audio is normalized, to AAC or Opus at 48 kHz. Extra audio/video tracks, subtitles and data streams are omitted.
+
 #### Privacy Tools
 
 ##### Screenshot Redactor
@@ -943,7 +1029,7 @@ No. Heading marks, list bullets, emphasis markers, code fences, and link targets
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
-### 简体中文 (zh-cn) — 32 pages
+### 简体中文 (zh-cn) — 34 pages
 
 #### General Information
 
@@ -1742,6 +1828,90 @@ TXT：默认按 UTF-8 读取，带 BOM 时也识别 UTF-16LE 或 UTF-16BE；Wind
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
+##### 在线提高视频音量
+
+- Canonical URL: [https://webify.tools/zh-cn/increase-video-volume](https://webify.tools/zh-cn/increase-video-volume)
+- Title: 在线提高视频音量 – 免费 LUFS 视频增音工具 | Webify
+- Description: 通过 LUFS 响度归一化让声音较小的视频更响。在浏览器中本地调整音频，无需上传视频。
+
+- Status: Available
+- Category: 视频工具
+- Purpose: 通过 LUFS 响度归一化让声音较小的视频更响。在浏览器中本地调整音频，无需上传视频。
+- 输入格式: 一段带有可解码音轨的 H.264 MP4 或 VP8/VP9 WebM 视频，最长 10 分钟。根据浏览器设备信息，大小限制为 50 MB 或 100 MB。
+- 输出结果: 与原文件相同的容器，视频流直接复制，主音轨归一化后以 48 kHz 输出；MP4 使用 AAC，WebM 使用 Opus。
+- 使用方法: 选择视频，等待综合 LUFS 分析，在 −36 至 −5 LUFS 之间选择比原始响度更高的目标，处理后对比实测结果并下载。
+- 限制: 仅提高低于目标的音频响度，无法放大完全静音或不存在的音轨。仅保留第一路视频流和主音轨，省略其他流。真峰值保护和音频编码可能使结果偏离目标。不重新编码视频，不支持批量处理或服务器上传。
+
+**文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+###### 什么是视频增音工具？
+
+视频增音工具让声音较小的音频更容易听清。本工具测量综合 LUFS，并对主音轨进行响度归一化，同时直接复制视频画面而不重新编码。
+
+###### 如何提高视频音量
+
+选择 MP4 或 WebM 视频并等待分析。选择 −14、−16 或 −23 LUFS，或输入自定义目标。目标必须比原始响度更高。处理后查看实际输出响度，再下载结果。
+
+###### 什么是 LUFS？
+
+LUFS 用于衡量一段时间内感知到的响度。−16 LUFS 比 −24 LUFS 更响。双遍响度归一化依据实际测量结果趋近目标，而非使用简单的音量百分比。
+
+###### 如何避免音频失真
+
+−1.5 dBTP 的真峰值上限有助于控制峰值。如果线性放大无法满足此上限，将采用动态归一化。最终编码文件会重新测量，实际响度可能与目标存在差异。
+
+###### 常见问题
+
+**所有声音较小的视频都能达到目标吗？**
+
+不能。峰值限制、静音、音频过短或变化较大，以及编码均会影响结果。页面如实显示实测输出，此模式不会主动降低已足够响的音频。
+
+**调整音量会降低视频画质吗？**
+
+支持的视频流会直接复制，保留原始分辨率。主音轨会重新编码为 AAC 或 Opus，其他音轨、视频流、字幕及数据流将被省略。
+
+##### 在线降低视频音量
+
+- Canonical URL: [https://webify.tools/zh-cn/decrease-video-volume](https://webify.tools/zh-cn/decrease-video-volume)
+- Title: 在线降低视频音量 – 免费 LUFS 视频降音工具 | Webify
+- Description: 使用 LUFS 归一化降低过响的视频音频。设置目标响度，在浏览器中私密处理视频。
+
+- Status: Available
+- Category: 视频工具
+- Purpose: 使用 LUFS 归一化降低过响的视频音频。设置目标响度，在浏览器中私密处理视频。
+- 输入格式: 一段带有可解码音轨的 H.264 MP4 或 VP8/VP9 WebM 视频，最长 10 分钟。根据浏览器设备信息，大小限制为 50 MB 或 100 MB。
+- 输出结果: 与原文件相同的容器，视频流直接复制，主音轨降低响度后以 48 kHz 输出；MP4 使用 AAC，WebM 使用 Opus。
+- 使用方法: 选择视频，等待综合 LUFS 分析，在 −36 至 −5 LUFS 之间选择比原始响度更低的目标，处理后核对实测输出并下载。
+- 限制: 仅降低高于目标的音频响度，不会提高已达到或低于目标的音频。仅保留第一路视频流和主音轨，省略其他流。真峰值保护和编码可能使结果偏离目标。不重新编码视频，不支持批量处理或服务器上传。
+
+**文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+###### 如何减小视频音量
+
+为声音过响的视频选择更低的综合 LUFS 目标，即可降低音量。主音轨在本地处理，视频画面直接复制而不重新编码。LUFS 数值越负，目标响度越低。
+
+###### 视频降音工具使用方法
+
+选择 MP4 或 WebM 视频并等待音频测量。选择比原始响度更低的预设或自定义目标。处理后对比前后效果，再下载声音更轻的视频。
+
+###### 基于 LUFS 的音量降低
+
+综合 LUFS 估算整段音频的感知响度。−16 LUFS 的目标可以降低 −10 LUFS 的音源。双遍归一化利用实测响度、范围及峰值，导出后再重新测量。
+
+###### 为什么要保持一致的响度
+
+一致的听感能减少观看不同片段时反复调整播放器音量的需要。−1.5 dBTP 的真峰值上限有助于控制峰值，但编码与音频变化可能使实际输出无法精确达到目标。
+
+###### 常见问题
+
+**此工具会把较轻的视频声音变大吗？**
+
+本页面仅降低高于目标的音频响度。若原始响度已达到或低于目标，请选择更低目标；如需增音，请使用提高视频音量工具。
+
+**导出哪些音轨和格式？**
+
+直接复制 MP4 中的第一路 H.264 视频流，或 WebM 中的第一路 VP8/VP9 视频流。仅主音轨会归一化为 48 kHz AAC 或 Opus，其他音轨、视频流、字幕及数据流将被省略。
+
 #### 隐私工具
 
 ##### 截图遮盖
@@ -1794,7 +1964,7 @@ TXT：默认按 UTF-8 读取，带 BOM 时也识别 UTF-16LE 或 UTF-16BE；Wind
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
-### 繁體中文 (zh-tw) — 32 pages
+### 繁體中文 (zh-tw) — 34 pages
 
 #### General Information
 
@@ -2593,6 +2763,90 @@ TXT：預設以 UTF-8 讀取，遇到 BOM 時可辨識 UTF-16LE 或 UTF-16BE。W
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
+##### 線上提高影片音量
+
+- Canonical URL: [https://webify.tools/zh-tw/increase-video-volume](https://webify.tools/zh-tw/increase-video-volume)
+- Title: 線上提高影片音量 – 免費 LUFS 影片增音工具 | Webify
+- Description: 透過 LUFS 響度正規化讓聲音較小的影片更響。在瀏覽器中本機調整音訊，無需上傳影片。
+
+- Status: Available
+- Category: 影片工具
+- Purpose: 透過 LUFS 響度正規化讓聲音較小的影片更響。在瀏覽器中本機調整音訊，無需上傳影片。
+- 輸入格式: 一部含有可解碼音軌的 H.264 MP4 或 VP8/VP9 WebM 影片，最長 10 分鐘。依瀏覽器裝置資訊，檔案限制為 50 MB 或 100 MB。
+- 輸出結果: 與原始檔案相同的容器，視訊串流直接複製，主要音軌正規化後以 48 kHz 輸出；MP4 使用 AAC，WebM 使用 Opus。
+- 使用方法: 選擇影片，等待綜合 LUFS 分析，在 −36 至 −5 LUFS 之間選擇高於原始響度的目標，處理後比較實測結果並下載。
+- 限制: 僅提高低於目標的音訊響度，無法放大完全靜音或不存在的音軌。僅保留第一路視訊串流和主要音軌，省略其他串流。真峰值保護和音訊編碼可能使結果偏離目標。不重新編碼視訊，不支援批次處理或伺服器上傳。
+
+**檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+###### 什麼是影片增音工具？
+
+影片增音工具讓聲音較小的音訊更容易聽清楚。本工具測量綜合 LUFS，並對主要音軌進行響度正規化，同時直接複製影片畫面而不重新編碼。
+
+###### 如何提高影片音量
+
+選擇 MP4 或 WebM 影片並等待分析。選擇 −14、−16 或 −23 LUFS，或輸入自訂目標。目標必須高於原始響度。處理後查看實際輸出響度，再下載結果。
+
+###### 什麼是 LUFS？
+
+LUFS 用於衡量一段時間內感知到的響度。−16 LUFS 比 −24 LUFS 更響。雙遍響度正規化依據實際測量結果趨近目標，而非使用簡單的音量百分比。
+
+###### 如何避免音訊失真
+
+−1.5 dBTP 的真峰值上限有助於控制峰值。如果線性放大無法符合此上限，將採用動態正規化。最終編碼檔案會重新測量，實際響度可能與目標存在差異。
+
+###### 常見問題
+
+**所有聲音較小的影片都能達到目標嗎？**
+
+不能。峰值限制、靜音、音訊過短或變化較大，以及編碼均會影響結果。頁面如實顯示實測輸出，此模式不會主動降低已足夠響的音訊。
+
+**調整音量會降低影片畫質嗎？**
+
+支援的視訊串流會直接複製，保留原始解析度。主要音軌會重新編碼為 AAC 或 Opus，其他音軌、視訊串流、字幕及資料串流將被省略。
+
+##### 線上降低影片音量
+
+- Canonical URL: [https://webify.tools/zh-tw/decrease-video-volume](https://webify.tools/zh-tw/decrease-video-volume)
+- Title: 線上降低影片音量 – 免費 LUFS 影片降音工具 | Webify
+- Description: 使用 LUFS 正規化降低過響的影片音訊。設定目標響度，在瀏覽器中私密處理影片。
+
+- Status: Available
+- Category: 影片工具
+- Purpose: 使用 LUFS 正規化降低過響的影片音訊。設定目標響度，在瀏覽器中私密處理影片。
+- 輸入格式: 一部含有可解碼音軌的 H.264 MP4 或 VP8/VP9 WebM 影片，最長 10 分鐘。依瀏覽器裝置資訊，檔案限制為 50 MB 或 100 MB。
+- 輸出結果: 與原始檔案相同的容器，視訊串流直接複製，主要音軌降低響度後以 48 kHz 輸出；MP4 使用 AAC，WebM 使用 Opus。
+- 使用方法: 選擇影片，等待綜合 LUFS 分析，在 −36 至 −5 LUFS 之間選擇低於原始響度的目標，處理後核對實測輸出並下載。
+- 限制: 僅降低高於目標的音訊響度，不會提高已達到或低於目標的音訊。僅保留第一路視訊串流和主要音軌，省略其他串流。真峰值保護和編碼可能使結果偏離目標。不重新編碼視訊，不支援批次處理或伺服器上傳。
+
+**檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+###### 如何減小影片音量
+
+為聲音過響的影片選擇較低的綜合 LUFS 目標，即可降低音量。主要音軌在本機處理，影片畫面直接複製而不重新編碼。LUFS 數值越負，目標響度越低。
+
+###### 影片降音工具使用方法
+
+選擇 MP4 或 WebM 影片並等待音訊測量。選擇低於原始響度的預設或自訂目標。處理後比較前後效果，再下載聲音較輕的影片。
+
+###### 以 LUFS 為基礎的音量降低
+
+綜合 LUFS 估算整段音訊的感知響度。−16 LUFS 的目標可以降低 −10 LUFS 的音源。雙遍正規化利用實測響度、範圍及峰值，匯出後再重新測量。
+
+###### 為什麼要維持一致的響度
+
+一致的聽感能減少觀看不同片段時反覆調整播放器音量的需要。−1.5 dBTP 的真峰值上限有助於控制峰值，但編碼與音訊變化可能使實際輸出無法精確達到目標。
+
+###### 常見問題
+
+**此工具會把較輕的影片聲音變大嗎？**
+
+本頁面僅降低高於目標的音訊響度。若原始響度已達到或低於目標，請選擇較低目標；如需增音，請使用提高影片音量工具。
+
+**匯出哪些音軌和格式？**
+
+直接複製 MP4 中的第一路 H.264 視訊串流，或 WebM 中的第一路 VP8/VP9 視訊串流。僅主要音軌會正規化為 48 kHz AAC 或 Opus，其他音軌、視訊串流、字幕及資料串流將被省略。
+
 #### 隱私工具
 
 ##### 截圖遮蓋
@@ -2645,7 +2899,7 @@ TXT：預設以 UTF-8 讀取，遇到 BOM 時可辨識 UTF-16LE 或 UTF-16BE。W
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
-### 日本語 (ja) — 32 pages
+### 日本語 (ja) — 34 pages
 
 #### General Information
 
@@ -3444,6 +3698,90 @@ PDF、DOC、DOCX、TXT、Markdown です。パスワード付きの PDF、DOC、
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
+##### 動画の音量をオンラインで上げる
+
+- Canonical URL: [https://webify.tools/ja/increase-video-volume](https://webify.tools/ja/increase-video-volume)
+- Title: 動画の音量をオンラインで上げる – 無料 LUFS 音量ブースター | Webify
+- Description: LUFS に基づくラウドネス正規化で、小さな動画音声を聞きやすくします。動画をアップロードせず、ブラウザ内で調整できます。
+
+- Status: Available
+- Category: 動画ツール
+- Purpose: LUFS に基づくラウドネス正規化で、小さな動画音声を聞きやすくします。動画をアップロードせず、ブラウザ内で調整できます。
+- 入力形式: デコード可能な音声トラックを含む H.264 の MP4、または VP8/VP9 の WebM を 1 本。長さは 10 分以内。ブラウザの端末情報に応じて 50 MB または 100 MB まで。
+- 出力: 元と同じコンテナで映像をコピーし、主音声をノーマライズします。MP4 は AAC、WebM は Opus、サンプルレートは 48 kHz。
+- 使い方: 動画を選び、Integrated LUFS の分析を待ちます。−36〜−5 LUFS の範囲で元より大きい目標を選択し、処理後の実測値を確認してダウンロードします。
+- 制限: 目標未満の音声のみを大きくします。無音や音声のない動画は調整できません。最初の映像と主音声のみを残し、追加ストリームは除外します。ピーク保護やエンコードにより目標と差が出る場合があります。映像の再エンコード、一括処理、サーバーへのアップロードは行いません。
+
+**ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+###### 動画の音量ブースターとは？
+
+小さな動画音声を聞き取りやすくするツールです。Integrated LUFS を測定し、主音声トラックをノーマライズします。映像は再エンコードせずにコピーします。
+
+###### 動画の音量を上げる方法
+
+MP4 または WebM を選び、分析を待ちます。−14、−16、−23 LUFS またはカスタム目標を選んでください。目標は元の音声より大きい必要があります。処理後の実測値を確認し、結果をダウンロードします。
+
+###### LUFS とは？
+
+LUFS は時間を通して感じられる音の大きさを表します。−16 LUFS は −24 LUFS より大きな音です。2 パスのノーマライズは、単純な音量の割合ではなく実測した音声情報から目標を目指します。
+
+###### 音割れを抑えるには
+
+−1.5 dBTP のトゥルーピーク上限でピークを制御します。線形の増幅で上限を守れない場合は動的ノーマライズを使います。エンコード後のファイルを再測定するため、実際のラウドネスが目標と異なることも分かります。
+
+###### よくある質問
+
+**小さな音声は必ず目標の音量になりますか？**
+
+いいえ。ピークの制限、無音、短い音声や変化の大きい音声、エンコードが影響します。実測した出力値を表示し、十分に大きい音声を意図的に下げることはありません。
+
+**音量を変えると画質が落ちますか？**
+
+対応する映像ストリームは再エンコードせずにコピーし、解像度を保ちます。主音声は AAC または Opus に再エンコードします。追加の音声・映像、字幕、データは除外します。
+
+##### 動画の音量をオンラインで下げる
+
+- Canonical URL: [https://webify.tools/ja/decrease-video-volume](https://webify.tools/ja/decrease-video-volume)
+- Title: 動画の音量をオンラインで下げる – 無料 LUFS 音量低減ツール | Webify
+- Description: LUFS ノーマライズで大きすぎる動画音声を抑えます。目標ラウドネスを設定し、ブラウザ内でプライバシーを保って処理できます。
+
+- Status: Available
+- Category: 動画ツール
+- Purpose: LUFS ノーマライズで大きすぎる動画音声を抑えます。目標ラウドネスを設定し、ブラウザ内でプライバシーを保って処理できます。
+- 入力形式: デコード可能な音声トラックを含む H.264 の MP4、または VP8/VP9 の WebM を 1 本。長さは 10 分以内。ブラウザの端末情報に応じて 50 MB または 100 MB まで。
+- 出力: 元と同じコンテナで映像をコピーし、主音声を小さくします。MP4 は AAC、WebM は Opus、サンプルレートは 48 kHz。
+- 使い方: 動画を選び、Integrated LUFS の分析を待ちます。−36〜−5 LUFS の範囲で元より小さい目標を選択し、処理後の実測値を確認してダウンロードします。
+- 制限: 目標より大きい音声のみを下げます。目標以下の音声を大きくしません。最初の映像と主音声のみを残し、追加ストリームは除外します。ピーク保護やエンコードにより目標と差が出る場合があります。映像の再エンコード、一括処理、サーバーへのアップロードは行いません。
+
+**ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+###### 動画の音量を小さくする方法
+
+大きすぎる動画に低い Integrated LUFS 目標を設定します。主音声はローカルで処理し、映像は再エンコードせずコピーします。負の数の絶対値が大きいほど低いラウドネスです。
+
+###### 動画音量低減ツールの使い方
+
+MP4 または WebM を選び、音声の測定を待ちます。元より小さいプリセットまたはカスタム目標を選択します。処理後に前後を比較し、静かになった動画をダウンロードします。
+
+###### LUFS に基づく音量低減
+
+Integrated LUFS は音声全体で感じられる大きさを推定します。−10 LUFS の音源は −16 LUFS の目標で小さくなります。2 パス処理はラウドネス、範囲、ピークの実測値を使用し、書き出し後も再測定します。
+
+###### ラウドネスをそろえる理由
+
+聞こえる音量がそろうと、クリップを切り替えるたびに再生音量を調整する手間が減ります。−1.5 dBTP の上限でピークを制御しますが、エンコードや音声の変化により実測値が目標と一致しない場合があります。
+
+###### よくある質問
+
+**小さい音声が大きくなることはありますか？**
+
+このページは目標より大きい音声だけを下げます。元の音声が目標以下の場合はさらに低い目標を選ぶか、音量を上げるツールを使ってください。
+
+**どのトラックと形式を書き出しますか？**
+
+MP4 の最初の H.264 映像、または WebM の最初の VP8/VP9 映像をコピーします。主音声だけを 48 kHz の AAC または Opus にノーマライズします。追加の音声・映像、字幕、データは除外します。
+
 #### プライバシーツール
 
 ##### スクリーンショット墨消し
@@ -3496,7 +3834,7 @@ PDF、DOC、DOCX、TXT、Markdown です。パスワード付きの PDF、DOC、
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
-### Español (es) — 32 pages
+### Español (es) — 34 pages
 
 #### General Information
 
@@ -4294,6 +4632,90 @@ No. Se eliminan marcadores de títulos, listas, énfasis, cercas de código y UR
 - Limitaciones: No se admiten MOV, AVI, MKV, enlaces ni lotes. Si el vídeo no se puede copiar, el proceso se detiene y no cambia a una recodificación con pérdida. No se conservan los flujos de vídeo adicionales. Al comprobar el vídeo se carga desde este sitio el motor FFmpeg (GPL-2.0-or-later); el vídeo no se sube.
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+##### Subir el volumen de un vídeo online
+
+- Canonical URL: [https://webify.tools/es/increase-video-volume](https://webify.tools/es/increase-video-volume)
+- Title: Subir volumen de vídeo online – Amplificador LUFS gratis | Webify
+- Description: Haz que los vídeos con poco volumen se oigan mejor mediante normalización LUFS. Ajusta el audio en tu navegador sin subir el vídeo.
+
+- Status: Available
+- Category: Herramientas de vídeo
+- Purpose: Haz que los vídeos con poco volumen se oigan mejor mediante normalización LUFS. Ajusta el audio en tu navegador sin subir el vídeo.
+- Formatos de entrada: Un vídeo MP4 H.264 o WebM VP8/VP9 con audio decodificable, de hasta 10 minutos. El límite es de 50 MB o 100 MB según la información del dispositivo que facilite el navegador.
+- Resultado: El mismo contenedor con el vídeo copiado y la pista de audio principal normalizada: AAC para MP4 u Opus para WebM, a 48 kHz.
+- Cómo usar: Selecciona un vídeo, espera el análisis de LUFS integrados, elige un objetivo más alto entre −36 y −5 LUFS, normaliza, compara la medición y descarga.
+- Limitaciones: Solo aumenta el audio que está por debajo del objetivo. No amplifica el silencio ni el audio inexistente. Se conservan el primer vídeo y el audio principal; se omiten los flujos adicionales. Los picos y la codificación pueden causar diferencias respecto al objetivo. Sin recodificación de vídeo, lotes ni subidas al servidor.
+
+**Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+###### ¿Qué es un amplificador de volumen de vídeo?
+
+Un amplificador hace más audible un vídeo con audio bajo. Esta herramienta mide los LUFS integrados y normaliza la pista principal mientras copia la imagen sin recodificarla.
+
+###### Cómo subir el volumen de un vídeo
+
+Elige un MP4 o WebM y espera al análisis. Selecciona −14, −16 o −23 LUFS, o un objetivo personalizado. Debe ser más alto que la sonoridad original. Procesa el vídeo, revisa la salida real y descarga el resultado.
+
+###### ¿Qué son los LUFS?
+
+Los LUFS miden la sonoridad percibida a lo largo del tiempo. −16 LUFS suena más alto que −24 LUFS. La normalización en dos pasadas usa mediciones reales en lugar de un porcentaje de volumen para acercarse al objetivo.
+
+###### Cómo evitar la distorsión del audio
+
+El techo de pico real de −1,5 dBTP ayuda a controlar los picos. Si un aumento lineal no puede respetarlo, se usa normalización dinámica. El archivo codificado se mide de nuevo y su sonoridad real puede diferir del objetivo.
+
+###### Preguntas frecuentes
+
+**¿Todos los vídeos con poco volumen pueden alcanzar el objetivo?**
+
+No. Los límites de pico, el silencio, el audio corto o variable y la codificación pueden influir. La salida se mide de forma real y este modo nunca baja deliberadamente un audio que ya es suficientemente alto.
+
+**¿Cambiar el volumen reduce la calidad de imagen?**
+
+El flujo de vídeo compatible se copia sin recodificar y conserva la resolución. El audio principal se recodifica a AAC u Opus. Se omiten las pistas adicionales de audio y vídeo, los subtítulos y los datos.
+
+##### Bajar el volumen de un vídeo online
+
+- Canonical URL: [https://webify.tools/es/decrease-video-volume](https://webify.tools/es/decrease-video-volume)
+- Title: Bajar volumen de vídeo online – Reductor LUFS gratis | Webify
+- Description: Reduce el audio demasiado alto mediante normalización LUFS. Establece una sonoridad objetivo y procesa el vídeo de forma privada en tu navegador.
+
+- Status: Available
+- Category: Herramientas de vídeo
+- Purpose: Reduce el audio demasiado alto mediante normalización LUFS. Establece una sonoridad objetivo y procesa el vídeo de forma privada en tu navegador.
+- Formatos de entrada: Un vídeo MP4 H.264 o WebM VP8/VP9 con audio decodificable, de hasta 10 minutos. El límite es de 50 MB o 100 MB según la información del dispositivo que facilite el navegador.
+- Resultado: El mismo contenedor con el vídeo copiado y un audio principal más bajo: AAC para MP4 u Opus para WebM, a 48 kHz.
+- Cómo usar: Selecciona un vídeo, espera el análisis de LUFS integrados, elige un objetivo más bajo entre −36 y −5 LUFS, normaliza, revisa la medición de salida y descarga.
+- Limitaciones: Solo reduce el audio que está por encima del objetivo. No sube el audio que ya está en el objetivo o por debajo. Se conservan el primer vídeo y el audio principal; se omiten los flujos adicionales. Los picos y la codificación pueden causar diferencias respecto al objetivo. Sin recodificación de vídeo, lotes ni subidas al servidor.
+
+**Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+###### Cómo reducir el volumen de un vídeo
+
+Baja un vídeo demasiado alto eligiendo un objetivo de LUFS integrados más bajo. El audio principal se procesa localmente y la imagen se copia sin recodificar. Un valor más negativo significa menos sonoridad.
+
+###### Cómo usar el reductor de volumen
+
+Elige un MP4 o WebM y deja que se mida el audio. Selecciona un objetivo predeterminado o personalizado por debajo de la sonoridad original. Procesa, compara el antes y el después, y descarga el vídeo más silencioso.
+
+###### Reducción de volumen basada en LUFS
+
+Los LUFS integrados estiman la sonoridad percibida de todo el audio. Un objetivo de −16 LUFS reduce una fuente de −10 LUFS. Las dos pasadas usan sonoridad, rango y picos medidos; el audio exportado se vuelve a medir.
+
+###### Por qué importa una sonoridad uniforme
+
+Un nivel de escucha uniforme reduce la necesidad de ajustar el reproductor entre clips. El techo de pico real de −1,5 dBTP ayuda a controlar los picos, aunque la codificación y el audio variable pueden impedir una coincidencia exacta con el objetivo.
+
+###### Preguntas frecuentes
+
+**¿Esta herramienta hará más fuerte un vídeo silencioso?**
+
+Esta página solo reduce audio por encima del objetivo. Si el original ya está en ese nivel o por debajo, elige un objetivo menor o usa la herramienta para subir volumen.
+
+**¿Qué pistas y formatos se exportan?**
+
+Se copia el primer vídeo H.264 de un MP4 o VP8/VP9 de un WebM. Solo el audio principal se normaliza a AAC u Opus a 48 kHz. Se omiten las pistas adicionales de audio y vídeo, los subtítulos y los datos.
 
 #### Herramientas de privacidad
 

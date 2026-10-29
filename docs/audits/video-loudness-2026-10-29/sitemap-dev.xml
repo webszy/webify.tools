@@ -1,0 +1,1363 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>http://localhost:3000/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/"/>
+  </url>
+  <url><loc>http://localhost:3000/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/"/>
+  </url>
+  <url><loc>http://localhost:3000/en/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/privacy"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/privacy"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/privacy"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/privacy"/>
+  </url>
+  <url><loc>http://localhost:3000/es/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/privacy"/>
+  </url>
+  <url><loc>http://localhost:3000/en/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/terms"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/terms"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/terms"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/terms"/>
+  </url>
+  <url><loc>http://localhost:3000/es/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/terms"/>
+  </url>
+  <url><loc>http://localhost:3000/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/about"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/about"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/about"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/about"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/about"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/about"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/about"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/about"/>
+  </url>
+  <url><loc>http://localhost:3000/es/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/about"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/about"/>
+  </url>
+  <url><loc>http://localhost:3000/en/faq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/faq"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/faq"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/faq"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/faq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/faq"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/faq"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/faq"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/faq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/faq"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/faq"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/faq"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/faq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/faq"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/faq"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/faq"/>
+  </url>
+  <url><loc>http://localhost:3000/es/faq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/faq"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/faq"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/faq"/>
+  </url>
+  <url><loc>http://localhost:3000/en/popular-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/popular-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/popular-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/popular-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/popular-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/popular-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/popular-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/popular-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/es/popular-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/popular-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/popular-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/en/image-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/image-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/image-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/image-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/es/image-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/en/document-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/document-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/document-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/document-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/document-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/document-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/document-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/document-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/es/document-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/document-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/document-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/en/text-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/text-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/text-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/text-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/text-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/text-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/text-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/text-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/es/text-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/text-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/text-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/en/video-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/video-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/video-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/video-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/es/video-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/en/privacy-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/privacy-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/privacy-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/privacy-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/privacy-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/privacy-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/privacy-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/privacy-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/es/privacy-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/privacy-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/privacy-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/en/metadata-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/metadata-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/metadata-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/metadata-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/metadata-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/metadata-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/metadata-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/metadata-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/es/metadata-tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/metadata-tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/metadata-tools"/>
+  </url>
+  <url><loc>http://localhost:3000/en/metadata-tools/exif-viewer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/metadata-tools/exif-viewer"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/metadata-tools/exif-viewer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/metadata-tools/exif-viewer"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/metadata-tools/exif-viewer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/metadata-tools/exif-viewer"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/metadata-tools/exif-viewer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/metadata-tools/exif-viewer"/>
+  </url>
+  <url><loc>http://localhost:3000/es/metadata-tools/exif-viewer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/metadata-tools/exif-viewer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/metadata-tools/exif-viewer"/>
+  </url>
+  <url><loc>http://localhost:3000/en/video-tools/video-frame-extractor</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools/video-frame-extractor"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/video-tools/video-frame-extractor</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools/video-frame-extractor"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/video-tools/video-frame-extractor</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools/video-frame-extractor"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/video-tools/video-frame-extractor</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools/video-frame-extractor"/>
+  </url>
+  <url><loc>http://localhost:3000/es/video-tools/video-frame-extractor</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools/video-frame-extractor"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools/video-frame-extractor"/>
+  </url>
+  <url><loc>http://localhost:3000/en/privacy-tools/screenshot-redactor</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/privacy-tools/screenshot-redactor"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/privacy-tools/screenshot-redactor</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/privacy-tools/screenshot-redactor"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/privacy-tools/screenshot-redactor</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/privacy-tools/screenshot-redactor"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/privacy-tools/screenshot-redactor</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/privacy-tools/screenshot-redactor"/>
+  </url>
+  <url><loc>http://localhost:3000/es/privacy-tools/screenshot-redactor</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/privacy-tools/screenshot-redactor"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/privacy-tools/screenshot-redactor"/>
+  </url>
+  <url><loc>http://localhost:3000/en/image-tools/compress-image</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/compress-image"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/image-tools/compress-image</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/compress-image"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/image-tools/compress-image</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/compress-image"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/image-tools/compress-image</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/compress-image"/>
+  </url>
+  <url><loc>http://localhost:3000/es/image-tools/compress-image</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/compress-image"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/compress-image"/>
+  </url>
+  <url><loc>http://localhost:3000/en/privacy-tools/remove-metadata</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/privacy-tools/remove-metadata"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/privacy-tools/remove-metadata</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/privacy-tools/remove-metadata"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/privacy-tools/remove-metadata</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/privacy-tools/remove-metadata"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/privacy-tools/remove-metadata</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/privacy-tools/remove-metadata"/>
+  </url>
+  <url><loc>http://localhost:3000/es/privacy-tools/remove-metadata</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/privacy-tools/remove-metadata"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/privacy-tools/remove-metadata"/>
+  </url>
+  <url><loc>http://localhost:3000/en/image-tools/resize-image</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/resize-image"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/image-tools/resize-image</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/resize-image"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/image-tools/resize-image</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/resize-image"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/image-tools/resize-image</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/resize-image"/>
+  </url>
+  <url><loc>http://localhost:3000/es/image-tools/resize-image</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/resize-image"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/resize-image"/>
+  </url>
+  <url><loc>http://localhost:3000/en/image-tools/convert-image</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/convert-image"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/image-tools/convert-image</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/convert-image"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/image-tools/convert-image</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/convert-image"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/image-tools/convert-image</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/convert-image"/>
+  </url>
+  <url><loc>http://localhost:3000/es/image-tools/convert-image</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/convert-image"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/convert-image"/>
+  </url>
+  <url><loc>http://localhost:3000/en/image-tools/crop-image</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/crop-image"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/image-tools/crop-image</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/crop-image"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/image-tools/crop-image</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/crop-image"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/image-tools/crop-image</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/crop-image"/>
+  </url>
+  <url><loc>http://localhost:3000/es/image-tools/crop-image</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/crop-image"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/crop-image"/>
+  </url>
+  <url><loc>http://localhost:3000/en/image-tools/heic-to-jpg</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/heic-to-jpg"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/image-tools/heic-to-jpg</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/heic-to-jpg"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/image-tools/heic-to-jpg</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/heic-to-jpg"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/image-tools/heic-to-jpg</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/heic-to-jpg"/>
+  </url>
+  <url><loc>http://localhost:3000/es/image-tools/heic-to-jpg</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/heic-to-jpg"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/heic-to-jpg"/>
+  </url>
+  <url><loc>http://localhost:3000/en/image-tools/png-optimizer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/png-optimizer"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/image-tools/png-optimizer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/png-optimizer"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/image-tools/png-optimizer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/png-optimizer"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/image-tools/png-optimizer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/png-optimizer"/>
+  </url>
+  <url><loc>http://localhost:3000/es/image-tools/png-optimizer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/png-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/png-optimizer"/>
+  </url>
+  <url><loc>http://localhost:3000/en/image-tools/app-icon-alpha-remover</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/app-icon-alpha-remover"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/image-tools/app-icon-alpha-remover</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/app-icon-alpha-remover"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/image-tools/app-icon-alpha-remover</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/app-icon-alpha-remover"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/image-tools/app-icon-alpha-remover</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/app-icon-alpha-remover"/>
+  </url>
+  <url><loc>http://localhost:3000/es/image-tools/app-icon-alpha-remover</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/app-icon-alpha-remover"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/app-icon-alpha-remover"/>
+  </url>
+  <url><loc>http://localhost:3000/en/image-tools/svg-optimizer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/svg-optimizer"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/image-tools/svg-optimizer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/svg-optimizer"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/image-tools/svg-optimizer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/svg-optimizer"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/image-tools/svg-optimizer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/svg-optimizer"/>
+  </url>
+  <url><loc>http://localhost:3000/es/image-tools/svg-optimizer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/image-tools/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/image-tools/svg-optimizer"/>
+  </url>
+  <url><loc>http://localhost:3000/en/document-tools/merge-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/document-tools/merge-pdf"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/document-tools/merge-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/document-tools/merge-pdf"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/document-tools/merge-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/document-tools/merge-pdf"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/document-tools/merge-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/document-tools/merge-pdf"/>
+  </url>
+  <url><loc>http://localhost:3000/es/document-tools/merge-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/document-tools/merge-pdf"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/document-tools/merge-pdf"/>
+  </url>
+  <url><loc>http://localhost:3000/en/document-tools/split-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/document-tools/split-pdf"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/document-tools/split-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/document-tools/split-pdf"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/document-tools/split-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/document-tools/split-pdf"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/document-tools/split-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/document-tools/split-pdf"/>
+  </url>
+  <url><loc>http://localhost:3000/es/document-tools/split-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/document-tools/split-pdf"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/document-tools/split-pdf"/>
+  </url>
+  <url><loc>http://localhost:3000/en/document-tools/document-viewer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/document-tools/document-viewer"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/document-tools/document-viewer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/document-tools/document-viewer"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/document-tools/document-viewer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/document-tools/document-viewer"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/document-tools/document-viewer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/document-tools/document-viewer"/>
+  </url>
+  <url><loc>http://localhost:3000/es/document-tools/document-viewer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/document-tools/document-viewer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/document-tools/document-viewer"/>
+  </url>
+  <url><loc>http://localhost:3000/en/text-tools/word-counter</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/text-tools/word-counter"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/text-tools/word-counter</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/text-tools/word-counter"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/text-tools/word-counter</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/text-tools/word-counter"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/text-tools/word-counter</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/text-tools/word-counter"/>
+  </url>
+  <url><loc>http://localhost:3000/es/text-tools/word-counter</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/text-tools/word-counter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/text-tools/word-counter"/>
+  </url>
+  <url><loc>http://localhost:3000/en/text-tools/file-text-count</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/text-tools/file-text-count"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/text-tools/file-text-count</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/text-tools/file-text-count"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/text-tools/file-text-count</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/text-tools/file-text-count"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/text-tools/file-text-count</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/text-tools/file-text-count"/>
+  </url>
+  <url><loc>http://localhost:3000/es/text-tools/file-text-count</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/text-tools/file-text-count"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/text-tools/file-text-count"/>
+  </url>
+  <url><loc>http://localhost:3000/en/video-tools/video-thumbnail</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools/video-thumbnail"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/video-tools/video-thumbnail</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools/video-thumbnail"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/video-tools/video-thumbnail</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools/video-thumbnail"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/video-tools/video-thumbnail</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools/video-thumbnail"/>
+  </url>
+  <url><loc>http://localhost:3000/es/video-tools/video-thumbnail</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools/video-thumbnail"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools/video-thumbnail"/>
+  </url>
+  <url><loc>http://localhost:3000/en/video-tools/video-contact-sheet</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools/video-contact-sheet"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/video-tools/video-contact-sheet</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools/video-contact-sheet"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/video-tools/video-contact-sheet</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools/video-contact-sheet"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/video-tools/video-contact-sheet</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools/video-contact-sheet"/>
+  </url>
+  <url><loc>http://localhost:3000/es/video-tools/video-contact-sheet</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools/video-contact-sheet"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools/video-contact-sheet"/>
+  </url>
+  <url><loc>http://localhost:3000/en/video-tools/video-mute</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools/video-mute"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/video-tools/video-mute</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools/video-mute"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/video-tools/video-mute</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools/video-mute"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/video-tools/video-mute</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools/video-mute"/>
+  </url>
+  <url><loc>http://localhost:3000/es/video-tools/video-mute</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/video-tools/video-mute"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/video-tools/video-mute"/>
+  </url>
+  <url><loc>http://localhost:3000/en/increase-video-volume</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/increase-video-volume"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/increase-video-volume</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/increase-video-volume"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/increase-video-volume</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/increase-video-volume"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/increase-video-volume</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/increase-video-volume"/>
+  </url>
+  <url><loc>http://localhost:3000/es/increase-video-volume</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/increase-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/increase-video-volume"/>
+  </url>
+  <url><loc>http://localhost:3000/en/decrease-video-volume</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/decrease-video-volume"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-cn/decrease-video-volume</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/decrease-video-volume"/>
+  </url>
+  <url><loc>http://localhost:3000/zh-tw/decrease-video-volume</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/decrease-video-volume"/>
+  </url>
+  <url><loc>http://localhost:3000/ja/decrease-video-volume</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/decrease-video-volume"/>
+  </url>
+  <url><loc>http://localhost:3000/es/decrease-video-volume</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="http://localhost:3000/zh-cn/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="http://localhost:3000/zh-tw/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="http://localhost:3000/ja/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="es" href="http://localhost:3000/es/decrease-video-volume"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="http://localhost:3000/en/decrease-video-volume"/>
+  </url>
+</urlset>

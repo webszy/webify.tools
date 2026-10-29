@@ -13,6 +13,8 @@ export interface EngineProgress {
 export interface EngineCall {
   signal?: AbortSignal
   onProgress?: EngineProgress
+  /** Local diagnostics only; callers must not forward media logs to telemetry. */
+  onLog?: (message: string) => void
 }
 
 export interface VideoEngine {
@@ -33,6 +35,8 @@ interface FfmpegApi {
   load(config: { coreURL: string, wasmURL: string }, options?: { signal?: AbortSignal }): Promise<boolean>
   on(event: 'progress', callback: (event: { progress: number }) => void): void
   off(event: 'progress', callback: (event: { progress: number }) => void): void
+  on(event: 'log', callback: (event: { message: string }) => void): void
+  off(event: 'log', callback: (event: { message: string }) => void): void
   exec(args: string[], timeout?: number, options?: { signal?: AbortSignal }): Promise<number>
   ffprobe(args: string[], timeout?: number, options?: { signal?: AbortSignal }): Promise<number>
   writeFile(path: string, data: Uint8Array, options?: { signal?: AbortSignal }): Promise<boolean>
@@ -134,7 +138,11 @@ export function createVideoEngine(): VideoEngine {
         if (options?.signal?.aborted || terminated) return
         if (typeof progress === 'number' && progress > 0 && progress < 1) options?.onProgress?.(progress)
       }
+      const onLog = ({ message }: { message: string }) => {
+        if (!options?.signal?.aborted && !terminated) options?.onLog?.(message)
+      }
       current.on('progress', onProgress)
+      if (options?.onLog) current.on('log', onLog)
       try {
         return await current.exec([...args], EXEC_TIMEOUT_MS, { signal: options?.signal })
       }
@@ -143,6 +151,7 @@ export function createVideoEngine(): VideoEngine {
       }
       finally {
         current.off('progress', onProgress)
+        if (options?.onLog) current.off('log', onLog)
       }
     },
     async ffprobe(args, options) {

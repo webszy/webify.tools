@@ -1,3 +1,4 @@
+import { videoLoudnessCopy } from './video-loudness'
 import type { ToolCategorySlug } from '~/data/tool-categories'
 import type { HomeCategory } from '~/data/home-categories'
 import type { ToolId } from '~/data/tools'
@@ -328,6 +329,8 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     localProcessing: 'Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.',
   },
   tools: {
+    'increase-video-volume': videoLoudnessCopy['en'].increase,
+    'decrease-video-volume': videoLoudnessCopy['en'].decrease,
     'exif-viewer': {
       facts: {
         input: 'JPEG, PNG, and WebP.',
@@ -630,6 +633,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     },
   },
   dock: {
+    allTools: 'All tools',
     recent: 'Recent and quick tools',
     launcher: 'Tool launcher',
     command: 'Command search',
@@ -849,6 +853,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     drop: 'Drop your image here',
   },
   pages: {
+    loudness: videoLoudnessCopy['en'].ui,
     compress: {
       drop: 'Drop your image here',
       formats: 'JPEG, WebP, and static PNG',

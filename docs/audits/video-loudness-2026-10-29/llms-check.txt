@@ -1,0 +1,16 @@
+$ pnpm generate:llms --check
+$ node --experimental-transform-types --import ./scripts/alias-register.mjs scripts/generate-llms.mjs --check
+(node:26124) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Verified llms.txt and llms-full.txt: 170 unique public URLs
+  en: 34 pages
+  zh-cn: 34 pages
+  zh-tw: 34 pages
+  ja: 34 pages
+  es: 34 pages
+  image-tools: 8 available tools
+  document-tools: 3 available tools
+  text-tools: 2 available tools
+  video-tools: 6 available tools
+  privacy-tools: 2 available tools
+  metadata-tools: 1 available tools

@@ -43,6 +43,8 @@ const toolDefinitions = [
   { id: 'video-thumbnail', url: '/video-tools/video-thumbnail', category: 'video-tools', homeCategory: 'video', status: 'ready', icon: 'i-lucide-image', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'video-contact-sheet', url: '/video-tools/video-contact-sheet', category: 'video-tools', homeCategory: 'video', status: 'ready', icon: 'i-lucide-layout-grid', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'video-mute', url: '/video-tools/video-mute', category: 'video-tools', homeCategory: 'video', status: 'ready', icon: 'i-lucide-volume-x', localOnly: true, indexable: true, tone: 'neutral' },
+  { id: 'increase-video-volume', url: '/increase-video-volume', category: 'video-tools', homeCategory: 'video', status: 'ready', icon: 'i-lucide-volume-2', localOnly: true, indexable: true, tone: 'neutral' },
+  { id: 'decrease-video-volume', url: '/decrease-video-volume', category: 'video-tools', homeCategory: 'video', status: 'ready', icon: 'i-lucide-volume-1', localOnly: true, indexable: true, tone: 'neutral' },
 ] as const satisfies readonly Tool[]
 
 export type ToolId = typeof toolDefinitions[number]['id']

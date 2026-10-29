@@ -1,3 +1,4 @@
+import { videoLoudnessCopy } from './video-loudness'
 import type { Messages } from './en'
 
 const plural = (text: string) => ({ one: text, other: text })
@@ -323,6 +324,8 @@ export const messages = {
     localProcessing: '選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。',
   },
   tools: {
+    'increase-video-volume': videoLoudnessCopy['ja'].increase,
+    'decrease-video-volume': videoLoudnessCopy['ja'].decrease,
     'exif-viewer': {
       facts: {
         input: 'JPEG、PNG、WebP。',
@@ -625,6 +628,7 @@ export const messages = {
     },
   },
   dock: {
+    allTools: 'すべてのツール',
     recent: '最近のツールとショートカット',
     launcher: 'ツールランチャー',
     command: 'コマンド検索',
@@ -844,6 +848,7 @@ export const messages = {
     drop: '画像をここにドロップ',
   },
   pages: {
+    loudness: videoLoudnessCopy['ja'].ui,
     compress: {
       drop: '画像をここにドロップ',
       formats: 'JPEG、WebP、静止 PNG',

@@ -24,6 +24,7 @@
     "test:geo": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/utils/structured-data.test.ts",
     "test:video": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/video-frame-extractor/*.test.ts",
     "test:video-mute": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/video-mute/*.test.ts",
+    "test:video-loudness": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/video-loudness/*.test.ts",
     "test:images": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/image-transform/*.test.ts && node --test scripts/image-transform-output.test.mjs",
     "test:png": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/png/*.test.ts",
     "test:png:browser": "node --test scripts/png-composite.browser.test.mjs",

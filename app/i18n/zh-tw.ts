@@ -1,3 +1,4 @@
+import { videoLoudnessCopy } from './video-loudness'
 import type { Messages } from './en'
 
 const plural = (text: string) => ({ one: text, other: text })
@@ -323,6 +324,8 @@ export const messages = {
     localProcessing: '所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。',
   },
   tools: {
+    'increase-video-volume': videoLoudnessCopy['zh-tw'].increase,
+    'decrease-video-volume': videoLoudnessCopy['zh-tw'].decrease,
     'exif-viewer': {
       facts: {
         input: 'JPEG、PNG 和 WebP。',
@@ -625,6 +628,7 @@ export const messages = {
     },
   },
   dock: {
+    allTools: '全部工具',
     recent: '最近與快速工具',
     launcher: '工具啟動器',
     command: '指令搜尋',
@@ -844,6 +848,7 @@ export const messages = {
     drop: '將圖片拖放到這裡',
   },
   pages: {
+    loudness: videoLoudnessCopy['zh-tw'].ui,
     compress: {
       drop: '將圖片拖放到這裡',
       formats: 'JPEG、WebP 與靜態 PNG',

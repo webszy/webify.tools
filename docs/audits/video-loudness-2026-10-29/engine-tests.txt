@@ -1,0 +1,25 @@
+$ node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/video-loudness/*.test.ts
+(node:26736) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ loudnorm parser uses genuine JSON and accepts zero LRA (0.945875ms)
+✔ negative LUFS direction, already-at-target and target boundaries (0.085292ms)
+✔ native commands raise −24 to −16 and lower −10 to −16, preserve video packets and sync (1395.485417ms)
+✔ custom targets are reanalyzed and WebM uses Opus with video stream copy (419.006791ms)
+✔ analysis and export select the default audio track even when it is second (630.787792ms)
+✔ primary audio falls back to first stream when no default is marked (0.227417ms)
+✔ high crest audio is dynamically normalized and the decoded export respects true peak (423.869166ms)
+✔ input duration and output stream integrity are bounded (0.129208ms)
+✔ short video cannot hide an over-limit audio/container duration from loudnorm (155.106208ms)
+✔ each raw audio/video stream duration is capped even if format duration is short (0.195459ms)
+✔ no audio, silence, corrupt payload and unsupported codec fail with recoverable codes (538.206834ms)
+✔ direction rejection never executes a normalization command; cancellation cleans all temporary files (0.147792ms)
+✔ measurement rejects partial decode even if FFmpeg emits a finite JSON result (0.057792ms)
+✔ normalization filter includes measured pass values and never re-encodes video (0.131125ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3729.663333

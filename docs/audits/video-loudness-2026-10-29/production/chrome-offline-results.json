@@ -1,0 +1,149 @@
+{
+  "failedRequests": [
+    {
+      "url": "http://127.0.0.1:3002/api/stats/increase-video-volume?t=1793287531439",
+      "failure": {
+        "errorText": "net::ERR_INTERNET_DISCONNECTED"
+      }
+    },
+    {
+      "url": "blob:http://127.0.0.1:3002/6f537e61-6d55-4bf5-bda3-7b33d409536c",
+      "failure": {
+        "errorText": "net::ERR_ABORTED"
+      }
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  "origin": "http://127.0.0.1:3002",
+  "browser": "Google Chrome",
+  "cases": [],
+  "downloads": [
+    {
+      "name": "offline",
+      "mode": "increase",
+      "target": -16,
+      "before": "-24.04",
+      "actual": "-16.00",
+      "truePeak": "-9.85",
+      "codec": "h264",
+      "bytes": 148283,
+      "videoUnchanged": true
+    }
+  ],
+  "requests": [],
+  "blockedExternal": [
+    "https://www.googletagmanager.com/gtag/js",
+    "https://www.googletagmanager.com/gtag/js"
+  ],
+  "errors": [],
+  "screenshots": [],
+  "cacheInventory": [
+    "http://127.0.0.1:3002/_nuxt/7fFGH9IP.js",
+    "http://127.0.0.1:3002/_nuxt/ODj6qBTs.js",
+    "http://127.0.0.1:3002/_nuxt/sSk6hiEq.js",
+    "http://127.0.0.1:3002/ffmpeg/0.12.10/ffmpeg-core.wasm.gz",
+    "http://127.0.0.1:3002/_nuxt/worker-CukN75Kt.js",
+    "http://127.0.0.1:3002/ffmpeg/0.12.10/ffmpeg-core.js",
+    "http://127.0.0.1:3002/_nuxt/builds/meta/6ea88ac8-b57b-46b2-8651-0c6434b8a8eb.json",
+    "http://127.0.0.1:3002/en/increase-video-volume",
+    "http://127.0.0.1:3002/_nuxt/Facts.Daxy9VpP.css",
+    "http://127.0.0.1:3002/_nuxt/TransformToolPage.CEIbrLky.css",
+    "http://127.0.0.1:3002/favicon.webp",
+    "http://127.0.0.1:3002/_nuxt/VideoLoudnessContent.Bg6go5eC.css",
+    "http://127.0.0.1:3002/_nuxt/errors.BLzGe8LU.css",
+    "http://127.0.0.1:3002/_nuxt/BIPAUvx5.js",
+    "http://127.0.0.1:3002/_nuxt/DNvQkspF.js",
+    "http://127.0.0.1:3002/_nuxt/DQ1P2NPQ.js",
+    "http://127.0.0.1:3002/_nuxt/DmxAbXyk.js",
+    "http://127.0.0.1:3002/_nuxt/BYpJ_ERP.js",
+    "http://127.0.0.1:3002/_nuxt/D7KlyPjI.js",
+    "http://127.0.0.1:3002/_nuxt/CxGO4gil.js",
+    "http://127.0.0.1:3002/_nuxt/uBIymjUX.js",
+    "http://127.0.0.1:3002/_nuxt/Dd_uD5pT.js",
+    "http://127.0.0.1:3002/_nuxt/_LZWsf1N.js",
+    "http://127.0.0.1:3002/_nuxt/Nhlfw2Vt.js",
+    "http://127.0.0.1:3002/_nuxt/BBz1zS7q.js",
+    "http://127.0.0.1:3002/_nuxt/DKxrRwtA.js",
+    "http://127.0.0.1:3002/_nuxt/Cyr89Y0B.js",
+    "http://127.0.0.1:3002/_nuxt/BDNMzG2s.js",
+    "http://127.0.0.1:3002/_nuxt/CcnGwYeC.js",
+    "http://127.0.0.1:3002/_nuxt/DaGlZtnv.js",
+    "http://127.0.0.1:3002/_nuxt/BKK_HJOT.js",
+    "http://127.0.0.1:3002/_nuxt/Cjx92KsJ.js",
+    "http://127.0.0.1:3002/_nuxt/ylb5mzQp.js",
+    "http://127.0.0.1:3002/_nuxt/DA3WEzNZ.js",
+    "http://127.0.0.1:3002/_nuxt/CVHXGmqU.js",
+    "http://127.0.0.1:3002/_nuxt/CONlIWOy.js",
+    "http://127.0.0.1:3002/_nuxt/DisTJyPH.js",
+    "http://127.0.0.1:3002/_nuxt/CHsdxq1L.js",
+    "http://127.0.0.1:3002/_nuxt/CNs_Ozdc.js",
+    "http://127.0.0.1:3002/_nuxt/D5dBbAhE.js",
+    "http://127.0.0.1:3002/_nuxt/C_NuW-Uy.js",
+    "http://127.0.0.1:3002/_nuxt/DbRjREBI.js",
+    "http://127.0.0.1:3002/_nuxt/C-nhHxN6.js",
+    "http://127.0.0.1:3002/_nuxt/BlzBV8Cs.js",
+    "http://127.0.0.1:3002/_nuxt/8rThkGVv.js",
+    "http://127.0.0.1:3002/_nuxt/OLRFGnNs.js",
+    "http://127.0.0.1:3002/_nuxt/BqNMbO4I.js",
+    "http://127.0.0.1:3002/_nuxt/dock-center.BfqkMPXT.webp",
+    "http://127.0.0.1:3002/_nuxt/Dyezh6i7.js",
+    "http://127.0.0.1:3002/_nuxt/BIN_P3nI.js",
+    "http://127.0.0.1:3002/_nuxt/default.IQ1jrjzd.css",
+    "http://127.0.0.1:3002/_nuxt/DYacry-k.js",
+    "http://127.0.0.1:3002/_nuxt/S06P0Hkq.js",
+    "http://127.0.0.1:3002/_nuxt/BnUbPpGr.js",
+    "http://127.0.0.1:3002/_nuxt/DR1vMBb3.js",
+    "http://127.0.0.1:3002/_nuxt/DosJTdr3.js",
+    "http://127.0.0.1:3002/_nuxt/pages.BwHEg28r.css",
+    "http://127.0.0.1:3002/_nuxt/ContentPageCard.B6WDgbLp.css",
+    "http://127.0.0.1:3002/_nuxt/about.DCjSpODi.css",
+    "http://127.0.0.1:3002/_nuxt/DtmcGFQA.js",
+    "http://127.0.0.1:3002/_nuxt/Czi36Wts.js",
+    "http://127.0.0.1:3002/_nuxt/DMEXGgk7.js",
+    "http://127.0.0.1:3002/_nuxt/faq.B1wbOIIP.css",
+    "http://127.0.0.1:3002/_nuxt/useLegalDocument.CKiLqHhD.css",
+    "http://127.0.0.1:3002/_nuxt/-v_3f9SD.js",
+    "http://127.0.0.1:3002/_nuxt/BWrOqvgc.js",
+    "http://127.0.0.1:3002/_nuxt/5PEg8VOS.js",
+    "http://127.0.0.1:3002/_nuxt/CategoryPage.DUf_YukT.css",
+    "http://127.0.0.1:3002/_nuxt/BscZdx7w.js",
+    "http://127.0.0.1:3002/_nuxt/DUnF13o3.js",
+    "http://127.0.0.1:3002/_nuxt/B4wNO-vt.js",
+    "http://127.0.0.1:3002/_nuxt/ImageLoader.BVBCHxr6.css",
+    "http://127.0.0.1:3002/_nuxt/ImagePreviewer.B2SJT6nA.css",
+    "http://127.0.0.1:3002/_nuxt/BZ0k6gg9.js",
+    "http://127.0.0.1:3002/_nuxt/CZJvdGCs.js",
+    "http://127.0.0.1:3002/_nuxt/processor.DXrfEjpt.css",
+    "http://127.0.0.1:3002/_nuxt/compress-image.CNrbbiJ3.css",
+    "http://127.0.0.1:3002/_nuxt/DouajVOq.js",
+    "http://127.0.0.1:3002/_nuxt/CI808P-x.js",
+    "http://127.0.0.1:3002/_nuxt/BLpEb6S3.js",
+    "http://127.0.0.1:3002/_nuxt/BWW83jCU.js",
+    "http://127.0.0.1:3002/_nuxt/screenshot-redactor.CCZbUn3m.css",
+    "http://127.0.0.1:3002/_nuxt/DqWqafcl.js",
+    "http://127.0.0.1:3002/_nuxt/C6cDcpKh.js",
+    "http://127.0.0.1:3002/_nuxt/video-frame-extractor.BtWpThkL.css"
+  ],
+  "phases": [
+    {
+      "url": "http://127.0.0.1:3002/en/increase-video-volume",
+      "stages": [
+        {
+          "phase": "analyzing",
+          "label": "Measuring Integrated LUFS…"
+        },
+        {
+          "phase": "normalizing",
+          "label": "Normalizing the primary audio track…"
+        },
+        {
+          "phase": "verifying",
+          "label": "Measuring the exported video…"
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

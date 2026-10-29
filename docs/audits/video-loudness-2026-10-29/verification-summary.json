@@ -1,0 +1,230 @@
+{
+  "status": "passed",
+  "routes": [
+    "/en/increase-video-volume",
+    "/en/decrease-video-volume"
+  ],
+  "core": {
+    "wrapper": "0.12.15",
+    "wasmCore": "0.12.10",
+    "ffmpeg": "5.1.4",
+    "threading": "single",
+    "filters": [
+      "loudnorm"
+    ],
+    "audioEncoders": [
+      "aac",
+      "libopus"
+    ]
+  },
+  "unitTests": {
+    "loudness": 14,
+    "repository": 207,
+    "videoMute": 22,
+    "videoFrameExtractor": 11,
+    "llms": 8
+  },
+  "chrome": {
+    "mainResponsiveCases": 164,
+    "mainDownloads": 16,
+    "focusedDownloads": 7,
+    "productionOfflineDownloads": 1,
+    "uncaughtApplicationErrors": [],
+    "unexpectedMediaUploads": []
+  },
+  "seo": {
+    "pageLocaleCases": 175,
+    "redirects": 316,
+    "sitemapUrls": 170,
+    "geoCases": 170
+  },
+  "measurements": [
+    {
+      "name": "en-increase",
+      "mode": "increase",
+      "target": -16,
+      "before": "-24.04",
+      "actual": "-16.00",
+      "truePeak": "-9.85",
+      "codec": "h264",
+      "bytes": 148283,
+      "videoUnchanged": true
+    },
+    {
+      "name": "en-decrease",
+      "mode": "decrease",
+      "target": -16,
+      "before": "-10.05",
+      "actual": "-16.00",
+      "truePeak": "-11.58",
+      "codec": "h264",
+      "bytes": 151765,
+      "videoUnchanged": true
+    },
+    {
+      "name": "zh-cn-increase",
+      "mode": "increase",
+      "target": -16,
+      "before": "-24.04",
+      "actual": "-16.00",
+      "truePeak": "-9.85",
+      "codec": "h264",
+      "bytes": 148283,
+      "videoUnchanged": true
+    },
+    {
+      "name": "zh-cn-decrease",
+      "mode": "decrease",
+      "target": -16,
+      "before": "-10.05",
+      "actual": "-16.00",
+      "truePeak": "-11.58",
+      "codec": "h264",
+      "bytes": 151765,
+      "videoUnchanged": true
+    },
+    {
+      "name": "zh-tw-increase",
+      "mode": "increase",
+      "target": -16,
+      "before": "-24.04",
+      "actual": "-16.00",
+      "truePeak": "-9.85",
+      "codec": "h264",
+      "bytes": 148283,
+      "videoUnchanged": true
+    },
+    {
+      "name": "zh-tw-decrease",
+      "mode": "decrease",
+      "target": -16,
+      "before": "-10.05",
+      "actual": "-16.00",
+      "truePeak": "-11.58",
+      "codec": "h264",
+      "bytes": 151765,
+      "videoUnchanged": true
+    },
+    {
+      "name": "ja-increase",
+      "mode": "increase",
+      "target": -16,
+      "before": "-24.04",
+      "actual": "-16.00",
+      "truePeak": "-9.85",
+      "codec": "h264",
+      "bytes": 148283,
+      "videoUnchanged": true
+    },
+    {
+      "name": "ja-decrease",
+      "mode": "decrease",
+      "target": -16,
+      "before": "-10.05",
+      "actual": "-16.00",
+      "truePeak": "-11.58",
+      "codec": "h264",
+      "bytes": 151765,
+      "videoUnchanged": true
+    },
+    {
+      "name": "es-increase",
+      "mode": "increase",
+      "target": -16,
+      "before": "-24.04",
+      "actual": "-16.00",
+      "truePeak": "-9.85",
+      "codec": "h264",
+      "bytes": 148283,
+      "videoUnchanged": true
+    },
+    {
+      "name": "es-decrease",
+      "mode": "decrease",
+      "target": -16,
+      "before": "-10.05",
+      "actual": "-16.00",
+      "truePeak": "-11.58",
+      "codec": "h264",
+      "bytes": 151765,
+      "videoUnchanged": true
+    },
+    {
+      "name": "custom-target",
+      "mode": "increase",
+      "target": -18,
+      "before": "-24.04",
+      "actual": "-17.99",
+      "truePeak": "-11.83",
+      "codec": "h264",
+      "bytes": 154454,
+      "videoUnchanged": true
+    },
+    {
+      "name": "webm",
+      "mode": "increase",
+      "target": -16,
+      "before": "-24.05",
+      "actual": "-16.05",
+      "truePeak": "-12.08",
+      "codec": "vp8",
+      "bytes": 213201,
+      "videoUnchanged": true
+    },
+    {
+      "name": "multi",
+      "mode": "increase",
+      "target": -16,
+      "before": "-24.04",
+      "actual": "-16.00",
+      "truePeak": "-9.85",
+      "codec": "h264",
+      "bytes": 148283,
+      "videoUnchanged": true
+    },
+    {
+      "name": "peak-constrained",
+      "mode": "increase",
+      "target": -16,
+      "before": "-30.61",
+      "actual": "-16.45",
+      "truePeak": "-1.99",
+      "codec": "h264",
+      "bytes": 143485,
+      "videoUnchanged": true
+    },
+    {
+      "name": "default-second-audio",
+      "mode": "decrease",
+      "target": -16,
+      "before": "-10.04",
+      "actual": "-16.01",
+      "truePeak": "-9.88",
+      "codec": "h264",
+      "bytes": 151050,
+      "videoUnchanged": true
+    },
+    {
+      "name": "offline",
+      "mode": "increase",
+      "target": -16,
+      "before": "-24.04",
+      "actual": "-16.00",
+      "truePeak": "-9.85",
+      "codec": "h264",
+      "bytes": 148283,
+      "videoUnchanged": true
+    },
+    {
+      "name": "vp9-webm",
+      "mode": "increase",
+      "target": -16,
+      "before": "-24.05",
+      "actual": "-16.05",
+      "truePeak": "-12.08",
+      "codec": "vp9",
+      "bytes": 234782,
+      "videoUnchanged": true
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+$ node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/video-frame-extractor/*.test.ts
+(node:16576) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ interval timestamps start at zero and exclude the exact endpoint (0.728667ms)
+✔ count evenly spans the video, with one frame at the midpoint (0.364959ms)
+✔ limits reject invalid values before generating large allocations (0.876917ms)
+✔ interval multiplication stays ordered and before duration across fractional settings (0.406ms)
+✔ timestamp formatting carries milliseconds into seconds/minutes/hours (0.235209ms)
+✔ download names are sortable, filesystem safe and preserve time precision (0.16125ms)
+(node:16581) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ zero/already-current timestamp resolves without a seeked event (1.700792ms)
+✔ zero timestamp waits for decoded data when metadata alone is ready (0.176333ms)
+✔ seek clamps away from the endpoint and waits for seeked (0.145625ms)
+✔ abort cancels pending seek, removes listeners and remains distinct from failure (0.622792ms)
+✔ video error and bounded timeout cannot leave a hanging seek (0.542083ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 904.350042

@@ -1,3 +1,4 @@
+import { videoLoudnessCopy } from './video-loudness'
 import type { Messages } from './en'
 
 export const messages = {
@@ -321,6 +322,8 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     localProcessing: 'Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.',
   },
   tools: {
+    'increase-video-volume': videoLoudnessCopy['es'].increase,
+    'decrease-video-volume': videoLoudnessCopy['es'].decrease,
     'exif-viewer': {
       facts: {
         input: 'JPEG, PNG y WebP.',
@@ -623,6 +626,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     },
   },
   dock: {
+    allTools: 'Todas las herramientas',
     recent: 'Herramientas recientes y rápidas',
     launcher: 'Lanzador de herramientas',
     command: 'Búsqueda de comandos',
@@ -842,6 +846,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     drop: 'Suelta tu imagen aquí',
   },
   pages: {
+    loudness: videoLoudnessCopy['es'].ui,
     compress: {
       drop: 'Suelta tu imagen aquí',
       formats: 'JPEG, WebP y PNG estático',

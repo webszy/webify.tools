@@ -42,6 +42,8 @@ Use available tools without signing in or creating an account.
 - [Video Thumbnail Generator](https://webify.tools/en/video-tools/video-thumbnail): Create custom video thumbnails from any frame. Crop, add text, and download your cover image — right in your browser.
 - [Video Contact Sheet Generator](https://webify.tools/en/video-tools/video-contact-sheet): Capture frames at even intervals from an MP4 or WebM video and combine them into one image with timestamps.
 - [Remove Audio from Video](https://webify.tools/en/video-tools/video-mute): Remove audio tracks from an MP4 or WebM video in your browser without re-encoding the picture.
+- [Increase Video Volume Online](https://webify.tools/en/increase-video-volume): Make quiet videos louder with LUFS-based volume normalization. Adjust audio locally in your browser without uploading your video.
+- [Decrease Video Volume Online](https://webify.tools/en/decrease-video-volume): Reduce loud video audio with LUFS-based normalization. Set a target loudness and process your video privately in your browser.
 
 ## Privacy Tools
 

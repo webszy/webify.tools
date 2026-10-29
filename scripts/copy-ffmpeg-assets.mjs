@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 /**
  * Copy the single-thread FFmpeg core into `public/ffmpeg/<version>/`.
  *
- * Video Mute loads these files in the browser. They stay out of the JavaScript
+ * Video Mute and the loudness tools load these files in the browser. They stay out of the JavaScript
  * bundle so other tools do not download the WebAssembly module. The version is
  * part of the URL, which makes a long cache lifetime safe.
  *
@@ -68,7 +68,7 @@ await mkdir(target, { recursive: true })
 await cp(join(source, 'ffmpeg-core.js'), join(target, 'ffmpeg-core.js'))
 await writeFile(join(target, 'ffmpeg-core.wasm.gz'), compressed)
 await cp(license, join(target, 'LICENSE'))
-await writeFile(join(target, 'SOURCE.txt'), `FFmpeg WebAssembly core used by Webify.tools Video Mute
+await writeFile(join(target, 'SOURCE.txt'), `FFmpeg WebAssembly core used by Webify.tools Video Mute and Video Loudness tools
 Package: @ffmpeg/core@${EXPECTED_CORE_VERSION}
 License: GPL-2.0-or-later (see LICENSE in this directory)
 Files: unmodified dist/esm/ffmpeg-core.js from the npm package, and ffmpeg-core.wasm.gz
@@ -77,8 +77,12 @@ The browser inflates that gzip before WebAssembly compilation. The raw wasm is n
 uploaded because Cloudflare static assets limit one file to 25 MiB.
 Source: https://github.com/ffmpegwasm/ffmpeg.wasm (package version ${EXPECTED_CORE_VERSION})
 
-The JavaScript wrapper @ffmpeg/ffmpeg and the helper @ffmpeg/util are MIT licensed
-and are loaded only with the Video Mute page. This core is single-threaded and does
+The JavaScript wrapper @ffmpeg/ffmpeg (0.12.15) and the helper @ffmpeg/util (0.12.2)
+are MIT licensed. The core contains GPL-enabled FFmpeg and linked codec libraries;
+using stream copy instead of x264 encoding does not change the core's GPL license.
+Build scripts and dependency source versions: https://github.com/ffmpegwasm/ffmpeg.wasm
+Licensing: https://ffmpegwasm.netlify.app/docs/faq/
+This core is single-threaded and does
 not require Cross-Origin-Opener-Policy or Cross-Origin-Embedder-Policy headers.
 `)
 

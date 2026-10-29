@@ -1,0 +1,2 @@
+$ node --env-file-if-exists=.env node_modules/nuxt/bin/nuxt.mjs typecheck
+ℹ Nuxt Icon client bundle consist of 97 icons with 27.00KB(uncompressed) in size

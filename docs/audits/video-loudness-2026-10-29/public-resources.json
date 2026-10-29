@@ -1,0 +1,27 @@
+{
+  "sitemap": {
+    "status": 200,
+    "urls": 170,
+    "xmlValid": true
+  },
+  "documents": [
+    {
+      "name": "llms.txt",
+      "status": 200,
+      "utf8Valid": true,
+      "bytes": 5536,
+      "generatedAndBuildMatch": true
+    },
+    {
+      "name": "llms-full.txt",
+      "status": 200,
+      "utf8Valid": true,
+      "bytes": 356439,
+      "generatedAndBuildMatch": true
+    }
+  ],
+  "robots": {
+    "status": 200,
+    "sitemapCorrect": true
+  }
+}
