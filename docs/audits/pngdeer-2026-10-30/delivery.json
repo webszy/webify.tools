@@ -1,0 +1,30 @@
+[
+  {
+    "path": "/sitemap.xml",
+    "status": 200,
+    "type": "application/xml; charset=utf-8",
+    "urls": 175,
+    "unique": true,
+    "pngdeerLocales": 5
+  },
+  {
+    "path": "/robots.txt",
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "sitemapCorrect": true
+  },
+  {
+    "path": "/llms.txt",
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "bytes": 5777,
+    "matchesGenerated": true
+  },
+  {
+    "path": "/llms-full.txt",
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "bytes": 370748,
+    "matchesGenerated": true
+  }
+]

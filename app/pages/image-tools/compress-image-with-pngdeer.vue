@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { PreviewImage } from '~/components/image/types'
+import type { PreviewImage } from '~/components/image/types.ts'
 import TransformToolLayout, { type TransformStatus } from '~/components/tools/TransformToolLayout.vue'
 import TransformToolPage from '~/components/tools/TransformToolPage.vue'
-import { formatImageBytes, openCompressionImage } from '~/processing/image-compression/image'
-import { checkPngdeerFile } from '~/processing/pngdeer/validation'
-import type { CompressionImageMetadata } from '~/processing/image-compression/types'
+import { formatImageBytes, openCompressionImage } from '~/processing/image-compression/image.ts'
+import { checkPngdeerFile } from '~/processing/pngdeer/validation.ts'
+import type { CompressionImageMetadata } from '~/processing/image-compression/types.ts'
 
 definePageMeta({ layout: 'default' })
 const { t, messages, localePath } = useI18n()
@@ -91,14 +91,15 @@ async function selectImage(files: File[]) {
     const info = await checkPngdeerFile(selected, current.signal)
     // Native preview decoder verifies pixels; APNG is intentionally allowed here.
     const preview = await openCompressionImage(selected, current.signal)
+    const dimensions = { width: preview.width, height: preview.height }
     preview.dispose()
     if (token !== generation || current.signal.aborted) return
-    metadata.value = info
+    metadata.value = { ...info, ...dimensions }
   }
   catch (cause) {
     if (token !== generation || current.signal.aborted) return
     const key = cause instanceof Error ? cause.message : 'invalid'
-    error.value = ['invalid', 'tooLarge'].includes(key) ? key : 'invalid'
+    error.value = ['invalid', 'tooLarge', 'unsupportedJpeg'].includes(key) ? key : 'invalid'
     file.value = null
     metadata.value = null
     state.value = 'error'
@@ -199,7 +200,7 @@ onBeforeUnmount(reset)
                 <p>{{ t('pages.pngdeer.limits') }}</p>
               </div>
             </fieldset>
-            <div class="tool-page-actions">
+            <div class="tool-page-actions pngdeer-actions">
               <button type="submit" class="tool-page-button tool-page-button-primary" :disabled="!metadata || reading || processing">
                 <UIcon name="i-lucide-shrink" aria-hidden="true" />{{ processing ? t('common.processing') : t('pages.pngdeer.action') }}
               </button>
@@ -228,7 +229,9 @@ onBeforeUnmount(reset)
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems" />
     <ImagePreviewer v-model:open="outputPreviewOpen" :items="localizedOutputItems">
       <template #actions>
-        <button type="button" class="tool-page-button tool-page-button-primary" @click.stop="downloadImage">{{ t('common.download') }}</button>
+        <button type="button" :aria-label="t('common.download')" :title="t('common.download')" @click.stop="downloadImage">
+          <UIcon name="i-lucide-download" aria-hidden="true" />
+        </button>
       </template>
     </ImagePreviewer>
   </TransformToolPage>
@@ -242,4 +245,7 @@ onBeforeUnmount(reset)
 .pngdeer-content h3 { margin: 18px 0 7px; color: var(--color-on-surface-variant); font-size: 14px; line-height: 1.5; font-weight: 600; }
 .pngdeer-content ul { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 0; padding: 0; list-style: none; }
 .pngdeer-content a { color: var(--color-primary); font-size: 13px; line-height: 1.6; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 767px) {
+  .transform-layout .pngdeer-actions.tool-page-actions { display: grid; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); }
+}
 </style>

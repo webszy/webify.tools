@@ -39,7 +39,7 @@ Technical behavior is shared across locales. Each inventory entry below uses the
 - [Image Converter](https://webify.tools/en/image-tools/convert-image): Convert images between common formats directly in your browser.
 - [Crop Image](https://webify.tools/en/image-tools/crop-image): Crop images to a free area or a fixed aspect ratio in your browser.
 - [HEIC to JPG](https://webify.tools/en/image-tools/heic-to-jpg): Convert HEIC images to JPG directly in your browser.
-- [Compress Images with pngdeer](https://webify.tools/en/compress-image-with-pngdeer): Compress PNG, animated APNG and JPEG images with automatic perceptual quality optimization, entirely in your browser.
+- [Compress Images with pngdeer](https://webify.tools/en/image-tools/compress-image-with-pngdeer): Compress PNG, animated APNG and JPEG images with automatic perceptual quality optimization, entirely in your browser.
 - [PNG Optimizer](https://webify.tools/en/image-tools/png-optimizer): Optimize PNG images without losing image quality.
 - [App Icon Alpha Remover](https://webify.tools/en/image-tools/app-icon-alpha-remover): Remove alpha channels from PNG app icons. Create opaque RGB PNG files directly in your browser.
 - [SVG Optimizer](https://webify.tools/en/image-tools/svg-optimizer): Compress SVG files in your browser. Compare previews and code, choose precision, and download the result.
@@ -61,8 +61,8 @@ Technical behavior is shared across locales. Each inventory entry below uses the
 - [Video Thumbnail Generator](https://webify.tools/en/video-tools/video-thumbnail): Create custom video thumbnails from any frame. Crop, add text, and download your cover image — right in your browser.
 - [Video Contact Sheet Generator](https://webify.tools/en/video-tools/video-contact-sheet): Capture frames at even intervals from an MP4 or WebM video and combine them into one image with timestamps.
 - [Remove Audio from Video](https://webify.tools/en/video-tools/video-mute): Remove audio tracks from an MP4 or WebM video in your browser without re-encoding the picture.
-- [Increase Video Volume Online](https://webify.tools/en/increase-video-volume): Make quiet videos louder with LUFS-based volume normalization. Adjust audio locally in your browser without uploading your video.
-- [Decrease Video Volume Online](https://webify.tools/en/decrease-video-volume): Reduce loud video audio with LUFS-based normalization. Set a target loudness and process your video privately in your browser.
+- [Increase Video Volume Online](https://webify.tools/en/video-tools/increase-video-volume): Make quiet videos louder with LUFS-based volume normalization. Adjust audio locally in your browser without uploading your video.
+- [Decrease Video Volume Online](https://webify.tools/en/video-tools/decrease-video-volume): Reduce loud video audio with LUFS-based normalization. Set a target loudness and process your video privately in your browser.
 
 ### Privacy Tools
 
@@ -590,7 +590,7 @@ Send me an email and tell me what you would like Webify to build next. Describe 
 
 ##### Compress Images with pngdeer
 
-- Canonical URL: [https://webify.tools/en/compress-image-with-pngdeer](https://webify.tools/en/compress-image-with-pngdeer)
+- Canonical URL: [https://webify.tools/en/image-tools/compress-image-with-pngdeer](https://webify.tools/en/image-tools/compress-image-with-pngdeer)
 - Title: Compress Images with pngdeer Online | Webify
 - Description: Compress PNG, APNG and JPEG images locally with pngdeer. Automatic quality, original-format downloads and no image uploads.
 
@@ -599,8 +599,8 @@ Send me an email and tell me what you would like Webify to build next. Describe 
 - Purpose: Compress PNG, animated APNG and JPEG images with automatic perceptual quality optimization, entirely in your browser.
 - Input formats: PNG, APNG or JPEG. One file at a time.
 - Output: Compressed PNG/APNG or JPEG in the original format; original bytes when no smaller.
-- How to use: Choose a image, compress with automatic quality, preview the result, and download.
-- Limitations: Up to 10 MiB, 8192 pixels per side and 4 million pixels (canvas pixels × frame count for APNG). Lossy compression may change colors or transparency. Requires WebAssembly, Workers and sufficient memory. WebP is an upstream output option, not a supported input here.
+- How to use: Choose an image, compress with automatic quality, preview the result, and download.
+- Limitations: Up to 10 MiB, 8192 pixels per side and 4 million pixels (canvas pixels × frame count for APNG). Lossy compression may change colors or transparency. CMYK JPEG is not supported. Requires WebAssembly, Workers and sufficient memory. WebP is an upstream output option, not a supported input here.
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
@@ -942,7 +942,7 @@ No. Heading marks, list bullets, emphasis markers, code fences, and link targets
 
 ##### Increase Video Volume Online
 
-- Canonical URL: [https://webify.tools/en/increase-video-volume](https://webify.tools/en/increase-video-volume)
+- Canonical URL: [https://webify.tools/en/video-tools/increase-video-volume](https://webify.tools/en/video-tools/increase-video-volume)
 - Title: Increase Video Volume Online – Free LUFS Volume Booster | Webify
 - Description: Make quiet videos louder with LUFS-based volume normalization. Adjust audio locally in your browser without uploading your video.
 
@@ -984,7 +984,7 @@ The supported video stream is copied without re-encoding, preserving its resolut
 
 ##### Decrease Video Volume Online
 
-- Canonical URL: [https://webify.tools/en/decrease-video-volume](https://webify.tools/en/decrease-video-volume)
+- Canonical URL: [https://webify.tools/en/video-tools/decrease-video-volume](https://webify.tools/en/video-tools/decrease-video-volume)
 - Title: Decrease Video Volume Online – Free LUFS Volume Reducer | Webify
 - Description: Reduce loud video audio with LUFS-based normalization. Set a target loudness and process your video privately in your browser.
 
@@ -1571,7 +1571,7 @@ Webify 优先支持能够在浏览器中可靠、本地处理的格式。某些�
 
 ##### 使用 pngdeer 压缩图片
 
-- Canonical URL: [https://webify.tools/zh-cn/compress-image-with-pngdeer](https://webify.tools/zh-cn/compress-image-with-pngdeer)
+- Canonical URL: [https://webify.tools/zh-cn/image-tools/compress-image-with-pngdeer](https://webify.tools/zh-cn/image-tools/compress-image-with-pngdeer)
 - Title: pngdeer 在线图片压缩：PNG、APNG、JPEG | Webify
 - Description: 使用 pngdeer 在本地压缩 PNG、APNG 动画和 JPEG。自动选择画质，保留原格式下载，无需上传图片。
 
@@ -1580,8 +1580,8 @@ Webify 优先支持能够在浏览器中可靠、本地处理的格式。某些�
 - Purpose: 使用 pngdeer 自动优化感知画质，压缩 PNG、APNG 动画和 JPEG 图片，全程在浏览器本地完成。
 - 输入格式: PNG、APNG 或 JPEG，一次一个文件。
 - 输出结果: 保留原格式的 PNG/APNG 或 JPEG；结果未变小时保留原始文件。
-- 使用方法: 选择 图片，使用自动画质压缩，预览结果后下载。
-- 限制: 最大 10 MiB、单边 8192 像素、总计 400 万像素（APNG 按画布像素 × 帧数计算）。有损压缩可能改变颜色和透明度。需要 WebAssembly、Worker 和足够内存。WebP 是上游输出选项，不是此工具支持的输入格式。
+- 使用方法: 选择图片，使用自动画质压缩，预览结果后下载。
+- 限制: 最大 10 MiB、单边 8192 像素、总计 400 万像素（APNG 按画布像素 × 帧数计算）。有损压缩可能改变颜色和透明度。不支持 CMYK JPEG。需要 WebAssembly、Worker 和足够内存。WebP 是上游输出选项，不是此工具支持的输入格式。
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
@@ -1923,7 +1923,7 @@ TXT：默认按 UTF-8 读取，带 BOM 时也识别 UTF-16LE 或 UTF-16BE；Wind
 
 ##### 在线提高视频音量
 
-- Canonical URL: [https://webify.tools/zh-cn/increase-video-volume](https://webify.tools/zh-cn/increase-video-volume)
+- Canonical URL: [https://webify.tools/zh-cn/video-tools/increase-video-volume](https://webify.tools/zh-cn/video-tools/increase-video-volume)
 - Title: 在线提高视频音量 – 免费 LUFS 视频增音工具 | Webify
 - Description: 通过 LUFS 响度归一化让声音较小的视频更响。在浏览器中本地调整音频，无需上传视频。
 
@@ -1965,7 +1965,7 @@ LUFS 用于衡量一段时间内感知到的响度。−16 LUFS 比 −24 LUFS �
 
 ##### 在线降低视频音量
 
-- Canonical URL: [https://webify.tools/zh-cn/decrease-video-volume](https://webify.tools/zh-cn/decrease-video-volume)
+- Canonical URL: [https://webify.tools/zh-cn/video-tools/decrease-video-volume](https://webify.tools/zh-cn/video-tools/decrease-video-volume)
 - Title: 在线降低视频音量 – 免费 LUFS 视频降音工具 | Webify
 - Description: 使用 LUFS 归一化降低过响的视频音频。设置目标响度，在浏览器中私密处理视频。
 
@@ -2552,7 +2552,7 @@ Webify 優先支援能夠在瀏覽器中可靠、本機處理的格式。某些�
 
 ##### 使用 pngdeer 壓縮圖片
 
-- Canonical URL: [https://webify.tools/zh-tw/compress-image-with-pngdeer](https://webify.tools/zh-tw/compress-image-with-pngdeer)
+- Canonical URL: [https://webify.tools/zh-tw/image-tools/compress-image-with-pngdeer](https://webify.tools/zh-tw/image-tools/compress-image-with-pngdeer)
 - Title: pngdeer 線上圖片壓縮：PNG、APNG、JPEG | Webify
 - Description: 使用 pngdeer 在本機壓縮 PNG、APNG 動畫與 JPEG。自動選擇畫質，保留原格式下載，無須上傳圖片。
 
@@ -2561,8 +2561,8 @@ Webify 優先支援能夠在瀏覽器中可靠、本機處理的格式。某些�
 - Purpose: 使用 pngdeer 自動最佳化感知畫質，壓縮 PNG、APNG 動畫與 JPEG 圖片，全程在瀏覽器本機完成。
 - 輸入格式: PNG、APNG 或 JPEG，一次一個檔案。
 - 輸出結果: 保留原格式的 PNG/APNG 或 JPEG；結果未變小時保留原始檔案。
-- 使用方法: 選擇 圖片，以自動畫質壓縮，預覽結果後下載。
-- 限制: 最大 10 MiB、單邊 8192 像素、合計 400 萬像素（APNG 以畫布像素 × 影格數計算）。有損壓縮可能改變色彩與透明度。需要 WebAssembly、Worker 及足夠記憶體。WebP 是上游輸出選項，不是此工具支援的輸入格式。
+- 使用方法: 選擇圖片，以自動畫質壓縮，預覽結果後下載。
+- 限制: 最大 10 MiB、單邊 8192 像素、合計 400 萬像素（APNG 以畫布像素 × 影格數計算）。有損壓縮可能改變色彩與透明度。不支援 CMYK JPEG。需要 WebAssembly、Worker 及足夠記憶體。WebP 是上游輸出選項，不是此工具支援的輸入格式。
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
@@ -2904,7 +2904,7 @@ TXT：預設以 UTF-8 讀取，遇到 BOM 時可辨識 UTF-16LE 或 UTF-16BE。W
 
 ##### 線上提高影片音量
 
-- Canonical URL: [https://webify.tools/zh-tw/increase-video-volume](https://webify.tools/zh-tw/increase-video-volume)
+- Canonical URL: [https://webify.tools/zh-tw/video-tools/increase-video-volume](https://webify.tools/zh-tw/video-tools/increase-video-volume)
 - Title: 線上提高影片音量 – 免費 LUFS 影片增音工具 | Webify
 - Description: 透過 LUFS 響度正規化讓聲音較小的影片更響。在瀏覽器中本機調整音訊，無需上傳影片。
 
@@ -2946,7 +2946,7 @@ LUFS 用於衡量一段時間內感知到的響度。−16 LUFS 比 −24 LUFS �
 
 ##### 線上降低影片音量
 
-- Canonical URL: [https://webify.tools/zh-tw/decrease-video-volume](https://webify.tools/zh-tw/decrease-video-volume)
+- Canonical URL: [https://webify.tools/zh-tw/video-tools/decrease-video-volume](https://webify.tools/zh-tw/video-tools/decrease-video-volume)
 - Title: 線上降低影片音量 – 免費 LUFS 影片降音工具 | Webify
 - Description: 使用 LUFS 正規化降低過響的影片音訊。設定目標響度，在瀏覽器中私密處理影片。
 
@@ -3533,7 +3533,7 @@ Webify は、ブラウザ内で安定してローカル処理できる形式を�
 
 ##### pngdeer で画像を圧縮
 
-- Canonical URL: [https://webify.tools/ja/compress-image-with-pngdeer](https://webify.tools/ja/compress-image-with-pngdeer)
+- Canonical URL: [https://webify.tools/ja/image-tools/compress-image-with-pngdeer](https://webify.tools/ja/image-tools/compress-image-with-pngdeer)
 - Title: pngdeer で画像圧縮：PNG・APNG・JPEG | Webify
 - Description: pngdeer で PNG、APNG、JPEG をローカル圧縮。画質を自動調整し、元の形式でダウンロード。画像のアップロードは不要です。
 
@@ -3542,8 +3542,8 @@ Webify は、ブラウザ内で安定してローカル処理できる形式を�
 - Purpose: PNG、アニメーション APNG、JPEG を自動の知覚画質最適化で圧縮。すべてブラウザー内で処理します。
 - 入力形式: PNG、APNG または JPEG を 1 ファイルずつ。
 - 出力: 元の形式の PNG/APNG または JPEG。小さくならない場合は元ファイル。
-- 使い方: 画像 を選び、自動画質で圧縮し、結果をプレビューしてダウンロードします。
-- 制限: 最大 10 MiB、各辺 8192 ピクセル、合計 400 万画素（APNG はキャンバス画素数 × フレーム数）。色や透明度が変わる場合があります。WebAssembly、Worker と十分なメモリが必要です。WebP は上流の出力形式であり、このツールの入力形式ではありません。
+- 使い方: 画像を選び、自動画質で圧縮し、結果をプレビューしてダウンロードします。
+- 制限: 最大 10 MiB、各辺 8192 ピクセル、合計 400 万画素（APNG はキャンバス画素数 × フレーム数）。色や透明度が変わる場合があります。CMYK JPEG は非対応です。WebAssembly、Worker と十分なメモリが必要です。WebP は上流の出力形式であり、このツールの入力形式ではありません。
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
@@ -3885,7 +3885,7 @@ PDF、DOC、DOCX、TXT、Markdown です。パスワード付きの PDF、DOC、
 
 ##### 動画の音量をオンラインで上げる
 
-- Canonical URL: [https://webify.tools/ja/increase-video-volume](https://webify.tools/ja/increase-video-volume)
+- Canonical URL: [https://webify.tools/ja/video-tools/increase-video-volume](https://webify.tools/ja/video-tools/increase-video-volume)
 - Title: 動画の音量をオンラインで上げる – 無料 LUFS 音量ブースター | Webify
 - Description: LUFS に基づくラウドネス正規化で、小さな動画音声を聞きやすくします。動画をアップロードせず、ブラウザ内で調整できます。
 
@@ -3927,7 +3927,7 @@ LUFS は時間を通して感じられる音の大きさを表します。−16 
 
 ##### 動画の音量をオンラインで下げる
 
-- Canonical URL: [https://webify.tools/ja/decrease-video-volume](https://webify.tools/ja/decrease-video-volume)
+- Canonical URL: [https://webify.tools/ja/video-tools/decrease-video-volume](https://webify.tools/ja/video-tools/decrease-video-volume)
 - Title: 動画の音量をオンラインで下げる – 無料 LUFS 音量低減ツール | Webify
 - Description: LUFS ノーマライズで大きすぎる動画音声を抑えます。目標ラウドネスを設定し、ブラウザ内でプライバシーを保って処理できます。
 
@@ -4514,7 +4514,7 @@ Envíame un correo y dime qué te gustaría que Webify creara a continuación. D
 
 ##### Comprimir imágenes con pngdeer
 
-- Canonical URL: [https://webify.tools/es/compress-image-with-pngdeer](https://webify.tools/es/compress-image-with-pngdeer)
+- Canonical URL: [https://webify.tools/es/image-tools/compress-image-with-pngdeer](https://webify.tools/es/image-tools/compress-image-with-pngdeer)
 - Title: Comprimir imágenes con pngdeer: PNG, APNG y JPEG | Webify
 - Description: Comprime PNG, APNG y JPEG localmente con pngdeer. Calidad automática, descarga en el formato original y sin subir imágenes.
 
@@ -4523,8 +4523,8 @@ Envíame un correo y dime qué te gustaría que Webify creara a continuación. D
 - Purpose: Comprime PNG, APNG animados y JPEG con optimización automática de calidad perceptual, directamente en tu navegador.
 - Formatos de entrada: Un archivo PNG, APNG o JPEG a la vez.
 - Resultado: PNG/APNG o JPEG en el formato original; se conserva el original si no se reduce.
-- Cómo usar: Elige un imagen, comprímelo con calidad automática, revisa la vista previa y descárgalo.
-- Limitaciones: Hasta 10 MiB, 8192 píxeles por lado y 4 millones de píxeles totales (lienzo × fotogramas en APNG). Puede cambiar colores y transparencia. Requiere WebAssembly, Workers y memoria suficiente. WebP es una opción de salida del motor, no una entrada admitida aquí.
+- Cómo usar: Elige una imagen, comprímela con calidad automática, revisa la vista previa y descárgala.
+- Limitaciones: Hasta 10 MiB, 8192 píxeles por lado y 4 millones de píxeles totales (lienzo × fotogramas en APNG). Puede cambiar colores y transparencia. No se admite JPEG CMYK. Requiere WebAssembly, Workers y memoria suficiente. WebP es una opción de salida del motor, no una entrada admitida aquí.
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
 
@@ -4866,7 +4866,7 @@ No. Se eliminan marcadores de títulos, listas, énfasis, cercas de código y UR
 
 ##### Subir el volumen de un vídeo online
 
-- Canonical URL: [https://webify.tools/es/increase-video-volume](https://webify.tools/es/increase-video-volume)
+- Canonical URL: [https://webify.tools/es/video-tools/increase-video-volume](https://webify.tools/es/video-tools/increase-video-volume)
 - Title: Subir volumen de vídeo online – Amplificador LUFS gratis | Webify
 - Description: Haz que los vídeos con poco volumen se oigan mejor mediante normalización LUFS. Ajusta el audio en tu navegador sin subir el vídeo.
 
@@ -4908,7 +4908,7 @@ El flujo de vídeo compatible se copia sin recodificar y conserva la resolución
 
 ##### Bajar el volumen de un vídeo online
 
-- Canonical URL: [https://webify.tools/es/decrease-video-volume](https://webify.tools/es/decrease-video-volume)
+- Canonical URL: [https://webify.tools/es/video-tools/decrease-video-volume](https://webify.tools/es/video-tools/decrease-video-volume)
 - Title: Bajar volumen de vídeo online – Reductor LUFS gratis | Webify
 - Description: Reduce el audio demasiado alto mediante normalización LUFS. Establece una sonoridad objetivo y procesa el vídeo de forma privada en tu navegador.
 

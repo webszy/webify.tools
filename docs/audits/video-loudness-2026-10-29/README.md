@@ -10,7 +10,7 @@
 
 | 文件 | 职责 |
 | --- | --- |
-| `app/pages/increase-video-volume.vue`、`decrease-video-volume.vue` | 独立路由、H1、SEO 与模式参数 |
+| `../../../app/pages/video-tools/increase-video-volume.vue`、`decrease-video-volume.vue` | 独立路由、H1、SEO 与模式参数 |
 | `app/components/tools/VideoLoudnessTool.vue` | 共用上传、参数、播放、取消、测量结果与下载 UI |
 | `app/components/tools/VideoLoudnessContent.vue` | SSR 说明、FAQ、相关视频工具和标准工具事实 |
 | `app/composables/useVideoLoudness.ts` | 共用任务状态、generation 防竞态、Worker 与 Object URL 所有权、重试和重置 |

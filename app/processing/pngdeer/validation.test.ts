@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { pngCrc32 } from '../png/crc'
-import { inspectPngdeerHeader, validatePngdeerBytes, PNGDEER_MAX_BYTES, validatePngdeerImage } from './validation'
+import { inspectPngdeerHeader, inspectJpeg, validatePngdeerBytes, PNGDEER_MAX_BYTES, validatePngdeerImage } from './validation'
 
 const png = new Uint8Array(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64'))
 test('accept a structurally valid static transparent PNG', () => {
@@ -42,6 +42,14 @@ test('recognize JPEG SOF dimensions and reject unsupported signatures', () => {
   assert.deepEqual(validatePngdeerImage(jpeg), { width: 64, height: 32, mimeType: 'image/jpeg', isAnimated: false })
   assert.throws(() => validatePngdeerImage(new TextEncoder().encode('RIFF webp')), /invalid/)
   assert.throws(() => validatePngdeerImage(jpeg.slice(0, 8)), /invalid/)
+  const unsupported = jpeg.slice()
+  unsupported[6] = 12
+  assert.throws(() => inspectJpeg(unsupported), /unsupportedJpeg/)
+  const cmyk = new Uint8Array([255, 216, 255, 192, 0, 20, 8, 0, 32, 0, 64, 4, 1, 17, 0, 2, 17, 0, 3, 17, 0, 4, 17, 0])
+  assert.throws(() => inspectJpeg(cmyk), /unsupportedJpeg/)
+  const mismatched = jpeg.slice()
+  mismatched[11] = 3
+  assert.throws(() => inspectJpeg(mismatched), /invalid/)
 })
 
 
@@ -62,6 +70,16 @@ test('accept APNG frame controls and enforce aggregate frame budget', () => {
   new DataView(fctl.buffer).setUint32(8, 1)
   const animation = () => new Uint8Array([...png.slice(0, 33), ...chunk('acTL', actl), ...chunk('fcTL', fctl), ...png.slice(33)])
   assert.equal(validatePngdeerImage(animation()).isAnimated, true)
+  const frameView = new DataView(fctl.buffer)
+  frameView.setUint32(4, 2)
+  assert.throws(() => validatePngdeerImage(animation()), /invalid/, 'frame rectangle exceeds canvas')
+  frameView.setUint32(4, 1)
+  frameView.setUint32(0, 1)
+  assert.throws(() => validatePngdeerImage(animation()), /invalid/, 'frame sequence must begin at zero')
+  frameView.setUint32(0, 0)
+  fctl[25] = 2
+  assert.throws(() => validatePngdeerImage(animation()), /invalid/, 'invalid blend operation')
+  fctl[25] = 0
   new DataView(actl.buffer).setUint32(0, 4_000_001)
   assert.throws(() => validatePngdeerImage(animation()), /tooLarge/)
 })

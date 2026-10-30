@@ -28,22 +28,47 @@ export function validatePngdeerBytes(bytes: Uint8Array) {
     const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
     let frames = 0
     let controls = 0
+    let sequence = 0
+    let sawImage = false
+    let frameHasData = false
+    let frameUsesIdat = false
+    const invalid = () => new ProcessingError('invalid-input', 'invalid')
     for (let offset = 8; offset < bytes.length;) {
       const length = view.getUint32(offset)
       const kind = view.getUint32(offset + 4)
       if (kind === 0x6163544c) {
-        if (frames || length !== 8) throw new ProcessingError('invalid-input', 'invalid')
+        if (frames || sawImage || controls || length !== 8) throw invalid()
         frames = view.getUint32(offset + 8)
         if (!frames) throw new ProcessingError('invalid-input', 'invalid')
         assertImageBudget(info.width, info.height, bytes.length, frames)
       }
       if (kind === 0x6663544c) {
+        if (!frames || (controls && !frameHasData) || length !== 26) throw invalid()
+        if (view.getUint32(offset + 8) !== sequence++) throw invalid()
+        const width = view.getUint32(offset + 12)
+        const height = view.getUint32(offset + 16)
+        const x = view.getUint32(offset + 20)
+        const y = view.getUint32(offset + 24)
+        // Bound every frame rectangle before the engine allocates its pixels.
+        if (!width || !height || x + width > info.width || y + height > info.height) throw invalid()
+        if (bytes[offset + 32]! > 2 || bytes[offset + 33]! > 1) throw invalid()
+        frameUsesIdat = !sawImage
+        if (frameUsesIdat && (x || y || width !== info.width || height !== info.height)) throw invalid()
+        frameHasData = false
         controls++
-        if (length !== 26) throw new ProcessingError('invalid-input', 'invalid')
+      }
+      if (kind === 0x49444154) {
+        sawImage = true
+        if (frameUsesIdat && length) frameHasData = true
+      }
+      if (kind === 0x66644154) {
+        if (!sawImage || !controls || frameUsesIdat || length < 5) throw invalid()
+        if (view.getUint32(offset + 8) !== sequence++) throw invalid()
+        frameHasData = true
       }
       offset += length + 12
     }
-    if (!frames || controls !== frames) throw new ProcessingError('invalid-input', 'invalid')
+    if (!frames || controls !== frames || !frameHasData) throw invalid()
   }
   return info
 }
@@ -73,6 +98,10 @@ export function inspectJpeg(bytes: Uint8Array) {
     if (length < 2 || offset + length > bytes.length) throw invalid()
     if ([0xc0, 0xc1, 0xc2].includes(marker)) {
       if (length < 8) throw invalid()
+      const precision = bytes[offset + 2]
+      const components = bytes[offset + 7]!
+      if (length !== 8 + 3 * components) throw invalid()
+      if (precision !== 8 || ![1, 3].includes(components)) throw new ProcessingError('unsupported-format', 'unsupportedJpeg')
       const height = view.getUint16(offset + 3)
       const width = view.getUint16(offset + 5)
       if (!width || !height) throw invalid()

@@ -1,0 +1,6 @@
+{
+  "llms.txt": "build copy matches source",
+  "llms-full.txt": "build copy matches source",
+  "vendor/pngdeer/e7446d6e/pngdeer_wasm.js": "build copy matches source",
+  "vendor/pngdeer/e7446d6e/pngdeer_wasm_bg.wasm": "build copy matches source"
+}

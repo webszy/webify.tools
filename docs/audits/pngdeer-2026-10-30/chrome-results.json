@@ -1,0 +1,3436 @@
+{
+  "requestCount": 7439,
+  "privateRequests": [],
+  "abortedRequests": 0,
+  "httpErrors": [
+    {
+      "url": "http://localhost:3001/api/tool-stats",
+      "status": 503
+    },
+    {
+      "url": "http://localhost:3001/api/tool-stats",
+      "status": 503
+    },
+    {
+      "url": "http://localhost:3001/api/tool-stats",
+      "status": 503
+    }
+  ],
+  "origin": "http://localhost:3001",
+  "browser": "Google Chrome",
+  "cases": [
+    "corrupt PNG",
+    "forged PNG",
+    "bad JPEG segment",
+    "side limit",
+    "pixel budget",
+    "byte budget",
+    "APNG frame budget",
+    "reject webp",
+    "reject gif",
+    "reject heic",
+    "drag-and-drop rejects multiple files",
+    "paste selects a valid local image",
+    "native choose-file control",
+    "engine initialization failure and retry recovery",
+    "PNG compression, CRC, dimensions, MIME, preview/download equality, preview Escape/focus",
+    "not smaller keeps exact original bytes and name",
+    "same-file reselection",
+    "JPEG compression, decode, MIME and extension",
+    "rgb JPEG: actually smaller, decodable output",
+    "progressive JPEG: actually smaller, decodable output",
+    "gray JPEG: actually smaller, decodable output",
+    "CMYK JPEG rejected before processing",
+    "JPEG EXIF orientation",
+    "APNG frames, timing, loop count and animated preview",
+    "cancel terminates worker and discards late output",
+    "replace while processing clears resources",
+    "unmount releases object URLs and workers",
+    "en: idle, error, processing, success, long filename and preview across 4 viewports",
+    "zh-cn: idle, error, processing, success, long filename and preview across 4 viewports",
+    "zh-tw: idle, error, processing, success, long filename and preview across 4 viewports",
+    "ja: idle, error, processing, success, long filename and preview across 4 viewports",
+    "es: idle, error, processing, success, long filename and preview across 4 viewports",
+    "all five header language switches preserve the tool route",
+    "homepage All/Image filter, category page and command search link to canonical route",
+    "no file content or names in network traffic"
+  ],
+  "downloads": [
+    {
+      "tag": "png",
+      "name": "private-pngdeer-gradient-compressed.png",
+      "size": 6396,
+      "preview": {
+        "size": 6396,
+        "type": "image/png",
+        "width": 192,
+        "height": 128
+      }
+    },
+    {
+      "tag": "tiny",
+      "name": "private-pngdeer-tiny.png",
+      "size": 68,
+      "preview": {
+        "size": 68,
+        "type": "image/png",
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "tag": "jpeg",
+      "name": "private-pngdeer-baseline.jpg",
+      "size": 2987,
+      "preview": {
+        "size": 2987,
+        "type": "image/jpeg",
+        "width": 192,
+        "height": 128
+      }
+    },
+    {
+      "tag": "rgb",
+      "name": "rgb-compressed.jpg",
+      "size": 23137,
+      "preview": {
+        "size": 23137,
+        "type": "image/jpeg",
+        "width": 192,
+        "height": 128
+      }
+    },
+    {
+      "tag": "progressive",
+      "name": "progressive-compressed.jpg",
+      "size": 23137,
+      "preview": {
+        "size": 23137,
+        "type": "image/jpeg",
+        "width": 192,
+        "height": 128
+      }
+    },
+    {
+      "tag": "gray",
+      "name": "gray-compressed.jpg",
+      "size": 5061,
+      "preview": {
+        "size": 5061,
+        "type": "image/jpeg",
+        "width": 192,
+        "height": 128
+      }
+    },
+    {
+      "tag": "oriented",
+      "name": "private-pngdeer-oriented-compressed.jpg",
+      "size": 23173,
+      "preview": {
+        "size": 23173,
+        "type": "image/jpeg",
+        "width": 128,
+        "height": 192
+      }
+    },
+    {
+      "tag": "apng",
+      "name": "private-pngdeer-animation-compressed.png",
+      "size": 2334,
+      "preview": {
+        "size": 2334,
+        "type": "image/png",
+        "width": 64,
+        "height": 48
+      }
+    },
+    {
+      "tag": "before-unmount",
+      "name": "private-pngdeer-gradient-compressed.png",
+      "size": 6396,
+      "preview": {
+        "size": 6396,
+        "type": "image/png",
+        "width": 192,
+        "height": 128
+      }
+    }
+  ],
+  "responsive": [
+    {
+      "code": "en",
+      "state": "idle",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "Compress image",
+          "left": 1018.265625,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "en",
+      "state": "idle",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "Compress image",
+          "left": 562.265625,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "en",
+      "state": "idle",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "Compress image",
+          "left": 41,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "en",
+      "state": "idle",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "Compress image",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "en",
+      "state": "error",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "Compress image",
+          "left": 1018.265625,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "en",
+      "state": "error",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "Compress image",
+          "left": 562.265625,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "en",
+      "state": "error",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "Compress image",
+          "left": 41,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "en",
+      "state": "error",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "Compress image",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "en",
+      "state": "unsupported-jpeg",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "Compress image",
+          "left": 1018.265625,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "en",
+      "state": "unsupported-jpeg",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "Compress image",
+          "left": 562.265625,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "en",
+      "state": "unsupported-jpeg",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "Compress image",
+          "left": 41,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "en",
+      "state": "unsupported-jpeg",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "Compress image",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "en",
+      "state": "processing",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "Replace image",
+          "left": 556.65625,
+          "right": 682,
+          "height": 36
+        },
+        {
+          "text": "Processing…",
+          "left": 961.953125,
+          "right": 1098.5,
+          "height": 44
+        },
+        {
+          "text": "Cancel",
+          "left": 1102.5,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "en",
+      "state": "processing",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "Replace image",
+          "left": 228.65625,
+          "right": 354,
+          "height": 36
+        },
+        {
+          "text": "Processing…",
+          "left": 505.953125,
+          "right": 642.5,
+          "height": 44
+        },
+        {
+          "text": "Cancel",
+          "left": 646.5,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "en",
+      "state": "processing",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "Replace image",
+          "left": 246.65625,
+          "right": 372,
+          "height": 44
+        },
+        {
+          "text": "Processing…",
+          "left": 41,
+          "right": 191,
+          "height": 44
+        },
+        {
+          "text": "Cancel",
+          "left": 199,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "en",
+      "state": "processing",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "Replace image",
+          "left": 176.65625,
+          "right": 302,
+          "height": 44
+        },
+        {
+          "text": "Processing…",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        },
+        {
+          "text": "Cancel",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "en",
+      "state": "success",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "Replace image",
+          "left": 556.65625,
+          "right": 682,
+          "height": 36
+        },
+        {
+          "text": "Compress image",
+          "left": 895.875,
+          "right": 1056.609375,
+          "height": 44
+        },
+        {
+          "text": "Download",
+          "left": 1060.609375,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "en",
+      "state": "success",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "Replace image",
+          "left": 228.65625,
+          "right": 354,
+          "height": 36
+        },
+        {
+          "text": "Compress image",
+          "left": 439.875,
+          "right": 600.609375,
+          "height": 44
+        },
+        {
+          "text": "Download",
+          "left": 604.609375,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "en",
+      "state": "success",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "Replace image",
+          "left": 246.65625,
+          "right": 372,
+          "height": 44
+        },
+        {
+          "text": "Compress image",
+          "left": 41,
+          "right": 191,
+          "height": 62
+        },
+        {
+          "text": "Download",
+          "left": 199,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "en",
+      "state": "success",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "Replace image",
+          "left": 176.65625,
+          "right": 302,
+          "height": 44
+        },
+        {
+          "text": "Compress image",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        },
+        {
+          "text": "Download",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-cn",
+      "state": "idle",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "压缩图片",
+          "left": 1070,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-cn",
+      "state": "idle",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "压缩图片",
+          "left": 614,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-cn",
+      "state": "idle",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "压缩图片",
+          "left": 41,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-cn",
+      "state": "idle",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "压缩图片",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-cn",
+      "state": "error",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "压缩图片",
+          "left": 1070,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-cn",
+      "state": "error",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "压缩图片",
+          "left": 614,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-cn",
+      "state": "error",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "压缩图片",
+          "left": 41,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-cn",
+      "state": "error",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "压缩图片",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-cn",
+      "state": "unsupported-jpeg",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "压缩图片",
+          "left": 1070,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-cn",
+      "state": "unsupported-jpeg",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "压缩图片",
+          "left": 614,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-cn",
+      "state": "unsupported-jpeg",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "压缩图片",
+          "left": 41,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-cn",
+      "state": "unsupported-jpeg",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "压缩图片",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-cn",
+      "state": "processing",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "替换图片",
+          "left": 593,
+          "right": 682,
+          "height": 36
+        },
+        {
+          "text": "处理中…",
+          "left": 1007.953125,
+          "right": 1115,
+          "height": 44
+        },
+        {
+          "text": "取消",
+          "left": 1119,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-cn",
+      "state": "processing",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "替换图片",
+          "left": 265,
+          "right": 354,
+          "height": 36
+        },
+        {
+          "text": "处理中…",
+          "left": 551.953125,
+          "right": 659,
+          "height": 44
+        },
+        {
+          "text": "取消",
+          "left": 663,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-cn",
+      "state": "processing",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "替换图片",
+          "left": 283,
+          "right": 372,
+          "height": 44
+        },
+        {
+          "text": "处理中…",
+          "left": 41,
+          "right": 191,
+          "height": 44
+        },
+        {
+          "text": "取消",
+          "left": 199,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-cn",
+      "state": "processing",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "替换图片",
+          "left": 213,
+          "right": 302,
+          "height": 44
+        },
+        {
+          "text": "处理中…",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        },
+        {
+          "text": "取消",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-cn",
+      "state": "success",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "替换图片",
+          "left": 593,
+          "right": 682,
+          "height": 36
+        },
+        {
+          "text": "压缩图片",
+          "left": 983,
+          "right": 1092,
+          "height": 44
+        },
+        {
+          "text": "下载",
+          "left": 1096,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-cn",
+      "state": "success",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "替换图片",
+          "left": 265,
+          "right": 354,
+          "height": 36
+        },
+        {
+          "text": "压缩图片",
+          "left": 527,
+          "right": 636,
+          "height": 44
+        },
+        {
+          "text": "下载",
+          "left": 640,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-cn",
+      "state": "success",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "替换图片",
+          "left": 283,
+          "right": 372,
+          "height": 44
+        },
+        {
+          "text": "压缩图片",
+          "left": 41,
+          "right": 191,
+          "height": 44
+        },
+        {
+          "text": "下载",
+          "left": 199,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-cn",
+      "state": "success",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "替换图片",
+          "left": 213,
+          "right": 302,
+          "height": 44
+        },
+        {
+          "text": "压缩图片",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        },
+        {
+          "text": "下载",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-tw",
+      "state": "idle",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "壓縮圖片",
+          "left": 1070,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-tw",
+      "state": "idle",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "壓縮圖片",
+          "left": 614,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-tw",
+      "state": "idle",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "壓縮圖片",
+          "left": 41,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-tw",
+      "state": "idle",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "壓縮圖片",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-tw",
+      "state": "error",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "壓縮圖片",
+          "left": 1070,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-tw",
+      "state": "error",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "壓縮圖片",
+          "left": 614,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-tw",
+      "state": "error",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "壓縮圖片",
+          "left": 41,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-tw",
+      "state": "error",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "壓縮圖片",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-tw",
+      "state": "unsupported-jpeg",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "壓縮圖片",
+          "left": 1070,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-tw",
+      "state": "unsupported-jpeg",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "壓縮圖片",
+          "left": 614,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-tw",
+      "state": "unsupported-jpeg",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "壓縮圖片",
+          "left": 41,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-tw",
+      "state": "unsupported-jpeg",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "壓縮圖片",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-tw",
+      "state": "processing",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "替換圖片",
+          "left": 593,
+          "right": 682,
+          "height": 36
+        },
+        {
+          "text": "處理中…",
+          "left": 1007.953125,
+          "right": 1115,
+          "height": 44
+        },
+        {
+          "text": "取消",
+          "left": 1119,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-tw",
+      "state": "processing",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "替換圖片",
+          "left": 265,
+          "right": 354,
+          "height": 36
+        },
+        {
+          "text": "處理中…",
+          "left": 551.953125,
+          "right": 659,
+          "height": 44
+        },
+        {
+          "text": "取消",
+          "left": 663,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-tw",
+      "state": "processing",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "替換圖片",
+          "left": 283,
+          "right": 372,
+          "height": 44
+        },
+        {
+          "text": "處理中…",
+          "left": 41,
+          "right": 191,
+          "height": 44
+        },
+        {
+          "text": "取消",
+          "left": 199,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-tw",
+      "state": "processing",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "替換圖片",
+          "left": 213,
+          "right": 302,
+          "height": 44
+        },
+        {
+          "text": "處理中…",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        },
+        {
+          "text": "取消",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-tw",
+      "state": "success",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "替換圖片",
+          "left": 593,
+          "right": 682,
+          "height": 36
+        },
+        {
+          "text": "壓縮圖片",
+          "left": 983,
+          "right": 1092,
+          "height": 44
+        },
+        {
+          "text": "下載",
+          "left": 1096,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-tw",
+      "state": "success",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "替換圖片",
+          "left": 265,
+          "right": 354,
+          "height": 36
+        },
+        {
+          "text": "壓縮圖片",
+          "left": 527,
+          "right": 636,
+          "height": 44
+        },
+        {
+          "text": "下載",
+          "left": 640,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-tw",
+      "state": "success",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "替換圖片",
+          "left": 283,
+          "right": 372,
+          "height": 44
+        },
+        {
+          "text": "壓縮圖片",
+          "left": 41,
+          "right": 191,
+          "height": 44
+        },
+        {
+          "text": "下載",
+          "left": 199,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "zh-tw",
+      "state": "success",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "替換圖片",
+          "left": 213,
+          "right": 302,
+          "height": 44
+        },
+        {
+          "text": "壓縮圖片",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        },
+        {
+          "text": "下載",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "ja",
+      "state": "idle",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "画像を圧縮",
+          "left": 1057,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "ja",
+      "state": "idle",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "画像を圧縮",
+          "left": 601,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "ja",
+      "state": "idle",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "画像を圧縮",
+          "left": 41,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "ja",
+      "state": "idle",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "画像を圧縮",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "ja",
+      "state": "error",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "画像を圧縮",
+          "left": 1057,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "ja",
+      "state": "error",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "画像を圧縮",
+          "left": 601,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "ja",
+      "state": "error",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "画像を圧縮",
+          "left": 41,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "ja",
+      "state": "error",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "画像を圧縮",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "ja",
+      "state": "unsupported-jpeg",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "画像を圧縮",
+          "left": 1057,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "ja",
+      "state": "unsupported-jpeg",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "画像を圧縮",
+          "left": 601,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "ja",
+      "state": "unsupported-jpeg",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "画像を圧縮",
+          "left": 41,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "ja",
+      "state": "unsupported-jpeg",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "画像を圧縮",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "ja",
+      "state": "processing",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "画像を置き換える",
+          "left": 545.359375,
+          "right": 682,
+          "height": 36
+        },
+        {
+          "text": "処理中…",
+          "left": 969.46875,
+          "right": 1076.515625,
+          "height": 44
+        },
+        {
+          "text": "キャンセル",
+          "left": 1080.515625,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "ja",
+      "state": "processing",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "画像を置き換える",
+          "left": 217.359375,
+          "right": 354,
+          "height": 36
+        },
+        {
+          "text": "処理中…",
+          "left": 513.46875,
+          "right": 620.515625,
+          "height": 44
+        },
+        {
+          "text": "キャンセル",
+          "left": 624.515625,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "ja",
+      "state": "processing",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "画像を置き換える",
+          "left": 235.359375,
+          "right": 372,
+          "height": 44
+        },
+        {
+          "text": "処理中…",
+          "left": 41,
+          "right": 191,
+          "height": 44
+        },
+        {
+          "text": "キャンセル",
+          "left": 199,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "ja",
+      "state": "processing",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "画像を置き換える",
+          "left": 165.359375,
+          "right": 302,
+          "height": 44
+        },
+        {
+          "text": "処理中…",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        },
+        {
+          "text": "キャンセル",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "ja",
+      "state": "success",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "画像を置き換える",
+          "left": 545.359375,
+          "right": 682,
+          "height": 36
+        },
+        {
+          "text": "画像を圧縮",
+          "left": 918,
+          "right": 1040,
+          "height": 44
+        },
+        {
+          "text": "ダウンロード",
+          "left": 1044,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "ja",
+      "state": "success",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "画像を置き換える",
+          "left": 217.359375,
+          "right": 354,
+          "height": 36
+        },
+        {
+          "text": "画像を圧縮",
+          "left": 462,
+          "right": 584,
+          "height": 44
+        },
+        {
+          "text": "ダウンロード",
+          "left": 588,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "ja",
+      "state": "success",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "画像を置き換える",
+          "left": 235.359375,
+          "right": 372,
+          "height": 44
+        },
+        {
+          "text": "画像を圧縮",
+          "left": 41,
+          "right": 191,
+          "height": 44
+        },
+        {
+          "text": "ダウンロード",
+          "left": 199,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "ja",
+      "state": "success",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "画像を置き換える",
+          "left": 165.359375,
+          "right": 302,
+          "height": 44
+        },
+        {
+          "text": "画像を圧縮",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        },
+        {
+          "text": "ダウンロード",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "es",
+      "state": "idle",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "Comprimir imagen",
+          "left": 1008.34375,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "es",
+      "state": "idle",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "Comprimir imagen",
+          "left": 552.34375,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "es",
+      "state": "idle",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "Comprimir imagen",
+          "left": 41,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "es",
+      "state": "idle",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "Comprimir imagen",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "es",
+      "state": "error",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "Comprimir imagen",
+          "left": 1008.34375,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "es",
+      "state": "error",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "Comprimir imagen",
+          "left": 552.34375,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "es",
+      "state": "error",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "Comprimir imagen",
+          "left": 41,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "es",
+      "state": "error",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "Comprimir imagen",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "es",
+      "state": "unsupported-jpeg",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "Comprimir imagen",
+          "left": 1008.34375,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "es",
+      "state": "unsupported-jpeg",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "Comprimir imagen",
+          "left": 552.34375,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "es",
+      "state": "unsupported-jpeg",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "Comprimir imagen",
+          "left": 41,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "es",
+      "state": "unsupported-jpeg",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "Comprimir imagen",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "es",
+      "state": "processing",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "Reemplazar imagen",
+          "left": 527.484375,
+          "right": 682,
+          "height": 36
+        },
+        {
+          "text": "Procesando…",
+          "left": 944.75,
+          "right": 1086.125,
+          "height": 44
+        },
+        {
+          "text": "Cancelar",
+          "left": 1090.125,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "es",
+      "state": "processing",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "Reemplazar imagen",
+          "left": 199.484375,
+          "right": 354,
+          "height": 36
+        },
+        {
+          "text": "Procesando…",
+          "left": 488.75,
+          "right": 630.125,
+          "height": 44
+        },
+        {
+          "text": "Cancelar",
+          "left": 634.125,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "es",
+      "state": "processing",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "Reemplazar imagen",
+          "left": 217.484375,
+          "right": 372,
+          "height": 44
+        },
+        {
+          "text": "Procesando…",
+          "left": 41,
+          "right": 191,
+          "height": 44
+        },
+        {
+          "text": "Cancelar",
+          "left": 199,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "es",
+      "state": "processing",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "Reemplazar imagen",
+          "left": 147.484375,
+          "right": 302,
+          "height": 44
+        },
+        {
+          "text": "Procesando…",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        },
+        {
+          "text": "Cancelar",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "es",
+      "state": "success",
+      "actionDisplay": "flex",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "container": {
+        "left": 240,
+        "right": 1200,
+        "width": 960
+      },
+      "controls": [
+        {
+          "text": "Reemplazar imagen",
+          "left": 527.484375,
+          "right": 682,
+          "height": 36
+        },
+        {
+          "text": "Comprimir imagen",
+          "left": 883.59375,
+          "right": 1054.25,
+          "height": 44
+        },
+        {
+          "text": "Descargar",
+          "left": 1058.25,
+          "right": 1179,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "es",
+      "state": "success",
+      "actionDisplay": "flex",
+      "width": 768,
+      "scrollWidth": 768,
+      "container": {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      "controls": [
+        {
+          "text": "Reemplazar imagen",
+          "left": 199.484375,
+          "right": 354,
+          "height": 36
+        },
+        {
+          "text": "Comprimir imagen",
+          "left": 427.59375,
+          "right": 598.25,
+          "height": 44
+        },
+        {
+          "text": "Descargar",
+          "left": 602.25,
+          "right": 723,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "es",
+      "state": "success",
+      "actionDisplay": "grid",
+      "width": 390,
+      "scrollWidth": 390,
+      "container": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "controls": [
+        {
+          "text": "Reemplazar imagen",
+          "left": 217.484375,
+          "right": 372,
+          "height": 44
+        },
+        {
+          "text": "Comprimir imagen",
+          "left": 41,
+          "right": 191,
+          "height": 62
+        },
+        {
+          "text": "Descargar",
+          "left": 199,
+          "right": 349,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    },
+    {
+      "code": "es",
+      "state": "success",
+      "actionDisplay": "grid",
+      "width": 320,
+      "scrollWidth": 320,
+      "container": {
+        "left": 24,
+        "right": 296,
+        "width": 272
+      },
+      "controls": [
+        {
+          "text": "Reemplazar imagen",
+          "left": 147.484375,
+          "right": 302,
+          "height": 44
+        },
+        {
+          "text": "Comprimir imagen",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        },
+        {
+          "text": "Descargar",
+          "left": 41,
+          "right": 279,
+          "height": 44
+        }
+      ],
+      "leakedKeys": false
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ],
+  "failedRequests": [],
+  "requests": [
+    {
+      "url": "http://localhost:3001/en/image-tools/compress-image-with-pngdeer",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/stats/compress-image-with-pngdeer?t=1793363790435",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/_nuxt/processing/pngdeer/pngdeer.worker.ts?worker_file&type=module",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/_nuxt/processing/pngdeer/pngdeer.worker.ts?worker_file&type=module",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm_bg.wasm",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/_nuxt/processing/pngdeer/pngdeer.worker.ts?worker_file&type=module",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm_bg.wasm",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/_nuxt/processing/pngdeer/pngdeer.worker.ts?worker_file&type=module",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm_bg.wasm",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/_nuxt/processing/pngdeer/pngdeer.worker.ts?worker_file&type=module",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm_bg.wasm",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/_nuxt/processing/pngdeer/pngdeer.worker.ts?worker_file&type=module",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm_bg.wasm",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/_nuxt/processing/pngdeer/pngdeer.worker.ts?worker_file&type=module",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm_bg.wasm",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/_nuxt/processing/pngdeer/pngdeer.worker.ts?worker_file&type=module",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm_bg.wasm",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/_nuxt/processing/pngdeer/pngdeer.worker.ts?worker_file&type=module",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm_bg.wasm",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/_nuxt/processing/pngdeer/pngdeer.worker.ts?worker_file&type=module",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/_nuxt/processing/pngdeer/pngdeer.worker.ts?worker_file&type=module",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/_nuxt/processing/pngdeer/pngdeer.worker.ts?worker_file&type=module",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm_bg.wasm",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/tool-stats",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/image-tools/compress-image-with-pngdeer",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/stats/compress-image-with-pngdeer?t=1793363798220",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/_nuxt/processing/pngdeer/pngdeer.worker.ts?worker_file&type=module",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm_bg.wasm",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/image-tools/compress-image-with-pngdeer",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/stats/compress-image-with-pngdeer?t=1793363802034",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/_nuxt/processing/pngdeer/pngdeer.worker.ts?worker_file&type=module",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm_bg.wasm",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/image-tools/compress-image-with-pngdeer",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/stats/compress-image-with-pngdeer?t=1793363805731",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/_nuxt/processing/pngdeer/pngdeer.worker.ts?worker_file&type=module",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm_bg.wasm",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/image-tools/compress-image-with-pngdeer",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/stats/compress-image-with-pngdeer?t=1793363809471",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/_nuxt/processing/pngdeer/pngdeer.worker.ts?worker_file&type=module",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm_bg.wasm",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/image-tools/compress-image-with-pngdeer",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/stats/compress-image-with-pngdeer?t=1793363813305",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/_nuxt/processing/pngdeer/pngdeer.worker.ts?worker_file&type=module",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/vendor/pngdeer/e7446d6e/pngdeer_wasm_bg.wasm",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/stats/compress-image-with-pngdeer?t=1793363816741",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/stats/compress-image-with-pngdeer?t=1793363816883",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/stats/compress-image-with-pngdeer?t=1793363817015",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/stats/compress-image-with-pngdeer?t=1793363817131",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/stats/compress-image-with-pngdeer?t=1793363817248",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/tool-stats",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/stats/compress-image-with-pngdeer?t=1793363818636",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/tool-stats",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    }
+  ],
+  "externalRequests": [
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    }
+  ],
+  "screenshots": [
+    "01-en-entry-1440.png",
+    "02-en-png-success-1440.png",
+    "03-en-success-768.png",
+    "03-en-success-320.png",
+    "04-en-preview-320.png",
+    "03-zh-cn-success-768.png",
+    "03-zh-cn-success-320.png",
+    "04-zh-cn-preview-320.png",
+    "03-zh-tw-success-768.png",
+    "03-zh-tw-success-320.png",
+    "04-zh-tw-preview-320.png",
+    "03-ja-success-768.png",
+    "03-ja-success-320.png",
+    "04-ja-preview-320.png",
+    "03-es-success-768.png",
+    "03-es-success-320.png",
+    "04-es-preview-320.png"
+  ],
+  "fixtures": "/var/folders/f3/4rvwcbmn4bl7zqmpvhl5zbk00000gn/T/webify-pngdeer-TZdxrF",
+  "version": "156.0.8078.74",
+  "animation": {
+    "before": {
+      "frames": 3,
+      "plays": 0,
+      "controls": [
+        {
+          "width": 64,
+          "height": 48,
+          "delayNum": 1,
+          "delayDen": 10,
+          "dispose": 0,
+          "blend": 0
+        },
+        {
+          "width": 64,
+          "height": 48,
+          "delayNum": 2,
+          "delayDen": 10,
+          "dispose": 1,
+          "blend": 0
+        },
+        {
+          "width": 64,
+          "height": 48,
+          "delayNum": 3,
+          "delayDen": 10,
+          "dispose": 0,
+          "blend": 0
+        }
+      ]
+    },
+    "after": {
+      "frames": 3,
+      "plays": 0,
+      "controls": [
+        {
+          "width": 64,
+          "height": 48,
+          "delayNum": 1,
+          "delayDen": 10,
+          "dispose": 0,
+          "blend": 0
+        },
+        {
+          "width": 56,
+          "height": 48,
+          "delayNum": 2,
+          "delayDen": 10,
+          "dispose": 0,
+          "blend": 0
+        },
+        {
+          "width": 56,
+          "height": 48,
+          "delayNum": 3,
+          "delayDen": 10,
+          "dispose": 0,
+          "blend": 0
+        }
+      ]
+    },
+    "decodedFrames": {
+      "original": [
+        {
+          "duration": 100000,
+          "transparent": 0,
+          "color": [
+            230,
+            64,
+            20,
+            255
+          ]
+        },
+        {
+          "duration": 200000,
+          "transparent": 0,
+          "color": [
+            48,
+            230,
+            20,
+            255
+          ]
+        },
+        {
+          "duration": 300000,
+          "transparent": 0,
+          "color": [
+            48,
+            64,
+            230,
+            255
+          ]
+        }
+      ],
+      "processed": [
+        {
+          "duration": 100000,
+          "transparent": 0,
+          "color": [
+            230,
+            62,
+            20,
+            255
+          ]
+        },
+        {
+          "duration": 200000,
+          "transparent": 0,
+          "color": [
+            51,
+            230,
+            20,
+            255
+          ]
+        },
+        {
+          "duration": 300000,
+          "transparent": 0,
+          "color": [
+            57,
+            63,
+            230,
+            255
+          ]
+        }
+      ]
+    }
+  },
+  "environmentLimitations": [
+    {
+      "url": "http://localhost:3001/api/tool-stats",
+      "status": 503
+    },
+    {
+      "url": "http://localhost:3001/api/tool-stats",
+      "status": 503
+    },
+    {
+      "url": "http://localhost:3001/api/tool-stats",
+      "status": 503
+    }
+  ],
+  "status": "passed"
+}

@@ -2,7 +2,7 @@
 
 ## Scope and provenance
 
-- Route: `/compress-image-with-pngdeer`, plus the existing five localized routes.
+- Route: `/image-tools/compress-image-with-pngdeer`, plus the existing five localized routes.
 - UI baseline explicitly selected by the user: `app/pages/image-tools/png-optimizer.vue`.
 - Existing PNG Optimizer, image compression engines, global styles and Dock are unchanged.
 - Upstream: https://github.com/heydeer/pngdeer
@@ -52,9 +52,10 @@ structure/CRCs, compresses, copies output from WASM and frees the Rust result. W
 releases its heap after success, failure, cancel, reset, replace or unmount. A three-minute timeout
 bounds hung work. UI shows stages, never synthetic percentage progress.
 
-Selection checks the PNG signature/IHDR and budget before reading the whole file or decoding pixels,
-then uses the strict PNG parser or JPEG SOF parser and the native preview decoder. Limits: **10 MiB, 4,000,000 pixels,
-8192 pixels on either side**. For APNG, canvas pixels multiplied by frame count must fit the pixel budget. Invalid PNG chunk CRCs and trailing data are rejected. JPEG SOF dimensions are checked before decoding. Worker rechecks
+Selection checks the file-size budget before reading the file, then checks the PNG signature/IHDR
+or JPEG SOF and pixel budgets before native pixel decoding. The strict PNG parser checks CRCs;
+APNG validation also checks frame rectangles, sequences, operations and frame data. Limits: **10 MiB, 4,000,000 pixels,
+8192 pixels on either side**. For APNG, canvas pixels multiplied by frame count must fit the pixel budget. Invalid PNG chunk CRCs and trailing data are rejected. JPEG SOF dimensions, precision and component counts are checked before decoding; CMYK JPEG is rejected with localized guidance. Compressed JPEGs retain only their EXIF orientation tag, and displayed dimensions account for rotation. Worker rechecks
 input. Memory errors can still occur on constrained devices; limits are safeguards, not guarantees.
 
 The new composable owns input-independent output state, cancellation, generation checks, download
@@ -82,10 +83,8 @@ FAQ and engine prose feed llms through the existing generator; never edit genera
 - `scripts/pngdeer-wasm.test.mjs` tests actual RGB/RGBA, small/larger/recompressed inputs, decode/CRC,
   malformed input and ordinary unshared WASM memory. Final run: 5 passed, including transparent and opaque pixel assertions.
 
-Application build/dev/Chrome have **not** been run, following the provided instruction not to
-compile/run the application after edits. Therefore production delivery, browser Worker integration,
-cancellation, initialization failure UI, responsive/i18n layouts, and observed network behavior
-remain unverified. Static review is not a substitute for those checks. There is no deployment/push.
+These were the original static-only checks. The Chrome audit below supersedes the earlier
+browser verification gap; no deployment or push was performed.
 
 ## Retest steps
 
@@ -97,7 +96,7 @@ remain unverified. Static review is not a substitute for those checks. There is 
    pnpm test:llms
    ```
 2. `pnpm dev` (normally port 3001). In real Google Chrome, open each supported language route
-   (English unprefixed; `/zh-cn`, `/zh-tw`, `/ja`, `/es` prefixes). Confirm initial, reading,
+   (`/en`, `/zh-cn`, `/zh-tw`, `/ja`, `/es` prefixes). Confirm initial, reading,
    compressing, successful, retained-original and failure copy is localized; preview/download
    results, filenames, sizes and savings are correct. Check 1440, 768, 390 and 320 px widths,
    long names, keyboard/ESC, zoom modal, Dock overlap and no horizontal overflow.
@@ -123,7 +122,7 @@ remain unverified. Static review is not a substitute for those checks. There is 
 
 - `app/composables/usePngdeerOutput.ts`
 - `app/i18n/pngdeer.ts`
-- `app/pages/compress-image-with-pngdeer.vue`
+- `../app/pages/image-tools/compress-image-with-pngdeer.vue`
 - `app/processing/pngdeer/pngdeer.worker.ts`
 - `app/processing/pngdeer/processor.ts`
 - `app/processing/pngdeer/validation.test.ts`
@@ -162,3 +161,28 @@ and .jpg extension, APNG animation preservation, and rejection of GIF/WebP/HEIC 
 build or runtime test was performed for this expansion.
 
 Expansion verification: scoped ESLint and Nuxt typecheck passed; validation/catalog tests passed 10/10 (including APNG frame budget and JPEG SOF checks); regenerated llms freshness and git diff whitespace checks passed. These are not JPEG/APNG runtime compression tests.
+
+
+## Chrome audit and fixes (2026-10-30)
+
+See [audit evidence](audits/pngdeer-2026-10-30/README.md) for commands, outputs, screenshots and limits.
+The canonical route now follows the existing file migration to
+`/{locale}/image-tools/compress-image-with-pngdeer`. Registry links and generated llms files were
+synchronized. The same pre-existing migration affected the two volume tools; only their registry
+URLs and hardcoded test routes were synchronized to permit the required sitewide audits.
+
+Real Google Chrome 156 verified PNG and actual JPEG compression (baseline, progressive, grayscale),
+EXIF-rotated JPEG downloads, APNG frame decoding/timing/transparency, retained-original output,
+selection/drop/paste, same-file reselection, initialization failure/retry, cancellation, replacement,
+resource cleanup, previews, language switches and discovery links. Five languages were checked in
+idle, invalid, unsupported JPEG, processing and success states at 1440/768/390/320 px.
+
+Fixed EXIF orientation loss when JPEG output actually shrinks, early rejection of unsupported CMYK
+and non-8-bit JPEGs, APNG frame validation, locale grammar/spacing, narrow-screen action layout and
+preview toolbar download overlap. No encoder, dependency or shared component was changed.
+
+The dev `/api/tool-stats` endpoint returns 503 because the local stats database is unavailable;
+compression continues to work. The test records this environment limitation. Google Analytics script
+requests are intercepted in automation; third-party analytics execution is outside this audit.
+Production bundling is checked with `pnpm build`; a production Worker preview and constrained-memory
+or physical mobile-device checks are not claimed by this dev Chrome audit.

@@ -69,7 +69,7 @@ export function usePngdeerOutput() {
       if (token !== generation || current.signal.aborted) return
       outputNotice.value = ''
       const key = cause instanceof Error ? cause.message : 'failed'
-      outputError.value = ['invalid', 'tooLarge', 'init', 'memory', 'failed'].includes(key) ? key : 'failed'
+      outputError.value = ['invalid', 'tooLarge', 'unsupportedJpeg', 'init', 'memory', 'failed'].includes(key) ? key : 'failed'
     }
     finally { if (token === generation) { processing.value = false; controller = undefined } }
   }

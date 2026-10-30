@@ -25,7 +25,7 @@ export class PngdeerProcessor {
     try { return await client.run({ bytes }, { ...context, transfer: [bytes] }) }
     catch (cause) {
       if (signal?.aborted) throw new ProcessingError('cancelled', 'cancelled')
-      if (cause instanceof ProcessingError && ['invalid', 'tooLarge', 'init', 'memory', 'failed'].includes(cause.message)) throw cause
+      if (cause instanceof ProcessingError && ['invalid', 'tooLarge', 'unsupportedJpeg', 'init', 'memory', 'failed'].includes(cause.message)) throw cause
       throw new ProcessingError('processing-failed', 'failed')
     }
     finally {

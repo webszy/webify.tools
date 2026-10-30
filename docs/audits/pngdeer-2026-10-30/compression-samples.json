@@ -1,0 +1,68 @@
+[
+  {
+    "sample": "png",
+    "before": 81727,
+    "after": 6396,
+    "display": {
+      "size": 6396,
+      "type": "image/png",
+      "width": 192,
+      "height": 128
+    }
+  },
+  {
+    "sample": "rgb",
+    "before": 51741,
+    "after": 23137,
+    "display": {
+      "size": 23137,
+      "type": "image/jpeg",
+      "width": 192,
+      "height": 128
+    }
+  },
+  {
+    "sample": "progressive",
+    "before": 49633,
+    "after": 23137,
+    "display": {
+      "size": 23137,
+      "type": "image/jpeg",
+      "width": 192,
+      "height": 128
+    }
+  },
+  {
+    "sample": "gray",
+    "before": 12781,
+    "after": 5061,
+    "display": {
+      "size": 5061,
+      "type": "image/jpeg",
+      "width": 192,
+      "height": 128
+    }
+  },
+  {
+    "sample": "oriented",
+    "before": 51777,
+    "after": 23173,
+    "display": {
+      "size": 23173,
+      "type": "image/jpeg",
+      "width": 128,
+      "height": 192
+    }
+  },
+  {
+    "sample": "apng",
+    "before": 37264,
+    "after": 2334,
+    "display": {
+      "size": 2334,
+      "type": "image/png",
+      "width": 64,
+      "height": 48
+    }
+  }
+]

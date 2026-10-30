@@ -171,7 +171,7 @@ try {
   for (const locale of (focused || offlineOnly ? [] : ['en', 'zh-cn', 'zh-tw', 'ja', 'es'])) {
     for (const mode of ['increase', 'decrease']) {
       console.log('LOCALE', locale, mode)
-      await page.goto(`${origin}/${locale}/${mode}-video-volume`, { waitUntil: 'networkidle' })
+      await page.goto(`${origin}/${locale}/video-tools/${mode}-video-volume`, { waitUntil: 'networkidle' })
       await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__?.$nuxt?.isHydrating === false)
       assert.equal(await page.locator('h1').count(), 1)
       assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'index, follow')
@@ -189,7 +189,7 @@ try {
     }
   }
   if (!offlineOnly) {
-  await page.goto(`${origin}/en/increase-video-volume`, { waitUntil: 'networkidle' })
+  await page.goto(`${origin}/en/video-tools/increase-video-volume`, { waitUntil: 'networkidle' })
   await upload(quiet, false)
   await page.locator('[data-setting="preset"]').selectOption('-23')
   assert.equal(await page.locator('[data-action="process"]').isDisabled(), false)
@@ -237,12 +237,12 @@ try {
   await processVideo()
   await verifyDownload(peak, 'increase', 'peak-constrained', -16, false)
   console.log('Default audio track differs from first track')
-  await page.goto(`${origin}/en/decrease-video-volume`, { waitUntil: 'networkidle' })
+  await page.goto(`${origin}/en/video-tools/decrease-video-volume`, { waitUntil: 'networkidle' })
   await upload(defaultSecond, false)
   assert.ok(Number((await page.locator('[data-value="original"]').innerText()).match(/-?[\d.]+/)[0]) > -11)
   await processVideo()
   await verifyDownload(defaultSecond, 'decrease', 'default-second-audio')
-  await page.goto(`${origin}/en/increase-video-volume`, { waitUntil: 'networkidle' })
+  await page.goto(`${origin}/en/video-tools/increase-video-volume`, { waitUntil: 'networkidle' })
   await upload(quiet, false)
   console.log('Same-file, cancel, replace, reset')
   await upload(quiet)
@@ -302,7 +302,7 @@ try {
   await failedContext.route('**/video-loudness-sw.js', unavailable)
   await failedContext.route('**/ffmpeg-core.wasm.gz', unavailable)
   const failedPage = await failedContext.newPage()
-  await failedPage.goto(`${origin}/en/increase-video-volume`, { waitUntil: 'networkidle' })
+  await failedPage.goto(`${origin}/en/video-tools/increase-video-volume`, { waitUntil: 'networkidle' })
   await failedPage.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__?.$nuxt?.isHydrating === false)
   await failedPage.locator('.loudness-entrance input[type=file]').setInputFiles(quiet)
   await failedPage.locator('[data-loudness-error="engine-failed"]').waitFor({ timeout: 60_000 })
@@ -314,26 +314,26 @@ try {
   report.engineFailureRecovery = true
   console.log('Registry discovery and language switching')
   await page.goto(`${origin}/`, { waitUntil: 'networkidle' })
-  for (const mode of ['increase', 'decrease']) assert.ok(await page.locator(`.tools-home a[href="/en/${mode}-video-volume"]`).count())
+  for (const mode of ['increase', 'decrease']) assert.ok(await page.locator(`.tools-home a[href="/en/video-tools/${mode}-video-volume"]`).count())
   await page.locator('.home-filters button').filter({ hasText: /^Video$/ }).click()
-  for (const mode of ['increase', 'decrease']) assert.ok(await page.locator(`.tools-home a[href="/en/${mode}-video-volume"]`).count())
+  for (const mode of ['increase', 'decrease']) assert.ok(await page.locator(`.tools-home a[href="/en/video-tools/${mode}-video-volume"]`).count())
   await page.keyboard.press('Meta+k')
   await page.locator('.dockbar-launcher input[type=search]').fill('Increase Video Volume')
-  await page.locator('.dockbar-launcher a[href="/en/increase-video-volume"]').waitFor()
+  await page.locator('.dockbar-launcher a[href="/en/video-tools/increase-video-volume"]').waitFor()
   await page.keyboard.press('Escape')
   await page.goto(`${origin}/en/video-tools`, { waitUntil: 'networkidle' })
-  for (const mode of ['increase', 'decrease']) assert.ok(await page.locator(`a[href="/en/${mode}-video-volume"]`).count())
+  for (const mode of ['increase', 'decrease']) assert.ok(await page.locator(`a[href="/en/video-tools/${mode}-video-volume"]`).count())
   report.discovery = true
-  await page.goto(`${origin}/en/increase-video-volume`, { waitUntil: 'networkidle' })
+  await page.goto(`${origin}/en/video-tools/increase-video-volume`, { waitUntil: 'networkidle' })
   for (const [code, label] of [['zh-cn', '简体中文'], ['zh-tw', '繁體中文'], ['ja', '日本語'], ['es', 'Español'], ['en', 'English']]) {
     await page.locator('header button[aria-label]').last().click()
     await page.getByRole('menuitem', { name: label, exact: true }).click()
-    await page.waitForURL(`${origin}/${code}/increase-video-volume`)
+    await page.waitForURL(`${origin}/${code}/video-tools/increase-video-volume`)
     await page.waitForFunction(expected => document.documentElement.lang === expected, ({ 'zh-cn': 'zh-CN', 'zh-tw': 'zh-TW' })[code] ?? code)
   }
   report.languageSwitching = true
   }
-  if (offlineOnly) await page.goto(`${origin}/en/increase-video-volume`, { waitUntil: 'networkidle' })
+  if (offlineOnly) await page.goto(`${origin}/en/video-tools/increase-video-volume`, { waitUntil: 'networkidle' })
   console.log('Offline reload and processing')
   await upload(quiet, false)
   // Let SW cache.put operations finish, then verify the document and engine work offline.

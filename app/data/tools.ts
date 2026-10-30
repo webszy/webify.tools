@@ -32,7 +32,7 @@ const toolDefinitions = [
   { id: 'convert-image', url: '/image-tools/convert-image', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-arrow-right-left', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'crop-image', url: '/image-tools/crop-image', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-crop', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'heic-to-jpg', url: '/image-tools/heic-to-jpg', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-smartphone', localOnly: true, indexable: true, tone: 'neutral' },
-  { id: 'compress-image-with-pngdeer', url: '/compress-image-with-pngdeer', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-shrink', localOnly: true, indexable: true, tone: 'neutral' },
+  { id: 'compress-image-with-pngdeer', url: '/image-tools/compress-image-with-pngdeer', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-shrink', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'png-optimizer', url: '/image-tools/png-optimizer', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-file-check', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'app-icon-alpha-remover', url: '/image-tools/app-icon-alpha-remover', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-layers', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'svg-optimizer', url: '/image-tools/svg-optimizer', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-code', localOnly: true, indexable: true, tone: 'neutral' },
@@ -44,8 +44,8 @@ const toolDefinitions = [
   { id: 'video-thumbnail', url: '/video-tools/video-thumbnail', category: 'video-tools', homeCategory: 'video', status: 'ready', icon: 'i-lucide-image', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'video-contact-sheet', url: '/video-tools/video-contact-sheet', category: 'video-tools', homeCategory: 'video', status: 'ready', icon: 'i-lucide-layout-grid', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'video-mute', url: '/video-tools/video-mute', category: 'video-tools', homeCategory: 'video', status: 'ready', icon: 'i-lucide-volume-x', localOnly: true, indexable: true, tone: 'neutral' },
-  { id: 'increase-video-volume', url: '/increase-video-volume', category: 'video-tools', homeCategory: 'video', status: 'ready', icon: 'i-lucide-volume-2', localOnly: true, indexable: true, tone: 'neutral' },
-  { id: 'decrease-video-volume', url: '/decrease-video-volume', category: 'video-tools', homeCategory: 'video', status: 'ready', icon: 'i-lucide-volume-1', localOnly: true, indexable: true, tone: 'neutral' },
+  { id: 'increase-video-volume', url: '/video-tools/increase-video-volume', category: 'video-tools', homeCategory: 'video', status: 'ready', icon: 'i-lucide-volume-2', localOnly: true, indexable: true, tone: 'neutral' },
+  { id: 'decrease-video-volume', url: '/video-tools/decrease-video-volume', category: 'video-tools', homeCategory: 'video', status: 'ready', icon: 'i-lucide-volume-1', localOnly: true, indexable: true, tone: 'neutral' },
 ] as const satisfies readonly Tool[]
 
 export type ToolId = typeof toolDefinitions[number]['id']
