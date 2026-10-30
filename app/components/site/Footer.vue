@@ -3,7 +3,7 @@ const { localePath } = useLocaleRoute()
 const { t } = useI18n()
 </script>
 <template>
-  <footer class="w-full bg-surface-container-lowest border-t border-outline-variant py-space-xl">
+  <footer class="w-full bg-surface-container-lowest border-t border-outline-variant py-space-xl site-footer">
     <div class="max-w-7xl mx-auto px-gutter-desktop flex flex-col md:flex-row items-center justify-between gap-space-lg text-secondary">
       <div class="flex flex-col sm:flex-row items-center gap-space-sm text-center sm:text-left">
         <span class="font-body-sm text-body-sm text-on-surface font-semibold">Webify.tools</span>

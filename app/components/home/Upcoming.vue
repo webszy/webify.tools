@@ -18,11 +18,11 @@ const items = computed(() => homeUpcomingTools.map(item => ({
       </div>
       <span class="font-label-sm text-label-sm text-outline">{{ t('home.comingNext') }}</span>
     </div>
-    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-      <div v-for="item in items" :key="item.id" class="p-3.5 rounded-xl bg-surface-container-lowest shadow-sm flex items-center justify-between gap-2 min-w-0">
+    <div class="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-4 gap-3">
+      <div v-for="item in items" :key="item.id" class="p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-sm flex items-center justify-between gap-2 min-w-0">
         <div class="flex items-center gap-2.5 min-w-0">
           <UIcon class="shrink-0 text-[18px] text-secondary" :name="item.icon" />
-          <span class="font-body-sm text-body-sm text-on-surface font-medium truncate">{{ item.name }}</span>
+          <span class="font-body-sm text-body-sm text-on-surface font-medium break-words">{{ item.name }}</span>
         </div>
         <span class="shrink-0 px-1.5 py-0.5 rounded font-label-sm text-[10px] bg-surface-container text-secondary">{{ item.badge }}</span>
       </div>

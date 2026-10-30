@@ -17,6 +17,7 @@ const isContentPage = computed(() => ['/about', '/faq', '/privacy', '/terms'].in
     <main class="flex-1" :class="isContentPage ? 'content-page-main' : { container: unprefixedPath !== '/' }">
       <slot />
     </main>
+    <SiteFooter />
     <ToolsOpenPixel v-if="openTool" :key="route.path" :tool-id="openTool.id" />
     <HomeDockbar ref="dockbar" />
   </div>
@@ -35,8 +36,6 @@ const isContentPage = computed(() => ['/about', '/faq', '/privacy', '/terms'].in
 }
 
 .tools-layout-tool {
-  --color-background: #fbfcfe;
-  --color-surface: #fbfcfe;
   background: var(--color-background);
 }
 </style>

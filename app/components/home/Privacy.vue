@@ -3,13 +3,13 @@ const { t, localePath } = useI18n()
 </script>
 <template>
   <section id="about" class="w-full max-w-7xl mx-auto px-gutter-desktop mb-14">
-    <div class="p-8 md:p-10 rounded-3xl bg-surface-container-lowest border border-outline-variant/60 shadow-sm">
-      <div class="max-w-2xl mb-8">
+    <div class="privacy-panel p-6 md:p-8 rounded-3xl">
+      <div class="max-w-2xl mb-6">
         <span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-primary mb-2 block">{{ t('home.privacyKicker') }}</span>
         <h2 class="font-headline-xl text-headline-xl text-on-surface font-semibold tracking-tight">{{ t('home.privacyTitle') }}</h2>
         <p class="font-body-lg text-body-lg text-secondary mt-2">{{ t('home.privacyBody') }}</p>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="flex flex-col">
           <div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-on-surface mb-4">
             <UIcon class="shrink-0 text-[22px] text-primary" name="i-lucide-lock-keyhole"/>
@@ -39,3 +39,10 @@ const { t, localePath } = useI18n()
     </div>
   </section>
 </template>
+
+<style scoped>
+.privacy-panel { background: var(--color-inverse-surface); --color-on-surface: #ffffff; --color-secondary: #d5d5dd; --color-primary: #c9b8ff; --color-surface-container: #38383f; --color-outline-variant: #666670; }
+.privacy-panel p { color: var(--color-secondary); }
+.privacy-panel a { display: inline-flex; min-height: 44px; align-items: center; padding: 10px 18px; border-radius: 999px; background: white; color: #151519; }
+.privacy-panel a:hover { background: #f1ecff; }
+</style>

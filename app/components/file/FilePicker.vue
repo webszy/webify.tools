@@ -206,10 +206,10 @@ onBeforeUnmount(() => clearTimeout(acceptedTimer))
   padding: 36px 24px;
   border: 1px solid color-mix(in srgb, var(--color-outline-variant) 55%, transparent);
   border-radius: 24px;
-  background: linear-gradient(150deg, rgb(255 255 255 / 86%), rgb(248 249 255 / 76%));
+  background: var(--color-surface-container-lowest);
   box-shadow: inset 0 1px 0 white, 0 4px 16px rgb(15 23 42 / 3%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   color: var(--color-on-surface);
   font: inherit;
   text-align: center;
@@ -217,7 +217,7 @@ onBeforeUnmount(() => clearTimeout(acceptedTimer))
   transition: background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
 .file-picker-well:focus-visible { outline: 2px solid var(--color-primary-container); outline-offset: 4px; }
-.file-picker-tile { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 18px; border: 1px solid rgb(255 255 255 / 90%); border-radius: 16px; background: linear-gradient(145deg, rgb(255 255 255 / 90%), color-mix(in srgb, var(--color-primary-container) 8%, white)); color: var(--color-primary-container); box-shadow: inset 0 1px 1px white, 0 3px 8px rgb(79 70 229 / 7%); transition: transform 220ms cubic-bezier(.2, .8, .2, 1); }
+.file-picker-tile { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 18px; border: 1px solid rgb(255 255 255 / 90%); border-radius: 16px; background: var(--color-primary-fixed); color: var(--color-primary-container); box-shadow: none; transition: transform 220ms cubic-bezier(.2, .8, .2, 1); }
 .file-picker-tile > * { width: 26px; height: 26px; }
 .file-picker-primary { max-width: 100%; font-size: 16px; font-weight: 500; line-height: 24px; }
 .file-picker-secondary { margin-top: 4px; color: var(--color-secondary); font-size: 13px; line-height: 20px; transition: color 220ms ease; }
@@ -231,7 +231,7 @@ onBeforeUnmount(() => clearTimeout(acceptedTimer))
   .file-picker[data-state='idle'] .file-picker-well:hover .file-picker-tile { transform: scale(1.02); }
   .file-picker[data-state='idle'] .file-picker-well:hover .file-picker-secondary { color: var(--color-primary); }
 }
-.file-picker[data-state='drag-active'] .file-picker-well { background: rgb(255 255 255 / 96%); border-color: color-mix(in srgb, var(--color-primary-container) 48%, white); box-shadow: inset 0 1px 0 white, 0 0 0 3px rgb(37 99 235 / 4%), 0 6px 24px rgb(79 70 229 / 8%); }
+.file-picker[data-state='drag-active'] .file-picker-well { background: rgb(255 255 255 / 96%); border-color: color-mix(in srgb, var(--color-primary-container) 48%, white); box-shadow: inset 0 1px 0 white, 0 0 0 3px color-mix(in srgb, var(--color-primary) 10%, transparent), 0 6px 24px rgb(21 21 25 / 5%); }
 .file-picker[data-state='drag-active'] .file-picker-tile { transform: scale(1.05); }
 .file-picker[data-state='invalid'] .file-picker-well { border-color: color-mix(in srgb, var(--color-error) 30%, white); background: color-mix(in srgb, var(--color-error) 2%, white); }
 .file-picker[data-state='disabled'] { opacity: .65; }
@@ -239,7 +239,7 @@ onBeforeUnmount(() => clearTimeout(acceptedTimer))
 
 @media (max-width: 639px) {
   .file-picker-well { padding: 28px 16px; border-radius: 20px; backdrop-filter: none; -webkit-backdrop-filter: none; }
-  .file-picker[data-state='drag-active'] .file-picker-well { box-shadow: inset 0 1px 0 white, 0 0 0 2px rgb(37 99 235 / 4%); }
+  .file-picker[data-state='drag-active'] .file-picker-well { box-shadow: inset 0 1px 0 white, 0 0 0 2px color-mix(in srgb, var(--color-primary) 10%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) {
   .file-picker-well, .file-picker-tile, .file-picker-secondary { transition: none; }

@@ -9,10 +9,10 @@
 }
 
 .webify-overlay-backdrop {
-  --overlay-blur: 8px;
+  --overlay-blur: 4px;
   --overlay-reduced-blur: 3px;
   --overlay-dim: 12%;
-  --overlay-duration: 280ms;
+  --overlay-duration: 240ms;
   position: fixed;
   inset: 0;
   z-index: var(--z-overlay-backdrop);
@@ -23,14 +23,14 @@
 }
 
 .webify-overlay-command {
-  --overlay-blur: 14px;
+  --overlay-blur: 6px;
   --overlay-reduced-blur: 5px;
   --overlay-dim: 22%;
   --overlay-duration: 220ms;
 }
 
 .webify-overlay-preview {
-  --overlay-blur: 14px;
+  --overlay-blur: 6px;
   --overlay-reduced-blur: 5px;
   --overlay-dim: 48%;
   --overlay-duration: 260ms;
