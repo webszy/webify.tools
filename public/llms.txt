@@ -49,6 +49,8 @@ Use available tools without signing in or creating an account.
 ## Privacy Tools
 
 - [Privacy Tools](https://webify.tools/en/privacy-tools): Hide sensitive information and clean private data before you share your files.
+- [Sensitive Text Redactor](https://webify.tools/en/privacy-tools/sensitive-text-redactor): Detect and redact sensitive information locally before sharing text. Review matches, keep false positives, and add your own redaction ranges.
+- [Sensitive File Redactor](https://webify.tools/en/privacy-tools/sensitive-file-redactor): Redact sensitive information in text, data, Word and Excel files locally. Review real matches and download a validated output; Office rebuilds require your confirmation.
 - [Screenshot Redactor](https://webify.tools/en/privacy-tools/screenshot-redactor): Blur, pixelate, or cover sensitive areas in screenshots directly in your browser.
 - [Remove Metadata](https://webify.tools/en/privacy-tools/remove-metadata): Remove metadata from images directly in your browser.
 

@@ -7,7 +7,9 @@ const dockbar = useTemplateRef<InstanceType<typeof Dockbar>>('dockbar')
 provide(dockSearchKey, () => dockbar.value?.openDockSearch())
 const route = useRoute()
 const { unprefixedPath } = useLocaleRoute()
-const openTool = computed(() => tools.find(tool => tool.status === 'ready' && tool.url === unprefixedPath.value.replace(/\/+$/, '')))
+const openTool = computed(() => tools.find(tool => tool.status === 'ready'
+  && !['sensitive-text-redactor', 'sensitive-file-redactor'].includes(tool.id)
+  && tool.url === unprefixedPath.value.replace(/\/+$/, '')))
 const isToolPage = computed(() => /^\/(image|document|text|video|privacy|metadata)-tools\/[^/]+\/?$/.test(unprefixedPath.value))
 const isContentPage = computed(() => ['/about', '/faq', '/privacy', '/terms'].includes(unprefixedPath.value))
 </script>

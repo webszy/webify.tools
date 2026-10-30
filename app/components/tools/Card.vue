@@ -1,6 +1,7 @@
 <script setup lang="ts">
 
 import type { Tool } from '~/data/tools'
+import { canOpenTool } from '~/data/tools'
 import { formatPopularity } from '~/utils/format-popularity'
 import { NuxtLink } from '#components'
 
@@ -15,14 +16,16 @@ const props = withDefaults(defineProps<{
   name: string
   url: string
   status?: Tool['status']
+  uiPreview?: boolean
   description?: string
   icon?: string
   detail?: string
   badge?: string
   badgeTone?: Tool['badgeTone']
   tone?: Tool['tone']
-}>(), { icon: 'i-lucide-wrench', tone: 'neutral', status: 'ready', badge: '', description: '', detail: '', badgeTone: undefined })
-const displayBadge = computed(() => props.status === 'coming' ? t('common.comingSoon') : props.badge)
+}>(), { icon: 'i-lucide-wrench', tone: 'neutral', status: 'ready', uiPreview: false, badge: '', description: '', detail: '', badgeTone: undefined })
+const navigable = computed(() => canOpenTool(props))
+const displayBadge = computed(() => props.status === 'coming' && !props.uiPreview ? t('common.comingSoon') : props.badge)
 const badgeClass = computed(() => props.status !== 'coming' && props.badgeTone ? `tool-badge-${props.badgeTone}` : '')
 const openCount = computed(() => stats.value ? (stats.value[props.id] ?? 0) : null)
 const popularityDisplay = computed(() => formatPopularity(openCount.value, t('common.popularityNew')))
@@ -31,7 +34,7 @@ const popularityLabel = computed(() => t('common.popularity', {
 }))
 </script>
 <template>
-  <component :is="status === 'coming' ? 'div' : NuxtLink" :to="status === 'coming' ? undefined : localePath(url)" class="tool-card" :class="[displayBadge ? 'tool-card-featured' : '', `tool-tone-${tone}`, { 'tool-card-coming': status === 'coming' }]">
+  <component :is="navigable ? NuxtLink : 'div'" :to="navigable ? localePath(url) : undefined" class="tool-card" :class="[displayBadge ? 'tool-card-featured' : '', `tool-tone-${tone}`, { 'tool-card-coming': status === 'coming' }]">
     <div>
       <div class="flex items-center justify-between mb-4">
         <span class="tool-icon">
@@ -48,6 +51,6 @@ const popularityLabel = computed(() => t('common.popularity', {
       </span>
     </div>
     <span v-if="displayBadge" class="tool-badge" :class="badgeClass">{{ displayBadge }}</span>
-    <UIcon v-if="status !== 'coming'" name="i-lucide-chevron-right" class="tool-card-arrow" aria-hidden="true" />
+    <UIcon v-if="navigable" name="i-lucide-chevron-right" class="tool-card-arrow" aria-hidden="true" />
   </component>
 </template>

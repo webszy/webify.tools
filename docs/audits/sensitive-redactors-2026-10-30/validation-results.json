@@ -1,0 +1,99 @@
+{
+  "date": "2026-10-30",
+  "phase": "UI only",
+  "deployment": "not deployed",
+  "devUrl": "http://localhost:3001",
+  "checks": [
+    {
+      "command": "pnpm lint",
+      "status": "passed"
+    },
+    {
+      "command": "pnpm typecheck",
+      "status": "passed"
+    },
+    {
+      "command": "pnpm build",
+      "status": "passed"
+    },
+    {
+      "command": "pnpm test:unit",
+      "status": "passed",
+      "tests": 207
+    },
+    {
+      "command": "pnpm test:components",
+      "status": "passed",
+      "tests": 22
+    },
+    {
+      "command": "pnpm test:analytics",
+      "status": "passed",
+      "tests": 4
+    },
+    {
+      "command": "pnpm test:geo",
+      "status": "passed",
+      "tests": 4
+    },
+    {
+      "command": "pnpm test:tool-stats",
+      "status": "passed",
+      "tests": 7
+    },
+    {
+      "command": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test scripts/sensitive-redactor-ui.test.mjs",
+      "status": "passed",
+      "tests": 5
+    },
+    {
+      "command": "node --experimental-transform-types --import ./scripts/alias-register.mjs scripts/sensitive-redactors.e2e.mjs",
+      "status": "passed",
+      "cases": 39,
+      "layoutStateChecks": 125,
+      "locales": 5,
+      "viewports": [
+        1440,
+        1366,
+        768,
+        390,
+        320
+      ]
+    },
+    {
+      "command": "pnpm check:seo http://localhost:3001 http://localhost:3000 docs/audits/sensitive-redactors-2026-10-30/seo-report.json",
+      "status": "passed",
+      "pages": 190,
+      "redirects": 337,
+      "sitemapUrls": 175,
+      "invalidRoutes": 14
+    },
+    {
+      "command": "pnpm check:geo http://localhost:3001 http://localhost:3000 docs/audits/sensitive-redactors-2026-10-30/geo-report.json",
+      "status": "passed",
+      "pages": 185,
+      "readyToolFactBlocks": 115
+    },
+    {
+      "command": "pnpm check:llms",
+      "status": "passed",
+      "urls": 175
+    },
+    {
+      "command": "pnpm test:llms",
+      "status": "passed",
+      "tests": 8
+    },
+    {
+      "command": "Chrome CTA viewport screenshots",
+      "status": "passed",
+      "checks": 6,
+      "screenshots": 28
+    }
+  ],
+  "limitations": [
+    "No detection, file parsing, redaction or export connected.",
+    "Accepted extensions do not validate real file content.",
+    "Existing optional Google Analytics script was replaced with an empty response in browser QA; analytics source is covered separately."
+  ]
+}

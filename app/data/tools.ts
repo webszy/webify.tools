@@ -9,6 +9,8 @@ export interface Tool {
   homeCategory: HomeCategory
   /** Availability shared by tool cards and Dock entries. */
   status: 'ready' | 'coming'
+  /** A navigable UI preview of a coming tool; it cannot process data or be indexed. */
+  uiPreview?: boolean
   icon?: string
   /** Homepage Featured row placement. Homepage grouping is `homeCategory`. */
   section?: 'popular'
@@ -23,6 +25,8 @@ export interface Tool {
 }
 
 const toolDefinitions = [
+  { id: 'sensitive-text-redactor', url: '/privacy-tools/sensitive-text-redactor', category: 'privacy-tools', homeCategory: 'privacy', status: 'ready', indexable: true, icon: 'i-lucide-text-cursor-input', localOnly: true, tone: 'neutral' },
+  { id: 'sensitive-file-redactor', url: '/privacy-tools/sensitive-file-redactor', category: 'privacy-tools', homeCategory: 'privacy', status: 'ready', indexable: true, icon: 'i-lucide-file-lock-2', localOnly: true, tone: 'neutral' },
   { id: 'exif-viewer', url: '/metadata-tools/exif-viewer', category: 'metadata-tools', homeCategory: 'others', status: 'ready', icon: 'i-lucide-file-search', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'video-frame-extractor', url: '/video-tools/video-frame-extractor', localOnly: true, indexable: true, category: 'video-tools', homeCategory: 'video', status: 'ready', icon: 'i-lucide-film', section: 'popular', badgeTone: 'video', tone: 'indigo' },
   { id: 'screenshot-redactor', url: '/privacy-tools/screenshot-redactor', category: 'privacy-tools', homeCategory: 'privacy', status: 'ready', icon: 'i-lucide-eye-off', localOnly: true, indexable: true, section: 'popular', badgeTone: 'privacy', tone: 'emerald' },
@@ -52,3 +56,7 @@ export type ToolId = typeof toolDefinitions[number]['id']
 // Keep IDs literal while retaining the public availability contract, including
 // when the last planned tool becomes ready and no current entry is "coming".
 export const tools: readonly (Tool & { id: ToolId })[] = toolDefinitions
+
+export function canOpenTool(tool: Pick<Tool, 'status' | 'uiPreview'>): boolean {
+  return tool.status === 'ready' || tool.uiPreview === true
+}

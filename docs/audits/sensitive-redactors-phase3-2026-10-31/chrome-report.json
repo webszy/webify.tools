@@ -1,0 +1,3218 @@
+{
+  "origin": "http://localhost:3001",
+  "browser": "Google Chrome",
+  "cases": [
+    "en: real live output, rules, Keep/Redact, partial/custom, manual Unicode selection, clipboard, clear",
+    "zh-cn: real live output, rules, Keep/Redact, partial/custom, manual Unicode selection, clipboard, clear",
+    "zh-tw: real live output, rules, Keep/Redact, partial/custom, manual Unicode selection, clipboard, clear",
+    "ja: real live output, rules, Keep/Redact, partial/custom, manual Unicode selection, clipboard, clear",
+    "es: real live output, rules, Keep/Redact, partial/custom, manual Unicode selection, clipboard, clear",
+    "Long text uses a Worker; replacement cancels stale work and releases it",
+    "txt: real scan/review/export, compatibility confirmation, downloaded content and structure validated",
+    "md: real scan/review/export, compatibility confirmation, downloaded content and structure validated",
+    "log: real scan/review/export, compatibility confirmation, downloaded content and structure validated",
+    "json: real scan/review/export, compatibility confirmation, downloaded content and structure validated",
+    "csv: real scan/review/export, compatibility confirmation, downloaded content and structure validated",
+    "docx: real scan/review/export, compatibility confirmation, downloaded content and structure validated",
+    "xlsx: real scan/review/export, compatibility confirmation, downloaded content and structure validated",
+    "xls: real scan/review/export, compatibility confirmation, downloaded content and structure validated",
+    "doc: real scan/review/export, compatibility confirmation, downloaded content and structure validated",
+    "Real encrypted DOC, DOCX, XLS and XLSX fail safely with disabled download",
+    "Malformed files, invalid encoding, size/empty errors, cancellation and recovery",
+    "en: 1440×1000 initial/success/error, long names and unobscured actions",
+    "en: 1366×768 initial/success/error, long names and unobscured actions",
+    "en: 768×1024 initial/success/error, long names and unobscured actions",
+    "en: 390×844 initial/success/error, long names and unobscured actions",
+    "en: 320×740 initial/success/error, long names and unobscured actions",
+    "zh-cn: 1440×1000 initial/success/error, long names and unobscured actions",
+    "zh-cn: 1366×768 initial/success/error, long names and unobscured actions",
+    "zh-cn: 768×1024 initial/success/error, long names and unobscured actions",
+    "zh-cn: 390×844 initial/success/error, long names and unobscured actions",
+    "zh-cn: 320×740 initial/success/error, long names and unobscured actions",
+    "zh-tw: 1440×1000 initial/success/error, long names and unobscured actions",
+    "zh-tw: 1366×768 initial/success/error, long names and unobscured actions",
+    "zh-tw: 768×1024 initial/success/error, long names and unobscured actions",
+    "zh-tw: 390×844 initial/success/error, long names and unobscured actions",
+    "zh-tw: 320×740 initial/success/error, long names and unobscured actions",
+    "ja: 1440×1000 initial/success/error, long names and unobscured actions",
+    "ja: 1366×768 initial/success/error, long names and unobscured actions",
+    "ja: 768×1024 initial/success/error, long names and unobscured actions",
+    "ja: 390×844 initial/success/error, long names and unobscured actions",
+    "ja: 320×740 initial/success/error, long names and unobscured actions",
+    "es: 1440×1000 initial/success/error, long names and unobscured actions",
+    "es: 1366×768 initial/success/error, long names and unobscured actions",
+    "es: 768×1024 initial/success/error, long names and unobscured actions",
+    "es: 390×844 initial/success/error, long names and unobscured actions",
+    "es: 320×740 initial/success/error, long names and unobscured actions",
+    "File drag/drop, same-file reselection and Keep output",
+    "Language switching retains the route; reduced motion",
+    "No private network/storage/cookie/URL leaks, external requests, XSS, page or console errors"
+  ],
+  "downloads": [
+    {
+      "name": "sample.redacted.txt",
+      "path": "docs/audits/sensitive-redactors-phase3-2026-10-31/downloads/txt-sample.redacted.txt",
+      "bytes": 149
+    },
+    {
+      "name": "sample.redacted.md",
+      "path": "docs/audits/sensitive-redactors-phase3-2026-10-31/downloads/md-sample.redacted.md",
+      "bytes": 225
+    },
+    {
+      "name": "sample.redacted.log",
+      "path": "docs/audits/sensitive-redactors-phase3-2026-10-31/downloads/log-sample.redacted.log",
+      "bytes": 282
+    },
+    {
+      "name": "sample.redacted.json",
+      "path": "docs/audits/sensitive-redactors-phase3-2026-10-31/downloads/json-sample.redacted.json",
+      "bytes": 101
+    },
+    {
+      "name": "sample.redacted.csv",
+      "path": "docs/audits/sensitive-redactors-phase3-2026-10-31/downloads/csv-sample.redacted.csv",
+      "bytes": 74
+    },
+    {
+      "name": "sample.redacted.docx",
+      "path": "docs/audits/sensitive-redactors-phase3-2026-10-31/downloads/docx-sample.redacted.docx",
+      "bytes": 1755
+    },
+    {
+      "name": "sample.redacted.xlsx",
+      "path": "docs/audits/sensitive-redactors-phase3-2026-10-31/downloads/xlsx-sample.redacted.xlsx",
+      "bytes": 17063
+    },
+    {
+      "name": "sample.redacted.xls",
+      "path": "docs/audits/sensitive-redactors-phase3-2026-10-31/downloads/xls-sample.redacted.xls",
+      "bytes": 4096
+    },
+    {
+      "name": "sample.redacted.docx",
+      "path": "docs/audits/sensitive-redactors-phase3-2026-10-31/downloads/doc-sample.redacted.docx",
+      "bytes": 1719
+    },
+    {
+      "name": "redactor-private-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-.redacted.txt",
+      "path": "docs/audits/sensitive-redactors-phase3-2026-10-31/downloads/mobile-en-redactor-private-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-.redacted.txt",
+      "bytes": 31
+    },
+    {
+      "name": "redactor-private-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-.redacted.txt",
+      "path": "docs/audits/sensitive-redactors-phase3-2026-10-31/downloads/mobile-zh-cn-redactor-private-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-.redacted.txt",
+      "bytes": 31
+    },
+    {
+      "name": "redactor-private-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-.redacted.txt",
+      "path": "docs/audits/sensitive-redactors-phase3-2026-10-31/downloads/mobile-zh-tw-redactor-private-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-.redacted.txt",
+      "bytes": 31
+    },
+    {
+      "name": "redactor-private-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-.redacted.txt",
+      "path": "docs/audits/sensitive-redactors-phase3-2026-10-31/downloads/mobile-ja-redactor-private-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-.redacted.txt",
+      "bytes": 31
+    },
+    {
+      "name": "redactor-private-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-.redacted.txt",
+      "path": "docs/audits/sensitive-redactors-phase3-2026-10-31/downloads/mobile-es-redactor-private-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-very-long-name-.redacted.txt",
+      "bytes": 31
+    }
+  ],
+  "responsive": [
+    {
+      "code": "en",
+      "kind": "text",
+      "width": 1440,
+      "height": 1000,
+      "state": "initial",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 439,
+          "top": 378.828125
+        },
+        {
+          "width": 470,
+          "height": 439,
+          "top": 378.828125
+        }
+      ]
+    },
+    {
+      "code": "en",
+      "kind": "text",
+      "width": 1440,
+      "height": 1000,
+      "state": "success",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 439,
+          "top": -200.171875
+        },
+        {
+          "width": 470,
+          "height": 439,
+          "top": -200.171875
+        }
+      ]
+    },
+    {
+      "code": "en",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "initial",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "picker": {
+        "width": 960,
+        "left": 240,
+        "right": 1200
+      },
+      "panels": []
+    },
+    {
+      "code": "en",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "success",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "en",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "error",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "en",
+      "kind": "text",
+      "width": 1366,
+      "height": 768,
+      "state": "initial",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": 378.828125
+        },
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": 378.828125
+        }
+      ]
+    },
+    {
+      "code": "en",
+      "kind": "text",
+      "width": 1366,
+      "height": 768,
+      "state": "success",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": -237.171875
+        },
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": -237.171875
+        }
+      ]
+    },
+    {
+      "code": "en",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "initial",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "picker": {
+        "width": 960,
+        "left": 203,
+        "right": 1163
+      },
+      "panels": []
+    },
+    {
+      "code": "en",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "success",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "en",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "error",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "en",
+      "kind": "text",
+      "width": 768,
+      "height": 1024,
+      "state": "initial",
+      "scrollWidth": 768,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 350,
+          "height": 439,
+          "top": 399.625
+        },
+        {
+          "width": 350,
+          "height": 439,
+          "top": 399.625
+        }
+      ]
+    },
+    {
+      "code": "en",
+      "kind": "text",
+      "width": 768,
+      "height": 1024,
+      "state": "success",
+      "scrollWidth": 768,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 350,
+          "height": 439,
+          "top": -232.375
+        },
+        {
+          "width": 350,
+          "height": 439,
+          "top": -232.375
+        }
+      ]
+    },
+    {
+      "code": "en",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "initial",
+      "scrollWidth": 768,
+      "overflow": [],
+      "picker": {
+        "width": 720,
+        "left": 24,
+        "right": 744
+      },
+      "panels": []
+    },
+    {
+      "code": "en",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "success",
+      "scrollWidth": 768,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "en",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "error",
+      "scrollWidth": 768,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "en",
+      "kind": "text",
+      "width": 390,
+      "height": 844,
+      "state": "initial",
+      "scrollWidth": 390,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 342,
+          "height": 339,
+          "top": 468.75
+        },
+        {
+          "width": 342,
+          "height": 339,
+          "top": 823.75
+        }
+      ]
+    },
+    {
+      "code": "en",
+      "kind": "text",
+      "width": 390,
+      "height": 844,
+      "state": "success",
+      "scrollWidth": 390,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 342,
+          "height": 339,
+          "top": -659.25
+        },
+        {
+          "width": 342,
+          "height": 339,
+          "top": -304.25
+        }
+      ]
+    },
+    {
+      "code": "en",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "initial",
+      "scrollWidth": 390,
+      "overflow": [],
+      "picker": {
+        "width": 342,
+        "left": 24,
+        "right": 366
+      },
+      "panels": []
+    },
+    {
+      "code": "en",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "success",
+      "scrollWidth": 390,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "en",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "error",
+      "scrollWidth": 390,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "en",
+      "kind": "text",
+      "width": 320,
+      "height": 740,
+      "state": "initial",
+      "scrollWidth": 320,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 272,
+          "height": 339,
+          "top": 511.9375
+        },
+        {
+          "width": 272,
+          "height": 339,
+          "top": 866.9375
+        }
+      ]
+    },
+    {
+      "code": "en",
+      "kind": "text",
+      "width": 320,
+      "height": 740,
+      "state": "success",
+      "scrollWidth": 320,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 272,
+          "height": 339,
+          "top": -843.0625
+        },
+        {
+          "width": 272,
+          "height": 339,
+          "top": -488.0625
+        }
+      ]
+    },
+    {
+      "code": "en",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "initial",
+      "scrollWidth": 320,
+      "overflow": [],
+      "picker": {
+        "width": 272,
+        "left": 24,
+        "right": 296
+      },
+      "panels": []
+    },
+    {
+      "code": "en",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "success",
+      "scrollWidth": 320,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "en",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "error",
+      "scrollWidth": 320,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-cn",
+      "kind": "text",
+      "width": 1440,
+      "height": 1000,
+      "state": "initial",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 439,
+          "top": 354.828125
+        },
+        {
+          "width": 470,
+          "height": 439,
+          "top": 354.828125
+        }
+      ]
+    },
+    {
+      "code": "zh-cn",
+      "kind": "text",
+      "width": 1440,
+      "height": 1000,
+      "state": "success",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 439,
+          "top": -200.171875
+        },
+        {
+          "width": 470,
+          "height": 439,
+          "top": -200.171875
+        }
+      ]
+    },
+    {
+      "code": "zh-cn",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "initial",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "picker": {
+        "width": 960,
+        "left": 240,
+        "right": 1200
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-cn",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "success",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-cn",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "error",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-cn",
+      "kind": "text",
+      "width": 1366,
+      "height": 768,
+      "state": "initial",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": 354.828125
+        },
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": 354.828125
+        }
+      ]
+    },
+    {
+      "code": "zh-cn",
+      "kind": "text",
+      "width": 1366,
+      "height": 768,
+      "state": "success",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": -237.171875
+        },
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": -237.171875
+        }
+      ]
+    },
+    {
+      "code": "zh-cn",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "initial",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "picker": {
+        "width": 960,
+        "left": 203,
+        "right": 1163
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-cn",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "success",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-cn",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "error",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-cn",
+      "kind": "text",
+      "width": 768,
+      "height": 1024,
+      "state": "initial",
+      "scrollWidth": 768,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 350,
+          "height": 439,
+          "top": 354.828125
+        },
+        {
+          "width": 350,
+          "height": 439,
+          "top": 354.828125
+        }
+      ]
+    },
+    {
+      "code": "zh-cn",
+      "kind": "text",
+      "width": 768,
+      "height": 1024,
+      "state": "success",
+      "scrollWidth": 768,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 350,
+          "height": 439,
+          "top": -188.171875
+        },
+        {
+          "width": 350,
+          "height": 439,
+          "top": -188.171875
+        }
+      ]
+    },
+    {
+      "code": "zh-cn",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "initial",
+      "scrollWidth": 768,
+      "overflow": [],
+      "picker": {
+        "width": 720,
+        "left": 24,
+        "right": 744
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-cn",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "success",
+      "scrollWidth": 768,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-cn",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "error",
+      "scrollWidth": 768,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-cn",
+      "kind": "text",
+      "width": 390,
+      "height": 844,
+      "state": "initial",
+      "scrollWidth": 390,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 342,
+          "height": 339,
+          "top": 386.46875
+        },
+        {
+          "width": 342,
+          "height": 339,
+          "top": 741.46875
+        }
+      ]
+    },
+    {
+      "code": "zh-cn",
+      "kind": "text",
+      "width": 390,
+      "height": 844,
+      "state": "success",
+      "scrollWidth": 390,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 342,
+          "height": 339,
+          "top": -614.53125
+        },
+        {
+          "width": 342,
+          "height": 339,
+          "top": -259.53125
+        }
+      ]
+    },
+    {
+      "code": "zh-cn",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "initial",
+      "scrollWidth": 390,
+      "overflow": [],
+      "picker": {
+        "width": 342,
+        "left": 24,
+        "right": 366
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-cn",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "success",
+      "scrollWidth": 390,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-cn",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "error",
+      "scrollWidth": 390,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-cn",
+      "kind": "text",
+      "width": 320,
+      "height": 740,
+      "state": "initial",
+      "scrollWidth": 320,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 272,
+          "height": 339,
+          "top": 408.859375
+        },
+        {
+          "width": 272,
+          "height": 339,
+          "top": 763.859375
+        }
+      ]
+    },
+    {
+      "code": "zh-cn",
+      "kind": "text",
+      "width": 320,
+      "height": 740,
+      "state": "success",
+      "scrollWidth": 320,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 272,
+          "height": 339,
+          "top": -711.140625
+        },
+        {
+          "width": 272,
+          "height": 339,
+          "top": -356.140625
+        }
+      ]
+    },
+    {
+      "code": "zh-cn",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "initial",
+      "scrollWidth": 320,
+      "overflow": [],
+      "picker": {
+        "width": 272,
+        "left": 24,
+        "right": 296
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-cn",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "success",
+      "scrollWidth": 320,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-cn",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "error",
+      "scrollWidth": 320,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-tw",
+      "kind": "text",
+      "width": 1440,
+      "height": 1000,
+      "state": "initial",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 439,
+          "top": 354.828125
+        },
+        {
+          "width": 470,
+          "height": 439,
+          "top": 354.828125
+        }
+      ]
+    },
+    {
+      "code": "zh-tw",
+      "kind": "text",
+      "width": 1440,
+      "height": 1000,
+      "state": "success",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 439,
+          "top": -200.171875
+        },
+        {
+          "width": 470,
+          "height": 439,
+          "top": -200.171875
+        }
+      ]
+    },
+    {
+      "code": "zh-tw",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "initial",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "picker": {
+        "width": 960,
+        "left": 240,
+        "right": 1200
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-tw",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "success",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-tw",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "error",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-tw",
+      "kind": "text",
+      "width": 1366,
+      "height": 768,
+      "state": "initial",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": 354.828125
+        },
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": 354.828125
+        }
+      ]
+    },
+    {
+      "code": "zh-tw",
+      "kind": "text",
+      "width": 1366,
+      "height": 768,
+      "state": "success",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": -237.171875
+        },
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": -237.171875
+        }
+      ]
+    },
+    {
+      "code": "zh-tw",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "initial",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "picker": {
+        "width": 960,
+        "left": 203,
+        "right": 1163
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-tw",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "success",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-tw",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "error",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-tw",
+      "kind": "text",
+      "width": 768,
+      "height": 1024,
+      "state": "initial",
+      "scrollWidth": 768,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 350,
+          "height": 439,
+          "top": 354.828125
+        },
+        {
+          "width": 350,
+          "height": 439,
+          "top": 354.828125
+        }
+      ]
+    },
+    {
+      "code": "zh-tw",
+      "kind": "text",
+      "width": 768,
+      "height": 1024,
+      "state": "success",
+      "scrollWidth": 768,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 350,
+          "height": 439,
+          "top": -188.171875
+        },
+        {
+          "width": 350,
+          "height": 439,
+          "top": -188.171875
+        }
+      ]
+    },
+    {
+      "code": "zh-tw",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "initial",
+      "scrollWidth": 768,
+      "overflow": [],
+      "picker": {
+        "width": 720,
+        "left": 24,
+        "right": 744
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-tw",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "success",
+      "scrollWidth": 768,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-tw",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "error",
+      "scrollWidth": 768,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-tw",
+      "kind": "text",
+      "width": 390,
+      "height": 844,
+      "state": "initial",
+      "scrollWidth": 390,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 342,
+          "height": 339,
+          "top": 386.46875
+        },
+        {
+          "width": 342,
+          "height": 339,
+          "top": 741.46875
+        }
+      ]
+    },
+    {
+      "code": "zh-tw",
+      "kind": "text",
+      "width": 390,
+      "height": 844,
+      "state": "success",
+      "scrollWidth": 390,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 342,
+          "height": 339,
+          "top": -614.53125
+        },
+        {
+          "width": 342,
+          "height": 339,
+          "top": -259.53125
+        }
+      ]
+    },
+    {
+      "code": "zh-tw",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "initial",
+      "scrollWidth": 390,
+      "overflow": [],
+      "picker": {
+        "width": 342,
+        "left": 24,
+        "right": 366
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-tw",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "success",
+      "scrollWidth": 390,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-tw",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "error",
+      "scrollWidth": 390,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-tw",
+      "kind": "text",
+      "width": 320,
+      "height": 740,
+      "state": "initial",
+      "scrollWidth": 320,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 272,
+          "height": 339,
+          "top": 408.859375
+        },
+        {
+          "width": 272,
+          "height": 339,
+          "top": 763.859375
+        }
+      ]
+    },
+    {
+      "code": "zh-tw",
+      "kind": "text",
+      "width": 320,
+      "height": 740,
+      "state": "success",
+      "scrollWidth": 320,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 272,
+          "height": 339,
+          "top": -711.140625
+        },
+        {
+          "width": 272,
+          "height": 339,
+          "top": -356.140625
+        }
+      ]
+    },
+    {
+      "code": "zh-tw",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "initial",
+      "scrollWidth": 320,
+      "overflow": [],
+      "picker": {
+        "width": 272,
+        "left": 24,
+        "right": 296
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-tw",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "success",
+      "scrollWidth": 320,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "zh-tw",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "error",
+      "scrollWidth": 320,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "ja",
+      "kind": "text",
+      "width": 1440,
+      "height": 1000,
+      "state": "initial",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 439,
+          "top": 378.828125
+        },
+        {
+          "width": 470,
+          "height": 439,
+          "top": 378.828125
+        }
+      ]
+    },
+    {
+      "code": "ja",
+      "kind": "text",
+      "width": 1440,
+      "height": 1000,
+      "state": "success",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 439,
+          "top": -200.171875
+        },
+        {
+          "width": 470,
+          "height": 439,
+          "top": -200.171875
+        }
+      ]
+    },
+    {
+      "code": "ja",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "initial",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "picker": {
+        "width": 960,
+        "left": 240,
+        "right": 1200
+      },
+      "panels": []
+    },
+    {
+      "code": "ja",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "success",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "ja",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "error",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "ja",
+      "kind": "text",
+      "width": 1366,
+      "height": 768,
+      "state": "initial",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": 378.828125
+        },
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": 378.828125
+        }
+      ]
+    },
+    {
+      "code": "ja",
+      "kind": "text",
+      "width": 1366,
+      "height": 768,
+      "state": "success",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": -237.171875
+        },
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": -237.171875
+        }
+      ]
+    },
+    {
+      "code": "ja",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "initial",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "picker": {
+        "width": 960,
+        "left": 203,
+        "right": 1163
+      },
+      "panels": []
+    },
+    {
+      "code": "ja",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "success",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "ja",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "error",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "ja",
+      "kind": "text",
+      "width": 768,
+      "height": 1024,
+      "state": "initial",
+      "scrollWidth": 768,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 350,
+          "height": 439,
+          "top": 378.828125
+        },
+        {
+          "width": 350,
+          "height": 439,
+          "top": 378.828125
+        }
+      ]
+    },
+    {
+      "code": "ja",
+      "kind": "text",
+      "width": 768,
+      "height": 1024,
+      "state": "success",
+      "scrollWidth": 768,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 350,
+          "height": 439,
+          "top": -232.171875
+        },
+        {
+          "width": 350,
+          "height": 439,
+          "top": -232.171875
+        }
+      ]
+    },
+    {
+      "code": "ja",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "initial",
+      "scrollWidth": 768,
+      "overflow": [],
+      "picker": {
+        "width": 720,
+        "left": 24,
+        "right": 744
+      },
+      "panels": []
+    },
+    {
+      "code": "ja",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "success",
+      "scrollWidth": 768,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "ja",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "error",
+      "scrollWidth": 768,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "ja",
+      "kind": "text",
+      "width": 390,
+      "height": 844,
+      "state": "initial",
+      "scrollWidth": 390,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 342,
+          "height": 339,
+          "top": 447.953125
+        },
+        {
+          "width": 342,
+          "height": 339,
+          "top": 802.953125
+        }
+      ]
+    },
+    {
+      "code": "ja",
+      "kind": "text",
+      "width": 390,
+      "height": 844,
+      "state": "success",
+      "scrollWidth": 390,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 342,
+          "height": 339,
+          "top": -659.046875
+        },
+        {
+          "width": 342,
+          "height": 339,
+          "top": -304.046875
+        }
+      ]
+    },
+    {
+      "code": "ja",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "initial",
+      "scrollWidth": 390,
+      "overflow": [],
+      "picker": {
+        "width": 342,
+        "left": 24,
+        "right": 366
+      },
+      "panels": []
+    },
+    {
+      "code": "ja",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "success",
+      "scrollWidth": 390,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "ja",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "error",
+      "scrollWidth": 390,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "ja",
+      "kind": "text",
+      "width": 320,
+      "height": 740,
+      "state": "initial",
+      "scrollWidth": 320,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 272,
+          "height": 339,
+          "top": 491.140625
+        },
+        {
+          "width": 272,
+          "height": 339,
+          "top": 846.140625
+        }
+      ]
+    },
+    {
+      "code": "ja",
+      "kind": "text",
+      "width": 320,
+      "height": 740,
+      "state": "success",
+      "scrollWidth": 320,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 272,
+          "height": 339,
+          "top": -798.859375
+        },
+        {
+          "width": 272,
+          "height": 339,
+          "top": -443.859375
+        }
+      ]
+    },
+    {
+      "code": "ja",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "initial",
+      "scrollWidth": 320,
+      "overflow": [],
+      "picker": {
+        "width": 272,
+        "left": 24,
+        "right": 296
+      },
+      "panels": []
+    },
+    {
+      "code": "ja",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "success",
+      "scrollWidth": 320,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "ja",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "error",
+      "scrollWidth": 320,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "es",
+      "kind": "text",
+      "width": 1440,
+      "height": 1000,
+      "state": "initial",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 439,
+          "top": 378.828125
+        },
+        {
+          "width": 470,
+          "height": 439,
+          "top": 378.828125
+        }
+      ]
+    },
+    {
+      "code": "es",
+      "kind": "text",
+      "width": 1440,
+      "height": 1000,
+      "state": "success",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 439,
+          "top": -200.171875
+        },
+        {
+          "width": 470,
+          "height": 439,
+          "top": -200.171875
+        }
+      ]
+    },
+    {
+      "code": "es",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "initial",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "picker": {
+        "width": 960,
+        "left": 240,
+        "right": 1200
+      },
+      "panels": []
+    },
+    {
+      "code": "es",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "success",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "es",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "error",
+      "scrollWidth": 1440,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "es",
+      "kind": "text",
+      "width": 1366,
+      "height": 768,
+      "state": "initial",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": 378.828125
+        },
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": 378.828125
+        }
+      ]
+    },
+    {
+      "code": "es",
+      "kind": "text",
+      "width": 1366,
+      "height": 768,
+      "state": "success",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": -237.171875
+        },
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": -237.171875
+        }
+      ]
+    },
+    {
+      "code": "es",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "initial",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "picker": {
+        "width": 960,
+        "left": 203,
+        "right": 1163
+      },
+      "panels": []
+    },
+    {
+      "code": "es",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "success",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "es",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "error",
+      "scrollWidth": 1366,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "es",
+      "kind": "text",
+      "width": 768,
+      "height": 1024,
+      "state": "initial",
+      "scrollWidth": 768,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 350,
+          "height": 439,
+          "top": 399.625
+        },
+        {
+          "width": 350,
+          "height": 439,
+          "top": 399.625
+        }
+      ]
+    },
+    {
+      "code": "es",
+      "kind": "text",
+      "width": 768,
+      "height": 1024,
+      "state": "success",
+      "scrollWidth": 768,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 350,
+          "height": 439,
+          "top": -232.375
+        },
+        {
+          "width": 350,
+          "height": 439,
+          "top": -232.375
+        }
+      ]
+    },
+    {
+      "code": "es",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "initial",
+      "scrollWidth": 768,
+      "overflow": [],
+      "picker": {
+        "width": 720,
+        "left": 24,
+        "right": 744
+      },
+      "panels": []
+    },
+    {
+      "code": "es",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "success",
+      "scrollWidth": 768,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "es",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "error",
+      "scrollWidth": 768,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "es",
+      "kind": "text",
+      "width": 390,
+      "height": 844,
+      "state": "initial",
+      "scrollWidth": 390,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 342,
+          "height": 339,
+          "top": 511.9375
+        },
+        {
+          "width": 342,
+          "height": 339,
+          "top": 866.9375
+        }
+      ]
+    },
+    {
+      "code": "es",
+      "kind": "text",
+      "width": 390,
+      "height": 844,
+      "state": "success",
+      "scrollWidth": 390,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 342,
+          "height": 339,
+          "top": -747.0625
+        },
+        {
+          "width": 342,
+          "height": 339,
+          "top": -392.0625
+        }
+      ]
+    },
+    {
+      "code": "es",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "initial",
+      "scrollWidth": 390,
+      "overflow": [],
+      "picker": {
+        "width": 342,
+        "left": 24,
+        "right": 366
+      },
+      "panels": []
+    },
+    {
+      "code": "es",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "success",
+      "scrollWidth": 390,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "es",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "error",
+      "scrollWidth": 390,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "es",
+      "kind": "text",
+      "width": 320,
+      "height": 740,
+      "state": "initial",
+      "scrollWidth": 320,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 272,
+          "height": 339,
+          "top": 556.734375
+        },
+        {
+          "width": 272,
+          "height": 339,
+          "top": 911.734375
+        }
+      ]
+    },
+    {
+      "code": "es",
+      "kind": "text",
+      "width": 320,
+      "height": 740,
+      "state": "success",
+      "scrollWidth": 320,
+      "overflow": [],
+      "panels": [
+        {
+          "width": 272,
+          "height": 339,
+          "top": -843.265625
+        },
+        {
+          "width": 272,
+          "height": 339,
+          "top": -488.265625
+        }
+      ]
+    },
+    {
+      "code": "es",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "initial",
+      "scrollWidth": 320,
+      "overflow": [],
+      "picker": {
+        "width": 272,
+        "left": 24,
+        "right": 296
+      },
+      "panels": []
+    },
+    {
+      "code": "es",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "success",
+      "scrollWidth": 320,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "code": "es",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "error",
+      "scrollWidth": 320,
+      "overflow": [],
+      "picker": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    }
+  ],
+  "screenshots": [
+    "docs/audits/sensitive-redactors-phase3-2026-10-31/en-text-1440.png",
+    "docs/audits/sensitive-redactors-phase3-2026-10-31/en-file-1440.png",
+    "docs/audits/sensitive-redactors-phase3-2026-10-31/en-text-1366.png",
+    "docs/audits/sensitive-redactors-phase3-2026-10-31/en-file-1366.png",
+    "docs/audits/sensitive-redactors-phase3-2026-10-31/en-text-768.png",
+    "docs/audits/sensitive-redactors-phase3-2026-10-31/en-file-768.png",
+    "docs/audits/sensitive-redactors-phase3-2026-10-31/en-text-390.png",
+    "docs/audits/sensitive-redactors-phase3-2026-10-31/en-file-390.png",
+    "docs/audits/sensitive-redactors-phase3-2026-10-31/en-text-320.png",
+    "docs/audits/sensitive-redactors-phase3-2026-10-31/en-file-320.png",
+    "docs/audits/sensitive-redactors-phase3-2026-10-31/zh-cn-text-320.png",
+    "docs/audits/sensitive-redactors-phase3-2026-10-31/zh-cn-file-320.png",
+    "docs/audits/sensitive-redactors-phase3-2026-10-31/zh-tw-text-320.png",
+    "docs/audits/sensitive-redactors-phase3-2026-10-31/zh-tw-file-320.png",
+    "docs/audits/sensitive-redactors-phase3-2026-10-31/ja-text-320.png",
+    "docs/audits/sensitive-redactors-phase3-2026-10-31/ja-file-320.png",
+    "docs/audits/sensitive-redactors-phase3-2026-10-31/es-text-320.png",
+    "docs/audits/sensitive-redactors-phase3-2026-10-31/es-file-320.png"
+  ],
+  "requests": [
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    }
+  ],
+  "privateRequests": [],
+  "externalRequests": [],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "httpErrors": [],
+  "browserVersion": "156.0.8078.74"
+}

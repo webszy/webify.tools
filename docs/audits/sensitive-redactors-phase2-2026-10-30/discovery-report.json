@@ -1,0 +1,28 @@
+{
+  "sitemap": {
+    "status": 200,
+    "validXml": true,
+    "count": 185,
+    "unique": true,
+    "registryAndLlmsMatch": true,
+    "newToolLocalesIncluded": 10
+  },
+  "robots": {
+    "status": 200,
+    "sitemapCorrect": true
+  },
+  "resources": [
+    {
+      "path": "/llms.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "matchesSource": true
+    },
+    {
+      "path": "/llms-full.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "matchesSource": true
+    }
+  ]
+}

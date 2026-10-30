@@ -75,7 +75,12 @@ async function check(locale, path) {
   }
   if (tool?.status === 'coming') {
     assert.match(html, /<meta[^>]*name="robots"[^>]*content="noindex"/, 'Placeholders stay noindex')
-    assert.doesNotMatch(html, /<input[^>]*type="file"/, 'Placeholders cannot accept files')
+    if (tool.uiPreview) {
+      assert.equal(tool.indexable, false, 'UI previews stay outside the index')
+      assert.ok(textContent(html).includes(messages.tools[tool.id].badge), 'UI preview is explicitly labeled')
+      assert.ok(textContent(html).includes(messages.tools[tool.id].description), 'Actual preview capabilities are visible')
+    }
+    else assert.doesNotMatch(html, /<input[^>]*type="file"/, 'Placeholders cannot accept files')
     assert.doesNotMatch(html, /class="tool-facts"/, 'Placeholders have no active tool facts')
   }
   const webpage = nodes.filter(node => node['@type'] === 'WebPage')

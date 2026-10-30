@@ -1,0 +1,44 @@
+{
+  "changedFromPhase2": [
+    "app/components/privacy/RedactionOffline.vue",
+    "app/composables/useFileRedaction.ts",
+    "app/composables/useTextRedaction.ts",
+    "app/i18n/redaction-runtime.ts",
+    "app/i18n/sensitive-redactor.ts",
+    "app/pages/privacy-tools/sensitive-file-redactor.vue",
+    "app/pages/privacy-tools/sensitive-text-redactor.vue",
+    "app/plugins/analytics.client.ts",
+    "app/processing/redaction/detectors/api-key.ts",
+    "app/processing/redaction/detectors/email.ts",
+    "app/processing/redaction/file-adapters/doc.ts",
+    "app/processing/redaction/file-adapters/docx.ts",
+    "app/processing/redaction/file-adapters/index.ts",
+    "app/processing/redaction/file-adapters/json.ts",
+    "app/processing/redaction/file-adapters/spreadsheet.ts",
+    "app/processing/redaction/file-adapters/types.ts",
+    "app/processing/redaction/file-adapters/xml.ts",
+    "app/processing/redaction/file-task.ts",
+    "app/processing/redaction/offline.ts",
+    "app/processing/redaction/validation.ts",
+    "package.json",
+    "public/sensitive-redactor-sw.js",
+    "scripts/sensitive-redactor-offline.e2e.mjs"
+  ],
+  "addedInPhase3": [
+    "app/components/privacy/RedactionLimits.vue",
+    "app/middleware/sensitive-redactor.global.ts",
+    "app/processing/redaction/file-adapters/compound.ts",
+    "app/processing/redaction/hardening.test.ts",
+    "app/processing/redaction/lifecycle.test.ts",
+    "scripts/sensitive-redactor-format-audit.mjs",
+    "scripts/sensitive-redactor-privacy.test.mjs",
+    "scripts/sensitive-redactor-release.e2e.mjs",
+    "server/middleware/sensitive-redactor-privacy.ts"
+  ],
+  "generatedDiscoveryFiles": [
+    "public/llms.txt",
+    "public/llms-full.txt"
+  ],
+  "report": "SENSITIVE_REDACTOR_RELEASE_REVIEW.md",
+  "inheritedWorktreeChanges": "Preserved; see initial-file-manifest.json. No Phase 3 Dock/global theme edits."
+}

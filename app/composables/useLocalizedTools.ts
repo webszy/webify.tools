@@ -24,7 +24,7 @@ export function useLocalizedTools() {
       description: copy.description,
       keywords: copy.keywords,
       detail: copy.detail,
-      badge: tool.status === 'coming' ? t('common.soon') : copy.badge,
+      badge: tool.status === 'coming' && !tool.uiPreview ? t('common.soon') : copy.badge,
       searchText: [copy.name, copy.description, copy.keywords, copy.detail, english.keywords, tool.category].join(' ').toLowerCase(),
     }
   }))

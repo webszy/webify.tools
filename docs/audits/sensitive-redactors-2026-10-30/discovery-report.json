@@ -1,0 +1,31 @@
+{
+  "assets": [
+    {
+      "path": "/llms.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "matchesGeneratedSource": true
+    },
+    {
+      "path": "/llms-full.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "matchesGeneratedSource": true
+    }
+  ],
+  "sitemap": {
+    "status": 200,
+    "count": 175,
+    "validXml": true,
+    "unique": true,
+    "pathsMatchRegistry": true,
+    "previewToolsExcluded": true,
+    "llmsInventoryPathsMatch": true,
+    "canonicalOrigin": "http://localhost:3000",
+    "llmsOrigin": "https://webify.tools"
+  },
+  "robots": {
+    "status": 200,
+    "sitemapCorrect": true
+  }
+}

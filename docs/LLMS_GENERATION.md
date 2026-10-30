@@ -39,6 +39,7 @@ use `pnpm check:geo` for the combined workflow.
 | Change homepage utility ideas, display order or badges | `app/data/home-upcoming.js`; localized names in `app/i18n/*.ts`: `home.upcoming` |
 | Change a tool's name, purpose, SEO, accepted/output formats, instructions or limitations | `app/i18n/*.ts`: `tools[id]`, including `facts.input`, `facts.output`, `facts.how`, `facts.limitations` |
 | Change general page titles/descriptions or FAQ | `app/i18n/*.ts`: `home`, `about`, `faq`, `legal`, `categories` |
+| Change sensitive redactor rules, formats, export policy or limits | `app/i18n/sensitive-redactor.ts`, `app/i18n/redaction-runtime.ts`; verify against `app/processing/redaction/` |
 | Change detailed word-counter/file-counter instructions or FAQ | `app/data/word-counter-content.ts`, `app/data/file-text-count-content.ts` |
 | Change Document Viewer instructions or security measures | `app/data/document-viewer-content.ts`; verify against `app/processing/document-viewer/` |
 | Change policy wording/date | `app/i18n/*.ts` and `app/config/legal.ts` |
@@ -52,7 +53,11 @@ fails generation. New ready/indexable tool URLs and locale coverage are derived
 automatically; there is no fixed sitemap count. Coming Soon entries use registry
 status and publish no working links. Homepage ideas and their display order come
 from `app/data/home-upcoming.js`, with names from `home.upcoming` in the catalogs.
-They are listed separately and are not classified as operational or experimental.
+Coming tools may set `uiPreview: true` to expose a labeled, non-indexable interface
+through site navigation. They remain Coming Soon in these documents, outside the
+canonical inventory, and publish no operational links until processing is ready.
+Other homepage ideas are listed separately and are not classified as operational
+or experimental.
 The registry currently defines no experimental status; an unknown status fails.
 
 ## Audit and delivery

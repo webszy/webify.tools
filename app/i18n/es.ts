@@ -1,3 +1,4 @@
+import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
 import { videoLoudnessCopy } from './video-loudness'
 import type { Messages } from './en'
@@ -323,6 +324,8 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     localProcessing: 'Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.',
   },
   tools: {
+    'sensitive-text-redactor': sensitiveRedactorCopy['es'].text,
+    'sensitive-file-redactor': sensitiveRedactorCopy['es'].file,
     'increase-video-volume': videoLoudnessCopy['es'].increase,
     'decrease-video-volume': videoLoudnessCopy['es'].decrease,
     'exif-viewer': {
@@ -848,6 +851,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     drop: 'Suelta tu imagen aquí',
   },
   pages: {
+    redaction: sensitiveRedactorCopy['es'].ui,
     pngdeer: pngdeerCopy['es'].ui,
     loudness: videoLoudnessCopy['es'].ui,
     compress: {

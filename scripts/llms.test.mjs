@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import MarkdownIt from 'markdown-it'
+import { JSDOM } from 'jsdom'
 import test from 'node:test'
 import { buildLocalePath } from '../app/utils/locale.ts'
 import { pageCanonicalUrl } from '../app/utils/locale-seo.ts'
@@ -12,6 +14,8 @@ import { createInventory, loadSources, renderDocuments, siteOrigin, validateDocu
 const sources = await loadSources()
 const inventory = createInventory(sources)
 const documents = renderDocuments(sources, inventory)
+// Compare semantic text: authored labels such as [REDACTED] are escaped in Markdown.
+const fullText = new JSDOM(new MarkdownIt({ html: false }).render(documents['llms-full.txt'])).window.document.body.textContent.replace(/\s+/g, ' ')
 
 test('all sitemap pages exist and each locale uses its authored SEO and tool facts', async () => {
   await validateInventory(inventory, sources)
@@ -26,7 +30,7 @@ test('all sitemap pages exist and each locale uses its authored SEO and tool fac
         const copy = sources.catalogs[locale.code].tools[page.tool.id]
         assert.equal(page.title, copy.seoTitle)
         assert.equal(page.description, copy.seoDescription)
-        for (const fact of Object.values(copy.facts)) assert.ok(documents['llms-full.txt'].includes(fact), `${locale.code}/${page.tool.id}: missing authored fact`)
+        for (const fact of Object.values(copy.facts)) assert.ok(fullText.includes(fact.replace(/\s+/g, ' ')), `${locale.code}/${page.tool.id}: missing authored fact`)
       }
     }
   }

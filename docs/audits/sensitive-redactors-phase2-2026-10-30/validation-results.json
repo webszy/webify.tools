@@ -1,0 +1,143 @@
+{
+  "verifiedAt": "2026-10-30T16:13:47.988829+00:00",
+  "phase": "MVP v0.1 / real local processing",
+  "lint": {
+    "status": "passed",
+    "log": "lint.log"
+  },
+  "typecheck": {
+    "status": "passed",
+    "log": "typecheck.log"
+  },
+  "productionBuild": {
+    "status": "passed",
+    "log": "build.log",
+    "warnings": "Toolchain plugin timing warnings only"
+  },
+  "unitTests": {
+    "redaction": {
+      "commandLog": "unit.log",
+      "tests": 29,
+      "passed": 29,
+      "failed": 0
+    },
+    "catalogAndProjectUnit": {
+      "commandLog": "catalog-unit.log",
+      "tests": 207,
+      "passed": 207,
+      "failed": 0
+    },
+    "fileTextRegression": {
+      "commandLog": "file-text.log",
+      "tests": 75,
+      "passed": 75,
+      "failed": 0
+    },
+    "documentSecurityRegression": {
+      "commandLog": "document-security.log",
+      "tests": 100,
+      "passed": 100,
+      "failed": 0
+    },
+    "components": {
+      "commandLog": "components.log",
+      "tests": 22,
+      "passed": 22,
+      "failed": 0
+    },
+    "analytics": {
+      "commandLog": "analytics.log",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "structuredData": {
+      "commandLog": "structured.log",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "toolStats": {
+      "commandLog": "tool-stats.log",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    "llms": {
+      "commandLog": "llms-tests.log",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0
+    }
+  },
+  "chrome": {
+    "status": "passed",
+    "browser": "156.0.8078.74",
+    "cases": 45,
+    "responsiveStateChecks": 125,
+    "downloads": 14,
+    "locales": [
+      "en",
+      "zh-cn",
+      "zh-tw",
+      "ja",
+      "es"
+    ],
+    "widths": [
+      1440,
+      1366,
+      768,
+      390,
+      320
+    ],
+    "failures": 0,
+    "report": "chrome-report.json"
+  },
+  "offline": {
+    "status": "passed",
+    "checks": 3,
+    "cachedLocalResources": 154,
+    "downloads": 9,
+    "failedRequests": 0,
+    "report": "offline-report.json"
+  },
+  "seo": {
+    "status": "passed",
+    "pages": 190,
+    "redirects": 337,
+    "invalidRoutes": 14,
+    "sitemapUrls": 185,
+    "report": "seo-report.json"
+  },
+  "geo": {
+    "status": "passed",
+    "renderedPages": 185,
+    "readyFactBlocks": 125,
+    "report": "geo-report.json"
+  },
+  "llmsGeneratedSourceAndProductionCopy": "byte-identical",
+  "fixtureManifest": {
+    "status": "passed",
+    "entries": 14
+  },
+  "dependencyAudit": {
+    "status": "failed-existing-advisories",
+    "total": 61,
+    "critical": 3,
+    "high": 28,
+    "moderate": 23,
+    "low": 7,
+    "newProcessingDependencyAdvisories": 0,
+    "report": "dependency-audit.json"
+  },
+  "capabilityLimits": [
+    "IPv4 only",
+    "DOC body extraction converts to new DOCX after confirmation",
+    "DOCX safe rebuild with basic text and tables; unsupported objects removed",
+    "XLS/XLSX scalar-data rebuild after confirmation",
+    "Automatic detection can miss private information",
+    "Real mobile hardware and non-Chrome browsers not certified"
+  ],
+  "deployment": "not performed",
+  "userDevelopmentServer": "preserved"
+}

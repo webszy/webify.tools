@@ -1,0 +1,22 @@
+{
+  "command": "pnpm audit --prod",
+  "status": "failed-existing-advisories",
+  "vulnerabilities": {
+    "info": 0,
+    "low": 7,
+    "moderate": 23,
+    "high": 28,
+    "critical": 3
+  },
+  "findingVersionsCheckedAgainstBaselineLock": 61,
+  "versionsAbsentFromBaselineLock": [],
+  "newProcessingDependencyAdvisories": [],
+  "addedProcessingDependencies": [
+    "fflate@0.8.3",
+    "@xmldom/xmldom@0.9.12",
+    "jsonc-parser@3.3.1",
+    "papaparse@5.7.0",
+    "xlsx@0.20.3"
+  ],
+  "existingReusedDependency": "cfb@1.2.2"
+}

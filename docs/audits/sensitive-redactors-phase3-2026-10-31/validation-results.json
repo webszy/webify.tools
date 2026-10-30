@@ -1,0 +1,150 @@
+{
+  "verifiedAt": "2026-10-30T17:23:54.189883+00:00",
+  "lint": "passed",
+  "typecheck": "passed",
+  "productionBuild": "passed",
+  "unitSuites": {
+    "pnpm test:sensitive-redaction": {
+      "tests": 44,
+      "passed": 44,
+      "failed": 0,
+      "log": "unit.log"
+    },
+    "pnpm test:unit": {
+      "tests": 207,
+      "passed": 207,
+      "failed": 0,
+      "log": "project-unit.log"
+    },
+    "pnpm test:file-text": {
+      "tests": 75,
+      "passed": 75,
+      "failed": 0,
+      "log": "file-text.log"
+    },
+    "pnpm test:document-viewer-security": {
+      "tests": 100,
+      "passed": 100,
+      "failed": 0,
+      "log": "document-security.log"
+    },
+    "pnpm test:analytics": {
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "log": "analytics.log"
+    },
+    "pnpm test:components": {
+      "tests": 22,
+      "passed": 22,
+      "failed": 0,
+      "log": "components.log"
+    },
+    "pnpm test:geo": {
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "log": "structured.log"
+    },
+    "pnpm test:llms": {
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "log": "llms-tests.log"
+    }
+  },
+  "chrome": {
+    "browser": "156.0.8078.74",
+    "cases": 45,
+    "responsiveStates": 125,
+    "downloads": 14,
+    "report": "chrome-report.json",
+    "errors": 0,
+    "commandExitCode": 0
+  },
+  "releaseChrome": {
+    "origin": "http://127.0.0.1:3002",
+    "cases": 8,
+    "report": "release-chrome-report.json",
+    "performance": [
+      {
+        "name": "large-csv.csv",
+        "inputBytes": 544500,
+        "reviewMilliseconds": 115,
+        "processingMilliseconds": 220,
+        "mainThreadMaxIntervalGap": 62,
+        "path": "docs/audits/sensitive-redactors-phase3-2026-10-31/release-downloads/large-csv.csv-phase3-fictional-private-large-csv.redacted.csv"
+      },
+      {
+        "name": "multi-sheet.xlsx",
+        "inputBytes": 660011,
+        "reviewMilliseconds": 244,
+        "processingMilliseconds": 367,
+        "mainThreadMaxIntervalGap": 52,
+        "path": "docs/audits/sensitive-redactors-phase3-2026-10-31/release-downloads/multi-sheet.xlsx-phase3-fictional-private-multi-sheet.redacted.xlsx"
+      },
+      {
+        "name": "complex.docx",
+        "inputBytes": 199374,
+        "reviewMilliseconds": 149,
+        "processingMilliseconds": 260,
+        "mainThreadMaxIntervalGap": 61,
+        "path": "docs/audits/sensitive-redactors-phase3-2026-10-31/release-downloads/complex.docx-phase3-fictional-private-complex.redacted.docx"
+      }
+    ],
+    "errors": 0,
+    "commandExitCode": 0
+  },
+  "offline": [
+    {
+      "startingTool": "file",
+      "downloads": 9,
+      "cachedLocalAssets": 155,
+      "failedRequests": 0,
+      "commandExitCode": 0
+    },
+    {
+      "startingTool": "text",
+      "downloads": 9,
+      "cachedLocalAssets": 155,
+      "failedRequests": 0,
+      "commandExitCode": 0
+    }
+  ],
+  "formatAudit": {
+    "formats": 9,
+    "realOutputs": 18,
+    "report": "format-audit.json"
+  },
+  "seo": {
+    "pages": 190,
+    "redirects": 337,
+    "invalidRoutes": 14,
+    "sitemapUrls": 185
+  },
+  "geo": {
+    "pages": 185,
+    "facts": 125
+  },
+  "fixtureHashChecks": 14,
+  "dependencyAudit": {
+    "status": "failed-existing-advisories",
+    "critical": 3,
+    "high": 28,
+    "moderate": 23,
+    "low": 7,
+    "total": 61,
+    "processingDependencyAdvisories": 0
+  },
+  "releaseReadiness": "Tool workflows accepted within stated scope; overall public release gated by dependency disposition and real hosting verification",
+  "notPerformed": [
+    "production deployment",
+    "global dependency upgrades",
+    "real mobile hardware/non-Chrome/native Office certification",
+    "full heap-profile proof"
+  ],
+  "reviewMetadataLimits": {
+    "perLocationCodeUnits": 4096,
+    "totalCodeUnits": 2000000
+  }
+}

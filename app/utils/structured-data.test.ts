@@ -26,7 +26,8 @@ test('every ready tool has localized facts and truthful software data; placehold
       const schema = pageStructuredData({ siteUrl, path: `${path}/?utm_source=audit#test`, locale: locale.code, localeRoute: true, messages })
       if (tool.status === 'coming') {
         assert.equal(schema, undefined, `${locale.code} ${tool.id}`)
-        assert.equal('facts' in messages.tools[tool.id], false)
+        if (tool.uiPreview) assert.equal(tool.indexable, false, 'UI previews must not be indexed or advertised as applications')
+        else assert.equal('facts' in messages.tools[tool.id], false)
         continue
       }
       assert.equal(schema?.['@type'], 'WebApplication')

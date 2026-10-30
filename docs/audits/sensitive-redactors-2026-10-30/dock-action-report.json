@@ -1,0 +1,62 @@
+[
+  {
+    "kind": "text",
+    "width": 1366,
+    "height": 768,
+    "top": 327.9375,
+    "bottom": 371.9375,
+    "dockTop": 658,
+    "unobscured": true,
+    "screenshot": "docs/audits/sensitive-redactors-2026-10-30/en-text-1366-action.png"
+  },
+  {
+    "kind": "file",
+    "width": 1366,
+    "height": 768,
+    "top": 328,
+    "bottom": 372,
+    "dockTop": 658,
+    "unobscured": true,
+    "screenshot": "docs/audits/sensitive-redactors-2026-10-30/en-file-1366-action.png"
+  },
+  {
+    "kind": "text",
+    "width": 390,
+    "height": 844,
+    "top": 367.75,
+    "bottom": 411.75,
+    "dockTop": 748,
+    "unobscured": true,
+    "screenshot": "docs/audits/sensitive-redactors-2026-10-30/en-text-390-action.png"
+  },
+  {
+    "kind": "file",
+    "width": 390,
+    "height": 844,
+    "top": 368.015625,
+    "bottom": 412.015625,
+    "dockTop": 748,
+    "unobscured": true,
+    "screenshot": "docs/audits/sensitive-redactors-2026-10-30/en-file-390-action.png"
+  },
+  {
+    "kind": "text",
+    "width": 320,
+    "height": 740,
+    "top": 315.9375,
+    "bottom": 359.9375,
+    "dockTop": 644,
+    "unobscured": true,
+    "screenshot": "docs/audits/sensitive-redactors-2026-10-30/en-text-320-action.png"
+  },
+  {
+    "kind": "file",
+    "width": 320,
+    "height": 740,
+    "top": 316.296875,
+    "bottom": 360.296875,
+    "dockTop": 644,
+    "unobscured": true,
+    "screenshot": "docs/audits/sensitive-redactors-2026-10-30/en-file-320-action.png"
+  }
+]

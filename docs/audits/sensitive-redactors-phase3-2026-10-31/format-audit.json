@@ -1,0 +1,337 @@
+{
+  "formats": [
+    {
+      "format": "txt",
+      "status": "Ready",
+      "inputBytes": 186,
+      "inputSha256": "42ebbcc9af9e17183d702ffd8f95e63ab543ef7675bff32caefe3dcb7198fa52",
+      "detectedMatches": 5,
+      "outputFormat": "txt",
+      "warnings": [],
+      "requiresConfirmation": null,
+      "variants": [
+        {
+          "keepOne": false,
+          "output": "txt-redact-all.redacted.txt",
+          "bytes": 149,
+          "sha256": "2edab026d6bf2f37cc68e9a2c75537a448360ef6b77c07aca0323195fcca0b2a",
+          "reopened": true,
+          "rescanMatches": 0
+        },
+        {
+          "keepOne": true,
+          "output": "txt-keep-one.redacted.txt",
+          "bytes": 160,
+          "sha256": "c3701e6e4385afc8dc81bdc1fc1b7ec77f52c0a60c6ba3fabca8b15566be9d39",
+          "reopened": true,
+          "rescanMatches": 1
+        }
+      ]
+    },
+    {
+      "format": "md",
+      "status": "Ready",
+      "inputBytes": 262,
+      "inputSha256": "37ccec7eada2691229a16086a026556b165ffc1a81563369468aa11325858d29",
+      "detectedMatches": 5,
+      "outputFormat": "md",
+      "warnings": [],
+      "requiresConfirmation": null,
+      "variants": [
+        {
+          "keepOne": false,
+          "output": "md-redact-all.redacted.md",
+          "bytes": 225,
+          "sha256": "05db1368983441e4386c9d6c75dd07069fb4de0480a06e8765d7e48e935bb1b6",
+          "reopened": true,
+          "rescanMatches": 0
+        },
+        {
+          "keepOne": true,
+          "output": "md-keep-one.redacted.md",
+          "bytes": 236,
+          "sha256": "cc273137135deab4a4d59f8e832490e1caf2fab766034410a5dfb628fd56267e",
+          "reopened": true,
+          "rescanMatches": 1
+        }
+      ]
+    },
+    {
+      "format": "log",
+      "status": "Ready",
+      "inputBytes": 356,
+      "inputSha256": "ac90c2237d1beaacc35ebcf5de5bb0c1684504e917cf55ae552a2a6bda4cd8a2",
+      "detectedMatches": 5,
+      "outputFormat": "log",
+      "warnings": [],
+      "requiresConfirmation": null,
+      "variants": [
+        {
+          "keepOne": false,
+          "output": "log-redact-all.redacted.log",
+          "bytes": 282,
+          "sha256": "c5846efd2d95a55060391e5807748cb71f075c7fcff6e104bf4b0c3a608454e6",
+          "reopened": true,
+          "rescanMatches": 0
+        },
+        {
+          "keepOne": true,
+          "output": "log-keep-one.redacted.log",
+          "bytes": 304,
+          "sha256": "6412d31555b39d9152f6b14db1bad2e8a09d60f1bb757334c0d08b82fc23a101",
+          "reopened": true,
+          "rescanMatches": 1
+        }
+      ]
+    },
+    {
+      "format": "json",
+      "status": "Ready",
+      "inputBytes": 125,
+      "inputSha256": "27a736a966a39bcefec26537c7c56c5dba74bb703de1580ae1d185c6ec6ee86b",
+      "detectedMatches": 2,
+      "outputFormat": "json",
+      "warnings": [
+        "jsonKeys",
+        "nonString"
+      ],
+      "requiresConfirmation": "json",
+      "variants": [
+        {
+          "keepOne": false,
+          "output": "json-redact-all.redacted.json",
+          "bytes": 101,
+          "sha256": "1d02ce0a1146a4cf27a6ea284b6fbd3ca4256a65b5ef2428a2087650de5a25e9",
+          "reopened": true,
+          "rescanMatches": 0
+        },
+        {
+          "keepOne": true,
+          "output": "json-keep-one.redacted.json",
+          "bytes": 112,
+          "sha256": "971c8d3c861bed34eac6c7e60621188d2921bc2726d15cde1bc88fad9ab003de",
+          "reopened": true,
+          "rescanMatches": 1
+        }
+      ]
+    },
+    {
+      "format": "csv",
+      "status": "Ready",
+      "inputBytes": 89,
+      "inputSha256": "bceebdb42b20e87a3bca819dba3c2c4795f0841cedabba1e9971d7bb384a9f20",
+      "detectedMatches": 3,
+      "outputFormat": "csv",
+      "warnings": [
+        "csvFormulas"
+      ],
+      "requiresConfirmation": null,
+      "variants": [
+        {
+          "keepOne": false,
+          "output": "csv-redact-all.redacted.csv",
+          "bytes": 74,
+          "sha256": "2aefd3155c49ede87a22d1cc9f02de2923bc048673f9e20cdb49b37f07beaa9d",
+          "reopened": true,
+          "rescanMatches": 0
+        },
+        {
+          "keepOne": true,
+          "output": "csv-keep-one.redacted.csv",
+          "bytes": 85,
+          "sha256": "3b7f41d27238c0e63f70b28e60143a41dfc45b7bbf2725ba5989eb570f0acf57",
+          "reopened": true,
+          "rescanMatches": 1
+        }
+      ]
+    },
+    {
+      "format": "doc",
+      "status": "Partial",
+      "inputBytes": 19456,
+      "inputSha256": "dd4fe0c1685b5f65d693ddd154674ae98cf70e0e9d211a07c91d1c9ec9cc9ce9",
+      "detectedMatches": 5,
+      "outputFormat": "docx",
+      "warnings": [
+        "docConversion",
+        "officeRebuild",
+        "metadataRemoved"
+      ],
+      "requiresConfirmation": "docx",
+      "variants": [
+        {
+          "keepOne": false,
+          "output": "doc-redact-all.redacted.docx",
+          "bytes": 1719,
+          "sha256": "21f0548127615eaa30a4ed388142d5bf09b4f8fa8180c75801b989adadd31f55",
+          "reopened": true,
+          "rescanMatches": 0,
+          "structure": [
+            "[Content_Types].xml",
+            "_rels/.rels",
+            "word/document.xml"
+          ]
+        },
+        {
+          "keepOne": true,
+          "output": "doc-keep-one.redacted.docx",
+          "bytes": 1730,
+          "sha256": "53ec75c78eae33b59432476ac9a38ea69473d117d4c98288e7daf2443dec1b6c",
+          "reopened": true,
+          "rescanMatches": 1,
+          "structure": [
+            "[Content_Types].xml",
+            "_rels/.rels",
+            "word/document.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "format": "docx",
+      "status": "Partial",
+      "inputBytes": 3045,
+      "inputSha256": "c86fa65951e7321513e5760d20ec1928a9c58bd64cd784432d66f1e710b8b33a",
+      "detectedMatches": 6,
+      "outputFormat": "docx",
+      "warnings": [
+        "officeRebuild",
+        "officeStories",
+        "metadataRemoved"
+      ],
+      "requiresConfirmation": "rebuild",
+      "variants": [
+        {
+          "keepOne": false,
+          "output": "docx-redact-all.redacted.docx",
+          "bytes": 1755,
+          "sha256": "8a04d361ca73cd7a8b15e2b781fa7aeb3244f1ba7ad18feb9534d75081ccb3f2",
+          "reopened": true,
+          "rescanMatches": 0,
+          "structure": [
+            "[Content_Types].xml",
+            "_rels/.rels",
+            "word/document.xml"
+          ]
+        },
+        {
+          "keepOne": true,
+          "output": "docx-keep-one.redacted.docx",
+          "bytes": 1809,
+          "sha256": "7ec51f309eea12a4e0ddca56b652bef7391d863724e5f8d8f4236953dcc9a740",
+          "reopened": true,
+          "rescanMatches": 1,
+          "structure": [
+            "[Content_Types].xml",
+            "_rels/.rels",
+            "word/document.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "format": "xls",
+      "status": "Partial",
+      "inputBytes": 5120,
+      "inputSha256": "d0b2001bec47cba96f2243ff75f60804507ecd4dafa425d4dc27e35c89f694cd",
+      "detectedMatches": 5,
+      "outputFormat": "xls",
+      "warnings": [
+        "spreadsheetRebuild",
+        "metadataRemoved",
+        "numericCells",
+        "hiddenSheets"
+      ],
+      "requiresConfirmation": "rebuild",
+      "variants": [
+        {
+          "keepOne": false,
+          "output": "xls-redact-all.redacted.xls",
+          "bytes": 4096,
+          "sha256": "373df155384a92f341233053255fa039119f8b4dfe27f8c86499de44a5e7fce5",
+          "reopened": true,
+          "rescanMatches": 0,
+          "structure": [
+            "R/",
+            "R/\u0001Sh33tJ5",
+            "R/Workbook",
+            "/"
+          ]
+        },
+        {
+          "keepOne": true,
+          "output": "xls-keep-one.redacted.xls",
+          "bytes": 4096,
+          "sha256": "eb9d2f318f5c82fee7e7eee4ecee7f9dd4ce9e3b39245b96356f688a3b09ea0f",
+          "reopened": true,
+          "rescanMatches": 1,
+          "structure": [
+            "R/",
+            "R/\u0001Sh33tJ5",
+            "R/Workbook",
+            "/"
+          ]
+        }
+      ]
+    },
+    {
+      "format": "xlsx",
+      "status": "Partial",
+      "inputBytes": 19951,
+      "inputSha256": "0f3b20edd3cfabafb0246d6a0bf1b6effd52eceb3c9b92d9ea20dc7c5b8ac26d",
+      "detectedMatches": 5,
+      "outputFormat": "xlsx",
+      "warnings": [
+        "spreadsheetRebuild",
+        "metadataRemoved",
+        "numericCells",
+        "hiddenSheets"
+      ],
+      "requiresConfirmation": "rebuild",
+      "variants": [
+        {
+          "keepOne": false,
+          "output": "xlsx-redact-all.redacted.xlsx",
+          "bytes": 17063,
+          "sha256": "16eece825fcfa3c107e2b00b9010504f720207883e557611a17300f5370ce265",
+          "reopened": true,
+          "rescanMatches": 0,
+          "structure": [
+            "xl/_rels/workbook.xml.rels",
+            "xl/theme/theme1.xml",
+            "xl/styles.xml",
+            "xl/worksheets/sheet1.xml",
+            "xl/worksheets/sheet2.xml",
+            "xl/metadata.xml",
+            "xl/workbook.xml",
+            "_rels/.rels",
+            "docProps/app.xml",
+            "docProps/core.xml",
+            "[Content_Types].xml"
+          ]
+        },
+        {
+          "keepOne": true,
+          "output": "xlsx-keep-one.redacted.xlsx",
+          "bytes": 17071,
+          "sha256": "bc3d79fc806e6fcbb9e8fac43e127c61501caeb2c6560cf8c2efaa5397b7d556",
+          "reopened": true,
+          "rescanMatches": 1,
+          "structure": [
+            "xl/_rels/workbook.xml.rels",
+            "xl/theme/theme1.xml",
+            "xl/styles.xml",
+            "xl/worksheets/sheet1.xml",
+            "xl/worksheets/sheet2.xml",
+            "xl/metadata.xml",
+            "xl/workbook.xml",
+            "_rels/.rels",
+            "docProps/app.xml",
+            "docProps/core.xml",
+            "[Content_Types].xml"
+          ]
+        }
+      ]
+    }
+  ]
+}

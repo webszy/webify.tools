@@ -1,0 +1,4664 @@
+{
+  "browser": "Google Chrome",
+  "origin": "http://localhost:3001",
+  "cases": [
+    "en: text input, Unicode count, long text, options, clear, disabled copy, truthful unavailable state",
+    "en: 9 extensions, native chooser, replace, same-file reselect, drag/drop, invalid/empty/multiple, retry, no reading/export",
+    "zh-cn: text input, Unicode count, long text, options, clear, disabled copy, truthful unavailable state",
+    "zh-cn: 9 extensions, native chooser, replace, same-file reselect, drag/drop, invalid/empty/multiple, retry, no reading/export",
+    "zh-tw: text input, Unicode count, long text, options, clear, disabled copy, truthful unavailable state",
+    "zh-tw: 9 extensions, native chooser, replace, same-file reselect, drag/drop, invalid/empty/multiple, retry, no reading/export",
+    "ja: text input, Unicode count, long text, options, clear, disabled copy, truthful unavailable state",
+    "ja: 9 extensions, native chooser, replace, same-file reselect, drag/drop, invalid/empty/multiple, retry, no reading/export",
+    "es: text input, Unicode count, long text, options, clear, disabled copy, truthful unavailable state",
+    "es: 9 extensions, native chooser, replace, same-file reselect, drag/drop, invalid/empty/multiple, retry, no reading/export",
+    "en: responsive 1440×1000, long content and Dock action clearance",
+    "en: responsive 1366×768, long content and Dock action clearance",
+    "en: responsive 768×1024, long content and Dock action clearance",
+    "en: responsive 390×844, long content and Dock action clearance",
+    "en: responsive 320×740, long content and Dock action clearance",
+    "zh-cn: responsive 1440×1000, long content and Dock action clearance",
+    "zh-cn: responsive 1366×768, long content and Dock action clearance",
+    "zh-cn: responsive 768×1024, long content and Dock action clearance",
+    "zh-cn: responsive 390×844, long content and Dock action clearance",
+    "zh-cn: responsive 320×740, long content and Dock action clearance",
+    "zh-tw: responsive 1440×1000, long content and Dock action clearance",
+    "zh-tw: responsive 1366×768, long content and Dock action clearance",
+    "zh-tw: responsive 768×1024, long content and Dock action clearance",
+    "zh-tw: responsive 390×844, long content and Dock action clearance",
+    "zh-tw: responsive 320×740, long content and Dock action clearance",
+    "ja: responsive 1440×1000, long content and Dock action clearance",
+    "ja: responsive 1366×768, long content and Dock action clearance",
+    "ja: responsive 768×1024, long content and Dock action clearance",
+    "ja: responsive 390×844, long content and Dock action clearance",
+    "ja: responsive 320×740, long content and Dock action clearance",
+    "es: responsive 1440×1000, long content and Dock action clearance",
+    "es: responsive 1366×768, long content and Dock action clearance",
+    "es: responsive 768×1024, long content and Dock action clearance",
+    "es: responsive 390×844, long content and Dock action clearance",
+    "es: responsive 320×740, long content and Dock action clearance",
+    "Homepage All/Privacy, category, Dock search navigation, related-tool link",
+    "Header language switching preserves the tool route",
+    "Reduced motion",
+    "No private requests, file reading, clipboard writes, workers, object URLs, downloads, or browser errors"
+  ],
+  "responsive": [
+    {
+      "locale": "en",
+      "kind": "text",
+      "width": 1440,
+      "height": 1000,
+      "state": "initial",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 439,
+          "top": 378.828125,
+          "left": 240
+        },
+        {
+          "width": 470,
+          "height": 439,
+          "top": 378.828125,
+          "left": 730
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "kind": "text",
+      "width": 1440,
+      "height": 1000,
+      "state": "configured",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 439,
+          "top": -363.171875,
+          "left": 240
+        },
+        {
+          "width": 470,
+          "height": 439,
+          "top": -363.171875,
+          "left": 730
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "initial",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "entry": {
+        "width": 960,
+        "left": 240,
+        "right": 1200
+      },
+      "panels": []
+    },
+    {
+      "locale": "en",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "configured",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "en",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "error",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "en",
+      "kind": "text",
+      "width": 1366,
+      "height": 768,
+      "state": "initial",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": 378.828125,
+          "left": 203
+        },
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": 378.828125,
+          "left": 693
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "kind": "text",
+      "width": 1366,
+      "height": 768,
+      "state": "configured",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": -400.171875,
+          "left": 203
+        },
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": -400.171875,
+          "left": 693
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "initial",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "entry": {
+        "width": 960,
+        "left": 203,
+        "right": 1163
+      },
+      "panels": []
+    },
+    {
+      "locale": "en",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "configured",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "en",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "error",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "en",
+      "kind": "text",
+      "width": 768,
+      "height": 1024,
+      "state": "initial",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "panels": [
+        {
+          "width": 350,
+          "height": 439,
+          "top": 378.828125,
+          "left": 24
+        },
+        {
+          "width": 350,
+          "height": 439,
+          "top": 378.828125,
+          "left": 394
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "kind": "text",
+      "width": 768,
+      "height": 1024,
+      "state": "configured",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "panels": [
+        {
+          "width": 350,
+          "height": 439,
+          "top": -395.171875,
+          "left": 24
+        },
+        {
+          "width": 350,
+          "height": 439,
+          "top": -395.171875,
+          "left": 394
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "initial",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "entry": {
+        "width": 720,
+        "left": 24,
+        "right": 744
+      },
+      "panels": []
+    },
+    {
+      "locale": "en",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "configured",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "en",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "error",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "en",
+      "kind": "text",
+      "width": 390,
+      "height": 844,
+      "state": "initial",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "panels": [
+        {
+          "width": 342,
+          "height": 339,
+          "top": 468.75,
+          "left": 24
+        },
+        {
+          "width": 342,
+          "height": 339,
+          "top": 823.75,
+          "left": 24
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "kind": "text",
+      "width": 390,
+      "height": 844,
+      "state": "configured",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "panels": [
+        {
+          "width": 342,
+          "height": 339,
+          "top": -818.25,
+          "left": 24
+        },
+        {
+          "width": 342,
+          "height": 339,
+          "top": -463.25,
+          "left": 24
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "initial",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "entry": {
+        "width": 342,
+        "left": 24,
+        "right": 366
+      },
+      "panels": []
+    },
+    {
+      "locale": "en",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "configured",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "en",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "error",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "en",
+      "kind": "text",
+      "width": 320,
+      "height": 740,
+      "state": "initial",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "panels": [
+        {
+          "width": 272,
+          "height": 339,
+          "top": 511.9375,
+          "left": 24
+        },
+        {
+          "width": 272,
+          "height": 339,
+          "top": 866.9375,
+          "left": 24
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "kind": "text",
+      "width": 320,
+      "height": 740,
+      "state": "configured",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "panels": [
+        {
+          "width": 272,
+          "height": 339,
+          "top": -1002.0625,
+          "left": 24
+        },
+        {
+          "width": 272,
+          "height": 339,
+          "top": -647.0625,
+          "left": 24
+        }
+      ]
+    },
+    {
+      "locale": "en",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "initial",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "entry": {
+        "width": 272,
+        "left": 24,
+        "right": 296
+      },
+      "panels": []
+    },
+    {
+      "locale": "en",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "configured",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "en",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "error",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "text",
+      "width": 1440,
+      "height": 1000,
+      "state": "initial",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 439,
+          "top": 354.828125,
+          "left": 240
+        },
+        {
+          "width": 470,
+          "height": 439,
+          "top": 354.828125,
+          "left": 730
+        }
+      ]
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "text",
+      "width": 1440,
+      "height": 1000,
+      "state": "configured",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 439,
+          "top": -363.171875,
+          "left": 240
+        },
+        {
+          "width": 470,
+          "height": 439,
+          "top": -363.171875,
+          "left": 730
+        }
+      ]
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "initial",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "entry": {
+        "width": 960,
+        "left": 240,
+        "right": 1200
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "configured",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "error",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "text",
+      "width": 1366,
+      "height": 768,
+      "state": "initial",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": 354.828125,
+          "left": 203
+        },
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": 354.828125,
+          "left": 693
+        }
+      ]
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "text",
+      "width": 1366,
+      "height": 768,
+      "state": "configured",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": -400.171875,
+          "left": 203
+        },
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": -400.171875,
+          "left": 693
+        }
+      ]
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "initial",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "entry": {
+        "width": 960,
+        "left": 203,
+        "right": 1163
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "configured",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "error",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "text",
+      "width": 768,
+      "height": 1024,
+      "state": "initial",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "panels": [
+        {
+          "width": 350,
+          "height": 439,
+          "top": 378.828125,
+          "left": 24
+        },
+        {
+          "width": 350,
+          "height": 439,
+          "top": 378.828125,
+          "left": 394
+        }
+      ]
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "text",
+      "width": 768,
+      "height": 1024,
+      "state": "configured",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "panels": [
+        {
+          "width": 350,
+          "height": 439,
+          "top": -351.171875,
+          "left": 24
+        },
+        {
+          "width": 350,
+          "height": 439,
+          "top": -351.171875,
+          "left": 394
+        }
+      ]
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "initial",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "entry": {
+        "width": 720,
+        "left": 24,
+        "right": 744
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "configured",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "error",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "text",
+      "width": 390,
+      "height": 844,
+      "state": "initial",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "panels": [
+        {
+          "width": 342,
+          "height": 339,
+          "top": 386.46875,
+          "left": 24
+        },
+        {
+          "width": 342,
+          "height": 339,
+          "top": 741.46875,
+          "left": 24
+        }
+      ]
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "text",
+      "width": 390,
+      "height": 844,
+      "state": "configured",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "panels": [
+        {
+          "width": 342,
+          "height": 339,
+          "top": -773.53125,
+          "left": 24
+        },
+        {
+          "width": 342,
+          "height": 339,
+          "top": -418.53125,
+          "left": 24
+        }
+      ]
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "initial",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "entry": {
+        "width": 342,
+        "left": 24,
+        "right": 366
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "configured",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "error",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "text",
+      "width": 320,
+      "height": 740,
+      "state": "initial",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "panels": [
+        {
+          "width": 272,
+          "height": 339,
+          "top": 429.65625,
+          "left": 24
+        },
+        {
+          "width": 272,
+          "height": 339,
+          "top": 784.65625,
+          "left": 24
+        }
+      ]
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "text",
+      "width": 320,
+      "height": 740,
+      "state": "configured",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "panels": [
+        {
+          "width": 272,
+          "height": 339,
+          "top": -870.34375,
+          "left": 24
+        },
+        {
+          "width": 272,
+          "height": 339,
+          "top": -515.34375,
+          "left": 24
+        }
+      ]
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "initial",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "entry": {
+        "width": 272,
+        "left": 24,
+        "right": 296
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "configured",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-cn",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "error",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "text",
+      "width": 1440,
+      "height": 1000,
+      "state": "initial",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 439,
+          "top": 354.828125,
+          "left": 240
+        },
+        {
+          "width": 470,
+          "height": 439,
+          "top": 354.828125,
+          "left": 730
+        }
+      ]
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "text",
+      "width": 1440,
+      "height": 1000,
+      "state": "configured",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 439,
+          "top": -363.171875,
+          "left": 240
+        },
+        {
+          "width": 470,
+          "height": 439,
+          "top": -363.171875,
+          "left": 730
+        }
+      ]
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "initial",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "entry": {
+        "width": 960,
+        "left": 240,
+        "right": 1200
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "configured",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "error",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "text",
+      "width": 1366,
+      "height": 768,
+      "state": "initial",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": 354.828125,
+          "left": 203
+        },
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": 354.828125,
+          "left": 693
+        }
+      ]
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "text",
+      "width": 1366,
+      "height": 768,
+      "state": "configured",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": -400.171875,
+          "left": 203
+        },
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": -400.171875,
+          "left": 693
+        }
+      ]
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "initial",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "entry": {
+        "width": 960,
+        "left": 203,
+        "right": 1163
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "configured",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "error",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "text",
+      "width": 768,
+      "height": 1024,
+      "state": "initial",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "panels": [
+        {
+          "width": 350,
+          "height": 439,
+          "top": 378.828125,
+          "left": 24
+        },
+        {
+          "width": 350,
+          "height": 439,
+          "top": 378.828125,
+          "left": 394
+        }
+      ]
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "text",
+      "width": 768,
+      "height": 1024,
+      "state": "configured",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "panels": [
+        {
+          "width": 350,
+          "height": 439,
+          "top": -351.171875,
+          "left": 24
+        },
+        {
+          "width": 350,
+          "height": 439,
+          "top": -351.171875,
+          "left": 394
+        }
+      ]
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "initial",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "entry": {
+        "width": 720,
+        "left": 24,
+        "right": 744
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "configured",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "error",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "text",
+      "width": 390,
+      "height": 844,
+      "state": "initial",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "panels": [
+        {
+          "width": 342,
+          "height": 339,
+          "top": 408.859375,
+          "left": 24
+        },
+        {
+          "width": 342,
+          "height": 339,
+          "top": 763.859375,
+          "left": 24
+        }
+      ]
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "text",
+      "width": 390,
+      "height": 844,
+      "state": "configured",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "panels": [
+        {
+          "width": 342,
+          "height": 339,
+          "top": -774.140625,
+          "left": 24
+        },
+        {
+          "width": 342,
+          "height": 339,
+          "top": -419.140625,
+          "left": 24
+        }
+      ]
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "initial",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "entry": {
+        "width": 342,
+        "left": 24,
+        "right": 366
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "configured",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "error",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "text",
+      "width": 320,
+      "height": 740,
+      "state": "initial",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "panels": [
+        {
+          "width": 272,
+          "height": 339,
+          "top": 429.65625,
+          "left": 24
+        },
+        {
+          "width": 272,
+          "height": 339,
+          "top": 784.65625,
+          "left": 24
+        }
+      ]
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "text",
+      "width": 320,
+      "height": 740,
+      "state": "configured",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "panels": [
+        {
+          "width": 272,
+          "height": 339,
+          "top": -870.34375,
+          "left": 24
+        },
+        {
+          "width": 272,
+          "height": 339,
+          "top": -515.34375,
+          "left": 24
+        }
+      ]
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "initial",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "entry": {
+        "width": 272,
+        "left": 24,
+        "right": 296
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "configured",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "zh-tw",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "error",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "ja",
+      "kind": "text",
+      "width": 1440,
+      "height": 1000,
+      "state": "initial",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 439,
+          "top": 378.828125,
+          "left": 240
+        },
+        {
+          "width": 470,
+          "height": 439,
+          "top": 378.828125,
+          "left": 730
+        }
+      ]
+    },
+    {
+      "locale": "ja",
+      "kind": "text",
+      "width": 1440,
+      "height": 1000,
+      "state": "configured",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 439,
+          "top": -363.171875,
+          "left": 240
+        },
+        {
+          "width": 470,
+          "height": 439,
+          "top": -363.171875,
+          "left": 730
+        }
+      ]
+    },
+    {
+      "locale": "ja",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "initial",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "entry": {
+        "width": 960,
+        "left": 240,
+        "right": 1200
+      },
+      "panels": []
+    },
+    {
+      "locale": "ja",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "configured",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "ja",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "error",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "ja",
+      "kind": "text",
+      "width": 1366,
+      "height": 768,
+      "state": "initial",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": 378.828125,
+          "left": 203
+        },
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": 378.828125,
+          "left": 693
+        }
+      ]
+    },
+    {
+      "locale": "ja",
+      "kind": "text",
+      "width": 1366,
+      "height": 768,
+      "state": "configured",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": -400.171875,
+          "left": 203
+        },
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": -400.171875,
+          "left": 693
+        }
+      ]
+    },
+    {
+      "locale": "ja",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "initial",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "entry": {
+        "width": 960,
+        "left": 203,
+        "right": 1163
+      },
+      "panels": []
+    },
+    {
+      "locale": "ja",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "configured",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "ja",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "error",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "ja",
+      "kind": "text",
+      "width": 768,
+      "height": 1024,
+      "state": "initial",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "panels": [
+        {
+          "width": 350,
+          "height": 439,
+          "top": 378.828125,
+          "left": 24
+        },
+        {
+          "width": 350,
+          "height": 439,
+          "top": 378.828125,
+          "left": 394
+        }
+      ]
+    },
+    {
+      "locale": "ja",
+      "kind": "text",
+      "width": 768,
+      "height": 1024,
+      "state": "configured",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "panels": [
+        {
+          "width": 350,
+          "height": 439,
+          "top": -351.171875,
+          "left": 24
+        },
+        {
+          "width": 350,
+          "height": 439,
+          "top": -351.171875,
+          "left": 394
+        }
+      ]
+    },
+    {
+      "locale": "ja",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "initial",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "entry": {
+        "width": 720,
+        "left": 24,
+        "right": 744
+      },
+      "panels": []
+    },
+    {
+      "locale": "ja",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "configured",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "ja",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "error",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "ja",
+      "kind": "text",
+      "width": 390,
+      "height": 844,
+      "state": "initial",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "panels": [
+        {
+          "width": 342,
+          "height": 339,
+          "top": 468.75,
+          "left": 24
+        },
+        {
+          "width": 342,
+          "height": 339,
+          "top": 823.75,
+          "left": 24
+        }
+      ]
+    },
+    {
+      "locale": "ja",
+      "kind": "text",
+      "width": 390,
+      "height": 844,
+      "state": "configured",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "panels": [
+        {
+          "width": 342,
+          "height": 339,
+          "top": -818.25,
+          "left": 24
+        },
+        {
+          "width": 342,
+          "height": 339,
+          "top": -463.25,
+          "left": 24
+        }
+      ]
+    },
+    {
+      "locale": "ja",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "initial",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "entry": {
+        "width": 342,
+        "left": 24,
+        "right": 366
+      },
+      "panels": []
+    },
+    {
+      "locale": "ja",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "configured",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "ja",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "error",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "ja",
+      "kind": "text",
+      "width": 320,
+      "height": 740,
+      "state": "initial",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "panels": [
+        {
+          "width": 272,
+          "height": 339,
+          "top": 491.140625,
+          "left": 24
+        },
+        {
+          "width": 272,
+          "height": 339,
+          "top": 846.140625,
+          "left": 24
+        }
+      ]
+    },
+    {
+      "locale": "ja",
+      "kind": "text",
+      "width": 320,
+      "height": 740,
+      "state": "configured",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "panels": [
+        {
+          "width": 272,
+          "height": 339,
+          "top": -957.859375,
+          "left": 24
+        },
+        {
+          "width": 272,
+          "height": 339,
+          "top": -602.859375,
+          "left": 24
+        }
+      ]
+    },
+    {
+      "locale": "ja",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "initial",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "entry": {
+        "width": 272,
+        "left": 24,
+        "right": 296
+      },
+      "panels": []
+    },
+    {
+      "locale": "ja",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "configured",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "ja",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "error",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "es",
+      "kind": "text",
+      "width": 1440,
+      "height": 1000,
+      "state": "initial",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 439,
+          "top": 378.828125,
+          "left": 240
+        },
+        {
+          "width": 470,
+          "height": 439,
+          "top": 378.828125,
+          "left": 730
+        }
+      ]
+    },
+    {
+      "locale": "es",
+      "kind": "text",
+      "width": 1440,
+      "height": 1000,
+      "state": "configured",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 439,
+          "top": -363.171875,
+          "left": 240
+        },
+        {
+          "width": 470,
+          "height": 439,
+          "top": -363.171875,
+          "left": 730
+        }
+      ]
+    },
+    {
+      "locale": "es",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "initial",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "entry": {
+        "width": 960,
+        "left": 240,
+        "right": 1200
+      },
+      "panels": []
+    },
+    {
+      "locale": "es",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "configured",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "es",
+      "kind": "file",
+      "width": 1440,
+      "height": 1000,
+      "state": "error",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "es",
+      "kind": "text",
+      "width": 1366,
+      "height": 768,
+      "state": "initial",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": 378.828125,
+          "left": 203
+        },
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": 378.828125,
+          "left": 693
+        }
+      ]
+    },
+    {
+      "locale": "es",
+      "kind": "text",
+      "width": 1366,
+      "height": 768,
+      "state": "configured",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "panels": [
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": -400.171875,
+          "left": 203
+        },
+        {
+          "width": 470,
+          "height": 360.109375,
+          "top": -400.171875,
+          "left": 693
+        }
+      ]
+    },
+    {
+      "locale": "es",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "initial",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "entry": {
+        "width": 960,
+        "left": 203,
+        "right": 1163
+      },
+      "panels": []
+    },
+    {
+      "locale": "es",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "configured",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "es",
+      "kind": "file",
+      "width": 1366,
+      "height": 768,
+      "state": "error",
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "es",
+      "kind": "text",
+      "width": 768,
+      "height": 1024,
+      "state": "initial",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "panels": [
+        {
+          "width": 350,
+          "height": 439,
+          "top": 399.625,
+          "left": 24
+        },
+        {
+          "width": 350,
+          "height": 439,
+          "top": 399.625,
+          "left": 394
+        }
+      ]
+    },
+    {
+      "locale": "es",
+      "kind": "text",
+      "width": 768,
+      "height": 1024,
+      "state": "configured",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "panels": [
+        {
+          "width": 350,
+          "height": 439,
+          "top": -395.375,
+          "left": 24
+        },
+        {
+          "width": 350,
+          "height": 439,
+          "top": -395.375,
+          "left": 394
+        }
+      ]
+    },
+    {
+      "locale": "es",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "initial",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "entry": {
+        "width": 720,
+        "left": 24,
+        "right": 744
+      },
+      "panels": []
+    },
+    {
+      "locale": "es",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "configured",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "es",
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "state": "error",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "es",
+      "kind": "text",
+      "width": 390,
+      "height": 844,
+      "state": "initial",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "panels": [
+        {
+          "width": 342,
+          "height": 339,
+          "top": 468.75,
+          "left": 24
+        },
+        {
+          "width": 342,
+          "height": 339,
+          "top": 823.75,
+          "left": 24
+        }
+      ]
+    },
+    {
+      "locale": "es",
+      "kind": "text",
+      "width": 390,
+      "height": 844,
+      "state": "configured",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "panels": [
+        {
+          "width": 342,
+          "height": 339,
+          "top": -906.25,
+          "left": 24
+        },
+        {
+          "width": 342,
+          "height": 339,
+          "top": -551.25,
+          "left": 24
+        }
+      ]
+    },
+    {
+      "locale": "es",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "initial",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "entry": {
+        "width": 342,
+        "left": 24,
+        "right": 366
+      },
+      "panels": []
+    },
+    {
+      "locale": "es",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "configured",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "es",
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "state": "error",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "es",
+      "kind": "text",
+      "width": 320,
+      "height": 740,
+      "state": "initial",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "panels": [
+        {
+          "width": 272,
+          "height": 339,
+          "top": 535.9375,
+          "left": 24
+        },
+        {
+          "width": 272,
+          "height": 339,
+          "top": 890.9375,
+          "left": 24
+        }
+      ]
+    },
+    {
+      "locale": "es",
+      "kind": "text",
+      "width": 320,
+      "height": 740,
+      "state": "configured",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "panels": [
+        {
+          "width": 272,
+          "height": 339,
+          "top": -1002.0625,
+          "left": 24
+        },
+        {
+          "width": 272,
+          "height": 339,
+          "top": -647.0625,
+          "left": 24
+        }
+      ]
+    },
+    {
+      "locale": "es",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "initial",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "entry": {
+        "width": 272,
+        "left": 24,
+        "right": 296
+      },
+      "panels": []
+    },
+    {
+      "locale": "es",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "configured",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    },
+    {
+      "locale": "es",
+      "kind": "file",
+      "width": 320,
+      "height": 740,
+      "state": "error",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bad": [],
+      "entry": {
+        "width": 0,
+        "left": 0,
+        "right": 0
+      },
+      "panels": []
+    }
+  ],
+  "screenshots": [
+    "docs/audits/sensitive-redactors-2026-10-30/en-text-1440-initial.png",
+    "docs/audits/sensitive-redactors-2026-10-30/en-text-1440-configured.png",
+    "docs/audits/sensitive-redactors-2026-10-30/en-file-1440-initial.png",
+    "docs/audits/sensitive-redactors-2026-10-30/en-file-1440-configured.png",
+    "docs/audits/sensitive-redactors-2026-10-30/en-text-1366-configured.png",
+    "docs/audits/sensitive-redactors-2026-10-30/en-file-1366-configured.png",
+    "docs/audits/sensitive-redactors-2026-10-30/en-text-768-configured.png",
+    "docs/audits/sensitive-redactors-2026-10-30/en-file-768-configured.png",
+    "docs/audits/sensitive-redactors-2026-10-30/en-text-390-configured.png",
+    "docs/audits/sensitive-redactors-2026-10-30/en-file-390-configured.png",
+    "docs/audits/sensitive-redactors-2026-10-30/en-text-320-initial.png",
+    "docs/audits/sensitive-redactors-2026-10-30/en-text-320-configured.png",
+    "docs/audits/sensitive-redactors-2026-10-30/en-file-320-initial.png",
+    "docs/audits/sensitive-redactors-2026-10-30/en-file-320-configured.png",
+    "docs/audits/sensitive-redactors-2026-10-30/zh-cn-text-320-configured.png",
+    "docs/audits/sensitive-redactors-2026-10-30/zh-cn-file-320-configured.png",
+    "docs/audits/sensitive-redactors-2026-10-30/zh-tw-text-320-configured.png",
+    "docs/audits/sensitive-redactors-2026-10-30/zh-tw-file-320-configured.png",
+    "docs/audits/sensitive-redactors-2026-10-30/ja-text-320-configured.png",
+    "docs/audits/sensitive-redactors-2026-10-30/ja-file-320-configured.png",
+    "docs/audits/sensitive-redactors-2026-10-30/es-text-320-configured.png",
+    "docs/audits/sensitive-redactors-2026-10-30/es-file-320-configured.png"
+  ],
+  "requests": [
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-json",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-type",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-json",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-type",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-json",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-type",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-json",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-type",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-json",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-type",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-cn/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/zh-tw/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/ja/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/privacy-tools/sensitive-text-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/es/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-spreadsheet",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/tool-stats",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/tool-stats",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/en/privacy-tools/sensitive-file-redactor",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/favicon.webp",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=scan-text",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://localhost:3001/api/_nuxt_icon/lucide.json?icons=file-lock-2%2Ctext-cursor-input",
+      "method": "GET",
+      "body": null
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "httpErrors": [],
+  "externalRequests": [
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG",
+    "https://www.googletagmanager.com/gtag/js?id=G-01SV8MRTCG"
+  ],
+  "privateRequests": [],
+  "downloads": 0,
+  "browserVersion": "156.0.8078.74"
+}

@@ -7,12 +7,12 @@ import { runInNewContext } from 'node:vm'
 const source = stripTypeScriptTypes(readFileSync(new URL('../app/plugins/analytics.client.ts', import.meta.url), 'utf8'))
   .replace('export default ', '')
 
-function createApp({ id = 'G-01SV8MRTCG', referrer = 'https://example.com/source?private=value#secret', dataLayer = [] } = {}) {
+function createApp({ id = 'G-01SV8MRTCG', referrer = 'https://example.com/source?private=value#secret', dataLayer = [], initialPath = '/en/faq?checkout_id=private#auth' } = {}) {
   const hooks = new Map()
   const scripts = []
   let ready
   let title = 'FAQ | Webify.tools'
-  const window = { location: new URL('https://webify.tools/en/faq?checkout_id=private#auth'), dataLayer }
+  const window = { location: new URL(`https://webify.tools${initialPath}`), dataLayer }
   const document = {
     title: 'Old title', referrer,
     createElement: tag => ({ tag }),
@@ -67,6 +67,23 @@ test('initial hydration queues one page view with the rendered title and sanitiz
     page_referrer: 'https://example.com/source',
     send_to: 'G-01SV8MRTCG',
   })
+})
+
+test('sensitive editors never initialize analytics and disable it across SPA navigation', async () => {
+  for (const initialPath of ['/en/privacy-tools/sensitive-text-redactor', '/zh-cn/privacy-tools/sensitive-file-redactor', '/en/PRIVACY-TOOLS/SENSITIVE-TEXT-REDACTOR']) {
+    const initial = createApp({ initialPath })
+    assert.equal(initial.scripts.length, 0)
+    assert.equal(initial.commands().length, 0)
+    assert.equal(initial.window['ga-disable-G-01SV8MRTCG'], true)
+  }
+  const app = createApp()
+  await app.hydrate()
+  await app.navigate('https://webify.tools/en/privacy-tools/sensitive-text-redactor', 'Sensitive Text Redactor')
+  assert.equal(app.window['ga-disable-G-01SV8MRTCG'], true)
+  assert.equal(app.views().length, 1)
+  await app.navigate('https://webify.tools/en/about', 'About')
+  assert.equal(app.window['ga-disable-G-01SV8MRTCG'], false)
+  assert.equal(app.views().length, 2)
 })
 
 test('SPA navigation updates titles and referrers; query/hash changes do not duplicate views', async () => {

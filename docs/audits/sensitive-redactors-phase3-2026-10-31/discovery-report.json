@@ -1,0 +1,29 @@
+{
+  "origin": "http://localhost:3001",
+  "sitemap": {
+    "status": 200,
+    "urls": 185,
+    "validXml": true,
+    "unique": true,
+    "llmsCanonicalInventoryMatch": true,
+    "newToolLocalizedUrls": 10
+  },
+  "robots": {
+    "status": 200,
+    "sitemapCorrect": true
+  },
+  "resources": [
+    {
+      "path": "/llms.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "sourceAndBuildByteEqual": true
+    },
+    {
+      "path": "/llms-full.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "sourceAndBuildByteEqual": true
+    }
+  ]
+}

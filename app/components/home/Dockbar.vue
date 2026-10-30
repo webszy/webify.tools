@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { canOpenTool } from '~/data/tools'
 import dockCenterIcon from '~/assets/images/dock-center.webp'
 import type { LocalizedTool } from '~/composables/useLocalizedTools'
 import type { HomeCategory } from '~/data/home-categories'
@@ -205,20 +206,20 @@ onBeforeUnmount(() => {
         </svg>
         <div class="dockbar-flank">
           <component
-            :is="shortcut.tool.status === 'coming' ? 'button' : NuxtLink"
+            :is="canOpenTool(shortcut.tool) ? NuxtLink : 'button'"
             v-for="shortcut in shortcuts.filter(item => item.side === 'left')"
             :key="shortcut.url"
-            :to="shortcut.tool.status === 'ready' ? localePath(shortcut.url) : undefined"
-            :type="shortcut.tool.status === 'coming' ? 'button' : undefined"
-            :disabled="shortcut.tool.status === 'coming' || undefined"
-            :aria-label="shortcut.tool.status === 'coming' ? t('dock.comingNamed', { name: shortcut.tool.name }) : shortcut.tool.name"
+            :to="canOpenTool(shortcut.tool) ? localePath(shortcut.url) : undefined"
+            :type="canOpenTool(shortcut.tool) ? undefined : 'button'"
+            :disabled="!canOpenTool(shortcut.tool) || undefined"
+            :aria-label="canOpenTool(shortcut.tool) ? shortcut.tool.name : t('dock.comingNamed', { name: shortcut.tool.name })"
             class="dockbar-shortcut"
             :class="{ 'dockbar-wide-only': shortcut.wideOnly }"
           >
             <span class="dockbar-icon" :data-category="shortcut.tool.category">
               <UIcon :name="shortcut.tool.icon || 'i-lucide-wrench'" class="size-4" aria-hidden="true" />
             </span>
-            <span class="dockbar-shortcut-copy"><span>{{ shortcut.label }}</span><small>{{ shortcut.tool.status === 'coming' ? t('common.soon') : shortcut.hint }}</small></span>
+            <span class="dockbar-shortcut-copy"><span>{{ shortcut.label }}</span><small>{{ shortcut.tool.uiPreview ? shortcut.tool.badge : shortcut.tool.status === 'coming' ? t('common.soon') : shortcut.hint }}</small></span>
           </component>
         </div>
 
@@ -265,21 +266,21 @@ onBeforeUnmount(() => {
 
                 <div ref="toolGrid" class="dockbar-tool-grid">
                   <component
-                    :is="tool.status === 'coming' ? 'button' : NuxtLink"
+                    :is="canOpenTool(tool) ? NuxtLink : 'button'"
                     v-for="tool in filteredTools"
                     :key="tool.url"
-                    :to="tool.status === 'ready' ? localePath(tool.url) : undefined"
-                    :type="tool.status === 'coming' ? 'button' : undefined"
-                    :disabled="tool.status === 'coming' || undefined"
+                    :to="canOpenTool(tool) ? localePath(tool.url) : undefined"
+                    :type="canOpenTool(tool) ? undefined : 'button'"
+                    :disabled="!canOpenTool(tool) || undefined"
                     class="dockbar-tool"
                     :title="tool.description"
-                    @click="tool.status === 'ready' && (isOpen = false)"
+                    @click="canOpenTool(tool) && (isOpen = false)"
                   >
                     <span class="dockbar-icon dockbar-tool-icon" :data-category="tool.category">
                       <UIcon :name="tool.icon || 'i-lucide-wrench'" class="size-5" aria-hidden="true" />
                     </span>
                     <span class="dockbar-tool-name">{{ tool.name }}</span>
-                    <span class="dockbar-tool-detail">{{ tool.status === 'coming' ? t('common.soon') : tool.detail }}</span>
+                    <span class="dockbar-tool-detail">{{ tool.uiPreview ? tool.badge : tool.status === 'coming' ? t('common.soon') : tool.detail }}</span>
                   </component>
                   <div v-if="!filteredTools.length" class="dockbar-empty">
                     <UIcon name="i-lucide-search-x" class="size-8" aria-hidden="true" />
@@ -303,20 +304,20 @@ onBeforeUnmount(() => {
 
         <div class="dockbar-flank dockbar-flank-right">
           <component
-            :is="shortcut.tool.status === 'coming' ? 'button' : NuxtLink"
+            :is="canOpenTool(shortcut.tool) ? NuxtLink : 'button'"
             v-for="shortcut in shortcuts.filter(item => item.side === 'right')"
             :key="shortcut.url"
-            :to="shortcut.tool.status === 'ready' ? localePath(shortcut.url) : undefined"
-            :type="shortcut.tool.status === 'coming' ? 'button' : undefined"
-            :disabled="shortcut.tool.status === 'coming' || undefined"
-            :aria-label="shortcut.tool.status === 'coming' ? t('dock.comingNamed', { name: shortcut.tool.name }) : shortcut.tool.name"
+            :to="canOpenTool(shortcut.tool) ? localePath(shortcut.url) : undefined"
+            :type="canOpenTool(shortcut.tool) ? undefined : 'button'"
+            :disabled="!canOpenTool(shortcut.tool) || undefined"
+            :aria-label="canOpenTool(shortcut.tool) ? shortcut.tool.name : t('dock.comingNamed', { name: shortcut.tool.name })"
             class="dockbar-shortcut"
             :class="{ 'dockbar-wide-only': shortcut.wideOnly }"
           >
             <span class="dockbar-icon" :data-category="shortcut.tool.category">
               <UIcon :name="shortcut.tool.icon || 'i-lucide-wrench'" class="size-4" aria-hidden="true" />
             </span>
-            <span class="dockbar-shortcut-copy"><span>{{ shortcut.label }}</span><small>{{ shortcut.tool.status === 'coming' ? t('common.soon') : shortcut.hint }}</small></span>
+            <span class="dockbar-shortcut-copy"><span>{{ shortcut.label }}</span><small>{{ shortcut.tool.uiPreview ? shortcut.tool.badge : shortcut.tool.status === 'coming' ? t('common.soon') : shortcut.hint }}</small></span>
           </component>
         </div>
       </nav>

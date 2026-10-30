@@ -66,6 +66,8 @@ Technical behavior is shared across locales. Each inventory entry below uses the
 
 ### Privacy Tools
 
+- [Sensitive Text Redactor](https://webify.tools/en/privacy-tools/sensitive-text-redactor): Detect and redact sensitive information locally before sharing text. Review matches, keep false positives, and add your own redaction ranges.
+- [Sensitive File Redactor](https://webify.tools/en/privacy-tools/sensitive-file-redactor): Redact sensitive information in text, data, Word and Excel files locally. Review real matches and download a validated output; Office rebuilds require your confirmation.
 - [Screenshot Redactor](https://webify.tools/en/privacy-tools/screenshot-redactor): Blur, pixelate, or cover sensitive areas in screenshots directly in your browser.
 - [Remove Metadata](https://webify.tools/en/privacy-tools/remove-metadata): Remove metadata from images directly in your browser.
 
@@ -93,9 +95,9 @@ The homepage also lists these ideas without an available tool registration or wo
 
 ## Public page inventory
 
-175 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
+185 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
 
-### English (en) — 35 pages
+### English (en) — 37 pages
 
 #### General Information
 
@@ -1026,6 +1028,38 @@ The first H.264 video stream in MP4 or VP8/VP9 stream in WebM is copied. Only th
 
 #### Privacy Tools
 
+##### Sensitive Text Redactor
+
+- Canonical URL: [https://webify.tools/en/privacy-tools/sensitive-text-redactor](https://webify.tools/en/privacy-tools/sensitive-text-redactor)
+- Title: Redact Sensitive Text Locally in Your Browser | Webify
+- Description: Redact emails, phone numbers, IPv4 addresses, Luhn-valid card numbers and common credentials locally. Review matches, mask selected text and copy the actual result.
+
+- Status: Available
+- Category: Privacy Tools
+- Purpose: Detect and redact sensitive information locally before sharing text. Review matches, keep false positives, and add your own redaction ranges.
+- Input formats: Plain text, including Unicode, whitespace and line breaks.
+- Output: Redacted text with \[REDACTED\], a type-specific partial mask, or a custom replacement; explicit Keep decisions remain visible.
+- How to use: Enter text, choose detection types and a replacement style, review matches or add a selection, then copy the result.
+- Limitations: Up to 2 million UTF-16 code units and 10,000 matches. IPv4 only. Detection is heuristic and may miss information; review the entire result. A partial mask intentionally retains some characters.
+
+**File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+##### Sensitive File Redactor
+
+- Canonical URL: [https://webify.tools/en/privacy-tools/sensitive-file-redactor](https://webify.tools/en/privacy-tools/sensitive-file-redactor)
+- Title: Redact Sensitive Data in Files Locally | Webify
+- Description: Scan and redact TXT, MD, LOG, JSON, CSV, DOC/DOCX and XLS/XLSX locally. Review matches, confirm Office compatibility changes and download a validated redacted file.
+
+- Status: Available
+- Category: Privacy Tools
+- Purpose: Redact sensitive information in text, data, Word and Excel files locally. Review real matches and download a validated output; Office rebuilds require your confirmation.
+- Input formats: One TXT, MD, LOG, JSON, CSV, DOC, DOCX, XLS or XLSX file, verified from its content.
+- Output: Same-format text/data output; rebuilt DOCX or data-only XLS/XLSX. Legacy DOC converts to a new DOCX with explicit confirmation.
+- How to use: Select a file, scan locally, review Keep/Redact decisions and compatibility notices, confirm any rebuild, apply, validate and download.
+- Limitations: 10 MiB input; 2 million UTF-16 code units; 500,000 per structured segment; 10,000 matches; 100,000 cells and 64 sheets. ZIP: 64 MiB expanded, 12 MiB per entry, ratio 200. Tasks time out after 30 seconds. Office layout and unsupported objects may be lost; images are not OCR-scanned.
+
+**File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
 ##### Screenshot Redactor
 
 - Canonical URL: [https://webify.tools/en/privacy-tools/screenshot-redactor](https://webify.tools/en/privacy-tools/screenshot-redactor)
@@ -1076,7 +1110,7 @@ The first H.264 video stream in MP4 or VP8/VP9 stream in WebM is copied. Only th
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
-### 简体中文 (zh-cn) — 35 pages
+### 简体中文 (zh-cn) — 37 pages
 
 #### General Information
 
@@ -2007,6 +2041,38 @@ LUFS 用于衡量一段时间内感知到的响度。−16 LUFS 比 −24 LUFS �
 
 #### 隐私工具
 
+##### 敏感文本脱敏
+
+- Canonical URL: [https://webify.tools/zh-cn/privacy-tools/sensitive-text-redactor](https://webify.tools/zh-cn/privacy-tools/sensitive-text-redactor)
+- Title: 敏感文本脱敏：浏览器本地处理 | Webify
+- Description: 在浏览器本地脱敏邮箱、电话、IPv4、通过 Luhn 校验的卡号及常见凭据。支持人工复核、手动选区和复制真实结果。
+
+- Status: Available
+- Category: 隐私工具
+- Purpose: 在本地检测并脱敏文本中的敏感信息，分享前可审阅命中、保留误报并手动添加脱敏范围。
+- 输入格式: 纯文本，支持 Unicode、空格和换行。
+- 输出结果: 使用 \[REDACTED\]、按类型区分的部分掩码或自定义文本替换；明确保留的命中仍会显示。
+- 使用方法: 输入文本，选择规则和替换方式，审阅命中或添加手动选区，再复制结果。
+- 限制: 最多 200 万 UTF-16 码元、1 万命中。仅支持 IPv4。检测可能遗漏信息，请检查全文；部分掩码会有意保留部分字符。
+
+**文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+##### 敏感文件脱敏
+
+- Canonical URL: [https://webify.tools/zh-cn/privacy-tools/sensitive-file-redactor](https://webify.tools/zh-cn/privacy-tools/sensitive-file-redactor)
+- Title: 敏感文件脱敏：本地扫描与验证导出 | Webify
+- Description: 本地扫描并脱敏 TXT、MD、LOG、JSON、CSV、DOC/DOCX 和 XLS/XLSX。人工复核并确认 Office 兼容性变化后下载验证过的文件。
+
+- Status: Available
+- Category: 隐私工具
+- Purpose: 在本地脱敏文本、数据、Word 和 Excel 文件。审阅真实命中后下载经过验证的输出；Office 重建需要明确确认。
+- 输入格式: 单个 TXT、MD、LOG、JSON、CSV、DOC、DOCX、XLS 或 XLSX 文件，按真实内容校验格式。
+- 输出结果: 文本和数据保留原格式；DOCX 重建文档，XLS/XLSX 仅数据导出。旧版 DOC 经确认后转换为新 DOCX。
+- 使用方法: 选择文件并本地扫描，审阅保留或脱敏决定及兼容性提示，确认重建后应用、验证并下载。
+- 限制: 输入最大 10 MiB；200 万 UTF-16 码元，结构化片段最多 50 万；1 万命中、10 万单元格、64 张工作表。ZIP 解压后总计 64 MiB、单项 12 MiB、压缩比 200。任务 30 秒超时。Office 排版和不支持的对象可能丢失，不识别图片内文字。
+
+**文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
 ##### 截图遮盖
 
 - Canonical URL: [https://webify.tools/zh-cn/privacy-tools/screenshot-redactor](https://webify.tools/zh-cn/privacy-tools/screenshot-redactor)
@@ -2057,7 +2123,7 @@ LUFS 用于衡量一段时间内感知到的响度。−16 LUFS 比 −24 LUFS �
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
-### 繁體中文 (zh-tw) — 35 pages
+### 繁體中文 (zh-tw) — 37 pages
 
 #### General Information
 
@@ -2988,6 +3054,38 @@ LUFS 用於衡量一段時間內感知到的響度。−16 LUFS 比 −24 LUFS �
 
 #### 隱私工具
 
+##### 敏感文字遮蔽
+
+- Canonical URL: [https://webify.tools/zh-tw/privacy-tools/sensitive-text-redactor](https://webify.tools/zh-tw/privacy-tools/sensitive-text-redactor)
+- Title: 敏感文字遮蔽：瀏覽器本機處理 | Webify
+- Description: 在瀏覽器本機遮蔽電子郵件、電話、IPv4、通過 Luhn 驗證的卡號與常見憑證。支援人工檢閱、手動選取與複製實際結果。
+
+- Status: Available
+- Category: 隱私工具
+- Purpose: 在本機偵測並遮蔽文字中的敏感資訊，分享前可檢閱命中、保留誤判並手動加入遮蔽範圍。
+- 輸入格式: 純文字，支援 Unicode、空格與換行。
+- 輸出結果: 使用 \[REDACTED\]、依類型區分的部分遮蔽或自訂文字取代；明確保留的命中仍會顯示。
+- 使用方法: 輸入文字，選擇規則與取代方式，檢閱命中或加入手動選取範圍，再複製結果。
+- 限制: 最多 200 萬 UTF-16 碼元、1 萬命中。僅支援 IPv4。偵測可能遺漏資訊，請檢查全文；部分遮蔽會刻意保留部分字元。
+
+**檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+##### 敏感檔案遮蔽
+
+- Canonical URL: [https://webify.tools/zh-tw/privacy-tools/sensitive-file-redactor](https://webify.tools/zh-tw/privacy-tools/sensitive-file-redactor)
+- Title: 敏感檔案遮蔽：本機掃描與驗證匯出 | Webify
+- Description: 本機掃描並遮蔽 TXT、MD、LOG、JSON、CSV、DOC/DOCX 與 XLS/XLSX。檢閱並確認 Office 相容性變更後下載通過驗證的檔案。
+
+- Status: Available
+- Category: 隱私工具
+- Purpose: 在本機遮蔽文字、資料、Word 與 Excel 檔案。檢閱實際命中後下載通過驗證的輸出；Office 重建須明確確認。
+- 輸入格式: 單一 TXT、MD、LOG、JSON、CSV、DOC、DOCX、XLS 或 XLSX 檔案，依實際內容驗證格式。
+- 輸出結果: 文字與資料保留原格式；DOCX 重建文件，XLS/XLSX 僅資料匯出。舊版 DOC 經確認後轉成新 DOCX。
+- 使用方法: 選擇檔案並在本機掃描，檢閱保留或遮蔽的決定及相容性提示，確認重建後套用、驗證並下載。
+- 限制: 輸入最大 10 MiB；200 萬 UTF-16 碼元，結構化片段最多 50 萬；1 萬命中、10 萬儲存格、64 張工作表。ZIP 展開後總計 64 MiB、單項 12 MiB、壓縮比 200。工作 30 秒逾時。Office 版面配置與非支援物件可能遺失，不辨識圖片內文字。
+
+**檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
 ##### 截圖遮蓋
 
 - Canonical URL: [https://webify.tools/zh-tw/privacy-tools/screenshot-redactor](https://webify.tools/zh-tw/privacy-tools/screenshot-redactor)
@@ -3038,7 +3136,7 @@ LUFS 用於衡量一段時間內感知到的響度。−16 LUFS 比 −24 LUFS �
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
-### 日本語 (ja) — 35 pages
+### 日本語 (ja) — 37 pages
 
 #### General Information
 
@@ -3969,6 +4067,38 @@ MP4 の最初の H.264 映像、または WebM の最初の VP8/VP9 映像をコ
 
 #### プライバシーツール
 
+##### 機密テキストのマスキング
+
+- Canonical URL: [https://webify.tools/ja/privacy-tools/sensitive-text-redactor](https://webify.tools/ja/privacy-tools/sensitive-text-redactor)
+- Title: 機密テキストをブラウザー内でマスキング | Webify
+- Description: メール、電話、IPv4、Luhn 検証済みカード番号、一般的な認証情報をローカルでマスキング。一致項目の確認、手動選択、実際の結果のコピーに対応します。
+
+- Status: Available
+- Category: プライバシーツール
+- Purpose: テキスト内の機密情報をブラウザー内で検出してマスキングします。一致項目を確認し、誤検出を保持したり手動で範囲を追加したりできます。
+- 入力形式: Unicode、空白、改行を含むプレーンテキスト。
+- 出力: \[REDACTED\]、種類別の一部マスキング、任意の文字列による出力。明示的に保持した一致項目は残ります。
+- 使い方: 入力して検出対象と置換方法を選び、一致項目や手動範囲を確認して結果をコピーします。
+- 制限: UTF-16 コード単位で最大 200 万、一致項目 1 万件。IPv4 のみ。検出には見落としがあります。一部マスキングは一部の文字を残します。
+
+**ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+##### 機密ファイルのマスキング
+
+- Canonical URL: [https://webify.tools/ja/privacy-tools/sensitive-file-redactor](https://webify.tools/ja/privacy-tools/sensitive-file-redactor)
+- Title: ファイルの機密情報をローカルでマスキング | Webify
+- Description: TXT、MD、LOG、JSON、CSV、DOC/DOCX、XLS/XLSX をローカルでスキャン。一致項目と Office の互換性変更を確認し、検証済みのファイルをダウンロードできます。
+
+- Status: Available
+- Category: プライバシーツール
+- Purpose: テキスト、データ、Word、Excel の機密情報をローカルでマスキングします。実際の一致項目を確認し、検証済みの出力を保存できます。Office の再構築には同意が必要です。
+- 入力形式: TXT、MD、LOG、JSON、CSV、DOC、DOCX、XLS、XLSX のうち 1 ファイル。内容から形式を検証します。
+- 出力: テキスト・データは元の形式。DOCX は再構築、XLS/XLSX はデータのみ。旧 DOC は同意後に新しい DOCX に変換します。
+- 使い方: ファイルを選んでスキャンし、保持・マスキングと互換性の注意を確認します。再構築に同意して適用・検証し、保存します。
+- 制限: 入力 10 MiB、UTF-16 コード単位で 200 万、構造化セグメントごとに 50 万、一致 1 万、セル 10 万、シート 64 枚。ZIP 展開合計 64 MiB、各項目 12 MiB、圧縮比 200。処理は 30 秒でタイムアウトします。非対応オブジェクトやレイアウトは失われる場合があり、画像 OCR は行いません。
+
+**ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
 ##### スクリーンショット墨消し
 
 - Canonical URL: [https://webify.tools/ja/privacy-tools/screenshot-redactor](https://webify.tools/ja/privacy-tools/screenshot-redactor)
@@ -4019,7 +4149,7 @@ MP4 の最初の H.264 映像、または WebM の最初の VP8/VP9 映像をコ
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
-### Español (es) — 35 pages
+### Español (es) — 37 pages
 
 #### General Information
 
@@ -4949,6 +5079,38 @@ Esta página solo reduce audio por encima del objetivo. Si el original ya está 
 Se copia el primer vídeo H.264 de un MP4 o VP8/VP9 de un WebM. Solo el audio principal se normaliza a AAC u Opus a 48 kHz. Se omiten las pistas adicionales de audio y vídeo, los subtítulos y los datos.
 
 #### Herramientas de privacidad
+
+##### Ocultar datos sensibles en texto
+
+- Canonical URL: [https://webify.tools/es/privacy-tools/sensitive-text-redactor](https://webify.tools/es/privacy-tools/sensitive-text-redactor)
+- Title: Ocultar datos sensibles en texto de forma local | Webify
+- Description: Oculta correos, teléfonos, IPv4, tarjetas validadas con Luhn y credenciales comunes en el navegador. Revisa coincidencias, selecciona rangos y copia el resultado real.
+
+- Status: Available
+- Category: Herramientas de privacidad
+- Purpose: Detecta y oculta información sensible localmente antes de compartir texto. Revisa coincidencias, conserva falsos positivos y añade tus propios rangos.
+- Formatos de entrada: Texto sin formato, incluidos Unicode, espacios y saltos de línea.
+- Resultado: Texto con \[REDACTED\], una máscara según el tipo o una sustitución personalizada. Las coincidencias marcadas para conservar permanecen visibles.
+- Cómo usar: Introduce texto, elige reglas y estilo, revisa coincidencias o añade una selección y copia el resultado.
+- Limitaciones: Hasta 2 millones de unidades UTF-16 y 10.000 coincidencias. Solo IPv4. La detección puede omitir información: revisa toda la salida. Una máscara parcial conserva algunos caracteres.
+
+**Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+##### Ocultar datos sensibles en archivos
+
+- Canonical URL: [https://webify.tools/es/privacy-tools/sensitive-file-redactor](https://webify.tools/es/privacy-tools/sensitive-file-redactor)
+- Title: Ocultar datos sensibles en archivos de forma local | Webify
+- Description: Analiza y oculta datos en TXT, MD, LOG, JSON, CSV, DOC/DOCX y XLS/XLSX localmente. Revisa coincidencias y cambios de compatibilidad de Office antes de descargar una salida validada.
+
+- Status: Available
+- Category: Herramientas de privacidad
+- Purpose: Oculta información sensible en archivos de texto, datos, Word y Excel de forma local. Revisa coincidencias reales y descarga una salida validada; la reconstrucción de Office requiere confirmación.
+- Formatos de entrada: Un archivo TXT, MD, LOG, JSON, CSV, DOC, DOCX, XLS o XLSX cuyo formato se comprueba por el contenido.
+- Resultado: Texto y datos en el formato original; DOCX reconstruido o XLS/XLSX solo con datos. El DOC antiguo pasa a un DOCX nuevo con confirmación.
+- Cómo usar: Selecciona, analiza localmente, revisa decisiones y avisos, confirma la reconstrucción, aplica los cambios, valida y descarga.
+- Limitaciones: Entrada de 10 MiB; 2 millones de unidades UTF-16; 500.000 por segmento estructurado; 10.000 coincidencias; 100.000 celdas y 64 hojas. ZIP: 64 MiB expandidos, 12 MiB por entrada y relación 200. Límite de 30 segundos por tarea. Puede perderse diseño y objetos no admitidos. No hay OCR de imágenes.
+
+**Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
 
 ##### Redactor de capturas de pantalla
 

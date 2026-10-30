@@ -1,3 +1,4 @@
+import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
 import { videoLoudnessCopy } from './video-loudness'
 import type { Messages } from './en'
@@ -325,6 +326,8 @@ export const messages = {
     localProcessing: '所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。',
   },
   tools: {
+    'sensitive-text-redactor': sensitiveRedactorCopy['zh-tw'].text,
+    'sensitive-file-redactor': sensitiveRedactorCopy['zh-tw'].file,
     'increase-video-volume': videoLoudnessCopy['zh-tw'].increase,
     'decrease-video-volume': videoLoudnessCopy['zh-tw'].decrease,
     'exif-viewer': {
@@ -850,6 +853,7 @@ export const messages = {
     drop: '將圖片拖放到這裡',
   },
   pages: {
+    redaction: sensitiveRedactorCopy['zh-tw'].ui,
     pngdeer: pngdeerCopy['zh-tw'].ui,
     loudness: videoLoudnessCopy['zh-tw'].ui,
     compress: {

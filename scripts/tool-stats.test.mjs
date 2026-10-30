@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { createApp, createRouter, defineEventHandler, toWebHandler } from 'h3'
 import { getPlatformProxy } from 'wrangler'
+import { tools } from '../app/data/tools.ts'
 import pixelHandler from '../server/api/stats/[tool].get.ts'
 import statsHandler from '../server/api/tool-stats.get.ts'
 
@@ -55,7 +56,7 @@ test('pixel and batch stats use the real local D1 binding', async (t) => {
   })
 
   await t.test('invalid, long, localized, and coming-soon IDs never create rows', async () => {
-    const rejected = ['random-garbage', 'crop-image', '__proto__', 'x'.repeat(101),
+    const rejected = ['random-garbage', ...tools.filter(tool => tool.status === 'coming').map(tool => tool.id), '__proto__', 'x'.repeat(101),
       '%27%3BDELETE%20FROM%20tool_stats%3B--']
     for (const tool of rejected) {
       const response = await request(`/api/stats/${tool}`)
@@ -72,7 +73,8 @@ test('pixel and batch stats use the real local D1 binding', async (t) => {
   })
 
   await t.test('stats expose only ready tool IDs and counts, never timestamp metadata', async () => {
-    await db.prepare('INSERT INTO tool_stats VALUES (?, ?, ?)').bind('crop-image', 99, 0).run()
+    const unavailableId = tools.find(tool => tool.status === 'coming')?.id ?? 'unregistered-tool'
+    await db.prepare('INSERT INTO tool_stats VALUES (?, ?, ?)').bind(unavailableId, 99, 0).run()
     const counts = await (await request('/api/tool-stats')).json()
     assert.deepEqual(counts, { 'compress-image': 23, 'resize-image': 1 })
     const columns = await db.prepare('PRAGMA table_info(tool_stats)').all()
