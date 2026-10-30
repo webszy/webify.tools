@@ -1,0 +1,391 @@
+{
+  "completion_gate": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "acceptance_criteria": [
+      {
+        "criterion": "New independent pngdeer page matching the selected PNG Optimizer UI with local single-thread WASM, validation, cancellation, actual results and cleanup",
+        "result": "UNVERIFIED",
+        "evidence": [
+          "implementation",
+          "wasm",
+          "review"
+        ]
+      },
+      {
+        "criterion": "Five-language registry, SEO, sitemap and llms integration",
+        "result": "UNVERIFIED",
+        "evidence": [
+          "catalog",
+          "llms"
+        ]
+      },
+      {
+        "criterion": "Browser and production verification requested in task",
+        "result": "UNVERIFIED",
+        "evidence": [
+          "remaining"
+        ]
+      }
+    ],
+    "validation_results": [
+      {
+        "check": "PNG validation and five-language catalogs",
+        "required": true,
+        "result": "PASS",
+        "command": "8 tests",
+        "working_directory": "/Users/apple/Desktop/Project/webify.tools",
+        "exit_code": 0,
+        "reason": "8 tests",
+        "evidence": [
+          "checks"
+        ]
+      },
+      {
+        "check": "Processing/PNG/catalog/sitemap/structured-data regressions",
+        "required": true,
+        "result": "PASS",
+        "command": "33 tests",
+        "working_directory": "/Users/apple/Desktop/Project/webify.tools",
+        "exit_code": 0,
+        "reason": "33 tests",
+        "evidence": [
+          "checks"
+        ]
+      },
+      {
+        "check": "Real WASM PNG compression and memory",
+        "required": true,
+        "result": "PASS",
+        "command": "5 tests",
+        "working_directory": "/Users/apple/Desktop/Project/webify.tools",
+        "exit_code": 0,
+        "reason": "5 tests",
+        "evidence": [
+          "checks"
+        ]
+      },
+      {
+        "check": "llms generation/freshness and tests",
+        "required": true,
+        "result": "PASS",
+        "command": "175 URLs; 8 tests",
+        "working_directory": "/Users/apple/Desktop/Project/webify.tools",
+        "exit_code": 0,
+        "reason": "175 URLs; 8 tests",
+        "evidence": [
+          "checks"
+        ]
+      },
+      {
+        "check": "ESLint",
+        "required": true,
+        "result": "PASS",
+        "command": "exit 0",
+        "working_directory": "/Users/apple/Desktop/Project/webify.tools",
+        "exit_code": 0,
+        "reason": "exit 0",
+        "evidence": [
+          "checks"
+        ]
+      },
+      {
+        "check": "Nuxt typecheck",
+        "required": true,
+        "result": "PASS",
+        "command": "exit 0",
+        "working_directory": "/Users/apple/Desktop/Project/webify.tools",
+        "exit_code": 0,
+        "reason": "exit 0",
+        "evidence": [
+          "checks"
+        ]
+      },
+      {
+        "check": "Application build, Chrome and live SEO/GEO requests",
+        "required": true,
+        "result": "NOT_RUN",
+        "command": "User instruction not to compile/run application after modifications",
+        "working_directory": "/Users/apple/Desktop/Project/webify.tools",
+        "exit_code": null,
+        "reason": "User instruction not to compile/run application after modifications",
+        "evidence": [
+          "checks"
+        ]
+      },
+      {
+        "check": "Format expansion static checks",
+        "required": true,
+        "result": "PASS",
+        "command": "Scoped ESLint, Nuxt typecheck, validation/catalog tests, llms --check, git diff --check",
+        "working_directory": "/Users/apple/Desktop/Project/webify.tools",
+        "exit_code": 0,
+        "reason": "10 tests passed; no application build or runtime format acceptance",
+        "evidence": [
+          "format-checks"
+        ]
+      }
+    ],
+    "changed_files": [
+      {
+        "path": "app/composables/usePngdeerOutput.ts",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      },
+      {
+        "path": "app/i18n/pngdeer.ts",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      },
+      {
+        "path": "app/pages/compress-image-with-pngdeer.vue",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      },
+      {
+        "path": "app/processing/pngdeer/pngdeer.worker.ts",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      },
+      {
+        "path": "app/processing/pngdeer/processor.ts",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      },
+      {
+        "path": "app/processing/pngdeer/validation.test.ts",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      },
+      {
+        "path": "app/processing/pngdeer/validation.ts",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      },
+      {
+        "path": "docs/PNGDEER_INTEGRATION.md",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      },
+      {
+        "path": "public/vendor/pngdeer/LICENSE.txt",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      },
+      {
+        "path": "public/vendor/pngdeer/THIRD_PARTY_LICENSES.txt",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      },
+      {
+        "path": "public/vendor/pngdeer/e7446d6e/pngdeer_wasm.js",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      },
+      {
+        "path": "public/vendor/pngdeer/e7446d6e/pngdeer_wasm_bg.wasm",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      },
+      {
+        "path": "public/vendor/pngdeer/provenance.json",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      },
+      {
+        "path": "scripts/build-pngdeer.sh",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      },
+      {
+        "path": "scripts/pngdeer-wasm.test.mjs",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      },
+      {
+        "path": "app/data/tools.ts",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      },
+      {
+        "path": "app/i18n/en.ts",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      },
+      {
+        "path": "app/i18n/es.ts",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      },
+      {
+        "path": "app/i18n/ja.ts",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      },
+      {
+        "path": "app/i18n/zh-cn.ts",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      },
+      {
+        "path": "app/i18n/zh-tw.ts",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      },
+      {
+        "path": "public/llms-full.txt",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      },
+      {
+        "path": "public/llms.txt",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      },
+      {
+        "path": "scripts/lib/llms.mjs",
+        "change": "Current-agent pngdeer implementation or generated discovery output",
+        "evidence": [
+          "implementation"
+        ]
+      }
+    ],
+    "out_of_scope_changes": [],
+    "known_issues": [
+      {
+        "issue": "pnpm/nvmd launcher did not execute scripts successfully; equivalent direct Node commands used",
+        "impact": "Use working pnpm installation for documented retest commands",
+        "evidence": [
+          "checks"
+        ]
+      },
+      {
+        "issue": "Route and formats expanded to PNG/APNG/JPEG; prior PNG-only test results are historical, not acceptance of the expansion.",
+        "impact": "Re-run format and browser checks before release",
+        "evidence": [
+          "remaining"
+        ]
+      }
+    ],
+    "unverified_items": [
+      {
+        "item": "Chrome UI, cancel/replace/init-failure, all viewports/locales, observed upload absence, production WASM delivery, live SEO/GEO",
+        "reason": "Application was not started or built under supplied repository instruction",
+        "impact": "Not release-verified",
+        "evidence": [
+          "remaining"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "implementation",
+        "kind": "agent_activity",
+        "source": "docs/PNGDEER_INTEGRATION.md",
+        "result": "Implementation and file inventory recorded",
+        "snapshot": "2026-10-30 local uncommitted pngdeer implementation"
+      },
+      {
+        "id": "wasm",
+        "kind": "validation",
+        "source": "/tmp/webify-pngdeer-wasm-tests.log",
+        "result": "5 passed",
+        "snapshot": "2026-10-30 local uncommitted pngdeer implementation"
+      },
+      {
+        "id": "catalog",
+        "kind": "validation",
+        "source": "/tmp/webify-pngdeer-tests.log",
+        "result": "8 passed",
+        "snapshot": "2026-10-30 local uncommitted pngdeer implementation"
+      },
+      {
+        "id": "llms",
+        "kind": "validation",
+        "source": "/tmp/webify-pngdeer-llms-tests.log",
+        "result": "8 passed",
+        "snapshot": "2026-10-30 local uncommitted pngdeer implementation"
+      },
+      {
+        "id": "checks",
+        "kind": "validation",
+        "source": "docs/PNGDEER_INTEGRATION.md",
+        "result": "Checks documented, direct node lint/typecheck exit 0",
+        "snapshot": "2026-10-30 local uncommitted pngdeer implementation"
+      },
+      {
+        "id": "review",
+        "kind": "diff_review",
+        "source": "git diff and new file review",
+        "result": "Original tool pages, global styles and Dock untouched; no uploads or persistence in new code",
+        "snapshot": "2026-10-30 local uncommitted pngdeer implementation"
+      },
+      {
+        "id": "scope",
+        "kind": "scope_compliance",
+        "source": "git status --short",
+        "result": "All changes attributable to requested pngdeer tool",
+        "snapshot": "2026-10-30 local uncommitted pngdeer implementation"
+      },
+      {
+        "id": "remaining",
+        "kind": "agent_activity",
+        "source": "docs/PNGDEER_INTEGRATION.md#retest-steps",
+        "result": "Runtime acceptance remains unverified",
+        "snapshot": "2026-10-30 local uncommitted pngdeer implementation"
+      },
+      {
+        "id": "format-checks",
+        "kind": "validation",
+        "source": "docs/PNGDEER_INTEGRATION.md#format-expansion-2026-10-30",
+        "result": "Scoped lint, typecheck, 10 tests and llms freshness passed",
+        "snapshot": "PNG/APNG/JPEG route expansion 2026-10-30"
+      }
+    ]
+  }
+}

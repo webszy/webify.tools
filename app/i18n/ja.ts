@@ -1,3 +1,4 @@
+import { pngdeerCopy } from './pngdeer'
 import { videoLoudnessCopy } from './video-loudness'
 import type { Messages } from './en'
 
@@ -461,6 +462,7 @@ export const messages = {
       seoTitle: 'HEIC を JPG に変換 — iPhone 写真の変換 | Webify',
       seoDescription: 'iPhone の HEIC・HEIF 写真をブラウザで JPG に変換できます。無料でプライベート、ファイルは送信されません。',
     },
+    'compress-image-with-pngdeer': pngdeerCopy['ja'].tool,
     'png-optimizer': {
       facts: {
         input: '静止画の PNG 画像。',
@@ -848,6 +850,7 @@ export const messages = {
     drop: '画像をここにドロップ',
   },
   pages: {
+    pngdeer: pngdeerCopy['ja'].ui,
     loudness: videoLoudnessCopy['ja'].ui,
     compress: {
       drop: '画像をここにドロップ',

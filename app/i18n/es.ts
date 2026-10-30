@@ -1,3 +1,4 @@
+import { pngdeerCopy } from './pngdeer'
 import { videoLoudnessCopy } from './video-loudness'
 import type { Messages } from './en'
 
@@ -459,6 +460,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       seoTitle: 'Convertir HEIC a JPG — Fotos de iPhone | Webify',
       seoDescription: 'Convierte fotos HEIC y HEIF del iPhone a JPG en tu navegador. Gratis, privado y sin subir archivos.',
     },
+    'compress-image-with-pngdeer': pngdeerCopy['es'].tool,
     'png-optimizer': {
       facts: {
         input: 'Imágenes PNG estáticas.',
@@ -846,6 +848,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     drop: 'Suelta tu imagen aquí',
   },
   pages: {
+    pngdeer: pngdeerCopy['es'].ui,
     loudness: videoLoudnessCopy['es'].ui,
     compress: {
       drop: 'Suelta tu imagen aquí',

@@ -1,3 +1,4 @@
+import { pngdeerCopy } from './pngdeer'
 import { videoLoudnessCopy } from './video-loudness'
 import type { ToolCategorySlug } from '~/data/tool-categories'
 import type { HomeCategory } from '~/data/home-categories'
@@ -466,6 +467,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       seoTitle: 'HEIC to JPG Converter — Convert iPhone Photos | Webify',
       seoDescription: 'Convert HEIC and HEIF photos from iPhone to JPG in your browser. Free, private, and no files are uploaded.',
     },
+    'compress-image-with-pngdeer': pngdeerCopy['en'].tool,
     'png-optimizer': {
       facts: {
         input: 'Static PNG images.',
@@ -853,6 +855,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     drop: 'Drop your image here',
   },
   pages: {
+    pngdeer: pngdeerCopy['en'].ui,
     loudness: videoLoudnessCopy['en'].ui,
     compress: {
       drop: 'Drop your image here',

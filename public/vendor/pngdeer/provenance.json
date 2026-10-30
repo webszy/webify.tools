@@ -1,0 +1,17 @@
+{
+  "upstream": "https://github.com/heydeer/pngdeer",
+  "commit": "e7446d6e67d899fba2a0626338a9140ee33a436f",
+  "threading": "single",
+  "wasmBindgen": "0.2.129",
+  "target": "wasm32-unknown-unknown",
+  "cargoFlags": [
+    "--release",
+    "--locked",
+    "-p",
+    "pngdeer-wasm"
+  ],
+  "sha256": {
+    "pngdeer_wasm.js": "9e990aa28b18e2ea58dcaf31a4d091db8dd5ce4a2ba13c579c31a127dc4aa21f",
+    "pngdeer_wasm_bg.wasm": "8582585c20373c8eb8943c61645a991c0d1e86fa8717b61711cfe45966f20c76"
+  }
+}

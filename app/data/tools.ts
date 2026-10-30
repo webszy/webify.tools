@@ -32,6 +32,7 @@ const toolDefinitions = [
   { id: 'convert-image', url: '/image-tools/convert-image', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-arrow-right-left', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'crop-image', url: '/image-tools/crop-image', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-crop', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'heic-to-jpg', url: '/image-tools/heic-to-jpg', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-smartphone', localOnly: true, indexable: true, tone: 'neutral' },
+  { id: 'compress-image-with-pngdeer', url: '/compress-image-with-pngdeer', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-shrink', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'png-optimizer', url: '/image-tools/png-optimizer', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-file-check', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'app-icon-alpha-remover', url: '/image-tools/app-icon-alpha-remover', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-layers', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'svg-optimizer', url: '/image-tools/svg-optimizer', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-code', localOnly: true, indexable: true, tone: 'neutral' },

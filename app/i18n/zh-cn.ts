@@ -1,3 +1,4 @@
+import { pngdeerCopy } from './pngdeer'
 import { videoLoudnessCopy } from './video-loudness'
 import type { Messages } from './en'
 
@@ -461,6 +462,7 @@ export const messages = {
       seoTitle: 'HEIC 转 JPG — 在线转换 iPhone 照片 | Webify',
       seoDescription: '在浏览器中把 iPhone 的 HEIC、HEIF 照片转换为 JPG。免费、私密，文件不会上传。',
     },
+    'compress-image-with-pngdeer': pngdeerCopy['zh-cn'].tool,
     'png-optimizer': {
       facts: {
         input: '静态 PNG 图片。',
@@ -848,6 +850,7 @@ export const messages = {
     drop: '将图片拖到这里',
   },
   pages: {
+    pngdeer: pngdeerCopy['zh-cn'].ui,
     loudness: videoLoudnessCopy['zh-cn'].ui,
     compress: {
       drop: '将图片拖到这里',
