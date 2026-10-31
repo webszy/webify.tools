@@ -1,0 +1,47 @@
+(node:62273) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS en: real live output, rules, Keep/Redact, partial/custom, manual Unicode selection, clipboard, clear
+PASS zh-cn: real live output, rules, Keep/Redact, partial/custom, manual Unicode selection, clipboard, clear
+PASS zh-tw: real live output, rules, Keep/Redact, partial/custom, manual Unicode selection, clipboard, clear
+PASS ja: real live output, rules, Keep/Redact, partial/custom, manual Unicode selection, clipboard, clear
+PASS es: real live output, rules, Keep/Redact, partial/custom, manual Unicode selection, clipboard, clear
+PASS Long text uses a Worker; replacement cancels stale work and releases it
+PASS txt: real scan/review/export, compatibility confirmation, downloaded content and structure validated
+PASS md: real scan/review/export, compatibility confirmation, downloaded content and structure validated
+PASS log: real scan/review/export, compatibility confirmation, downloaded content and structure validated
+PASS json: real scan/review/export, compatibility confirmation, downloaded content and structure validated
+PASS csv: real scan/review/export, compatibility confirmation, downloaded content and structure validated
+PASS docx: real scan/review/export, compatibility confirmation, downloaded content and structure validated
+PASS xlsx: real scan/review/export, compatibility confirmation, downloaded content and structure validated
+PASS xls: real scan/review/export, compatibility confirmation, downloaded content and structure validated
+PASS doc: real scan/review/export, compatibility confirmation, downloaded content and structure validated
+PASS Real encrypted DOC, DOCX, XLS and XLSX fail safely with disabled download
+PASS Malformed files, invalid encoding, size/empty errors, cancellation and recovery
+PASS en: 1440×1000 initial/success/error, long names and unobscured actions
+PASS en: 1366×768 initial/success/error, long names and unobscured actions
+PASS en: 768×1024 initial/success/error, long names and unobscured actions
+PASS en: 390×844 initial/success/error, long names and unobscured actions
+PASS en: 320×740 initial/success/error, long names and unobscured actions
+PASS zh-cn: 1440×1000 initial/success/error, long names and unobscured actions
+PASS zh-cn: 1366×768 initial/success/error, long names and unobscured actions
+PASS zh-cn: 768×1024 initial/success/error, long names and unobscured actions
+PASS zh-cn: 390×844 initial/success/error, long names and unobscured actions
+PASS zh-cn: 320×740 initial/success/error, long names and unobscured actions
+PASS zh-tw: 1440×1000 initial/success/error, long names and unobscured actions
+PASS zh-tw: 1366×768 initial/success/error, long names and unobscured actions
+PASS zh-tw: 768×1024 initial/success/error, long names and unobscured actions
+PASS zh-tw: 390×844 initial/success/error, long names and unobscured actions
+PASS zh-tw: 320×740 initial/success/error, long names and unobscured actions
+PASS ja: 1440×1000 initial/success/error, long names and unobscured actions
+PASS ja: 1366×768 initial/success/error, long names and unobscured actions
+PASS ja: 768×1024 initial/success/error, long names and unobscured actions
+PASS ja: 390×844 initial/success/error, long names and unobscured actions
+PASS ja: 320×740 initial/success/error, long names and unobscured actions
+PASS es: 1440×1000 initial/success/error, long names and unobscured actions
+PASS es: 1366×768 initial/success/error, long names and unobscured actions
+PASS es: 768×1024 initial/success/error, long names and unobscured actions
+PASS es: 390×844 initial/success/error, long names and unobscured actions
+PASS es: 320×740 initial/success/error, long names and unobscured actions
+PASS File drag/drop, same-file reselection and Keep output
+PASS Language switching retains the route; reduced motion
+PASS No private network/storage/cookie/URL leaks, external requests, XSS, page or console errors

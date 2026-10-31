@@ -62,13 +62,14 @@ export function useTextRedaction() {
 
   function updateMatches(next: RedactionMatch[]) {
     matches.value = next
+    clearTimeout(copyTimer)
+    copied.value = false
     // A short result can update synchronously; large text uses the same Worker path.
     if (input.value.length < 40_000) {
       try {
         const value = applyRedactions(input.value, next, options.value)
         validateRedactedText(input.value, value, next, options.value)
         output.value = value
-        copied.value = false
         errorKey.value = ''
       }
       catch (cause) { output.value = null; errorKey.value = publicRedactionError(cause) }
@@ -90,11 +91,14 @@ export function useTextRedaction() {
     const value = output.value, token = generation
     try {
       await navigator.clipboard.writeText(value)
-      if (generation !== token) return
+      // Review decisions can change output without starting a new detection job.
+      // Clipboard feedback belongs only to the value that was actually copied.
+      if (generation !== token || output.value !== value) return
+      clearTimeout(copyTimer)
       copied.value = true
       copyTimer = setTimeout(() => { copied.value = false }, 2000)
     }
-    catch { if (generation === token) errorKey.value = 'copyFailed' }
+    catch { if (generation === token && output.value === value) errorKey.value = 'copyFailed' }
   }
 
   function clear(all = false) {

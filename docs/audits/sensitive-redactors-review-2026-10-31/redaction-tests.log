@@ -1,0 +1,69 @@
+$ node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/redaction/*.test.ts scripts/sensitive-redactor-ui.test.mjs scripts/sensitive-redactor-privacy.test.mjs
+(node:63203) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ five detectors use original Unicode offsets and valid boundaries (5.674916ms)
+✔ invalid IP, card and ordinary numeric IDs are rejected (0.975708ms)
+✔ tokens use conservative context and prefixes; overlapping values merge (0.4385ms)
+✔ Keep, manual overlap union and type-specific partial masking are deterministic (0.56725ms)
+✔ custom replacement is literal; unsafe options and split surrogate selections fail (0.583792ms)
+✔ long nonmatching text completes without catastrophic regex backtracking (282.331ms)
+✔ formatted international and Chinese phones, escaped secrets and manual single characters (0.209333ms)
+✔ punctuation around IPv4 is preserved and overlapping manual ranges union without duplicate replacement (0.078291ms)
+✔ a generated redaction label is not treated as another password or Authorization credential (0.073083ms)
+✔ review locations mask credentials inside JSON keys and sheet names (0.157625ms)
+(node:63204) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ TXT, Markdown and LOG preserve UTF encodings, BOM and exact line endings (24.280292ms)
+✔ JSON preserves duplicate keys, numeric precision and layout; replacements are JSON-escaped (14.009292ms)
+✔ CSV keeps quoted multiline cells and rows, escaping replacements and formula prefixes (4.974959ms)
+✔ invalid encoding, malformed JSON/CSV and forged binary extensions fail safely (1.442417ms)
+✔ JSON sensitive non-string scalars require explicit type-change confirmation (1.400375ms)
+✔ CSV formula protection covers whitespace and custom quoted values while retaining row dimensions (0.927959ms)
+(node:63205) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ prefixed credentials are fully covered beyond old regex caps and at token punctuation (3.553958ms)
+✔ Authorization values equal to header words retain the correct original offsets (0.176709ms)
+✔ JWT scanning remains bounded for repeated adversarial prefixes and large valid segments (207.0965ms)
+✔ email detection covers the complete valid domain without retaining continuation labels (0.234792ms)
+✔ XML-invalid replacement characters and unpaired surrogates fail before export (0.365375ms)
+✔ JSON verification checks paths and scalar types, not only value text (8.710875ms)
+✔ review metadata is bounded independently of tiny JSON scalar values (2.525917ms)
+✔ plain adapters and text jobs share matches, Keep decisions and exact Unicode output (5.40675ms)
+✔ all nine genuine formats preserve exactly the explicit Keep decision on reopen/rescan (69.888042ms)
+✔ DOCX safe reconstruction excludes deleted history, comments, macros and arbitrary original parts (3.160083ms)
+✔ XLS and XLSX include very-hidden sheets and discard all original auxiliary carriers (26.969708ms)
+✔ spreadsheet validation rejects unreviewed OOXML parts and OLE streams (8.1095ms)
+✔ legacy Office preflight bounds malicious FAT links, directory cycles and stream sizes before parsing (1.516875ms)
+(node:63206) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ cancelled scan cleanup never terminates a newer file worker (2.514333ms)
+(node:63207) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ DOCX detects across runs, tables, headers, footers and notes; rebuild removes unreviewed parts (13.626542ms)
+✔ real repository Word output is accepted and a generated output reopens independently (45.4835ms)
+✔ ZIP bombs, corrupt records and malicious XML cannot be exported (2.01075ms)
+✔ real Word binary DOC converts only after confirmation and never disguises DOCX as DOC (28.164417ms)
+✔ real password-protected Office files are rejected without extracting or exporting content (14.132792ms)
+(node:63208) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ xlsx: real workbook, hidden sheets, locations, Keep, scalar types and safe rebuild (31.54975ms)
+✔ xls: real workbook, hidden sheets, locations, Keep, scalar types and safe rebuild (23.792125ms)
+✔ spreadsheet content validation refuses renamed text, fake ZIP and excessive sparse ranges (7.628833ms)
+(node:63209) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ sensitive page headers suppress transformation without changing other routes (10.026291ms)
+(node:63210) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ empty and selected files never claim a scan, zero matches, or success (4.405375ms)
+✔ scanning is indeterminate, accessible, cancelable, and does not invent matches (0.54875ms)
+✔ review displays supplied masked matches safely and counts only selected items (9.202166ms)
+✔ no-match review requires human checking; file export can still preserve validated content (0.45525ms)
+✔ error offers retry and completed is rendered only with an explicit completed state (0.302333ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 748.513875

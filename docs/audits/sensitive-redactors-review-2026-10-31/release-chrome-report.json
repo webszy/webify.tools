@@ -1,0 +1,66 @@
+{
+  "origin": "http://localhost:3001",
+  "browser": "156.0.8078.74",
+  "cases": [
+    "Entering a sensitive editor creates a fresh document without prior third-party scripts",
+    "Full credential/domain ranges, correct header offsets and invalid Unicode replacement gating",
+    "Invalid replacement clears old export and Worker, while Retry recovers the previous selection",
+    "Repeated exports reuse one Blob URL; failed validation discards its review and rescan recovers",
+    "Large CSV, 8-sheet XLSX including hidden/very-hidden sheets, and 2,000-paragraph DOCX export/reopen without main-thread stall",
+    "Immediate cancel/rescan completes without a stale cleanup terminating the new Worker",
+    "Five-language expanded limits fit 320px; Office confirmation and mobile download stay operable around Dock",
+    "No private network, log, storage, cookie or URL leaks during release workflows"
+  ],
+  "performance": [
+    {
+      "name": "large-csv.csv",
+      "inputBytes": 544500,
+      "reviewMilliseconds": 112,
+      "processingMilliseconds": 214,
+      "mainThreadMaxIntervalGap": 50,
+      "path": "docs/audits/sensitive-redactors-review-2026-10-31/release-downloads/large-csv.csv-phase3-fictional-private-large-csv.redacted.csv"
+    },
+    {
+      "name": "multi-sheet.xlsx",
+      "inputBytes": 660011,
+      "reviewMilliseconds": 391,
+      "processingMilliseconds": 619,
+      "mainThreadMaxIntervalGap": 59,
+      "path": "docs/audits/sensitive-redactors-review-2026-10-31/release-downloads/multi-sheet.xlsx-phase3-fictional-private-multi-sheet.redacted.xlsx"
+    },
+    {
+      "name": "complex.docx",
+      "inputBytes": 199374,
+      "reviewMilliseconds": 129,
+      "processingMilliseconds": 238,
+      "mainThreadMaxIntervalGap": 50,
+      "path": "docs/audits/sensitive-redactors-review-2026-10-31/release-downloads/complex.docx-phase3-fictional-private-complex.redacted.docx"
+    }
+  ],
+  "privateRequests": [],
+  "externalDuringSensitive": [],
+  "consoleLeaks": [],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "headers": [
+    {
+      "kind": "text",
+      "cacheControl": "private, no-store, no-transform",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "kind": "file",
+      "cacheControl": "private, no-store, no-transform",
+      "referrerPolicy": "no-referrer"
+    },
+    {
+      "kind": "file",
+      "cacheControl": "private, no-store, no-transform",
+      "referrerPolicy": "no-referrer"
+    }
+  ],
+  "screenshots": [
+    "docs/audits/sensitive-redactors-review-2026-10-31/office-review-confirmation-1366.png",
+    "docs/audits/sensitive-redactors-review-2026-10-31/office-download-390.png"
+  ]
+}

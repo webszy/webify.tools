@@ -1,0 +1,25 @@
+(node:62909) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Pagination preserves a Keep decision on the second page; Select All covers all 101 matches
+PASS Manual-only redaction works with all detectors disabled; changing input invalidates the range
+PASS Custom replacement preserves literal dollar syntax and renders HTML as text
+PASS Real download preserves UTF-16LE BOM and CRLF; file HTML payload stays inert in preview
+PASS Text error translations and Retry stay visible and operable in all five languages at 1440/768/390/320px
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: An old clipboard completion must not label a changed output as Copied
+
+2 !== 0
+
+    at file:///Volumes/Development/Workspace/webify.tools/scripts/sensitive-redactor-interactions.e2e.mjs:130:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 2,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.19.0

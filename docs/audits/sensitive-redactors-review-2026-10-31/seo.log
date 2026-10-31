@@ -1,0 +1,6 @@
+$ node --experimental-transform-types --import ./scripts/alias-register.mjs scripts/check-seo.mjs http://localhost:3001 https://webify.tools docs/audits/sensitive-redactors-review-2026-10-31/seo-report.json
+(node:63780) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+SEO audit: 190/190 page/language combinations and 337/337 redirects passed.
+Sitemap audit: 185 URLs checked against page canonicals, robots, and hreflang.
+Invalid route audit: 14/14 HTTP 404 responses passed.

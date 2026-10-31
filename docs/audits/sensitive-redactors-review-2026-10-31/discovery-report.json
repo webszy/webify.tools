@@ -1,0 +1,132 @@
+{
+  "origin": "http://localhost:3001",
+  "site": "https://webify.tools",
+  "sitemap": {
+    "status": 200,
+    "validXml": true,
+    "urls": 185,
+    "unique": true,
+    "registryMatch": true,
+    "llmsCanonicalInventoryMatch": true,
+    "localizedToolUrls": [
+      "https://webify.tools/en/privacy-tools/sensitive-text-redactor",
+      "https://webify.tools/zh-cn/privacy-tools/sensitive-text-redactor",
+      "https://webify.tools/zh-tw/privacy-tools/sensitive-text-redactor",
+      "https://webify.tools/ja/privacy-tools/sensitive-text-redactor",
+      "https://webify.tools/es/privacy-tools/sensitive-text-redactor",
+      "https://webify.tools/en/privacy-tools/sensitive-file-redactor",
+      "https://webify.tools/zh-cn/privacy-tools/sensitive-file-redactor",
+      "https://webify.tools/zh-tw/privacy-tools/sensitive-file-redactor",
+      "https://webify.tools/ja/privacy-tools/sensitive-file-redactor",
+      "https://webify.tools/es/privacy-tools/sensitive-file-redactor"
+    ]
+  },
+  "robots": {
+    "status": 200,
+    "sitemapCorrect": true
+  },
+  "resources": [
+    {
+      "path": "/llms.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 6273,
+      "utf8": true,
+      "sourceAndBuildByteEqual": true
+    },
+    {
+      "path": "/llms-full.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 386649,
+      "utf8": true,
+      "sourceAndBuildByteEqual": true
+    }
+  ],
+  "discovery": [
+    {
+      "path": "/",
+      "status": 200,
+      "toolLinks": [
+        "/en/privacy-tools/sensitive-text-redactor",
+        "/en/privacy-tools/sensitive-file-redactor"
+      ]
+    },
+    {
+      "path": "/en/privacy-tools",
+      "status": 200,
+      "toolLinks": [
+        "/en/privacy-tools/sensitive-text-redactor",
+        "/en/privacy-tools/sensitive-file-redactor"
+      ]
+    },
+    {
+      "path": "/zh-cn/",
+      "status": 200,
+      "toolLinks": [
+        "/zh-cn/privacy-tools/sensitive-text-redactor",
+        "/zh-cn/privacy-tools/sensitive-file-redactor"
+      ]
+    },
+    {
+      "path": "/zh-cn/privacy-tools",
+      "status": 200,
+      "toolLinks": [
+        "/zh-cn/privacy-tools/sensitive-text-redactor",
+        "/zh-cn/privacy-tools/sensitive-file-redactor"
+      ]
+    },
+    {
+      "path": "/zh-tw/",
+      "status": 200,
+      "toolLinks": [
+        "/zh-tw/privacy-tools/sensitive-text-redactor",
+        "/zh-tw/privacy-tools/sensitive-file-redactor"
+      ]
+    },
+    {
+      "path": "/zh-tw/privacy-tools",
+      "status": 200,
+      "toolLinks": [
+        "/zh-tw/privacy-tools/sensitive-text-redactor",
+        "/zh-tw/privacy-tools/sensitive-file-redactor"
+      ]
+    },
+    {
+      "path": "/ja/",
+      "status": 200,
+      "toolLinks": [
+        "/ja/privacy-tools/sensitive-text-redactor",
+        "/ja/privacy-tools/sensitive-file-redactor"
+      ]
+    },
+    {
+      "path": "/ja/privacy-tools",
+      "status": 200,
+      "toolLinks": [
+        "/ja/privacy-tools/sensitive-text-redactor",
+        "/ja/privacy-tools/sensitive-file-redactor"
+      ]
+    },
+    {
+      "path": "/es/",
+      "status": 200,
+      "toolLinks": [
+        "/es/privacy-tools/sensitive-text-redactor",
+        "/es/privacy-tools/sensitive-file-redactor"
+      ]
+    },
+    {
+      "path": "/es/privacy-tools",
+      "status": 200,
+      "toolLinks": [
+        "/es/privacy-tools/sensitive-text-redactor",
+        "/es/privacy-tools/sensitive-file-redactor"
+      ]
+    }
+  ],
+  "llmsIndex": {
+    "links": 43,
+    "allTargetsInValidatedInventoryOrRequestedResources": true
+  }
+}

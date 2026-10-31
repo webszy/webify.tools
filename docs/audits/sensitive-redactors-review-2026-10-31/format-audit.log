@@ -1,0 +1,11 @@
+PASS txt: genuine input, redact-all/Keep output, reopen, rescan and carrier checks
+PASS md: genuine input, redact-all/Keep output, reopen, rescan and carrier checks
+PASS log: genuine input, redact-all/Keep output, reopen, rescan and carrier checks
+PASS json: genuine input, redact-all/Keep output, reopen, rescan and carrier checks
+PASS csv: genuine input, redact-all/Keep output, reopen, rescan and carrier checks
+(node:62028) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS doc: genuine input, redact-all/Keep output, reopen, rescan and carrier checks
+PASS docx: genuine input, redact-all/Keep output, reopen, rescan and carrier checks
+PASS xls: genuine input, redact-all/Keep output, reopen, rescan and carrier checks
+PASS xlsx: genuine input, redact-all/Keep output, reopen, rescan and carrier checks

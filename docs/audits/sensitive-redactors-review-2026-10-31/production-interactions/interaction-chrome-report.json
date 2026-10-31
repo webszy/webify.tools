@@ -1,0 +1,19 @@
+{
+  "origin": "http://127.0.0.1:3002",
+  "browser": "156.0.8078.74",
+  "cases": [
+    "Pagination preserves a Keep decision on the second page; Select All covers all 101 matches",
+    "Manual-only redaction works with all detectors disabled; changing input invalidates the range",
+    "Custom replacement preserves literal dollar syntax and renders HTML as text",
+    "Real download preserves UTF-16LE BOM and CRLF; file HTML payload stays inert in preview",
+    "Text error translations and Retry stay visible and operable in all five languages at 1440/768/390/320px",
+    "Pending clipboard success and failure cannot mark changed output as Copied or replace its review"
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "privateRequests": [],
+  "externalRequests": [],
+  "screenshots": [
+    "docs/audits/sensitive-redactors-review-2026-10-31/production-interactions/zh-cn-text-error-320.png"
+  ]
+}

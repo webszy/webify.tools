@@ -1,0 +1,9 @@
+(node:63692) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Pagination preserves a Keep decision on the second page; Select All covers all 101 matches
+PASS Manual-only redaction works with all detectors disabled; changing input invalidates the range
+PASS Custom replacement preserves literal dollar syntax and renders HTML as text
+PASS Real download preserves UTF-16LE BOM and CRLF; file HTML payload stays inert in preview
+PASS Text error translations and Retry stay visible and operable in all five languages at 1440/768/390/320px
+PASS Pending clipboard success and failure cannot mark changed output as Copied or replace its review
+Chrome interaction audit finished

@@ -1,0 +1,10 @@
+(node:62422) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Entering a sensitive editor creates a fresh document without prior third-party scripts
+PASS Full credential/domain ranges, correct header offsets and invalid Unicode replacement gating
+PASS Invalid replacement clears old export and Worker, while Retry recovers the previous selection
+PASS Repeated exports reuse one Blob URL; failed validation discards its review and rescan recovers
+PASS Large CSV, 8-sheet XLSX including hidden/very-hidden sheets, and 2,000-paragraph DOCX export/reopen without main-thread stall
+PASS Immediate cancel/rescan completes without a stale cleanup terminating the new Worker
+PASS Five-language expanded limits fit 320px; Office confirmation and mobile download stay operable around Dock
+PASS No private network, log, storage, cookie or URL leaks during release workflows

@@ -1,0 +1,19 @@
+$ pnpm generate:llms && node --experimental-transform-types --import ./scripts/alias-register.mjs scripts/check-geo.mjs http://localhost:3001 https://webify.tools docs/audits/sensitive-redactors-review-2026-10-31/geo-report.json
+$ node --experimental-transform-types --import ./scripts/alias-register.mjs scripts/generate-llms.mjs
+(node:63951) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Generated llms.txt and llms-full.txt: 185 unique public URLs
+  en: 37 pages
+  zh-cn: 37 pages
+  zh-tw: 37 pages
+  ja: 37 pages
+  es: 37 pages
+  image-tools: 9 available tools
+  document-tools: 3 available tools
+  text-tools: 2 available tools
+  video-tools: 6 available tools
+  privacy-tools: 4 available tools
+  metadata-tools: 1 available tools
+(node:63979) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+GEO audit: 185/185 rendered page/language cases passed; 125 ready tool fact blocks checked.
