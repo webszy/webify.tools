@@ -1,0 +1,693 @@
+{
+  "browser": "Google Chrome",
+  "origin": "http://localhost:3001",
+  "cases": [
+    "language-switch-en-to-zh-cn",
+    "language-switch-zh-cn-to-en",
+    "language-switch-zh-tw-to-en",
+    "language-switch-ja-to-en",
+    "language-switch-es-to-en",
+    "category-home-command-discovery"
+  ],
+  "exports": [],
+  "layouts": [
+    {
+      "locale": "en",
+      "state": "entry",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "en",
+      "state": "entry",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "en",
+      "state": "entry",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "en",
+      "state": "entry",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "en",
+      "state": "ready",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "en",
+      "state": "ready",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "en",
+      "state": "ready",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "en",
+      "state": "ready",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "en",
+      "state": "processing",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "en",
+      "state": "processing",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "en",
+      "state": "processing",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "en",
+      "state": "processing",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "en",
+      "state": "completed",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "en",
+      "state": "completed",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "en",
+      "state": "completed",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "en",
+      "state": "completed",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "en",
+      "state": "error",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "en",
+      "state": "error",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "en",
+      "state": "error",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "en",
+      "state": "error",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "zh-cn",
+      "state": "entry",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "zh-cn",
+      "state": "entry",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "zh-cn",
+      "state": "entry",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "zh-cn",
+      "state": "entry",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "zh-cn",
+      "state": "ready",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "zh-cn",
+      "state": "ready",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "zh-cn",
+      "state": "ready",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "zh-cn",
+      "state": "ready",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "zh-cn",
+      "state": "processing",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "zh-cn",
+      "state": "processing",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "zh-cn",
+      "state": "processing",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "zh-cn",
+      "state": "processing",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "zh-cn",
+      "state": "completed",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "zh-cn",
+      "state": "completed",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "zh-cn",
+      "state": "completed",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "zh-cn",
+      "state": "completed",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "zh-cn",
+      "state": "error",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "zh-cn",
+      "state": "error",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "zh-cn",
+      "state": "error",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "zh-cn",
+      "state": "error",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "zh-tw",
+      "state": "entry",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "zh-tw",
+      "state": "entry",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "zh-tw",
+      "state": "entry",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "zh-tw",
+      "state": "entry",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "zh-tw",
+      "state": "ready",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "zh-tw",
+      "state": "ready",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "zh-tw",
+      "state": "ready",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "zh-tw",
+      "state": "ready",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "zh-tw",
+      "state": "processing",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "zh-tw",
+      "state": "processing",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "zh-tw",
+      "state": "processing",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "zh-tw",
+      "state": "processing",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "zh-tw",
+      "state": "completed",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "zh-tw",
+      "state": "completed",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "zh-tw",
+      "state": "completed",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "zh-tw",
+      "state": "completed",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "zh-tw",
+      "state": "error",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "zh-tw",
+      "state": "error",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "zh-tw",
+      "state": "error",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "zh-tw",
+      "state": "error",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "ja",
+      "state": "entry",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "ja",
+      "state": "entry",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "ja",
+      "state": "entry",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "ja",
+      "state": "entry",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "ja",
+      "state": "ready",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "ja",
+      "state": "ready",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "ja",
+      "state": "ready",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "ja",
+      "state": "ready",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "ja",
+      "state": "processing",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "ja",
+      "state": "processing",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "ja",
+      "state": "processing",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "ja",
+      "state": "processing",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "ja",
+      "state": "completed",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "ja",
+      "state": "completed",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "ja",
+      "state": "completed",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "ja",
+      "state": "completed",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "ja",
+      "state": "error",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "ja",
+      "state": "error",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "ja",
+      "state": "error",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "ja",
+      "state": "error",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "es",
+      "state": "entry",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "es",
+      "state": "entry",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "es",
+      "state": "entry",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "es",
+      "state": "entry",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "es",
+      "state": "ready",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "es",
+      "state": "ready",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "es",
+      "state": "ready",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "es",
+      "state": "ready",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "es",
+      "state": "processing",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "es",
+      "state": "processing",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "es",
+      "state": "processing",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "es",
+      "state": "processing",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "es",
+      "state": "completed",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "es",
+      "state": "completed",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "es",
+      "state": "completed",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "es",
+      "state": "completed",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "locale": "es",
+      "state": "error",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "locale": "es",
+      "state": "error",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "locale": "es",
+      "state": "error",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "locale": "es",
+      "state": "error",
+      "width": 320,
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/en-entry-1440.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/en-entry-768.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/en-entry-390.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/en-entry-320.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/en-ready-1440.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/en-ready-768.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/en-ready-390.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/en-ready-320.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/en-processing-1440.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/en-processing-768.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/en-processing-390.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/en-processing-320.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/en-completed-1440.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/en-completed-768.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/en-completed-390.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/en-completed-320.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/en-error-1440.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/en-error-768.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/en-error-390.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/en-error-320.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/zh-cn-entry-320.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/zh-cn-processing-320.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/zh-cn-completed-320.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/zh-cn-error-320.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/zh-tw-entry-320.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/zh-tw-processing-320.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/zh-tw-completed-320.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/zh-tw-error-320.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/ja-entry-320.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/ja-processing-320.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/ja-completed-320.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/ja-error-320.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/es-entry-320.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/es-processing-320.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/es-completed-320.png",
+    "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/es-error-320.png"
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "failedRequests": [
+    {
+      "url": "blob:http://localhost:3001/336eb683-8ada-40a8-b852-dfc226b21366",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://localhost:3001/api/stats/video-trimmer?t=1793526380782",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:http://localhost:3001/cf833c37-d216-4081-8d0c-73b1acea6b52",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:http://localhost:3001/ccc0b9a7-cc8b-4545-a6de-d9e0361fbbbc",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:http://localhost:3001/73049ef7-88cd-48e1-af7e-2ed0cd0268b1",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:http://localhost:3001/a06d79a1-837e-48cb-ad7a-980d7b1e779f",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "external": [
+    "https://www.googletagmanager.com/gtag/js",
+    "https://www.googletagmanager.com/gtag/js",
+    "https://www.googletagmanager.com/gtag/js",
+    "https://www.googletagmanager.com/gtag/js",
+    "https://www.googletagmanager.com/gtag/js",
+    "https://www.googletagmanager.com/gtag/js",
+    "https://www.googletagmanager.com/gtag/js"
+  ],
+  "nonGet": [],
+  "wasmRequests": 10,
+  "passed": true
+}

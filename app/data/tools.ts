@@ -25,6 +25,7 @@ export interface Tool {
 }
 
 const toolDefinitions = [
+  { id: 'video-trimmer', url: '/video-trimmer', category: 'video-tools', homeCategory: 'video', status: 'ready', icon: 'i-lucide-scissors', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'sensitive-text-redactor', url: '/privacy-tools/sensitive-text-redactor', category: 'privacy-tools', homeCategory: 'privacy', status: 'ready', indexable: true, icon: 'i-lucide-text-cursor-input', localOnly: true, tone: 'neutral' },
   { id: 'sensitive-file-redactor', url: '/privacy-tools/sensitive-file-redactor', category: 'privacy-tools', homeCategory: 'privacy', status: 'ready', indexable: true, icon: 'i-lucide-file-lock-2', localOnly: true, tone: 'neutral' },
   { id: 'exif-viewer', url: '/metadata-tools/exif-viewer', category: 'metadata-tools', homeCategory: 'others', status: 'ready', icon: 'i-lucide-file-search', localOnly: true, indexable: true, tone: 'neutral' },

@@ -1,0 +1,6 @@
+$ node --experimental-transform-types --import ./scripts/alias-register.mjs scripts/check-seo.mjs http://localhost:3001 http://localhost:3000 docs/audits/video-trimmer-2026-11-01/seo.json
+(node:6529) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+SEO audit: 195/195 page/language combinations and 344/344 redirects passed.
+Sitemap audit: 190 URLs checked against page canonicals, robots, and hreflang.
+Invalid route audit: 14/14 HTTP 404 responses passed.

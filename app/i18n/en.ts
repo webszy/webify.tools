@@ -1,6 +1,7 @@
 import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
 import { videoLoudnessCopy } from './video-loudness'
+import { videoTrimmerCopy } from './video-trimmer'
 import type { ToolCategorySlug } from '~/data/tool-categories'
 import type { HomeCategory } from '~/data/home-categories'
 import type { ToolId } from '~/data/tools'
@@ -331,6 +332,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     localProcessing: 'Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.',
   },
   tools: {
+    'video-trimmer': videoTrimmerCopy['en'].tool,
     'sensitive-text-redactor': sensitiveRedactorCopy['en'].text,
     'sensitive-file-redactor': sensitiveRedactorCopy['en'].file,
     'increase-video-volume': videoLoudnessCopy['en'].increase,
@@ -858,6 +860,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     drop: 'Drop your image here',
   },
   pages: {
+    trimmer: videoTrimmerCopy['en'].ui,
     redaction: sensitiveRedactorCopy['en'].ui,
     pngdeer: pngdeerCopy['en'].ui,
     loudness: videoLoudnessCopy['en'].ui,

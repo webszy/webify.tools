@@ -1,0 +1,81 @@
+{
+  "browser": "Google Chrome",
+  "origin": "http://localhost:3001",
+  "cases": [
+    "engine-load-failure-and-retry",
+    "native-file-drop",
+    "empty-file-and-spoofed-mp4-signature",
+    "cancel-actively-running-720p-wasm-and-recover; invalid-input-mode-switches; reset-cleanup"
+  ],
+  "exports": [
+    {
+      "name": "active-cancel-recovery",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/active-cancel-recovery.mp4",
+      "expected": 2,
+      "actualDuration": 2,
+      "video": "h264",
+      "audio": "aac",
+      "fast": false,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": [
+        {
+          "time": 0.15,
+          "color": "red"
+        },
+        {
+          "time": 0.4,
+          "color": "red"
+        },
+        {
+          "time": 0.65,
+          "color": "red"
+        },
+        {
+          "time": 0.9,
+          "color": "red"
+        },
+        {
+          "time": 1.15,
+          "color": "red"
+        },
+        {
+          "time": 1.4,
+          "color": "red"
+        },
+        {
+          "time": 1.65,
+          "color": "red"
+        }
+      ]
+    }
+  ],
+  "layouts": [],
+  "screenshots": [],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "failedRequests": [
+    {
+      "url": "blob:http://localhost:3001/f2b6fb18-a267-4a27-b66f-ff1f6f240962",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:http://localhost:3001/f2b6fb18-a267-4a27-b66f-ff1f6f240962",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:http://localhost:3001/9865e8f5-cd9b-4f7b-bedf-abd2ab176f87",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:http://localhost:3001/9865e8f5-cd9b-4f7b-bedf-abd2ab176f87",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "external": [
+    "https://www.googletagmanager.com/gtag/js"
+  ],
+  "nonGet": [],
+  "wasmRequests": 5,
+  "passed": true
+}

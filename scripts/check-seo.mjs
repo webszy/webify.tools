@@ -23,7 +23,8 @@ const publicPages = [
   ...toolCategories.map(({ slug }) => ({ path: `/${slug}`, title: `categories.${slug}.name`, description: `categories.${slug}.description` })),
   ...tools.map(({ id, url, status, indexable }) => ({
     path: url, title: `tools.${id}.seoTitle`, description: `tools.${id}.seoDescription`, branded: true,
-    robots: status === 'ready' && indexable ? 'index, follow' : 'noindex', h1: `tools.${id}.name`, h1Optional: status === 'coming',
+    robots: status === 'ready' && indexable ? 'index, follow' : 'noindex',
+    h1: id === 'video-trimmer' ? 'pages.trimmer.heading' : `tools.${id}.name`, h1Optional: status === 'coming',
   })),
 ]
 const redirects = [

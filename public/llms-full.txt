@@ -57,6 +57,7 @@ Technical behavior is shared across locales. Each inventory entry below uses the
 
 ### Video Tools
 
+- [Video Trimmer](https://webify.tools/en/video-trimmer): Trim videos directly in your browser. No uploads required.
 - [Video Frame Extractor](https://webify.tools/en/video-tools/video-frame-extractor): Extract still frames from a video directly in your browser.
 - [Video Thumbnail Generator](https://webify.tools/en/video-tools/video-thumbnail): Create custom video thumbnails from any frame. Crop, add text, and download your cover image — right in your browser.
 - [Video Contact Sheet Generator](https://webify.tools/en/video-tools/video-contact-sheet): Capture frames at even intervals from an MP4 or WebM video and combine them into one image with timestamps.
@@ -95,9 +96,9 @@ The homepage also lists these ideas without an available tool registration or wo
 
 ## Public page inventory
 
-185 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
+190 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
 
-### English (en) — 37 pages
+### English (en) — 38 pages
 
 #### General Information
 
@@ -878,6 +879,60 @@ No. Heading marks, list bullets, emphasis markers, code fences, and link targets
 
 #### Video Tools
 
+##### Video Trimmer
+
+- Canonical URL: [https://webify.tools/en/video-trimmer](https://webify.tools/en/video-trimmer)
+- Title: Video Trimmer Online – Free & Private | Webify
+- Description: Trim videos online for free. Cut clips, select fixed durations, or remove unwanted sections directly in your browser. No uploads required.
+
+- Status: Available
+- Category: Video Tools
+- Purpose: Trim videos directly in your browser. No uploads required.
+- Input formats: One local H.264 MP4 or VP8/VP9 WebM video, with or without audio. AAC, MP3, Opus and Vorbis audio are accepted when decodable. A safety cap of 50 or 100 MiB depends on browser device information; this is not a guarantee that every file will fit in memory. Up to 8.3 megapixels and 1–120 fps.
+- Output: One trimmed video. Fast copies the first video and primary audio into the original container. Precise exports H.264/AAC MP4, including for WebM inputs; silent videos remain without audio. Odd dimensions are padded by one pixel when needed. Precise repeats frames to at least 30 fps for closer boundaries.
+- How to use: Choose an MP4 or WebM, select a free range or fixed duration, keep or remove the selection, preview, trim, then play and download the actual result.
+- Limitations: Fast keeps from the preceding keyframe and can include extra content; it is not frame accurate. Remove requires Precise re-encoding. Frame/sample boundaries and browser seeking limit precision. Only the first video and primary audio are kept; other tracks and subtitles are omitted. Large or complex videos can fail. FFmpeg.wasm (GPL-2.0-or-later) loads from this site on selection; videos are never uploaded.
+
+**File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+###### Cut a clip or remove an unwanted part
+
+Use this online video trimmer to cut MP4 and WebM videos on your device. Move both handles for a free range, or lock a specific length and slide the window. Keep the selected clip, or remove a section from the middle and join the remaining parts in their original order.
+
+###### How to trim a video online
+
+Select a local video and wait for the compatibility check. Drag the timeline or enter HH:MM:SS.mmm times. Choose Keep or Remove and preview the selection. Trim the video, play the exported file and download it. Fixed duration selects one clip; it does not split a video into batches.
+
+###### Frequently asked questions
+
+**How can I trim a video online?**
+
+Choose a supported MP4 or WebM, set the start and end, then select Trim Video. Review the exported video and download the single result.
+
+**Can I trim a video to an exact duration?**
+
+Choose Fixed Duration and a preset or custom time down to milliseconds. The window keeps that length as you move it. Use Precise for closer boundaries; actual duration follows the video frames and audio samples.
+
+**Can I remove a section from the middle of a video?**
+
+Yes. Select the unwanted part and choose Remove Selection. Precise mode re-encodes and joins the retained beginning and end into one MP4. Removing the entire video is disabled.
+
+**Are my videos uploaded to a server?**
+
+No. Your file, name and media metadata stay in this browser. The page and processing resources load from this site; video processing needs no account or processing API.
+
+**Can I trim videos without losing quality?**
+
+Fast copies the selected video and primary audio streams without re-encoding. Its start can move back to the preceding keyframe. Precise re-encodes, so quality and file size can change.
+
+**What is the difference between Fast and Precise trimming?**
+
+Fast copies streams and may include content before the requested start. Precise is slower and uses H.264/AAC MP4 for closer cut boundaries. Remove Selection always uses Precise. Neither mode promises arbitrary millisecond or frame-exact output.
+
+**Which video formats are supported?**
+
+H.264 MP4 and VP8/VP9 WebM are checked using their contents and actual browser decoding, including videos without audio. Fast keeps MP4 or WebM; Precise outputs MP4. Unavailable codecs, damaged files, oversized frames or insufficient memory can prevent processing.
+
 ##### Video Frame Extractor
 
 - Canonical URL: [https://webify.tools/en/video-tools/video-frame-extractor](https://webify.tools/en/video-tools/video-frame-extractor)
@@ -1110,7 +1165,7 @@ The first H.264 video stream in MP4 or VP8/VP9 stream in WebM is copied. Only th
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
-### 简体中文 (zh-cn) — 37 pages
+### 简体中文 (zh-cn) — 38 pages
 
 #### General Information
 
@@ -1891,6 +1946,60 @@ TXT：默认按 UTF-8 读取，带 BOM 时也识别 UTF-16LE 或 UTF-16BE；Wind
 
 #### 视频工具
 
+##### 视频裁剪
+
+- Canonical URL: [https://webify.tools/zh-cn/video-trimmer](https://webify.tools/zh-cn/video-trimmer)
+- Title: 在线视频裁剪 – 免费剪切视频，无需上传 | Webify
+- Description: 免费在线裁剪视频，截取指定时长或删除不需要的片段。支持 MP4 和 WebM，在浏览器中本地处理，无需上传。
+
+- Status: Available
+- Category: 视频工具
+- Purpose: 直接在浏览器中裁剪视频，无需上传。
+- 输入格式: 一个本地 H.264 MP4 或 VP8/VP9 WebM 视频，可带音轨或无音轨。支持可解码的 AAC、MP3、Opus 和 Vorbis 音频。根据浏览器设备信息，文件安全上限为 50 或 100 MiB，不代表所有上限内文件都能成功处理。画面不超过 830 万像素，帧率为 1–120 fps。
+- 输出结果: 一个裁剪后的视频。快速模式将第一路视频和主音轨复制到原容器；精确模式统一导出 H.264/AAC MP4，WebM 输入也转为 MP4。无音轨视频不会添加音轨；奇数尺寸在需要时补齐一个像素。精确模式通过重复帧将帧率补至至少 30 fps，使边界更接近选择值。
+- 使用方法: 选择 MP4 或 WebM，设置自由范围或固定时长，选择保留或删除选中区域，预览并裁剪，然后播放实际结果并下载。
+- 限制: 快速模式从前一个关键帧开始，可能保留额外内容，不保证帧级精度。删除选中区域必须使用精确重编码。帧、音频采样和浏览器跳转均会限制精度。仅保留第一路视频和主音轨，其余轨道及字幕不保留。较大或复杂的视频可能处理失败。FFmpeg.wasm（GPL-2.0-or-later）在选择文件后从本站加载，视频不会上传。
+
+**文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+###### 截取片段，或删除不需要的部分
+
+这个在线视频裁剪工具可在设备上剪切 MP4 和 WebM。拖动两端控制柄自由选择范围，或锁定指定时长后移动整个窗口。可以保留选中的片段，也可以删除视频中间的一段，将前后内容按原顺序合并。
+
+###### 如何在线裁剪视频
+
+选择本地视频，等待兼容性检查。拖动时间轴或按 HH:MM:SS.mmm 输入时间，选择保留或删除并预览。裁剪完成后播放导出文件，再下载结果。固定时长仅选择一个片段，不会将视频批量分割。
+
+###### 常见问题
+
+**如何在线裁剪视频？**
+
+选择支持的 MP4 或 WebM，设置开始和结束时间，再点击“裁剪视频”。检查导出的视频后，下载单个结果文件。
+
+**可以裁剪成指定时长吗？**
+
+选择“固定时长”，再使用预设或精确到毫秒的自定义时长。移动窗口时长度保持不变。精确模式的边界更接近选择值，但实际时长仍受视频帧和音频采样限制。
+
+**可以删除视频中间的一段吗？**
+
+可以。选中不需要的部分，再选择“删除选中区域”。精确模式会重新编码，将前后保留内容合为一个 MP4 文件。不能删除整个视频。
+
+**视频会上传到服务器吗？**
+
+不会。文件、文件名和媒体元数据均留在此浏览器中。页面和处理资源从本站加载；视频处理无需账号或处理 API。
+
+**可以无损裁剪视频吗？**
+
+快速模式直接复制视频和主音轨，不重新编码，但开始位置可能提前到前一个关键帧。精确模式需要重新编码，画质和文件大小可能发生变化。
+
+**快速裁剪和精确裁剪有什么区别？**
+
+快速模式复制原始流，可能包含所选开始时间之前的内容。精确模式较慢，以 H.264/AAC MP4 输出，使裁剪边界更接近选择值。删除选中区域始终使用精确模式，两种模式均不承诺任意毫秒或帧级精度。
+
+**支持哪些视频格式？**
+
+支持 H.264 MP4 和 VP8/VP9 WebM，包括无音轨视频；通过文件内容和实际浏览器解码进行检查。快速模式保留 MP4 或 WebM 容器，精确模式输出 MP4。编码不可用、文件损坏、画面过大或内存不足时可能无法处理。
+
 ##### 视频帧提取
 
 - Canonical URL: [https://webify.tools/zh-cn/video-tools/video-frame-extractor](https://webify.tools/zh-cn/video-tools/video-frame-extractor)
@@ -2123,7 +2232,7 @@ LUFS 用于衡量一段时间内感知到的响度。−16 LUFS 比 −24 LUFS �
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
-### 繁體中文 (zh-tw) — 37 pages
+### 繁體中文 (zh-tw) — 38 pages
 
 #### General Information
 
@@ -2904,6 +3013,60 @@ TXT：預設以 UTF-8 讀取，遇到 BOM 時可辨識 UTF-16LE 或 UTF-16BE。W
 
 #### 影片工具
 
+##### 影片裁剪
+
+- Canonical URL: [https://webify.tools/zh-tw/video-trimmer](https://webify.tools/zh-tw/video-trimmer)
+- Title: 線上影片裁剪 – 免費剪切影片，無須上傳 | Webify
+- Description: 免費線上裁剪影片，擷取指定長度或刪除不需要的片段。支援 MP4 和 WebM，在瀏覽器中以本機處理，無須上傳。
+
+- Status: Available
+- Category: 影片工具
+- Purpose: 直接在瀏覽器中裁剪影片，無須上傳。
+- 輸入格式: 一個本機 H.264 MP4 或 VP8/VP9 WebM 影片，可有音軌或無音軌。支援可解碼的 AAC、MP3、Opus 和 Vorbis 音訊。依瀏覽器裝置資訊，檔案安全上限為 50 或 100 MiB，不代表所有上限內的檔案都能成功處理。畫面不超過 830 萬像素，影格率為 1–120 fps。
+- 輸出結果: 一個裁剪後的影片。快速模式將第一路視訊和主要音軌複製至原容器；精確模式統一匯出 H.264/AAC MP4，WebM 輸入也轉為 MP4。無音軌影片不會新增音軌；奇數尺寸會在需要時補齊一個像素。精確模式透過重複影格將影格率補至至少 30 fps，讓邊界更接近選取值。
+- 使用方法: 選擇 MP4 或 WebM，設定自由範圍或固定長度，選擇保留或刪除選取範圍，預覽並裁剪，再播放實際結果並下載。
+- 限制: 快速模式從前一個關鍵影格開始，可能保留額外內容，不保證影格級精度。刪除選取範圍須使用精確重新編碼。影格、音訊取樣和瀏覽器跳轉均會限制精度。僅保留第一路視訊與主要音軌，其餘軌道及字幕不保留。較大或複雜的影片可能處理失敗。FFmpeg.wasm（GPL-2.0-or-later）會在選擇檔案後從本站載入，影片不會上傳。
+
+**檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+###### 擷取片段，或刪除不需要的部分
+
+這個線上影片裁剪工具可在裝置上剪切 MP4 和 WebM。拖曳兩端控制柄自由選取範圍，或鎖定指定長度後移動整個視窗。可以保留選取片段，也可以刪除影片中間的一段，將前後內容依原順序合併。
+
+###### 如何線上裁剪影片
+
+選擇本機影片，等待相容性檢查。拖曳時間軸或以 HH:MM:SS.mmm 輸入時間，選擇保留或刪除並預覽。裁剪完成後播放匯出檔案，再下載結果。固定長度僅選取一個片段，不會將影片批次分割。
+
+###### 常見問題
+
+**如何線上裁剪影片？**
+
+選擇支援的 MP4 或 WebM，設定開始和結束時間，再按一下「裁剪影片」。檢查匯出影片後，下載單一結果檔案。
+
+**可以裁剪成指定長度嗎？**
+
+選擇「固定長度」，再使用預設或精確到毫秒的自訂長度。移動視窗時長度維持不變。精確模式的邊界更接近選取值，但實際長度仍受影格與音訊取樣限制。
+
+**可以刪除影片中間的一段嗎？**
+
+可以。選取不需要的部分，再選擇「刪除選取範圍」。精確模式會重新編碼，將前後保留內容合為一個 MP4。不能刪除整部影片。
+
+**影片會上傳到伺服器嗎？**
+
+不會。檔案、檔名和媒體中繼資料均留在此瀏覽器中。頁面和處理資源從本站載入；影片處理無須帳號或處理 API。
+
+**可以無損裁剪影片嗎？**
+
+快速模式直接複製視訊和主要音軌，不重新編碼，但開始位置可能提前至前一個關鍵影格。精確模式需要重新編碼，畫質與檔案大小可能改變。
+
+**快速裁剪與精確裁剪有何差異？**
+
+快速模式複製原始串流，可能包含所選開始時間之前的內容。精確模式較慢，以 H.264/AAC MP4 輸出，讓邊界更接近選取值。刪除選取範圍一律使用精確模式。兩種模式均不承諾任意毫秒或影格級精度。
+
+**支援哪些影片格式？**
+
+支援 H.264 MP4 和 VP8/VP9 WebM，包括無音軌影片，並以檔案內容及實際瀏覽器解碼檢查。快速模式保留 MP4 或 WebM 容器，精確模式輸出 MP4。編碼不可用、檔案損壞、畫面過大或記憶體不足時可能無法處理。
+
 ##### 影片影格擷取
 
 - Canonical URL: [https://webify.tools/zh-tw/video-tools/video-frame-extractor](https://webify.tools/zh-tw/video-tools/video-frame-extractor)
@@ -3136,7 +3299,7 @@ LUFS 用於衡量一段時間內感知到的響度。−16 LUFS 比 −24 LUFS �
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
-### 日本語 (ja) — 37 pages
+### 日本語 (ja) — 38 pages
 
 #### General Information
 
@@ -3917,6 +4080,60 @@ PDF、DOC、DOCX、TXT、Markdown です。パスワード付きの PDF、DOC、
 
 #### 動画ツール
 
+##### 動画トリミング
+
+- Canonical URL: [https://webify.tools/ja/video-trimmer](https://webify.tools/ja/video-trimmer)
+- Title: 動画トリミング – 無料でカット、アップロード不要 | Webify
+- Description: 動画を無料でトリミング。長さを指定して切り出したり、不要な部分を削除できます。MP4・WebMをブラウザ内で処理するため、アップロードは不要です。
+
+- Status: Available
+- Category: 動画ツール
+- Purpose: ブラウザ内で動画をトリミング。アップロードは不要です。
+- 入力形式: H.264のMP4、またはVP8/VP9のWebMを1本。音声なしにも対応し、デコード可能なAAC・MP3・Opus・Vorbis音声を扱います。ブラウザの端末情報に応じて50または100 MiBの安全上限を設けていますが、上限内の処理成功を保証するものではありません。約830万画素以下、1～120 fpsに対応します。
+- 出力: トリミング済み動画を1ファイル出力。高速モードは最初の映像と主音声を元のコンテナへコピーします。精密モードはWebM入力もH.264/AACのMP4に変換します。音声なしの動画には音声を追加しません。必要に応じて奇数の寸法を1ピクセル補います。精密モードはフレームを繰り返して最低30 fpsにし、境界を指定に近づけます。
+- 使い方: MP4またはWebMを選び、自由範囲または固定の長さを設定。選択部分を残すか削除するか選び、プレビューしてトリミングした後、実際の出力を再生してダウンロードします。
+- 制限: 高速モードは直前のキーフレームから残すため、余分な内容が含まれる場合があります。フレーム単位の精度は保証しません。選択部分の削除には精密モードの再エンコードが必要です。映像フレーム、音声サンプル、ブラウザのシークに精度の限界があります。最初の映像と主音声のみ保持し、他のトラックや字幕は除外します。大きい動画や複雑な動画は失敗する場合があります。FFmpeg.wasm（GPL-2.0-or-later）はファイル選択後に当サイトから読み込まれ、動画はアップロードされません。
+
+**ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+###### 必要な場面を切り出し、不要な部分を削除
+
+MP4やWebMを端末内でカットするオンライン動画トリミングツールです。両端のハンドルで自由に範囲を選ぶか、長さを固定して選択範囲を移動できます。選択部分を残すほか、途中の不要な場面を削除し、前後を元の順に結合できます。
+
+###### オンラインで動画をトリミングする方法
+
+端末の動画を選び、互換性の確認を待ちます。タイムラインをドラッグするか、HH:MM:SS.mmm形式で時刻を入力します。残す・削除を選んでプレビューし、トリミング後に出力ファイルを再生してダウンロードします。固定の長さは1つの範囲を指定する機能で、一括分割ではありません。
+
+###### よくある質問
+
+**オンラインで動画をトリミングするには？**
+
+対応するMP4またはWebMを選び、開始と終了を設定して「動画をトリミング」を押します。出力動画を確認し、1つの結果ファイルをダウンロードしてください。
+
+**長さを指定して切り出せますか？**
+
+「長さを固定」でプリセットまたはミリ秒までのカスタム値を指定します。移動しても長さは変わりません。精密モードでは指定境界に近づけますが、実際の長さは映像フレームと音声サンプルに依存します。
+
+**動画の途中だけを削除できますか？**
+
+はい。不要な範囲を選び「選択部分を削除」を選択します。精密モードで再エンコードし、前後を1本のMP4に結合します。動画全体の削除はできません。
+
+**動画はサーバーにアップロードされますか？**
+
+いいえ。ファイル、ファイル名、メディアのメタデータはこのブラウザ内に留まります。ページと処理用リソースは当サイトから読み込みますが、動画処理にアカウントや処理APIは不要です。
+
+**画質を落とさずにカットできますか？**
+
+高速モードは映像と主音声を再エンコードせずにコピーします。ただし開始位置が直前のキーフレームに移る場合があります。精密モードは再エンコードするため、画質やサイズが変わることがあります。
+
+**高速モードと精密モードの違いは？**
+
+高速モードは元のストリームをコピーするため、指定開始より前の内容を含む場合があります。精密モードは時間がかかりますが、H.264/AACのMP4で指定に近い境界を出力します。削除時は常に精密モードです。任意のミリ秒やフレーム単位の厳密な一致は保証しません。
+
+**対応する動画形式は？**
+
+H.264のMP4とVP8/VP9のWebMに対応し、音声なしも扱えます。ファイルの内容とブラウザでの実際のデコードを確認します。高速モードは元のMP4・WebMを保持し、精密モードはMP4を出力します。コーデック不足、破損、過大な画像サイズ、メモリ不足などで処理できない場合があります。
+
 ##### 動画フレーム抽出
 
 - Canonical URL: [https://webify.tools/ja/video-tools/video-frame-extractor](https://webify.tools/ja/video-tools/video-frame-extractor)
@@ -4149,7 +4366,7 @@ MP4 の最初の H.264 映像、または WebM の最初の VP8/VP9 映像をコ
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
-### Español (es) — 37 pages
+### Español (es) — 38 pages
 
 #### General Information
 
@@ -4929,6 +5146,60 @@ PDF, DOC, DOCX, TXT y Markdown. No se admiten PDF, DOC o DOCX protegidos con con
 No. Se eliminan marcadores de títulos, listas, énfasis, cercas de código y URL de destino antes de contar el texto legible.
 
 #### Herramientas de vídeo
+
+##### Recortador de videos
+
+- Canonical URL: [https://webify.tools/es/video-trimmer](https://webify.tools/es/video-trimmer)
+- Title: Recortar videos online – Gratis y privado | Webify
+- Description: Recorta videos gratis, elige una duración fija o elimina partes no deseadas. Procesa MP4 y WebM directamente en tu navegador, sin subir archivos.
+
+- Status: Available
+- Category: Herramientas de vídeo
+- Purpose: Recorta videos directamente en tu navegador. Sin subir archivos.
+- Formatos de entrada: Un video local MP4 con H.264 o WebM con VP8/VP9, con o sin audio. Se admite audio AAC, MP3, Opus y Vorbis que se pueda decodificar. El límite preventivo es de 50 o 100 MiB según la información del dispositivo; no garantiza que todos los archivos quepan en memoria. Hasta 8,3 megapíxeles y 1–120 fps.
+- Resultado: Un único video recortado. Rápido copia el primer video y el audio principal al contenedor original. Preciso exporta MP4 con H.264/AAC, también al recibir WebM. Los videos sin audio siguen sin audio. Si es necesario, las dimensiones impares se rellenan con un píxel. Preciso repite fotogramas hasta alcanzar al menos 30 fps para aproximar mejor los límites.
+- Cómo usar: Elige un MP4 o WebM, selecciona un intervalo libre o una duración fija, conserva o elimina la selección, previsualiza, recorta y reproduce y descarga el resultado real.
+- Limitaciones: Rápido conserva desde el fotograma clave anterior y puede incluir contenido adicional; no ofrece precisión de fotograma. Eliminar requiere recodificar con Preciso. Los fotogramas, las muestras de audio y los saltos del navegador limitan la precisión. Solo se conservan el primer video y el audio principal; se omiten otras pistas y subtítulos. Los videos grandes o complejos pueden fallar. FFmpeg.wasm (GPL-2.0-or-later) se carga desde este sitio al seleccionar un archivo; los videos nunca se suben.
+
+**Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+###### Corta un clip o elimina una parte no deseada
+
+Este recortador de videos online corta MP4 y WebM en tu dispositivo. Mueve los dos controles para elegir un intervalo libre, o fija una duración y desliza la ventana. Conserva el clip seleccionado o elimina una sección del medio y une el resto en su orden original.
+
+###### Cómo recortar un video online
+
+Selecciona un video local y espera la comprobación de compatibilidad. Arrastra la línea de tiempo o introduce tiempos en formato HH:MM:SS.mmm. Elige Conservar o Eliminar y previsualiza. Recorta el video, reproduce el archivo exportado y descárgalo. La duración fija selecciona un solo clip; no divide el video en lotes.
+
+###### Preguntas frecuentes
+
+**¿Cómo puedo recortar un video online?**
+
+Elige un MP4 o WebM compatible, define el inicio y el final y pulsa Recortar video. Revisa el video exportado y descarga el único archivo resultante.
+
+**¿Puedo recortar un video a una duración exacta?**
+
+Elige Duración fija y un valor predefinido o personalizado con milisegundos. La ventana conserva esa longitud al moverla. Preciso aproxima mejor los límites; la duración real depende de los fotogramas y las muestras de audio.
+
+**¿Puedo eliminar una sección del medio de un video?**
+
+Sí. Selecciona la parte no deseada y elige Eliminar selección. Preciso recodifica y une el principio y el final conservados en un solo MP4. No se permite eliminar todo el video.
+
+**¿Se suben mis videos a un servidor?**
+
+No. El archivo, su nombre y sus metadatos permanecen en este navegador. La página y los recursos de procesamiento se cargan desde este sitio; no necesitas una cuenta ni una API de procesamiento.
+
+**¿Puedo recortar sin perder calidad?**
+
+Rápido copia el video y el audio principal sin recodificarlos. El inicio puede retroceder al fotograma clave anterior. Preciso recodifica, por lo que la calidad y el tamaño pueden cambiar.
+
+**¿Qué diferencia hay entre Rápido y Preciso?**
+
+Rápido copia los flujos y puede incluir contenido anterior al inicio solicitado. Preciso tarda más y exporta MP4 con H.264/AAC para aproximar mejor los límites. Eliminar selección siempre usa Preciso. Ningún modo garantiza cualquier milisegundo ni una precisión exacta de fotograma.
+
+**¿Qué formatos de video se admiten?**
+
+MP4 con H.264 y WebM con VP8/VP9, incluidos videos sin audio. Se comprueban el contenido y la decodificación real en el navegador. Rápido mantiene MP4 o WebM; Preciso exporta MP4. Los códecs no disponibles, archivos dañados, imágenes demasiado grandes o memoria insuficiente pueden impedir el procesamiento.
 
 ##### Extractor de fotogramas de vídeo
 

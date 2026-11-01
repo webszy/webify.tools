@@ -1,6 +1,7 @@
 import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
 import { videoLoudnessCopy } from './video-loudness'
+import { videoTrimmerCopy } from './video-trimmer'
 import type { Messages } from './en'
 
 const plural = (text: string) => ({ one: text, other: text })
@@ -326,6 +327,7 @@ export const messages = {
     localProcessing: '選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。',
   },
   tools: {
+    'video-trimmer': videoTrimmerCopy['ja'].tool,
     'sensitive-text-redactor': sensitiveRedactorCopy['ja'].text,
     'sensitive-file-redactor': sensitiveRedactorCopy['ja'].file,
     'increase-video-volume': videoLoudnessCopy['ja'].increase,
@@ -853,6 +855,7 @@ export const messages = {
     drop: '画像をここにドロップ',
   },
   pages: {
+    trimmer: videoTrimmerCopy['ja'].ui,
     redaction: sensitiveRedactorCopy['ja'].ui,
     pngdeer: pngdeerCopy['ja'].ui,
     loudness: videoLoudnessCopy['ja'].ui,

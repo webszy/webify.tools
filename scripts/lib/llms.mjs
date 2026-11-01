@@ -191,6 +191,10 @@ function pageContent(page, copy) {
       // concrete measures above and the shared FAQ describe the actual boundary.
     }
     const authored = copy.tools[tool.id].content
+    if (tool.id === 'video-trimmer' && authored) {
+      for (const key of ['intro', 'how']) lines.push(`###### ${inline(authored[`${key}Title`])}`, '', prose(authored[`${key}Body`], locale), '')
+      lines.push(`###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
+    }
     if (tool.id === 'compress-image-with-pngdeer' && authored) {
       lines.push(`###### ${inline(authored.engineTitle)}`, '', prose(authored.engineBody, locale), '',
         `###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))

@@ -1,0 +1,56 @@
+{
+  "origin": "http://localhost:3001",
+  "canonical": "http://localhost:3000",
+  "assets": [
+    {
+      "path": "/llms.txt",
+      "status": 200,
+      "utf8": true,
+      "current": true,
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/llms-full.txt",
+      "status": 200,
+      "utf8": true,
+      "current": true,
+      "contentType": "text/plain; charset=utf-8"
+    }
+  ],
+  "tools": [
+    {
+      "path": "/en/video-trimmer",
+      "status": 200,
+      "faq": 7,
+      "canonical": "http://localhost:3000/en/video-trimmer"
+    },
+    {
+      "path": "/zh-cn/video-trimmer",
+      "status": 200,
+      "faq": 7,
+      "canonical": "http://localhost:3000/zh-cn/video-trimmer"
+    },
+    {
+      "path": "/zh-tw/video-trimmer",
+      "status": 200,
+      "faq": 7,
+      "canonical": "http://localhost:3000/zh-tw/video-trimmer"
+    },
+    {
+      "path": "/ja/video-trimmer",
+      "status": 200,
+      "faq": 7,
+      "canonical": "http://localhost:3000/ja/video-trimmer"
+    },
+    {
+      "path": "/es/video-trimmer",
+      "status": 200,
+      "faq": 7,
+      "canonical": "http://localhost:3000/es/video-trimmer"
+    }
+  ],
+  "sitemapCount": 190,
+  "robots": true,
+  "inventoryMatchesSitemap": true,
+  "passed": true
+}

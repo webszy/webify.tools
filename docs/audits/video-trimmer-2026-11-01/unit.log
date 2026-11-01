@@ -1,0 +1,19 @@
+$ node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/video-trimmer/*.test.ts
+(node:7149) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ millisecond timecodes round-trip without floating point drift; invalid and oversized times are rejected (0.962166ms)
+✔ free/fixed keep/remove share retained segments and reject empty or invalid output (0.67925ms)
+✔ fixed and translated windows retain exact length at both boundaries (0.373875ms)
+✔ preview skips removed content, including one-sided deletion, and stops at the exported end (0.090417ms)
+✔ precise removal resets a common clock and concatenates video/audio; silent and one-sided inputs work (0.755292ms)
+✔ export rejects nonfinite numeric input, stream injection, fast removal, and whole-video removal (1.93125ms)
+✔ output verification checks real duration, container, tracks, codecs and resolution (0.330834ms)
+✔ failed and cancelled exports clean their virtual files without publishing partial results (1.579333ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 197.231958

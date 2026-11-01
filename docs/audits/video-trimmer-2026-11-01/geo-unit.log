@@ -1,0 +1,15 @@
+$ node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/utils/structured-data.test.ts
+(node:1546) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ one website entity uses the public identity without inventing a search action (0.716542ms)
+✔ every ready tool has localized facts and truthful software data; placeholders have none (18.817041ms)
+✔ breadcrumb data preserves the supplied visible hierarchy and localized paths (0.125166ms)
+✔ JSON-LD translations cannot escape their script element (0.157083ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 153.781583

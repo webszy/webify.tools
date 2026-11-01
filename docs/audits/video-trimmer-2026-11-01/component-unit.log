@@ -1,0 +1,31 @@
+$ node --test scripts/file-image-components.test.mjs scripts/image-preview-components.test.mjs
+✔ TransformToolLayout preserves arbitrary slot content and actions through visual state changes (7.986791ms)
+✔ TransformToolLayout supports empty slots and unique accessible labels across SSR instances (1.393875ms)
+✔ FilePicker returns original files, resets input before emit, and permits repeat selection (2.581083ms)
+✔ FilePicker validates count, wildcard/exact MIME, extension and byte limits for whole batches (1.252875ms)
+✔ FilePicker nested drag events do not flicker; disabled blocks every entrance (0.733875ms)
+✔ FilePicker paste is opt-in and scoped; local trust follows localOnly (0.554083ms)
+✔ FilePicker can replace idle secondary, format, and trust copy without changing drag copy (0.415833ms)
+✔ ImageLoader waits for decode and skips ambient on fast images; effects are removed (1.015875ms)
+✔ ImageLoader delays ambient/text, crossfades, and removes all ambient nodes (0.568125ms)
+✔ ImageLoader handles cached images, decode rejection fallback and empty src (1.51775ms)
+✔ ImageLoader ignores old load/error/decode results on src replacement and unmount (1.115833ms)
+✔ ImageLoader failure clears ambient/text and can recover with another src (2.41625ms)
+✔ both components render on the server without browser globals (1.088375ms)
+✔ video preview keeps one source per file and releases media before revoking it (0.908958ms)
+✔ video preview creates no browser resource during server rendering (0.141084ms)
+✔ image transform pages accept extension-only files before validating their contents (5.285042ms)
+✔ ImagePreviewer opens the requested image, emits changes and respects navigation boundaries (7.146875ms)
+✔ loop is opt-in and a single image hides navigation (6.536583ms)
+✔ normalizes invalid/stale indices and closes on empty items before displaying a released source (3.377625ms)
+✔ keyboard listeners exist only while open and are removed on unmount (1.0305ms)
+✔ backdrop closing is optional and actions receive the active generic item/index (0.952834ms)
+✔ closed ImagePreviewer renders during SSR without document/window or browser resources (0.694166ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 490.021583

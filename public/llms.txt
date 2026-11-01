@@ -39,6 +39,7 @@ Use available tools without signing in or creating an account.
 ## Video Tools
 
 - [Video Tools](https://webify.tools/en/video-tools): Extract frames, create thumbnails and contact sheets, and remove audio from videos in your browser.
+- [Video Trimmer](https://webify.tools/en/video-trimmer): Trim videos directly in your browser. No uploads required.
 - [Video Frame Extractor](https://webify.tools/en/video-tools/video-frame-extractor): Extract still frames from a video directly in your browser.
 - [Video Thumbnail Generator](https://webify.tools/en/video-tools/video-thumbnail): Create custom video thumbnails from any frame. Crop, add text, and download your cover image — right in your browser.
 - [Video Contact Sheet Generator](https://webify.tools/en/video-tools/video-contact-sheet): Capture frames at even intervals from an MP4 or WebM video and combine them into one image with timestamps.

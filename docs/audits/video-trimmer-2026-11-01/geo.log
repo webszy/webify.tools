@@ -1,0 +1,19 @@
+$ pnpm generate:llms && node --experimental-transform-types --import ./scripts/alias-register.mjs scripts/check-geo.mjs http://localhost:3001 http://localhost:3000 docs/audits/video-trimmer-2026-11-01/geo.json
+$ node --experimental-transform-types --import ./scripts/alias-register.mjs scripts/generate-llms.mjs
+(node:6782) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Generated llms.txt and llms-full.txt: 190 unique public URLs
+  en: 38 pages
+  zh-cn: 38 pages
+  zh-tw: 38 pages
+  ja: 38 pages
+  es: 38 pages
+  image-tools: 9 available tools
+  document-tools: 3 available tools
+  text-tools: 2 available tools
+  video-tools: 7 available tools
+  privacy-tools: 4 available tools
+  metadata-tools: 1 available tools
+(node:6818) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+GEO audit: 190/190 rendered page/language cases passed; 130 ready tool fact blocks checked.

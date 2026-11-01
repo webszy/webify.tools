@@ -1,0 +1,37 @@
+$ node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/video-mute/*.test.ts
+(node:94952) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ container detection reads file bytes instead of the file name (0.648791ms)
+✔ container detection reports unknown headers instead of guessing (0.1705ms)
+✔ duration uses minutes below an hour and hours above it (0.070083ms)
+✔ duration is unavailable when the browser reports no usable value (0.04275ms)
+(node:94953) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ pinned FFmpeg packages match the installed builds (0.843625ms)
+✔ size limit stays conservative unless the browser reports a capable desktop (0.067042ms)
+✔ selection checks mime before extension and does not admit other containers (0.123417ms)
+✔ download names are sanitized and never use virtual filenames (0.221041ms)
+✔ probe classification uses container metadata instead of a file name (0.249417ms)
+✔ stream copy keeps one video stream and does not re-encode (0.274709ms)
+✔ output validation requires the same picture and zero audio (0.138791ms)
+✔ one task can run, and cancellation invalidates the old generation (0.228959ms)
+✔ inspect and removal clean the virtual files and reject a bad output (1.137125ms)
+✔ the hosted core is a gzip of the wasm and a raw wasm body still loads (5.760375ms)
+✔ the video engine is not constructed during server rendering (0.098333ms)
+(node:94954) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ system ffmpeg is available for independent output checks (0.326792ms)
+✔ MP4 H.264 + AAC loses every audio stream and keeps the picture (191.202959ms)
+✔ WebM VP8 + Opus and VP9 + Opus lose their audio streams (316.113958ms)
+✔ multiple audio streams, subtitles, resolutions, and variable frame rate (970.213125ms)
+✔ silent files are detected and not described as already muted output (128.929125ms)
+✔ damaged and unsupported containers are rejected before any success state (77.258708ms)
+✔ temporary media fixtures are removed (0.943542ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1972.861583

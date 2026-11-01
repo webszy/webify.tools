@@ -1,0 +1,60 @@
+{
+  "browser": "Google Chrome",
+  "mediaExports": 24,
+  "responsiveCases": 100,
+  "viewports": [
+    1440,
+    768,
+    390,
+    320
+  ],
+  "locales": [
+    "en",
+    "zh-cn",
+    "zh-tw",
+    "ja",
+    "es"
+  ],
+  "network": [
+    {
+      "suite": "focused",
+      "unexpectedRequestFailures": [],
+      "externalScriptRequests": [
+        "https://www.googletagmanager.com/gtag/js"
+      ],
+      "fileDataRequests": 0,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "expectedAbortReason": "Local Blob decoding is aborted on release; static tool stats GET is aborted on route change."
+    },
+    {
+      "suite": "locales",
+      "unexpectedRequestFailures": [],
+      "externalScriptRequests": [
+        "https://www.googletagmanager.com/gtag/js"
+      ],
+      "fileDataRequests": 0,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "expectedAbortReason": "Local Blob decoding is aborted on release; static tool stats GET is aborted on route change."
+    },
+    {
+      "suite": "stability",
+      "unexpectedRequestFailures": [],
+      "externalScriptRequests": [
+        "https://www.googletagmanager.com/gtag/js"
+      ],
+      "fileDataRequests": 0,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "expectedAbortReason": "Local Blob decoding is aborted on release; static tool stats GET is aborted on route change."
+    }
+  ],
+  "buildLlmsMatch": true,
+  "newDependencies": [],
+  "unverified": [
+    "Physical iOS/Android devices and Safari/Firefox",
+    "Arbitrary codecs or large inputs at the safety cap are not guaranteed"
+  ],
+  "passed": true
+}

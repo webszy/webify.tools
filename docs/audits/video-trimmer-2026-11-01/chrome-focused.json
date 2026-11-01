@@ -1,0 +1,1857 @@
+{
+  "browser": "Google Chrome",
+  "origin": "http://localhost:3001",
+  "cases": [
+    "keep-preview-stops; remove-preview-skips",
+    "mouse-window-drag; native-touch-handle; keyboard-100ms-and-1s",
+    "same-file-reselection; invalid-time; short-presets-disabled; corrupt-and-unsupported-recovery; cancel-retry; reset-cleans-workers-and-urls"
+  ],
+  "exports": [
+    {
+      "name": "free-keep-precise",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/free-keep-precise.mp4",
+      "expected": 3.5,
+      "actualDuration": 3.5,
+      "video": "h264",
+      "audio": "aac",
+      "fast": false,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": [
+        {
+          "time": 0.15,
+          "color": "red"
+        },
+        {
+          "time": 0.4,
+          "color": "red"
+        },
+        {
+          "time": 0.65,
+          "color": "red"
+        },
+        {
+          "time": 0.9,
+          "color": "red"
+        },
+        {
+          "time": 1.15,
+          "color": "red"
+        },
+        {
+          "time": 1.4,
+          "color": "red"
+        },
+        {
+          "time": 1.65,
+          "color": "red"
+        },
+        {
+          "time": 1.9,
+          "color": "red"
+        },
+        {
+          "time": 2.15,
+          "color": "red"
+        },
+        {
+          "time": 2.4,
+          "color": "red"
+        },
+        {
+          "time": 2.65,
+          "color": "red"
+        },
+        {
+          "time": 2.9,
+          "color": "green"
+        },
+        {
+          "time": 3.15,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "name": "free-remove-middle",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/free-remove-middle.mp4",
+      "expected": 6,
+      "actualDuration": 6,
+      "video": "h264",
+      "audio": "aac",
+      "fast": false,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": [
+        {
+          "time": 0.15,
+          "color": "red"
+        },
+        {
+          "time": 0.4,
+          "color": "red"
+        },
+        {
+          "time": 0.65,
+          "color": "red"
+        },
+        {
+          "time": 0.9,
+          "color": "red"
+        },
+        {
+          "time": 1.15,
+          "color": "red"
+        },
+        {
+          "time": 1.4,
+          "color": "red"
+        },
+        {
+          "time": 1.65,
+          "color": "red"
+        },
+        {
+          "time": 1.9,
+          "color": "red"
+        },
+        {
+          "time": 2.15,
+          "color": "blue"
+        },
+        {
+          "time": 2.4,
+          "color": "blue"
+        },
+        {
+          "time": 2.65,
+          "color": "blue"
+        },
+        {
+          "time": 2.9,
+          "color": "blue"
+        },
+        {
+          "time": 3.15,
+          "color": "blue"
+        },
+        {
+          "time": 3.4,
+          "color": "blue"
+        },
+        {
+          "time": 3.65,
+          "color": "blue"
+        },
+        {
+          "time": 3.9,
+          "color": "blue"
+        },
+        {
+          "time": 4.15,
+          "color": "blue"
+        },
+        {
+          "time": 4.4,
+          "color": "blue"
+        },
+        {
+          "time": 4.65,
+          "color": "blue"
+        },
+        {
+          "time": 4.9,
+          "color": "blue"
+        },
+        {
+          "time": 5.15,
+          "color": "blue"
+        },
+        {
+          "time": 5.4,
+          "color": "blue"
+        },
+        {
+          "time": 5.65,
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "name": "fixed-keep-precise",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/fixed-keep-precise.mp4",
+      "expected": 5,
+      "actualDuration": 5,
+      "video": "h264",
+      "audio": "aac",
+      "fast": false,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": [
+        {
+          "time": 0.15,
+          "color": "red"
+        },
+        {
+          "time": 0.4,
+          "color": "red"
+        },
+        {
+          "time": 0.65,
+          "color": "red"
+        },
+        {
+          "time": 0.9,
+          "color": "red"
+        },
+        {
+          "time": 1.15,
+          "color": "green"
+        },
+        {
+          "time": 1.4,
+          "color": "green"
+        },
+        {
+          "time": 1.65,
+          "color": "green"
+        },
+        {
+          "time": 1.9,
+          "color": "green"
+        },
+        {
+          "time": 2.15,
+          "color": "green"
+        },
+        {
+          "time": 2.4,
+          "color": "green"
+        },
+        {
+          "time": 2.65,
+          "color": "green"
+        },
+        {
+          "time": 2.9,
+          "color": "green"
+        },
+        {
+          "time": 3.15,
+          "color": "green"
+        },
+        {
+          "time": 3.4,
+          "color": "green"
+        },
+        {
+          "time": 3.65,
+          "color": "green"
+        },
+        {
+          "time": 3.9,
+          "color": "green"
+        },
+        {
+          "time": 4.15,
+          "color": "green"
+        },
+        {
+          "time": 4.4,
+          "color": "green"
+        },
+        {
+          "time": 4.65,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "name": "fixed-remove-precise",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/fixed-remove-precise.mp4",
+      "expected": 7,
+      "actualDuration": 7,
+      "video": "h264",
+      "audio": "aac",
+      "fast": false,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": [
+        {
+          "time": 0.15,
+          "color": "red"
+        },
+        {
+          "time": 0.4,
+          "color": "red"
+        },
+        {
+          "time": 0.65,
+          "color": "red"
+        },
+        {
+          "time": 0.9,
+          "color": "red"
+        },
+        {
+          "time": 1.15,
+          "color": "red"
+        },
+        {
+          "time": 1.4,
+          "color": "red"
+        },
+        {
+          "time": 1.65,
+          "color": "red"
+        },
+        {
+          "time": 1.9,
+          "color": "red"
+        },
+        {
+          "time": 2.15,
+          "color": "red"
+        },
+        {
+          "time": 2.4,
+          "color": "red"
+        },
+        {
+          "time": 2.65,
+          "color": "red"
+        },
+        {
+          "time": 2.9,
+          "color": "red"
+        },
+        {
+          "time": 3.15,
+          "color": "blue"
+        },
+        {
+          "time": 3.4,
+          "color": "blue"
+        },
+        {
+          "time": 3.65,
+          "color": "blue"
+        },
+        {
+          "time": 3.9,
+          "color": "blue"
+        },
+        {
+          "time": 4.15,
+          "color": "blue"
+        },
+        {
+          "time": 4.4,
+          "color": "blue"
+        },
+        {
+          "time": 4.65,
+          "color": "blue"
+        },
+        {
+          "time": 4.9,
+          "color": "blue"
+        },
+        {
+          "time": 5.15,
+          "color": "blue"
+        },
+        {
+          "time": 5.4,
+          "color": "blue"
+        },
+        {
+          "time": 5.65,
+          "color": "blue"
+        },
+        {
+          "time": 5.9,
+          "color": "blue"
+        },
+        {
+          "time": 6.15,
+          "color": "blue"
+        },
+        {
+          "time": 6.4,
+          "color": "blue"
+        },
+        {
+          "time": 6.65,
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "name": "remove-start",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/remove-start.mp4",
+      "expected": 9,
+      "actualDuration": 9,
+      "video": "h264",
+      "audio": "aac",
+      "fast": false,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": [
+        {
+          "time": 0.15,
+          "color": "red"
+        },
+        {
+          "time": 0.4,
+          "color": "red"
+        },
+        {
+          "time": 0.65,
+          "color": "red"
+        },
+        {
+          "time": 0.9,
+          "color": "red"
+        },
+        {
+          "time": 1.15,
+          "color": "green"
+        },
+        {
+          "time": 1.4,
+          "color": "green"
+        },
+        {
+          "time": 1.65,
+          "color": "green"
+        },
+        {
+          "time": 1.9,
+          "color": "green"
+        },
+        {
+          "time": 2.15,
+          "color": "green"
+        },
+        {
+          "time": 2.4,
+          "color": "green"
+        },
+        {
+          "time": 2.65,
+          "color": "green"
+        },
+        {
+          "time": 2.9,
+          "color": "green"
+        },
+        {
+          "time": 3.15,
+          "color": "green"
+        },
+        {
+          "time": 3.4,
+          "color": "green"
+        },
+        {
+          "time": 3.65,
+          "color": "green"
+        },
+        {
+          "time": 3.9,
+          "color": "green"
+        },
+        {
+          "time": 4.15,
+          "color": "green"
+        },
+        {
+          "time": 4.4,
+          "color": "green"
+        },
+        {
+          "time": 4.65,
+          "color": "green"
+        },
+        {
+          "time": 4.9,
+          "color": "green"
+        },
+        {
+          "time": 5.15,
+          "color": "blue"
+        },
+        {
+          "time": 5.4,
+          "color": "blue"
+        },
+        {
+          "time": 5.65,
+          "color": "blue"
+        },
+        {
+          "time": 5.9,
+          "color": "blue"
+        },
+        {
+          "time": 6.15,
+          "color": "blue"
+        },
+        {
+          "time": 6.4,
+          "color": "blue"
+        },
+        {
+          "time": 6.65,
+          "color": "blue"
+        },
+        {
+          "time": 6.9,
+          "color": "blue"
+        },
+        {
+          "time": 7.15,
+          "color": "blue"
+        },
+        {
+          "time": 7.4,
+          "color": "blue"
+        },
+        {
+          "time": 7.65,
+          "color": "blue"
+        },
+        {
+          "time": 7.9,
+          "color": "blue"
+        },
+        {
+          "time": 8.15,
+          "color": "blue"
+        },
+        {
+          "time": 8.4,
+          "color": "blue"
+        },
+        {
+          "time": 8.65,
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "name": "remove-end",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/remove-end.mp4",
+      "expected": 8,
+      "actualDuration": 8,
+      "video": "h264",
+      "audio": "aac",
+      "fast": false,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": [
+        {
+          "time": 0.15,
+          "color": "red"
+        },
+        {
+          "time": 0.4,
+          "color": "red"
+        },
+        {
+          "time": 0.65,
+          "color": "red"
+        },
+        {
+          "time": 0.9,
+          "color": "red"
+        },
+        {
+          "time": 1.15,
+          "color": "red"
+        },
+        {
+          "time": 1.4,
+          "color": "red"
+        },
+        {
+          "time": 1.65,
+          "color": "red"
+        },
+        {
+          "time": 1.9,
+          "color": "red"
+        },
+        {
+          "time": 2.15,
+          "color": "red"
+        },
+        {
+          "time": 2.4,
+          "color": "red"
+        },
+        {
+          "time": 2.65,
+          "color": "red"
+        },
+        {
+          "time": 2.9,
+          "color": "red"
+        },
+        {
+          "time": 3.15,
+          "color": "red"
+        },
+        {
+          "time": 3.4,
+          "color": "red"
+        },
+        {
+          "time": 3.65,
+          "color": "red"
+        },
+        {
+          "time": 3.9,
+          "color": "red"
+        },
+        {
+          "time": 4.15,
+          "color": "green"
+        },
+        {
+          "time": 4.4,
+          "color": "green"
+        },
+        {
+          "time": 4.65,
+          "color": "green"
+        },
+        {
+          "time": 4.9,
+          "color": "green"
+        },
+        {
+          "time": 5.15,
+          "color": "green"
+        },
+        {
+          "time": 5.4,
+          "color": "green"
+        },
+        {
+          "time": 5.65,
+          "color": "green"
+        },
+        {
+          "time": 5.9,
+          "color": "green"
+        },
+        {
+          "time": 6.15,
+          "color": "green"
+        },
+        {
+          "time": 6.4,
+          "color": "green"
+        },
+        {
+          "time": 6.65,
+          "color": "green"
+        },
+        {
+          "time": 6.9,
+          "color": "green"
+        },
+        {
+          "time": 7.15,
+          "color": "green"
+        },
+        {
+          "time": 7.4,
+          "color": "green"
+        },
+        {
+          "time": 7.65,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "name": "subsecond-precise",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/subsecond-precise.mp4",
+      "expected": 0.5,
+      "actualDuration": 0.5,
+      "video": "h264",
+      "audio": "aac",
+      "fast": false,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": [
+        {
+          "time": 0.15,
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "name": "fixed-custom-milliseconds",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/fixed-custom-milliseconds.mp4",
+      "expected": 0.333,
+      "actualDuration": 0.333333,
+      "video": "h264",
+      "audio": "aac",
+      "fast": false,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": [
+        {
+          "time": 0.15,
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "name": "fast-mp4-keyframe",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/fast-mp4-keyframe.mp4",
+      "expected": 4.75,
+      "actualDuration": 4.833333,
+      "video": "h264",
+      "audio": "aac",
+      "fast": true,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": [
+        {
+          "time": 0.15,
+          "color": "red"
+        },
+        {
+          "time": 0.4,
+          "color": "red"
+        },
+        {
+          "time": 0.65,
+          "color": "red"
+        },
+        {
+          "time": 0.9,
+          "color": "red"
+        },
+        {
+          "time": 1.15,
+          "color": "red"
+        },
+        {
+          "time": 1.4,
+          "color": "red"
+        },
+        {
+          "time": 1.65,
+          "color": "red"
+        },
+        {
+          "time": 1.9,
+          "color": "red"
+        },
+        {
+          "time": 2.15,
+          "color": "red"
+        },
+        {
+          "time": 2.4,
+          "color": "red"
+        },
+        {
+          "time": 2.65,
+          "color": "red"
+        },
+        {
+          "time": 2.9,
+          "color": "red"
+        },
+        {
+          "time": 3.15,
+          "color": "red"
+        },
+        {
+          "time": 3.4,
+          "color": "red"
+        },
+        {
+          "time": 3.65,
+          "color": "red"
+        },
+        {
+          "time": 3.9,
+          "color": "red"
+        },
+        {
+          "time": 4.15,
+          "color": "green"
+        },
+        {
+          "time": 4.4,
+          "color": "green"
+        },
+        {
+          "time": 4.65,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "name": "webm-fast",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/webm-fast.webm",
+      "expected": 4,
+      "actualDuration": 4.014,
+      "video": "vp8",
+      "audio": "opus",
+      "fast": true,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": [
+        {
+          "time": 0.15,
+          "color": "red"
+        },
+        {
+          "time": 0.4,
+          "color": "red"
+        },
+        {
+          "time": 0.65,
+          "color": "red"
+        },
+        {
+          "time": 0.9,
+          "color": "red"
+        },
+        {
+          "time": 1.15,
+          "color": "red"
+        },
+        {
+          "time": 1.4,
+          "color": "red"
+        },
+        {
+          "time": 1.65,
+          "color": "red"
+        },
+        {
+          "time": 1.9,
+          "color": "red"
+        },
+        {
+          "time": 2.15,
+          "color": "green"
+        },
+        {
+          "time": 2.4,
+          "color": "green"
+        },
+        {
+          "time": 2.65,
+          "color": "green"
+        },
+        {
+          "time": 2.9,
+          "color": "green"
+        },
+        {
+          "time": 3.15,
+          "color": "green"
+        },
+        {
+          "time": 3.4,
+          "color": "green"
+        },
+        {
+          "time": 3.65,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "name": "webm-precise",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/webm-precise.mp4",
+      "expected": 4,
+      "actualDuration": 4,
+      "video": "h264",
+      "audio": "aac",
+      "fast": false,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": [
+        {
+          "time": 0.15,
+          "color": "red"
+        },
+        {
+          "time": 0.4,
+          "color": "red"
+        },
+        {
+          "time": 0.65,
+          "color": "red"
+        },
+        {
+          "time": 0.9,
+          "color": "red"
+        },
+        {
+          "time": 1.15,
+          "color": "red"
+        },
+        {
+          "time": 1.4,
+          "color": "red"
+        },
+        {
+          "time": 1.65,
+          "color": "red"
+        },
+        {
+          "time": 1.9,
+          "color": "red"
+        },
+        {
+          "time": 2.15,
+          "color": "green"
+        },
+        {
+          "time": 2.4,
+          "color": "green"
+        },
+        {
+          "time": 2.65,
+          "color": "green"
+        },
+        {
+          "time": 2.9,
+          "color": "green"
+        },
+        {
+          "time": 3.15,
+          "color": "green"
+        },
+        {
+          "time": 3.4,
+          "color": "green"
+        },
+        {
+          "time": 3.65,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "name": "vp9-fast",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/vp9-fast.webm",
+      "expected": 4,
+      "actualDuration": 4.014,
+      "video": "vp9",
+      "audio": "opus",
+      "fast": true,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": [
+        {
+          "time": 0.15,
+          "color": "red"
+        },
+        {
+          "time": 0.4,
+          "color": "red"
+        },
+        {
+          "time": 0.65,
+          "color": "red"
+        },
+        {
+          "time": 0.9,
+          "color": "red"
+        },
+        {
+          "time": 1.15,
+          "color": "red"
+        },
+        {
+          "time": 1.4,
+          "color": "red"
+        },
+        {
+          "time": 1.65,
+          "color": "red"
+        },
+        {
+          "time": 1.9,
+          "color": "red"
+        },
+        {
+          "time": 2.15,
+          "color": "green"
+        },
+        {
+          "time": 2.4,
+          "color": "green"
+        },
+        {
+          "time": 2.65,
+          "color": "green"
+        },
+        {
+          "time": 2.9,
+          "color": "green"
+        },
+        {
+          "time": 3.15,
+          "color": "green"
+        },
+        {
+          "time": 3.4,
+          "color": "green"
+        },
+        {
+          "time": 3.65,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "name": "vp9-precise",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/vp9-precise.mp4",
+      "expected": 4,
+      "actualDuration": 4,
+      "video": "h264",
+      "audio": "aac",
+      "fast": false,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": [
+        {
+          "time": 0.15,
+          "color": "red"
+        },
+        {
+          "time": 0.4,
+          "color": "red"
+        },
+        {
+          "time": 0.65,
+          "color": "red"
+        },
+        {
+          "time": 0.9,
+          "color": "red"
+        },
+        {
+          "time": 1.15,
+          "color": "red"
+        },
+        {
+          "time": 1.4,
+          "color": "red"
+        },
+        {
+          "time": 1.65,
+          "color": "red"
+        },
+        {
+          "time": 1.9,
+          "color": "red"
+        },
+        {
+          "time": 2.15,
+          "color": "green"
+        },
+        {
+          "time": 2.4,
+          "color": "green"
+        },
+        {
+          "time": 2.65,
+          "color": "green"
+        },
+        {
+          "time": 2.9,
+          "color": "green"
+        },
+        {
+          "time": 3.15,
+          "color": "green"
+        },
+        {
+          "time": 3.4,
+          "color": "green"
+        },
+        {
+          "time": 3.65,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "name": "silent-precise",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/silent-precise.mp4",
+      "expected": 4,
+      "actualDuration": 4,
+      "video": "h264",
+      "audio": null,
+      "fast": false,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": [
+        {
+          "time": 0.15,
+          "color": "red"
+        },
+        {
+          "time": 0.4,
+          "color": "red"
+        },
+        {
+          "time": 0.65,
+          "color": "red"
+        },
+        {
+          "time": 0.9,
+          "color": "red"
+        },
+        {
+          "time": 1.15,
+          "color": "red"
+        },
+        {
+          "time": 1.4,
+          "color": "red"
+        },
+        {
+          "time": 1.65,
+          "color": "red"
+        },
+        {
+          "time": 1.9,
+          "color": "red"
+        },
+        {
+          "time": 2.15,
+          "color": "green"
+        },
+        {
+          "time": 2.4,
+          "color": "green"
+        },
+        {
+          "time": 2.65,
+          "color": "green"
+        },
+        {
+          "time": 2.9,
+          "color": "green"
+        },
+        {
+          "time": 3.15,
+          "color": "green"
+        },
+        {
+          "time": 3.4,
+          "color": "green"
+        },
+        {
+          "time": 3.65,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "name": "silent-remove",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/silent-remove.mp4",
+      "expected": 8,
+      "actualDuration": 8,
+      "video": "h264",
+      "audio": null,
+      "fast": false,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": [
+        {
+          "time": 0.15,
+          "color": "red"
+        },
+        {
+          "time": 0.4,
+          "color": "red"
+        },
+        {
+          "time": 0.65,
+          "color": "red"
+        },
+        {
+          "time": 0.9,
+          "color": "red"
+        },
+        {
+          "time": 1.15,
+          "color": "red"
+        },
+        {
+          "time": 1.4,
+          "color": "red"
+        },
+        {
+          "time": 1.65,
+          "color": "red"
+        },
+        {
+          "time": 1.9,
+          "color": "red"
+        },
+        {
+          "time": 2.15,
+          "color": "green"
+        },
+        {
+          "time": 2.4,
+          "color": "green"
+        },
+        {
+          "time": 2.65,
+          "color": "green"
+        },
+        {
+          "time": 2.9,
+          "color": "green"
+        },
+        {
+          "time": 3.15,
+          "color": "green"
+        },
+        {
+          "time": 3.4,
+          "color": "green"
+        },
+        {
+          "time": 3.65,
+          "color": "green"
+        },
+        {
+          "time": 3.9,
+          "color": "green"
+        },
+        {
+          "time": 4.15,
+          "color": "blue"
+        },
+        {
+          "time": 4.4,
+          "color": "blue"
+        },
+        {
+          "time": 4.65,
+          "color": "blue"
+        },
+        {
+          "time": 4.9,
+          "color": "blue"
+        },
+        {
+          "time": 5.15,
+          "color": "blue"
+        },
+        {
+          "time": 5.4,
+          "color": "blue"
+        },
+        {
+          "time": 5.65,
+          "color": "blue"
+        },
+        {
+          "time": 5.9,
+          "color": "blue"
+        },
+        {
+          "time": 6.15,
+          "color": "blue"
+        },
+        {
+          "time": 6.4,
+          "color": "blue"
+        },
+        {
+          "time": 6.65,
+          "color": "blue"
+        },
+        {
+          "time": 6.9,
+          "color": "blue"
+        },
+        {
+          "time": 7.15,
+          "color": "blue"
+        },
+        {
+          "time": 7.4,
+          "color": "blue"
+        },
+        {
+          "time": 7.65,
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "name": "mp3-precise",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/mp3-precise.mp4",
+      "expected": 4,
+      "actualDuration": 4,
+      "video": "h264",
+      "audio": "aac",
+      "fast": false,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": [
+        {
+          "time": 0.15,
+          "color": "red"
+        },
+        {
+          "time": 0.4,
+          "color": "red"
+        },
+        {
+          "time": 0.65,
+          "color": "red"
+        },
+        {
+          "time": 0.9,
+          "color": "red"
+        },
+        {
+          "time": 1.15,
+          "color": "red"
+        },
+        {
+          "time": 1.4,
+          "color": "red"
+        },
+        {
+          "time": 1.65,
+          "color": "red"
+        },
+        {
+          "time": 1.9,
+          "color": "red"
+        },
+        {
+          "time": 2.15,
+          "color": "green"
+        },
+        {
+          "time": 2.4,
+          "color": "green"
+        },
+        {
+          "time": 2.65,
+          "color": "green"
+        },
+        {
+          "time": 2.9,
+          "color": "green"
+        },
+        {
+          "time": 3.15,
+          "color": "green"
+        },
+        {
+          "time": 3.4,
+          "color": "green"
+        },
+        {
+          "time": 3.65,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "name": "vorbis-precise",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/vorbis-precise.mp4",
+      "expected": 4,
+      "actualDuration": 4,
+      "video": "h264",
+      "audio": "aac",
+      "fast": false,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": [
+        {
+          "time": 0.15,
+          "color": "red"
+        },
+        {
+          "time": 0.4,
+          "color": "red"
+        },
+        {
+          "time": 0.65,
+          "color": "red"
+        },
+        {
+          "time": 0.9,
+          "color": "red"
+        },
+        {
+          "time": 1.15,
+          "color": "red"
+        },
+        {
+          "time": 1.4,
+          "color": "red"
+        },
+        {
+          "time": 1.65,
+          "color": "red"
+        },
+        {
+          "time": 1.9,
+          "color": "red"
+        },
+        {
+          "time": 2.15,
+          "color": "green"
+        },
+        {
+          "time": 2.4,
+          "color": "green"
+        },
+        {
+          "time": 2.65,
+          "color": "green"
+        },
+        {
+          "time": 2.9,
+          "color": "green"
+        },
+        {
+          "time": 3.15,
+          "color": "green"
+        },
+        {
+          "time": 3.4,
+          "color": "green"
+        },
+        {
+          "time": 3.65,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "name": "rotated-precise",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/rotated-precise.mp4",
+      "expected": 4,
+      "actualDuration": 4,
+      "video": "h264",
+      "audio": "aac",
+      "fast": false,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": [
+        {
+          "time": 0.15,
+          "color": "red"
+        },
+        {
+          "time": 0.4,
+          "color": "red"
+        },
+        {
+          "time": 0.65,
+          "color": "red"
+        },
+        {
+          "time": 0.9,
+          "color": "red"
+        },
+        {
+          "time": 1.15,
+          "color": "red"
+        },
+        {
+          "time": 1.4,
+          "color": "red"
+        },
+        {
+          "time": 1.65,
+          "color": "red"
+        },
+        {
+          "time": 1.9,
+          "color": "red"
+        },
+        {
+          "time": 2.15,
+          "color": "green"
+        },
+        {
+          "time": 2.4,
+          "color": "green"
+        },
+        {
+          "time": 2.65,
+          "color": "green"
+        },
+        {
+          "time": 2.9,
+          "color": "green"
+        },
+        {
+          "time": 3.15,
+          "color": "green"
+        },
+        {
+          "time": 3.4,
+          "color": "green"
+        },
+        {
+          "time": 3.65,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "name": "rotated-fast",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/rotated-fast.mp4",
+      "expected": 4,
+      "actualDuration": 4.083333,
+      "video": "h264",
+      "audio": "aac",
+      "fast": true,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": [
+        {
+          "time": 0.15,
+          "color": "red"
+        },
+        {
+          "time": 0.4,
+          "color": "red"
+        },
+        {
+          "time": 0.65,
+          "color": "red"
+        },
+        {
+          "time": 0.9,
+          "color": "red"
+        },
+        {
+          "time": 1.15,
+          "color": "red"
+        },
+        {
+          "time": 1.4,
+          "color": "red"
+        },
+        {
+          "time": 1.65,
+          "color": "red"
+        },
+        {
+          "time": 1.9,
+          "color": "red"
+        },
+        {
+          "time": 2.15,
+          "color": "green"
+        },
+        {
+          "time": 2.4,
+          "color": "green"
+        },
+        {
+          "time": 2.65,
+          "color": "green"
+        },
+        {
+          "time": 2.9,
+          "color": "green"
+        },
+        {
+          "time": 3.15,
+          "color": "green"
+        },
+        {
+          "time": 3.4,
+          "color": "green"
+        },
+        {
+          "time": 3.65,
+          "color": "green"
+        },
+        {
+          "time": 3.9,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "name": "audio-offset",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/audio-offset.mp4",
+      "expected": 2,
+      "actualDuration": 2,
+      "video": "h264",
+      "audio": "aac",
+      "fast": false,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": [
+        {
+          "time": 0.15,
+          "color": "red"
+        },
+        {
+          "time": 0.4,
+          "color": "red"
+        },
+        {
+          "time": 0.65,
+          "color": "red"
+        },
+        {
+          "time": 0.9,
+          "color": "red"
+        },
+        {
+          "time": 1.15,
+          "color": "red"
+        },
+        {
+          "time": 1.4,
+          "color": "red"
+        },
+        {
+          "time": 1.65,
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "name": "low-fps-remove-audio-continuity",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/low-fps-remove-audio-continuity.mp4",
+      "expected": 4.6,
+      "actualDuration": 4.6,
+      "video": "h264",
+      "audio": "aac",
+      "fast": false,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": [
+        {
+          "time": 0.15,
+          "color": "red"
+        },
+        {
+          "time": 0.4,
+          "color": "red"
+        },
+        {
+          "time": 0.65,
+          "color": "red"
+        },
+        {
+          "time": 0.9,
+          "color": "red"
+        },
+        {
+          "time": 1.15,
+          "color": "red"
+        },
+        {
+          "time": 1.4,
+          "color": "red"
+        },
+        {
+          "time": 1.65,
+          "color": "red"
+        },
+        {
+          "time": 1.9,
+          "color": "red"
+        },
+        {
+          "time": 2.15,
+          "color": "red"
+        },
+        {
+          "time": 2.4,
+          "color": "red"
+        },
+        {
+          "time": 2.65,
+          "color": "red"
+        },
+        {
+          "time": 2.9,
+          "color": "red"
+        },
+        {
+          "time": 3.15,
+          "color": "red"
+        },
+        {
+          "time": 3.4,
+          "color": "red"
+        },
+        {
+          "time": 3.65,
+          "color": "red"
+        },
+        {
+          "time": 3.9,
+          "color": "red"
+        },
+        {
+          "time": 4.15,
+          "color": "red"
+        },
+        {
+          "time": 4.4,
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "name": "low-fps-subsecond",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/low-fps-subsecond.mp4",
+      "expected": 0.3,
+      "actualDuration": 0.3,
+      "video": "h264",
+      "audio": "aac",
+      "fast": false,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": []
+    },
+    {
+      "name": "cancel-recovery",
+      "path": "/Volumes/Development/Workspace/webify.tools/docs/audits/video-trimmer-2026-11-01/downloads/cancel-recovery.mp4",
+      "expected": 2,
+      "actualDuration": 2,
+      "video": "h264",
+      "audio": "aac",
+      "fast": false,
+      "playable": true,
+      "monotonicTimestamps": true,
+      "samples": [
+        {
+          "time": 0.15,
+          "color": "red"
+        },
+        {
+          "time": 0.4,
+          "color": "red"
+        },
+        {
+          "time": 0.65,
+          "color": "red"
+        },
+        {
+          "time": 0.9,
+          "color": "red"
+        },
+        {
+          "time": 1.15,
+          "color": "red"
+        },
+        {
+          "time": 1.4,
+          "color": "red"
+        },
+        {
+          "time": 1.65,
+          "color": "red"
+        }
+      ]
+    }
+  ],
+  "layouts": [],
+  "screenshots": [],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "failedRequests": [
+    {
+      "url": "blob:http://localhost:3001/2a5e8eac-bfd5-4542-aeb9-aa0011b4731c",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:http://localhost:3001/99b1b681-69d6-4153-ac01-a36854d1c16d",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:http://localhost:3001/6cb6db5c-737f-4aad-a1bb-70495b80e34e",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:http://localhost:3001/bd657d0b-996f-40c1-90f8-77b6a34bcf86",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:http://localhost:3001/8554b664-7e93-46b0-8eb4-a3901026cd39",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:http://localhost:3001/8f28a38d-0e08-428e-ab6b-0257cc661dc8",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:http://localhost:3001/497cb63c-b1fb-4607-9d18-2c20225259aa",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:http://localhost:3001/dbc8a88f-d4f0-4d31-974c-30b8dda4f9dc",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:http://localhost:3001/731e7c8b-4da1-4685-9f5e-b76ccc145381",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:http://localhost:3001/23c7a3f1-924c-47e0-86b5-c946c953cd9e",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:http://localhost:3001/1a0ba83f-266f-416e-813a-6c948a783f1a",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:http://localhost:3001/c15c9912-236c-4eb2-87bb-66616d8b54c1",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:http://localhost:3001/d4f73618-cfed-422d-8f08-d691324a55c7",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:http://localhost:3001/249c787e-73e6-4a77-8bda-acb27e99a5c4",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:http://localhost:3001/480f453f-bcbf-4d20-8e23-f18826726649",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:http://localhost:3001/06f0dae2-1cfe-49e1-842d-a3e0da19eb0c",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "external": [
+    "https://www.googletagmanager.com/gtag/js"
+  ],
+  "nonGet": [],
+  "wasmRequests": 4,
+  "passed": true
+}

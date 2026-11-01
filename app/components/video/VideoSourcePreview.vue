@@ -8,7 +8,7 @@ const videoFallback = {
 const injectedCopy = inject<ComputedRef<{ video?: Partial<typeof videoFallback> }> | null>('webify-copy', null)
 const videoCopy = computed(() => ({ ...videoFallback, ...unref(injectedCopy)?.video }))
 
-const props = defineProps<{ file: File }>()
+const props = withDefaults(defineProps<{ file: File, muted?: boolean, label?: string }>(), { muted: true, label: undefined })
 const video = ref<HTMLVideoElement | null>(null)
 const sourceUrl = ref('')
 
@@ -30,6 +30,9 @@ function showSource() {
 onMounted(showSource)
 watch(() => props.file, showSource, { flush: 'post' })
 onBeforeUnmount(releaseSource)
+// Tools that preview a time selection can control the existing player without
+// taking ownership of this component's display URL.
+defineExpose({ getVideoElement: () => video.value })
 </script>
 
 <template>
@@ -37,10 +40,10 @@ onBeforeUnmount(releaseSource)
     ref="video"
     class="video-source-preview"
     :src="sourceUrl || undefined"
-    :aria-label="videoCopy.selected"
+    :aria-label="label || videoCopy.selected"
     preload="metadata"
     controls
-    muted
+    :muted="muted"
     playsinline
   >
     {{ videoCopy.unsupported }}
