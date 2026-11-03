@@ -35,6 +35,9 @@ usePageSeo({
   title: () => t('home.seoTitle'),
   description: () => t('home.seoDescription'),
 })
+useHead({
+  meta: [{ name: 'google-adsense-account', content: 'ca-pub-8727573502258606' }],
+})
 </script>
 
 <template>
