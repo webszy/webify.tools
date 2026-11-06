@@ -43,7 +43,7 @@ const toolsActive = computed(() => unprefixedPath.value === '/' && route.hash !=
         <span class="min-w-0 truncate font-headline-md text-headline-md text-on-surface tracking-tight font-semibold">Webify<span class="text-primary-container">.tools</span></span>
       </NuxtLink>
       <nav :aria-label="t('nav.mainNav')" class="hidden lg:flex items-center gap-space-xl h-full">
-        <UDropdownMenu :items="toolMenuItems" :content="{ align: 'start' }" :modal="false" :ui="{ content: 'w-52 bg-white rounded-xl shadow-lg' }">
+        <UDropdownMenu :items="toolMenuItems" :content="{ align: 'start' }" :modal="false" :ui="{ content: 'w-52 bg-white rounded-xl shadow-lg', item: 'items-center' }">
           <button type="button" class="inline-flex items-center gap-1 min-h-11 py-space-sm text-body-sm font-medium rounded-lg px-2 hover:bg-surface-container-low hover:text-primary" :class="toolsActive ? 'text-primary' : 'text-on-surface-variant'">
             {{ t('nav.tools') }}
             <UIcon name="i-lucide-chevron-down" class="size-4" aria-hidden="true" />
@@ -53,7 +53,7 @@ const toolsActive = computed(() => unprefixedPath.value === '/' && route.hash !=
       </nav>
       <div class="flex min-w-0 items-center gap-2 sm:gap-3 max-[359px]:gap-1 justify-self-end">
         <nav :aria-label="t('nav.mobileNav')" class="min-w-0 lg:hidden">
-          <UDropdownMenu :items="mobileMenuItems" :content="{ align: 'end' }" :modal="false" :ui="{ content: 'w-52 bg-white rounded-xl shadow-lg' }">
+          <UDropdownMenu :items="mobileMenuItems" :content="{ align: 'end' }" :modal="false" :ui="{ content: 'w-52 bg-white rounded-xl shadow-lg', item: 'items-center' }">
             <button type="button" class="inline-flex min-w-0 items-center gap-1 min-h-11 py-space-sm text-body-sm font-medium text-on-surface-variant rounded-lg px-2 hover:bg-surface-container-low hover:text-primary">
               <span class="truncate">{{ t('nav.tools') }}</span>
               <UIcon name="i-lucide-chevron-down" class="size-4 shrink-0" aria-hidden="true" />
