@@ -49,7 +49,7 @@ const toolsActive = computed(() => unprefixedPath.value === '/' && route.hash !=
             <UIcon name="i-lucide-chevron-down" class="size-4" aria-hidden="true" />
           </button>
         </UDropdownMenu>
-        <NuxtLink v-for="item in navigation" :key="item.to" :to="item.to" class="text-body-sm font-medium min-h-11 py-space-sm rounded-lg px-2 hover:bg-surface-container-low hover:text-primary" :class="(item.to.includes('#') ? route.fullPath === item.to : route.path === item.to) ? 'text-primary' : 'text-on-surface-variant'">{{ item.label }}</NuxtLink>
+        <NuxtLink v-for="item in navigation" :key="item.to" :to="item.to" class="inline-flex items-center text-body-sm font-medium min-h-11 py-space-sm rounded-lg px-2 hover:bg-surface-container-low hover:text-primary" :class="(item.to.includes('#') ? route.fullPath === item.to : route.path === item.to) ? 'text-primary' : 'text-on-surface-variant'">{{ item.label }}</NuxtLink>
       </nav>
       <div class="flex min-w-0 items-center gap-2 sm:gap-3 max-[359px]:gap-1 justify-self-end">
         <nav :aria-label="t('nav.mobileNav')" class="min-w-0 lg:hidden">
