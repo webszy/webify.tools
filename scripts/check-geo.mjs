@@ -80,6 +80,11 @@ async function check(locale, path) {
       assert.ok(textContent(html).includes(messages.tools[tool.id].badge), 'UI preview is explicitly labeled')
       assert.ok(textContent(html).includes(messages.tools[tool.id].description), 'Actual preview capabilities are visible')
     }
+    else if (tool.id === 'document-metadata-remover') {
+      assert.equal(tool.indexable, false, 'Document metadata tool awaits format and browser acceptance')
+      assert.match(html, /data-metadata-validation/, 'Pending acceptance notice is visible')
+      assert.ok(textContent(html).includes(messages.pages.documentMetadata.validationPending), 'Pending acceptance notice is localized')
+    }
     else assert.doesNotMatch(html, /<input[^>]*type="file"/, 'Placeholders cannot accept files')
     assert.doesNotMatch(html, /class="tool-facts"/, 'Placeholders have no active tool facts')
   }

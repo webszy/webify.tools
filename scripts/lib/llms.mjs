@@ -191,6 +191,15 @@ function pageContent(page, copy) {
       // concrete measures above and the shared FAQ describe the actual boundary.
     }
     const authored = copy.tools[tool.id].content
+    if (tool.id === 'make-picture-black-and-white' && authored) {
+      lines.push(`###### ${inline(authored.introTitle)}`, '', prose(authored.introBody, locale), '',
+        `###### ${inline(authored.howTitle)}`, '', ...Object.values(authored.steps).map((step, index) => `${index + 1}. ${inline(step)}`), '',
+        `###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
+    }
+    if (tool.id === 'document-metadata-remover' && authored) {
+      lines.push(`###### ${inline(authored.howTitle)}`, '', ...Object.values(authored.steps).map((step, index) => `${index + 1}. ${inline(step)}`), '',
+        `###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
+    }
     if (tool.id === 'video-trimmer' && authored) {
       for (const key of ['intro', 'how']) lines.push(`###### ${inline(authored[`${key}Title`])}`, '', prose(authored[`${key}Body`], locale), '')
       lines.push(`###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
@@ -257,7 +266,7 @@ export function renderDocuments(sources, inventory = createInventory(sources)) {
       ...available.filter(tool => tool.category === slug).map(tool => `- ${link(english.tools[tool.id].name, canonical(tool.url))}: ${inline(english.tools[tool.id].description)}`), '',
     ]),
     '## Coming Soon', '',
-    'These planned tools cannot process files yet. No operational URLs are published here.', '',
+    'These tools are awaiting release. No operational URLs are published here.', '',
     ...registeredTools.filter(tool => tool.status === 'coming').map(tool => `- **${inline(english.tools[tool.id].name)}** — Coming Soon. ${inline(english.tools[tool.id].description)}`), '',
     '### Other homepage ideas', '',
     'The homepage also lists these ideas without an available tool registration or working URL:', '',

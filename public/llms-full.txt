@@ -37,6 +37,7 @@ Technical behavior is shared across locales. Each inventory entry below uses the
 - [Compress Image](https://webify.tools/en/image-tools/compress-image): Compress JPEG, WebP, and PNG images directly in your browser.
 - [Resize Image](https://webify.tools/en/image-tools/resize-image): Resize image dimensions directly in your browser.
 - [Image Converter](https://webify.tools/en/image-tools/convert-image): Convert images between common formats directly in your browser.
+- [Make Picture Black and White](https://webify.tools/en/make-picture-black-and-white): Convert any picture to black and white online. Free, private, and processed entirely in your browser.
 - [Crop Image](https://webify.tools/en/image-tools/crop-image): Crop images to a free area or a fixed aspect ratio in your browser.
 - [HEIC to JPG](https://webify.tools/en/image-tools/heic-to-jpg): Convert HEIC images to JPG directly in your browser.
 - [Compress Images with pngdeer](https://webify.tools/en/image-tools/compress-image-with-pngdeer): Compress PNG, animated APNG and JPEG images with automatic perceptual quality optimization, entirely in your browser.
@@ -69,6 +70,7 @@ Technical behavior is shared across locales. Each inventory entry below uses the
 
 - [Sensitive Text Redactor](https://webify.tools/en/privacy-tools/sensitive-text-redactor): Detect and redact sensitive information locally before sharing text. Review matches, keep false positives, and add your own redaction ranges.
 - [Sensitive File Redactor](https://webify.tools/en/privacy-tools/sensitive-file-redactor): Redact sensitive information in text, data, Word and Excel files locally. Review real matches and download a validated output; Office rebuilds require your confirmation.
+- [Document Metadata Remover](https://webify.tools/en/privacy-tools/document-metadata-remover): Remove hidden document properties from PDF, Word, Excel, and PowerPoint files. All in your browser.
 - [Screenshot Redactor](https://webify.tools/en/privacy-tools/screenshot-redactor): Blur, pixelate, or cover sensitive areas in screenshots directly in your browser.
 - [Remove Metadata](https://webify.tools/en/privacy-tools/remove-metadata): Remove metadata from images directly in your browser.
 
@@ -78,7 +80,7 @@ Technical behavior is shared across locales. Each inventory entry below uses the
 
 ## Coming Soon
 
-These planned tools cannot process files yet. No operational URLs are published here.
+These tools are awaiting release. No operational URLs are published here.
 
 
 ### Other homepage ideas
@@ -96,9 +98,9 @@ The homepage also lists these ideas without an available tool registration or wo
 
 ## Public page inventory
 
-190 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
+200 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
 
-### English (en) — 38 pages
+### English (en) — 40 pages
 
 #### General Information
 
@@ -558,6 +560,59 @@ Send me an email and tell me what you would like Webify to build next. Describe 
 - Limitations: APNG and animated WebP are unsupported. JPEG replaces transparency with white. Conversion re-encodes pixels and does not copy source metadata; output format support depends on the browser.
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+##### Make Picture Black and White
+
+- Canonical URL: [https://webify.tools/en/make-picture-black-and-white](https://webify.tools/en/make-picture-black-and-white)
+- Title: Make Picture Black and White Online – Free | Webify
+- Description: Make any picture black and white online for free. Convert photos to grayscale or pure black and white, preview and download. No uploads required.
+
+- Status: Available
+- Category: Image Tools
+- Purpose: Convert any picture to black and white online. Free, private, and processed entirely in your browser.
+- Input formats: One static JPG/JPEG, PNG or WebP image.
+- Output: PNG, JPG or WebP when supported by the browser, at the original oriented pixel dimensions. PNG and WebP retain transparency. JPG uses a white background.
+- How to use: Choose a picture for an automatic grayscale preview, optionally select pure black and white and adjust the threshold, then download in your chosen format.
+- Limitations: Up to 25 MiB, 16 million pixels and 8192 pixels per side. Preview is limited to 1200 pixels per side. Export reprocesses the original. Animated images are unsupported. JPG and WebP use browser encoding and may introduce compression artifacts. EXIF and other original metadata are not copied.
+
+**File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+###### A simple black and white image converter
+
+Turn a photo black and white with natural grayscale tones, or use the pure black and white converter for a two-tone result. This grayscale image converter uses weighted luminance to convert an image to grayscale while preserving its pixel dimensions.
+
+###### How to use
+
+1. Choose or drag in a JPG, PNG or WebP picture. A grayscale preview appears automatically.
+2. Keep Grayscale for tonal detail, or select Pure Black & White and adjust Threshold from 0 to 255.
+3. Switch Before and After to compare the images. Choose PNG to preserve the processed pixels and transparency.
+4. Select Download to process the original resolution and save your black and white photo.
+
+###### Frequently asked questions
+
+**How do I make a picture black and white?**
+
+Choose a JPG, PNG or WebP picture. The tool creates a grayscale preview automatically. Choose your output format and select Download to save the full-resolution result.
+
+**What's the difference between grayscale and pure black and white?**
+
+Grayscale retains shades of gray and fine tonal detail. Pure Black & White compares pixel luminance with a threshold and sets each color to black or white, while preserving alpha in PNG and WebP.
+
+**Can I adjust the black and white threshold?**
+
+Yes. Select Pure Black & White and move the Threshold slider from 0 to 255. The default is 128. Pixels at or above the threshold become white, and darker pixels become black.
+
+**Will my image lose quality?**
+
+Export preserves the original pixel dimensions after applying EXIF orientation. PNG losslessly stores the processed pixels. JPG and WebP encoding can introduce artifacts, including gray edge pixels in pure black and white mode. Use PNG for exact two-tone output. Color conversion changes the colors, and original metadata is not copied.
+
+**Are my pictures uploaded to a server?**
+
+Your pictures, filenames and image metadata stay in this browser tab during processing. The website loads its pages and assets through the network, but the conversion sends no image data to a server.
+
+**Which pictures and output formats are supported?**
+
+Use a static JPG/JPEG, PNG or WebP up to 25 MiB, 16 million pixels and 8192 pixels per side. Download PNG, JPG or WebP when your browser supports it. PNG and WebP keep transparency. JPG composites transparent areas onto white.
 
 ##### Crop Image
 
@@ -1115,6 +1170,63 @@ The first H.264 video stream in MP4 or VP8/VP9 stream in WebM is copied. Only th
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
+##### Document Metadata Remover
+
+- Canonical URL: [https://webify.tools/en/privacy-tools/document-metadata-remover](https://webify.tools/en/privacy-tools/document-metadata-remover)
+- Title: Document Metadata Remover – PDF, Word & Excel | Webify
+- Description: Remove metadata from PDF, Word, Excel, and PowerPoint files online for free. Clear author details and document properties privately in your browser. No uploads.
+
+- Status: Available
+- Category: Privacy Tools
+- Purpose: Remove hidden document properties from PDF, Word, Excel, and PowerPoint files. All in your browser.
+- Input formats: One unencrypted, unsigned PDF, DOCX, XLSX or PPTX, up to 10 MiB.
+- Output: A verified copy in the original format, named original-cleaned.pdf, .docx, .xlsx or .pptx. The original file is preserved.
+- How to use: Choose a document, inspect its real properties, select Remove Metadata, wait for the output to be parsed again and verified, then download the cleaned copy.
+- Limitations: Document properties only. Comments, tracked changes, hidden sheets, text, embedded files and embedded media metadata remain. Encrypted, signed, macro-enabled and identified PDF/A or PDF/X files are rejected. Unknown XMP properties are retained. HyperlinkBase is retained when links could depend on it. ZIP limits are 2048 entries, 12 MiB per entry, 64 MiB expanded and a 200× compression ratio. XML is limited to 8 MiB, 64 levels and 100,000 nodes. PDF limits are 2000 pages and 100,000 objects. Each operation has a 30-second limit. Repacking Office files may increase their size.
+
+**File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+###### How to remove document metadata
+
+1. Choose or drop one PDF, Word DOCX, Excel XLSX or PowerPoint PPTX file.
+2. Review the detected values, their source and which properties can be cleared.
+3. Select Remove Metadata. The tool clears supported properties in a new file and independently reads the output again.
+4. Review the verification status, cleared properties and retained properties. Download the verified copy in its original format.
+
+###### Frequently asked questions
+
+**How do I remove metadata from a PDF?**
+
+Choose a PDF and review the detected Info dictionary and document-level XMP properties. Select Remove Metadata to remove supported fields such as author, title, subject, keywords, creation dates, creator and producer. The saved PDF is reopened and checked before download.
+
+**Can I remove author information from Word documents?**
+
+Yes. For DOCX, the tool clears supported core properties including Creator, Last Modified By, creation and modification dates, as well as supported application properties and custom document properties. Legacy DOC and macro-enabled DOCM are unsupported.
+
+**Can I remove metadata from Excel files?**
+
+Yes. XLSX document properties can be cleared. Workbook contents, formulas, worksheet relationships and hidden worksheets are preserved. XLS and XLSM are unsupported.
+
+**Does this tool support PowerPoint?**
+
+Yes. PPTX core, supported extended and custom properties can be cleared while retaining the presentation parts, slide relationships, images, text and objects. PPT and PPTM are unsupported.
+
+**Are my documents uploaded to a server?**
+
+File contents, filenames and document metadata stay in this browser tab. Inspection, cleaning and verification run in a local worker. The website loads its normal pages and static assets through the network.
+
+**Will removing metadata change my document?**
+
+The tool creates a new file in the original format. It verifies PDF page geometry and retained objects, and compares Office content parts byte for byte. Supported document properties change and the file size can change. Encrypted, signed and identified PDF/A or PDF/X files are rejected. Review the downloaded document before sharing.
+
+**Does removing metadata make a document completely anonymous?**
+
+Metadata removal clears the supported document properties that the engine can inspect and verify. Text, comments, revisions, attachments, hidden sheets, embedded media metadata, unknown properties and other sensitive content can remain. Verification applies to the supported property locations.
+
+**Can this tool remove comments and tracked changes?**
+
+Comments, tracked changes, hidden worksheets, document text and embedded files are preserved. Use a dedicated content redaction tool and review the document when those contents need attention.
+
 ##### Screenshot Redactor
 
 - Canonical URL: [https://webify.tools/en/privacy-tools/screenshot-redactor](https://webify.tools/en/privacy-tools/screenshot-redactor)
@@ -1165,7 +1277,7 @@ The first H.264 video stream in MP4 or VP8/VP9 stream in WebM is copied. Only th
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
-### 简体中文 (zh-cn) — 38 pages
+### 简体中文 (zh-cn) — 40 pages
 
 #### General Information
 
@@ -1625,6 +1737,59 @@ Webify 优先支持能够在浏览器中可靠、本地处理的格式。某些�
 - 限制: 不支持 APNG 和动画 WebP。JPEG 会将透明区域填充为白色。转换会重新编码像素且不复制原始元数据；输出格式支持取决于浏览器。
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+##### 图片转黑白
+
+- Canonical URL: [https://webify.tools/zh-cn/make-picture-black-and-white](https://webify.tools/zh-cn/make-picture-black-and-white)
+- Title: 在线图片转黑白与灰度转换 – 免费 | Webify
+- Description: 免费在线将照片转换为灰度或纯黑白图片，实时调整阈值、对比预览并下载原始尺寸结果。浏览器本地处理，无需上传。
+
+- Status: Available
+- Category: 图片工具
+- Purpose: 在线将图片转换为黑白，免费保护隐私，全部在浏览器本地处理。
+- 输入格式: 一次选择一张静态 JPG/JPEG、PNG 或 WebP 图片。
+- 输出结果: 保留按方向校正后的原始像素尺寸，输出 PNG、JPG 或浏览器支持的 WebP。PNG 和 WebP 保留透明度，JPG 使用白色背景。
+- 使用方法: 选择图片后自动生成灰度预览，也可切换纯黑白并调整阈值，然后选择格式下载。
+- 限制: 最大 25 MiB、1600 万像素、单边 8192 像素。预览最长边为 1200 像素，导出时重新处理原图。不支持动画图片。JPG 和 WebP 使用浏览器编码，可能产生压缩瑕疵。不复制原始 EXIF 等元数据。
+
+**文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+###### 轻量的黑白图片转换工具
+
+使用灰度模式将照片转为层次自然的黑白图，或使用纯黑白模式生成双色效果。工具通过亮度加权进行灰度转换，并在导出时保留原始像素尺寸。
+
+###### 使用方法
+
+1. 选择或拖入 JPG、PNG 或 WebP 图片，自动查看灰度预览。
+2. 保留灰度模式以呈现明暗细节，或选择纯黑白并在 0–255 之间调整阈值。
+3. 切换处理前和处理后对比效果。建议选择 PNG，以无损保存处理后的像素和透明度。
+4. 点击下载，工具会按原始分辨率重新处理并保存黑白照片。
+
+###### 常见问题
+
+**如何将图片转换为黑白？**
+
+选择 JPG、PNG 或 WebP 图片后，工具会自动生成灰度预览。选择输出格式并点击下载，即可保存完整分辨率的结果。
+
+**灰度和纯黑白有什么区别？**
+
+灰度保留不同深浅的灰色和明暗细节。纯黑白通过比较像素亮度与阈值，将颜色设为黑色或白色，并在 PNG 和 WebP 中保留 Alpha 透明通道。
+
+**可以调整黑白阈值吗？**
+
+可以。选择纯黑白后，将阈值滑块调整至 0–255，默认值为 128。亮度大于或等于阈值的像素变为白色，较暗的像素变为黑色。
+
+**图片会损失画质吗？**
+
+导出会按 EXIF 方向校正图片，并保留校正后的原始像素尺寸。PNG 无损保存处理后的像素。JPG 和 WebP 编码可能产生压缩瑕疵，包括纯黑白模式边缘的灰色像素。需要精确双色结果时请选择 PNG。颜色转换会改变颜色，原始元数据不会复制。
+
+**图片会上传到服务器吗？**
+
+处理时图片内容、文件名和图片元数据均保留在当前浏览器标签页内。网站通过网络加载页面和资源，但图片转换不会向服务器发送图片数据。
+
+**支持哪些图片和输出格式？**
+
+支持静态 JPG/JPEG、PNG 和 WebP，最大 25 MiB、1600 万像素、单边 8192 像素。可下载 PNG、JPG 以及浏览器支持的 WebP。PNG 和 WebP 保留透明度，JPG 将透明区域合成为白色背景。
 
 ##### 裁剪图片
 
@@ -2182,6 +2347,63 @@ LUFS 用于衡量一段时间内感知到的响度。−16 LUFS 比 −24 LUFS �
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
+##### 文档元数据清除
+
+- Canonical URL: [https://webify.tools/zh-cn/privacy-tools/document-metadata-remover](https://webify.tools/zh-cn/privacy-tools/document-metadata-remover)
+- Title: 文档元数据清除工具 – PDF、Word 与 Excel | Webify
+- Description: 免费在线清除 PDF、Word、Excel 和 PowerPoint 的作者信息及文档属性。在浏览器本地处理和验证，无需上传文件。
+
+- Status: Available
+- Category: 隐私工具
+- Purpose: 在浏览器中清除 PDF、Word、Excel 和 PowerPoint 文件的隐藏文档属性。
+- 输入格式: 单个未加密、未签名的 PDF、DOCX、XLSX 或 PPTX 文件，最大 10 MiB。
+- 输出结果: 保留原格式的已验证副本，命名为 原文件名-cleaned.pdf、.docx、.xlsx 或 .pptx。原始文件保留。
+- 使用方法: 选择文件，检查真实属性，点击清除元数据，等待输出重新解析并通过验证，然后下载副本。
+- 限制: 仅清理文档属性。批注、修订、隐藏工作表、正文、嵌入文件及媒体元数据保留。拒绝加密、签名、宏及已识别的 PDF/A、PDF/X 文件。未知 XMP 属性保留。链接可能依赖 HyperlinkBase 时保留该属性。ZIP 限制为 2048 个条目、单条目 12 MiB、解压总量 64 MiB、压缩比 200 倍。XML 限制为 8 MiB、64 层、100000 个节点。PDF 最多 2000 页及 100000 个对象。每次操作限时 30 秒。Office 重新打包后可能变大。
+
+**文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+###### 如何清除文档元数据
+
+1. 选择或拖入一个 PDF、Word DOCX、Excel XLSX 或 PowerPoint PPTX 文件。
+2. 查看检测到的属性值、来源以及是否支持清除。
+3. 点击清除元数据。工具生成新文件，并独立重新读取输出进行检查。
+4. 查看验证状态、已清除及保留的属性，下载保留原格式的已验证副本。
+
+###### 常见问题
+
+**如何清除 PDF 元数据？**
+
+选择 PDF，查看 Info 字典及文档级 XMP 属性。点击清除元数据，可删除支持的作者、标题、主题、关键词、日期、创建工具及生成程序等属性。下载前会重新打开保存后的 PDF 进行验证。
+
+**可以删除 Word 文档的作者信息吗？**
+
+可以清除 DOCX 中的创建者、最后修改者、创建及修改日期，以及支持的应用程序属性和自定义文档属性。暂不支持旧版 DOC 和带宏的 DOCM。
+
+**可以清除 Excel 文件的元数据吗？**
+
+可以清除 XLSX 文档属性。工作簿内容、公式、工作表关系及隐藏工作表均保留。暂不支持 XLS 和 XLSM。
+
+**支持 PowerPoint 吗？**
+
+支持清除 PPTX 的核心属性、受支持的扩展属性及自定义属性，保留演示文稿部件、幻灯片关系、图片、文本及对象。暂不支持 PPT 和 PPTM。
+
+**文档会上传到服务器吗？**
+
+文件内容、文件名及文档元数据保留在当前浏览器标签页中，检查、清理和验证均在本地 Worker 内执行。网站正常加载页面及静态资源时仍使用网络。
+
+**清除元数据会改变文档内容吗？**
+
+工具以原格式生成新文件，验证 PDF 页面尺寸与保留对象，并逐字节比较 Office 内容部件。受支持的属性会改变，文件大小也可能变化。加密、签名及已识别的 PDF/A、PDF/X 文件会被拒绝。分享前请检查下载的文档。
+
+**清除元数据后文档就完全匿名了吗？**
+
+清除范围是引擎可以检查和验证的受支持文档属性。正文、批注、修订、附件、隐藏工作表、嵌入媒体元数据、未知属性及其他敏感内容仍可能存在。验证仅适用于支持的属性位置。
+
+**可以删除批注和修订记录吗？**
+
+批注、修订、隐藏工作表、正文及嵌入文件都会保留。如需处理这些内容，请使用专门的内容遮盖工具并检查文档。
+
 ##### 截图遮盖
 
 - Canonical URL: [https://webify.tools/zh-cn/privacy-tools/screenshot-redactor](https://webify.tools/zh-cn/privacy-tools/screenshot-redactor)
@@ -2232,7 +2454,7 @@ LUFS 用于衡量一段时间内感知到的响度。−16 LUFS 比 −24 LUFS �
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
-### 繁體中文 (zh-tw) — 38 pages
+### 繁體中文 (zh-tw) — 40 pages
 
 #### General Information
 
@@ -2692,6 +2914,59 @@ Webify 優先支援能夠在瀏覽器中可靠、本機處理的格式。某些�
 - 限制: 不支援 APNG 和動畫 WebP。JPEG 會將透明區域填充為白色。轉換會重新編碼像素且不複製原始中繼資料；輸出格式支援取決於瀏覽器。
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+##### 圖片轉黑白
+
+- Canonical URL: [https://webify.tools/zh-tw/make-picture-black-and-white](https://webify.tools/zh-tw/make-picture-black-and-white)
+- Title: 線上圖片轉黑白與灰階轉換 – 免費 | Webify
+- Description: 免費線上將照片轉為灰階或純黑白圖片，即時調整閾值、比較預覽並下載原始尺寸結果。在瀏覽器本機處理，無須上傳。
+
+- Status: Available
+- Category: 圖片工具
+- Purpose: 線上將圖片轉換為黑白，免費且保護隱私，全程在瀏覽器本機處理。
+- 輸入格式: 一次選擇一張靜態 JPG/JPEG、PNG 或 WebP 圖片。
+- 輸出結果: 保留依方向校正後的原始像素尺寸，輸出 PNG、JPG 或瀏覽器支援的 WebP。PNG 和 WebP 保留透明度，JPG 使用白色背景。
+- 使用方法: 選擇圖片後自動產生灰階預覽，也可切換純黑白並調整閾值，再選擇格式下載。
+- 限制: 最大 25 MiB、1600 萬像素、單邊 8192 像素。預覽最長邊為 1200 像素，匯出時重新處理原圖。不支援動畫圖片。JPG 和 WebP 使用瀏覽器編碼，可能產生壓縮失真。不複製原始 EXIF 等中繼資料。
+
+**檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+###### 輕巧的黑白圖片轉換工具
+
+使用灰階模式將照片轉為色調自然的黑白圖，或以純黑白模式產生雙色效果。工具採用亮度加權進行灰階轉換，並於匯出時保留原始像素尺寸。
+
+###### 使用方法
+
+1. 選擇或拖入 JPG、PNG 或 WebP 圖片，自動查看灰階預覽。
+2. 保留灰階模式以呈現明暗細節，或選擇純黑白並在 0–255 之間調整閾值。
+3. 切換處理前與處理後比較效果。建議選擇 PNG，以無損方式儲存處理後的像素與透明度。
+4. 點選下載，工具會依原始解析度重新處理並儲存黑白照片。
+
+###### 常見問題
+
+**如何將圖片轉換為黑白？**
+
+選擇 JPG、PNG 或 WebP 圖片後，工具會自動產生灰階預覽。選擇輸出格式並點選下載，即可儲存完整解析度的結果。
+
+**灰階與純黑白有什麼差別？**
+
+灰階保留不同深淺的灰色及明暗細節。純黑白透過比較像素亮度與閾值，將顏色設為黑色或白色，並在 PNG 和 WebP 中保留 Alpha 透明通道。
+
+**可以調整黑白閾值嗎？**
+
+可以。選擇純黑白後，將閾值滑桿調整至 0–255，預設值為 128。亮度大於或等於閾值的像素會變為白色，較暗的像素則變為黑色。
+
+**圖片會損失畫質嗎？**
+
+匯出會依 EXIF 方向校正圖片，並保留校正後的原始像素尺寸。PNG 無損儲存處理後的像素。JPG 和 WebP 編碼可能產生壓縮失真，包括純黑白模式邊緣的灰色像素。需要精確雙色結果時請選擇 PNG。色彩轉換會改變顏色，原始中繼資料不會複製。
+
+**圖片會上傳到伺服器嗎？**
+
+處理時圖片內容、檔名及圖片中繼資料均保留在目前的瀏覽器分頁內。網站透過網路載入頁面與資源，但圖片轉換不會向伺服器傳送圖片資料。
+
+**支援哪些圖片與輸出格式？**
+
+支援靜態 JPG/JPEG、PNG 和 WebP，最大 25 MiB、1600 萬像素、單邊 8192 像素。可下載 PNG、JPG 及瀏覽器支援的 WebP。PNG 和 WebP 保留透明度，JPG 將透明區域合成為白色背景。
 
 ##### 裁切圖片
 
@@ -3249,6 +3524,63 @@ LUFS 用於衡量一段時間內感知到的響度。−16 LUFS 比 −24 LUFS �
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
+##### 文件中繼資料清除
+
+- Canonical URL: [https://webify.tools/zh-tw/privacy-tools/document-metadata-remover](https://webify.tools/zh-tw/privacy-tools/document-metadata-remover)
+- Title: 文件中繼資料清除工具 – PDF、Word 與 Excel | Webify
+- Description: 免費線上清除 PDF、Word、Excel 和 PowerPoint 的作者資訊及文件屬性。在瀏覽器本機處理並驗證，無須上傳檔案。
+
+- Status: Available
+- Category: 隱私工具
+- Purpose: 在瀏覽器中清除 PDF、Word、Excel 和 PowerPoint 檔案的隱藏文件屬性。
+- 輸入格式: 單一未加密、未簽署的 PDF、DOCX、XLSX 或 PPTX 檔案，上限 10 MiB。
+- 輸出結果: 保留原格式的已驗證副本，命名為 原檔名-cleaned.pdf、.docx、.xlsx 或 .pptx。保留原始檔案。
+- 使用方法: 選擇檔案、檢查實際屬性、按下清除中繼資料，等待輸出重新解析並通過驗證後下載。
+- 限制: 僅清理文件屬性。註解、追蹤修訂、隱藏工作表、本文、內嵌檔案及媒體中繼資料均保留。拒絕加密、簽署、巨集及已識別的 PDF/A、PDF/X 檔案。保留未知 XMP 屬性。連結可能依賴 HyperlinkBase 時保留該屬性。ZIP 限制為 2048 個項目、每項 12 MiB、解壓縮總量 64 MiB、壓縮比 200 倍。XML 限制為 8 MiB、64 層、100000 個節點。PDF 上限為 2000 頁及 100000 個物件。每次操作限時 30 秒。Office 重新封裝後可能變大。
+
+**檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+###### 如何清除文件中繼資料
+
+1. 選擇或拖入一個 PDF、Word DOCX、Excel XLSX 或 PowerPoint PPTX 檔案。
+2. 查看偵測到的屬性值、來源，以及是否支援清除。
+3. 按下清除中繼資料。工具產生新檔案，並獨立重新讀取輸出進行檢查。
+4. 查看驗證狀態、已清除及保留的屬性，下載保留原格式的已驗證副本。
+
+###### 常見問題
+
+**如何清除 PDF 中繼資料？**
+
+選擇 PDF，查看 Info 字典及文件層級 XMP 屬性。按下清除中繼資料，可移除支援的作者、標題、主旨、關鍵字、日期、建立工具及產生程式等屬性。下載前會重新開啟儲存後的 PDF 進行驗證。
+
+**可以移除 Word 文件的作者資訊嗎？**
+
+可以清除 DOCX 中的建立者、上次修改者、建立及修改日期，以及支援的應用程式屬性和自訂文件屬性。暫不支援舊版 DOC 及含巨集的 DOCM。
+
+**可以清除 Excel 檔案的中繼資料嗎？**
+
+可以清除 XLSX 文件屬性，並保留活頁簿內容、公式、工作表關聯及隱藏工作表。暫不支援 XLS 和 XLSM。
+
+**支援 PowerPoint 嗎？**
+
+支援清除 PPTX 核心屬性、受支援的延伸屬性及自訂屬性，保留簡報組件、投影片關聯、圖片、文字及物件。暫不支援 PPT 和 PPTM。
+
+**文件會上傳到伺服器嗎？**
+
+檔案內容、檔名及文件中繼資料均保留在目前的瀏覽器分頁中。檢查、清理和驗證皆在本機 Worker 內執行。網站正常載入頁面及靜態資源時仍使用網路。
+
+**清除中繼資料會改變文件內容嗎？**
+
+工具以原格式產生新檔案，驗證 PDF 頁面尺寸與保留物件，並逐位元組比對 Office 內容組件。支援的屬性會改變，檔案大小也可能變動。加密、簽署及已識別的 PDF/A、PDF/X 檔案會被拒絕。分享前請檢查下載的文件。
+
+**清除中繼資料後文件就完全匿名了嗎？**
+
+清除範圍是引擎能檢查並驗證的受支援文件屬性。本文、註解、修訂、附件、隱藏工作表、內嵌媒體中繼資料、未知屬性及其他敏感內容仍可能存在。驗證僅適用於支援的屬性位置。
+
+**可以移除註解和追蹤修訂嗎？**
+
+註解、追蹤修訂、隱藏工作表、本文及內嵌檔案都會保留。如需處理這些內容，請使用專用的內容遮蔽工具並檢查文件。
+
 ##### 截圖遮蓋
 
 - Canonical URL: [https://webify.tools/zh-tw/privacy-tools/screenshot-redactor](https://webify.tools/zh-tw/privacy-tools/screenshot-redactor)
@@ -3299,7 +3631,7 @@ LUFS 用於衡量一段時間內感知到的響度。−16 LUFS 比 −24 LUFS �
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
-### 日本語 (ja) — 38 pages
+### 日本語 (ja) — 40 pages
 
 #### General Information
 
@@ -3759,6 +4091,59 @@ Webify は、ブラウザ内で安定してローカル処理できる形式を�
 - 制限: APNG とアニメーション WebP は非対応です。JPEG では透明部分を白に置き換えます。変換は画素を再エンコードし、元のメタデータをコピーしません。出力形式の対応状況はブラウザによります。
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+##### 画像を白黒に変換
+
+- Canonical URL: [https://webify.tools/ja/make-picture-black-and-white](https://webify.tools/ja/make-picture-black-and-white)
+- Title: 画像を白黒・グレースケールに変換 – 無料 | Webify
+- Description: 写真を無料でグレースケールや白黒二値に変換。しきい値を調整し、比較プレビューから元の解像度でダウンロード。アップロード不要です。
+
+- Status: Available
+- Category: 画像ツール
+- Purpose: 画像を無料で白黒に変換。プライバシーを守り、すべてブラウザー内で処理します。
+- 入力形式: 静止画の JPG/JPEG、PNG、WebP を1枚ずつ。
+- 出力: 向きを補正した元のピクセル寸法で PNG、JPG、対応ブラウザーでは WebP を出力。PNG と WebP は透明度を保持し、JPG は白背景になります。
+- 使い方: 画像を選ぶとグレースケールを自動プレビュー。必要に応じて白黒二値としきい値を選び、形式を指定してダウンロードします。
+- 制限: 最大 25 MiB、1600万画素、各辺 8192 px。プレビューは各辺最大 1200 px で、書き出しでは元画像を再処理します。アニメーションは非対応です。JPG と WebP はブラウザーの符号化により圧縮の乱れが生じる場合があります。元の EXIF などのメタデータは引き継ぎません。
+
+**ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+###### シンプルな白黒画像変換ツール
+
+グレースケールで自然な階調を残したモノクロ写真にしたり、白黒二値で2色の画像を作成できます。輝度の重み付けでグレースケールに変換し、書き出し時は元のピクセル寸法を保持します。
+
+###### 使い方
+
+1. JPG、PNG、WebP を選択またはドラッグすると、グレースケールのプレビューが自動で表示されます。
+2. 階調を残す場合はグレースケールを選び、白黒二値の場合はしきい値を 0–255 で調整します。
+3. 変換前と変換後を切り替えて比較します。処理後のピクセルと透明度を可逆で保存するには PNG を選びます。
+4. ダウンロードを選ぶと元の解像度で再処理し、白黒写真を保存できます。
+
+###### よくある質問
+
+**画像を白黒にするには？**
+
+JPG、PNG、WebP を選ぶと、グレースケールのプレビューが自動で表示されます。形式を選び、ダウンロードすると元の解像度で保存できます。
+
+**グレースケールと白黒二値の違いは？**
+
+グレースケールは灰色の濃淡と細かな階調を保持します。白黒二値はピクセルの輝度をしきい値と比較し、黒か白に変換します。PNG と WebP ではアルファ透明度も保持します。
+
+**白黒のしきい値は調整できますか？**
+
+はい。白黒二値を選び、スライダーを 0–255 で調整します。初期値は 128 です。しきい値以上の明るさは白に、それより暗いピクセルは黒になります。
+
+**画質は劣化しますか？**
+
+EXIF の向きを補正した元のピクセル寸法で書き出します。PNG は処理後のピクセルを可逆で保存します。JPG と WebP では圧縮の乱れや、白黒二値の輪郭に灰色のピクセルが生じる場合があります。正確な2色出力には PNG を選んでください。色は変換され、元のメタデータは引き継ぎません。
+
+**写真はサーバーにアップロードされますか？**
+
+画像内容、ファイル名、画像メタデータは処理中もこのブラウザーのタブ内に留まります。ページや素材はネットワークから読み込みますが、画像変換で画像データをサーバーへ送信しません。
+
+**どの画像と出力形式に対応していますか？**
+
+最大 25 MiB、1600万画素、各辺 8192 px の静止画 JPG/JPEG、PNG、WebP に対応します。PNG、JPG、対応ブラウザーでは WebP で保存できます。PNG と WebP は透明度を保持し、JPG は透明部分を白背景に合成します。
 
 ##### 画像をトリミング
 
@@ -4316,6 +4701,63 @@ MP4 の最初の H.264 映像、または WebM の最初の VP8/VP9 映像をコ
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
+##### 文書メタデータ削除
+
+- Canonical URL: [https://webify.tools/ja/privacy-tools/document-metadata-remover](https://webify.tools/ja/privacy-tools/document-metadata-remover)
+- Title: 文書メタデータ削除 – PDF・Word・Excel 対応 | Webify
+- Description: PDF、Word、Excel、PowerPoint の作成者情報や文書プロパティを無料で削除。ブラウザー内で処理と検証を行い、ファイルのアップロードは不要です。
+
+- Status: Available
+- Category: プライバシーツール
+- Purpose: PDF、Word、Excel、PowerPoint の非表示の文書プロパティをブラウザー内で削除します。
+- 入力形式: 暗号化や署名のない PDF、DOCX、XLSX、PPTX を1件、最大 10 MiB。
+- 出力: 元の形式の検証済みコピー。ファイル名は 元の名前-cleaned.pdf、.docx、.xlsx、.pptx になります。元のファイルは保持されます。
+- 使い方: 文書を選び、実際のプロパティを確認してメタデータ削除を実行します。出力の再解析と検証を待ち、コピーをダウンロードします。
+- 制限: 文書プロパティのみを処理します。コメント、変更履歴、非表示シート、本文、埋め込みファイル、メディアのメタデータは保持されます。暗号化、署名、マクロ、識別された PDF/A・PDF/X は対象外です。不明な XMP プロパティと、リンクが依存する可能性のある HyperlinkBase は保持します。ZIP は2048項目、1項目12 MiB、展開後64 MiB、圧縮率200倍まで。XML は8 MiB、64階層、100000ノードまで。PDF は2000ページ、100000オブジェクトまで。各操作は30秒まで。Office の再圧縮でサイズが増える場合があります。
+
+**ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+###### 文書メタデータを削除する手順
+
+1. PDF、Word DOCX、Excel XLSX、PowerPoint PPTX を1件選択するかドロップします。
+2. 検出したプロパティの値、保存場所、削除に対応しているかを確認します。
+3. メタデータ削除を選択します。新しいファイルを作成し、出力を独立して再読み込みします。
+4. 検証結果、削除済みおよび保持されたプロパティを確認し、元の形式のコピーをダウンロードします。
+
+###### よくある質問
+
+**PDF のメタデータを削除するには？**
+
+PDF を選び、Info 辞書と文書レベルの XMP プロパティを確認します。メタデータ削除で、対応する作成者、タイトル、件名、キーワード、日時、作成ツール、PDF 生成ソフトなどを削除します。保存した PDF を再度開き、検証してからダウンロードできます。
+
+**Word 文書の作成者情報を削除できますか？**
+
+DOCX の作成者、最終更新者、作成・更新日時などのコアプロパティと、対応するアプリケーションプロパティ、カスタムプロパティを削除できます。旧形式の DOC とマクロ付き DOCM は対象外です。
+
+**Excel のメタデータを削除できますか？**
+
+XLSX の文書プロパティを削除できます。ブックの内容、数式、シートの関連付け、非表示シートは保持されます。XLS と XLSM は対象外です。
+
+**PowerPoint に対応していますか？**
+
+PPTX のコアプロパティ、対応する拡張プロパティ、カスタムプロパティに対応しています。プレゼンテーションの部品、スライドの関連付け、画像、文字、オブジェクトは保持します。PPT と PPTM は対象外です。
+
+**文書はサーバーへアップロードされますか？**
+
+ファイルの内容、ファイル名、メタデータはこのブラウザーのタブ内に保持されます。検査、削除、検証はローカルの Worker で実行します。ウェブサイトの通常のページや静的リソースの読み込みにはネットワークを使用します。
+
+**メタデータを削除すると文書は変わりますか？**
+
+元の形式で新しいファイルを作成します。PDF のページ形状と保持するオブジェクトを検証し、Office の内容部品をバイト単位で比較します。対象プロパティとファイルサイズは変わる場合があります。暗号化、署名、識別された PDF/A・PDF/X は拒否します。共有前にダウンロードした文書を確認してください。
+
+**メタデータ削除で文書は完全に匿名になりますか？**
+
+削除するのは、エンジンが確認と検証に対応している文書プロパティです。本文、コメント、変更履歴、添付ファイル、非表示シート、埋め込みメディアのメタデータ、不明なプロパティなどは残る場合があります。検証は対応するプロパティの保存場所に限られます。
+
+**コメントや変更履歴を削除できますか？**
+
+コメント、変更履歴、非表示シート、本文、埋め込みファイルは保持されます。これらを処理する際は専用の編集・墨消しツールを使い、文書を確認してください。
+
 ##### スクリーンショット墨消し
 
 - Canonical URL: [https://webify.tools/ja/privacy-tools/screenshot-redactor](https://webify.tools/ja/privacy-tools/screenshot-redactor)
@@ -4366,7 +4808,7 @@ MP4 の最初の H.264 映像、または WebM の最初の VP8/VP9 映像をコ
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
-### Español (es) — 38 pages
+### Español (es) — 40 pages
 
 #### General Information
 
@@ -4826,6 +5268,59 @@ Envíame un correo y dime qué te gustaría que Webify creara a continuación. D
 - Limitaciones: APNG y WebP animado no son compatibles. JPEG sustituye la transparencia por blanco. La conversión recodifica los píxeles y no copia los metadatos originales; los formatos de salida dependen del navegador.
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+##### Convertir imagen a blanco y negro
+
+- Canonical URL: [https://webify.tools/es/make-picture-black-and-white](https://webify.tools/es/make-picture-black-and-white)
+- Title: Convertir imagen a blanco y negro online gratis | Webify
+- Description: Convierte fotos a escala de grises o blanco y negro puro gratis. Ajusta el umbral, compara y descarga en la resolución original. Sin subir imágenes.
+
+- Status: Available
+- Category: Herramientas de imagen
+- Purpose: Convierte imágenes a blanco y negro gratis, con privacidad y procesamiento íntegro en tu navegador.
+- Formatos de entrada: Una imagen estática JPG/JPEG, PNG o WebP cada vez.
+- Resultado: PNG, JPG o WebP si el navegador lo admite, con las dimensiones originales tras corregir la orientación. PNG y WebP conservan la transparencia. JPG usa fondo blanco.
+- Cómo usar: Elige una imagen para ver la escala de grises automáticamente, cambia a blanco y negro puro si lo deseas, ajusta el umbral y descarga en el formato elegido.
+- Limitaciones: Hasta 25 MiB, 16 millones de píxeles y 8192 píxeles por lado. La vista previa tiene hasta 1200 píxeles por lado. La exportación vuelve a procesar el original. No se admiten imágenes animadas. La codificación JPG y WebP del navegador puede introducir artefactos. No se copian los metadatos originales, incluido EXIF.
+
+**Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+###### Un conversor sencillo de imágenes a blanco y negro
+
+Convierte una foto a blanco y negro con tonos de gris naturales o utiliza el modo blanco y negro puro para un resultado de dos tonos. El conversor emplea luminancia ponderada y conserva las dimensiones originales al exportar.
+
+###### Cómo usarlo
+
+1. Elige o arrastra una imagen JPG, PNG o WebP. La vista previa en escala de grises aparece automáticamente.
+2. Mantén la escala de grises para conservar los tonos o elige blanco y negro puro y ajusta el umbral de 0 a 255.
+3. Alterna Antes y Después para comparar. Elige PNG para guardar sin pérdida los píxeles procesados y la transparencia.
+4. Pulsa Descargar para procesar la resolución original y guardar tu foto en blanco y negro.
+
+###### Preguntas frecuentes
+
+**¿Cómo convierto una imagen a blanco y negro?**
+
+Elige una imagen JPG, PNG o WebP. La herramienta crea automáticamente una vista previa en escala de grises. Selecciona el formato y pulsa Descargar para guardar el resultado con la resolución original.
+
+**¿Qué diferencia hay entre escala de grises y blanco y negro puro?**
+
+La escala de grises conserva los tonos de gris y los detalles de luminosidad. El blanco y negro puro compara la luminancia con un umbral y asigna negro o blanco, conservando el canal alfa en PNG y WebP.
+
+**¿Puedo ajustar el umbral de blanco y negro?**
+
+Sí. Elige Blanco y negro puro y mueve el umbral de 0 a 255. El valor inicial es 128. Los píxeles con luminancia igual o superior al umbral se vuelven blancos y los más oscuros, negros.
+
+**¿Perderá calidad mi imagen?**
+
+La exportación conserva las dimensiones originales tras aplicar la orientación EXIF. PNG guarda sin pérdida los píxeles procesados. JPG y WebP pueden introducir artefactos, incluidos píxeles grises en los bordes del modo blanco y negro puro. Usa PNG para obtener dos tonos exactos. La conversión modifica los colores y no copia los metadatos originales.
+
+**¿Se suben mis fotos a un servidor?**
+
+Las imágenes, los nombres de archivo y los metadatos permanecen en esta pestaña durante el procesamiento. El sitio carga páginas y recursos por la red, pero la conversión no envía datos de imagen a un servidor.
+
+**¿Qué imágenes y formatos de salida se admiten?**
+
+Usa JPG/JPEG, PNG o WebP estáticos de hasta 25 MiB, 16 millones de píxeles y 8192 píxeles por lado. Descarga PNG, JPG o WebP si tu navegador lo admite. PNG y WebP conservan la transparencia. JPG compone las zonas transparentes sobre blanco.
 
 ##### Recortar imagen
 
@@ -5382,6 +5877,63 @@ Se copia el primer vídeo H.264 de un MP4 o VP8/VP9 de un WebM. Solo el audio pr
 - Limitaciones: Entrada de 10 MiB; 2 millones de unidades UTF-16; 500.000 por segmento estructurado; 10.000 coincidencias; 100.000 celdas y 64 hojas. ZIP: 64 MiB expandidos, 12 MiB por entrada y relación 200. Límite de 30 segundos por tarea. Puede perderse diseño y objetos no admitidos. No hay OCR de imágenes.
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+##### Eliminar metadatos de documentos
+
+- Canonical URL: [https://webify.tools/es/privacy-tools/document-metadata-remover](https://webify.tools/es/privacy-tools/document-metadata-remover)
+- Title: Eliminar metadatos de PDF, Word y Excel | Webify
+- Description: Elimina gratis los metadatos de PDF, Word, Excel y PowerPoint. Borra datos del autor y propiedades del documento en tu navegador, sin subir archivos.
+
+- Status: Available
+- Category: Herramientas de privacidad
+- Purpose: Elimina propiedades ocultas de archivos PDF, Word, Excel y PowerPoint en tu navegador.
+- Formatos de entrada: Un PDF, DOCX, XLSX o PPTX sin cifrar ni firmar, de hasta 10 MiB.
+- Resultado: Una copia verificada en el formato original con el nombre original-cleaned.pdf, .docx, .xlsx o .pptx. Se conserva el archivo original.
+- Cómo usar: Elige un documento, revisa sus propiedades reales y pulsa Eliminar metadatos. Espera a que la salida se vuelva a analizar y verificar y descarga la copia.
+- Limitaciones: Solo propiedades del documento. Se conservan comentarios, cambios controlados, hojas ocultas, texto, archivos incrustados y metadatos de medios. Se rechazan documentos cifrados, firmados, con macros y PDF/A o PDF/X identificados. Se conservan propiedades XMP desconocidas y HyperlinkBase cuando los enlaces puedan depender de ella. ZIP admite 2048 entradas, 12 MiB por entrada, 64 MiB descomprimidos y una relación de compresión de 200×. XML admite 8 MiB, 64 niveles y 100000 nodos. PDF admite 2000 páginas y 100000 objetos. Cada operación dura hasta 30 segundos. El nuevo paquete Office puede ocupar más espacio.
+
+**Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+###### Cómo eliminar metadatos de documentos
+
+1. Elige o arrastra un archivo PDF, Word DOCX, Excel XLSX o PowerPoint PPTX.
+2. Revisa los valores detectados, su origen y las propiedades que se pueden eliminar.
+3. Pulsa Eliminar metadatos. Se crea un archivo nuevo y la salida se vuelve a leer de forma independiente.
+4. Revisa el estado de verificación y las propiedades eliminadas y conservadas. Descarga la copia verificada en su formato original.
+
+###### Preguntas frecuentes
+
+**¿Cómo elimino los metadatos de un PDF?**
+
+Elige un PDF y revisa el diccionario Info y las propiedades XMP del documento. Pulsa Eliminar metadatos para quitar campos compatibles como autor, título, asunto, palabras clave, fechas, herramienta de creación y productor. El PDF guardado se vuelve a abrir y verificar antes de la descarga.
+
+**¿Puedo quitar el autor de un documento Word?**
+
+Sí. En DOCX se eliminan propiedades principales como el creador, el último editor y las fechas, además de propiedades de aplicación compatibles y propiedades personalizadas. Los formatos DOC y DOCM con macros quedan fuera del alcance.
+
+**¿Puedo eliminar metadatos de Excel?**
+
+Sí, se pueden eliminar propiedades de documentos XLSX. Se conservan los datos del libro, fórmulas, relaciones de hojas y hojas ocultas. XLS y XLSM quedan fuera del alcance.
+
+**¿Es compatible con PowerPoint?**
+
+Sí. Se eliminan propiedades principales, extendidas compatibles y personalizadas de PPTX. Se conservan las partes de la presentación, relaciones de diapositivas, imágenes, texto y objetos. PPT y PPTM quedan fuera del alcance.
+
+**¿Se suben mis documentos a un servidor?**
+
+El contenido, los nombres de archivo y los metadatos permanecen en esta pestaña. La inspección, limpieza y verificación se realizan en un Worker local. El sitio utiliza la red para cargar sus páginas y recursos estáticos habituales.
+
+**¿Cambiará mi documento al eliminar los metadatos?**
+
+Se crea un archivo nuevo en el formato original. Se verifican la geometría de las páginas PDF y los objetos conservados, y se comparan las partes de contenido Office byte por byte. Cambian las propiedades compatibles y puede cambiar el tamaño. Se rechazan archivos cifrados, firmados y PDF/A o PDF/X identificados. Revisa la descarga antes de compartirla.
+
+**¿Eliminar metadatos hace que un documento sea completamente anónimo?**
+
+La limpieza abarca las propiedades que el motor puede inspeccionar y verificar. Pueden permanecer texto, comentarios, revisiones, adjuntos, hojas ocultas, metadatos de medios, propiedades desconocidas y otra información sensible. La verificación se limita a las ubicaciones de propiedades compatibles.
+
+**¿Se pueden eliminar comentarios y cambios controlados?**
+
+Se conservan comentarios, cambios controlados, hojas ocultas, texto y archivos incrustados. Para tratar ese contenido, utiliza una herramienta específica de ocultación y revisa el documento.
 
 ##### Redactor de capturas de pantalla
 

@@ -27,6 +27,11 @@ test('every ready tool has localized facts and truthful software data; placehold
       if (tool.status === 'coming') {
         assert.equal(schema, undefined, `${locale.code} ${tool.id}`)
         if (tool.uiPreview) assert.equal(tool.indexable, false, 'UI previews must not be indexed or advertised as applications')
+        else if (tool.id === 'document-metadata-remover') {
+          assert.equal(tool.indexable, false, 'Pending document metadata acceptance stays outside the index')
+          assert.ok(messages.pages.documentMetadata.validationPending.trim(), 'Pending acceptance is labeled')
+          for (const fact of Object.values(messages.tools[tool.id].facts)) assert.ok(fact.trim(), 'Implementation facts are prepared for acceptance')
+        }
         else assert.equal('facts' in messages.tools[tool.id], false)
         continue
       }

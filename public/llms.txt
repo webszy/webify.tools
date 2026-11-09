@@ -16,6 +16,7 @@ Use available tools without signing in or creating an account.
 - [Compress Image](https://webify.tools/en/image-tools/compress-image): Compress JPEG, WebP, and PNG images directly in your browser.
 - [Resize Image](https://webify.tools/en/image-tools/resize-image): Resize image dimensions directly in your browser.
 - [Image Converter](https://webify.tools/en/image-tools/convert-image): Convert images between common formats directly in your browser.
+- [Make Picture Black and White](https://webify.tools/en/make-picture-black-and-white): Convert any picture to black and white online. Free, private, and processed entirely in your browser.
 - [Crop Image](https://webify.tools/en/image-tools/crop-image): Crop images to a free area or a fixed aspect ratio in your browser.
 - [HEIC to JPG](https://webify.tools/en/image-tools/heic-to-jpg): Convert HEIC images to JPG directly in your browser.
 - [Compress Images with pngdeer](https://webify.tools/en/image-tools/compress-image-with-pngdeer): Compress PNG, animated APNG and JPEG images with automatic perceptual quality optimization, entirely in your browser.
@@ -52,6 +53,7 @@ Use available tools without signing in or creating an account.
 - [Privacy Tools](https://webify.tools/en/privacy-tools): Hide sensitive information and clean private data before you share your files.
 - [Sensitive Text Redactor](https://webify.tools/en/privacy-tools/sensitive-text-redactor): Detect and redact sensitive information locally before sharing text. Review matches, keep false positives, and add your own redaction ranges.
 - [Sensitive File Redactor](https://webify.tools/en/privacy-tools/sensitive-file-redactor): Redact sensitive information in text, data, Word and Excel files locally. Review real matches and download a validated output; Office rebuilds require your confirmation.
+- [Document Metadata Remover](https://webify.tools/en/privacy-tools/document-metadata-remover): Remove hidden document properties from PDF, Word, Excel, and PowerPoint files. All in your browser.
 - [Screenshot Redactor](https://webify.tools/en/privacy-tools/screenshot-redactor): Blur, pixelate, or cover sensitive areas in screenshots directly in your browser.
 - [Remove Metadata](https://webify.tools/en/privacy-tools/remove-metadata): Remove metadata from images directly in your browser.
 

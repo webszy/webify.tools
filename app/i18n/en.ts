@@ -1,5 +1,7 @@
 import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
+import { blackAndWhiteCopy } from './black-and-white'
+import { documentMetadataCopy } from './document-metadata'
 import { videoLoudnessCopy } from './video-loudness'
 import { videoTrimmerCopy } from './video-trimmer'
 import type { ToolCategorySlug } from '~/data/tool-categories'
@@ -332,9 +334,11 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     localProcessing: 'Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.',
   },
   tools: {
+    'make-picture-black-and-white': blackAndWhiteCopy.en.tool,
     'video-trimmer': videoTrimmerCopy['en'].tool,
     'sensitive-text-redactor': sensitiveRedactorCopy['en'].text,
     'sensitive-file-redactor': sensitiveRedactorCopy['en'].file,
+    'document-metadata-remover': documentMetadataCopy.en.tool,
     'increase-video-volume': videoLoudnessCopy['en'].increase,
     'decrease-video-volume': videoLoudnessCopy['en'].decrease,
     'exif-viewer': {
@@ -860,8 +864,10 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     drop: 'Drop your image here',
   },
   pages: {
+    blackWhite: blackAndWhiteCopy.en.ui,
     trimmer: videoTrimmerCopy['en'].ui,
     redaction: sensitiveRedactorCopy['en'].ui,
+    documentMetadata: documentMetadataCopy.en.ui,
     pngdeer: pngdeerCopy['en'].ui,
     loudness: videoLoudnessCopy['en'].ui,
     compress: {
