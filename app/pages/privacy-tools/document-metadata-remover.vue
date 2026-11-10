@@ -18,7 +18,6 @@ const indexable = isIndexablePublicPath('/privacy-tools/document-metadata-remove
 usePageSeo({
   title: () => tool.value.seoTitle,
   description: () => tool.value.seoDescription,
-  robots: () => indexable ? 'index, follow' : 'noindex',
 })
 useHead(() => ({
   script: [{
