@@ -47,6 +47,7 @@ Technical behavior is shared across locales. Each inventory entry below uses the
 
 ### Document Tools
 
+- [Print Multiple Images on One Page](https://webify.tools/en/print-multiple-images-on-one-page): Arrange multiple images on A4 pages, optimize layouts, and save paper. All processed locally in your browser.
 - [Merge PDF](https://webify.tools/en/document-tools/merge-pdf): Combine multiple PDF files into one.
 - [Split PDF](https://webify.tools/en/document-tools/split-pdf): Split a PDF by page or custom ranges.
 - [Document Viewer](https://webify.tools/en/document-tools/document-viewer): Open PDF, DOC, DOCX, TXT and Markdown files in your browser and read them without uploading anything.
@@ -98,9 +99,9 @@ The homepage also lists these ideas without an available tool registration or wo
 
 ## Public page inventory
 
-200 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
+205 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
 
-### English (en) — 40 pages
+### English (en) — 41 pages
 
 #### General Information
 
@@ -742,6 +743,59 @@ pngdeer supports PNG, animated APNG and JPEG input. This tool keeps the source f
 
 #### Document Tools
 
+##### Print Multiple Images on One Page
+
+- Canonical URL: [https://webify.tools/en/print-multiple-images-on-one-page](https://webify.tools/en/print-multiple-images-on-one-page)
+- Title: Print Multiple Images on One Page Free | Webify
+- Description: Arrange multiple JPG, PNG, and WebP images on A4 pages. Choose grid or auto layouts, preview your pages, and download a print-ready PDF. Free and private.
+
+- Status: Available
+- Category: Document Tools
+- Purpose: Arrange multiple images on A4 pages, optimize layouts, and save paper. All processed locally in your browser.
+- Input formats: Up to 20 static JPG / PNG / WebP images · 25 MiB each · 16 MP · 8192 px per side
+- Output: Printable A4 PDF, portrait or landscape, using the same pages shown in the preview.
+- How to use: Upload JPG, PNG or WebP images from your device. Choose A4 portrait or landscape, then Auto or 1, 2, 4 or 6 images per page. Adjust margins and spacing. Change the order, rotate images and preview every page. Check the effective DPI advice. Download the PDF and print at Actual Size (100%).
+- Limitations: A4 only; up to 20 static images. Auto uses a 45mm short-edge target where possible, not a readability guarantee. DPI advice does not guarantee sharpness. Printer margins and available browser memory can limit results.
+
+**File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+###### How to print multiple images on one page
+
+1. Upload JPG, PNG or WebP images from your device.
+2. Choose A4 portrait or landscape, then Auto or 1, 2, 4 or 6 images per page. Adjust margins and spacing.
+3. Change the order, rotate images and preview every page. Check the effective DPI advice.
+4. Download the PDF and print at Actual Size (100%).
+
+###### Why use Smart Print?
+
+- Arrange multiple images on one page to use less paper.
+- Choose automatic layouts or fixed grids of 1, 2, 4 or 6 images.
+- Process images and create the PDF locally in your browser.
+- Download an A4 PDF with the same layout as the preview.
+- Use it free, without an account.
+
+###### Frequently asked questions
+
+**How do I print multiple pictures on one page?**
+
+Add your images, choose an A4 layout, adjust the order and check the preview. Download the PDF, then print it at Actual Size (100%).
+
+**Can I fit 4 or 6 images on one A4 page?**
+
+Yes. Select 4 or 6 images per page. Pictures keep their aspect ratios and complete content; images beyond that capacity continue on the next page.
+
+**Does Smart Print upload my images?**
+
+No. Image decoding, layout and PDF generation happen in your browser. Your images and PDF are not uploaded. The website still loads its pages and resources over the network.
+
+**Can I change the order of my images?**
+
+Yes. Drag the handles on desktop, or use Move Up and Move Down on mobile or with a keyboard. You can also rotate each image clockwise in 90° steps.
+
+**Why do some images look blurry when printed?**
+
+An image with few pixels can look blurry when printed too large. The DPI advice uses its source pixels and final print size: 300 or more is Good, 200–299 Acceptable, 150–199 Low, and below 150 Very low. Smaller print sizes can raise DPI; sharpness also depends on the source, text size, printer and paper.
+
 ##### Merge PDF
 
 - Canonical URL: [https://webify.tools/en/document-tools/merge-pdf](https://webify.tools/en/document-tools/merge-pdf)
@@ -1277,7 +1331,7 @@ Comments, tracked changes, hidden worksheets, document text and embedded files a
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
-### 简体中文 (zh-cn) — 40 pages
+### 简体中文 (zh-cn) — 41 pages
 
 #### General Information
 
@@ -1919,6 +1973,59 @@ pngdeer 支持 PNG、APNG 动画和 JPEG 输入。本工具保留原格式，并
 
 #### 文档工具
 
+##### 多张图片拼版打印
+
+- Canonical URL: [https://webify.tools/zh-cn/print-multiple-images-on-one-page](https://webify.tools/zh-cn/print-multiple-images-on-one-page)
+- Title: 多张图片排版打印：免费 A4 图片拼版工具 | Webify
+- Description: 将 JPG、PNG 和 WebP 图片排版到 A4 纸上，选择自动排版或固定宫格，预览、排序和旋转后下载可打印的 PDF。免费使用，图片在浏览器本地处理。
+
+- Status: Available
+- Category: 文档工具
+- Purpose: 在 A4 页面上编排多张图片，优化布局、节省纸张，全部在浏览器本地处理。
+- 输入格式: 最多 20 张静态 JPG / PNG / WebP · 每张 25 MiB · 1600 万像素 · 单边 8192 px
+- 输出结果: 可打印的 A4 PDF，支持横向和纵向，页面排版与预览一致。
+- 使用方法: 从设备添加 JPG、PNG 或 WebP 图片。 选择 A4 横向或纵向，再选择自动排版或每页 1、2、4、6 张，调整页边距和图片间距。 调整图片顺序和方向，逐页预览，并查看有效 DPI 提示。 下载 PDF，打印时选择“实际大小（100%）”。
+- 限制: 仅支持 A4，最多 20 张静态图片。自动排版在可行时以 45mm 短边为目标，不保证文字可读性；DPI 提示也不保证清晰度。打印机边缘限制和浏览器可用内存可能影响结果。
+
+**文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+###### 如何在一张纸上打印多张图片
+
+1. 从设备添加 JPG、PNG 或 WebP 图片。
+2. 选择 A4 横向或纵向，再选择自动排版或每页 1、2、4、6 张，调整页边距和图片间距。
+3. 调整图片顺序和方向，逐页预览，并查看有效 DPI 提示。
+4. 下载 PDF，打印时选择“实际大小（100%）”。
+
+###### 为什么使用 Smart Print？
+
+- 将多张图片排在一页，减少用纸。
+- 支持自动排版和每页 1、2、4、6 张的固定宫格。
+- 图片处理和 PDF 生成均在浏览器本地完成。
+- 下载与预览排版一致的 A4 PDF。
+- 免费使用，无需注册账号。
+
+###### 常见问题
+
+**如何在一张纸上打印多张图片？**
+
+添加图片，选择 A4 排版，调整顺序并检查预览。下载 PDF 后，使用“实际大小（100%）”打印。
+
+**一张 A4 纸能放 4 张或 6 张图片吗？**
+
+可以。选择每页 4 张或 6 张即可。图片保持原始比例和完整内容，超过每页容量的图片会继续排到下一页。
+
+**Smart Print 会上传我的图片吗？**
+
+不会。图片解码、排版和 PDF 生成均在浏览器内完成，图片和 PDF 不会上传。网站加载页面和资源时仍会使用网络。
+
+**能修改图片的排列顺序吗？**
+
+可以。桌面端可拖动手柄排序，手机端或键盘用户可使用上移、下移按钮；每张图片还可按顺时针 90° 逐次旋转。
+
+**为什么有些图片打印后会模糊？**
+
+像素较少的图片打印过大时可能模糊。DPI 提示根据原图像素和最终打印尺寸计算：300 及以上为良好，200–299 为可接受，150–199 为偏低，低于 150 为很低。缩小打印尺寸可提高 DPI，但清晰度还受原图、文字大小、打印机和纸张影响。
+
 ##### 合并 PDF
 
 - Canonical URL: [https://webify.tools/zh-cn/document-tools/merge-pdf](https://webify.tools/zh-cn/document-tools/merge-pdf)
@@ -2454,7 +2561,7 @@ LUFS 用于衡量一段时间内感知到的响度。−16 LUFS 比 −24 LUFS �
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
-### 繁體中文 (zh-tw) — 40 pages
+### 繁體中文 (zh-tw) — 41 pages
 
 #### General Information
 
@@ -3096,6 +3203,59 @@ pngdeer 支援 PNG、APNG 動畫與 JPEG 輸入。本工具保留原格式，並
 
 #### 文件工具
 
+##### 多張圖片拼版列印
+
+- Canonical URL: [https://webify.tools/zh-tw/print-multiple-images-on-one-page](https://webify.tools/zh-tw/print-multiple-images-on-one-page)
+- Title: 多張圖片排版列印：免費 A4 圖片拼版工具 | Webify
+- Description: 將 JPG、PNG 和 WebP 圖片編排到 A4 紙上，選擇自動排版或固定格線，預覽、排序和旋轉後下載可列印的 PDF。免費使用，圖片在瀏覽器本機處理。
+
+- Status: Available
+- Category: 文件工具
+- Purpose: 在 A4 頁面上編排多張圖片，調整配置、節省紙張，全部在瀏覽器本機處理。
+- 輸入格式: 最多 20 張靜態 JPG / PNG / WebP · 每張 25 MiB · 1600 萬像素 · 單邊 8192 px
+- 輸出結果: 可列印的 A4 PDF，支援橫向和直向，頁面排版與預覽一致。
+- 使用方法: 從裝置加入 JPG、PNG 或 WebP 圖片。 選擇 A4 橫向或直向，再選擇自動排版或每頁 1、2、4、6 張，調整邊界和圖片間距。 調整圖片順序和方向，逐頁預覽，並查看有效 DPI 提示。 下載 PDF，列印時選擇「實際大小（100%）」。
+- 限制: 僅支援 A4，最多 20 張靜態圖片。自動排版在可行時以 45mm 短邊為目標，不保證文字可讀性；DPI 提示也不保證清晰度。印表機邊緣限制和瀏覽器可用記憶體可能影響結果。
+
+**檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+###### 如何在一張紙上列印多張圖片
+
+1. 從裝置加入 JPG、PNG 或 WebP 圖片。
+2. 選擇 A4 橫向或直向，再選擇自動排版或每頁 1、2、4、6 張，調整邊界和圖片間距。
+3. 調整圖片順序和方向，逐頁預覽，並查看有效 DPI 提示。
+4. 下載 PDF，列印時選擇「實際大小（100%）」。
+
+###### 為什麼使用 Smart Print？
+
+- 將多張圖片排在一頁，減少用紙。
+- 支援自動排版和每頁 1、2、4、6 張的固定格線。
+- 圖片處理和 PDF 產生均在瀏覽器本機完成。
+- 下載與預覽排版一致的 A4 PDF。
+- 免費使用，無須註冊帳號。
+
+###### 常見問題
+
+**如何在一張紙上列印多張圖片？**
+
+加入圖片，選擇 A4 排版，調整順序並檢查預覽。下載 PDF 後，使用「實際大小（100%）」列印。
+
+**一張 A4 紙能放 4 張或 6 張圖片嗎？**
+
+可以。選擇每頁 4 張或 6 張即可。圖片保持原始比例和完整內容，超過每頁容量的圖片會繼續排到下一頁。
+
+**Smart Print 會上傳我的圖片嗎？**
+
+不會。圖片解碼、排版和 PDF 產生均在瀏覽器內完成，圖片和 PDF 不會上傳。網站載入頁面和資源時仍會使用網路。
+
+**能修改圖片的排列順序嗎？**
+
+可以。桌面版可拖曳控制柄排序，手機版或鍵盤使用者可使用上移、下移按鈕；每張圖片還可按順時針 90° 逐次旋轉。
+
+**為什麼有些圖片列印後會模糊？**
+
+像素較少的圖片列印過大時可能模糊。DPI 提示根據原圖像素和最終列印尺寸計算：300 及以上為良好，200–299 為可接受，150–199 為偏低，低於 150 為很低。縮小列印尺寸可提高 DPI，但清晰度還受原圖、文字大小、印表機和紙張影響。
+
 ##### 合併 PDF
 
 - Canonical URL: [https://webify.tools/zh-tw/document-tools/merge-pdf](https://webify.tools/zh-tw/document-tools/merge-pdf)
@@ -3631,7 +3791,7 @@ LUFS 用於衡量一段時間內感知到的響度。−16 LUFS 比 −24 LUFS �
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
-### 日本語 (ja) — 40 pages
+### 日本語 (ja) — 41 pages
 
 #### General Information
 
@@ -4273,6 +4433,59 @@ pngdeer は PNG、APNG アニメーション、JPEG の入力に対応します�
 
 #### ドキュメントツール
 
+##### 複数の画像を1ページに配置
+
+- Canonical URL: [https://webify.tools/ja/print-multiple-images-on-one-page](https://webify.tools/ja/print-multiple-images-on-one-page)
+- Title: 複数の画像を1ページに配置して印刷：無料 A4 ツール | Webify
+- Description: JPG・PNG・WebP を A4 にまとめて配置。自動配置やグリッドを選び、プレビュー・並べ替え・回転して印刷用 PDF をダウンロード。無料で、画像はブラウザー内で処理します。
+
+- Status: Available
+- Category: ドキュメントツール
+- Purpose: 複数の画像を A4 に配置し、レイアウトを調整して紙を節約。すべてブラウザー内で処理します。
+- 入力形式: 静止画 JPG / PNG / WebP を最大20枚 · 各25 MiB · 1600万画素 · 一辺8192 pxまで
+- 出力: プレビューと同じ配置の、縦向き・横向き A4 の印刷用 PDF。
+- 使い方: 端末から JPG、PNG、WebP を追加します。 A4 の縦向き・横向きと、自動配置または1ページに1・2・4・6枚を選び、余白と間隔を調整します。 画像の順序や向きを変更して各ページをプレビューし、実効 DPI の目安を確認します。 PDF をダウンロードし、「実際のサイズ（100%）」で印刷します。
+- 制限: A4 のみ、静止画20枚まで。自動配置は可能な場合に短辺45mmを目標にしますが、文字の読みやすさを保証しません。DPI の目安も鮮明さを保証するものではなく、プリンターの余白やブラウザーのメモリー制限が影響する場合があります。
+
+**ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+###### 複数の画像を1ページにまとめて印刷する方法
+
+1. 端末から JPG、PNG、WebP を追加します。
+2. A4 の縦向き・横向きと、自動配置または1ページに1・2・4・6枚を選び、余白と間隔を調整します。
+3. 画像の順序や向きを変更して各ページをプレビューし、実効 DPI の目安を確認します。
+4. PDF をダウンロードし、「実際のサイズ（100%）」で印刷します。
+
+###### Smart Print を使う理由
+
+- 複数の画像を1ページに配置して紙を節約できます。
+- 自動配置と1ページに1・2・4・6枚の固定グリッドを選べます。
+- 画像処理と PDF 作成はブラウザー内で行われます。
+- プレビューと同じ配置の A4 PDF をダウンロードできます。
+- 無料で、アカウントは不要です。
+
+###### よくある質問
+
+**複数の写真を1ページにまとめて印刷するには？**
+
+画像を追加し、A4 の配置を選んで、順序とプレビューを確認します。PDF をダウンロードし、「実際のサイズ（100%）」で印刷してください。
+
+**A4 1枚に画像を4枚や6枚配置できますか？**
+
+はい。1ページに4枚または6枚を選んでください。画像の縦横比と内容全体を保ち、上限を超えた画像は次のページに配置されます。
+
+**Smart Print は画像をアップロードしますか？**
+
+いいえ。画像の読み込み、配置計算、PDF 作成はブラウザー内で行われ、画像や PDF はアップロードされません。ページやリソースの読み込みにはネットワークを使います。
+
+**画像の順序は変更できますか？**
+
+はい。デスクトップではハンドルをドラッグでき、モバイルやキーボードでは上下の移動ボタンを使えます。各画像は時計回りに90°ずつ回転できます。
+
+**印刷すると画像がぼやけるのはなぜですか？**
+
+画素数の少ない画像を大きく印刷すると、ぼやけることがあります。DPI は元の画素数と印刷サイズから計算し、300以上は良好、200〜299は許容範囲、150〜199は低め、150未満は非常に低いと表示します。小さく印刷すると DPI は上がりますが、鮮明さは元画像、文字の大きさ、プリンター、用紙にも左右されます。
+
 ##### PDF を結合
 
 - Canonical URL: [https://webify.tools/ja/document-tools/merge-pdf](https://webify.tools/ja/document-tools/merge-pdf)
@@ -4808,7 +5021,7 @@ PPTX のコアプロパティ、対応する拡張プロパティ、カスタム
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
-### Español (es) — 40 pages
+### Español (es) — 41 pages
 
 #### General Information
 
@@ -5449,6 +5662,59 @@ pngdeer admite PNG, APNG animado y JPEG como entrada. Esta herramienta conserva 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
 
 #### Herramientas de documentos
+
+##### Imprimir varias imágenes en una página
+
+- Canonical URL: [https://webify.tools/es/print-multiple-images-on-one-page](https://webify.tools/es/print-multiple-images-on-one-page)
+- Title: Imprimir varias imágenes en una página gratis | Webify
+- Description: Organiza JPG, PNG y WebP en páginas A4. Elige diseños automáticos o cuadrículas, previsualiza y descarga un PDF listo para imprimir. Gratis, con procesamiento local.
+
+- Status: Available
+- Category: Herramientas de documentos
+- Purpose: Organiza varias imágenes en páginas A4, optimiza el diseño y ahorra papel. Todo se procesa localmente en el navegador.
+- Formatos de entrada: Hasta 20 JPG / PNG / WebP estáticos · 25 MiB por imagen · 16 MP · 8192 px por lado
+- Resultado: PDF A4 imprimible, vertical u horizontal, con la misma distribución que la vista previa.
+- Cómo usar: Añade imágenes JPG, PNG o WebP desde tu dispositivo. Elige A4 vertical u horizontal y el modo automático o 1, 2, 4 o 6 imágenes por página. Ajusta los márgenes y la separación. Cambia el orden, gira las imágenes y previsualiza cada página. Revisa los DPI efectivos. Descarga el PDF e imprime a Tamaño real (100 %).
+- Limitaciones: Solo A4 y hasta 20 imágenes estáticas. El modo automático intenta mantener un lado corto de 45mm cuando es posible; no garantiza la legibilidad. Los DPI tampoco garantizan la nitidez. Pueden influir los bordes de la impresora y la memoria del navegador.
+
+**Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+###### Cómo imprimir varias imágenes en una página
+
+1. Añade imágenes JPG, PNG o WebP desde tu dispositivo.
+2. Elige A4 vertical u horizontal y el modo automático o 1, 2, 4 o 6 imágenes por página. Ajusta los márgenes y la separación.
+3. Cambia el orden, gira las imágenes y previsualiza cada página. Revisa los DPI efectivos.
+4. Descarga el PDF e imprime a Tamaño real (100 %).
+
+###### ¿Por qué usar Smart Print?
+
+- Coloca varias imágenes en una página para usar menos papel.
+- Elige diseños automáticos o cuadrículas de 1, 2, 4 o 6 imágenes.
+- Las imágenes y el PDF se procesan localmente en tu navegador.
+- Descarga un PDF A4 con el mismo diseño que la vista previa.
+- Úsalo gratis y sin cuenta.
+
+###### Preguntas frecuentes
+
+**¿Cómo imprimo varias fotos en una página?**
+
+Añade las imágenes, elige un diseño A4, ajusta el orden y revisa la vista previa. Descarga el PDF e imprímelo a Tamaño real (100 %).
+
+**¿Puedo colocar 4 o 6 imágenes en una hoja A4?**
+
+Sí. Elige 4 o 6 imágenes por página. Las imágenes conservan sus proporciones y todo su contenido; las que superen esa capacidad pasan a la siguiente página.
+
+**¿Smart Print sube mis imágenes?**
+
+No. La decodificación, el diseño y la creación del PDF ocurren en tu navegador. Ni las imágenes ni el PDF se suben. El sitio sigue usando la red para cargar páginas y recursos.
+
+**¿Puedo cambiar el orden de las imágenes?**
+
+Sí. En escritorio puedes arrastrar los controles. En móvil o con teclado, usa Subir y Bajar. También puedes girar cada imagen 90° a la derecha con cada clic.
+
+**¿Por qué algunas imágenes salen borrosas al imprimir?**
+
+Una imagen con pocos píxeles puede verse borrosa si se imprime demasiado grande. Los DPI se calculan a partir de los píxeles originales y el tamaño de impresión: 300 o más es Buena, 200–299 Aceptable, 150–199 Baja y menos de 150 Muy baja. Un tamaño de impresión menor puede aumentar los DPI; también influyen el original, el texto, la impresora y el papel.
 
 ##### Combinar PDF
 

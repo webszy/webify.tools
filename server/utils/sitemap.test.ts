@@ -50,6 +50,7 @@ test('sitemap lists Document Tools and does not keep PDF Tools as canonical', ()
       `/${locale}/document-tools`,
       `/${locale}/document-tools/merge-pdf`,
       `/${locale}/document-tools/split-pdf`,
+      `/${locale}/print-multiple-images-on-one-page`,
       `/${locale}/image-tools/compress-image`,
     ]) {
       assert.ok(paths.includes(path), path)
@@ -66,7 +67,7 @@ test('sitemap lists Document Tools and does not keep PDF Tools as canonical', ()
   assert.equal((slugs as string[]).includes('pdf-tools'), false)
   assert.deepEqual(
     tools.filter(tool => tool.category === 'document-tools').map(tool => tool.id),
-    ['merge-pdf', 'split-pdf', 'document-viewer'],
+    ['smart-print', 'merge-pdf', 'split-pdf', 'document-viewer'],
   )
 })
 

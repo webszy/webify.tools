@@ -1,3 +1,4 @@
+import { smartPrintCopy } from './smart-print'
 import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
 import { blackAndWhiteCopy } from './black-and-white'
@@ -334,6 +335,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     localProcessing: 'Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.',
   },
   tools: {
+    'smart-print': smartPrintCopy.en.tool,
     'make-picture-black-and-white': blackAndWhiteCopy.en.tool,
     'video-trimmer': videoTrimmerCopy['en'].tool,
     'sensitive-text-redactor': sensitiveRedactorCopy['en'].text,
@@ -864,6 +866,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     drop: 'Drop your image here',
   },
   pages: {
+    smartPrint: smartPrintCopy.en.ui,
     blackWhite: blackAndWhiteCopy.en.ui,
     trimmer: videoTrimmerCopy['en'].ui,
     redaction: sensitiveRedactorCopy['en'].ui,

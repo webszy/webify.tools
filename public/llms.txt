@@ -27,6 +27,7 @@ Use available tools without signing in or creating an account.
 ## Document Tools
 
 - [Document Tools](https://webify.tools/en/document-tools): Merge and split PDFs directly in your browser.
+- [Print Multiple Images on One Page](https://webify.tools/en/print-multiple-images-on-one-page): Arrange multiple images on A4 pages, optimize layouts, and save paper. All processed locally in your browser.
 - [Merge PDF](https://webify.tools/en/document-tools/merge-pdf): Combine multiple PDF files into one.
 - [Split PDF](https://webify.tools/en/document-tools/split-pdf): Split a PDF by page or custom ranges.
 - [Document Viewer](https://webify.tools/en/document-tools/document-viewer): Open PDF, DOC, DOCX, TXT and Markdown files in your browser and read them without uploading anything.

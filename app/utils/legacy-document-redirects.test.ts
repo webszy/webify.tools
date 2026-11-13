@@ -29,6 +29,9 @@ test('old PDF Tools routes permanently redirect to Document Tools for every loca
 
   assert.equal(Object.values(rules).some(rule => rule.redirect.to.includes('pdf-tools')), false)
   assert.equal(Object.keys(rules).some(path => path.includes('document-tools')), false)
+  for (const prefix of prefixes) {
+    assert.equal(rules[`${prefix}/print-multiple-images-on-one-page/`], undefined, 'Root-level document tools must not redirect to themselves')
+  }
 })
 
 test('saved tool aliases resolve directly to the corresponding localized tool and retain parameters', () => {

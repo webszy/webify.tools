@@ -28,7 +28,7 @@ export function migrateLegacyPublicPath(path: string): string {
 /** Permanent route rules that move the old PDF Tools URLs onto Document Tools. */
 export function legacyDocumentRedirectRules(): Record<string, { redirect: { to: string, statusCode: 301 } }> {
   const prefixes = ['', ...supportedLocales.map(locale => `/${locale.code}`)]
-  const documentTools = tools.filter(tool => tool.category === 'document-tools')
+  const documentTools = tools.filter(tool => tool.category === 'document-tools' && tool.url.startsWith('/document-tools/'))
   return Object.fromEntries(prefixes.flatMap(prefix => [
     [`${prefix}/pdf-tools`, { redirect: { to: `${prefix || `/${defaultLocale}`}/document-tools`, statusCode: 301 as const } }],
     [`${prefix}/pdf-tools/**`, { redirect: { to: `${prefix || `/${defaultLocale}`}/document-tools/**`, statusCode: 301 as const } }],

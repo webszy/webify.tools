@@ -25,7 +25,8 @@ const publicPages = [
     path: url, title: `tools.${id}.seoTitle`, description: `tools.${id}.seoDescription`, branded: true,
     robots: status === 'ready' && indexable ? 'index, follow' : 'noindex',
     h1: id === 'video-trimmer' ? 'pages.trimmer.heading'
-      : id === 'make-picture-black-and-white' ? `tools.${id}.content.heading` : `tools.${id}.name`,
+      : id === 'smart-print' ? 'pages.smartPrint.heading'
+        : id === 'make-picture-black-and-white' ? `tools.${id}.content.heading` : `tools.${id}.name`,
     h1Optional: status === 'coming',
   })),
 ]

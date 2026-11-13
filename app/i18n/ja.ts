@@ -1,3 +1,4 @@
+import { smartPrintCopy } from './smart-print'
 import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
 import { blackAndWhiteCopy } from './black-and-white'
@@ -329,6 +330,7 @@ export const messages = {
     localProcessing: '選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。',
   },
   tools: {
+    'smart-print': smartPrintCopy.ja.tool,
     'make-picture-black-and-white': blackAndWhiteCopy.ja.tool,
     'video-trimmer': videoTrimmerCopy['ja'].tool,
     'sensitive-text-redactor': sensitiveRedactorCopy['ja'].text,
@@ -859,6 +861,7 @@ export const messages = {
     drop: '画像をここにドロップ',
   },
   pages: {
+    smartPrint: smartPrintCopy.ja.ui,
     blackWhite: blackAndWhiteCopy.ja.ui,
     trimmer: videoTrimmerCopy['ja'].ui,
     redaction: sensitiveRedactorCopy['ja'].ui,
