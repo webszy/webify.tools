@@ -23,7 +23,8 @@ const props = withDefaults(defineProps<{
   badge?: string
   badgeTone?: Tool['badgeTone']
   tone?: Tool['tone']
-}>(), { icon: 'i-lucide-wrench', tone: 'neutral', status: 'ready', uiPreview: false, badge: '', description: '', detail: '', badgeTone: undefined })
+  headingTag?: 'h2' | 'h3'
+}>(), { icon: 'i-lucide-wrench', tone: 'neutral', status: 'ready', uiPreview: false, badge: '', description: '', detail: '', badgeTone: undefined, headingTag: 'h3' })
 const navigable = computed(() => canOpenTool(props))
 const displayBadge = computed(() => props.status === 'coming' && !props.uiPreview ? t('common.comingSoon') : props.badge)
 const badgeClass = computed(() => props.status !== 'coming' && props.badgeTone ? `tool-badge-${props.badgeTone}` : '')
@@ -41,7 +42,7 @@ const popularityLabel = computed(() => t('common.popularity', {
           <UIcon :name="icon" class="size-5" />
         </span>
       </div>
-      <h3>{{ name }}</h3>
+      <component :is="headingTag">{{ name }}</component>
       <p v-if="description">{{ description }}</p>
     </div>
     <div class="tool-detail">

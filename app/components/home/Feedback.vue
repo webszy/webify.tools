@@ -15,7 +15,7 @@ const suggestMailto = computed(() => {
       <div class="flex items-center gap-3 text-center sm:text-left">
         <UIcon class="shrink-0 text-primary" name="i-lucide-lightbulb" size="32" aria-hidden="true" />
         <div>
-          <h4 class="font-body-lg text-body-lg text-on-surface font-semibold">{{ t('home.feedbackTitle') }}</h4>
+          <h2 class="font-body-lg text-body-lg text-on-surface font-semibold tracking-[normal]">{{ t('home.feedbackTitle') }}</h2>
           <p class="font-body-sm text-body-sm text-secondary">{{ t('home.feedbackBody') }}</p>
         </div>
       </div>

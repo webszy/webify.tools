@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { readdir, writeFile } from 'node:fs/promises'
+import { JSDOM } from 'jsdom'
 import { directEnglishPaths, supportedLocales } from '../app/config/locales.ts'
 import { tools } from '../app/data/tools.ts'
 import { toolCategories } from '../app/data/tool-categories.ts'
@@ -8,19 +9,23 @@ import { lookup } from '../app/i18n/translate.ts'
 
 // Audit rendered HTML against the catalogs, including pages omitted from sitemap.xml.
 const [baseUrl = 'http://localhost:3001', siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000', reportPath] = process.argv.slice(2)
+assert.match(new URL(siteUrl).protocol, /^https?:$/, 'Canonical origin uses HTTP or HTTPS')
+const shareImagePath = '/og-share.png'
 const catalogs = { en }
 for (const { code } of supportedLocales) {
   if (code !== 'en') catalogs[code] = (await import(`../app/i18n/${code}.ts`)).messages
 }
 
 const publicPages = [
-  { path: '/', title: 'home.seoTitle', description: 'home.seoDescription', branded: true, h1Parts: ['home.titleBefore', 'home.titleAccent'] },
+  { path: '/', title: 'home.seoTitle', description: 'home.seoDescription', branded: true, h1Parts: ['home.titleBefore', 'home.titleAccent'], bodyCopy: 'home.subtitle' },
   { path: '/privacy', title: 'legal.privacyTitle', description: 'legal.privacyDescription' },
   { path: '/terms', title: 'legal.termsTitle', description: 'legal.termsDescription' },
-  { path: '/about', title: 'about.seoTitle', description: 'about.seoDescription', branded: true, h1: 'about.title' },
-  { path: '/faq', title: 'faq.seoTitle', description: 'faq.seoDescription', branded: true, h1: 'faq.title' },
+  { path: '/about', title: 'about.seoTitle', description: 'about.seoDescription', branded: true, h1: 'about.title', bodyCopy: 'about.lead' },
+  { path: '/faq', title: 'faq.seoTitle', description: 'faq.seoDescription', branded: true, h1: 'faq.title', bodyCopy: 'faq.lead' },
   { path: '/refund-policy', title: 'legal.refundTitle', description: 'legal.refundDescription', robots: 'noindex', h1: 'legal.refundHeading' },
-  ...toolCategories.map(({ slug }) => ({ path: `/${slug}`, title: `categories.${slug}.name`, description: `categories.${slug}.description` })),
+  ...toolCategories.map(({ slug }) => ({
+    path: `/${slug}`, title: `categories.${slug}.name`, description: `categories.${slug}.description`, bodyCopy: `categories.${slug}.description`,
+  })),
   ...tools.map(({ id, url, status, indexable }) => ({
     path: url, title: `tools.${id}.seoTitle`, description: `tools.${id}.seoDescription`, branded: true,
     robots: status === 'ready' && indexable ? 'index, follow' : 'noindex',
@@ -28,8 +33,10 @@ const publicPages = [
       : id === 'smart-print' ? 'pages.smartPrint.heading'
         : id === 'make-picture-black-and-white' ? `tools.${id}.content.heading` : `tools.${id}.name`,
     h1Optional: status === 'coming',
+    toolInstructions: status === 'ready' ? `tools.${id}.facts.how` : undefined,
   })),
 ]
+const faqSections = Object.entries(en.faq).filter(([, value]) => typeof value === 'object' && 'title' in value)
 const redirects = [
   { path: '/video-tools/extract-video-frames', target: '/video-tools/video-frame-extractor' },
   { path: '/metadata-tools/remove-metadata', target: '/privacy-tools/remove-metadata' },
@@ -62,8 +69,97 @@ function tags(html, name) {
   ))
 }
 function localizedPath(code, path) { return path === '/' ? (code === 'en' ? '/' : `/${code}/`) : `/${code}${path}` }
-function textContent(html) { return decode(html.replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ').trim() }
+function normalizeText(text) { return text.replace(/\s+/g, ' ').trim() }
 const requestOptions = () => ({ redirect: 'manual', signal: AbortSignal.timeout(30000), headers: { accept: 'text/html' } })
+
+function ssrText(element) {
+  if (!element || element.closest('[hidden], [aria-hidden="true"], noscript')) return ''
+  const copy = element.cloneNode(true)
+  copy.querySelectorAll('[hidden], [aria-hidden="true"], svg, script, style, template, noscript').forEach(child => child.remove())
+  return normalizeText(copy.textContent)
+}
+
+function checkFaq(main, messages) {
+  const sections = [...main.querySelectorAll('.faq-section')]
+  assert.equal(sections.length, faqSections.length, 'All FAQ sections are rendered by SSR')
+  let questionsChecked = 0
+  for (const [index, [sectionId, entries]] of faqSections.entries()) {
+    const section = sections[index]
+    assert.equal(ssrText(section.querySelector('h2')), normalizeText(lookup(messages, `faq.${sectionId}.title`)), 'Localized FAQ section heading')
+    const headings = [...section.querySelectorAll('h3')]
+    const items = Object.keys(entries).filter(key => key !== 'title')
+    assert.equal(headings.length, items.length, `All ${sectionId} FAQ headings are rendered by SSR`)
+    for (const [itemIndex, itemId] of items.entries()) {
+      const key = `faq.${sectionId}.${itemId}`
+      const heading = headings[itemIndex]
+      const button = heading.querySelector('button')
+      const question = normalizeText(lookup(messages, `${key}.question`))
+      assert.ok(question, `${key} has a localized question`)
+      assert.equal(ssrText(heading), question, `${key} question is in the SSR heading`)
+      assert.equal(ssrText(button), question, `${key} question labels the accordion button`)
+      const answerId = button.getAttribute('aria-controls')
+      const answer = main.getRootNode().getElementById(answerId)
+      assert.equal(button.getAttribute('aria-expanded'), 'false', `${key} starts collapsed`)
+      assert.ok(answer?.hidden && section.contains(answer), `${key} has a collapsed answer panel in SSR`)
+      const paragraphs = lookup(messages, `${key}.answer`).split('\n\n').map(normalizeText)
+      assert.ok(paragraphs.every(Boolean), `${key} has a localized answer`)
+      assert.deepEqual([...answer.querySelectorAll('p')].map(paragraph => normalizeText(paragraph.textContent)), paragraphs, `${key} answer is in SSR`)
+      questionsChecked++
+    }
+  }
+  return questionsChecked
+}
+
+function sitemapEntries(xml) {
+  const sitemapNamespace = 'http://www.sitemaps.org/schemas/sitemap/0.9'
+  const htmlNamespace = 'http://www.w3.org/1999/xhtml'
+  const dom = new JSDOM(xml, { contentType: 'application/xml' })
+  try {
+    const root = dom.window.document.documentElement
+    assert.equal(root.localName, 'urlset', 'Sitemap root element')
+    assert.equal(root.namespaceURI, sitemapNamespace, 'Sitemap namespace')
+    const entries = new Map()
+    for (const url of root.children) {
+      assert.equal(url.localName, 'url', 'Sitemap URL element')
+      assert.equal(url.namespaceURI, sitemapNamespace, 'Sitemap URL namespace')
+      const locations = url.getElementsByTagNameNS(sitemapNamespace, 'loc')
+      assert.equal(locations.length, 1, 'Each sitemap entry has one loc')
+      const location = locations[0].textContent.trim()
+      assert.ok(!entries.has(location), `Duplicate sitemap URL: ${location}`)
+      const links = [...url.getElementsByTagNameNS(htmlNamespace, 'link')].map(link => ({
+        rel: link.getAttribute('rel'), hreflang: link.getAttribute('hreflang'), href: link.getAttribute('href'),
+      }))
+      entries.set(location, links)
+    }
+    return entries
+  } finally {
+    dom.window.close()
+  }
+}
+
+function checkCrawlerGroups(robots) {
+  const groups = []
+  let group
+  for (const [, directive, data] of robots.matchAll(/^[\t ]*(user-agent|allow|disallow)[\t ]*:[\t ]*([^#\r\n]*)/gim)) {
+    const field = directive.toLowerCase()
+    const value = data.trim()
+    if (field === 'user-agent') {
+      if (!group || group.rules.length) {
+        group = { agents: [], rules: [] }
+        groups.push(group)
+      }
+      group.agents.push(value.toLowerCase())
+    } else if (group) {
+      group.rules.push({ field, value })
+    }
+  }
+  assert.ok(groups.some(group => group.agents.includes('*') && group.rules.some(rule => rule.field === 'allow' && rule.value === '/')), 'Wildcard group allows public paths')
+  const publicAgents = ['*', 'googlebot', 'mediapartners-google']
+  for (const group of groups.filter(group => group.agents.some(agent => publicAgents.includes(agent)))) {
+    assert.ok(group.rules.every(rule => rule.field !== 'disallow' || !['/', '/*', '/*$'].includes(rule.value)),
+      `No full-site crawl block for ${group.agents.join(', ')}`)
+  }
+}
 
 const canonicalCases = supportedLocales.flatMap(locale =>
   publicPages.map(page => ({ ...page, locale, path: localizedPath(locale.code, page.path), publicPath: page.path })),
@@ -82,6 +178,7 @@ async function checkPage(page) {
     ...requestOptions(), headers: { accept: 'text/html', cookie: `webify-locale=${page.localeCookie ?? page.locale.code}` },
   })
   assert.equal(response.status, 200, `HTTP ${response.status}`)
+  assert.match(response.headers.get('content-type') || '', /\btext\/html\b/i, 'Page returns HTML')
   const html = await response.text()
   const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/)?.[1]
   assert.ok(head, 'Missing <head>')
@@ -91,27 +188,57 @@ async function checkPage(page) {
   const title = `${lookup(messages, page.title)}${page.branded ? '' : ' | Webify.tools'}`
   const description = lookup(messages, page.description)
   const titles = [...head.matchAll(/<title>([\s\S]*?)<\/title>/g)].map(([, value]) => decode(value))
-  const headings = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map(([, value]) => textContent(value))
-  const h1 = textContent(page.h1Parts
+  const body = JSDOM.fragment(html)
+  const main = body.querySelector('main')
+  assert.ok(main, 'Missing SSR <main>')
+  const h1Elements = [...body.querySelectorAll('h1')]
+  const headings = h1Elements.map(ssrText)
+  const h1 = normalizeText(page.h1Parts
     ? page.h1Parts.map(key => lookup(messages, key)).join('')
     : lookup(messages, page.h1 || page.title))
+  const outline = [...main.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(element => ({
+    level: Number(element.tagName[1]),
+    text: ssrText(element),
+  }))
   const canonicalLinks = links.filter(tag => tag.rel === 'canonical').map(tag => tag.href)
   const languageLinks = links.filter(tag => tag.rel === 'alternate' && tag.hreflang).map(({ hreflang, href }) => ({ hreflang, href }))
   const robotsHeader = response.headers.get('x-robots-tag') || ''
-  pageResults.push({
+  const result = {
     path: page.path, status: response.status, lang: tags(html, 'html')[0]?.lang,
     title: titles, description: meta.filter(tag => tag.name === 'description').map(tag => tag.content), h1: headings,
     canonical: canonicalLinks, hreflang: languageLinks,
     robots: meta.filter(tag => tag.name === 'robots').map(tag => tag.content), xRobotsTag: robotsHeader,
-  })
+    outline,
+  }
+  pageResults.push(result)
   assert.ok(typeof description === 'string' && description.trim(), 'Missing localized description')
   assert.deepEqual(titles, [title], 'One localized title')
   // Existing empty Coming Soon routes stay noindex; do not add visible headings for SEO.
-  if (!page.h1Optional || headings.length) assert.deepEqual(headings, [h1], 'One localized H1 matching the page topic')
-  if (!page.robots?.includes('noindex')) assert.doesNotMatch(robotsHeader, /\b(noindex|none)\b/i, 'Unexpected X-Robots-Tag')
+  if (!page.h1Optional || headings.length) {
+    assert.deepEqual(headings, [h1], 'One localized H1 matching the page topic')
+    assert.ok(main.contains(h1Elements[0]), 'Primary H1 is rendered in <main>')
+  }
+  for (const [index, heading] of outline.entries()) {
+    assert.ok(heading.text, `Empty H${heading.level} in SSR`)
+    assert.ok(heading.level <= (outline[index - 1]?.level ?? 0) + 1, `Skipped heading level before H${heading.level}: ${heading.text}`)
+  }
+  if (page.bodyCopy) {
+    const copy = normalizeText(lookup(messages, page.bodyCopy))
+    assert.ok(copy && ssrText(main).includes(copy), 'Localized body copy is in SSR <main>')
+  }
+  if (page.toolInstructions) {
+    const instructions = normalizeText(lookup(messages, page.toolInstructions))
+    assert.ok(instructions && ssrText(main.querySelector('.tool-facts')).includes(instructions), 'Localized tool instructions are in SSR <main>')
+  }
+  if (page.publicPath === '/faq') result.faqQuestions = checkFaq(main, messages)
+  const indexable = !page.robots?.includes('noindex')
+  if (indexable) {
+    assert.doesNotMatch(robotsHeader, /\b(noindex|none)\b/i, 'Unexpected X-Robots-Tag')
+    assert.doesNotMatch(meta.filter(tag => tag.name?.toLowerCase() === 'googlebot').map(tag => tag.content).join(','), /\b(noindex|none)\b/i, 'Unexpected Googlebot noindex')
+  }
   assert.equal(tags(html, 'html')[0]?.lang, page.locale.htmlLang, 'html lang')
   const canonical = new URL(localizedPath(page.locale.code, page.publicPath), siteUrl).href
-  const image = new URL('/og-share.png', siteUrl).href
+  const image = new URL(shareImagePath, siteUrl).href
   const expectedMeta = {
     description, robots: page.robots || 'index, follow',
     'og:title': title, 'og:description': description, 'og:type': 'website', 'og:site_name': 'Webify.tools',
@@ -124,7 +251,6 @@ async function checkPage(page) {
     assert.deepEqual(meta.filter(tag => (key.startsWith('og:') ? tag.property : tag.name) === key).map(tag => tag.content), [value], key)
   }
   assert.deepEqual(canonicalLinks, [canonical], 'canonical')
-  const indexable = !page.robots?.includes('noindex')
   const alternates = indexable ? [
     ...supportedLocales.map(locale => ({ hreflang: locale.htmlLang, href: new URL(localizedPath(locale.code, page.publicPath), siteUrl).href })),
     { hreflang: 'x-default', href: new URL(localizedPath('en', page.publicPath), siteUrl).href },
@@ -212,60 +338,74 @@ for (const path of missingPaths) {
   }
   catch (error) { failures.push(`${path}: ${error.message}`) }
 }
-const imageResponse = await fetch(new URL('/pwa-512x512.png', baseUrl), { signal: AbortSignal.timeout(30000) })
-assert.equal(imageResponse.status, 200, 'Sharing image is accessible')
-assert.match(imageResponse.headers.get('content-type') || '', /image\/png/, 'Sharing image content type')
+let shareImage
+try {
+  const imageResponse = await fetch(new URL(shareImagePath, baseUrl), { ...requestOptions(), headers: { accept: 'image/png' } })
+  assert.equal(imageResponse.status, 200, 'Sharing image is accessible without a redirect')
+  const contentType = imageResponse.headers.get('content-type')
+  assert.match(contentType || '', /^image\/png\b/i, 'Sharing image content type')
+  const png = Buffer.from(await imageResponse.arrayBuffer())
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', 'Sharing image PNG signature')
+  assert.equal(png.toString('ascii', 12, 16), 'IHDR', 'Sharing image PNG header')
+  const dimensions = [png.readUInt32BE(16), png.readUInt32BE(20)]
+  assert.deepEqual(dimensions, [512, 512], 'PNG dimensions match the sharing metadata')
+  shareImage = { path: shareImagePath, status: imageResponse.status, contentType, dimensions }
+}
+catch (error) { failures.push(`Sharing image: ${error.message}`) }
 
 let sitemapChecked = 0
 const sitemapResults = []
 let robotsBody = ''
 try {
-  const response = await fetch(new URL('/sitemap.xml', baseUrl), { signal: AbortSignal.timeout(30000) })
+  const response = await fetch(new URL('/sitemap.xml', baseUrl), { ...requestOptions(), headers: { accept: 'application/xml' } })
   assert.equal(response.status, 200, 'Sitemap HTTP status')
   assert.match(response.headers.get('content-type') || '', /application\/xml/, 'Sitemap content type')
-  const xml = await response.text()
-  const root = tags(xml, 'urlset')[0]
-  assert.equal(root?.xmlns, 'http://www.sitemaps.org/schemas/sitemap/0.9', 'Sitemap namespace')
-  assert.equal(root?.['xmlns:xhtml'], 'http://www.w3.org/1999/xhtml', 'Sitemap hreflang namespace')
-  const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, entry]) => ({
-    location: decode(entry.match(/<loc>([^<]+)<\/loc>/)?.[1] || ''), links: tags(entry, 'xhtml:link'),
-  }))
+  const entries = sitemapEntries(await response.text())
   const indexableCases = canonicalCases.filter(page => !page.robots?.includes('noindex'))
-  assert.deepEqual(entries.map(entry => entry.location).sort(), indexableCases.map(page => new URL(page.path, siteUrl).href).sort(), 'Sitemap covers exactly the public indexable pages')
+  assert.deepEqual([...entries.keys()].sort(), indexableCases.map(page => new URL(page.path, siteUrl).href).sort(), 'Sitemap covers exactly the public indexable pages')
   for (const page of indexableCases) {
     const location = new URL(page.path, siteUrl).href
-    const entry = entries.find(entry => entry.location === location)
-    assert.deepEqual(entry.links, [
-      ...supportedLocales.map(locale => ({ rel: 'alternate', hreflang: locale.htmlLang, href: new URL(localizedPath(locale.code, page.publicPath), siteUrl).href })),
-      { rel: 'alternate', hreflang: 'x-default', href: new URL(localizedPath('en', page.publicPath), siteUrl).href },
-    ], `${location} sitemap hreflang`)
-    const pageResponse = await fetch(new URL(page.path, baseUrl), requestOptions())
-    assert.equal(pageResponse.status, 200, `${location} sitemap URL HTTP status`)
-    assert.doesNotMatch(pageResponse.headers.get('x-robots-tag') || '', /\b(noindex|none)\b/i, `${location} X-Robots-Tag`)
-    const html = await pageResponse.text()
-    const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/)?.[1] || ''
-    assert.deepEqual(tags(head, 'link').filter(tag => tag.rel === 'canonical').map(tag => tag.href), [location], `${location} self canonical`)
-    assert.deepEqual(tags(head, 'meta').filter(tag => tag.name === 'robots').map(tag => tag.content), ['index, follow'], `${location} is indexable`)
-    sitemapResults.push({ location, status: pageResponse.status })
-    sitemapChecked++
+    try {
+      const languageLinks = entries.get(location)
+      assert.deepEqual(languageLinks, [
+        ...supportedLocales.map(locale => ({ rel: 'alternate', hreflang: locale.htmlLang, href: new URL(localizedPath(locale.code, page.publicPath), siteUrl).href })),
+        { rel: 'alternate', hreflang: 'x-default', href: new URL(localizedPath('en', page.publicPath), siteUrl).href },
+      ], 'Sitemap hreflang')
+      const pageResponse = await fetch(new URL(page.path, baseUrl), requestOptions())
+      assert.equal(pageResponse.status, 200, 'Sitemap URL HTTP status')
+      assert.doesNotMatch(pageResponse.headers.get('x-robots-tag') || '', /\b(noindex|none)\b/i, 'Unexpected X-Robots-Tag')
+      const html = await pageResponse.text()
+      const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/)?.[1] || ''
+      const links = tags(head, 'link')
+      const meta = tags(head, 'meta')
+      assert.deepEqual(links.filter(tag => tag.rel === 'canonical').map(tag => tag.href), [location], 'Self canonical')
+      assert.deepEqual(links.filter(tag => tag.rel === 'alternate' && tag.hreflang), languageLinks, 'HTML hreflang matches sitemap')
+      assert.deepEqual(meta.filter(tag => tag.name === 'robots').map(tag => tag.content), ['index, follow'], 'Sitemap page is indexable')
+      assert.doesNotMatch(meta.filter(tag => tag.name?.toLowerCase() === 'googlebot').map(tag => tag.content).join(','), /\b(noindex|none)\b/i, 'Unexpected Googlebot noindex')
+      sitemapResults.push({ location, status: pageResponse.status })
+      sitemapChecked++
+    }
+    catch (error) { failures.push(`Sitemap URL ${location}: ${error.message}`) }
   }
-  const robots = await fetch(new URL('/robots.txt', baseUrl), { signal: AbortSignal.timeout(30000) })
+}
+catch (error) { failures.push(`Sitemap: ${error.message}`) }
+try {
+  const robots = await fetch(new URL('/robots.txt', baseUrl), { ...requestOptions(), headers: { accept: 'text/plain' } })
   assert.equal(robots.status, 200, 'robots.txt HTTP status')
   assert.match(robots.headers.get('content-type') || '', /text\/plain/, 'robots.txt content type')
   robotsBody = await robots.text()
-  assert.match(robotsBody, /^User-agent: \*$/m, 'Public crawler policy')
-  assert.match(robotsBody, /^Allow: \/$/m, 'Public pages and resources are crawlable')
-  assert.doesNotMatch(robotsBody, /^Disallow: \/$/m, 'No full-site crawl block')
+  checkCrawlerGroups(robotsBody)
   assert.ok(robotsBody.split(/\r?\n/).includes(`Sitemap: ${new URL('/sitemap.xml', siteUrl).href}`), 'robots.txt points to the configured sitemap URL')
 }
-catch (error) { failures.push(`Sitemap/robots.txt: ${error.message}`) }
+catch (error) { failures.push(`robots.txt: ${error.message}`) }
 console.log(`SEO audit: ${checked}/${cases.length} page/language combinations and ${redirectsChecked}/${redirectCases.length} redirects passed.`)
+console.log(`FAQ audit: ${pageResults.reduce((total, page) => total + (page.faqQuestions ?? 0), 0)} localized questions and answers checked in SSR.`)
 console.log(`Sitemap audit: ${sitemapChecked} URLs checked against page canonicals, robots, and hreflang.`)
 console.log(`Invalid route audit: ${notFoundChecked}/${missingPaths.length} HTTP 404 responses passed.`)
 if (reportPath) {
   await writeFile(reportPath, `${JSON.stringify({
     baseUrl, siteUrl, pages: pageResults.sort((a, b) => a.path.localeCompare(b.path)), redirects: redirectResults,
-    notFound: notFoundResults, sitemap: sitemapResults, sitemapChecked, robotsBody, failures,
+    notFound: notFoundResults, sitemap: sitemapResults, sitemapChecked, robotsBody, shareImage, failures,
   }, null, 2)}\n`)
 }
 if (failures.length) {

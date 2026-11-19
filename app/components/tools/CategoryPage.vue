@@ -34,7 +34,7 @@ useBreadcrumbStructuredData(() => [
     <p class="text-body-lg text-secondary mb-6">{{ categoryCopy.description }}</p>
     <p class="text-label-sm text-secondary mb-4">{{ tp('common.toolCount', categoryTools.length) }}</p>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      <ToolsCard v-for="tool in categoryTools" :key="tool.url" v-bind="tool" />
+      <ToolsCard v-for="tool in categoryTools" :key="tool.url" v-bind="tool" heading-tag="h2" />
     </div>
   </div>
 </template>
