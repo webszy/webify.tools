@@ -4,7 +4,7 @@ import { localeCookieName, localeCookieOptions } from '~/utils/locale-cookie'
 import { buildLocalePath, normalizePublicPath } from '~/utils/locale'
 
 export default defineNuxtRouteMiddleware(async (to) => {
-  const routeLocale = to.path === '/' ? defaultLocale : to.params.locale
+  const routeLocale = to.params.locale ?? defaultLocale
   if (to.meta.localeRoute && !isSupportedLocale(routeLocale)) {
     throw createError({ statusCode: 404, statusMessage: 'Page not found' })
   }

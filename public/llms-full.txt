@@ -48,6 +48,8 @@ Technical behavior is shared across locales. Each inventory entry below uses the
 ### Document Tools
 
 - [Print Multiple Images on One Page](https://webify.tools/en/print-multiple-images-on-one-page): Arrange multiple images on A4 pages, optimize layouts, and save paper. All processed locally in your browser.
+- [Save Paper When Printing Images](https://webify.tools/en/save-your-paper): Try different layouts for the same set of images. The A4 preview shows how many pages you’ll print and how much space each picture gets.
+- [Print Chinese Homework Photos](https://webify.tools/en/chinese-homework-printer): Turn photos of Chinese worksheets, reading passages and handwritten exercises into an A4 PDF. Put the questions in order and check the size of the characters before printing.
 - [Merge PDF](https://webify.tools/en/document-tools/merge-pdf): Combine multiple PDF files into one.
 - [Split PDF](https://webify.tools/en/document-tools/split-pdf): Split a PDF by page or custom ranges.
 - [Document Viewer](https://webify.tools/en/document-tools/document-viewer): Open PDF, DOC, DOCX, TXT and Markdown files in your browser and read them without uploading anything.
@@ -99,9 +101,9 @@ The homepage also lists these ideas without an available tool registration or wo
 
 ## Public page inventory
 
-205 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
+215 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
 
-### English (en) — 41 pages
+### English (en) — 43 pages
 
 #### General Information
 
@@ -796,6 +798,70 @@ Yes. Drag the handles on desktop, or use Move Up and Move Down on mobile or with
 
 An image with few pixels can look blurry when printed too large. The DPI advice uses its source pixels and final print size: 300 or more is Good, 200–299 Acceptable, 150–199 Low, and below 150 Very low. Smaller print sizes can raise DPI; sharpness also depends on the source, text size, printer and paper.
 
+##### Save Paper When Printing Images
+
+- Canonical URL: [https://webify.tools/en/save-your-paper](https://webify.tools/en/save-your-paper)
+- Title: Save Paper Printing Photos and Screenshots on A4 | Webify
+- Description: Compare automatic and fixed layouts for your photos or screenshots. Check the A4 page count and image sizes before downloading a PDF to print.
+
+- Status: Available
+- Category: Document Tools
+- Purpose: Try different layouts for the same set of images. The A4 preview shows how many pages you’ll print and how much space each picture gets.
+- Input formats: Up to 20 static JPG / PNG / WebP images · 25 MiB each · 16 MP · 8192 px per side
+- Output: Printable A4 PDF, portrait or landscape, using the same pages shown in the preview.
+- How to use: Select the photos or screenshots you plan to print in one batch. Check the page count in Auto, then try 4 or 6 per page. Compare the size of labels and details in the preview. Download the layout you prefer. In the print dialog, choose A4, one PDF page per sheet and Actual Size (100%).
+- Limitations: A4 only; up to 20 static images. Auto uses a 45mm short-edge target where possible, not a readability guarantee. DPI advice does not guarantee sharpness. Printer margins and available browser memory can limit results.
+
+**File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+###### How to use fewer sheets for the same images
+
+1. Select the photos or screenshots you plan to print in one batch.
+2. Check the page count in Auto, then try 4 or 6 per page. Compare the size of labels and details in the preview.
+3. Download the layout you prefer. In the print dialog, choose A4, one PDF page per sheet and Actual Size (100%).
+
+###### Frequently asked questions
+
+**How many pages will 10 pictures take?**
+
+With 4 pictures per page, the PDF has 3 pages. With 6 per page it has 2. Switch between them to see whether the smaller pictures still work for you.
+
+**Should I choose several pages per sheet again when printing?**
+
+Each PDF page already contains your chosen layout. Select one PDF page per sheet to keep the image sizes you previewed.
+
+##### Print Chinese Homework Photos
+
+- Canonical URL: [https://webify.tools/en/chinese-homework-printer](https://webify.tools/en/chinese-homework-printer)
+- Title: Chinese Homework Printer for Worksheet Photos | Webify
+- Description: Arrange Chinese homework photos in question order, rotate sideways worksheets and check characters and pinyin in the A4 preview. Download a printable PDF.
+
+- Status: Available
+- Category: Document Tools
+- Purpose: Turn photos of Chinese worksheets, reading passages and handwritten exercises into an A4 PDF. Put the questions in order and check the size of the characters before printing.
+- Input formats: Up to 20 static JPG / PNG / WebP images · 25 MiB each · 16 MP · 8192 px per side
+- Output: Printable A4 PDF, portrait or landscape, using the same pages shown in the preview.
+- How to use: Choose photos of the worksheets or exercises. Move each photo into question order and rotate any sideways pages. Start with one photo per page for dense text. Try two for short exercises, then check the character strokes and pinyin tone marks in the preview. Download the PDF and print on A4 at Actual Size (100%) to keep the layout you checked.
+- Limitations: A4 only; up to 20 static images. Auto uses a 45mm short-edge target where possible, not a readability guarantee. DPI advice does not guarantee sharpness. Printer margins and available browser memory can limit results.
+
+**File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+###### How to print a set of Chinese homework photos
+
+1. Choose photos of the worksheets or exercises. Move each photo into question order and rotate any sideways pages.
+2. Start with one photo per page for dense text. Try two for short exercises, then check the character strokes and pinyin tone marks in the preview.
+3. Download the PDF and print on A4 at Actual Size (100%) to keep the layout you checked.
+
+###### Frequently asked questions
+
+**Can I keep a reading passage ahead of its questions?**
+
+Yes. Move the passage photo before the question photos in the list. The preview and the PDF follow that order.
+
+**How can I keep small characters and tone marks legible?**
+
+Use a sharp original photo and choose fewer photos per page to give each character more space. If strokes are already blurred in the photo, retake it before printing.
+
 ##### Merge PDF
 
 - Canonical URL: [https://webify.tools/en/document-tools/merge-pdf](https://webify.tools/en/document-tools/merge-pdf)
@@ -1331,7 +1397,7 @@ Comments, tracked changes, hidden worksheets, document text and embedded files a
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
-### 简体中文 (zh-cn) — 41 pages
+### 简体中文 (zh-cn) — 43 pages
 
 #### General Information
 
@@ -2026,6 +2092,70 @@ pngdeer 支持 PNG、APNG 动画和 JPEG 输入。本工具保留原格式，并
 
 像素较少的图片打印过大时可能模糊。DPI 提示根据原图像素和最终打印尺寸计算：300 及以上为良好，200–299 为可接受，150–199 为偏低，低于 150 为很低。缩小打印尺寸可提高 DPI，但清晰度还受原图、文字大小、打印机和纸张影响。
 
+##### 图片节纸打印
+
+- Canonical URL: [https://webify.tools/zh-cn/save-your-paper](https://webify.tools/zh-cn/save-your-paper)
+- Title: 图片节纸打印：比较照片和截图的 A4 用纸页数 | Webify
+- Description: 把照片或截图排在 A4 纸上，比较自动排版和每页 2、4、6 张时的页数。逐页检查小字和细节，选好后下载打印用 PDF。
+
+- Status: Available
+- Category: 文档工具
+- Purpose: 同一组照片或截图，换一种排法要用几页纸？切换每页张数，对照 A4 预览里的页数和图片大小，再决定怎么打。
+- 输入格式: 最多 20 张静态 JPG / PNG / WebP · 每张 25 MiB · 1600 万像素 · 单边 8192 px
+- 输出结果: 可打印的 A4 PDF，支持横向和纵向，页面排版与预览一致。
+- 使用方法: 把准备一起打印的照片、截图加进来。 先看自动排版的总页数，再试每页 4 张或 6 张。对照预览，看看缩小后能否看清标注和细节。 选好后下载 PDF。打印时选 A4、每张纸打印 1 页和“实际大小（100%）”。
+- 限制: 仅支持 A4，最多 20 张静态图片。自动排版在可行时以 45mm 短边为目标，不保证文字可读性；DPI 提示也不保证清晰度。打印机边缘限制和浏览器可用内存可能影响结果。
+
+**文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+###### 怎样用更少的纸打印同一组图片
+
+1. 把准备一起打印的照片、截图加进来。
+2. 先看自动排版的总页数，再试每页 4 张或 6 张。对照预览，看看缩小后能否看清标注和细节。
+3. 选好后下载 PDF。打印时选 A4、每张纸打印 1 页和“实际大小（100%）”。
+
+###### 常见问题
+
+**10 张图片大概要打几页？**
+
+每页放 4 张，需要 3 页；每页放 6 张，需要 2 页。可以切换这两种排法，看看哪一种既省纸又看得清。
+
+**打印 PDF 时还要选“每张纸打印多页”吗？**
+
+选“每张纸打印 1 页”即可。每一页 PDF 都已经拼好了，再次合并会让图片比预览更小。
+
+##### 语文作业照片打印
+
+- Canonical URL: [https://webify.tools/zh-cn/chinese-homework-printer](https://webify.tools/zh-cn/chinese-homework-printer)
+- Title: 语文作业照片打印：按题号整理成 A4 PDF | Webify
+- Description: 把语文练习册、阅读题和抄写作业的照片整理成可打印的 A4 PDF。支持按题号排序、旋转照片，逐页检查汉字和拼音的大小。
+
+- Status: Available
+- Category: 文档工具
+- Purpose: 把阅读材料、习题和手写作业的照片按题号排好，转正横着拍的页面。打印前，先在 A4 预览里看看汉字笔画和拼音声调是否清楚。
+- 输入格式: 最多 20 张静态 JPG / PNG / WebP · 每张 25 MiB · 1600 万像素 · 单边 8192 px
+- 输出结果: 可打印的 A4 PDF，支持横向和纵向，页面排版与预览一致。
+- 使用方法: 添加课文和习题照片，按阅读顺序移动图片，把横着拍的作业转正。 字多的阅读题先试每页 1 张，短题可试每页 2 张。逐页检查生字的笔画和拼音声调，留意最小的字。 确认题目顺序后下载 PDF，打印时选择 A4 和“实际大小（100%）”。
+- 限制: 仅支持 A4，最多 20 张静态图片。自动排版在可行时以 45mm 短边为目标，不保证文字可读性；DPI 提示也不保证清晰度。打印机边缘限制和浏览器可用内存可能影响结果。
+
+**文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+###### 怎样把语文作业照片打印成一份练习
+
+1. 添加课文和习题照片，按阅读顺序移动图片，把横着拍的作业转正。
+2. 字多的阅读题先试每页 1 张，短题可试每页 2 张。逐页检查生字的笔画和拼音声调，留意最小的字。
+3. 确认题目顺序后下载 PDF，打印时选择 A4 和“实际大小（100%）”。
+
+###### 常见问题
+
+**阅读材料和题目分开拍了，怎样放在一起？**
+
+在图片列表里，把材料移到对应题目前面。预览和导出的 PDF 都会沿用这个顺序。
+
+**怎样让拼音声调和细笔画看得清？**
+
+优先选对焦清楚的原图，再减少每页的照片数，让每个字印得大一些。如果原图里的声调已经模糊，重新拍摄效果更好。
+
 ##### 合并 PDF
 
 - Canonical URL: [https://webify.tools/zh-cn/document-tools/merge-pdf](https://webify.tools/zh-cn/document-tools/merge-pdf)
@@ -2561,7 +2691,7 @@ LUFS 用于衡量一段时间内感知到的响度。−16 LUFS 比 −24 LUFS �
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
-### 繁體中文 (zh-tw) — 41 pages
+### 繁體中文 (zh-tw) — 43 pages
 
 #### General Information
 
@@ -3256,6 +3386,70 @@ pngdeer 支援 PNG、APNG 動畫與 JPEG 輸入。本工具保留原格式，並
 
 像素較少的圖片列印過大時可能模糊。DPI 提示根據原圖像素和最終列印尺寸計算：300 及以上為良好，200–299 為可接受，150–199 為偏低，低於 150 為很低。縮小列印尺寸可提高 DPI，但清晰度還受原圖、文字大小、印表機和紙張影響。
 
+##### 圖片省紙列印
+
+- Canonical URL: [https://webify.tools/zh-tw/save-your-paper](https://webify.tools/zh-tw/save-your-paper)
+- Title: 圖片省紙列印：比較相片與截圖的 A4 頁數 | Webify
+- Description: 將相片或截圖排在 A4 紙上，比較自動配置與每頁 2、4、6 張的頁數。預覽小字與細節，挑好版面後下載 PDF 列印。
+
+- Status: Available
+- Category: 文件工具
+- Purpose: 同一批相片或螢幕截圖，不同排法會用掉幾頁？切換每頁張數，在 A4 預覽中比較頁數和圖片大小，再決定怎麼印。
+- 輸入格式: 最多 20 張靜態 JPG / PNG / WebP · 每張 25 MiB · 1600 萬像素 · 單邊 8192 px
+- 輸出結果: 可列印的 A4 PDF，支援橫向和直向，頁面排版與預覽一致。
+- 使用方法: 加入想一起列印的相片或螢幕截圖。 先看自動配置的總頁數，再試試每頁 4 張或 6 張。比較預覽中標註和細節的大小。 下載選好的版面。列印時選擇 A4、每張紙印 1 頁及「實際大小（100%）」。
+- 限制: 僅支援 A4，最多 20 張靜態圖片。自動排版在可行時以 45mm 短邊為目標，不保證文字可讀性；DPI 提示也不保證清晰度。印表機邊緣限制和瀏覽器可用記憶體可能影響結果。
+
+**檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+###### 如何用較少的紙印出同一批圖片
+
+1. 加入想一起列印的相片或螢幕截圖。
+2. 先看自動配置的總頁數，再試試每頁 4 張或 6 張。比較預覽中標註和細節的大小。
+3. 下載選好的版面。列印時選擇 A4、每張紙印 1 頁及「實際大小（100%）」。
+
+###### 常見問題
+
+**10 張圖片需要幾頁？**
+
+每頁排 4 張會產生 3 頁，排 6 張則是 2 頁。可以切換版面，看看縮小後的圖片是否還看得清楚。
+
+**列印 PDF 時還要設定每張紙印多頁嗎？**
+
+選每張紙印 1 頁即可。PDF 的每一頁都已排好，再次合併會讓圖片比預覽時更小。
+
+##### 國語作業照片列印
+
+- Canonical URL: [https://webify.tools/zh-tw/chinese-homework-printer](https://webify.tools/zh-tw/chinese-homework-printer)
+- Title: 國語作業照片列印：依題號整理成 A4 PDF | Webify
+- Description: 把國語習作、閱讀測驗和生字作業的照片整理成 A4 PDF。調整順序與方向，在預覽裡確認國字和注音清楚後下載列印。
+
+- Status: Available
+- Category: 文件工具
+- Purpose: 將課文、習作與生字練習的照片依題號排好，把橫著拍的頁面轉正。列印前，先在 A4 預覽裡確認國字筆畫與注音符號的大小。
+- 輸入格式: 最多 20 張靜態 JPG / PNG / WebP · 每張 25 MiB · 1600 萬像素 · 單邊 8192 px
+- 輸出結果: 可列印的 A4 PDF，支援橫向和直向，頁面排版與預覽一致。
+- 使用方法: 加入課文和習作照片，依閱讀順序移動圖片，將橫著拍的作業轉正。 文字較多的閱讀測驗先試每頁 1 張，短題可試每頁 2 張。逐頁確認生字的筆畫、注音和聲調。 確認題目順序後下載 PDF，列印時選 A4 和「實際大小（100%）」。
+- 限制: 僅支援 A4，最多 20 張靜態圖片。自動排版在可行時以 45mm 短邊為目標，不保證文字可讀性；DPI 提示也不保證清晰度。印表機邊緣限制和瀏覽器可用記憶體可能影響結果。
+
+**檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+###### 如何把國語作業照片印成一份練習
+
+1. 加入課文和習作照片，依閱讀順序移動圖片，將橫著拍的作業轉正。
+2. 文字較多的閱讀測驗先試每頁 1 張，短題可試每頁 2 張。逐頁確認生字的筆畫、注音和聲調。
+3. 確認題目順序後下載 PDF，列印時選 A4 和「實際大小（100%）」。
+
+###### 常見問題
+
+**文章和題目分開拍了，怎麼接在一起？**
+
+在圖片清單中，把文章移到對應的題目之前。預覽和匯出的 PDF 都會依這個順序排列。
+
+**怎麼讓注音符號和細筆畫更清楚？**
+
+選擇對焦清楚的原始相片，再減少每頁張數，讓每個字印得大一些。若原圖的符號已經模糊，建議重新拍攝。
+
 ##### 合併 PDF
 
 - Canonical URL: [https://webify.tools/zh-tw/document-tools/merge-pdf](https://webify.tools/zh-tw/document-tools/merge-pdf)
@@ -3791,7 +3985,7 @@ LUFS 用於衡量一段時間內感知到的響度。−16 LUFS 比 −24 LUFS �
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
-### 日本語 (ja) — 41 pages
+### 日本語 (ja) — 43 pages
 
 #### General Information
 
@@ -4486,6 +4680,70 @@ pngdeer は PNG、APNG アニメーション、JPEG の入力に対応します�
 
 画素数の少ない画像を大きく印刷すると、ぼやけることがあります。DPI は元の画素数と印刷サイズから計算し、300以上は良好、200〜299は許容範囲、150〜199は低め、150未満は非常に低いと表示します。小さく印刷すると DPI は上がりますが、鮮明さは元画像、文字の大きさ、プリンター、用紙にも左右されます。
 
+##### 写真をまとめて用紙を節約
+
+- Canonical URL: [https://webify.tools/ja/save-your-paper](https://webify.tools/ja/save-your-paper)
+- Title: 写真の節約印刷：A4のページ数を配置別に比較 | Webify
+- Description: 写真やスクリーンショットの自動配置と、1ページに2・4・6枚の配置を比較。ページ数と文字の大きさを確認して印刷用PDFを保存できます。
+
+- Status: Available
+- Category: ドキュメントツール
+- Purpose: 同じ写真やスクリーンショットでも、並べ方によって必要なページ数が変わります。A4のプレビューで枚数と細部の見やすさを比べてから印刷できます。
+- 入力形式: 静止画 JPG / PNG / WebP を最大20枚 · 各25 MiB · 1600万画素 · 一辺8192 pxまで
+- 出力: プレビューと同じ配置の、縦向き・横向き A4 の印刷用 PDF。
+- 使い方: 一緒に印刷したい写真やスクリーンショットを選びます。 自動配置のページ数を確認し、1ページ4枚や6枚も試します。プレビューで縮小した文字や細部を読み取れるか確認します。 PDFを保存し、印刷画面でA4、用紙1枚につき1ページ、「実際のサイズ（100%）」を選びます。
+- 制限: A4 のみ、静止画20枚まで。自動配置は可能な場合に短辺45mmを目標にしますが、文字の読みやすさを保証しません。DPI の目安も鮮明さを保証するものではなく、プリンターの余白やブラウザーのメモリー制限が影響する場合があります。
+
+**ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+###### 同じ写真を少ない枚数の用紙で印刷するには
+
+1. 一緒に印刷したい写真やスクリーンショットを選びます。
+2. 自動配置のページ数を確認し、1ページ4枚や6枚も試します。プレビューで縮小した文字や細部を読み取れるか確認します。
+3. PDFを保存し、印刷画面でA4、用紙1枚につき1ページ、「実際のサイズ（100%）」を選びます。
+
+###### よくある質問
+
+**写真10枚を印刷すると何ページになりますか？**
+
+1ページに4枚なら3ページ、6枚なら2ページです。切り替えて、見やすい大きさを選べます。
+
+**印刷時にも集約印刷を設定しますか？**
+
+用紙1枚につきPDFの1ページを印刷してください。PDFにはすでに複数の画像が配置されているため、再度集約すると画像がさらに小さくなります。
+
+##### 中国語の宿題写真を印刷
+
+- Canonical URL: [https://webify.tools/ja/chinese-homework-printer](https://webify.tools/ja/chinese-homework-printer)
+- Title: 中国語の宿題を印刷：ノートや問題集の写真をA4 PDFに | Webify
+- Description: 中国語の問題集やノートの写真を並べ替え、向きを直してA4 PDFにまとめます。印刷前に漢字やピンインの大きさを確認できます。
+
+- Status: Available
+- Category: ドキュメントツール
+- Purpose: 中国語の読解問題や漢字の書き取りを撮った写真を、問題の順にまとめます。横向きの写真を回転し、漢字の線やピンインの声調記号をA4のプレビューで確認できます。
+- 入力形式: 静止画 JPG / PNG / WebP を最大20枚 · 各25 MiB · 1600万画素 · 一辺8192 pxまで
+- 出力: プレビューと同じ配置の、縦向き・横向き A4 の印刷用 PDF。
+- 使い方: 本文と問題の写真を選び、読む順番に並べます。横向きのページは回転させます。 文字が多い読解問題は1ページ1枚から、短い練習問題は2枚から試します。小さな漢字とピンインの声調記号を確認します。 順番を確認してPDFを保存し、A4の「実際のサイズ（100%）」で印刷します。
+- 制限: A4 のみ、静止画20枚まで。自動配置は可能な場合に短辺45mmを目標にしますが、文字の読みやすさを保証しません。DPI の目安も鮮明さを保証するものではなく、プリンターの余白やブラウザーのメモリー制限が影響する場合があります。
+
+**ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+###### 中国語の課題写真を問題順に印刷するには
+
+1. 本文と問題の写真を選び、読む順番に並べます。横向きのページは回転させます。
+2. 文字が多い読解問題は1ページ1枚から、短い練習問題は2枚から試します。小さな漢字とピンインの声調記号を確認します。
+3. 順番を確認してPDFを保存し、A4の「実際のサイズ（100%）」で印刷します。
+
+###### よくある質問
+
+**別々に撮影した本文と設問を続けて印刷できますか？**
+
+画像一覧で本文の写真を対応する設問の前へ移動します。プレビューとPDFの両方にその順番が反映されます。
+
+**細い線や声調記号を読みやすくするには？**
+
+ピントの合った写真を使い、1ページの写真を減らすと、文字を大きく印刷できます。元の写真で記号がぼやけている場合は撮り直してください。
+
 ##### PDF を結合
 
 - Canonical URL: [https://webify.tools/ja/document-tools/merge-pdf](https://webify.tools/ja/document-tools/merge-pdf)
@@ -5021,7 +5279,7 @@ PPTX のコアプロパティ、対応する拡張プロパティ、カスタム
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
-### Español (es) — 41 pages
+### Español (es) — 43 pages
 
 #### General Information
 
@@ -5716,6 +5974,70 @@ Sí. En escritorio puedes arrastrar los controles. En móvil o con teclado, usa 
 
 Una imagen con pocos píxeles puede verse borrosa si se imprime demasiado grande. Los DPI se calculan a partir de los píxeles originales y el tamaño de impresión: 300 o más es Buena, 200–299 Aceptable, 150–199 Baja y menos de 150 Muy baja. Un tamaño de impresión menor puede aumentar los DPI; también influyen el original, el texto, la impresora y el papel.
 
+##### Ahorra papel al imprimir imágenes
+
+- Canonical URL: [https://webify.tools/es/save-your-paper](https://webify.tools/es/save-your-paper)
+- Title: Ahorra papel al imprimir fotos y capturas en A4 | Webify
+- Description: Compara la distribución automática con varias imágenes por página. Comprueba el total de páginas A4 y el tamaño de los detalles antes de descargar el PDF.
+
+- Status: Available
+- Category: Herramientas de documentos
+- Purpose: Prueba distintas distribuciones con las mismas fotos o capturas. La vista previa en A4 muestra cuántas páginas ocuparán y a qué tamaño quedará cada imagen.
+- Formatos de entrada: Hasta 20 JPG / PNG / WebP estáticos · 25 MiB por imagen · 16 MP · 8192 px por lado
+- Resultado: PDF A4 imprimible, vertical u horizontal, con la misma distribución que la vista previa.
+- Cómo usar: Selecciona las fotos o capturas que quieres imprimir juntas. Mira el total de páginas en modo automático y prueba con 4 o 6 imágenes por página. Comprueba si se leen las anotaciones en la vista previa. Descarga el PDF que prefieras. Para imprimir, elige A4, una página por hoja y tamaño real (100 %).
+- Limitaciones: Solo A4 y hasta 20 imágenes estáticas. El modo automático intenta mantener un lado corto de 45mm cuando es posible; no garantiza la legibilidad. Los DPI tampoco garantizan la nitidez. Pueden influir los bordes de la impresora y la memoria del navegador.
+
+**Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+###### Cómo imprimir las mismas imágenes en menos hojas
+
+1. Selecciona las fotos o capturas que quieres imprimir juntas.
+2. Mira el total de páginas en modo automático y prueba con 4 o 6 imágenes por página. Comprueba si se leen las anotaciones en la vista previa.
+3. Descarga el PDF que prefieras. Para imprimir, elige A4, una página por hoja y tamaño real (100 %).
+
+###### Preguntas frecuentes
+
+**¿Cuántas páginas necesito para 10 fotos?**
+
+Con 4 fotos por página, el PDF tendrá 3 páginas. Con 6 tendrá 2. Alterna entre ambas opciones para ver si el tamaño más pequeño te sirve.
+
+**¿Debo volver a elegir varias páginas por hoja al imprimir?**
+
+Elige una página del PDF por hoja. Cada página ya contiene las imágenes que has agrupado. Si las agrupas otra vez, se imprimirán más pequeñas que en la vista previa.
+
+##### Imprimir fotos de deberes de chino
+
+- Canonical URL: [https://webify.tools/es/chinese-homework-printer](https://webify.tools/es/chinese-homework-printer)
+- Title: Imprimir deberes de chino: de fotos de ejercicios a PDF A4 | Webify
+- Description: Ordena fotos de tus ejercicios de chino, gira las fichas que estén de lado y revisa los caracteres y el pinyin en la vista previa. Descarga el PDF en A4.
+
+- Status: Available
+- Category: Herramientas de documentos
+- Purpose: Reúne fotos de lecturas, fichas y ejercicios escritos a mano en un PDF A4. Ordena las preguntas y comprueba el tamaño de los caracteres y de los tonos del pinyin antes de imprimir.
+- Formatos de entrada: Hasta 20 JPG / PNG / WebP estáticos · 25 MiB por imagen · 16 MP · 8192 px por lado
+- Resultado: PDF A4 imprimible, vertical u horizontal, con la misma distribución que la vista previa.
+- Cómo usar: Añade las fotos del texto y de las preguntas. Colócalas en orden de lectura y gira las que estén de lado. Prueba con una foto por página para las lecturas densas y dos para ejercicios cortos. Revisa los trazos finos y las marcas de tono del pinyin. Comprueba el orden, descarga el PDF e imprime en A4 a tamaño real (100 %).
+- Limitaciones: Solo A4 y hasta 20 imágenes estáticas. El modo automático intenta mantener un lado corto de 45mm cuando es posible; no garantiza la legibilidad. Los DPI tampoco garantizan la nitidez. Pueden influir los bordes de la impresora y la memoria del navegador.
+
+**Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+###### Cómo imprimir tus ejercicios de chino en orden
+
+1. Añade las fotos del texto y de las preguntas. Colócalas en orden de lectura y gira las que estén de lado.
+2. Prueba con una foto por página para las lecturas densas y dos para ejercicios cortos. Revisa los trazos finos y las marcas de tono del pinyin.
+3. Comprueba el orden, descarga el PDF e imprime en A4 a tamaño real (100 %).
+
+###### Preguntas frecuentes
+
+**¿Cómo coloco un texto antes de sus preguntas?**
+
+En la lista, mueve la foto de la lectura delante de las fotos de las preguntas. Ese orden se conserva en la vista previa y en el PDF.
+
+**¿Cómo puedo imprimir con claridad los tonos y los trazos finos?**
+
+Usa una foto bien enfocada y coloca menos fotos en cada página para que los caracteres salgan más grandes. Si las marcas ya se ven borrosas en la foto, vuelve a fotografiar el ejercicio.
+
 ##### Combinar PDF
 
 - Canonical URL: [https://webify.tools/es/document-tools/merge-pdf](https://webify.tools/es/document-tools/merge-pdf)
@@ -6259,7 +6581,7 @@ No eligible sitemap pages are omitted. The following known paths are outside the
 - `/video-tools/extract-video-frames`: Legacy redirect to its registered canonical tool.
 - `/metadata-tools/remove-metadata`: Legacy redirect to its registered canonical tool.
 
-Legacy /pdf-tools routes and unprefixed non-home routes redirect to canonical localized routes. The old /en/ homepage redirects to /. APIs, assets, account/billing endpoints, invalid locales and unknown paths are not public indexable pages.
+The short URLs `/save-your-paper` and `/chinese-homework-printer` serve their English pages directly. Their canonical URLs use `/en/`. Legacy /pdf-tools routes redirect to Document Tools, and the old /en/ homepage redirects to /. APIs, assets, account/billing endpoints, invalid locales and unknown paths are not public indexable pages.
 
 - [Sitemap](https://webify.tools/sitemap.xml)
 - [Concise index](https://webify.tools/llms.txt)

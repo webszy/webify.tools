@@ -11,7 +11,7 @@ const props = defineProps<{
 const route = useRoute()
 useBreadcrumbStructuredData(() => [
   { name: props.categoryName, path: localePath(props.categoryPath) },
-  { name: props.title, path: route.path },
+  { name: props.title, path: localePath(route.path) },
 ])
 </script>
 

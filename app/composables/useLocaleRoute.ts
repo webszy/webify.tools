@@ -7,8 +7,8 @@ export function useLocaleRoute() {
   const route = useRoute()
   const localeCookie = useCookie<string | null>(localeCookieName, localeCookieOptions)
   const locale = computed<Locale>(() => {
-    if (route.path === '/') return defaultLocale
     if (isSupportedLocale(route.params.locale)) return route.params.locale
+    if (route.meta.localeRoute) return defaultLocale
     if (isSupportedLocale(localeCookie.value)) return localeCookie.value
     return defaultLocale
   })

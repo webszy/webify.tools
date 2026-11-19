@@ -1,3 +1,4 @@
+import { printToolsCopy } from './print-tools'
 import { smartPrintCopy } from './smart-print'
 import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
@@ -331,6 +332,7 @@ export const messages = {
   },
   tools: {
     'smart-print': smartPrintCopy.ja.tool,
+    ...printToolsCopy.ja,
     'make-picture-black-and-white': blackAndWhiteCopy.ja.tool,
     'video-trimmer': videoTrimmerCopy['ja'].tool,
     'sensitive-text-redactor': sensitiveRedactorCopy['ja'].text,

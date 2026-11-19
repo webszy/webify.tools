@@ -105,7 +105,8 @@ technical content required a separately maintained definition.
 
 No sitemap entries are excluded. Outside the inventory are planned/noindex
 tools, unpublished `/refund-policy`, legacy `/pdf-tools/**` and tool aliases,
-unprefixed redirect variants, `/en/`, APIs, account/billing endpoints, assets,
+unprefixed redirect variants, the short English print URLs `/save-your-paper` and
+`/chinese-homework-printer` (their `/en/` URLs are canonical), `/en/`, APIs, account/billing endpoints, assets,
 invalid locales and unknown routes. These follow existing eligibility/routing;
 they are not additional sitemap exclusions. Planned paths may appear as plain
 code in the exclusions explanation, never as working canonical links.

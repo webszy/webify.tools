@@ -1,3 +1,4 @@
+import { printToolsCopy } from './print-tools'
 import { smartPrintCopy } from './smart-print'
 import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
@@ -336,6 +337,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
   },
   tools: {
     'smart-print': smartPrintCopy.en.tool,
+    ...printToolsCopy.en,
     'make-picture-black-and-white': blackAndWhiteCopy.en.tool,
     'video-trimmer': videoTrimmerCopy['en'].tool,
     'sensitive-text-redactor': sensitiveRedactorCopy['en'].text,

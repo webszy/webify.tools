@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { readdir, writeFile } from 'node:fs/promises'
-import { supportedLocales } from '../app/config/locales.ts'
+import { directEnglishPaths, supportedLocales } from '../app/config/locales.ts'
 import { tools } from '../app/data/tools.ts'
 import { toolCategories } from '../app/data/tool-categories.ts'
 import { en } from '../app/i18n/en.ts'
@@ -65,9 +65,13 @@ function localizedPath(code, path) { return path === '/' ? (code === 'en' ? '/' 
 function textContent(html) { return decode(html.replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ').trim() }
 const requestOptions = () => ({ redirect: 'manual', signal: AbortSignal.timeout(30000), headers: { accept: 'text/html' } })
 
-const cases = supportedLocales.flatMap(locale => [
-  ...publicPages.map(page => ({ ...page, locale, path: localizedPath(locale.code, page.path), publicPath: page.path })),
-])
+const canonicalCases = supportedLocales.flatMap(locale =>
+  publicPages.map(page => ({ ...page, locale, path: localizedPath(locale.code, page.path), publicPath: page.path })),
+)
+const shortEnglishCases = canonicalCases
+  .filter(page => page.locale.code === 'en' && page.publicPath !== '/' && directEnglishPaths.includes(page.publicPath))
+  .map(page => ({ ...page, path: page.publicPath, localeCookie: 'zh-cn' }))
+const cases = [...canonicalCases, ...shortEnglishCases]
 const failures = []
 const pageResults = []
 const redirectResults = []
@@ -75,7 +79,7 @@ const notFoundResults = []
 let checked = 0
 async function checkPage(page) {
   const response = await fetch(new URL(`${page.path}?utm_source=seo-audit`, baseUrl), {
-    ...requestOptions(), headers: { accept: 'text/html', cookie: `webify-locale=${page.locale.code}` },
+    ...requestOptions(), headers: { accept: 'text/html', cookie: `webify-locale=${page.localeCookie ?? page.locale.code}` },
   })
   assert.equal(response.status, 200, `HTTP ${response.status}`)
   const html = await response.text()
@@ -106,7 +110,7 @@ async function checkPage(page) {
   if (!page.h1Optional || headings.length) assert.deepEqual(headings, [h1], 'One localized H1 matching the page topic')
   if (!page.robots?.includes('noindex')) assert.doesNotMatch(robotsHeader, /\b(noindex|none)\b/i, 'Unexpected X-Robots-Tag')
   assert.equal(tags(html, 'html')[0]?.lang, page.locale.htmlLang, 'html lang')
-  const canonical = new URL(page.path, siteUrl).href
+  const canonical = new URL(localizedPath(page.locale.code, page.publicPath), siteUrl).href
   const image = new URL('/og-share.png', siteUrl).href
   const expectedMeta = {
     description, robots: page.robots || 'index, follow',
@@ -161,7 +165,7 @@ for (const { code } of supportedLocales) {
 }
 
 const redirectCases = [
-  ...[...publicPages, ...redirects].filter(page => page.path !== '/').map(({ path, target }) => ({ path, target: localizedPath('en', target || path) })),
+  ...[...publicPages, ...redirects].filter(page => !directEnglishPaths.includes(page.path)).map(({ path, target }) => ({ path, target: localizedPath('en', target || path) })),
   { path: '/en/', target: '/' },
   ...supportedLocales.flatMap(locale => redirects.map(({ path, target }) => ({ path: localizedPath(locale.code, path), target: localizedPath(locale.code, target) }))),
   ...['', ...supportedLocales.map(locale => `/${locale.code}`)].flatMap(prefix => redirects.map(({ path, target }) => ({
@@ -170,7 +174,7 @@ const redirectCases = [
   ...supportedLocales.flatMap(locale => publicPages.map(({ path }) => ({
     path: path === '/' ? `/${locale.code}` : `${localizedPath(locale.code, path)}/`, target: localizedPath(locale.code, path),
   }))),
-  ...publicPages.filter(page => page.path !== '/').map(({ path }) => ({ path: `${path}/`, target: localizedPath('en', path) })),
+  ...publicPages.filter(page => page.path !== '/').map(({ path }) => ({ path: `${path}/`, target: directEnglishPaths.includes(path) ? path : localizedPath('en', path) })),
   ...['', ...supportedLocales.map(locale => `/${locale.code}`)].flatMap(prefix => ['', '/merge-pdf', '/split-pdf', '/document-viewer'].flatMap(suffix => [
     { path: `${prefix}/pdf-tools${suffix}`, target: `${prefix || '/en'}/document-tools${suffix}` },
     { path: `${prefix}/pdf-tools${suffix}/`, target: `${prefix || '/en'}/document-tools${suffix}` },
@@ -226,7 +230,7 @@ try {
   const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, entry]) => ({
     location: decode(entry.match(/<loc>([^<]+)<\/loc>/)?.[1] || ''), links: tags(entry, 'xhtml:link'),
   }))
-  const indexableCases = cases.filter(page => page.publicPath && !page.robots?.includes('noindex'))
+  const indexableCases = canonicalCases.filter(page => !page.robots?.includes('noindex'))
   assert.deepEqual(entries.map(entry => entry.location).sort(), indexableCases.map(page => new URL(page.path, siteUrl).href).sort(), 'Sitemap covers exactly the public indexable pages')
   for (const page of indexableCases) {
     const location = new URL(page.path, siteUrl).href
