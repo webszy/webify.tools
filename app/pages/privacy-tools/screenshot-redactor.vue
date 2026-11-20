@@ -13,7 +13,8 @@ import type { RedactionMode, RedactionRegion, ScreenshotRedactionResult } from '
 definePageMeta({ layout: 'default' })
 const { t, localePath } = useI18n()
 const tool = useLocalizedTool('screenshot-redactor')
-const faceBlur = useLocalizedTool('face-blur')
+const { localizedTools } = useLocalizedTools()
+const faceBlur = computed(() => localizedTools.value.find(item => item.id === 'face-blur'))
 const category = useCategoryCopy('privacy-tools')
 usePageSeo({
   title: () => tool.value.seoTitle,
@@ -463,7 +464,7 @@ onBeforeUnmount(() => {
       </template>
     </ImagePreviewer>
     <ToolsFacts id="screenshot-redactor" />
-    <section class="redactor-related">
+    <section v-if="faceBlur" class="redactor-related">
       <h2>{{ t('tools.face-blur.content.related') }}</h2>
       <NuxtLink :to="localePath(faceBlur.url)">{{ faceBlur.name }}</NuxtLink>
       <p>{{ faceBlur.description }}</p>

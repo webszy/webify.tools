@@ -1,6 +1,7 @@
 import { faceBlurTools, faceBlurUi } from './face-blur'
 import { printToolsCopy } from './print-tools'
 import { smartPrintCopy } from './smart-print'
+import { spriteNormalMapCopy } from './sprite-normal-map'
 import { compressImageContent } from './compress-image'
 import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
@@ -339,6 +340,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
   },
   tools: {
     'face-blur': faceBlurTools['en'],
+    'sprite-normal-map-generator': spriteNormalMapCopy['en'].tool,
     'smart-print': smartPrintCopy.en.tool,
     ...printToolsCopy.en,
     'make-picture-black-and-white': blackAndWhiteCopy.en.tool,
@@ -873,6 +875,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
   },
   pages: {
     faceBlur: faceBlurUi['en'],
+    spriteNormals: spriteNormalMapCopy['en'].ui,
     smartPrint: smartPrintCopy.en.ui,
     blackWhite: blackAndWhiteCopy.en.ui,
     trimmer: videoTrimmerCopy['en'].ui,

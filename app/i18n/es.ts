@@ -1,6 +1,7 @@
 import { faceBlurTools, faceBlurUi } from './face-blur'
 import { printToolsCopy } from './print-tools'
 import { smartPrintCopy } from './smart-print'
+import { spriteNormalMapCopy } from './sprite-normal-map'
 import { compressImageContent } from './compress-image'
 import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
@@ -332,6 +333,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
   },
   tools: {
     'face-blur': faceBlurTools['es'],
+    'sprite-normal-map-generator': spriteNormalMapCopy['es'].tool,
     'smart-print': smartPrintCopy.es.tool,
     ...printToolsCopy.es,
     'make-picture-black-and-white': blackAndWhiteCopy.es.tool,
@@ -866,6 +868,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
   },
   pages: {
     faceBlur: faceBlurUi['es'],
+    spriteNormals: spriteNormalMapCopy['es'].ui,
     smartPrint: smartPrintCopy.es.ui,
     blackWhite: blackAndWhiteCopy.es.ui,
     trimmer: videoTrimmerCopy['es'].ui,

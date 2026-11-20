@@ -31,6 +31,7 @@
     "test:images": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/image-transform/*.test.ts && node --test scripts/image-transform-output.test.mjs",
     "test:black-white": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/black-and-white/*.test.ts",
     "test:black-white:browser": "node --experimental-transform-types --import ./scripts/alias-register.mjs scripts/black-and-white.e2e.mjs",
+    "test:sprite-normals": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/sprite-normal-map/*.test.ts",
     "test:png": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/png/*.test.ts",
     "test:png:browser": "node --test scripts/png-composite.browser.test.mjs",
     "test:components": "node --test scripts/file-image-components.test.mjs scripts/image-preview-components.test.mjs",

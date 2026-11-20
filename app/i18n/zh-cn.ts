@@ -1,6 +1,7 @@
 import { faceBlurTools, faceBlurUi } from './face-blur'
 import { printToolsCopy } from './print-tools'
 import { smartPrintCopy } from './smart-print'
+import { spriteNormalMapCopy } from './sprite-normal-map'
 import { compressImageContent } from './compress-image'
 import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
@@ -334,6 +335,7 @@ export const messages = {
   },
   tools: {
     'face-blur': faceBlurTools['zh-cn'],
+    'sprite-normal-map-generator': spriteNormalMapCopy['zh-cn'].tool,
     'smart-print': smartPrintCopy['zh-cn'].tool,
     ...printToolsCopy['zh-cn'],
     'make-picture-black-and-white': blackAndWhiteCopy['zh-cn'].tool,
@@ -868,6 +870,7 @@ export const messages = {
   },
   pages: {
     faceBlur: faceBlurUi['zh-cn'],
+    spriteNormals: spriteNormalMapCopy['zh-cn'].ui,
     smartPrint: smartPrintCopy['zh-cn'].ui,
     blackWhite: blackAndWhiteCopy['zh-cn'].ui,
     trimmer: videoTrimmerCopy['zh-cn'].ui,
