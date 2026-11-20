@@ -98,8 +98,8 @@
 .tools-home [class*="font-label"], .tool-detail, .tool-count { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 .tool-card { display: flex; flex-direction: column; justify-content: space-between; padding: 20px; border: 1px solid var(--color-outline-variant); border-radius: 18px; background: white; box-shadow: 0 1px 2px rgb(21 21 25 / 3%); transition: transform .2s, box-shadow .2s, border-color .2s; }
 .tool-card:hover { border-color: #d9d9e1; transform: translateY(-2px); box-shadow: 0 4px 8px rgb(21 21 25 / 7%); }
-.tool-card h3 { font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -.01em; }
-.tool-card:hover h3 { color: var(--color-primary); }
+.tool-card :is(h2, h3) { font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -.01em; }
+.tool-card:hover :is(h2, h3) { color: var(--color-primary); }
 .tool-card p { margin-top: 6px; font-size: 13px; line-height: 18px; }
 .tool-icon { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px; background: var(--color-primary-fixed); color: var(--color-primary); }
 .tool-card-featured .tool-icon { width: 40px; height: 40px; border-radius: 12px; }
@@ -109,7 +109,7 @@
 
 .tool-badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; line-height: 14px; font-weight: 600; background: #f59e0b1a; color: #b45309; overflow-wrap: anywhere; }
 .tool-badge-privacy, .tool-badge-private { background: #10b9811a; color: #047857; }
-.tool-card h3, .tool-card p { overflow-wrap: anywhere; }
+.tool-card :is(h2, h3, p) { overflow-wrap: anywhere; }
 .tool-detail { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 20px; padding-top: 12px; font-size: 11px; line-height: 14px; color: var(--color-secondary); }
 .tool-count { padding: 2px 8px; border-radius: 999px; background: var(--color-surface-container); font-size: 11px; line-height: 14px; color: var(--color-secondary); }
 @media (max-width: 639px) { .tools-home { padding-top: 24px; } .tools-home h1 { font-size: 30px; line-height: 38px; } .tools-home h2.text-headline-xl { font-size: 30px; line-height: 38px; } }

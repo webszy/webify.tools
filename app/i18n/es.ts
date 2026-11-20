@@ -1,3 +1,4 @@
+import { printToolsCopy } from './print-tools'
 import { smartPrintCopy } from './smart-print'
 import { compressImageContent } from './compress-image'
 import { sensitiveRedactorCopy } from './sensitive-redactor'
@@ -330,6 +331,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
   },
   tools: {
     'smart-print': smartPrintCopy.es.tool,
+    ...printToolsCopy.es,
     'make-picture-black-and-white': blackAndWhiteCopy.es.tool,
     'video-trimmer': videoTrimmerCopy['es'].tool,
     'sensitive-text-redactor': sensitiveRedactorCopy['es'].text,

@@ -3,7 +3,15 @@ import { canOpenTool } from '~/data/tools'
 import dockCenterIcon from '~/assets/images/dock-center.webp'
 import type { LocalizedTool } from '~/composables/useLocalizedTools'
 import type { HomeCategory } from '~/data/home-categories'
+import { getDockGlassMap } from '~/utils/dock-glass-lens'
 import { NuxtLink } from '#components'
+
+interface DockGlassLens {
+  width: number
+  height: number
+  scale: number
+  tiles: { href: string, x: number, y: number, width: number, height: number }[]
+}
 
 const props = defineProps<{ items?: LocalizedTool[] }>()
 const { t, tp, localePath } = useI18n()
@@ -34,9 +42,20 @@ const category = ref<'all' | HomeCategory>('all')
 const searchInput = useTemplateRef<HTMLInputElement>('searchInput')
 const toolGrid = useTemplateRef<HTMLElement>('toolGrid')
 const launcherButton = useTemplateRef<HTMLButtonElement>('launcherButton')
+const dockSurface = useTemplateRef<HTMLElement>('dockSurface')
+const lensId = `dock-glass-${useId()}`
+const glassLens = shallowRef<DockGlassLens>()
+const lensChannels = [
+  { name: 'red', scale: 1.08, matrix: '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0' },
+  { name: 'green', scale: 1, matrix: '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0' },
+  { name: 'blue', scale: .92, matrix: '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0' },
+]
 const panelTitle = computed(() => mode.value === 'search' ? t('dock.command') : t('dock.launcher'))
 let previousFocus: HTMLElement | null = null
 let motionPreference: MediaQueryList | undefined
+let lensPreference: MediaQueryList | undefined
+let lensObserver: ResizeObserver | undefined
+let lensRevision = 0
 // The launcher browses the same homepage taxonomy as the homepage filters.
 const categories = computed(() => [
   { id: 'all' as const, name: t('home.all') },
@@ -166,6 +185,39 @@ function updatePageVisibility() {
   pageVisible.value = document.visibilityState === 'visible'
 }
 
+async function updateGlassLens() {
+  const revision = ++lensRevision
+  const surface = dockSurface.value
+  if (!surface || lensPreference?.matches) {
+    glassLens.value = undefined
+    return
+  }
+  const { width, height } = surface.getBoundingClientRect()
+  const shortSide = Math.min(width, height)
+  const rim = Math.min(44, Math.max(4, Math.round(shortSide / 3.5)))
+  const radius = parseFloat(getComputedStyle(surface).borderTopLeftRadius)
+  if (!Number.isFinite(radius) || shortSide < 32 || shortSide <= Math.ceil(Math.max(radius, rim)) * 2) {
+    glassLens.value = undefined
+    return
+  }
+  try {
+    const { tileSize, scale, tiles } = await getDockGlassMap(radius, rim)
+    if (revision !== lensRevision) return
+    const left = [0, tileSize, width - tileSize]
+    const top = [0, tileSize, height - tileSize]
+    const widths = [tileSize, width - 2 * tileSize, tileSize]
+    const heights = [tileSize, height - 2 * tileSize, tileSize]
+    glassLens.value = {
+      width, height, scale,
+      tiles: tiles.map(({ row, column, href }) => ({
+        href, x: left[column]!, y: top[row]!, width: widths[column]!, height: heights[row]!,
+      })),
+    }
+  } catch {
+    if (revision === lensRevision) glassLens.value = undefined
+  }
+}
+
 onMounted(() => {
   updatePageVisibility()
   document.addEventListener('visibilitychange', updatePageVisibility)
@@ -177,11 +229,22 @@ onMounted(() => {
   motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
   updateMotionPreference()
   motionPreference.addEventListener('change', updateMotionPreference)
+  if (dockSurface.value && typeof ResizeObserver !== 'undefined'
+    && /\b(?:Chrome|HeadlessChrome|Chromium)\//.test(navigator.userAgent)
+    && CSS.supports('backdrop-filter', `url(#${lensId})`)) {
+    lensPreference = window.matchMedia('(prefers-reduced-transparency: reduce), (forced-colors: active)')
+    lensPreference.addEventListener('change', updateGlassLens)
+    lensObserver = new ResizeObserver(updateGlassLens)
+    lensObserver.observe(dockSurface.value, { box: 'border-box' })
+  }
 })
 onBeforeUnmount(() => {
   document.removeEventListener('visibilitychange', updatePageVisibility)
   window.removeEventListener('keydown', openWithShortcut)
   motionPreference?.removeEventListener('change', updateMotionPreference)
+  lensPreference?.removeEventListener('change', updateGlassLens)
+  lensObserver?.disconnect()
+  lensRevision++
 })
 </script>
 
@@ -191,7 +254,37 @@ onBeforeUnmount(() => {
       <div v-if="isOpen" class="webify-overlay-backdrop" :class="{ 'webify-overlay-command': mode === 'search' }" aria-hidden="true" />
     </Transition>
     <div class="dockbar" :data-page-visible="pageVisible">
-      <nav class="dockbar-surface" :aria-label="t('dock.recent')">
+      <svg v-if="glassLens" class="dockbar-lens" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <filter :id="lensId" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB" x="0" y="0" :width="glassLens.width" :height="glassLens.height">
+            <feFlood flood-color="#808080" result="neutral" />
+            <feImage
+              v-for="(tile, index) in glassLens.tiles"
+              :key="index"
+              :href="tile.href"
+              :x="tile.x" :y="tile.y" :width="tile.width" :height="tile.height"
+              preserveAspectRatio="none"
+              :result="`rim-${index}`"
+            />
+            <feMerge result="rim-map">
+              <feMergeNode in="neutral" />
+              <feMergeNode v-for="index in glassLens.tiles.length" :key="index" :in="`rim-${index - 1}`" />
+            </feMerge>
+            <template v-for="channel in lensChannels" :key="channel.name">
+              <feDisplacementMap
+                in="SourceGraphic" in2="rim-map"
+                :scale="glassLens.scale * channel.scale"
+                xChannelSelector="R" yChannelSelector="G"
+                :result="`bent-${channel.name}`"
+              />
+              <feColorMatrix :in="`bent-${channel.name}`" type="matrix" :values="channel.matrix" :result="channel.name" />
+            </template>
+            <feBlend in="red" in2="green" mode="screen" result="red-green" />
+            <feBlend in="red-green" in2="blue" mode="screen" />
+          </filter>
+        </defs>
+      </svg>
+      <nav ref="dockSurface" class="dockbar-surface" :style="glassLens && { '--dock-refraction': `url(#${lensId})` }" :aria-label="t('dock.recent')">
         <svg v-if="borderMotionAvailable" class="dockbar-border-light" aria-hidden="true" focusable="false">
           <rect
             v-for="(segment, index) in borderBeam"
@@ -326,6 +419,18 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+@property --dock-glass-opacity {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: .7;
+}
+
+@property --dock-glass-tint {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #16161c;
+}
+
 /* The teleported panel keeps its light material; only the fixed Dock is dark. */
 :global(.dockbar-launcher) {
   --dock-glass-background: #ffffff;
@@ -337,8 +442,18 @@ onBeforeUnmount(() => {
 
 .dockbar {
   --dock-radius: 26px;
-  --dock-background: rgb(35 35 42 / 94%);
-  --dock-border: rgb(255 255 255 / 10%);
+  --dock-glass-rgb: 22 22 28;
+  --dock-glass-sheen: radial-gradient(ellipse 74% 62% at 9% -12%, rgb(255 255 255 / 18%), transparent);
+  --dock-glass-backdrop: blur(3px) saturate(145%) brightness(.64);
+  --dock-glass-edge:
+    inset 1.5px 1.5px 1px -1px rgb(255 255 255 / 53%),
+    inset -1.5px -1.5px 1px -1px rgb(255 255 255 / 25%),
+    inset 0 0 0 .5px rgb(255 255 255 / 13%),
+    inset 0 8px 12px -10px rgb(255 255 255 / 48%),
+    inset 0 -7px 12px -8px rgb(0 0 0 / 55%),
+    0 0 0 .5px rgb(0 0 0 / 26%),
+    0 12px 36px rgb(16 16 24 / 24%);
+  --dock-border: rgb(255 255 255 / 14%);
   --dock-text: #f5f5f7;
   --dock-text-secondary: #b8b8c4;
   --dock-accent: #d5c5ff;
@@ -356,6 +471,8 @@ onBeforeUnmount(() => {
 }
 
 .dockbar-surface {
+  --dock-glass-opacity: .7;
+  --dock-glass-tint: rgb(var(--dock-glass-rgb) / var(--dock-glass-opacity));
   position: relative;
   isolation: isolate;
   display: flex;
@@ -364,11 +481,18 @@ onBeforeUnmount(() => {
   padding: 8px 18px;
   border: 1px solid var(--dock-border);
   border-radius: var(--dock-radius);
-  background: var(--dock-background);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 12px 36px rgb(16 16 24 / 22%);
+  background: var(--dock-glass-sheen), var(--dock-glass-tint);
+  -webkit-backdrop-filter: var(--dock-glass-backdrop);
+  backdrop-filter: var(--dock-glass-backdrop) var(--dock-refraction,);
+  box-shadow: var(--dock-glass-edge);
+  transition: --dock-glass-opacity 180ms ease;
 }
+
+@media (hover: hover) {
+  .dockbar-surface:hover { --dock-glass-opacity: .67; }
+}
+
+.dockbar-lens { position: absolute; overflow: hidden; pointer-events: none; }
 
 /* Pixel geometry follows the outer border without stretching a viewBox.
    pathLength normalizes both long edges and arcs to a single, constant-speed loop. */
@@ -613,17 +737,26 @@ onBeforeUnmount(() => {
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .dockbar-surface { background: #23232a; }
+  .dockbar-surface { background: rgb(var(--dock-glass-rgb)); }
   .dockbar-launcher-surface, .dockbar-bridge { background: rgb(255 255 255 / 95%); }
   :global(.dockbar-browse::after) { background: rgb(255 255 255 / 95%); }
   :global(.dockbar-browse .dockbar-bridge) { background: transparent; }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .dockbar-surface { background: #23232a; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .dockbar-launcher-surface, .dockbar-bridge { background: var(--color-background); -webkit-backdrop-filter: none; backdrop-filter: none; }
   :global(.dockbar-browse::after) { background: var(--color-background); -webkit-backdrop-filter: none; backdrop-filter: none; }
   :global(.dockbar-browse .dockbar-bridge) { background: transparent; }
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .dockbar-surface { background: rgb(var(--dock-glass-rgb)); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+  .dockbar-border-light { display: none; }
+}
+
+@media (forced-colors: active) {
+  .dockbar { --dock-border: CanvasText; --dock-text: CanvasText; --dock-text-secondary: CanvasText; --dock-accent: Highlight; }
+  .dockbar-surface { background: Canvas; }
 }
 
 @media (prefers-reduced-motion: reduce) {

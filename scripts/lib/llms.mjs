@@ -215,7 +215,7 @@ function pageContent(page, copy) {
         `###### ${inline(authored.howTitle)}`, '', ...Object.values(authored.steps).map((step, index) => `${index + 1}. ${inline(step)}`), '',
         `###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
     }
-    if (tool.id === 'document-metadata-remover' && authored) {
+    if (['document-metadata-remover', 'save-your-paper', 'chinese-homework-printer'].includes(tool.id) && authored) {
       lines.push(`###### ${inline(authored.howTitle)}`, '', ...Object.values(authored.steps).map((step, index) => `${index + 1}. ${inline(step)}`), '',
         `###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
     }
@@ -311,7 +311,7 @@ export function renderDocuments(sources, inventory = createInventory(sources)) {
   full.push('## Inventory exclusions', '',
     'No eligible sitemap pages are omitted. The following known paths are outside the sitemap and are not canonical inventory entries:', '',
     ...knownPublicPaths.filter(path => !isIndexablePublicPath(path)).map(path => `- \`${path}\`: ${registeredTools.some(tool => tool.url === path && tool.status === 'coming') ? 'Coming Soon; noindex.' : path === '/refund-policy' ? 'Unpublished policy; noindex.' : 'Legacy redirect to its registered canonical tool.'}`), '',
-    'Legacy /pdf-tools routes and unprefixed non-home routes redirect to canonical localized routes. The old /en/ homepage redirects to /. APIs, assets, account/billing endpoints, invalid locales and unknown paths are not public indexable pages.', '',
+    'The short URLs `/save-your-paper` and `/chinese-homework-printer` serve their English pages directly. Their canonical URLs use `/en/`. Legacy /pdf-tools routes redirect to Document Tools, and the old /en/ homepage redirects to /. APIs, assets, account/billing endpoints, invalid locales and unknown paths are not public indexable pages.', '',
     `- ${link('Sitemap', `${siteOrigin}/sitemap.xml`)}`,
     `- ${link('Concise index', `${siteOrigin}/llms.txt`)}`, '')
   return { 'llms.txt': index.join('\n'), 'llms-full.txt': full.join('\n') }

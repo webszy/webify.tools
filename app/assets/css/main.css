@@ -11,7 +11,7 @@ body { margin: 0; } a, button { -webkit-tap-highlight-color: transparent; } butt
 .nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; } .nav a { text-decoration: none; color: var(--color-secondary); } .nav a.router-link-exact-active { color: var(--color-primary); }
 main.container { padding-top: 56px; padding-bottom: var(--dock-clearance); min-height: 65vh; }
 main.container h1 { font-size: clamp(32px, 5vw, 56px); font-weight: 750; line-height: 1.12; letter-spacing: -.035em; margin: 0 0 20px; }
-main.container h2 { font-size: 22px; font-weight: 650; margin: 0 0 14px; } main.container p { line-height: 1.7; color: var(--color-secondary); }
+main.container h2:not(:where(.tool-card *)) { font-size: 22px; font-weight: 650; margin: 0 0 14px; } main.container p { line-height: 1.7; color: var(--color-secondary); }
 .hero { max-width: 720px; padding-block: 48px; } .eyebrow { color: var(--color-primary); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 650; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 24px; } .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-block: 28px; }
 .card { background: white; border: 1px solid var(--color-outline-variant); border-radius: 16px; padding: 28px; } .price { font-size: 36px; font-weight: 700; color: var(--color-on-surface); margin-block: 16px; }

@@ -26,6 +26,8 @@ export interface Tool {
 
 const toolDefinitions = [
   { id: 'smart-print', url: '/print-multiple-images-on-one-page', category: 'document-tools', homeCategory: 'document', status: 'ready', indexable: true, localOnly: true, icon: 'i-lucide-printer', tone: 'neutral' },
+  { id: 'save-your-paper', url: '/save-your-paper', category: 'document-tools', homeCategory: 'document', status: 'ready', indexable: true, localOnly: true, icon: 'i-lucide-layers', tone: 'neutral' },
+  { id: 'chinese-homework-printer', url: '/chinese-homework-printer', category: 'document-tools', homeCategory: 'document', status: 'ready', indexable: true, localOnly: true, icon: 'i-lucide-notebook-pen', tone: 'neutral' },
   { id: 'video-trimmer', url: '/video-trimmer', category: 'video-tools', homeCategory: 'video', status: 'ready', icon: 'i-lucide-scissors', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'sensitive-text-redactor', url: '/privacy-tools/sensitive-text-redactor', category: 'privacy-tools', homeCategory: 'privacy', status: 'ready', indexable: true, icon: 'i-lucide-text-cursor-input', localOnly: true, tone: 'neutral' },
   { id: 'sensitive-file-redactor', url: '/privacy-tools/sensitive-file-redactor', category: 'privacy-tools', homeCategory: 'privacy', status: 'ready', indexable: true, icon: 'i-lucide-file-lock-2', localOnly: true, tone: 'neutral' },

@@ -1,4 +1,5 @@
 import { legacyDocumentRedirectRules } from './app/utils/legacy-document-redirects'
+import { directEnglishPaths } from './app/config/locales'
 
 const serverApiEnabled = process.env.NUXT_SERVER_API_ENABLED === 'true'
 const clerkConfigured = serverApiEnabled && Boolean(process.env.NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY?.trim() && process.env.NUXT_CLERK_SECRET_KEY?.trim())
@@ -15,7 +16,7 @@ export default defineNuxtConfig({
           path: `/:locale${page.path === '/' ? '/' : page.path}`,
           meta: { ...page.meta, localeRoute: true },
         })
-        page.meta = { ...page.meta, ...(page.path === '/' ? { localeRoute: true } : { legacyLocaleRedirect: true }) }
+        page.meta = { ...page.meta, ...(directEnglishPaths.includes(page.path) ? { localeRoute: true } : { legacyLocaleRedirect: true }) }
       }
     },
   },

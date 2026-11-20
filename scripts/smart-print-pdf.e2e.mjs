@@ -8,14 +8,17 @@ import { chromium } from 'playwright-core'
 import { decodePDFRawStream, PDFDocument, PDFName, PDFRawStream } from 'pdf-lib'
 import { decode } from 'fast-png'
 import { calculatePrintLayout } from '../app/utils/print-layout/index.ts'
+import { printToolsCopy } from '../app/i18n/print-tools.ts'
 import { smartPrintCopy } from '../app/i18n/smart-print.ts'
 import { supportedLocales } from '../app/config/locales.ts'
 
 const origin = process.argv[2] ?? 'http://localhost:3001'
+const slug = process.argv[4] ?? 'print-multiple-images-on-one-page'
+const heading = locale => printToolsCopy[locale][slug]?.name ?? smartPrintCopy[locale].ui.heading
 const evidence = process.argv[3] ?? join(tmpdir(), 'webify-smart-print-pdf')
 const directory = mkdtempSync(join(tmpdir(), 'webify-print-pdf-fixtures-'))
 mkdirSync(evidence, { recursive: true })
-const report = { browser: 'Google Chrome', cases: [], comparisons: [], qualityChecks: [], responsive: [], errors: [], consoleErrors: [], privateRequests: [], mutations: [], externalRequests: [], downloads: 0 }
+const report = { browser: 'Google Chrome', slug, cases: [], comparisons: [], qualityChecks: [], responsive: [], errors: [], consoleErrors: [], privateRequests: [], mutations: [], externalRequests: [], downloads: 0 }
 const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true })
 const context = await browser.newContext({ viewport: { width: 1440, height: 1800 }, acceptDownloads: true, reducedMotion: 'reduce' })
 await context.route('**/*', async route => {
@@ -75,7 +78,7 @@ async function clickDownload() {
   await page.locator('[data-download-pdf]').click()
 }
 async function open(locale = 'en') {
-  const response = await page.goto(`${origin}/${locale}/print-multiple-images-on-one-page`)
+  const response = await page.goto(`${origin}/${locale}/${slug}`)
   assert.equal(response.status(), 200)
   await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__?.config.globalProperties.$nuxt?.isHydrating === false)
   await page.locator('[data-download-pdf]').waitFor()
@@ -364,8 +367,8 @@ try {
   await page.waitForFunction(() => window.__printPdf.pending.length > 0)
   await page.getByRole('button', { name: 'Language: English', exact: true }).click()
   await page.getByRole('menuitem', { name: supportedLocales.find(locale => locale.code === 'es').name, exact: true }).click()
-  await page.waitForURL('**/es/print-multiple-images-on-one-page')
-  await page.getByRole('heading', { name: smartPrintCopy.es.ui.heading, exact: true }).waitFor()
+  await page.waitForURL(`**/es/${slug}`)
+  await page.getByRole('heading', { name: heading('es'), exact: true }).waitFor()
   assert.equal(await page.locator('.smart-print-image').count(), 1)
   assert.equal(await page.locator('.smart-print-export').getAttribute('aria-busy'), 'true')
   assert.equal(await page.locator('[data-download-pdf]').isDisabled(), true)

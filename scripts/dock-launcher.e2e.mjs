@@ -17,8 +17,10 @@ page.on('request', request => { if (/^https?:/.test(request.url()) && new URL(re
 const labels = { en: 'All tools', 'zh-cn': '全部工具', 'zh-tw': '全部工具', ja: 'すべてのツール', es: 'Todas las herramientas' }
 const viewports = [[1440, 900], [1366, 768], [1280, 720], [768, 900], [390, 844], [360, 800], [320, 740]]
 const open = async (path = '/') => {
+  await page.mouse.move(0, 0)
   await page.goto(`${origin}${path}`)
   await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__?.$nuxt?.isHydrating === false)
+  await page.locator('.dockbar-lens filter').waitFor({ state: 'attached' })
 }
 const screenshot = async name => {
   await page.mouse.move(0, 0)
@@ -62,10 +64,11 @@ try {
       const metrics = await page.evaluate(() => {
         const dock = document.querySelector('.dockbar')
         const box = dock.getBoundingClientRect()
+        const material = getComputedStyle(dock.querySelector('nav'))
         const targets = [...dock.querySelectorAll('a,button')].filter(element => element.getBoundingClientRect().width > 0)
         return {
           overflow: document.documentElement.scrollWidth > innerWidth,
-          dock: box.toJSON(), material: getComputedStyle(dock.querySelector('nav')).backgroundColor,
+          dock: box.toJSON(), material: material.backgroundColor, backdropFilter: material.backdropFilter,
           targets: targets.map(element => ({ width: element.getBoundingClientRect().width, height: element.getBoundingClientRect().height, name: element.getAttribute('aria-label') })),
           label: document.querySelector('.dockbar-toggle-label').getBoundingClientRect().toJSON(),
           headingColor: getComputedStyle(document.querySelector('h1')).color,
@@ -86,7 +89,8 @@ try {
       assert.equal(metrics.overflow, false, `${locale} ${width} page overflow`)
       assert.equal(metrics.barOverflow, false, `${locale} ${width} Dock overflow`)
       assert.ok(metrics.targets.every(target => target.width >= 44 && target.height >= 44), `${locale} ${width} touch targets`)
-      assert.equal(metrics.material, 'rgba(35, 35, 42, 0.94)')
+      assert.equal(metrics.material, 'rgba(22, 22, 28, 0.7)')
+      assert.match(metrics.backdropFilter, /^blur\(3px\) saturate\(1.45\) brightness\(0.64\) url\(/)
       assert.equal(metrics.pageColor, 'rgb(250, 250, 251)')
       assert.equal(metrics.brandColor, 'rgb(93, 45, 230)')
       assert.ok(metrics.dock.x >= 12 && metrics.dock.right <= width - 12)
@@ -170,10 +174,17 @@ try {
   await panel()
   assert.match(await page.locator('.dockbar-launcher').evaluate(element => getComputedStyle(element).animationName), /^dockbar-fade-in(?:-|$)/)
   await closePanel('.dockbar-toggle')
+  await page.emulateMedia({ forcedColors: 'active' })
+  await page.locator('.dockbar-lens').waitFor({ state: 'detached' })
+  assert.equal(await page.locator('.dockbar-surface').evaluate(element => getComputedStyle(element).backdropFilter), 'none')
+  await page.emulateMedia({ forcedColors: 'none' })
+  await page.locator('.dockbar-lens filter').waitFor({ state: 'attached' })
   const session = await context.newCDPSession(page)
   await session.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] })
-  assert.equal(await page.locator('.dockbar-surface').evaluate(element => getComputedStyle(element).backgroundColor), 'rgb(35, 35, 42)')
-  report.checks.push('Reduced motion and reduced transparency use their intended fallbacks')
+  await page.locator('.dockbar-lens').waitFor({ state: 'detached' })
+  assert.equal(await page.locator('.dockbar-surface').evaluate(element => getComputedStyle(element).backgroundColor), 'rgb(22, 22, 28)')
+  assert.equal(await page.locator('.dockbar-surface').evaluate(element => getComputedStyle(element).backdropFilter), 'none')
+  report.checks.push('Reduced motion, reduced transparency, and forced colors use their intended fallbacks')
   assert.deepEqual(report.errors, [])
 } catch (error) {
   report.failure = error.stack || String(error)

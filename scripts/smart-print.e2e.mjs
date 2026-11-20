@@ -5,15 +5,18 @@ import { join } from 'node:path'
 import { chromium } from 'playwright-core'
 import { decode, encode } from 'fast-png'
 import { supportedLocales } from '../app/config/locales.ts'
+import { printToolsCopy } from '../app/i18n/print-tools.ts'
 import { smartPrintCopy } from '../app/i18n/smart-print.ts'
 import { calculatePrintLayout } from '../app/utils/print-layout/index.ts'
 import { homeCategories } from '../app/data/home-categories.ts'
 
 const origin = process.argv[2] ?? 'http://localhost:3001'
+const slug = process.argv[4] ?? 'print-multiple-images-on-one-page'
+const heading = locale => printToolsCopy[locale][slug]?.name ?? smartPrintCopy[locale].ui.heading
 const evidence = process.argv[3] ?? join(tmpdir(), 'webify-smart-print-evidence')
 const directory = mkdtempSync(join(tmpdir(), 'webify-smart-print-fixtures-'))
 mkdirSync(evidence, { recursive: true })
-const report = { browser: 'Google Chrome', cases: [], geometry: [], responsive: [], screenshots: [], errors: [], consoleErrors: [], privateRequests: [], mutations: [], externalRequests: [] }
+const report = { browser: 'Google Chrome', slug, cases: [], geometry: [], responsive: [], screenshots: [], errors: [], consoleErrors: [], privateRequests: [], mutations: [], externalRequests: [] }
 const save = (name, bytes) => { const path = join(directory, name); writeFileSync(path, bytes); return path }
 function png(width, height) {
   const data = new Uint8Array(width * height * 4)
@@ -293,7 +296,7 @@ async function editingCases(locale) {
 }
 
 async function discovery(locale) {
-  const target = `/${locale}/print-multiple-images-on-one-page`
+  const target = `/${locale}/${slug}`
   await page.goto(origin + (locale === 'en' ? '/' : `/${locale}/`))
   await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__?.config.globalProperties.$nuxt?.isHydrating === false)
   await page.locator(`.tools-home .tool-card[href="${target}"]`).waitFor()
@@ -301,7 +304,7 @@ async function discovery(locale) {
   await page.locator(`.tools-home .tool-card[href="${target}"]`).waitFor()
   await page.locator('.home-filters button').first().click()
   await page.keyboard.press('Meta+k')
-  await page.locator('.dockbar-launcher input').fill('smart print')
+  await page.locator('.dockbar-launcher input').fill(printToolsCopy[locale][slug]?.name ?? 'smart print')
   await page.locator(`.dockbar-tool[href="${target}"]`).click()
   await page.waitForURL('**' + target)
   await page.goto(origin + `/${locale}/document-tools`)
@@ -340,10 +343,12 @@ try {
   for (const { code } of supportedLocales) {
     const copy = smartPrintCopy[code].ui
     await discovery(code)
-    const response = await page.goto(origin + '/' + code + '/print-multiple-images-on-one-page')
+    const response = await page.goto(`${origin}/${code}/${slug}`)
     assert.equal(response.status(), 200)
     await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__?.config.globalProperties.$nuxt?.isHydrating === false)
-    await page.getByRole('heading', { name: copy.heading, exact: true }).waitFor()
+    await page.getByRole('heading', { name: heading(code), exact: true }).waitFor()
+    const prompt = printToolsCopy[code][slug]?.content.drop ?? copy.drop
+    await page.locator('.file-picker').getByText(prompt, { exact: true }).waitFor()
     await page.locator('input[type=file]').waitFor({ state: 'attached' })
     assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'index, follow')
     assert.equal(await page.locator('[data-smart-print-draft]').count(), 0)
@@ -440,7 +445,7 @@ try {
     console.log(code + ': upload, settings, resource cleanup and responsive checks passed')
   }
 
-  await page.goto(origin + '/en/print-multiple-images-on-one-page')
+  await page.goto(`${origin}/en/${slug}`)
   await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__?.config.globalProperties.$nuxt?.isHydrating === false)
   await page.setViewportSize({ width: 320, height: 844 })
   const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.locator('.file-picker button').click()])
@@ -482,8 +487,8 @@ try {
   for (const code of ['ja', 'es', 'zh-cn', 'zh-tw', 'en']) {
     await page.locator('header button[aria-haspopup="menu"][aria-label]').click()
     await page.getByRole('menuitem', { name: supportedLocales.find(locale => locale.code === code).name, exact: true }).click()
-    await page.waitForURL(`**/${code}/print-multiple-images-on-one-page`)
-    await page.getByRole('heading', { name: smartPrintCopy[code].ui.heading, exact: true }).waitFor()
+    await page.waitForURL(`**/${code}/${slug}`)
+    await page.getByRole('heading', { name: heading(code), exact: true }).waitFor()
     assert.deepEqual(await languageState(), beforeLanguage, 'Locale changes retain files, order and rotation')
     assert.deepEqual(await stats(), languageResources, 'Locale changes reuse the existing source resources')
     assert.equal(await page.locator('.smart-print-modes input:checked').inputValue(), '2')
