@@ -100,7 +100,7 @@ test('specific implementation and privacy boundaries survive generation', () => 
   const full = documents['llms-full.txt']
   assert.ok(full.includes(`Up to ${MAX_FRAMES} frames per extraction`))
   for (const phrase of [
-    'No OCR', 'mismatched formats', 'scripts, macros and remote images are not loaded',
+    'No OCR', 'mismatched formats', 'Remote images are blocked in that frame',
     'use solid cover for sensitive details', 'PNG metadata may remain',
     'it does not remove metadata', 'Full offline use is not currently supported',
     'Loading pages and resources still makes normal network requests',

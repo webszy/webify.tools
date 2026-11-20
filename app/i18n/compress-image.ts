@@ -31,6 +31,7 @@ export const compressImageContent = {
       'png-optimizer': 'A dedicated lossless tool for static PNGs when decoded pixels and transparency must be preserved.',
       'compress-image-with-pngdeer': 'Automatically balances visual quality and file size for PNG, animated APNG, and JPEG. Use it if some visual change is acceptable.',
       'resize-image': 'Change width and height in pixels to fit a specific size or layout.',
+      'favicon-generator': 'Turn your logo into browser favicons, Apple Touch Icons, and PWA icons.',
     },
   },
   'zh-cn': {
@@ -65,6 +66,7 @@ export const compressImageContent = {
       'png-optimizer': '专门无损优化静态 PNG，适合必须保留解码像素和透明度的素材。',
       'compress-image-with-pngdeer': '为 PNG、动态 APNG 和 JPEG 自动平衡视觉质量与文件大小，适合能接受一定视觉变化的素材。',
       'resize-image': '调整图片的像素宽高，使它符合指定尺寸或排版要求。',
+      'favicon-generator': '用标志制作浏览器图标、Apple 主屏幕图标和 PWA 图标。',
     },
   },
   'zh-tw': {
@@ -99,6 +101,7 @@ export const compressImageContent = {
       'png-optimizer': '專門無損最佳化靜態 PNG，適合必須保留解碼像素和透明度的素材。',
       'compress-image-with-pngdeer': '自動平衡 PNG、動態 APNG 和 JPEG 的視覺品質與檔案大小，適合能接受些許視覺變化的素材。',
       'resize-image': '調整圖片的像素寬高，以符合指定尺寸或版面要求。',
+      'favicon-generator': '用標誌製作瀏覽器圖示、Apple 主畫面圖示和 PWA 圖示。',
     },
   },
   ja: {
@@ -133,6 +136,7 @@ export const compressImageContent = {
       'png-optimizer': '静止PNG専用の可逆最適化ツール。デコード後のピクセルと透明度を維持したいときに使えます。',
       'compress-image-with-pngdeer': 'PNG、アニメーションAPNG、JPEGの見た目とファイルサイズのバランスを自動調整します。多少の見た目の変化を許容できる場合に適しています。',
       'resize-image': '指定サイズやレイアウトに合わせて、画像の幅と高さをピクセル単位で変更できます。',
+      'favicon-generator': 'ロゴからファビコン、Appleのホーム画面アイコン、PWAアイコンを作成できます。',
     },
   },
   es: {
@@ -167,6 +171,7 @@ export const compressImageContent = {
       'png-optimizer': 'Optimización sin pérdida para PNG estáticos cuando necesitas conservar los píxeles decodificados y la transparencia.',
       'compress-image-with-pngdeer': 'Equilibra automáticamente calidad visual y tamaño en PNG, APNG animados y JPEG. Úsala si puedes aceptar algunos cambios visuales.',
       'resize-image': 'Cambia el ancho y el alto en píxeles para ajustarlos a un tamaño o diseño concreto.',
+      'favicon-generator': 'Convierte tu logotipo en favicons, iconos Apple Touch e iconos PWA.',
     },
   },
 } as const

@@ -1,0 +1,552 @@
+{
+  "entries": [
+    {
+      "id": "calendar-changelog",
+      "date": null,
+      "title": "Calendar Changelog and Recorded Development Tokens",
+      "titleKey": "changelog.title",
+      "url": "/changelog",
+      "type": "new"
+    },
+    {
+      "id": "document-field-extractor-v0-1",
+      "date": null,
+      "title": "Document Field Extractor",
+      "titleKey": "tools.document-field-extractor.name",
+      "url": "/document-tools/document-field-extractor",
+      "type": "new"
+    },
+    {
+      "id": "markdown-to-html-v0-1",
+      "date": null,
+      "title": "Markdown to HTML Converter",
+      "titleKey": "tools.markdown-to-html.content.heading",
+      "url": "/document-tools/markdown-to-html",
+      "type": "new"
+    },
+    {
+      "id": "favicon-generator",
+      "date": null,
+      "title": "Favicon Generator",
+      "titleKey": "tools.favicon-generator.name",
+      "url": "/favicon-generator",
+      "type": "new"
+    },
+    {
+      "id": "svg-animation-presets-v0-1",
+      "date": null,
+      "title": "SVG Animation Presets",
+      "titleKey": "tools.svg-animation-presets.name",
+      "url": "/image-tools/svg-animation-presets",
+      "type": "new"
+    },
+    {
+      "id": "qr-generator-v0-1",
+      "date": null,
+      "title": "QR Generator",
+      "titleKey": "tools.qr-generator.name",
+      "url": "/qr-generator",
+      "type": "new"
+    },
+    {
+      "id": "local-llm-hardware-calculator-v0-2",
+      "date": null,
+      "title": "Local LLM Hardware Calculator",
+      "titleKey": "tools.local-llm-hardware-calculator.name",
+      "url": "/local-llm-hardware-calculator",
+      "type": "new"
+    },
+    {
+      "id": "android-tv-debloat-v0-1",
+      "date": null,
+      "title": "Android TV Debloat v0.1",
+      "titleKey": "tools.android-tv-debloat.name",
+      "url": "/android-tv-debloat",
+      "type": "new"
+    },
+    {
+      "id": "face-blur-launch",
+      "date": null,
+      "title": "Face Blur",
+      "titleKey": "tools.face-blur.name",
+      "url": "/image-tools/face-blur",
+      "type": "new"
+    },
+    {
+      "id": "sprite-normal-map-generator-launch",
+      "date": null,
+      "title": "Sprite Normal Map Generator",
+      "titleKey": "tools.sprite-normal-map-generator.name",
+      "url": "/image-tools/sprite-normal-map-generator",
+      "type": "new"
+    },
+    {
+      "id": "tool-content-smart-print",
+      "date": null,
+      "title": "A4 photo layout and printing options guidance",
+      "titleKey": "tools.smart-print.name",
+      "url": "/print-multiple-images-on-one-page",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-save-your-paper",
+      "date": null,
+      "title": "Paper-saving layout instructions and A4 printing link",
+      "titleKey": "tools.save-your-paper.name",
+      "url": "/save-your-paper",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-chinese-homework-printer",
+      "date": null,
+      "title": "Homework photo preparation and printing instructions",
+      "titleKey": "tools.chinese-homework-printer.name",
+      "url": "/chinese-homework-printer",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-video-trimmer",
+      "date": null,
+      "title": "Video trimming workflow and export guidance",
+      "titleKey": "tools.video-trimmer.name",
+      "url": "/video-trimmer",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-sensitive-text-redactor",
+      "date": null,
+      "title": "Sensitive text review and redaction guidance",
+      "titleKey": "tools.sensitive-text-redactor.name",
+      "url": "/privacy-tools/sensitive-text-redactor",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-sensitive-file-redactor",
+      "date": null,
+      "title": "File redaction steps, format limits and related tools",
+      "titleKey": "tools.sensitive-file-redactor.name",
+      "url": "/privacy-tools/sensitive-file-redactor",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-document-metadata-remover",
+      "date": null,
+      "title": "Document metadata limits and XLSX compatibility guidance",
+      "titleKey": "tools.document-metadata-remover.name",
+      "url": "/privacy-tools/document-metadata-remover",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-exif-viewer",
+      "date": null,
+      "title": "EXIF, GPS and missing photo metadata guidance",
+      "titleKey": "tools.exif-viewer.name",
+      "url": "/metadata-tools/exif-viewer",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-video-frame-extractor",
+      "date": null,
+      "title": "Video frame sampling and repeated frame guidance",
+      "titleKey": "tools.video-frame-extractor.name",
+      "url": "/video-tools/video-frame-extractor",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-screenshot-redactor",
+      "date": null,
+      "title": "Screenshot redaction review and masking guidance",
+      "titleKey": "tools.screenshot-redactor.name",
+      "url": "/privacy-tools/screenshot-redactor",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-compress-image",
+      "date": null,
+      "title": "Consolidated image compression guide and format limits",
+      "titleKey": "tools.compress-image.name",
+      "url": "/image-tools/compress-image",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-remove-metadata",
+      "date": null,
+      "title": "Photo metadata removal and output verification guidance",
+      "titleKey": "tools.remove-metadata.name",
+      "url": "/privacy-tools/remove-metadata",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-resize-image",
+      "date": null,
+      "title": "Image size, aspect ratio and enlargement guidance",
+      "titleKey": "tools.resize-image.name",
+      "url": "/image-tools/resize-image",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-convert-image",
+      "date": null,
+      "title": "JPG, PNG and WebP conversion and transparency guidance",
+      "titleKey": "tools.convert-image.name",
+      "url": "/image-tools/convert-image",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-qr-generator",
+      "date": null,
+      "title": "QR export instructions and photo printing link",
+      "titleKey": "tools.qr-generator.name",
+      "url": "/qr-generator",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-local-llm-hardware-calculator",
+      "date": null,
+      "title": "Streamlined hardware calculation guide and narrow-screen tabs",
+      "titleKey": "tools.local-llm-hardware-calculator.name",
+      "url": "/local-llm-hardware-calculator",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-android-tv-debloat",
+      "date": null,
+      "title": "Consolidated Android TV review and recovery instructions",
+      "titleKey": "tools.android-tv-debloat.name",
+      "url": "/android-tv-debloat",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-face-blur",
+      "date": null,
+      "title": "Face masking instructions and privacy follow-up tools",
+      "titleKey": "tools.face-blur.name",
+      "url": "/image-tools/face-blur",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-make-picture-black-and-white",
+      "date": null,
+      "title": "Grayscale and threshold guidance with related image tools",
+      "titleKey": "tools.make-picture-black-and-white.name",
+      "url": "/make-picture-black-and-white",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-sprite-normal-map-generator",
+      "date": null,
+      "title": "Sprite atlas instructions and PNG preparation links",
+      "titleKey": "tools.sprite-normal-map-generator.name",
+      "url": "/image-tools/sprite-normal-map-generator",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-crop-image",
+      "date": null,
+      "title": "Image crop proportions and output size guidance",
+      "titleKey": "tools.crop-image.name",
+      "url": "/image-tools/crop-image",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-heic-to-jpg",
+      "date": null,
+      "title": "HEIC to JPG output and decoding troubleshooting",
+      "titleKey": "tools.heic-to-jpg.name",
+      "url": "/image-tools/heic-to-jpg",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-compress-image-with-pngdeer",
+      "date": null,
+      "title": "Clearer pngdeer guidance on lossy and lossless compression",
+      "titleKey": "tools.compress-image-with-pngdeer.name",
+      "url": "/image-tools/compress-image-with-pngdeer",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-png-optimizer",
+      "date": null,
+      "title": "Lossless PNG results and animated PNG alternatives",
+      "titleKey": "tools.png-optimizer.name",
+      "url": "/image-tools/png-optimizer",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-app-icon-alpha-remover",
+      "date": null,
+      "title": "PNG alpha removal and edge inspection guidance",
+      "titleKey": "tools.app-icon-alpha-remover.name",
+      "url": "/image-tools/app-icon-alpha-remover",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-favicon-generator",
+      "date": null,
+      "title": "Favicon input formats, export instructions and related tools",
+      "titleKey": "tools.favicon-generator.name",
+      "url": "/favicon-generator",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-svg-optimizer",
+      "date": null,
+      "title": "SVG precision and visual comparison guidance",
+      "titleKey": "tools.svg-optimizer.name",
+      "url": "/image-tools/svg-optimizer",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-svg-animation-presets",
+      "date": null,
+      "title": "Consolidated SVG animation and export instructions",
+      "titleKey": "tools.svg-animation-presets.name",
+      "url": "/image-tools/svg-animation-presets",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-merge-pdf",
+      "date": null,
+      "title": "PDF merge order, retained pages and document-level limits",
+      "titleKey": "tools.merge-pdf.name",
+      "url": "/document-tools/merge-pdf",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-split-pdf",
+      "date": null,
+      "title": "PDF page ranges, ZIP contents and split verification",
+      "titleKey": "tools.split-pdf.name",
+      "url": "/document-tools/split-pdf",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-document-viewer",
+      "date": null,
+      "title": "Document preview behavior, external links and privacy details",
+      "titleKey": "tools.document-viewer.name",
+      "url": "/document-tools/document-viewer",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-markdown-to-html",
+      "date": null,
+      "title": "Markdown conversion instructions and document preview links",
+      "titleKey": "tools.markdown-to-html.name",
+      "url": "/document-tools/markdown-to-html",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-document-field-extractor",
+      "date": null,
+      "title": "Field extraction steps and document follow-up tools",
+      "titleKey": "tools.document-field-extractor.name",
+      "url": "/document-tools/document-field-extractor",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-word-counter",
+      "date": null,
+      "title": "Consolidated word count instructions and file counter links",
+      "titleKey": "tools.word-counter.name",
+      "url": "/text-tools/word-counter",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-file-text-count",
+      "date": null,
+      "title": "File text count instructions and document preview links",
+      "titleKey": "tools.file-text-count.name",
+      "url": "/text-tools/file-text-count",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-video-thumbnail",
+      "date": null,
+      "title": "Video thumbnail frame, crop and text placement guidance",
+      "titleKey": "tools.video-thumbnail.name",
+      "url": "/video-tools/video-thumbnail",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-video-contact-sheet",
+      "date": null,
+      "title": "Video contact sheet sampling, columns and output guidance",
+      "titleKey": "tools.video-contact-sheet.name",
+      "url": "/video-tools/video-contact-sheet",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-video-mute",
+      "date": null,
+      "title": "Audio track removal, output checks and volume tool links",
+      "titleKey": "tools.video-mute.name",
+      "url": "/video-tools/video-mute",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-increase-video-volume",
+      "date": null,
+      "title": "Consolidated loudness steps and video audio follow-up tools",
+      "titleKey": "tools.increase-video-volume.name",
+      "url": "/video-tools/increase-video-volume",
+      "type": "improved"
+    },
+    {
+      "id": "tool-content-decrease-video-volume",
+      "date": null,
+      "title": "Consolidated loudness reduction steps and audio tool links",
+      "titleKey": "tools.decrease-video-volume.name",
+      "url": "/video-tools/decrease-video-volume",
+      "type": "improved"
+    }
+  ],
+  "tokenRecords": [
+    {
+      "id": "codex-calendar-changelog",
+      "entryIds": ["calendar-changelog"],
+      "agent": "Codex",
+      "source": "Unavailable",
+      "tokens": null
+    },
+    {
+      "id": "codex-document-field-extractor-v0-1",
+      "entryIds": ["document-field-extractor-v0-1"],
+      "agent": "Codex",
+      "source": "Codex task telemetry at verification checkpoint",
+      "tokens": {
+        "input": 41023539,
+        "output": 139239,
+        "cached": 40263296
+      }
+    },
+    {
+      "id": "codex-markdown-to-html-v0-1",
+      "entryIds": ["markdown-to-html-v0-1"],
+      "agent": "Codex",
+      "source": "Unavailable",
+      "tokens": null
+    },
+    {
+      "id": "codex-favicon-generator-v0-1",
+      "entryIds": ["favicon-generator"],
+      "agent": "Codex",
+      "source": "Codex task telemetry at verification checkpoint",
+      "tokens": {
+        "input": 17510437,
+        "output": 102549,
+        "cached": 17215232
+      }
+    },
+    {
+      "id": "codex-svg-animation-presets-v0-1",
+      "entryIds": ["svg-animation-presets-v0-1"],
+      "agent": "Codex",
+      "source": "Codex task telemetry at verification checkpoint",
+      "tokens": {
+        "input": 16502137,
+        "output": 106704,
+        "cached": 16200192
+      }
+    },
+    {
+      "id": "codex-qr-generator-v0-1",
+      "entryIds": ["qr-generator-v0-1"],
+      "agent": "Codex",
+      "source": "Codex CLI token telemetry at verification checkpoint",
+      "tokens": {
+        "input": 24568990,
+        "output": 86250,
+        "cached": 24277376
+      }
+    },
+    {
+      "id": "codex-local-llm-hardware-calculator-v0-2",
+      "entryIds": ["local-llm-hardware-calculator-v0-2"],
+      "agent": "Codex",
+      "source": "Codex task telemetry at verification checkpoint",
+      "tokens": {
+        "input": 12968053,
+        "output": 94766,
+        "cached": 12673280
+      }
+    },
+    {
+      "id": "codex-android-tv-debloat-v0-1",
+      "entryIds": ["android-tv-debloat-v0-1"],
+      "agent": "Codex",
+      "source": "Codex CLI token telemetry at verification checkpoint",
+      "tokens": {
+        "input": 15637163,
+        "output": 101279,
+        "cached": 15236992
+      }
+    },
+    {
+      "id": "codex-face-blur-launch",
+      "entryIds": ["face-blur-launch"],
+      "agent": "Codex",
+      "source": "Unavailable",
+      "tokens": null
+    },
+    {
+      "id": "codex-sprite-normal-map-generator-launch",
+      "entryIds": ["sprite-normal-map-generator-launch"],
+      "agent": "Codex",
+      "source": "Unavailable",
+      "tokens": null
+    },
+    {
+      "id": "codex-2026-11-tool-content-remediation",
+      "entryIds": [
+        "tool-content-smart-print",
+        "tool-content-save-your-paper",
+        "tool-content-chinese-homework-printer",
+        "tool-content-video-trimmer",
+        "tool-content-sensitive-text-redactor",
+        "tool-content-sensitive-file-redactor",
+        "tool-content-document-metadata-remover",
+        "tool-content-exif-viewer",
+        "tool-content-video-frame-extractor",
+        "tool-content-screenshot-redactor",
+        "tool-content-compress-image",
+        "tool-content-remove-metadata",
+        "tool-content-resize-image",
+        "tool-content-convert-image",
+        "tool-content-qr-generator",
+        "tool-content-local-llm-hardware-calculator",
+        "tool-content-android-tv-debloat",
+        "tool-content-face-blur",
+        "tool-content-make-picture-black-and-white",
+        "tool-content-sprite-normal-map-generator",
+        "tool-content-crop-image",
+        "tool-content-heic-to-jpg",
+        "tool-content-compress-image-with-pngdeer",
+        "tool-content-png-optimizer",
+        "tool-content-app-icon-alpha-remover",
+        "tool-content-favicon-generator",
+        "tool-content-svg-optimizer",
+        "tool-content-svg-animation-presets",
+        "tool-content-merge-pdf",
+        "tool-content-split-pdf",
+        "tool-content-document-viewer",
+        "tool-content-markdown-to-html",
+        "tool-content-document-field-extractor",
+        "tool-content-word-counter",
+        "tool-content-file-text-count",
+        "tool-content-video-thumbnail",
+        "tool-content-video-contact-sheet",
+        "tool-content-video-mute",
+        "tool-content-increase-video-volume",
+        "tool-content-decrease-video-volume"
+      ],
+      "agent": "Codex",
+      "source": "Codex CLI token telemetry at verification checkpoint",
+      "tokens": {
+        "input": 21428007,
+        "output": 151048,
+        "cached": 20260096
+      }
+    }
+  ]
+}

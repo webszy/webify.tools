@@ -88,7 +88,7 @@ async function removeFile(all = false) {
       </section>
     </form>
     <PrivacyRedactionOffline />
-    <ToolsFacts id="sensitive-file-redactor" />
+    <ToolsFacts id="sensitive-file-redactor" :omit="['how']" />
     <PrivacyRedactionContent kind="file" />
   </TransformToolPage>
 </template>

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { ToolId } from '~/data/tools'
 import { analyzeText } from '~/processing/text-stats/analyze'
 import type { TextStats } from '~/processing/text-stats/types'
 import { readingTimeLabel, wordCounterCopy, type WordCounterMetricKey } from '~/data/word-counter-content'
@@ -9,7 +8,6 @@ definePageMeta({ layout: 'default' })
 const { t, locale, htmlLang, localePath } = useI18n()
 const tool = useLocalizedTool('word-counter')
 const category = useCategoryCopy('text-tools')
-const { localizedTools } = useLocalizedTools()
 useToolStats()
 
 usePageSeo({
@@ -67,8 +65,6 @@ const metricCards = computed(() => (Object.keys(content.value.metrics) as WordCo
   value: formatNumber(stats.value[key]),
 })))
 
-const relatedIds = ['compress-image', 'screenshot-redactor', 'remove-metadata', 'merge-pdf'] as const satisfies readonly ToolId[]
-const relatedTools = computed(() => relatedIds.flatMap(id => localizedTools.value.filter(item => item.id === id)))
 
 function resetFeedback() {
   clipboardError.value = ''
@@ -239,14 +235,8 @@ onBeforeUnmount(() => {
       </dl>
     </section>
 
-    <ToolsFacts id="word-counter" />
-
-    <section class="wc-section wc-related">
-      <h2>{{ content.relatedTitle }}</h2>
-      <div class="wc-related-grid">
-        <ToolsCard v-for="item in relatedTools" :key="item.url" v-bind="item" />
-      </div>
-    </section>
+    <ToolsFacts id="word-counter" :omit="['how']" />
+    <ToolsGuide id="word-counter" :related-title="content.relatedTitle" />
   </div>
 </template>
 
@@ -305,20 +295,9 @@ onBeforeUnmount(() => {
 .wc-faq { margin: 0; display: grid; gap: 16px; }
 .wc-faq dt { color: var(--color-on-surface); font-size: 15px; font-weight: 600; line-height: 1.5; }
 .wc-faq dd { margin: 6px 0 0; color: var(--color-secondary); font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
-.wc-related { margin-bottom: 8px; }
-.wc-related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.wc-related-grid :deep(.tool-card h3),
-.wc-related-grid :deep(.tool-card p) {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.wc-related-grid :deep(.tool-card h3) { -webkit-line-clamp: 2; }
-.wc-related-grid :deep(.tool-card p) { -webkit-line-clamp: 3; }
 
 @media (min-width: 880px) {
   .wc-workspace { grid-template-columns: minmax(0, 1fr) 340px; }
-  .wc-related-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 @media (max-width: 879px) {
@@ -336,7 +315,6 @@ onBeforeUnmount(() => {
   .wc-tool .wc-heading p { font-size: 14px; }
   .wc-editor, .wc-stats { border-radius: 14px; }
   .wc-tool .wc-primary-value { font-size: 40px; }
-  .wc-related-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

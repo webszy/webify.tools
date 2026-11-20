@@ -3,13 +3,13 @@ const { messages, localePath } = useI18n()
 const { localizedTools } = useLocalizedTools()
 const content = computed(() => messages.value.tools['compress-image'].content)
 const related = computed(() => Object.entries(content.value.related).flatMap(([id, description]) => {
-  const relatedTool = localizedTools.value.find(item => item.id === id && item.status === 'ready')
+  const relatedTool = localizedTools.value.find(item => item.id === id && item.status === 'ready' && item.indexable)
   return relatedTool ? [{ id, name: relatedTool.name, url: relatedTool.url, description }] : []
 }))
 </script>
 
 <template>
-  <div class="compress-content">
+  <div class="compress-content" data-tool-editorial="compress-image">
     <section class="compress-content-section">
       <h2>{{ content.introTitle }}</h2>
       <p>{{ content.introBody }}</p>
@@ -43,7 +43,6 @@ const related = computed(() => Object.entries(content.value.related).flatMap(([i
       <h2>{{ content.useTitle }}</h2>
       <p>{{ content.useBody }}</p>
     </section>
-    <ToolsFacts id="compress-image" />
     <section class="compress-content-section">
       <h2>{{ content.faqTitle }}</h2>
       <details v-for="(item, id) in content.faq" :key="id">
@@ -74,8 +73,7 @@ const related = computed(() => Object.entries(content.value.related).flatMap(([i
   line-height: 1.65;
   overflow-wrap: anywhere;
 }
-.compress-content-section + .compress-content-section,
-.tool-facts + .compress-content-section { margin-top: 28px; }
+.compress-content-section + .compress-content-section { margin-top: 28px; }
 .compress-content-section h2 {
   margin: 0 0 10px;
   color: var(--color-on-surface);

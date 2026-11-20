@@ -337,6 +337,7 @@ onBeforeUnmount(reset)
       </template>
     </ImagePreviewer>
     <ToolsFacts id="video-frame-extractor" />
+    <ToolsGuide id="video-frame-extractor" />
   </div>
 </template>
 

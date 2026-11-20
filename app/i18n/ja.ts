@@ -1,4 +1,5 @@
 import { faceBlurTools, faceBlurUi } from './face-blur'
+import { changelogCopy } from './changelog'
 import { printToolsCopy } from './print-tools'
 import { smartPrintCopy } from './smart-print'
 import { spriteNormalMapCopy } from './sprite-normal-map'
@@ -7,13 +8,21 @@ import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
 import { blackAndWhiteCopy } from './black-and-white'
 import { documentMetadataCopy } from './document-metadata'
+import { fieldExtractorCopy } from './document-field-extractor'
+import { markdownToHtmlCopy } from './markdown-to-html'
 import { videoLoudnessCopy } from './video-loudness'
 import { videoTrimmerCopy } from './video-trimmer'
+import { svgAnimationCopy } from './svg-animation'
+import { qrGeneratorCopy } from './qr-generator'
+import { localLlmHardwareCopy } from './local-llm-hardware'
+import { androidTvDebloatCopy } from './android-tv-debloat'
+import { faviconCopy } from './favicon-generator'
 import type { Messages } from './en'
 
 const plural = (text: string) => ({ one: text, other: text })
 
 export const messages = {
+  changelog: changelogCopy.ja,
   common: {
     home: 'ホーム',
     breadcrumb: 'パンくずリスト',
@@ -291,6 +300,12 @@ export const messages = {
       short: 'メタデータ',
       hint: 'EXIF と GPS',
     },
+    'developer-tools': {
+      name: '開発者ツール',
+      description: 'ブラウザーでローカル LLM の必要メモリを比較したり、Android TV のパッケージを確認して ADB スクリプトを作成したりできます。',
+      short: '開発',
+      hint: 'ローカル LLM のハードウェアと Android TV の ADB',
+    },
   },
   homeCategories: {
     image: {
@@ -339,10 +354,16 @@ export const messages = {
     'smart-print': smartPrintCopy.ja.tool,
     ...printToolsCopy.ja,
     'make-picture-black-and-white': blackAndWhiteCopy.ja.tool,
+    'qr-generator': qrGeneratorCopy.ja,
+    'local-llm-hardware-calculator': localLlmHardwareCopy.ja,
+    'android-tv-debloat': androidTvDebloatCopy.ja,
     'video-trimmer': videoTrimmerCopy['ja'].tool,
+    'favicon-generator': faviconCopy.ja.tool,
     'sensitive-text-redactor': sensitiveRedactorCopy['ja'].text,
     'sensitive-file-redactor': sensitiveRedactorCopy['ja'].file,
     'document-metadata-remover': documentMetadataCopy.ja.tool,
+    'document-field-extractor': fieldExtractorCopy.ja.tool,
+    'markdown-to-html': markdownToHtmlCopy.ja.tool,
     'increase-video-volume': videoLoudnessCopy['ja'].increase,
     'decrease-video-volume': videoLoudnessCopy['ja'].decrease,
     'exif-viewer': {
@@ -419,7 +440,7 @@ export const messages = {
       detail: 'GPS と EXIF を削除',
       badge: 'プライバシー',
       seoTitle: '写真から EXIF・GPS メタデータを削除 | Webify',
-      seoDescription: '共有する前に、画像の EXIF・GPS などの隠れたメタデータをブラウザで削除できます。アップロードも登録も不要です。',
+      seoDescription: '静止画の JPG・PNG・WebP から撮影情報や GPS タグを削除します。再エンコードせず、元の形式で保存できます。',
     },
     'resize-image': {
       facts: {
@@ -512,6 +533,7 @@ export const messages = {
       seoTitle: 'PNG アイコンのアルファチャンネルを削除 | Webify',
       seoDescription: 'PNG アプリアイコンのアルファチャンネルを取り除き、不透明な 8-bit RGB PNG をダウンロードします。画像はブラウザの中だけに残ります。',
     },
+    'svg-animation-presets': svgAnimationCopy.ja.tool,
     'svg-optimizer': {
       facts: {
         input: '5 MiB 以下の SVG ファイルを 1 つ。',
@@ -559,10 +581,10 @@ export const messages = {
     },
     'document-viewer': {
       facts: {
-        input: 'PDF、DOC、DOCX、TXT、Markdown のいずれか 1 ファイル。上限は 50 MB。',
+        input: 'PDF、DOC、DOCX、TXT、Markdown のいずれか 1 ファイル。上限は 50 MiB。',
         output: '元ファイルを編集しない、ブラウザ内の文書プレビュー。',
         how: 'ファイルを選択し、本文や PDF の各ページを読みます。読み終えたら閉じるか、別のファイルを開きます。',
-        limitations: 'パスワード付きファイルや拡張子と内容が一致しない形式は非対応です。旧 DOC は本文のみ、TXT は先頭 200,000 文字まで表示します。レイアウトが変わる場合があります。スクリプト・マクロ・外部画像は実行・読込しません。',
+        limitations: 'パスワード付きのファイルや、内容と拡張子が一致しないファイルには対応しません。TXT は先頭 200,000 文字まで表示します。Word のレイアウトは元の文書と異なる場合があります。',
       },
       name: 'ドキュメントビューア',
       description: 'PDF、DOC、DOCX、TXT、Markdown ファイルをブラウザで開いて読めます。アップロードは不要です。',
@@ -570,7 +592,7 @@ export const messages = {
       detail: 'PDF · DOC · DOCX · TXT · Markdown',
       badge: '',
       seoTitle: 'ドキュメントビューア：PDF・Word・テキストをブラウザで開く | Webify',
-      seoDescription: 'PDF、DOC、DOCX、TXT、Markdown ファイルをブラウザで直接開いてプレビューできます。ファイルは端末上で読み込まれ、アップロードされません。スクリプトやマクロ、外部画像はブロックされます。',
+      seoDescription: 'PDF、Word、TXT、Markdown を端末上でプレビューします。元のファイルをアップロードせず、PDF のページや対応する文書の内容を確認できます。',
     },
     'word-counter': {
       facts: {
@@ -610,12 +632,12 @@ export const messages = {
         limitations: 'URLと一括処理には非対応。大きな元フレームは各辺4096ピクセル、合計1600万画素以内に縮小し、拡大はしません。タイトルは3行以内に収める必要があります。',
       },
       name: '動画サムネイル作成',
-      description: '動画の好きなフレームからオリジナルのサムネイルを作成。切り抜き、文字入れ、書き出しまでブラウザで完結します。',
+      description: '端末にある動画のフレームから表紙画像を作成します。切り抜きやタイトルの追加を行い、ブラウザで保存できます。',
       keywords: '動画サムネイル 作成 サムネイル 作り方 動画 カバー画像 フレーム 文字入れ',
       detail: 'フレーム · 切り抜き · タイトル',
       badge: '',
-      seoTitle: '動画サムネイル作成 — 好きなフレームからカバー画像 | Webify',
-      seoDescription: '手元の動画からフレームを選び、16:9・9:16・1:1 に切り抜き、タイトルを入れて PNG または JPG で書き出します。アップロードはありません。',
+      seoTitle: '動画サムネイル作成 — フレームを切り抜いて文字入れ | Webify',
+      seoDescription: 'デコードできる MP4・WebM のフレームを 16:9、9:16、1:1 に切り抜き、必要に応じてタイトルを追加。アップロードせず PNG または JPG で保存できます。',
     },
     'video-contact-sheet': {
       facts: {
@@ -625,12 +647,12 @@ export const messages = {
         limitations: 'URL、一括処理、シーン検出、時刻の個別指定には非対応。フレームは拡大せず、長辺は最大480ピクセルです。出力は各辺4096ピクセル、合計1600万画素までです。',
       },
       name: '動画コンタクトシート生成ツール',
-      description: 'MP4 または WebM 動画から等間隔でフレームを取得し、タイムスタンプ付きの 1 枚の画像にまとめます。',
+      description: 'MP4 または WebM のフレームを等間隔で抽出し、時刻を添えられる一覧画像にまとめます。',
       keywords: '動画コンタクトシート 生成 コンタクトシート 動画 フレーム一覧 サムネイル グリッド',
       detail: 'グリッドを調整',
       badge: '',
       seoTitle: '動画コンタクトシート作成 — MP4・WebMのフレーム一覧 | Webify',
-      seoDescription: 'MP4 または WebM 動画から等間隔でフレームを取得し、タイムスタンプ付きのコンタクトシートにまとめます。4〜25 フレーム、列数、間隔、背景を選び、PNG または JPG で保存。すべてブラウザ内で処理されます。',
+      seoDescription: 'MP4・WebM から PNG または JPG のコンタクトシートを作成。4、9、16、25 枚から選び、列数や時刻表示を設定できます。',
     },
     'video-mute': {
       facts: {
@@ -871,11 +893,15 @@ export const messages = {
   pages: {
     faceBlur: faceBlurUi['ja'],
     spriteNormals: spriteNormalMapCopy['ja'].ui,
+    svgAnimation: svgAnimationCopy.ja.ui,
     smartPrint: smartPrintCopy.ja.ui,
     blackWhite: blackAndWhiteCopy.ja.ui,
     trimmer: videoTrimmerCopy['ja'].ui,
+    favicon: faviconCopy.ja.ui,
     redaction: sensitiveRedactorCopy['ja'].ui,
     documentMetadata: documentMetadataCopy.ja.ui,
+    fieldExtractor: fieldExtractorCopy.ja.ui,
+    markdownToHtml: markdownToHtmlCopy.ja.ui,
     pngdeer: pngdeerCopy['ja'].ui,
     loudness: videoLoudnessCopy['ja'].ui,
     compress: {

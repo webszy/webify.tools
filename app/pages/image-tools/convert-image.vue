@@ -221,6 +221,7 @@ onBeforeUnmount(reset)
     </TransformToolLayout>
 
     <ToolsFacts id="convert-image" />
+    <ToolsGuide id="convert-image" />
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems" />
     <ImagePreviewer v-model:open="outputPreviewOpen" :items="localizedOutputItems">
       <template #actions>

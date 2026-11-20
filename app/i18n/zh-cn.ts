@@ -1,4 +1,5 @@
 import { faceBlurTools, faceBlurUi } from './face-blur'
+import { changelogCopy } from './changelog'
 import { printToolsCopy } from './print-tools'
 import { smartPrintCopy } from './smart-print'
 import { spriteNormalMapCopy } from './sprite-normal-map'
@@ -7,13 +8,21 @@ import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
 import { blackAndWhiteCopy } from './black-and-white'
 import { documentMetadataCopy } from './document-metadata'
+import { fieldExtractorCopy } from './document-field-extractor'
+import { markdownToHtmlCopy } from './markdown-to-html'
 import { videoLoudnessCopy } from './video-loudness'
 import { videoTrimmerCopy } from './video-trimmer'
+import { svgAnimationCopy } from './svg-animation'
+import { qrGeneratorCopy } from './qr-generator'
+import { localLlmHardwareCopy } from './local-llm-hardware'
+import { androidTvDebloatCopy } from './android-tv-debloat'
+import { faviconCopy } from './favicon-generator'
 import type { Messages } from './en'
 
 const plural = (text: string) => ({ one: text, other: text })
 
 export const messages = {
+  changelog: changelogCopy['zh-cn'],
   common: {
     home: '首页',
     breadcrumb: '面包屑',
@@ -275,9 +284,9 @@ export const messages = {
     },
     'video-tools': {
       name: '视频工具',
-      description: '在浏览器中提取视频帧、生成缩略图和联络表，并移除视频声音。',
+      description: '在浏览器中提取视频帧、生成缩略图和分镜图，并移除视频声音。',
       short: '视频',
-      hint: '截帧、缩略图、联络表与静音',
+      hint: '截帧、缩略图、分镜图与静音',
     },
     'privacy-tools': {
       name: '隐私工具',
@@ -290,6 +299,12 @@ export const messages = {
       description: '在浏览器中查看图片的 EXIF、GPS 及其他元数据。',
       short: '元数据',
       hint: 'EXIF 与 GPS',
+    },
+    'developer-tools': {
+      name: '开发者工具',
+      description: '在浏览器中比较本地大模型的内存需求，或分析 Android TV 软件包并生成 ADB 脚本。',
+      short: '开发',
+      hint: '本地大模型硬件和 Android TV ADB',
     },
   },
   homeCategories: {
@@ -307,9 +322,9 @@ export const messages = {
     },
     video: {
       name: '视频工具',
-      description: '在浏览器中提取视频帧、生成缩略图和联络表，并移除视频声音。',
+      description: '在浏览器中提取视频帧、生成缩略图和分镜图，并移除视频声音。',
       short: '视频',
-      hint: '截帧、缩略图、联络表与静音',
+      hint: '截帧、缩略图、分镜图与静音',
     },
     privacy: {
       name: '隐私工具',
@@ -339,10 +354,16 @@ export const messages = {
     'smart-print': smartPrintCopy['zh-cn'].tool,
     ...printToolsCopy['zh-cn'],
     'make-picture-black-and-white': blackAndWhiteCopy['zh-cn'].tool,
+    'qr-generator': qrGeneratorCopy['zh-cn'],
+    'local-llm-hardware-calculator': localLlmHardwareCopy['zh-cn'],
+    'android-tv-debloat': androidTvDebloatCopy['zh-cn'],
     'video-trimmer': videoTrimmerCopy['zh-cn'].tool,
+    'favicon-generator': faviconCopy['zh-cn'].tool,
     'sensitive-text-redactor': sensitiveRedactorCopy['zh-cn'].text,
     'sensitive-file-redactor': sensitiveRedactorCopy['zh-cn'].file,
     'document-metadata-remover': documentMetadataCopy['zh-cn'].tool,
+    'document-field-extractor': fieldExtractorCopy['zh-cn'].tool,
+    'markdown-to-html': markdownToHtmlCopy['zh-cn'].tool,
     'increase-video-volume': videoLoudnessCopy['zh-cn'].increase,
     'decrease-video-volume': videoLoudnessCopy['zh-cn'].decrease,
     'exif-viewer': {
@@ -419,7 +440,7 @@ export const messages = {
       detail: '移除 GPS 与 EXIF',
       badge: '隐私',
       seoTitle: '在线移除照片的 EXIF 与 GPS 元数据 | Webify',
-      seoDescription: '分享前在浏览器中移除图片的 EXIF、GPS 等隐藏元数据，无需上传，也无需注册。',
+      seoDescription: '移除静态 JPG、PNG 和 WebP 照片中的拍摄信息与 GPS 标签。无需重新编码即可下载原格式副本。',
     },
     'resize-image': {
       facts: {
@@ -512,6 +533,7 @@ export const messages = {
       seoTitle: '去除 PNG 图标透明通道 | Webify',
       seoDescription: '移除 PNG 应用图标的 Alpha 通道，并下载不透明的 8 位 RGB PNG。图片只留在浏览器中。',
     },
+    'svg-animation-presets': svgAnimationCopy['zh-cn'].tool,
     'svg-optimizer': {
       facts: {
         input: '一个不超过 5 MiB 的 SVG 文件。',
@@ -559,10 +581,10 @@ export const messages = {
     },
     'document-viewer': {
       facts: {
-        input: '单个 PDF、DOC、DOCX、TXT 或 Markdown 文件，最大 50 MB。',
+        input: '单个 PDF、DOC、DOCX、TXT 或 Markdown 文件，最大 50 MiB。',
         output: '浏览器内的文档预览，不修改原文件。',
         how: '选择文件，阅读预览或滚动浏览 PDF 页面，完成后关闭或打开其他文件。',
-        limitations: '不支持密码文件及内容与扩展名不符的文件。旧版 DOC 仅显示正文，TXT 最多预览 200,000 个字符。版式可能与原文不同，不执行脚本、宏或加载远程图片。',
+        limitations: '不支持受密码保护或内容与扩展名不符的文件。TXT 最多显示 200,000 个字符，Word 版式可能与源文件不同。',
       },
       name: '文档查看器',
       description: '在浏览器中打开并阅读 PDF、DOC、DOCX、TXT 和 Markdown 文件，无需上传任何内容。',
@@ -570,7 +592,7 @@ export const messages = {
       detail: 'PDF · DOC · DOCX · TXT · Markdown',
       badge: '',
       seoTitle: '文档查看器：在浏览器中打开 PDF、Word 与文本文件 | Webify',
-      seoDescription: '直接在浏览器中打开并预览 PDF、DOC、DOCX、TXT 和 Markdown 文件。文件全程在你的设备上读取、不会上传，脚本、宏和远程图片都会被拦截。',
+      seoDescription: '在设备上预览 PDF、Word、TXT 和 Markdown 文件。浏览 PDF 页面或阅读可显示的文档内容，无需上传源文件。',
     },
     'word-counter': {
       facts: {
@@ -610,27 +632,27 @@ export const messages = {
         limitations: '不支持网址或批量处理。大尺寸源帧会缩小至每边最多 4096 像素、总像素最多 1600 万，图片不会放大；标题必须能在三行内完整显示。',
       },
       name: '视频封面生成器',
-      description: '从视频任意画面制作自定义封面。裁切、加字，在浏览器里直接下载封面图片。',
+      description: '从本地视频选一帧制作封面。可裁剪并添加标题，在浏览器中保存。',
       keywords: '视频封面生成器 视频缩略图 视频封面制作 视频截图封面 加文字封面',
       detail: '选帧 · 裁切 · 标题',
       badge: '',
-      seoTitle: '视频封面生成器 — 用任意画面制作视频封面 | Webify',
-      seoDescription: '从本地视频选一帧，裁成 16:9、9:16 或 1:1，加上标题，在浏览器中导出 PNG 或 JPG 封面。文件不会上传。',
+      seoTitle: '视频封面生成器 — 从视频帧裁剪和加字 | Webify',
+      seoDescription: '从可解码的 MP4 或 WebM 选一帧，裁成 16:9、9:16 或 1:1，按需添加标题。无需上传即可保存 PNG 或 JPG 封面。',
     },
     'video-contact-sheet': {
       facts: {
         input: '一段本地 MP4 或 WebM 视频，需浏览器支持解码。',
-        output: '一张 PNG 或 JPG 联络表，包含 4、9、16 或 25 张等间隔截帧，可添加时间戳和帧编号。',
-        how: '选择视频，设置帧数、列数、间距和背景，生成联络表后预览并下载。',
+        output: '一张 PNG 或 JPG 分镜图，包含 4、9、16 或 25 张等间隔截帧，可添加时间戳和帧编号。',
+        how: '选择视频，设置帧数、列数、间距和背景，生成分镜图后预览并下载。',
         limitations: '不支持网址、批量处理、场景检测或自定义采样时间。单帧不放大，最长边不超过 480 像素；输出每边不超过 4096 像素，总像素不超过 1600 万。',
       },
-      name: '视频联络表生成器',
-      description: '按等间隔截取 MP4 或 WebM 视频画面，拼成一张带时间戳的图片。',
-      keywords: '视频联络表生成器 视频联络表 视频截图拼图 视频缩略图网格 分镜概览',
+      name: '视频分镜图生成器',
+      description: '从 MP4 或 WebM 等间隔截取画面，拼成一张可附时间戳的图片。',
+      keywords: '视频分镜图 视频截图拼图 视频缩略图网格 视频联络表',
       detail: '可配置网格',
       badge: '',
-      seoTitle: '视频联络表生成器 — MP4 / WebM 多帧总览 | Webify',
-      seoDescription: '按等间隔截取 MP4 或 WebM 视频画面，拼成一张带时间戳的联络表图片。可选 4–25 帧、列数、间距与背景，并导出 PNG 或 JPG，全程在浏览器本地完成。',
+      seoTitle: '视频分镜图生成器 — MP4 或 WebM 多帧拼图 | Webify',
+      seoDescription: '从 MP4 或 WebM 生成 PNG 或 JPG 分镜图。可选 4、9、16 或 25 帧，设置网格列数，按需显示时间戳。',
     },
     'video-mute': {
       facts: {
@@ -871,11 +893,15 @@ export const messages = {
   pages: {
     faceBlur: faceBlurUi['zh-cn'],
     spriteNormals: spriteNormalMapCopy['zh-cn'].ui,
+    svgAnimation: svgAnimationCopy['zh-cn'].ui,
     smartPrint: smartPrintCopy['zh-cn'].ui,
     blackWhite: blackAndWhiteCopy['zh-cn'].ui,
     trimmer: videoTrimmerCopy['zh-cn'].ui,
+    favicon: faviconCopy['zh-cn'].ui,
     redaction: sensitiveRedactorCopy['zh-cn'].ui,
     documentMetadata: documentMetadataCopy['zh-cn'].ui,
+    fieldExtractor: fieldExtractorCopy['zh-cn'].ui,
+    markdownToHtml: markdownToHtmlCopy['zh-cn'].ui,
     pngdeer: pngdeerCopy['zh-cn'].ui,
     loudness: videoLoudnessCopy['zh-cn'].ui,
     compress: {
@@ -1239,24 +1265,24 @@ export const messages = {
       download: '下载 {time} 处的帧',
     },
     contactSheet: {
-      lead: '把视频不同时间点的画面拼成一张联络表，快速、免费，全程本地处理。',
+      lead: '把视频不同时间点的画面拼成一张分镜图，全程在本地处理。',
       drop: '将视频拖到这里',
       browse: '或点击选择文件',
       formats: 'MP4 · WebM',
       private: '视频不会离开这台设备。',
-      workspace: '联络表工作区',
-      preview: '联络表预览',
+      workspace: '分镜图工作区',
+      preview: '分镜图预览',
       view: '预览模式',
-      viewSheet: '联络表',
+      viewSheet: '分镜图',
       viewVideo: '视频',
       previewLabel: '{name} 的视频预览',
       reading: '正在读取视频…',
       previewUnavailable: '无法预览视频',
       previewUnavailableBody: '浏览器无法播放这个文件。文件信息仍会显示。',
       change: '更换视频',
-      canvasLabel: '联络表布局占位：{frames} 帧，{columns} 列，共 {rows} 行。尚未生成画面。',
-      resultLabel: '已生成的联络表：{frames} 帧，{columns} 列，共 {rows} 行。',
-      notGenerated: '尚未生成联络表',
+      canvasLabel: '分镜图布局：{frames} 帧，{columns} 列，共 {rows} 行。尚未生成画面。',
+      resultLabel: '已生成的分镜图：{frames} 帧，{columns} 列，共 {rows} 行。',
+      notGenerated: '尚未生成分镜图',
       notGeneratedBody: '点击生成即可截取画面并拼成图片。',
       information: '视频信息',
       fileName: '文件名',
@@ -1265,7 +1291,7 @@ export const messages = {
       resolution: '分辨率',
       format: '格式',
       unavailable: '—',
-      settings: '联络表设置',
+      settings: '分镜图设置',
       framesTitle: '画面数量',
       columnsTitle: '网格列数',
       columnsCount: plural('{count} 列'),
@@ -1291,28 +1317,28 @@ export const messages = {
       outputSize: '图片尺寸',
       outputFormat: '输出格式',
       outputFileSize: '文件大小',
-      generate: '生成联络表',
+      generate: '生成分镜图',
       generateNote: '在浏览器中从这段视频截取画面并拼接成图片。',
       generating: '正在生成…',
       extracting: '正在提取画面',
-      composing: '正在拼接联络表',
+      composing: '正在拼接分镜图',
       exporting: '正在导出图片',
       framesProcessed: '已处理画面：{done} / {total}',
-      encodingNote: '正在编码图片，较大的联络表需要一点时间。',
-      ready: '联络表已生成',
+      encodingNote: '正在编码图片，较大的分镜图需要更多时间。',
+      ready: '分镜图已生成',
       readyBody: '下方图片包含这段视频的 {frames} 帧画面。',
       staleTitle: '设置已更改',
       staleNote: '请重新生成以应用新设置，在此之前无法下载。',
       cancelled: '已取消生成',
       cancelledBody: '没有生成任何文件，视频和设置保持不变。',
-      download: '下载联络表',
+      download: '下载分镜图',
       downloadNote: '保存上方展示的同一张图片。',
-      downloadPending: '生成联络表后即可下载。',
-      generateFailed: '生成联络表失败，请重试。',
+      downloadPending: '生成分镜图后即可下载。',
+      generateFailed: '生成分镜图失败，请重试。',
       exportFailed: '导出失败，请重试。',
       downloadFailed: '无法下载这张图片，请重试。',
-      imageTooLarge: '联络表尺寸超出浏览器限制，请减少画面数量或列数。',
-      canvasFailed: '浏览器无法创建绘图画布，请尝试更小的联络表。',
+      imageTooLarge: '分镜图尺寸超出浏览器限制，请减少画面数量或列数。',
+      canvasFailed: '浏览器无法创建绘图画布，请尝试更小的分镜图。',
       seekFailed: '无法在这段视频中定位画面，请换一个视频。',
       frameFailed: '无法读取这段视频的画面，请换一个视频。',
       unsupported: '请选择 MP4 或 WebM 视频。',

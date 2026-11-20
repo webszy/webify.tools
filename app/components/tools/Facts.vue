@@ -2,23 +2,35 @@
 import type { ToolId } from '~/data/tools'
 import { tools } from '~/data/tools'
 
-const props = defineProps<{ id: ToolId }>()
+const factKeys = ['input', 'output', 'how', 'privacy', 'limitations'] as const
+type FactKey = typeof factKeys[number]
+
+const props = defineProps<{ id: ToolId, omit?: readonly FactKey[] }>()
 const { t, messages } = useI18n()
 const registryTool = computed(() => tools.find(tool => tool.id === props.id))
 const copy = computed(() => messages.value.tools[props.id])
 const facts = computed(() => 'facts' in copy.value ? copy.value.facts : undefined)
+const visibleFacts = computed(() => {
+  const data = facts.value
+  if (!data) return []
+  const privacy = 'privacy' in data ? data.privacy : undefined
+  return factKeys.filter(key => !props.omit?.includes(key) && (key !== 'privacy' || registryTool.value?.localOnly)).map(key => ({
+    key,
+    label: t(key === 'privacy' && privacy ? 'nav.privacy' : `toolFacts.${key}`),
+    value: key === 'privacy' ? privacy ?? t('toolFacts.localProcessing') : data[key],
+  }))
+})
 const headingId = useId()
 </script>
 
 <template>
-  <section v-if="registryTool?.status === 'ready' && facts" class="tool-facts" :aria-labelledby="headingId">
+  <section v-if="registryTool?.status === 'ready' && visibleFacts.length" class="tool-facts" :data-tool-facts="id" :aria-labelledby="headingId">
     <h2 :id="headingId">{{ t('toolFacts.title', { name: copy.name }) }}</h2>
     <dl>
-      <div><dt>{{ t('toolFacts.input') }}</dt><dd>{{ facts.input }}</dd></div>
-      <div><dt>{{ t('toolFacts.output') }}</dt><dd>{{ facts.output }}</dd></div>
-      <div><dt>{{ t('toolFacts.how') }}</dt><dd>{{ facts.how }}</dd></div>
-      <div v-if="registryTool.localOnly"><dt>{{ t('toolFacts.privacy') }}</dt><dd>{{ t('toolFacts.localProcessing') }}</dd></div>
-      <div><dt>{{ t('toolFacts.limitations') }}</dt><dd>{{ facts.limitations }}</dd></div>
+      <div v-for="fact in visibleFacts" :key="fact.key">
+        <dt>{{ fact.label }}</dt>
+        <dd :data-tool-fact="fact.key">{{ fact.value }}</dd>
+      </div>
     </dl>
   </section>
 </template>

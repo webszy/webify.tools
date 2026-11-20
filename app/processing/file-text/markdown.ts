@@ -102,10 +102,8 @@ function stripInline(text: string): string {
     )
 }
 
-/** Convert Markdown source into the plain text a reader would see. */
-export function markdownToPlainText(markdown: string): string {
-  if (!markdown) return ''
-  const source = markdown.replace(/\r\n?/g, '\n').replace(/<!--[\s\S]*?-->/g, '')
+function collectLines(markdown: string, preserve: boolean) {
+  const source = markdown.replace(/\r\n?/g, '\n').replace(/<!--[\s\S]*?-->/g, comment => preserve ? comment.replace(/[^\n]/g, '') : '')
   const lines = source.split('\n')
   const output: string[] = []
   const fenced: string[] = []
@@ -118,6 +116,7 @@ export function markdownToPlainText(markdown: string): string {
       // dropped. It is parked so no inline rule rewrites it.
       if (fenceMatch && fenceMatch[1]![0] === fence[0] && fenceMatch[1]!.length >= fence.length) {
         fence = null
+        if (preserve) output.push('')
         continue
       }
       fenced.push(line.replace(/[ \t]+$/, ''))
@@ -126,18 +125,15 @@ export function markdownToPlainText(markdown: string): string {
     }
     if (fenceMatch) {
       fence = fenceMatch[1]!
+      if (preserve) output.push('')
       continue
     }
-
-    if (REFERENCE_DEFINITION.test(line)) continue
 
     const previous = output.length ? output[output.length - 1]! : ''
-    if (SETEXT_UNDERLINE.test(line) && previous.trim()) {
-      // A `===`/`---` underline belongs to the heading above it; both were
-      // already emitted as prose, so drop only the underline.
+    if (REFERENCE_DEFINITION.test(line) || (SETEXT_UNDERLINE.test(line) && previous.trim()) || THEMATIC_BREAK.test(line)) {
+      if (preserve) output.push('')
       continue
     }
-    if (THEMATIC_BREAK.test(line)) continue
 
     let text = line
     while (BLOCKQUOTE.test(text)) text = text.replace(BLOCKQUOTE, '')
@@ -145,15 +141,31 @@ export function markdownToPlainText(markdown: string): string {
     // The heading marks themselves are syntax, not prose: `# Title` → `Title`.
     text = text.replace(ATX_HEADING, '$1')
     if (INDENTED_CODE.test(text)) text = text.replace(INDENTED_CODE, '')
-    if (TABLE_DELIMITER.test(text)) continue
+    if (TABLE_DELIMITER.test(text)) {
+      if (preserve) output.push('')
+      continue
+    }
     if (isTableRow(text)) text = text.replace(/^\s*\|/, '').replace(/\|\s*$/, '').replace(/\s*\|\s*/g, ' ').trim()
 
     output.push(text)
   }
 
-  const joined = output.map(line => line.replace(/[ \t]+$/, '')).join('\n')
-  return stripInline(joined)
-    .replace(new RegExp(`${FENCE_PLACEHOLDER}(\\d+)${FENCE_PLACEHOLDER}`, 'g'), (_match, index: string) => fenced[Number(index)] ?? '')
+  return { output: output.map(line => line.replace(/[ \t]+$/, '')), fenced }
+}
+
+function unparkFences(text: string, fenced: string[]): string {
+  return text.replace(new RegExp(`${FENCE_PLACEHOLDER}(\\d+)${FENCE_PLACEHOLDER}`, 'g'), (_match, index: string) => fenced[Number(index)] ?? '')
+}
+
+export function markdownToSourceLines(markdown: string): string[] {
+  const { output, fenced } = collectLines(markdown, true)
+  return output.map(line => unparkFences(stripInline(line), fenced))
+}
+
+/** Convert Markdown source into the plain text a reader would see. */
+export function markdownToPlainText(markdown: string): string {
+  const { output, fenced } = collectLines(markdown, false)
+  return unparkFences(stripInline(output.join('\n')), fenced)
     .replace(/\n{3,}/g, '\n\n')
     .trim()
 }

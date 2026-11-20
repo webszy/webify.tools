@@ -5,7 +5,7 @@ import { formatImageBytes } from '~/processing/image-compression/image'
 import { DURATION_PRESETS, fixedWindow, formatTime, moveWindow, parseTime, previewPosition, validRange, type SelectionMode, type TrimAction } from '~/processing/video-trimmer/range'
 
 definePageMeta({ layout: 'default' })
-const { t, messages, localePath } = useI18n()
+const { t, messages } = useI18n()
 const tool = useLocalizedTool('video-trimmer')
 const category = useCategoryCopy('video-tools')
 const ui = computed(() => messages.value.pages.trimmer)
@@ -34,8 +34,6 @@ const selectedDuration = computed(() => range.value.end - range.value.start)
 const limitLabel = computed(() => formatImageBytes(byteLimit.value))
 const outputFormat = computed(() => mode.value === 'precise' ? 'MP4' : source.value?.container.toUpperCase())
 const canExport = computed(() => canTrim.value && !inputError.value && error.value !== 'unplayable')
-const { localizedTools } = useLocalizedTools()
-const related = computed(() => ['video-mute', 'video-thumbnail', 'video-frame-extractor'].flatMap(id => localizedTools.value.filter(item => item.id === id)))
 
 function stopPreview() {
   previewGeneration++
@@ -265,9 +263,9 @@ onBeforeUnmount(() => { cancelAnimationFrame(previewFrame); previewGeneration++ 
       <section><h2>{{ content.introTitle }}</h2><p>{{ content.introBody }}</p></section>
       <section><h2>{{ content.howTitle }}</h2><p>{{ content.howBody }}</p></section>
       <section><h2>{{ content.faqTitle }}</h2><div v-for="(item, id) in content.faq" :key="id"><h3>{{ item.question }}</h3><p>{{ item.answer }}</p></div></section>
-      <section><h2>{{ ui.related }}</h2><ul><li v-for="item in related" :key="item.id"><NuxtLink :to="localePath(item.url)">{{ item.name }}</NuxtLink></li></ul></section>
     </div>
-    <ToolsFacts id="video-trimmer" />
+    <ToolsFacts id="video-trimmer" :omit="['how']" />
+    <ToolsGuide id="video-trimmer" :related-title="ui.related" />
   </ToolsTransformToolPage>
 </template>
 
@@ -321,8 +319,6 @@ onBeforeUnmount(() => { cancelAnimationFrame(previewFrame); previewGeneration++ 
 .trimmer-content section { margin-top: 28px; }
 .trimmer-content h2 { margin: 0 0 10px; color: var(--color-on-surface); font-size: 18px; line-height: 1.5; font-weight: 600; }
 .trimmer-content h3 { margin: 18px 0 7px; color: var(--color-on-surface-variant); font-size: 14px; line-height: 1.5; font-weight: 600; }
-.trimmer-content ul { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 0; padding: 0; list-style: none; }
-.trimmer-content a { color: var(--color-primary); font-size: 13px; line-height: 1.6; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 767px) { .trimmer-controls, .trimmer-card { padding: 16px; } .trimmer-mode-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
 @media (max-width: 639px) { .trimmer-times, .trimmer-fixed-row { grid-template-columns: minmax(0, 1fr); } .trimmer-metadata { grid-template-columns: repeat(2, minmax(0, 1fr)); } .trimmer-file-title { flex-basis: 100%; } .trimmer-file-actions { flex-shrink: 1; } .trimmer-actions > :deep(button) { flex: 1 1 100%; justify-content: center; } .trimmer-result :deep(button) { width: 100%; justify-content: center; } }
 </style>

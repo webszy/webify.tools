@@ -552,6 +552,7 @@ onBeforeUnmount(() => {
       </aside>
     </section>
     <ToolsFacts id="svg-optimizer" />
+    <ToolsGuide id="svg-optimizer" />
   </div>
 </template>
 

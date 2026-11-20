@@ -6,6 +6,7 @@ import { homeCategories } from '../data/home-categories'
 import { supportedLocales } from '../config/locales'
 import { en } from './en'
 import { lookup, messageKeys } from './translate'
+import { toolGuideCopy, toolGuideLinks } from './tool-guides'
 
 const catalogs = {
   'zh-cn': () => import('./zh-cn'),
@@ -50,6 +51,29 @@ test('category and tool ids resolve in every catalog', async () => {
   assert.equal(en.categories['document-tools'].name, 'Document Tools')
 })
 
+test('tool guidance and next steps are localized and refer to public tools', () => {
+  for (const { id } of tools) {
+    const english = toolGuideCopy('en', id)
+    for (const { code } of supportedLocales) {
+      const guide = toolGuideCopy(code, id)
+      assert.equal(Boolean(guide), Boolean(english), `${code}/${id} guide coverage`)
+      if (!english || !guide) continue
+      const keys = messageKeys(english).sort()
+      assert.ok(keys.length > 0, `${id} has useful guidance`)
+      assert.deepEqual(messageKeys(guide).sort(), keys, `${code}/${id} guide keys`)
+      for (const key of keys) {
+        const value = lookup(guide, key)
+        assert.ok(typeof value === 'string' && value.trim(), `${code}/${id}/${key}`)
+        assert.deepEqual(placeholders(value), placeholders(String(lookup(english, key))), `${code}/${id}/${key} placeholders`)
+        if (code !== 'en') assert.notEqual(value, lookup(english, key), `${code}/${id}/${key} needs a translation`)
+      }
+      const related = toolGuideLinks(guide)
+      assert.equal(related.length, Object.keys(guide.related ?? {}).length, `${code}/${id} has a stale recommendation`)
+      assert.ok(related.every(tool => tool.id !== id), `${id} links to itself`)
+    }
+  }
+})
+
 test('every tool declares a homepage category that exists in every catalog', async () => {
   const ids = homeCategories.map(category => category.id)
   for (const tool of tools) {
@@ -74,6 +98,7 @@ test('every language has nonempty SEO copy for home, categories, tools and legal
     'legal.privacyTitle', 'legal.privacyDescription', 'legal.termsTitle', 'legal.termsDescription',
     'about.seoTitle', 'about.seoDescription',
     'faq.seoTitle', 'faq.seoDescription',
+    'changelog.seoTitle', 'changelog.seoDescription',
     'legal.refundTitle', 'legal.refundDescription',
     ...toolCategories.flatMap(({ slug }) => [`categories.${slug}.name`, `categories.${slug}.description`]),
     ...homeCategories.flatMap(({ id }) => [`homeCategories.${id}.name`, `homeCategories.${id}.description`]),

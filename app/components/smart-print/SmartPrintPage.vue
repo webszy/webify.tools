@@ -118,7 +118,8 @@ watchEffect(() => {
       <h2>{{ content.faqTitle }}</h2>
       <dl class="smart-print-faq"><div v-for="(item, key) in content.faq" :key="key"><dt>{{ item.question }}</dt><dd>{{ item.answer }}</dd></div></dl>
     </section>
-    <ToolsFacts :id="toolId" />
+    <ToolsFacts :id="toolId" :omit="['how']" />
+    <ToolsGuide :id="toolId" />
   </TransformToolPage>
 </template>
 

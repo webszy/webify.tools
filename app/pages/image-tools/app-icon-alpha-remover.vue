@@ -604,6 +604,7 @@ onBeforeUnmount(() => {
       </aside>
     </section>
     <ToolsFacts id="app-icon-alpha-remover" />
+    <ToolsGuide id="app-icon-alpha-remover" />
   </div>
 </template>
 

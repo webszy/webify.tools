@@ -786,6 +786,7 @@ onBeforeUnmount(reset)
       </aside>
     </section>
     <ToolsFacts id="video-contact-sheet" />
+    <ToolsGuide id="video-contact-sheet" />
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems" />
   </div>
 </template>

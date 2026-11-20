@@ -25,8 +25,8 @@ export const pngdeerCopy = {
         "related": "Related image tools",
         "faq": {
           "0": {
-            "question": "What is pngdeer?",
-            "answer": "pngdeer is an open-source PNG compression engine written in Rust and licensed under MIT."
+            "question": "Why is the original offered after compression?",
+            "answer": "If the compressed file takes up as much space or more, the preview and download use the original bytes. A file that was already optimized can reach this outcome."
           },
           "1": {
             "question": "How does pngdeer compress PNG images?",
@@ -104,8 +104,8 @@ export const pngdeerCopy = {
         "related": "相关图片工具",
         "faq": {
           "0": {
-            "question": "什么是 pngdeer？",
-            "answer": "pngdeer 是使用 Rust 编写、采用 MIT 许可证的开源 PNG 压缩引擎。"
+            "question": "为什么压缩后还是原文件？",
+            "answer": "如果压缩结果等于或大于原文件，预览和下载都使用原文件数据。已优化过的图片可能出现这种情况。"
           },
           "1": {
             "question": "pngdeer 如何压缩 PNG？",
@@ -183,8 +183,8 @@ export const pngdeerCopy = {
         "related": "相關圖片工具",
         "faq": {
           "0": {
-            "question": "什麼是 pngdeer？",
-            "answer": "pngdeer 是以 Rust 編寫、採用 MIT 授權條款的開放原始碼 PNG 壓縮引擎。"
+            "question": "為什麼壓縮後仍是原檔？",
+            "answer": "若壓縮後檔案大小等於或大於原檔，預覽和下載都會使用原檔的位元組。先前已最佳化的圖片可能出現這種情況。"
           },
           "1": {
             "question": "pngdeer 如何壓縮 PNG？",
@@ -262,8 +262,8 @@ export const pngdeerCopy = {
         "related": "関連する画像ツール",
         "faq": {
           "0": {
-            "question": "pngdeer とは？",
-            "answer": "Rust で書かれた MIT ライセンスのオープンソース PNG 圧縮エンジンです。"
+            "question": "圧縮した後も元のファイルが表示されるのはなぜですか？",
+            "answer": "圧縮しても小さくならない場合は、元のファイルをプレビューとダウンロードに使います。すでに最適化済みの画像では、この結果になることがあります。"
           },
           "1": {
             "question": "pngdeer はどのように PNG を圧縮しますか？",
@@ -341,8 +341,8 @@ export const pngdeerCopy = {
         "related": "Herramientas de imagen relacionadas",
         "faq": {
           "0": {
-            "question": "¿Qué es pngdeer?",
-            "answer": "pngdeer es un motor de compresión PNG de código abierto escrito en Rust y publicado bajo la licencia MIT."
+            "question": "¿Por qué se ofrece el original después de comprimir?",
+            "answer": "Si el archivo comprimido ocupa lo mismo o más, la vista previa y la descarga usan el original. Puede ocurrir con imágenes que ya estaban optimizadas."
           },
           "1": {
             "question": "¿Cómo comprime pngdeer las imágenes PNG?",

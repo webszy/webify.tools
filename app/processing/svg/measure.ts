@@ -77,8 +77,8 @@ export function svgSizeReport(originalSize: number, optimizedSize: number): SvgS
   }
 }
 
-/** `icon.svg` → `icon-optimized.svg`. Control characters and path punctuation are stripped. */
-export function optimizedSvgFilename(name: string): string {
+/** Control characters and path punctuation are stripped from the source name. */
+export function svgOutputFilename(name: string, suffix: string): string {
   const safeName = [...name].map(character => {
     const code = character.charCodeAt(0)
     return code < 32 || code === 127 ? '_' : character
@@ -87,5 +87,9 @@ export function optimizedSvgFilename(name: string): string {
     .replace(/\.[^.]*$/, '')
     .replace(/[<>:"/\\|?*]/g, '_')
     .replace(/^[.\s]+|[.\s]+$/g, '') || 'image'
-  return `${base}-optimized.svg`
+  return `${base}${suffix}`
+}
+
+export function optimizedSvgFilename(name: string): string {
+  return svgOutputFilename(name, '-optimized.svg')
 }

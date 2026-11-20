@@ -309,6 +309,7 @@ onBeforeUnmount(releasePage)
       </section>
     </div>
     <ToolsFacts id="split-pdf" />
+    <ToolsGuide id="split-pdf" />
   </div>
 </template>
 

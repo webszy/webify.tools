@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { chromium } from 'playwright-core'
 
 const chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-const origin = process.argv[2] ?? 'http://localhost:3001'
+const origin = new URL(process.argv[2] ?? 'http://localhost:3001').origin
 const dir = mkdtempSync(join(tmpdir(), 'video-mute-e2e-'))
 const locales = [
   ['en', 'Remove Audio from Video', 'Remove audio tracks from an MP4 or WebM video in your browser without re-encoding the picture.'],
@@ -125,7 +125,7 @@ try {
   assert.ok(ffmpegUrls.some(url => url.includes('/ffmpeg/0.12.10/ffmpeg-core.wasm.gz')))
   assert.equal(ffmpegUrls.some(url => /ffmpeg-core\.wasm(?:$|\?)/.test(url)), false)
   for (const url of ffmpegUrls) {
-    assert.match(url, /^GET http:\/\/localhost:3001\//, url)
+    assert.ok(url.startsWith(`GET ${origin}/`), url)
     assert.doesNotMatch(url, /\/(?:en|zh-cn|zh-tw|ja|es)\/ffmpeg|unpkg|jsdelivr/)
   }
   assert.ok(workers.length > 0, 'FFmpeg worker did not start')

@@ -8,10 +8,10 @@ provide(dockSearchKey, () => dockbar.value?.openDockSearch())
 const route = useRoute()
 const { unprefixedPath } = useLocaleRoute()
 const openTool = computed(() => tools.find(tool => tool.status === 'ready'
-  && !['sensitive-text-redactor', 'sensitive-file-redactor'].includes(tool.id)
+  && !['sensitive-text-redactor', 'sensitive-file-redactor', 'qr-generator', 'local-llm-hardware-calculator', 'android-tv-debloat'].includes(tool.id)
   && tool.url === unprefixedPath.value.replace(/\/+$/, '')))
 const isToolPage = computed(() => /^\/(image|document|text|video|privacy|metadata)-tools\/[^/]+\/?$/.test(unprefixedPath.value))
-const isContentPage = computed(() => ['/about', '/faq', '/privacy', '/terms'].includes(unprefixedPath.value))
+const isContentPage = computed(() => ['/about', '/faq', '/privacy', '/terms', '/changelog'].includes(unprefixedPath.value))
 </script>
 <template>
   <div class="tools-layout" :class="{ 'tools-layout-tool': isToolPage }">

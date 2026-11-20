@@ -63,6 +63,9 @@ const emit = defineEmits<{
   select: [files: File[]]
   invalid: [error: { code: 'type' | 'size' | 'count', message: string, files: File[] }]
 }>()
+defineSlots<{
+  trigger?: (props: { choose: () => void }) => unknown
+}>()
 
 const injectedCopy = inject<ComputedRef<{ filePicker?: Partial<PickerCopy> }> | null>('webify-copy', null)
 const copy = computed(() => ({ ...pickerFallback, ...unref(injectedCopy)?.filePicker }))
@@ -169,7 +172,9 @@ onBeforeUnmount(() => clearTimeout(acceptedTimer))
     @paste="onPaste"
   >
     <input ref="input" class="file-picker-input" type="file" tabindex="-1" aria-hidden="true" :accept="accept" :multiple="multiple" :disabled="disabled" @change="onChange">
+    <slot v-if="$slots.trigger" name="trigger" :choose="choose" />
     <button
+      v-else
       type="button"
       class="file-picker-well"
       :disabled="disabled"
@@ -189,7 +194,7 @@ onBeforeUnmount(() => clearTimeout(acceptedTimer))
       </span>
       <span v-if="error" :id="`${id}-error`" class="file-picker-error">{{ error }}</span>
     </button>
-    <span class="sr-only" role="status" aria-live="polite" aria-atomic="true">{{ announcement }}</span>
+    <span v-if="!$slots.trigger" class="sr-only" role="status" aria-live="polite" aria-atomic="true">{{ announcement }}</span>
   </div>
 </template>
 

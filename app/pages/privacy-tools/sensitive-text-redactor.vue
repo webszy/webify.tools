@@ -59,7 +59,7 @@ function clearInput(all = false) { clear(all); selection.value = { start: 0, end
       <PrivacyRedactionReview v-if="input" :state="errorKey ? 'error' : output !== null ? 'review' : 'scanning'" :matches="matches" :error="errorKey ? t(`pages.redaction.errors.${errorKey}`) : ''" :show-apply="false" @update:matches="updateMatches" @cancel="cancel" @retry="refresh" />
     </form>
     <PrivacyRedactionOffline />
-    <ToolsFacts id="sensitive-text-redactor" />
+    <ToolsFacts id="sensitive-text-redactor" :omit="['how']" />
     <PrivacyRedactionContent kind="text" />
   </TransformToolPage>
 </template>

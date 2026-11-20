@@ -346,6 +346,7 @@ onBeforeUnmount(reset)
     </TransformToolLayout>
 
     <ToolsFacts id="resize-image" />
+    <ToolsGuide id="resize-image" />
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems" />
     <ImagePreviewer v-model:open="outputPreviewOpen" :items="localizedOutputItems">
       <template #actions>

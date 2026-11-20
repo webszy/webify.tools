@@ -1,7 +1,7 @@
 type AnalyticsWindow = Window & { dataLayer?: unknown[], gtag?: (...args: unknown[]) => void, [key: `ga-disable-${string}`]: boolean | undefined }
 
 function isSensitivePage(path: string) {
-  return /\/privacy-tools\/sensitive-(?:text|file)-redactor\/?$/i.test(path)
+  return /\/(?:privacy-tools\/sensitive-(?:text|file)-redactor|document-tools\/(?:document-field-extractor|markdown-to-html)|qr-generator|local-llm-hardware-calculator|android-tv-debloat)\/?$/i.test(path)
 }
 
 function analyticsUrl(value: string) {

@@ -207,6 +207,7 @@ onBeforeUnmount(reset)
     </TransformToolLayout>
 
     <ToolsFacts id="remove-metadata" />
+    <ToolsGuide id="remove-metadata" />
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems" />
     <ImagePreviewer v-model:open="outputPreviewOpen" :items="localizedOutputItems">
       <template #actions>

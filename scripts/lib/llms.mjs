@@ -11,6 +11,7 @@ import { documentViewerCopy } from '../../app/data/document-viewer-content.ts'
 import { fileTextCountCopy } from '../../app/data/file-text-count-content.ts'
 import { wordCounterCopy } from '../../app/data/word-counter-content.ts'
 import { en } from '../../app/i18n/en.ts'
+import { toolGuideCopy, toolGuideLabels, toolGuideLinks } from '../../app/i18n/tool-guides/index.ts'
 import { absoluteLocaleUrl } from '../../app/utils/locale-seo.ts'
 import { normalizePublicPath } from '../../app/utils/locale.ts'
 import { parseLegalText } from '../../app/utils/legal-text.ts'
@@ -169,6 +170,27 @@ function longToolContent(id, locale) {
   ]
 }
 
+function guideContent(id, locale, copy) {
+  const guide = toolGuideCopy(locale, id)
+  if (!guide) return []
+  const lines = (guide.sections ?? []).flatMap(section => [
+    `###### ${inline(section.title)}`, '',
+    ...(section.body ? [prose(section.body, locale), ''] : []),
+    ...(section.points?.length ? [...section.points.map(point => `- ${inline(point)}`), ''] : []),
+  ])
+  if (guide.faq?.length) {
+    lines.push(`###### ${inline(toolGuideLabels[locale].faq)}`, '',
+      ...guide.faq.flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
+  }
+  const related = toolGuideLinks(guide)
+  assert.equal(related.length, Object.keys(guide.related ?? {}).length, `${id}: stale or ineligible related tool`)
+  if (related.length) {
+    lines.push(`###### ${inline(toolGuideLabels[locale].related)}`, '',
+      ...related.map(item => `- ${link(copy.tools[item.id].name, absoluteLocaleUrl(siteOrigin, locale, item.url))}: ${inline(item.explanation)}`), '')
+  }
+  return lines
+}
+
 function pageContent(page, copy) {
   const { path, locale, tool } = page
   if (tool) {
@@ -182,13 +204,13 @@ function pageContent(page, copy) {
       `- ${inline(copy.toolFacts.how)}: ${inline(facts.how)}`,
       `- ${inline(copy.toolFacts.limitations)}: ${inline(facts.limitations)}`, '',
     ]
-    if (tool.localOnly) lines.push(`**${inline(copy.toolFacts.privacy)}:** ${inline(copy.toolFacts.localProcessing)}`, '')
+    if (tool.localOnly) lines.push(`**${inline(facts.privacy ? copy.nav.privacy : copy.toolFacts.privacy)}:** ${inline(facts.privacy ?? copy.toolFacts.localProcessing)}`, '')
     if (tool.id === 'document-viewer') {
       const content = documentViewerCopy(locale)
       lines.push(`###### ${inline(content.howToTitle)}`, '', ...content.howToSteps.map((step, index) => `${index + 1}. ${inline(step)}`), '',
-        `###### ${inline(content.securityTitle)}`, '', ...content.securityPoints.map(point => `- ${inline(point)}`), '')
-      // Do not propagate the old FAQ's absolute safety/offline promises. The
-      // concrete measures above and the shared FAQ describe the actual boundary.
+        `###### ${inline(content.securityTitle)}`, '', ...content.securityPoints.map(point => `- ${inline(point)}`), '',
+        `###### ${inline(content.howItWorksTitle)}`, '', ...content.howItWorksParagraphs.flatMap(paragraph => [prose(paragraph, locale), '']),
+        `###### ${inline(content.faqTitle)}`, '', ...content.faqItems.flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
     }
     if (tool.id === 'sprite-normal-map-generator') {
       const content = copy.pages.spriteNormals
@@ -198,6 +220,23 @@ function pageContent(page, copy) {
         `###### ${inline(content.faqTitle)}`, '', ...content.faq.flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
     }
     const authored = copy.tools[tool.id].content
+    if (tool.id === 'svg-animation-presets' && authored) {
+      const optimizer = link(copy.tools['svg-optimizer'].name, absoluteLocaleUrl(siteOrigin, locale, '/image-tools/svg-optimizer'))
+      lines.push(`###### ${inline(authored.howTitle)}`, '', ...Object.values(authored.steps).map((step, index) => `${index + 1}. ${inline(step)}`), '',
+        `${optimizer} ${inline(authored.optimizerHelp)}`, '',
+        `###### ${inline(authored.effectsTitle)}`, '',
+        ...Object.values(authored.effects).map(effect => `- **${inline(effect.name)}:** ${inline(effect.use)}`), '',
+        `###### ${inline(authored.formatsTitle)}`, '', prose(authored.formats, locale), '',
+        `###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
+    }
+    if (tool.id === 'favicon-generator' && authored) {
+      lines.push(`###### ${inline(authored.howTitle)}`, '', ...Object.values(authored.steps).map((step, index) => `${index + 1}. ${inline(step)}`), '',
+        prose(authored.install, locale), '',
+        `###### ${inline(authored.sizesTitle)}`, '', prose(authored.sizes, locale), '',
+        `###### ${inline(authored.formatsTitle)}`, '', prose(authored.formats, locale), '',
+        `###### ${inline(authored.devicesTitle)}`, '', prose(authored.devices, locale), '',
+        `###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
+    }
     if (tool.id === 'face-blur' && authored) {
       lines.push(`###### ${inline(authored.howTitle)}`, '', ...Object.values(authored.steps).map((step, index) => `${index + 1}. ${inline(step)}`), '',
         `###### ${inline(authored.methodTitle)}`, '', prose(authored.methodBody, locale), '',
@@ -228,8 +267,35 @@ function pageContent(page, copy) {
         `###### ${inline(authored.howTitle)}`, '', ...Object.values(authored.steps).map((step, index) => `${index + 1}. ${inline(step)}`), '',
         `###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
     }
-    if (['document-metadata-remover', 'save-your-paper', 'chinese-homework-printer'].includes(tool.id) && authored) {
+    if (tool.id === 'qr-generator' && authored) {
+      lines.push(`###### ${inline(authored.howTitle)}`, '', ...Object.values(authored.steps).map((step, index) => `${index + 1}. ${inline(step)}`), '')
+      for (const key of ['inputs', 'formats']) lines.push(`###### ${inline(authored[`${key}Title`])}`, '', prose(authored[`${key}Body`], locale), '')
+      lines.push(`###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
+    }
+    if (tool.id === 'local-llm-hardware-calculator' && authored) {
+      lines.push(`###### ${inline(authored.guideTitle)}`, '', ...Object.values(authored.steps).map((step, index) => `${index + 1}. ${inline(step)}`), '',
+        ...Object.values(authored.sections).flatMap(section => [`###### ${inline(section.title)}`, '', prose(section.body, locale), '']),
+        `###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
+    }
+    if (tool.id === 'android-tv-debloat' && authored) {
+      lines.push(`###### ${inline(authored.guideTitle)}`, '',
+        ...Object.values(authored.sections).flatMap(section => [`###### ${inline(section.title)}`, '', prose(section.body, locale), '']),
+        `###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
+    }
+    if (['document-field-extractor', 'document-metadata-remover', 'save-your-paper', 'chinese-homework-printer'].includes(tool.id) && authored) {
       lines.push(`###### ${inline(authored.howTitle)}`, '', ...Object.values(authored.steps).map((step, index) => `${index + 1}. ${inline(step)}`), '',
+        `###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
+    }
+    if (tool.id === 'markdown-to-html' && authored) {
+      lines.push(`###### ${inline(authored.howTitle)}`, '', ...Object.values(authored.steps).map((step, index) => `${index + 1}. ${inline(step)}`), '',
+        `###### ${inline(authored.syntaxTitle)}`, '', ...Object.values(authored.syntax).map(feature => `- ${inline(feature)}`), '',
+        `###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
+    }
+    if (['sensitive-text-redactor', 'sensitive-file-redactor'].includes(tool.id) && authored) {
+      lines.push(`###### ${inline(authored.aboutTitle)}`, '', prose(authored.aboutBody, locale), '',
+        `###### ${inline(authored.howTitle)}`, '', ...Object.values(authored.steps).map((step, index) => `${index + 1}. ${inline(step)}`), '',
+        `###### ${inline(authored.dataTitle)}`, '', prose(authored.dataBody, locale), '',
+        `###### ${inline(authored.privacyTitle)}`, '', prose(authored.privacyBody, locale), '',
         `###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
     }
     if (tool.id === 'video-trimmer' && authored) {
@@ -246,10 +312,11 @@ function pageContent(page, copy) {
         `**${inline(authored.faqOneQuestion)}**`, '', prose(authored.faqOneAnswer, locale), '',
         `**${inline(authored.faqTwoQuestion)}**`, '', prose(authored.faqTwoAnswer, locale), '')
     }
-    return [...lines, ...longToolContent(tool.id, locale)]
+    return [...lines, ...longToolContent(tool.id, locale), ...guideContent(tool.id, locale, copy)]
   }
   if (path === '/') return [prose(copy.home.subtitle, locale), '', prose(copy.home.privacyBody, locale), '', prose(copy.home.noAccountBody, locale), '']
   if (path === '/faq') return [prose(copy.faq.lead, locale), '', ...faqContent(copy.faq, locale)]
+  if (path === '/changelog') return [prose(copy.changelog.lead, locale), '', prose(copy.changelog.releaseNote, locale), '']
   if (path === '/about') return ['lead', 'intro', 'idea', 'local', 'whyBody', 'independentGoal'].flatMap(key => [prose(copy.about[key], locale), ''])
   if (['/privacy', '/terms'].includes(path)) {
     const kind = path.slice(1)
@@ -278,7 +345,7 @@ export function renderDocuments(sources, inventory = createInventory(sources)) {
       ...available.filter(tool => tool.category === slug).map(tool => `- ${link(english.tools[tool.id].name, canonical(tool.url))}: ${inline(english.tools[tool.id].description)}`), '')
   }
   index.push('## General Information', '',
-    ...['/popular-tools', '/about', '/faq', '/privacy', '/terms'].map(path => {
+    ...['/popular-tools', '/about', '/faq', '/changelog', '/privacy', '/terms'].map(path => {
       const page = inventory.find(item => item.locale === defaultLocale && item.path === path)
       return `- ${link(page.name, page.url)}`
     }),

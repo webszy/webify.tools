@@ -568,6 +568,7 @@ onBeforeUnmount(() => {
       </aside>
     </section>
     <ToolsFacts id="crop-image" />
+    <ToolsGuide id="crop-image" />
   </div>
 </template>
 

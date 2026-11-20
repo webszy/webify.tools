@@ -362,6 +362,7 @@ onBeforeUnmount(() => {
       </div>
     </section>
     <ToolsFacts id="merge-pdf" />
+    <ToolsGuide id="merge-pdf" />
   </div>
 </template>
 

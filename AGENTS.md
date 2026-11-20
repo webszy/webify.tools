@@ -46,3 +46,41 @@
    - 校验命令：保持 dev 服务运行，依次执行 `pnpm check:seo`、`pnpm check:geo`、`pnpm check:llms` 和 `pnpm test:llms` 并确认通过；其中 `check:geo` 会先生成 llms 文件，再检查渲染页面。若 dev 地址或 canonical 站点地址不同于脚本默认值，按脚本参数显式传入。
 
 完成上述 review、自动修复和复查后，再向用户统一汇报，按上述步骤说明已修复的问题、修改文件和验证结果，附相关文件位置、执行命令及测试证据。因环境或外部依赖限制而无法修复或验证的项目，必须说明原因、影响和剩余待办，不得标记为通过。
+
+## Changelog & Token Usage
+
+负责开发的 Agent 在任务完成时登记新增工具、已发布功能的改进和 Bug 修复。每条可公开的更新对应一个实际功能及可访问的 URL，更新记录与 Token 记录分别保存，通过 `entryIds` 关联。纯讨论、调研和没有实际发布的规划无需登记。
+
+### 发布状态
+
+- **Development Completed** 表示代码和相关测试已完成。将尚未发布的更新和使用记录写入 `docs/changelog-pending.json` 的 `entries` 和 `tokenRecords`，待发布条目的 `date` 用 `null`。公开页面只加载 `app/data/changelog.ts` 和 `app/data/token-usage.ts`。
+- **Published** 表示更新已正式部署，且已验证生产 URL 可以访问。此时将更新迁入 `app/data/changelog.ts`，用实际发布的 UTC 日期填写 `YYYY-MM-DD`。任务的全部关联更新发布后，将原 Token 记录移入 `app/data/token-usage.ts`。保留更新和 Token 记录的 ID，并从待发布数据移除已迁移的记录。合并代码或通过测试只说明开发已完成。
+- 仅在有发布证据时补录历史更新。已登记的真实用量只在有可靠证据表明统计错误时修正。
+
+### 使用量口径
+
+- 尝试读取执行环境提供的真实 Input、Output 和 Cached Input。`input` 包含缓存命中部分，`output` 为全部输出，`cached` 是 `input` 的子集。总量为 `input + output`，已知缓存量时，未缓存输入为 `input - cached`。如果来源单独报告非缓存输入和缓存输入，先将两者相加得到 `input`。
+- 缓存量不可取得时记为 `cached: null`，仍可计算总量。Input 或 Output 不可靠、来源口径不明确、或无法确认当前任务的消耗增量时，使用 `tokens: null`。禁止用代码行数、会话长度、耗时或会话累计值估算单次任务。会话累计值只有可确认任务增量时才按任务登记。若统计准确覆盖一组任务，可用一个共享记录关联这组更新。
+- 为每份真实统计使用一个稳定、唯一且不含敏感信息的 `TokenRecord.id`，并记录实际 `agent` 和可公开的 `source`。禁止重复登记相同用量或公开私有会话数据、密钥和内部凭据。来源不可取得时填 `Unavailable`，并继续正常交付。
+- 一个任务发布多条更新时，为每个已发布的工具或功能更新创建独立条目，使用一条共享 Token 记录关联它们。多个独立任务可关联同一更新。同一发布日期的记录按 ID 只累计一次。跨发布日期且无法拆分的记录保留原值，相关日期标记统计不完整，该记录的用量不进入日统计或可归属总量。
+
+### 完成报告
+
+交付时附上下列字段。`Published` 仅在完成正式发布和 URL 验证后填 `Yes`。不可获取的 Token 字段填 `Unavailable`，Input 和 Output 均可靠时才报告 Total。
+
+```text
+Changelog
+- Update:
+- Related tools:
+- Development completed:
+- Published:
+- Changelog recorded:
+
+Token Usage
+- Input:
+- Output:
+- Cached:
+- Total:
+- Source:
+- TokenRecord ID:
+```

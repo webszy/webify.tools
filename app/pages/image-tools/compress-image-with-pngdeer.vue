@@ -10,7 +10,7 @@ definePageMeta({ layout: 'default' })
 const { t, messages, localePath } = useI18n()
 const copy = computed(() => messages.value.tools['compress-image-with-pngdeer'].content)
 const { localizedTools } = useLocalizedTools()
-const related = computed(() => localizedTools.value.filter(item => ['png-optimizer', 'compress-image', 'sprite-normal-map-generator'].includes(item.id)))
+const related = computed(() => localizedTools.value.filter(item => item.status === 'ready' && item.indexable && ['png-optimizer', 'compress-image'].includes(item.id)))
 const tool = useLocalizedTool('compress-image-with-pngdeer')
 const category = useCategoryCopy('image-tools')
 usePageSeo({
@@ -222,7 +222,15 @@ onBeforeUnmount(reset)
         <a href="https://github.com/heydeer/pngdeer" target="_blank" rel="noopener noreferrer">{{ copy.github }}</a>
       </section>
       <section><h2>{{ copy.faqTitle }}</h2><template v-for="item in copy.faq" :key="item.question"><h3>{{ item.question }}</h3><p>{{ item.answer }}</p></template></section>
-      <section><h2>{{ copy.related }}</h2><ul><li v-for="item in related" :key="item.id"><NuxtLink :to="localePath(item.url)">{{ item.name }}</NuxtLink></li></ul></section>
+      <section>
+        <h2>{{ copy.related }}</h2>
+        <ul>
+          <li v-for="item in related" :key="item.id">
+            <NuxtLink :to="localePath(item.url)">{{ item.name }}</NuxtLink>
+            <p>{{ item.description }}</p>
+          </li>
+        </ul>
+      </section>
       <section><p><a href="/vendor/pngdeer/LICENSE.txt" target="_blank" rel="noopener noreferrer">{{ copy.license }}</a></p><a href="/vendor/pngdeer/THIRD_PARTY_LICENSES.txt" target="_blank" rel="noopener noreferrer">{{ copy.licenses }}</a></section>
     </div>
     <ToolsFacts id="compress-image-with-pngdeer" />

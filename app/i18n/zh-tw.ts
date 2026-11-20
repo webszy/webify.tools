@@ -1,4 +1,5 @@
 import { faceBlurTools, faceBlurUi } from './face-blur'
+import { changelogCopy } from './changelog'
 import { printToolsCopy } from './print-tools'
 import { smartPrintCopy } from './smart-print'
 import { spriteNormalMapCopy } from './sprite-normal-map'
@@ -7,13 +8,21 @@ import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
 import { blackAndWhiteCopy } from './black-and-white'
 import { documentMetadataCopy } from './document-metadata'
+import { fieldExtractorCopy } from './document-field-extractor'
+import { markdownToHtmlCopy } from './markdown-to-html'
 import { videoLoudnessCopy } from './video-loudness'
 import { videoTrimmerCopy } from './video-trimmer'
+import { svgAnimationCopy } from './svg-animation'
+import { qrGeneratorCopy } from './qr-generator'
+import { localLlmHardwareCopy } from './local-llm-hardware'
+import { androidTvDebloatCopy } from './android-tv-debloat'
+import { faviconCopy } from './favicon-generator'
 import type { Messages } from './en'
 
 const plural = (text: string) => ({ one: text, other: text })
 
 export const messages = {
+  changelog: changelogCopy['zh-tw'],
   common: {
     home: '首頁',
     breadcrumb: '麵包屑',
@@ -291,6 +300,12 @@ export const messages = {
       short: '中繼資料',
       hint: 'EXIF 與 GPS',
     },
+    'developer-tools': {
+      name: '開發者工具',
+      description: '在瀏覽器中比較本機大型語言模型的記憶體需求，或檢視 Android TV 套件並產生 ADB 指令碼。',
+      short: '開發',
+      hint: '本機模型硬體和 Android TV ADB',
+    },
   },
   homeCategories: {
     image: {
@@ -339,10 +354,16 @@ export const messages = {
     'smart-print': smartPrintCopy['zh-tw'].tool,
     ...printToolsCopy['zh-tw'],
     'make-picture-black-and-white': blackAndWhiteCopy['zh-tw'].tool,
+    'qr-generator': qrGeneratorCopy['zh-tw'],
+    'local-llm-hardware-calculator': localLlmHardwareCopy['zh-tw'],
+    'android-tv-debloat': androidTvDebloatCopy['zh-tw'],
     'video-trimmer': videoTrimmerCopy['zh-tw'].tool,
+    'favicon-generator': faviconCopy['zh-tw'].tool,
     'sensitive-text-redactor': sensitiveRedactorCopy['zh-tw'].text,
     'sensitive-file-redactor': sensitiveRedactorCopy['zh-tw'].file,
     'document-metadata-remover': documentMetadataCopy['zh-tw'].tool,
+    'document-field-extractor': fieldExtractorCopy['zh-tw'].tool,
+    'markdown-to-html': markdownToHtmlCopy['zh-tw'].tool,
     'increase-video-volume': videoLoudnessCopy['zh-tw'].increase,
     'decrease-video-volume': videoLoudnessCopy['zh-tw'].decrease,
     'exif-viewer': {
@@ -419,7 +440,7 @@ export const messages = {
       detail: '移除 GPS 與 EXIF',
       badge: '隱私',
       seoTitle: '線上移除相片的 EXIF 與 GPS 中繼資料 | Webify',
-      seoDescription: '分享前在瀏覽器中移除圖片的 EXIF、GPS 等隱藏中繼資料，不需上傳，也不需註冊。',
+      seoDescription: '移除靜態 JPG、PNG 與 WebP 相片的拍攝資訊和 GPS 標籤，無須重新編碼即可下載原格式副本。',
     },
     'resize-image': {
       facts: {
@@ -512,6 +533,7 @@ export const messages = {
       seoTitle: '移除 PNG 圖示透明通道 | Webify',
       seoDescription: '移除 PNG App 圖示的 Alpha 通道，並下載不透明的 8 位元 RGB PNG。圖片只留在瀏覽器中。',
     },
+    'svg-animation-presets': svgAnimationCopy['zh-tw'].tool,
     'svg-optimizer': {
       facts: {
         input: '一個不超過 5 MiB 的 SVG 檔案。',
@@ -559,10 +581,10 @@ export const messages = {
     },
     'document-viewer': {
       facts: {
-        input: '單個 PDF、DOC、DOCX、TXT 或 Markdown 檔案，最大 50 MB。',
+        input: '一個 PDF、DOC、DOCX、TXT 或 Markdown 檔案，最大 50 MiB。',
         output: '瀏覽器內的文件預覽，不會修改原檔。',
         how: '選擇檔案，閱讀預覽或捲動 PDF 頁面，完成後關閉或開啟其他檔案。',
-        limitations: '不支援密碼檔案或內容與副檔名不符的格式。舊版 DOC 只顯示正文，TXT 最多預覽 200,000 個字元。版面可能與原檔不同，不執行指令碼、巨集或載入遠端圖片。',
+        limitations: '不支援受密碼保護或內容與副檔名不符的檔案。TXT 最多顯示 200,000 個字元，Word 版面可能與原檔不同。',
       },
       name: '文件檢視器',
       description: '在瀏覽器開啟並閱讀 PDF、DOC、DOCX、TXT 與 Markdown 檔案，不需上傳任何內容。',
@@ -570,7 +592,7 @@ export const messages = {
       detail: 'PDF · DOC · DOCX · TXT · Markdown',
       badge: '',
       seoTitle: '文件檢視器：在瀏覽器開啟 PDF、Word 與文字檔 | Webify',
-      seoDescription: '直接在瀏覽器開啟並預覽 PDF、DOC、DOCX、TXT 與 Markdown 檔案。檔案全程在你的裝置上讀取、不會上傳，指令碼、巨集與遠端圖片都會被封鎖。',
+      seoDescription: '在裝置上預覽 PDF、Word、TXT 與 Markdown。瀏覽 PDF 頁面或閱讀支援的文件內容，無須上傳原檔。',
     },
     'word-counter': {
       facts: {
@@ -610,12 +632,12 @@ export const messages = {
         limitations: '不支援網址或批次處理。大型來源影格會縮小至每邊最多 4096 像素、總像素最多 1600 萬，圖片不會放大；標題必須能在三行內完整顯示。',
       },
       name: '影片封面產生器',
-      description: '從影片任意畫面製作自訂封面。裁切、加字，在瀏覽器裡直接下載封面圖片。',
+      description: '從裝置上的影片挑一個影格製作封面。可裁切並加上標題，在瀏覽器中儲存。',
       keywords: '影片封面產生器 影片縮圖 影片封面製作 影片截圖封面 加文字封面',
       detail: '選格 · 裁切 · 標題',
       badge: '',
-      seoTitle: '影片封面產生器 — 用任意畫面製作影片封面 | Webify',
-      seoDescription: '從本機影片挑一個影格，裁成 16:9、9:16 或 1:1，加上標題，在瀏覽器中匯出 PNG 或 JPG 封面。檔案不會上傳。',
+      seoTitle: '影片封面產生器 — 裁切影格並加上標題 | Webify',
+      seoDescription: '從可解碼的 MP4 或 WebM 挑一個影格，裁成 16:9、9:16 或 1:1，視需要加上標題。無須上傳即可儲存 PNG 或 JPG 封面。',
     },
     'video-contact-sheet': {
       facts: {
@@ -625,12 +647,12 @@ export const messages = {
         limitations: '不支援網址、批次處理、場景偵測或自訂取樣時間。單一影格不放大，最長邊不超過 480 像素；輸出每邊不超過 4096 像素，總像素不超過 1600 萬。',
       },
       name: '影片分鏡表產生器',
-      description: '依等間隔擷取 MP4 或 WebM 影片畫面，拼成一張附時間戳記的圖片。',
+      description: '以等間隔擷取 MP4 或 WebM 影片影格，排成一張可附時間標記的圖片。',
       keywords: '影片分鏡表產生器 影片分鏡表 影片截圖拼圖 影片縮圖格線 分鏡概覽',
       detail: '可調格線',
       badge: '',
       seoTitle: '影片分鏡表產生器 — MP4 / WebM 多影格總覽 | Webify',
-      seoDescription: '依等間隔擷取 MP4 或 WebM 影片畫面，拼成一張附時間戳記的分鏡表圖片。可選 4–25 個影格、欄數、間距與背景，並匯出 PNG 或 JPG，全程在瀏覽器本機完成。',
+      seoDescription: '從 MP4 或 WebM 產生 PNG 或 JPG 分鏡表。可選 4、9、16 或 25 個影格，設定網格欄數並視需要顯示時間標記。',
     },
     'video-mute': {
       facts: {
@@ -871,11 +893,15 @@ export const messages = {
   pages: {
     faceBlur: faceBlurUi['zh-tw'],
     spriteNormals: spriteNormalMapCopy['zh-tw'].ui,
+    svgAnimation: svgAnimationCopy['zh-tw'].ui,
     smartPrint: smartPrintCopy['zh-tw'].ui,
     blackWhite: blackAndWhiteCopy['zh-tw'].ui,
     trimmer: videoTrimmerCopy['zh-tw'].ui,
+    favicon: faviconCopy['zh-tw'].ui,
     redaction: sensitiveRedactorCopy['zh-tw'].ui,
     documentMetadata: documentMetadataCopy['zh-tw'].ui,
+    fieldExtractor: fieldExtractorCopy['zh-tw'].ui,
+    markdownToHtml: markdownToHtmlCopy['zh-tw'].ui,
     pngdeer: pngdeerCopy['zh-tw'].ui,
     loudness: videoLoudnessCopy['zh-tw'].ui,
     compress: {

@@ -6,11 +6,9 @@ import { MAX_SPRITE_BYTES, normalSliders } from '~/processing/sprite-normal-map/
 
 definePageMeta({ layout: 'default' })
 const id = 'sprite-normal-map-generator'
-const { t, messages, htmlLang, localePath } = useI18n()
+const { t, messages, htmlLang } = useI18n()
 const tool = useLocalizedTool(id)
 const category = useCategoryCopy('image-tools')
-const { localizedTools } = useLocalizedTools()
-const related = computed(() => localizedTools.value.filter(item => ['crop-image', 'resize-image', 'png-optimizer'].includes(item.id)))
 const copy = computed(() => messages.value.pages.spriteNormals)
 usePageSeo({ title: () => tool.value.seoTitle, description: () => tool.value.seoDescription })
 
@@ -203,7 +201,7 @@ async function removeImage() {
     </section>
     <p class="sprite-status" role="status">{{ status }}</p>
 
-    <ToolsFacts :id="id" />
+    <ToolsFacts :id="id" :omit="['how']" />
     <div class="sprite-guide">
       <section>
         <h2>{{ copy.aboutTitle }}</h2>
@@ -227,13 +225,8 @@ async function removeImage() {
           <p>{{ item.answer }}</p>
         </details>
       </section>
-      <section>
-        <h2>{{ copy.related }}</h2>
-        <ul>
-          <li v-for="item in related" :key="item.id"><NuxtLink :to="localePath(item.url)">{{ item.name }}</NuxtLink></li>
-        </ul>
-      </section>
     </div>
+    <ToolsGuide :id="id" :related-title="copy.related" />
   </TransformToolPage>
 </template>
 
@@ -288,11 +281,10 @@ async function removeImage() {
 .sprite-local { text-align: center; }
 .sprite-guide { display: grid; gap: 20px; margin-top: 24px; color: var(--color-secondary); overflow-wrap: anywhere; }
 .sprite-guide h2 { margin-bottom: 8px; color: var(--color-on-surface); }
-.sprite-guide ol, .sprite-guide ul { padding-inline-start: 20px; list-style: revert; font-size: 13px; line-height: 1.8; }
+.sprite-guide ol { padding-inline-start: 20px; list-style: revert; font-size: 13px; line-height: 1.8; }
 .sprite-guide details { padding-block: 8px; border-bottom: 1px solid var(--color-outline-variant); font-size: 14px; }
 .sprite-guide summary { cursor: pointer; color: var(--color-on-surface); }
 .sprite-guide details p { margin-top: 8px; }
-.sprite-guide a { text-decoration: underline; text-underline-offset: 2px; }
 
 @media (max-width: 700px) {
   .sprite-workspace { grid-template-columns: minmax(0, 1fr); }

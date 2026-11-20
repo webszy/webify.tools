@@ -86,10 +86,10 @@ export interface DocPiece {
  * Walk the `Clx` structure at `fcClx` and return the piece table.
  * Throws when the file has no usable piece table.
  */
-export function parsePieceTable(wordDocument: Uint8Array, table: Uint8Array): DocPiece[] {
+export function parsePieceTable(wordDocument: Uint8Array, table: Uint8Array, maxPieces?: number): DocPiece[] {
   const fcClx = readUInt32LE(wordDocument, OFF_FC_CLX)
   const lcbClx = readUInt32LE(wordDocument, OFF_LCB_CLX)
-  if (!fcClx || !lcbClx || fcClx + lcbClx > table.length) throw new ProcessingError('invalid-input', DOC_UNREADABLE_MESSAGE)
+  if (lcbClx < 5 || fcClx + lcbClx > table.length) throw new ProcessingError('invalid-input', DOC_UNREADABLE_MESSAGE)
 
   // `Clx` = zero or more `Prc` blocks (0x01 + 2-byte size) followed by a `Pcdt`.
   let pos = fcClx
@@ -104,7 +104,9 @@ export function parsePieceTable(wordDocument: Uint8Array, table: Uint8Array): Do
 
   const pieceCount = (pieceTableSize - 4) / 12
   const descriptorBase = pos + (pieceCount + 1) * 4
-  if (descriptorBase + pieceCount * 8 > table.length) throw new ProcessingError('invalid-input', DOC_UNREADABLE_MESSAGE)
+  const boundary = maxPieces === undefined ? table.length : fcClx + lcbClx
+  if (descriptorBase + pieceCount * 8 > boundary) throw new ProcessingError('invalid-input', DOC_UNREADABLE_MESSAGE)
+  if (maxPieces !== undefined && pieceCount > maxPieces) throw new ProcessingError('invalid-input', 'tooLarge')
 
   const pieces: DocPiece[] = []
   for (let index = 0; index < pieceCount; index += 1) {
@@ -164,7 +166,7 @@ export function readPieces(wordDocument: Uint8Array, pieces: readonly DocPiece[]
  * characters are not part of the document a reader sees, so they must not be
  * counted. The file positions are byte offsets into the `WordDocument` stream.
  */
-export function findDeletedRanges(wordDocument: Uint8Array, table: Uint8Array): Array<[number, number]> {
+export function findDeletedRanges(wordDocument: Uint8Array, table: Uint8Array, limit = Infinity): Array<[number, number]> {
   const fc = readUInt32LE(wordDocument, OFF_FC_PLCF_BTE_CHPX)
   const lcb = readUInt32LE(wordDocument, OFF_LCB_PLCF_BTE_CHPX)
   if (!fc || lcb < 8 || fc + lcb > table.length) return []
@@ -172,10 +174,12 @@ export function findDeletedRanges(wordDocument: Uint8Array, table: Uint8Array): 
   const runCount = Math.floor((lcb - 4) / 8)
   const pageNumbers = fc + (runCount + 1) * 4
   const ranges: Array<[number, number]> = []
+  const visited = new Set<number>()
 
   for (let index = 0; index < runCount; index += 1) {
     const blockStart = readUInt32LE(table, pageNumbers + index * 4) * FKP_SIZE
-    if (blockStart + FKP_SIZE > wordDocument.length) continue
+    if (blockStart + FKP_SIZE > wordDocument.length || visited.has(blockStart)) continue
+    visited.add(blockStart)
     const block = wordDocument.subarray(blockStart, blockStart + FKP_SIZE)
     const crun = block[FKP_SIZE - 1]!
     if (!crun || (crun + 1) * 4 + crun > FKP_SIZE) continue
@@ -188,6 +192,7 @@ export function findDeletedRanges(wordDocument: Uint8Array, table: Uint8Array): 
       const cb = block[chpxOffset]!
       if (!cb || chpxOffset + 1 + cb > FKP_SIZE) continue
       if (hasDeletedFlag(block.subarray(chpxOffset + 1, chpxOffset + 1 + cb))) {
+        if (ranges.length >= limit) throw new ProcessingError('invalid-input', 'tooLarge')
         ranges.push([readUInt32LE(block, run * 4), readUInt32LE(block, run * 4 + 4)])
       }
     }
@@ -283,7 +288,7 @@ function hasOleSignature(bytes: Uint8Array): boolean {
  * Only the body text is returned: footnotes, headers, footers, annotations and
  * text boxes are outside the body character range and are intentionally skipped.
  */
-export async function extractLegacyDocText(bytes: Uint8Array): Promise<string> {
+export async function readLegacyDocBody(bytes: Uint8Array, maxCharacters?: number) {
   if (!bytes.length) throw new ProcessingError('invalid-input', DOC_UNREADABLE_MESSAGE)
   if (!hasOleSignature(bytes)) throw new ProcessingError('invalid-input', DOC_UNREADABLE_MESSAGE)
 
@@ -314,11 +319,27 @@ export async function extractLegacyDocText(bytes: Uint8Array): Promise<string> {
   const table = toBytes(CFB.find(container, flags & FLAG_WHICH_TABLE ? '1Table' : '0Table'))
   if (!table) throw new ProcessingError('invalid-input', DOC_UNREADABLE_MESSAGE)
 
-  const pieces = parsePieceTable(wordDocument, table)
+  const pieces = parsePieceTable(wordDocument, table, maxCharacters === undefined ? undefined : 4096)
+  if (maxCharacters !== undefined) {
+    if ((pieces.at(-1)?.end ?? 0) > maxCharacters) {
+      throw new ProcessingError('invalid-input', 'tooLarge')
+    }
+    if (pieces.some(piece => piece.offset + (piece.end - piece.start) * piece.bytesPerChar > wordDocument.length)) {
+      throw new ProcessingError('invalid-input', DOC_UNREADABLE_MESSAGE)
+    }
+  }
   const { text, pieces: decoded } = readPieces(wordDocument, pieces)
   // `ccpText` is the body length; everything after it is a non-body story.
   const bodyLength = readUInt32LE(wordDocument, OFF_CCP_TEXT)
   const body = bodyLength && bodyLength < text.length ? text.slice(0, bodyLength) : text
-  const deleted = findDeletedRanges(wordDocument, table)
-  return cleanWordText(deleted.length ? removeTextRanges(body, mapFileRangesToText(deleted, decoded)) : body)
+  const deleted = findDeletedRanges(wordDocument, table, maxCharacters === undefined ? undefined : 50_000)
+  if (maxCharacters !== undefined && deleted.length * decoded.length > 2_000_000) {
+    throw new ProcessingError('invalid-input', 'tooLarge')
+  }
+  return { wordDocument, table, body, decoded, deleted: mapFileRangesToText(deleted, decoded) }
+}
+
+export async function extractLegacyDocText(bytes: Uint8Array): Promise<string> {
+  const { body, deleted } = await readLegacyDocBody(bytes)
+  return cleanWordText(removeTextRanges(body, deleted))
 }

@@ -1,5 +1,5 @@
 import { ProcessingError, throwIfProcessingAborted } from '../errors'
-import { loadPdfjs } from '../pdf/loader'
+import { loadPdfjs, securePdfParams } from '../pdf/loader'
 import { PDF_NO_TEXT_MESSAGE, PDF_PASSWORD_MESSAGE, PDF_UNREADABLE_MESSAGE } from './messages'
 
 /**
@@ -84,46 +84,62 @@ export interface PdfTextResult {
   pageCount: number
 }
 
-/**
- * Extract the text layer of every page, in page order.
- *
- * A PDF with no text layer is an error, not an empty document: OCR is out of
- * scope, so the page shows an explanation instead of a misleading `0 words`.
- */
-export async function extractPdfText(bytes: Uint8Array, signal?: AbortSignal): Promise<PdfTextResult> {
-  // The page aborts this when another file is chosen, so stop before doing work
-  // rather than parsing a document nobody is waiting for.
+export async function readPdfTextPages(bytes: Uint8Array, signal?: AbortSignal, limits?: { pages: number, characters: number, runs: number }): Promise<string[]> {
   throwIfProcessingAborted(signal)
 
   const pdfjs = await loadPdfjs()
   throwIfProcessingAborted(signal)
 
-  const task = pdfjs.getDocument({
-    // PDF.js takes ownership of the buffer, so hand it a copy.
-    data: bytes.slice(),
+  const task = pdfjs.getDocument(limits ? { ...securePdfParams(bytes), stopAtErrors: true } : {
+    data: new Uint8Array(bytes),
     isEvalSupported: false,
     useSystemFonts: true,
   })
+  let destroyed: Promise<void> | undefined
+  let cancelRead: (() => void) | undefined
+  const destroy = () => destroyed ??= task.destroy()
+  const abort = () => {
+    cancelRead?.()
+    void destroy().catch(() => {})
+  }
+  signal?.addEventListener('abort', abort, { once: true })
 
   try {
     const document = await task.promise
     const pageCount = document.numPages
+    const tooLarge = () => new ProcessingError('invalid-input', 'tooLarge')
+    if (limits && pageCount > limits.pages) throw tooLarge()
     const pages: string[] = []
-    try {
-      for (let pageNumber = 1; pageNumber <= pageCount; pageNumber += 1) {
-        throwIfProcessingAborted(signal)
-        const page = await document.getPage(pageNumber)
-        const content = await page.getTextContent()
-        pages.push(pdfItemsToText(content.items as readonly PdfTextItem[]))
+    let characters = 0
+    let runs = 0
+    for (let pageNumber = 1; pageNumber <= pageCount; pageNumber += 1) {
+      throwIfProcessingAborted(signal)
+      const page = await document.getPage(pageNumber)
+      throwIfProcessingAborted(signal)
+      const reader = page.streamTextContent().getReader()
+      cancelRead = () => { void reader.cancel().catch(() => {}) }
+      try {
+        const items: PdfTextItem[] = []
+        while (true) {
+          const { value, done } = await reader.read()
+          throwIfProcessingAborted(signal)
+          if (done) break
+          for (const item of value.items as PdfTextItem[]) {
+            characters += (item.str?.length ?? 0) + 1
+            if (limits && (++runs > limits.runs || characters > limits.characters)) throw tooLarge()
+            items.push(item)
+          }
+        }
+        pages.push(pdfItemsToText(items))
+      }
+      finally {
+        cancelRead = undefined
+        if (!signal?.aborted) await reader.cancel().catch(() => {})
         page.cleanup()
       }
     }
-    finally {
-      await document.destroy()
-    }
-    const text = pages.join('\n')
-    if (!text.trim()) throw new ProcessingError('invalid-input', PDF_NO_TEXT_MESSAGE)
-    return { text, pageCount }
+    if (!pages.some(page => page.trim())) throw new ProcessingError('invalid-input', PDF_NO_TEXT_MESSAGE)
+    return pages
   }
   catch (cause) {
     if (cause instanceof ProcessingError) throw cause
@@ -131,4 +147,13 @@ export async function extractPdfText(bytes: Uint8Array, signal?: AbortSignal): P
     if (isPasswordError(cause)) throw new ProcessingError('unsupported-format', PDF_PASSWORD_MESSAGE, { cause })
     throw new ProcessingError('invalid-input', PDF_UNREADABLE_MESSAGE, { cause })
   }
+  finally {
+    signal?.removeEventListener('abort', abort)
+    await destroy().catch(() => {})
+  }
+}
+
+export async function extractPdfText(bytes: Uint8Array, signal?: AbortSignal): Promise<PdfTextResult> {
+  const pages = await readPdfTextPages(bytes, signal)
+  return { text: pages.join('\n'), pageCount: pages.length }
 }

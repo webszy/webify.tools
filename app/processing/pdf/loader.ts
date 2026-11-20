@@ -82,10 +82,10 @@ type GetDocumentParams = Parameters<PdfjsModule['getDocument']>[0]
  * pinned to this origin. Nothing is left to an upstream default, because a default
  * is a decision someone else can change.
  */
-export function securePdfParams(data: Uint8Array): GetDocumentParams {
+export function securePdfParams(data: Uint8Array) {
   return {
     // PDF.js takes ownership of the buffer, so hand it a copy.
-    data: data.slice(),
+    data: new Uint8Array(data),
     // The one evaluator in PDF.js: PostScript type 4 function compilation.
     isEvalSupported: false,
     // XFA forms are out of scope for v0 and are another parsing surface.
@@ -108,5 +108,5 @@ export function securePdfParams(data: Uint8Array): GetDocumentParams {
     canvasMaxAreaInBytes: 32 * 1024 * 1024,
     // Errors only.
     verbosity: 0,
-  }
+  } satisfies GetDocumentParams
 }

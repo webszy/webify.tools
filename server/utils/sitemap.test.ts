@@ -21,7 +21,7 @@ test('sitemap includes categories and only completed tool pages', () => {
     ['en'],
   )
 
-  assert.deepEqual(paths, ['/', '/en/privacy', '/en/terms', '/en/about', '/en/faq', '/en/image-tools', '/en/popular-tools', '/en/image-tools/resize-image'])
+  assert.deepEqual(paths, ['/', '/en/privacy', '/en/terms', '/en/about', '/en/faq', '/en/changelog', '/en/image-tools', '/en/popular-tools', '/en/image-tools/resize-image'])
 })
 
 test('page language alternates and sitemap use the same indexability eligibility', () => {
@@ -50,6 +50,8 @@ test('sitemap lists Document Tools and does not keep PDF Tools as canonical', ()
       `/${locale}/document-tools`,
       `/${locale}/document-tools/merge-pdf`,
       `/${locale}/document-tools/split-pdf`,
+      `/${locale}/document-tools/markdown-to-html`,
+      `/${locale}/document-tools/document-field-extractor`,
       `/${locale}/print-multiple-images-on-one-page`,
       `/${locale}/save-your-paper`,
       `/${locale}/chinese-homework-printer`,
@@ -69,14 +71,14 @@ test('sitemap lists Document Tools and does not keep PDF Tools as canonical', ()
   assert.equal((slugs as string[]).includes('pdf-tools'), false)
   assert.deepEqual(
     tools.filter(tool => tool.category === 'document-tools').map(tool => tool.id),
-    ['smart-print', 'save-your-paper', 'chinese-homework-printer', 'merge-pdf', 'split-pdf', 'document-viewer'],
+    ['smart-print', 'save-your-paper', 'chinese-homework-printer', 'merge-pdf', 'split-pdf', 'document-viewer', 'markdown-to-html', 'document-field-extractor'],
   )
 })
 
 test('sitemap covers all live public pages in every language and excludes noindex pages and redirects', () => {
   const paths = getSitemapPaths(toolCategories, tools, supportedLocales.map(locale => locale.code))
   const publicTools = tools.filter(tool => tool.status === 'ready' && tool.indexable)
-  assert.equal(paths.length, (5 + toolCategories.length + publicTools.length) * supportedLocales.length)
+  assert.equal(paths.length, (6 + toolCategories.length + publicTools.length) * supportedLocales.length)
   assert.equal(new Set(paths).size, paths.length)
   for (const { code } of supportedLocales) {
     assert.equal(paths.includes(`/${code}/pricing`), false)
@@ -87,7 +89,7 @@ test('sitemap covers all live public pages in every language and excludes noinde
     for (const tool of tools) {
       assert.equal(paths.includes(`/${code}${tool.url}`), tool.status === 'ready', `${code} ${tool.url}`)
     }
-    for (const path of ['/privacy', '/terms', '/about', '/faq']) {
+    for (const path of ['/privacy', '/terms', '/about', '/faq', '/changelog']) {
       assert.equal(paths.includes(`/${code}${path}`), true, `${code} ${path}`)
     }
     for (const path of ['/refund-policy', '/video-tools/extract-video-frames', '/metadata-tools/remove-metadata']) {

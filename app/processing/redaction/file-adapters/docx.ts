@@ -7,8 +7,8 @@ import { children, parseXml, W, xmlEscape } from './xml'
 import type { FileDocument, SegmentUpdate } from './types'
 
 interface Run { start: number, end: number, text: string, bold: boolean, italic: boolean, underline: boolean }
-interface Paragraph { kind: 'p', id: string, text: string, runs: Run[] }
-interface Table { kind: 'table', rows: Block[][][] }
+interface Paragraph { kind: 'paragraph', id: string, text: string, runs: Run[] }
+interface Table { kind: 'table', rows: Array<Array<{ column: number, span: number, blocks: Block[] }>> }
 type Block = Paragraph | Table
 const mime = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
 
@@ -27,15 +27,27 @@ function paragraph(element: Element, id: string): Paragraph {
     else for (const child of children(node)) visit(child, style)
   }
   visit(element)
-  return { kind: 'p', id, text, runs }
+  return { kind: 'paragraph', id, text, runs }
 }
 
-function extract(parts: Map<string, Uint8Array>): { blocks: Block[], paragraphs: Paragraph[], segments: TextSegment[] } {
+function extract(parts: Map<string, Uint8Array>, bodyOnly = false): { blocks: Block[], segments: TextSegment[] } {
   if (!parts.has('[Content_Types].xml') || !parts.has('word/document.xml')) throw new RedactionError('invalidFile')
   const contentTypes = parseXml(parts.get('[Content_Types].xml')!)
   if (!Array.from(contentTypes.getElementsByTagName('Override')).some(element => element.getAttribute('ContentType') === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml')) throw new RedactionError('invalidFile')
-  const blocks: Block[] = [], paragraphs: Paragraph[] = [], segments: TextSegment[] = []
-  const storyNames = ['word/document.xml', ...[...parts.keys()].filter(name => /^word\/(?:header\d*|footer\d*|footnotes|endnotes)\.xml$/.test(name)).sort()]
+  const blocks: Block[] = [], segments: TextSegment[] = []
+  const storyNames = bodyOnly ? ['word/document.xml'] : ['word/document.xml', ...[...parts.keys()].filter(name => /^word\/(?:header\d*|footer\d*|footnotes|endnotes)\.xml$/.test(name)).sort()]
+  function gridValue(parent: Element | undefined, name: string, fallback: number) {
+    const value = parent && children(parent).find(child => child.namespaceURI === W && child.localName === name)?.getAttributeNS(W, 'val')
+    return value && /^\d{1,4}$/.test(value) ? Number(value) : fallback
+  }
+  function tableChildren(parent: Element, name: string, depth: number): Element[] {
+    if (depth > REDACTION_LIMITS.wordDepth) throw new RedactionError('tooLarge')
+    return children(parent).flatMap((child) => {
+      if (child.namespaceURI !== W) return []
+      if (child.localName === name) return [child]
+      return ['sdt', 'sdtContent', 'ins', 'moveTo', 'customXml'].includes(child.localName ?? '') ? tableChildren(child, name, depth + 1) : []
+    })
+  }
   for (const name of storyNames) {
     const doc = parseXml(parts.get(name)!)
     const root = doc.documentElement
@@ -48,15 +60,22 @@ function extract(parts: Map<string, Uint8Array>): { blocks: Block[], paragraphs:
         if (node.namespaceURI !== W) continue
         if (node.localName === 'p') {
           const p = paragraph(node, `word:${name}:${++count}`)
-          paragraphs.push(p)
           segments.push({ id: p.id, text: p.text, location: { kind: 'word', part: name, paragraph: count } })
           result.push(p)
         }
         else if (node.localName === 'tbl') {
-          const rows = children(node).filter(child => child.localName === 'tr').map(row => children(row).filter(cell => cell.localName === 'tc').map(cell => collect(cell, depth + 1)))
+          const rows = tableChildren(node, 'tr', depth).map((row) => {
+            let column = 1 + gridValue(children(row).find(child => child.localName === 'trPr'), 'gridBefore', 0)
+            return tableChildren(row, 'tc', depth).map((cell) => {
+              const span = Math.max(1, gridValue(children(cell).find(child => child.localName === 'tcPr'), 'gridSpan', 1))
+              const result = { column, span, blocks: collect(cell, depth + 1) }
+              column += span
+              return result
+            })
+          })
           result.push({ kind: 'table', rows })
         }
-        else if (['body', 'sdt', 'sdtContent', 'ins', 'moveTo', 'footnote', 'endnote'].includes(node.localName ?? '')) {
+        else if (['body', 'sdt', 'sdtContent', 'ins', 'moveTo', 'customXml', 'footnote', 'endnote'].includes(node.localName ?? '')) {
           if (['footnote', 'endnote'].includes(node.localName ?? '') && Number(node.getAttributeNS(W, 'id')) <= 0) continue
           result.push(...collect(node, depth + 1))
         }
@@ -66,8 +85,8 @@ function extract(parts: Map<string, Uint8Array>): { blocks: Block[], paragraphs:
     }
     blocks.push(...collect(root))
   }
-  if (!segments.some(segment => segment.text.trim())) throw new RedactionError('unsupportedOffice')
-  return { blocks, paragraphs, segments }
+  if (!bodyOnly && !segments.some(segment => segment.text.trim())) throw new RedactionError('unsupportedOffice')
+  return { blocks, segments }
 }
 
 function runXml(text: string, style: Pick<Run, 'bold' | 'italic' | 'underline'>): string {
@@ -110,8 +129,8 @@ function packageDocx(body: string): Uint8Array {
 export function parseDocx(bytes: Uint8Array): FileDocument {
   const parts = readOfficeZip(bytes), parsed = extract(parts)
   function blocksXml(blocks: Block[], updates: ReadonlyMap<string, SegmentUpdate>): string {
-    return blocks.map(block => block.kind === 'p' ? writeParagraph(block, updates.get(block.id)!)
-      : `<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/></w:tblPr>${block.rows.map(row => `<w:tr>${row.map(cell => `<w:tc>${blocksXml(cell, updates) || '<w:p/>'}</w:tc>`).join('')}</w:tr>`).join('')}</w:tbl>`).join('')
+    return blocks.map(block => block.kind === 'paragraph' ? writeParagraph(block, updates.get(block.id)!)
+      : `<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/></w:tblPr>${block.rows.map(row => `<w:tr>${row.map(cell => `<w:tc>${blocksXml(cell.blocks, updates) || '<w:p/>'}</w:tc>`).join('')}</w:tr>`).join('')}</w:tbl>`).join('')
   }
   return {
     format: 'docx', outputFormat: 'docx', mime, segments: parsed.segments,
@@ -128,3 +147,5 @@ export function parseDocx(bytes: Uint8Array): FileDocument {
 }
 
 export function docxTextSegments(bytes: Uint8Array): string[] { return extract(readOfficeZip(bytes)).segments.map(segment => segment.text) }
+
+export function readDocxBody(bytes: Uint8Array): Block[] { return extract(readOfficeZip(bytes), true).blocks }

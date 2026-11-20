@@ -213,6 +213,7 @@ onBeforeUnmount(reset)
     </TransformToolLayout>
 
     <ToolsFacts id="png-optimizer" />
+    <ToolsGuide id="png-optimizer" />
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems" />
     <ImagePreviewer v-model:open="outputPreviewOpen" :items="localizedOutputItems">
       <template #actions>

@@ -8,7 +8,7 @@ export const blackAndWhiteCopy = {
       detail: 'Grayscale and adjustable black and white',
       badge: '',
       seoTitle: 'Make Picture Black and White Online – Free | Webify',
-      seoDescription: 'Make any picture black and white online for free. Convert photos to grayscale or pure black and white, preview and download. No uploads required.',
+      seoDescription: 'Convert static JPEG, PNG or WebP images to grayscale or pure black and white. Adjust the threshold, compare the preview and download at the original dimensions.',
       facts: {
         input: 'One static JPG/JPEG, PNG or WebP image.',
         output: 'PNG, JPG or WebP when supported by the browser, at the original oriented pixel dimensions. PNG and WebP retain transparency. JPG uses a white background.',
@@ -80,7 +80,7 @@ export const blackAndWhiteCopy = {
       detail: '灰度转换与可调阈值纯黑白',
       badge: '',
       seoTitle: '在线图片转黑白与灰度转换 – 免费 | Webify',
-      seoDescription: '免费在线将照片转换为灰度或纯黑白图片，实时调整阈值、对比预览并下载原始尺寸结果。浏览器本地处理，无需上传。',
+      seoDescription: '将静态 JPEG、PNG 或 WebP 转成灰度或纯黑白图片。调整阈值、对比预览，并按原始像素尺寸下载。',
       facts: {
         input: '一次选择一张静态 JPG/JPEG、PNG 或 WebP 图片。',
         output: '保留按方向校正后的原始像素尺寸，输出 PNG、JPG 或浏览器支持的 WebP。PNG 和 WebP 保留透明度，JPG 使用白色背景。',
@@ -152,7 +152,7 @@ export const blackAndWhiteCopy = {
       detail: '灰階轉換與可調閾值純黑白',
       badge: '',
       seoTitle: '線上圖片轉黑白與灰階轉換 – 免費 | Webify',
-      seoDescription: '免費線上將照片轉為灰階或純黑白圖片，即時調整閾值、比較預覽並下載原始尺寸結果。在瀏覽器本機處理，無須上傳。',
+      seoDescription: '將靜態 JPEG、PNG 或 WebP 轉成灰階或純黑白圖片。調整閾值並比較預覽，再依原始像素尺寸下載。',
       facts: {
         input: '一次選擇一張靜態 JPG/JPEG、PNG 或 WebP 圖片。',
         output: '保留依方向校正後的原始像素尺寸，輸出 PNG、JPG 或瀏覽器支援的 WebP。PNG 和 WebP 保留透明度，JPG 使用白色背景。',
@@ -224,7 +224,7 @@ export const blackAndWhiteCopy = {
       detail: 'グレースケールとしきい値調整付き二値化',
       badge: '',
       seoTitle: '画像を白黒・グレースケールに変換 – 無料 | Webify',
-      seoDescription: '写真を無料でグレースケールや白黒二値に変換。しきい値を調整し、比較プレビューから元の解像度でダウンロード。アップロード不要です。',
+      seoDescription: 'JPEG、PNG、WebP の静止画をグレースケールや白黒二値に変換。しきい値を調整し、プレビューで比較して元のピクセル寸法で保存できます。',
       facts: {
         input: '静止画の JPG/JPEG、PNG、WebP を1枚ずつ。',
         output: '向きを補正した元のピクセル寸法で PNG、JPG、対応ブラウザーでは WebP を出力。PNG と WebP は透明度を保持し、JPG は白背景になります。',
@@ -296,7 +296,7 @@ export const blackAndWhiteCopy = {
       detail: 'Escala de grises y blanco y negro con umbral',
       badge: '',
       seoTitle: 'Convertir imagen a blanco y negro online gratis | Webify',
-      seoDescription: 'Convierte fotos a escala de grises o blanco y negro puro gratis. Ajusta el umbral, compara y descarga en la resolución original. Sin subir imágenes.',
+      seoDescription: 'Convierte imágenes estáticas JPEG, PNG o WebP a escala de grises o blanco y negro puro. Ajusta el umbral, compara la vista previa y descarga con las dimensiones originales.',
       facts: {
         input: 'Una imagen estática JPG/JPEG, PNG o WebP cada vez.',
         output: 'PNG, JPG o WebP si el navegador lo admite, con las dimensiones originales tras corregir la orientación. PNG y WebP conservan la transparencia. JPG usa fondo blanco.',

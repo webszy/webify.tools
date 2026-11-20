@@ -573,6 +573,7 @@ onBeforeUnmount(reset)
       <p class="mute-hint">{{ t('pages.mute.downloadNote') }}</p>
     </section>
     <ToolsFacts id="video-mute" />
+    <ToolsGuide id="video-mute" />
   </div>
 </template>
 

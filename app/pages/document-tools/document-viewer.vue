@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { ToolId } from '~/data/tools'
 import { documentViewerCopy } from '~/data/document-viewer-content'
 import { formatImageBytes } from '~/processing/image-compression/image'
 import { VIEWER_ACCEPT } from '~/processing/document-viewer/detect'
@@ -19,7 +18,6 @@ definePageMeta({ layout: 'default' })
 const { t, tp, locale, htmlLang, localePath } = useI18n()
 const tool = useLocalizedTool('document-viewer')
 const category = useCategoryCopy('document-tools')
-const { localizedTools } = useLocalizedTools()
 const userMessage = useUserMessage()
 useToolStats()
 
@@ -65,8 +63,6 @@ const fileMeta = computed(() => {
   return parts.join(' · ')
 })
 
-const relatedIds = ['merge-pdf', 'split-pdf', 'file-text-count', 'exif-viewer'] as const satisfies readonly ToolId[]
-const relatedTools = computed(() => relatedIds.flatMap(id => localizedTools.value.filter(item => item.id === id)))
 
 function clearStatusTimer() {
   clearTimeout(statusTimer)
@@ -285,14 +281,8 @@ onBeforeUnmount(reset)
       </dl>
     </section>
 
-    <ToolsFacts id="document-viewer" />
-
-    <section class="dv-section dv-related">
-      <h2>{{ content.relatedTitle }}</h2>
-      <div class="dv-related-grid">
-        <ToolsCard v-for="item in relatedTools" :key="item.url" v-bind="item" />
-      </div>
-    </section>
+    <ToolsFacts id="document-viewer" :omit="['how']" />
+    <ToolsGuide id="document-viewer" :related-title="content.relatedTitle" />
   </div>
 </template>
 
@@ -349,20 +339,6 @@ onBeforeUnmount(reset)
 .dv-faq { margin: 0; display: grid; gap: 16px; }
 .dv-faq dt { color: var(--color-on-surface); font-size: 15px; font-weight: 600; line-height: 1.5; }
 .dv-faq dd { margin: 6px 0 0; color: var(--color-secondary); font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
-.dv-related { margin-bottom: 8px; }
-.dv-related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.dv-related-grid :deep(.tool-card h3),
-.dv-related-grid :deep(.tool-card p) {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.dv-related-grid :deep(.tool-card h3) { -webkit-line-clamp: 2; }
-.dv-related-grid :deep(.tool-card p) { -webkit-line-clamp: 3; }
-
-@media (min-width: 880px) {
-  .dv-related-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
 
 @media (max-width: 719px) {
   .dv-file-card { flex-wrap: wrap; }
@@ -375,7 +351,6 @@ onBeforeUnmount(reset)
   .dv-tool .dv-heading h1 { font-size: 34px; line-height: 1.15; }
   .dv-tool .dv-heading p { font-size: 14px; }
   .dv-file-card, .dv-links, .dv-security { border-radius: 14px; }
-  .dv-related-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

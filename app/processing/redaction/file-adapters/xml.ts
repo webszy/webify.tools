@@ -7,7 +7,7 @@ export function parseXml(bytes: Uint8Array): Document {
     const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes)
     if (/<!DOCTYPE|<!ENTITY|<\?xml-stylesheet|<xi:include/i.test(text)) throw new Error()
     let depth = 0, nodes = 0
-    for (const match of text.matchAll(/<[^>]*>/g)) {
+    for (const match of text.matchAll(/<[^<>]*>/g)) {
       if (++nodes > REDACTION_LIMITS.xmlNodes) throw new Error()
       if (/^<\//.test(match[0])) depth--
       else if (!/^<[!?]/.test(match[0]) && !/\/>$/.test(match[0])) { if (++depth > REDACTION_LIMITS.xmlDepth) throw new Error() }

@@ -222,20 +222,24 @@ function serialize(document: Document, root: SvgWindow): string {
 }
 
 /**
- * Validate XML, require an SVG-namespace root, and return markup that is safe
- * to preview as an image and to download. The raw source is never executed.
+ * Validate XML and require an SVG-namespace root before sanitizing the detached document.
  */
-export function sanitizeSvg(source: string, root: SvgWindow): string {
+export function sanitizeSvgDocument(source: string, root: SvgWindow, prepare?: (document: Document) => void): Document {
   if (!source.trim()) throw new SvgOptimizeError('invalid')
   assertSupportedXml(source)
   const document = parseSvg(source, root)
+  prepare?.(document)
   purifyInPlace(document, root)
   harden(document)
   const markup = serialize(document, root)
   // A second parse proves the serialized result is still an SVG document.
   const checked = parseSvg(markup, root)
   harden(checked)
-  return serialize(checked, root)
+  return checked
+}
+
+export function sanitizeSvg(source: string, root: SvgWindow): string {
+  return serialize(sanitizeSvgDocument(source, root), root)
 }
 
 /**

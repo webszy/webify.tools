@@ -3,7 +3,7 @@ import type { CellObject, WorkBook, WorkSheet } from 'xlsx'
 import type { TextSegment } from '../types'
 import { isSensitiveField, REDACTION_LIMITS as limits, RedactionError } from '../validation'
 import { readOfficeZip } from './archive'
-import { parseXml } from './xml'
+import { children, parseXml } from './xml'
 import { preflightCompound } from './compound'
 import type { FileDocument, SegmentUpdate, WarningCode } from './types'
 
@@ -11,7 +11,17 @@ interface ScalarCell { address: string, type: 's' | 'n' | 'b' | 'e', value: stri
 interface DataSheet { name: string, hidden: 0 | 1 | 2, cells: ScalarCell[], nameId: string }
 const utf8 = new TextDecoder('utf-8', { fatal: true })
 
-function preflightXlsx(bytes: Uint8Array): Map<string, Set<string>> {
+function validCache(value: string | undefined, type: string | null): boolean {
+  if (type === 'str') return value !== undefined
+  if (!value?.trim()) return false
+  if (type === 'b') return /^(?:0|1|false|true)$/.test(value.trim())
+  if (type === 's') return /^\d+$/.test(value.trim())
+  if (type === 'd') return Number.isFinite(Date.parse(value))
+  if (!type || type === 'n') return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?$/.test(value.trim()) && Number.isFinite(Number(value))
+  return type === 'e'
+}
+
+function preflightXlsx(bytes: Uint8Array) {
   const parts = readOfficeZip(bytes)
   if (!parts.has('[Content_Types].xml') || !parts.has('xl/workbook.xml') || !parts.has('xl/_rels/workbook.xml.rels')) throw new RedactionError('invalidFile')
   const types = parseXml(parts.get('[Content_Types].xml')!)
@@ -20,42 +30,108 @@ function preflightXlsx(bytes: Uint8Array): Map<string, Set<string>> {
   const workbook = parseXml(parts.get('xl/workbook.xml')!), relations = parseXml(parts.get('xl/_rels/workbook.xml.rels')!)
   const targets = new Map(Array.from(relations.getElementsByTagName('Relationship')).filter(element => element.getAttribute('TargetMode') !== 'External').map(element => [element.getAttribute('Id'), element.getAttribute('Target')]))
   const missing = new Map<string, Set<string>>()
-  for (const sheet of Array.from(workbook.getElementsByTagName('sheet'))) {
+  const blanks = new Map<string, Set<string>>()
+  const sheets = Array.from(workbook.getElementsByTagNameNS('*', 'sheet'))
+  if (!sheets.length || sheets.length > limits.sheets) throw new RedactionError('tooLarge')
+  let cellCount = 0
+  for (const sheet of sheets) {
     const id = sheet.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id')
+      || sheet.getAttributeNS('http://purl.oclc.org/ooxml/officeDocument/relationships', 'id')
     const target = targets.get(id)
     if (!target) throw new RedactionError('unsafeOffice')
-    const partName = decodeURIComponent(new URL(target, 'https://local.invalid/xl/workbook.xml').pathname.slice(1))
+    const resolved = new URL(target, 'https://local.invalid/xl/workbook.xml')
+    if (resolved.origin !== 'https://local.invalid' || resolved.search || resolved.hash) throw new RedactionError('unsafeOffice')
+    const partName = decodeURIComponent(resolved.pathname.slice(1))
     const xml = parts.get(partName)
     if (!xml) throw new RedactionError('invalidFile')
-    const cells = new Set<string>()
-    for (const match of utf8.decode(xml).matchAll(/<c\b[^>]*\br="([A-Z]+\d+)"[^>]*>([\s\S]*?)<\/c>/g)) {
-      if (/<f(?:\s|>)/.test(match[2]!) && !/<v(?:\s|>)/.test(match[2]!)) cells.add(match[1]!)
+    const root = parseXml(xml).documentElement
+    if (!root) throw new RedactionError('invalidFile')
+    const name = sheet.getAttribute('name') ?? ''
+    const pending = new Set<string>()
+    const empty = new Set<string>()
+    const data = children(root).find(element => element.localName === 'sheetData')
+    let rowNumber = 0
+    for (const row of data ? children(data) : []) {
+      if (row.localName !== 'row') continue
+      rowNumber = row.hasAttribute('r') ? Number(row.getAttribute('r')) : rowNumber + 1
+      if (!Number.isInteger(rowNumber) || rowNumber < 1 || rowNumber > 1048576) throw new RedactionError('invalidFile')
+      let column = 0
+      for (const cell of children(row)) {
+        if (cell.localName !== 'c') continue
+        if (++cellCount > limits.cells) throw new RedactionError('tooLarge')
+        const address = cell.getAttribute('r') || XLSX.utils.encode_cell({ r: rowNumber - 1, c: column })
+        if (!/^[A-Z]{1,3}[1-9]\d{0,6}$/.test(address)) throw new RedactionError('invalidFile')
+        const position = XLSX.utils.decode_cell(address)
+        if (position.r !== rowNumber - 1 || position.c > 16383) throw new RedactionError('invalidFile')
+        column = position.c + 1
+        const content = children(cell)
+        const value = content.find(element => element.localName === 'v')?.textContent ?? undefined
+        const type = cell.getAttribute('t')
+        if (content.some(element => element.localName === 'f')) {
+          if (!validCache(value, type)) pending.add(address)
+        }
+        else if (type === 'b' && !value?.trim()) empty.add(address)
+      }
     }
-    missing.set(sheet.getAttribute('name') ?? '', cells)
+    missing.set(name, pending)
+    blanks.set(name, empty)
   }
-  return missing
+  return { missing, blanks }
 }
 
-async function preflightXls(bytes: Uint8Array): Promise<void> {
+async function preflightXls(bytes: Uint8Array): Promise<Map<number, Set<string>>> {
   preflightCompound(bytes)
   const CFB = await import('cfb/cfb.js')
   const container = CFB.read(bytes, { type: 'array' })
   if (CFB.find(container, 'EncryptedPackage') || CFB.find(container, 'EncryptionInfo')) throw new RedactionError('encrypted')
   const entry = CFB.find(container, 'Workbook') ?? CFB.find(container, 'Book')
   if (!entry?.content) throw new RedactionError('invalidFile')
-  const data = new Uint8Array(entry.content as Uint8Array), view = new DataView(data.buffer, data.byteOffset, data.byteLength)
+  const content = entry.content as Uint8Array
+  const data = content instanceof Uint8Array ? content : new Uint8Array(content)
+  const view = new DataView(data.buffer, data.byteOffset, data.byteLength)
   if (data.length < 8 || view.getUint16(0, true) !== 0x0809 || view.getUint16(4, true) !== 0x0600) throw new RedactionError('unsupportedOffice')
+  const starts = new Map<number, number>(), missing = new Map<number, Set<string>>()
+  let sheet: number | undefined
+  let count = 0
   for (let offset = 0; offset + 4 <= data.length;) {
     const type = view.getUint16(offset, true), length = view.getUint16(offset + 2, true)
     if (!type && !length) break
     if (type === 0x002f) throw new RedactionError('encrypted')
-    if (offset + 4 + length > data.length) throw new RedactionError('invalidFile')
-    offset += length + 4
+    const start = offset + 4, end = start + length
+    if (end > data.length) throw new RedactionError('invalidFile')
+    if (type === 0x0085) {
+      if (length < 8) throw new RedactionError('invalidFile')
+      if (starts.size >= limits.sheets) throw new RedactionError('tooLarge')
+      const position = view.getUint32(start, true)
+      if (position <= offset || position >= data.length || starts.has(position)) throw new RedactionError('invalidFile')
+      starts.set(position, starts.size)
+    }
+    else if (type === 0x0809 && starts.has(offset)) sheet = starts.get(offset)
+    else if (type === 0x000a) sheet = undefined
+    else if (sheet !== undefined && [0x0006, 0x0206, 0x0406, 0x0203, 0x0204, 0x0205, 0x027e, 0x00fd, 0x00bd].includes(type)) {
+      if (length < 6) throw new RedactionError('invalidFile')
+      const first = view.getUint16(start + 2, true)
+      const last = type === 0x00bd ? view.getUint16(end - 2, true) : first
+      if (last < first || last >= 256 || (type === 0x00bd && length !== (last - first + 1) * 6 + 6)) throw new RedactionError('invalidFile')
+      count += last - first + 1
+      if (count > limits.cells) throw new RedactionError('tooLarge')
+      if ([0x0006, 0x0206, 0x0406].includes(type)) {
+        if (length < 22) throw new RedactionError('invalidFile')
+        if (view.getUint16(start + 12, true) === 0xffff && view.getUint8(start + 6) === 0
+          && (end + 4 > data.length || ![0x0007, 0x0207].includes(view.getUint16(end, true)))) {
+          const cells = missing.get(sheet) ?? new Set<string>()
+          cells.add(XLSX.utils.encode_cell({ r: view.getUint16(start, true), c: view.getUint16(start + 2, true) }))
+          missing.set(sheet, cells)
+        }
+      }
+    }
+    offset = end
   }
+  return missing
 }
 
-function read(bytes: Uint8Array): WorkBook {
-  try { return XLSX.read(bytes, { type: 'array', dense: false, cellFormula: true, cellHTML: false, cellStyles: false, bookVBA: false, cellDates: false }) }
+function read(bytes: Uint8Array, valuesOnly = false): WorkBook {
+  try { return XLSX.read(bytes, { type: 'array', dense: false, cellFormula: !valuesOnly, cellHTML: false, cellStyles: false, bookVBA: false, cellDates: valuesOnly, cellNF: valuesOnly }) }
   catch { throw new RedactionError('invalidFile') }
 }
 
@@ -76,14 +152,22 @@ function safeSheetName(name: string, used: Set<string>, index: number): string {
   return value
 }
 
-export async function parseSpreadsheet(bytes: Uint8Array, format: 'xls' | 'xlsx'): Promise<FileDocument> {
+export async function readSpreadsheetWorkbook(bytes: Uint8Array, format: 'xls' | 'xlsx', valuesOnly = false) {
   const ole = bytes[0] === 0xd0 && bytes[1] === 0xcf && bytes[2] === 0x11 && bytes[3] === 0xe0
   const zip = bytes[0] === 0x50 && bytes[1] === 0x4b
   if (format === 'xlsx' && ole) throw new RedactionError('encrypted')
   if ((format === 'xls' && !ole) || (format === 'xlsx' && !zip)) throw new RedactionError('invalidFile')
-  const missing = format === 'xlsx' ? preflightXlsx(bytes) : (await preflightXls(bytes), new Map<string, Set<string>>())
-  const original = read(bytes)
-  if (!original.SheetNames.length || original.SheetNames.length > limits.sheets) throw new RedactionError('tooLarge')
+  const xlsx = format === 'xlsx' ? preflightXlsx(bytes) : undefined
+  const missingXls = format === 'xls' ? await preflightXls(bytes) : undefined
+  const workbook = read(bytes, valuesOnly)
+  if (!workbook.SheetNames.length || workbook.SheetNames.length > limits.sheets) throw new RedactionError('tooLarge')
+  if (new Set(workbook.SheetNames.map(name => name.toLowerCase())).size !== workbook.SheetNames.length) throw new RedactionError('invalidFile')
+  const missing = xlsx?.missing ?? new Map([...missingXls ?? []].map(([index, cells]) => [workbook.SheetNames[index]!, cells]))
+  return { workbook, missing, blanks: xlsx?.blanks }
+}
+
+export async function parseSpreadsheet(bytes: Uint8Array, format: 'xls' | 'xlsx'): Promise<FileDocument> {
+  const { workbook: original, missing } = await readSpreadsheetWorkbook(bytes, format)
   const segments: TextSegment[] = [], sheets: DataSheet[] = []
   const warnings = new Set<WarningCode>(['spreadsheetRebuild', 'metadataRemoved'])
   let cellCount = 0
@@ -104,7 +188,7 @@ export async function parseSpreadsheet(bytes: Uint8Array, format: 'xls' | 'xlsx'
       minColumn = Math.min(minColumn, position.c); maxColumn = Math.max(maxColumn, position.c)
       if ((maxRow - minRow + 1) * (maxColumn - minColumn + 1) > limits.sheetArea) throw new RedactionError('tooLarge')
       const cell = sheet[address] as CellObject
-      if (cell.f && (cell.v === undefined || missing.get(name)?.has(address))) { warnings.add('formulaMissing'); continue }
+      if (missing.get(name)?.has(address) || (cell.f && cell.v === undefined)) { warnings.add('formulaMissing'); continue }
       const type = cellType(cell)
       if (!type) continue
       if (typeof cell.v === 'string' && cell.v.length > limits.cellCharacters) throw new RedactionError('tooLarge')

@@ -8,13 +8,11 @@ import { exportFaceBlur, faceBlurFilename } from '~/processing/face-blur/render'
 import { formatImageBytes } from '~/processing/image-compression/image'
 import type { NormalizedRect } from '~/processing/screenshot-redactor/geometry'
 
-const { messages, localePath, t, tp } = useI18n()
+const { messages, t, tp } = useI18n()
 const tool = useLocalizedTool('face-blur')
 const category = useCategoryCopy('image-tools')
 const copy = computed(() => messages.value.pages.faceBlur)
 const guide = computed(() => messages.value.tools['face-blur'].content)
-const { localizedTools } = useLocalizedTools()
-const related = computed(() => localizedTools.value.filter(item => item.status === 'ready' && ['screenshot-redactor', 'remove-metadata', 'crop-image'].includes(item.id)))
 usePageSeo({ title: () => tool.value.seoTitle, description: () => tool.value.seoDescription })
 
 const styles = ['blur', 'pixelate', 'solid'] as const
@@ -356,7 +354,7 @@ onBeforeUnmount(() => {
       </section>
     </div>
 
-    <ToolsFacts id="face-blur" />
+    <ToolsFacts id="face-blur" :omit="['how']" />
     <div class="face-guide">
       <section>
         <h2>{{ guide.howTitle }}</h2>
@@ -368,11 +366,8 @@ onBeforeUnmount(() => {
         <h2>{{ guide.faqTitle }}</h2>
         <dl><div v-for="item in guide.faq" :key="item.question"><dt>{{ item.question }}</dt><dd>{{ item.answer }}</dd></div></dl>
       </section>
-      <section>
-        <h2>{{ guide.related }}</h2>
-        <ul><li v-for="item in related" :key="item.id"><NuxtLink :to="localePath(item.url)">{{ item.name }}</NuxtLink></li></ul>
-      </section>
     </div>
+    <ToolsGuide id="face-blur" :related-title="guide.related" />
   </TransformToolPage>
 </template>
 
@@ -408,13 +403,11 @@ onBeforeUnmount(() => {
 .face-workspace h2, legend, .face-guide h2 { margin: 0; color: var(--color-on-surface); font-size: 16px; font-weight: 600; }
 .face-guide { display: grid; gap: 24px; margin: 28px 0 0; overflow-wrap: anywhere; }
 .face-guide h2 { margin-bottom: 6px; }
-.face-guide ol, .face-guide ul, .face-guide dd { color: var(--color-secondary); font-size: 13px; line-height: 1.6; }
-.face-guide ol, .face-guide ul { padding-inline-start: 20px; }
+.face-guide ol, .face-guide dd { color: var(--color-secondary); font-size: 13px; line-height: 1.6; }
+.face-guide ol { padding-inline-start: 20px; }
 .face-guide ol { list-style: decimal; }
-.face-guide ul { list-style: disc; }
 .face-guide dl { display: grid; gap: 12px; }
 .face-guide dt { margin-bottom: 2px; font-size: 13px; font-weight: 600; }
-.face-guide a { text-decoration: underline; }
 @media (max-width: 767px) {
   .face-workspace { grid-template-columns: minmax(0, 1fr); }
   .face-file > div:first-child { flex-basis: 100%; }

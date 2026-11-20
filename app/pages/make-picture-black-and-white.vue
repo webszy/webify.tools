@@ -6,13 +6,11 @@ import { formatImageBytes } from '~/processing/image-compression/image'
 import { blackAndWhiteFilename } from '~/processing/black-and-white/image'
 
 definePageMeta({ layout: 'default' })
-const { t, messages, localePath } = useI18n()
+const { t, messages } = useI18n()
 const tool = useLocalizedTool('make-picture-black-and-white')
 const copy = computed(() => messages.value.pages.blackWhite)
 const content = computed(() => messages.value.tools['make-picture-black-and-white'].content)
 const category = useCategoryCopy('image-tools')
-const { localizedTools } = useLocalizedTools()
-const related = computed(() => localizedTools.value.filter(item => ['compress-image', 'convert-image', 'resize-image'].includes(item.id)))
 usePageSeo({ title: () => tool.value.seoTitle, description: () => tool.value.seoDescription })
 
 const {
@@ -167,7 +165,7 @@ watch([mode, threshold, mimeType], () => {
       <h2>{{ content.howTitle }}</h2>
       <ol><li v-for="(step, key) in content.steps" :key="key">{{ step }}</li></ol>
     </section>
-    <ToolsFacts id="make-picture-black-and-white" />
+    <ToolsFacts id="make-picture-black-and-white" :omit="['how']" />
     <section class="bw-content">
       <h2>{{ content.faqTitle }}</h2>
       <details v-for="(item, key) in content.faq" :key="key">
@@ -175,14 +173,7 @@ watch([mode, threshold, mimeType], () => {
         <p>{{ item.answer }}</p>
       </details>
     </section>
-    <section class="bw-content">
-      <h2>{{ content.related }}</h2>
-      <div class="bw-related">
-        <NuxtLink v-for="item in related" :key="item.id" :to="localePath(item.url)">
-          <UIcon :name="item.icon || 'i-lucide-image'" aria-hidden="true" />{{ item.name }}
-        </NuxtLink>
-      </div>
-    </section>
+    <ToolsGuide id="make-picture-black-and-white" :related-title="content.related" />
     <ImagePreviewer v-model:open="previewOpen" v-model:index="previewIndex" :items="previewItems" />
   </TransformToolPage>
 </template>
@@ -208,9 +199,6 @@ watch([mode, threshold, mimeType], () => {
 .bw-content details { padding: 16px 0; border-bottom: 1px solid var(--color-outline-variant); }
 .bw-content summary { cursor: pointer; font-size: 14px; font-weight: 500; line-height: 1.6; }
 .bw-content details p { margin-top: 10px; }
-.bw-related { display: flex; flex-wrap: wrap; gap: 12px; }
-.bw-related a { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; padding: 12px 16px; border: 1px solid var(--color-outline-variant); border-radius: 12px; font-size: 13px; overflow-wrap: anywhere; }
-.bw-related .iconify { flex: 0 0 16px; }
 @media (max-width: 767px) {
   .bw-controls { align-items: stretch; }
 }

@@ -10,7 +10,7 @@ const origin = new URL(process.argv[2] ?? 'http://localhost:3001').origin
 const evidence = process.argv[3] ?? join(tmpdir(), 'webify-face-blur-evidence')
 await mkdir(evidence, { recursive: true })
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' })
-const report = { chrome: browser.version(), passed: [], layouts: [], detections: {}, pageErrors: [], consoleErrors: [], requests: [] }
+const report = { chrome: browser.version(), passed: [], layouts: [], detections: {}, pageErrors: [], consoleErrors: [], runtimeNotices: [], requests: [] }
 const privateName = 'private-face-fixture'
 const model = '/models/face-detector/1/blaze_face_short_range.tflite'
 const fixtures = new URL('./fixtures/face-blur/', import.meta.url)
@@ -26,8 +26,9 @@ async function newContext() {
   context.on('request', (request) => {
     const url = new URL(request.url())
     if (!['http:', 'https:'].includes(url.protocol)) return
-    const telemetry = url.hostname === 'www.googletagmanager.com' && url.pathname === '/gtag/js'
-      || /(^|\.)google-analytics\.com$/.test(url.hostname) && url.pathname === '/g/collect'
+    const telemetry = url.protocol === 'https:'
+      && (url.hostname === 'www.googletagmanager.com' && ['/gtag/js', '/td', '/a'].includes(url.pathname)
+        || ['www.google.com', 'www.google-analytics.com', 'region1.google-analytics.com'].includes(url.hostname) && url.pathname === '/g/collect')
     const body = request.postData()
     const method = request.method()
     const sensitive = url.href.includes(privateName) || body?.includes(privateName)
@@ -37,7 +38,11 @@ async function newContext() {
     if (url.pathname.startsWith('/models/') || url.pathname.startsWith('/wasm/mediapipe/')) report.requests.push(url.origin + url.pathname)
   })
   page.on('pageerror', error => report.pageErrors.push(error.message))
-  page.on('console', (message) => { if (message.type() === 'error') report.consoleErrors.push(message.text()) })
+  page.on('console', (message) => {
+    const text = message.text()
+    if (text === 'INFO: Created TensorFlow Lite XNNPACK delegate for CPU.') report.runtimeNotices.push(text)
+    else if (message.type() === 'error') report.consoleErrors.push(text)
+  })
   return { context, page }
 }
 
@@ -143,7 +148,12 @@ async function exportPixels(page, mimeType) {
     ctx.drawImage(bitmap, 0, 0)
     bitmap.close()
     const pixel = (x, y) => [...ctx.getImageData(x, y, 1, 1).data]
-    return { width, height, outside: pixel(30, 50), origin: pixel(0, 0), inside: pixel(Math.floor(width / 2), Math.floor(height / 2)) }
+    const centerX = Math.floor(width / 2)
+    const centerY = Math.floor(height / 2)
+    return {
+      width, height, outside: pixel(30, 50), origin: pixel(0, 0), inside: pixel(centerX, centerY),
+      insideRow: [...ctx.getImageData(centerX - 8, centerY, 16, 1).data],
+    }
   }, { bytes: [...buffer], mimeType })
 }
 
@@ -207,6 +217,7 @@ try {
   assert.equal(await boxes(page).count(), 1)
   await draw(page, [.39, .32], [.80, .76])
   const outsidePixel = [48, 192, 80, 255]
+  const originalRow = Array.from({ length: 16 }, (_, offset) => offset % 8 < 4 ? [250, 24, 36, 255] : outsidePixel).flat()
   for (const mode of ['blur', 'pixelate', 'solid']) {
     await page.getByRole('radio', { name: faceBlurUi.en.styles[mode], exact: true }).check()
     if (mode !== 'solid') await page.getByRole('slider').first().press('ArrowRight')
@@ -224,7 +235,7 @@ try {
         return pixel.join(',') === '0,0,0,255'
       })
     }
-    else assert.notDeepEqual(png.inside, [250, 24, 36, 255])
+    else assert.notDeepEqual(png.insideRow, originalRow, `${mode} changes pixels in the selected area`)
   }
   for (const output of ['image/jpeg', 'image/webp']) {
     await page.getByRole('combobox').selectOption(output)

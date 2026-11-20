@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { ToolId } from '~/data/tools'
 import {
   FILE_TEXT_METRIC_KEYS,
   fileTextCountCopy,
@@ -20,7 +19,6 @@ definePageMeta({ layout: 'default' })
 const { t, locale, htmlLang, localePath } = useI18n()
 const tool = useLocalizedTool('file-text-count')
 const category = useCategoryCopy('text-tools')
-const { localizedTools } = useLocalizedTools()
 const userMessage = useUserMessage()
 useToolStats()
 
@@ -76,8 +74,6 @@ const metricCards = computed(() => result.value
     }))
   : [])
 
-const relatedIds = ['word-counter', 'merge-pdf', 'split-pdf', 'remove-metadata'] as const satisfies readonly ToolId[]
-const relatedTools = computed(() => relatedIds.flatMap(id => localizedTools.value.filter(item => item.id === id)))
 
 function clearStatusTimer() {
   clearTimeout(statusTimer)
@@ -264,14 +260,8 @@ onBeforeUnmount(reset)
       </dl>
     </section>
 
-    <ToolsFacts id="file-text-count" />
-
-    <section class="ftc-section ftc-related">
-      <h2>{{ content.relatedTitle }}</h2>
-      <div class="ftc-related-grid">
-        <ToolsCard v-for="item in relatedTools" :key="item.url" v-bind="item" />
-      </div>
-    </section>
+    <ToolsFacts id="file-text-count" :omit="['how']" />
+    <ToolsGuide id="file-text-count" :related-title="content.relatedTitle" />
   </div>
 </template>
 
@@ -331,20 +321,6 @@ onBeforeUnmount(reset)
 .ftc-faq { margin: 0; display: grid; gap: 16px; }
 .ftc-faq dt { color: var(--color-on-surface); font-size: 15px; font-weight: 600; line-height: 1.5; }
 .ftc-faq dd { margin: 6px 0 0; color: var(--color-secondary); font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
-.ftc-related { margin-bottom: 8px; }
-.ftc-related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.ftc-related-grid :deep(.tool-card h3),
-.ftc-related-grid :deep(.tool-card p) {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.ftc-related-grid :deep(.tool-card h3) { -webkit-line-clamp: 2; }
-.ftc-related-grid :deep(.tool-card p) { -webkit-line-clamp: 3; }
-
-@media (min-width: 880px) {
-  .ftc-related-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
 
 @media (max-width: 719px) {
   .ftc-file-card { flex-wrap: wrap; }
@@ -358,7 +334,6 @@ onBeforeUnmount(reset)
   .ftc-tool .ftc-heading p { font-size: 14px; }
   .ftc-file-card, .ftc-stats { border-radius: 14px; }
   .ftc-tool .ftc-primary-value { font-size: 40px; }
-  .ftc-related-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

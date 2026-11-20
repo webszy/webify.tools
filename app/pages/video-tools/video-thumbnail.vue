@@ -718,6 +718,7 @@ onBeforeUnmount(reset)
     </section>
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems" />
     <ToolsFacts id="video-thumbnail" />
+    <ToolsGuide id="video-thumbnail" />
   </div>
 </template>
 

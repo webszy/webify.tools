@@ -19,7 +19,7 @@ export const videoTrimmerCopy = {
         howBody: 'Select a local video and wait for the compatibility check. Drag the timeline or enter HH:MM:SS.mmm times. Choose Keep or Remove and preview the selection. Trim the video, play the exported file and download it. Fixed duration selects one clip; it does not split a video into batches.',
         faqTitle: 'Frequently asked questions',
         faq: {
-          online: { question: 'How can I trim a video online?', answer: 'Choose a supported MP4 or WebM, set the start and end, then select Trim Video. Review the exported video and download the single result.' },
+          stale: { question: 'Why is download disabled after I adjust the range?', answer: 'The previewed file was made using your previous settings. Trim again with the new range and play the new export to confirm the cut before downloading.' },
           duration: { question: 'Can I trim a video to an exact duration?', answer: 'Choose Fixed Duration and a preset or custom time down to milliseconds. The window keeps that length as you move it. Use Precise for closer boundaries; actual duration follows the video frames and audio samples.' },
           remove: { question: 'Can I remove a section from the middle of a video?', answer: 'Yes. Select the unwanted part and choose Remove Selection. Precise mode re-encodes and joins the retained beginning and end into one MP4. Removing the entire video is disabled.' },
           privacy: { question: 'Are my videos uploaded to a server?', answer: 'No. Your file, name and media metadata stay in this browser. The page and processing resources load from this site; video processing needs no account or processing API.' },
@@ -87,7 +87,7 @@ export const videoTrimmerCopy = {
         howBody: '选择本地视频，等待兼容性检查。拖动时间轴或按 HH:MM:SS.mmm 输入时间，选择保留或删除并预览。裁剪完成后播放导出文件，再下载结果。固定时长仅选择一个片段，不会将视频批量分割。',
         faqTitle: '常见问题',
         faq: {
-          online: { question: '如何在线裁剪视频？', answer: '选择支持的 MP4 或 WebM，设置开始和结束时间，再点击“裁剪视频”。检查导出的视频后，下载单个结果文件。' },
+          stale: { question: '为什么调整范围后无法下载？', answer: '当前预览是按上一次设置导出的。请按新的范围重新裁剪，播放新结果核对剪切位置，再下载。' },
           duration: { question: '可以裁剪成指定时长吗？', answer: '选择“固定时长”，再使用预设或精确到毫秒的自定义时长。移动窗口时长度保持不变。精确模式的边界更接近选择值，但实际时长仍受视频帧和音频采样限制。' },
           remove: { question: '可以删除视频中间的一段吗？', answer: '可以。选中不需要的部分，再选择“删除选中区域”。精确模式会重新编码，将前后保留内容合为一个 MP4 文件。不能删除整个视频。' },
           privacy: { question: '视频会上传到服务器吗？', answer: '不会。文件、文件名和媒体元数据均留在此浏览器中。页面和处理资源从本站加载；视频处理无需账号或处理 API。' },
@@ -137,7 +137,7 @@ export const videoTrimmerCopy = {
         introTitle: '擷取片段，或刪除不需要的部分', introBody: '這個線上影片裁剪工具可在裝置上剪切 MP4 和 WebM。拖曳兩端控制柄自由選取範圍，或鎖定指定長度後移動整個視窗。可以保留選取片段，也可以刪除影片中間的一段，將前後內容依原順序合併。',
         howTitle: '如何線上裁剪影片', howBody: '選擇本機影片，等待相容性檢查。拖曳時間軸或以 HH:MM:SS.mmm 輸入時間，選擇保留或刪除並預覽。裁剪完成後播放匯出檔案，再下載結果。固定長度僅選取一個片段，不會將影片批次分割。', faqTitle: '常見問題',
         faq: {
-          online: { question: '如何線上裁剪影片？', answer: '選擇支援的 MP4 或 WebM，設定開始和結束時間，再按一下「裁剪影片」。檢查匯出影片後，下載單一結果檔案。' },
+          stale: { question: '為什麼調整範圍後無法下載？', answer: '目前的預覽是依上一次設定匯出的。請依新範圍重新裁剪，播放新結果確認剪接位置後再下載。' },
           duration: { question: '可以裁剪成指定長度嗎？', answer: '選擇「固定長度」，再使用預設或精確到毫秒的自訂長度。移動視窗時長度維持不變。精確模式的邊界更接近選取值，但實際長度仍受影格與音訊取樣限制。' },
           remove: { question: '可以刪除影片中間的一段嗎？', answer: '可以。選取不需要的部分，再選擇「刪除選取範圍」。精確模式會重新編碼，將前後保留內容合為一個 MP4。不能刪除整部影片。' },
           privacy: { question: '影片會上傳到伺服器嗎？', answer: '不會。檔案、檔名和媒體中繼資料均留在此瀏覽器中。頁面和處理資源從本站載入；影片處理無須帳號或處理 API。' },
@@ -178,7 +178,7 @@ export const videoTrimmerCopy = {
         introTitle: '必要な場面を切り出し、不要な部分を削除', introBody: 'MP4やWebMを端末内でカットするオンライン動画トリミングツールです。両端のハンドルで自由に範囲を選ぶか、長さを固定して選択範囲を移動できます。選択部分を残すほか、途中の不要な場面を削除し、前後を元の順に結合できます。',
         howTitle: 'オンラインで動画をトリミングする方法', howBody: '端末の動画を選び、互換性の確認を待ちます。タイムラインをドラッグするか、HH:MM:SS.mmm形式で時刻を入力します。残す・削除を選んでプレビューし、トリミング後に出力ファイルを再生してダウンロードします。固定の長さは1つの範囲を指定する機能で、一括分割ではありません。', faqTitle: 'よくある質問',
         faq: {
-          online: { question: 'オンラインで動画をトリミングするには？', answer: '対応するMP4またはWebMを選び、開始と終了を設定して「動画をトリミング」を押します。出力動画を確認し、1つの結果ファイルをダウンロードしてください。' },
+          stale: { question: '範囲を変えるとダウンロードできなくなるのはなぜですか？', answer: '表示中の出力は前の設定で作成したものです。新しい範囲でもう一度トリミングし、再生して切り出し位置を確認してから保存してください。' },
           duration: { question: '長さを指定して切り出せますか？', answer: '「長さを固定」でプリセットまたはミリ秒までのカスタム値を指定します。移動しても長さは変わりません。精密モードでは指定境界に近づけますが、実際の長さは映像フレームと音声サンプルに依存します。' },
           remove: { question: '動画の途中だけを削除できますか？', answer: 'はい。不要な範囲を選び「選択部分を削除」を選択します。精密モードで再エンコードし、前後を1本のMP4に結合します。動画全体の削除はできません。' },
           privacy: { question: '動画はサーバーにアップロードされますか？', answer: 'いいえ。ファイル、ファイル名、メディアのメタデータはこのブラウザ内に留まります。ページと処理用リソースは当サイトから読み込みますが、動画処理にアカウントや処理APIは不要です。' },
@@ -217,7 +217,7 @@ export const videoTrimmerCopy = {
         introTitle: 'Corta un clip o elimina una parte no deseada', introBody: 'Este recortador de videos online corta MP4 y WebM en tu dispositivo. Mueve los dos controles para elegir un intervalo libre, o fija una duración y desliza la ventana. Conserva el clip seleccionado o elimina una sección del medio y une el resto en su orden original.',
         howTitle: 'Cómo recortar un video online', howBody: 'Selecciona un video local y espera la comprobación de compatibilidad. Arrastra la línea de tiempo o introduce tiempos en formato HH:MM:SS.mmm. Elige Conservar o Eliminar y previsualiza. Recorta el video, reproduce el archivo exportado y descárgalo. La duración fija selecciona un solo clip; no divide el video en lotes.', faqTitle: 'Preguntas frecuentes',
         faq: {
-          online: { question: '¿Cómo puedo recortar un video online?', answer: 'Elige un MP4 o WebM compatible, define el inicio y el final y pulsa Recortar video. Revisa el video exportado y descarga el único archivo resultante.' },
+          stale: { question: '¿Por qué se desactiva la descarga al cambiar el intervalo?', answer: 'El archivo de la vista previa corresponde a los ajustes anteriores. Vuelve a recortar con el nuevo intervalo y reproduce el resultado para comprobar el corte antes de descargarlo.' },
           duration: { question: '¿Puedo recortar un video a una duración exacta?', answer: 'Elige Duración fija y un valor predefinido o personalizado con milisegundos. La ventana conserva esa longitud al moverla. Preciso aproxima mejor los límites; la duración real depende de los fotogramas y las muestras de audio.' },
           remove: { question: '¿Puedo eliminar una sección del medio de un video?', answer: 'Sí. Selecciona la parte no deseada y elige Eliminar selección. Preciso recodifica y une el principio y el final conservados en un solo MP4. No se permite eliminar todo el video.' },
           privacy: { question: '¿Se suben mis videos a un servidor?', answer: 'No. El archivo, su nombre y sus metadatos permanecen en este navegador. La página y los recursos de procesamiento se cargan desde este sitio; no necesitas una cuenta ni una API de procesamiento.' },

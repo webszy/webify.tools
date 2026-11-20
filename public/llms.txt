@@ -16,6 +16,7 @@ Use available tools without signing in or creating an account.
 - [Compress Image](https://webify.tools/en/image-tools/compress-image): Compress JPEG, WebP, and PNG images directly in your browser.
 - [Resize Image](https://webify.tools/en/image-tools/resize-image): Resize image dimensions directly in your browser.
 - [Image Converter](https://webify.tools/en/image-tools/convert-image): Convert images between common formats directly in your browser.
+- [QR Generator](https://webify.tools/en/qr-generator): Turn text, URLs, or UTF-8 TXT files into static black and white QR codes in your browser.
 - [Face Blur Tool](https://webify.tools/en/image-tools/face-blur): Detect faces in photos and blur, pixelate, or cover the areas you choose, right in your browser.
 - [Make Picture Black and White](https://webify.tools/en/make-picture-black-and-white): Convert any picture to black and white online. Free, private, and processed entirely in your browser.
 - [Sprite Normal Map Generator](https://webify.tools/en/image-tools/sprite-normal-map-generator): Turn a PNG sprite or sprite sheet into a normal map. Tune the surface relief, move a light across the sprite, and export at the original pixel size.
@@ -24,7 +25,9 @@ Use available tools without signing in or creating an account.
 - [Compress Images with pngdeer](https://webify.tools/en/image-tools/compress-image-with-pngdeer): Compress PNG, animated APNG and JPEG images with automatic perceptual quality optimization, entirely in your browser.
 - [PNG Optimizer](https://webify.tools/en/image-tools/png-optimizer): Optimize PNG images without losing image quality.
 - [App Icon Alpha Remover](https://webify.tools/en/image-tools/app-icon-alpha-remover): Remove alpha channels from PNG app icons. Create opaque RGB PNG files directly in your browser.
+- [Favicon Generator](https://webify.tools/en/favicon-generator): Turn one image into website favicons, an Apple Touch Icon, and PWA icons. Preview them and download a ready-to-use ZIP.
 - [SVG Optimizer](https://webify.tools/en/image-tools/svg-optimizer): Compress SVG files in your browser. Compare previews and code, choose precision, and download the result.
+- [SVG Animation Presets](https://webify.tools/en/image-tools/svg-animation-presets): Upload or paste an SVG, preview ten animation effects, and export animated SVG, CSS, or HTML.
 
 ## Document Tools
 
@@ -35,6 +38,8 @@ Use available tools without signing in or creating an account.
 - [Merge PDF](https://webify.tools/en/document-tools/merge-pdf): Combine multiple PDF files into one.
 - [Split PDF](https://webify.tools/en/document-tools/split-pdf): Split a PDF by page or custom ranges.
 - [Document Viewer](https://webify.tools/en/document-tools/document-viewer): Open PDF, DOC, DOCX, TXT and Markdown files in your browser and read them without uploading anything.
+- [Markdown to HTML](https://webify.tools/en/document-tools/markdown-to-html): Turn Markdown into HTML in your browser with a live preview, copyable code, and an HTML file you can download.
+- [Document Field Extractor](https://webify.tools/en/document-tools/document-field-extractor): Extract named fields from PDF, Word, Excel, plain text, or Markdown and save the results as JSON.
 
 ## Text Tools
 
@@ -47,8 +52,8 @@ Use available tools without signing in or creating an account.
 - [Video Tools](https://webify.tools/en/video-tools): Extract frames, create thumbnails and contact sheets, and remove audio from videos in your browser.
 - [Video Trimmer](https://webify.tools/en/video-trimmer): Trim videos directly in your browser. No uploads required.
 - [Video Frame Extractor](https://webify.tools/en/video-tools/video-frame-extractor): Extract still frames from a video directly in your browser.
-- [Video Thumbnail Generator](https://webify.tools/en/video-tools/video-thumbnail): Create custom video thumbnails from any frame. Crop, add text, and download your cover image — right in your browser.
-- [Video Contact Sheet Generator](https://webify.tools/en/video-tools/video-contact-sheet): Capture frames at even intervals from an MP4 or WebM video and combine them into one image with timestamps.
+- [Video Thumbnail Generator](https://webify.tools/en/video-tools/video-thumbnail): Make a cover from a local video frame. Crop the image, add an optional title and save it in your browser.
+- [Video Contact Sheet Generator](https://webify.tools/en/video-tools/video-contact-sheet): Arrange evenly spaced frames from an MP4 or WebM in one image, with optional timestamps.
 - [Remove Audio from Video](https://webify.tools/en/video-tools/video-mute): Remove audio tracks from an MP4 or WebM video in your browser without re-encoding the picture.
 - [Increase Video Volume Online](https://webify.tools/en/video-tools/increase-video-volume): Make quiet videos louder with LUFS-based volume normalization. Adjust audio locally in your browser without uploading your video.
 - [Decrease Video Volume Online](https://webify.tools/en/video-tools/decrease-video-volume): Reduce loud video audio with LUFS-based normalization. Set a target loudness and process your video privately in your browser.
@@ -67,11 +72,18 @@ Use available tools without signing in or creating an account.
 - [Metadata Tools](https://webify.tools/en/metadata-tools): Inspect EXIF, GPS, and other image metadata in your browser.
 - [EXIF Viewer](https://webify.tools/en/metadata-tools/exif-viewer): View EXIF and image metadata directly in your browser.
 
+## Developer Tools
+
+- [Developer Tools](https://webify.tools/en/developer-tools): Compare memory requirements for local LLMs and review Android TV packages to create ADB scripts in your browser.
+- [Local LLM Hardware Calculator](https://webify.tools/en/local-llm-hardware-calculator): Find local LLMs that fit your GPU, unified memory, or system RAM. Estimate GGUF weights, KV cache, and runtime headroom in your browser.
+- [Android TV Debloat](https://webify.tools/en/android-tv-debloat): Review the apps installed on your Android TV or Google TV and create matching ADB scripts to disable and re-enable the packages you select.
+
 ## General Information
 
 - [Featured Tools](https://webify.tools/en/popular-tools)
 - [About Webify.tools](https://webify.tools/en/about)
 - [Frequently Asked Questions](https://webify.tools/en/faq)
+- [Changelog](https://webify.tools/en/changelog)
 - [Privacy Policy](https://webify.tools/en/privacy)
 - [Terms of Use](https://webify.tools/en/terms)
 - [Comprehensive documentation](https://webify.tools/llms-full.txt)

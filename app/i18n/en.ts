@@ -1,4 +1,5 @@
 import { faceBlurTools, faceBlurUi } from './face-blur'
+import { changelogCopy } from './changelog'
 import { printToolsCopy } from './print-tools'
 import { smartPrintCopy } from './smart-print'
 import { spriteNormalMapCopy } from './sprite-normal-map'
@@ -7,8 +8,15 @@ import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
 import { blackAndWhiteCopy } from './black-and-white'
 import { documentMetadataCopy } from './document-metadata'
+import { fieldExtractorCopy } from './document-field-extractor'
+import { markdownToHtmlCopy } from './markdown-to-html'
 import { videoLoudnessCopy } from './video-loudness'
 import { videoTrimmerCopy } from './video-trimmer'
+import { svgAnimationCopy } from './svg-animation'
+import { qrGeneratorCopy } from './qr-generator'
+import { localLlmHardwareCopy } from './local-llm-hardware'
+import { androidTvDebloatCopy } from './android-tv-debloat'
+import { faviconCopy } from './favicon-generator'
 import type { ToolCategorySlug } from '~/data/tool-categories'
 import type { HomeCategory } from '~/data/home-categories'
 import type { ToolId } from '~/data/tools'
@@ -17,6 +25,7 @@ import type { DeepString } from './translate'
 const plural = (one: string, other: string) => ({ one, other })
 
 export const en = {
+  changelog: changelogCopy.en,
   common: {
     home: 'Home',
     breadcrumb: 'Breadcrumb',
@@ -294,6 +303,12 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       short: 'Metadata',
       hint: 'EXIF and GPS',
     },
+    'developer-tools': {
+      name: 'Developer Tools',
+      description: 'Compare memory requirements for local LLMs and review Android TV packages to create ADB scripts in your browser.',
+      short: 'Developer',
+      hint: 'Local LLM hardware and Android TV ADB',
+    },
   },
   // Homepage taxonomy copy. Display names for `homeCategories` ids, independent
   // from the URL category copy above.
@@ -344,10 +359,16 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     'smart-print': smartPrintCopy.en.tool,
     ...printToolsCopy.en,
     'make-picture-black-and-white': blackAndWhiteCopy.en.tool,
+    'qr-generator': qrGeneratorCopy.en,
+    'local-llm-hardware-calculator': localLlmHardwareCopy.en,
+    'android-tv-debloat': androidTvDebloatCopy.en,
     'video-trimmer': videoTrimmerCopy['en'].tool,
+    'favicon-generator': faviconCopy.en.tool,
     'sensitive-text-redactor': sensitiveRedactorCopy['en'].text,
     'sensitive-file-redactor': sensitiveRedactorCopy['en'].file,
     'document-metadata-remover': documentMetadataCopy.en.tool,
+    'document-field-extractor': fieldExtractorCopy.en.tool,
+    'markdown-to-html': markdownToHtmlCopy.en.tool,
     'increase-video-volume': videoLoudnessCopy['en'].increase,
     'decrease-video-volume': videoLoudnessCopy['en'].decrease,
     'exif-viewer': {
@@ -424,7 +445,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       detail: 'Removes GPS & EXIF',
       badge: 'Privacy',
       seoTitle: 'Remove EXIF & GPS Metadata From Photos | Webify',
-      seoDescription: 'Strip EXIF, GPS, and other hidden metadata from images in your browser before you share them. No uploads, no account.',
+      seoDescription: 'Remove capture details and GPS tags from static JPG, PNG and WebP photos. Download a copy in the original format without re-encoding the image.',
     },
     'resize-image': {
       facts: {
@@ -517,6 +538,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       seoTitle: 'Remove Alpha Channel from PNG App Icons | Webify',
       seoDescription: 'Remove the alpha channel from a PNG app icon and download an opaque 8-bit RGB PNG. The image stays in your browser.',
     },
+    'svg-animation-presets': svgAnimationCopy.en.tool,
     'svg-optimizer': {
       facts: {
         input: 'One SVG file up to 5 MiB.',
@@ -564,10 +586,10 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     },
     'document-viewer': {
       facts: {
-        input: 'One PDF, DOC, DOCX, TXT or Markdown file, up to 50 MB.',
+        input: 'One PDF, DOC, DOCX, TXT or Markdown file, up to 50 MiB.',
         output: 'An in-browser document preview; the source file is not edited.',
         how: 'Choose a file, read the preview or scroll through PDF pages, then close it or open another file.',
-        limitations: 'Password-protected files and mismatched formats are unsupported. Legacy DOC shows body text only. TXT previews are limited to 200,000 characters. Layout may differ from the original; scripts, macros and remote images are not loaded.',
+        limitations: 'Password-protected files and mismatched formats are unsupported. TXT previews show up to 200,000 characters. Word layout may differ from the original.',
       },
       name: 'Document Viewer',
       description: 'Open PDF, DOC, DOCX, TXT and Markdown files in your browser and read them without uploading anything.',
@@ -575,7 +597,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       detail: 'PDF · DOC · DOCX · TXT · Markdown',
       badge: '',
       seoTitle: 'Document Viewer: Open PDF, Word & Text Files Privately | Webify',
-      seoDescription: 'Open and preview PDF, DOC, DOCX, TXT and Markdown files directly in your browser. Files are read on your device and never uploaded, and scripts, macros and remote images are blocked.',
+      seoDescription: 'Preview PDF, Word, TXT and Markdown files on your device. Browse PDF pages or read the available document content without uploading the original.',
     },
     'word-counter': {
       facts: {
@@ -615,12 +637,12 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
         limitations: 'No URLs or batch processing. Large source frames are scaled down to at most 4096 pixels per edge and 16 million pixels; images are never upscaled. Titles must fit within three lines.',
       },
       name: 'Video Thumbnail Generator',
-      description: 'Create custom video thumbnails from any frame. Crop, add text, and download your cover image — right in your browser.',
+      description: 'Make a cover from a local video frame. Crop the image, add an optional title and save it in your browser.',
       keywords: 'video thumbnail generator make thumbnail from video video cover image youtube thumbnail from frame thumbnail with text',
       detail: 'Frame · Crop · Title',
       badge: '',
-      seoTitle: 'Video Thumbnail Generator — Make a Cover From Any Frame | Webify',
-      seoDescription: 'Pick a frame from a local video, crop it to 16:9, 9:16 or 1:1, add a title, and export a PNG or JPG thumbnail in your browser. Nothing is uploaded.',
+      seoTitle: 'Video Thumbnail Generator — Crop and Title a Frame | Webify',
+      seoDescription: 'Pick a frame from a decodable MP4 or WebM, crop it to 16:9, 9:16 or 1:1 and add an optional title. Save your cover as PNG or JPG without uploading.',
     },
     'video-contact-sheet': {
       facts: {
@@ -630,12 +652,12 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
         limitations: 'No URLs, batch processing, scene detection or custom sample times. Frames are not upscaled and are limited to 480 pixels on their longest edge. The output is limited to 4096 pixels per edge and 16 million pixels.',
       },
       name: 'Video Contact Sheet Generator',
-      description: 'Capture frames at even intervals from an MP4 or WebM video and combine them into one image with timestamps.',
+      description: 'Arrange evenly spaced frames from an MP4 or WebM in one image, with optional timestamps.',
       keywords: 'video contact sheet generator contact sheet from video video thumbnail grid storyboard frame overview',
       detail: 'Configurable grids',
       badge: '',
       seoTitle: 'Video Contact Sheet Generator — MP4 & WebM Frame Grid | Webify',
-      seoDescription: 'Capture frames at even intervals from an MP4 or WebM video and combine them into one timestamped image. Choose 4–25 frames, grid columns, spacing and background, then download PNG or JPG. Nothing is uploaded.',
+      seoDescription: 'Make a PNG or JPG contact sheet from an MP4 or WebM. Choose 4, 9, 16 or 25 frames, set the grid columns and include timestamps if needed.',
     },
     'video-mute': {
       facts: {
@@ -876,11 +898,15 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
   pages: {
     faceBlur: faceBlurUi['en'],
     spriteNormals: spriteNormalMapCopy['en'].ui,
+    svgAnimation: svgAnimationCopy.en.ui,
     smartPrint: smartPrintCopy.en.ui,
     blackWhite: blackAndWhiteCopy.en.ui,
     trimmer: videoTrimmerCopy['en'].ui,
+    favicon: faviconCopy.en.ui,
     redaction: sensitiveRedactorCopy['en'].ui,
     documentMetadata: documentMetadataCopy.en.ui,
+    fieldExtractor: fieldExtractorCopy.en.ui,
+    markdownToHtml: markdownToHtmlCopy.en.ui,
     pngdeer: pngdeerCopy['en'].ui,
     loudness: videoLoudnessCopy['en'].ui,
     compress: {
@@ -1730,7 +1756,7 @@ The tools are not legal, financial, medical, or other professional advice. Do no
 export type Messages = DeepString<typeof en>
 
 export interface ToolCopy {
-  facts?: { input: string, output: string, how: string, limitations: string }
+  facts?: { input: string, output: string, how: string, limitations: string, privacy?: string }
   name: string
   description: string
   keywords: string

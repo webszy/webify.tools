@@ -70,7 +70,14 @@ test('initial hydration queues one page view with the rendered title and sanitiz
 })
 
 test('sensitive editors never initialize analytics and disable it across SPA navigation', async () => {
-  for (const initialPath of ['/en/privacy-tools/sensitive-text-redactor', '/zh-cn/privacy-tools/sensitive-file-redactor', '/en/PRIVACY-TOOLS/SENSITIVE-TEXT-REDACTOR']) {
+  for (const initialPath of [
+    '/en/privacy-tools/sensitive-text-redactor', '/zh-cn/privacy-tools/sensitive-file-redactor',
+    '/en/PRIVACY-TOOLS/SENSITIVE-TEXT-REDACTOR', '/ja/document-tools/document-field-extractor',
+    '/es/document-tools/markdown-to-html',
+    '/ja/qr-generator',
+    '/zh-tw/local-llm-hardware-calculator',
+    '/es/android-tv-debloat',
+  ]) {
     const initial = createApp({ initialPath })
     assert.equal(initial.scripts.length, 0)
     assert.equal(initial.commands().length, 0)
@@ -78,9 +85,18 @@ test('sensitive editors never initialize analytics and disable it across SPA nav
   }
   const app = createApp()
   await app.hydrate()
-  await app.navigate('https://webify.tools/en/privacy-tools/sensitive-text-redactor', 'Sensitive Text Redactor')
-  assert.equal(app.window['ga-disable-G-01SV8MRTCG'], true)
-  assert.equal(app.views().length, 1)
+  for (const [path, title] of [
+    ['/en/privacy-tools/sensitive-text-redactor', 'Sensitive Text Redactor'],
+    ['/en/document-tools/document-field-extractor', 'Document Field Extractor'],
+    ['/en/document-tools/markdown-to-html', 'Markdown to HTML Converter'],
+    ['/en/qr-generator', 'QR Generator'],
+    ['/en/local-llm-hardware-calculator', 'Local LLM Hardware Calculator'],
+    ['/en/android-tv-debloat', 'Android TV Debloat'],
+  ]) {
+    await app.navigate(`https://webify.tools${path}`, title)
+    assert.equal(app.window['ga-disable-G-01SV8MRTCG'], true)
+    assert.equal(app.views().length, 1)
+  }
   await app.navigate('https://webify.tools/en/about', 'About')
   assert.equal(app.window['ga-disable-G-01SV8MRTCG'], false)
   assert.equal(app.views().length, 2)

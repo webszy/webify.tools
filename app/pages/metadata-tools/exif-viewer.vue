@@ -226,6 +226,7 @@ onBeforeUnmount(reset)
 
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems" />
     <ToolsFacts id="exif-viewer" />
+    <ToolsGuide id="exif-viewer" />
   </div>
 </template>
 

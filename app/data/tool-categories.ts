@@ -6,6 +6,7 @@ export const toolCategories = [
   { slug: 'video-tools' },
   { slug: 'privacy-tools' },
   { slug: 'metadata-tools' },
+  { slug: 'developer-tools' },
 ] as const
 
 export type ToolCategorySlug = typeof toolCategories[number]['slug']

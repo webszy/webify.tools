@@ -8,7 +8,7 @@ import { isIndexablePublicPath } from '~/utils/public-paths'
 import { pageCanonicalUrl } from '~/utils/locale-seo'
 
 definePageMeta({ layout: 'default' })
-const { t, htmlLang, messages, localePath, locale } = useI18n()
+const { t, htmlLang, messages, locale } = useI18n()
 const config = useRuntimeConfig()
 const route = useRoute()
 const tool = useLocalizedTool('document-metadata-remover')
@@ -39,8 +39,6 @@ const outputCard = useTemplateRef<HTMLElement>('outputCard')
 const pickerVersion = ref(0)
 const removableCount = computed(() => inspection.value?.metadata.filter(entry => entry.removable).length ?? 0)
 const warnings = computed(() => result.value?.warnings ?? inspection.value?.warnings ?? [])
-const { localizedTools } = useLocalizedTools()
-const related = computed(() => localizedTools.value.filter(item => ['remove-metadata', 'sensitive-file-redactor', 'sensitive-text-redactor', 'document-viewer'].includes(item.id)))
 const id = useId()
 
 async function selectFile(files: File[]) {
@@ -135,16 +133,15 @@ watch(result, async (value) => {
           <h2 :id="`${id}-privacy`">{{ t('pages.documentMetadata.local') }}</h2>
           <p>{{ t('pages.documentMetadata.privacy') }}</p>
           <p>{{ t('pages.documentMetadata.limits') }}</p>
-          <details><summary>{{ t('toolFacts.limitations') }}</summary><p>{{ tool.facts.limitations }}</p></details>
           <ul v-if="warnings.length" data-metadata-warnings><li v-for="warning in warnings.filter(value => value !== 'scope')" :key="warning">{{ t(`pages.documentMetadata.warnings.${warning}`) }}</li></ul>
         </div>
       </aside>
     </div>
 
-    <ToolsFacts id="document-metadata-remover" />
+    <ToolsFacts id="document-metadata-remover" :omit="['how']" />
     <section class="metadata-content" :aria-labelledby="`${id}-how`"><h2 :id="`${id}-how`">{{ content.howTitle }}</h2><ol><li v-for="(step, key) in content.steps" :key="key">{{ step }}</li></ol></section>
-    <section class="metadata-content" :aria-labelledby="`${id}-faq`"><h2 :id="`${id}-faq`">{{ content.faqTitle }}</h2><details v-for="(item, key) in content.faq" :key="key"><summary>{{ item.question }}</summary><p>{{ item.answer }}</p></details></section>
-    <section class="metadata-content" :aria-labelledby="`${id}-related`"><h2 :id="`${id}-related`">{{ content.related }}</h2><div class="related-tools"><NuxtLink v-for="item in related" :key="item.id" :to="localePath(item.url)"><UIcon :name="item.icon || 'i-lucide-file'" aria-hidden="true" /><span>{{ item.name }}</span><UIcon name="i-lucide-arrow-up-right" aria-hidden="true" /></NuxtLink></div></section>
+    <section id="faq" class="metadata-content" :aria-labelledby="`${id}-faq`"><h2 :id="`${id}-faq`">{{ content.faqTitle }}</h2><details v-for="(item, key) in content.faq" :key="key"><summary>{{ item.question }}</summary><p>{{ item.answer }}</p></details></section>
+    <ToolsGuide id="document-metadata-remover" :related-title="content.related" />
   </TransformToolPage>
 </template>
 
@@ -194,11 +191,6 @@ watch(result, async (value) => {
 .metadata-content details + details { border-top: 1px solid var(--color-outline-variant); }
 .metadata-content summary { min-height: 48px; padding: 15px 0; cursor: pointer; color: var(--color-on-surface); font-size: 14px; font-weight: 500; }
 .metadata-content details p { padding-bottom: 18px; }
-.related-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.related-tools a { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 14px; border: 1px solid var(--color-outline-variant); border-radius: 12px; font-size: 13px; }
-.related-tools a > span { flex: 1; }
-.related-tools .iconify { flex-shrink: 0; color: var(--color-secondary); }
-.related-tools a:hover { border-color: var(--color-primary); }
 @keyframes metadata-spin { to { transform: rotate(360deg); } }
 @media (max-width: 479px) {
   .file-heading, .panel-heading { padding: 16px; }
@@ -206,7 +198,6 @@ watch(result, async (value) => {
   .panel-actions, .download-bar { align-items: stretch; flex-direction: column; padding: 14px; }
   .panel-actions > button, .download-bar > button { width: 100%; }
   .privacy-note { padding: 16px; }
-  .related-tools { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .metadata-spinner { animation: none; } }
 </style>

@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict'
 import { writeFile } from 'node:fs/promises'
+import { JSDOM } from 'jsdom'
 import { supportedLocales } from '../app/config/locales.ts'
 import { siteConfig } from '../app/config/siteConfig.ts'
 import { tools } from '../app/data/tools.ts'
 import { toolCategories } from '../app/data/tool-categories.ts'
 import { en } from '../app/i18n/en.ts'
+import { checkToolEditorial, toolFaq, visibleText } from './lib/tool-editorial.mjs'
 
 // Read SSR HTML before any upload or interaction. Also run check:seo for Phase 2A regressions.
 const [baseUrl = 'http://localhost:3001', siteUrl = 'http://localhost:3000', reportPath] = process.argv.slice(2)
@@ -13,9 +15,16 @@ for (const { code } of supportedLocales) {
   if (code !== 'en') catalogs[code] = (await import(`../app/i18n/${code}.ts`)).messages
 }
 const pages = [
-  '/', '/about', '/privacy', '/terms', '/refund-policy',
+  '/', '/about', '/privacy', '/terms', '/refund-policy', '/changelog',
   ...toolCategories.map(category => `/${category.slug}`), ...tools.map(tool => tool.url),
 ]
+const faqIds = {
+  'document-field-extractor': 'document-field-extractor-faq',
+  'document-metadata-remover': 'faq',
+  'markdown-to-html': 'markdown-to-html-faq',
+  'local-llm-hardware-calculator': 'local-llm-hardware-calculator-faq',
+  'android-tv-debloat': 'android-tv-debloat-faq',
+}
 function decode(value) {
   const entities = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>' }
   return value.replace(/&(#x[\da-f]+|#\d+|amp|quot|apos|lt|gt);/gi, (_, key) => key[0] === '#'
@@ -58,6 +67,7 @@ async function check(locale, path) {
   }
   const tool = tools.find(item => item.url === path)
   const apps = nodes.filter(node => node['@type'] === 'WebApplication')
+  let editorial
   assert.equal(apps.length, tool?.status === 'ready' ? 1 : 0, 'Only ready tools have WebApplication')
   if (apps.length) {
     const copy = messages.tools[tool.id]
@@ -67,15 +77,29 @@ async function check(locale, path) {
     assert.equal(apps[0].inLanguage, locale.htmlLang)
     assert.ok(textContent(html).includes(copy.name), 'Tool name in ordinary HTML')
     assert.ok(textContent(html).includes(copy.description), 'Purpose in ordinary HTML')
-    const section = html.match(/<section\b[^>]*class="tool-facts"[^>]*>([\s\S]*?)<\/section>/)?.[1]
-    assert.ok(section, 'Tool facts visible before choosing a file')
-    const visible = textContent(section)
-    for (const value of Object.values(copy.facts)) assert.ok(visible.includes(value.replace(/\s+/g, ' ')), 'Localized fact in HTML')
-    assert.ok(visible.includes(messages.toolFacts.localProcessing), 'Local processing and load requirements')
+    const main = JSDOM.fragment(html).querySelector('main')
+    assert.ok(main, 'Tool renders a main landmark')
+    editorial = checkToolEditorial(main, tool, messages, locale.code)
+    const faq = nodes.filter(node => node['@type'] === 'FAQPage')
+    const faqId = faqIds[tool.id]
+    assert.equal(faq.length, faqId ? 1 : 0, 'FAQPage is only used by tools with existing FAQ markup')
+    if (faqId) {
+      assert.equal(faq[0]['@id'], `${url}#${faqId}`)
+      assert.equal(faq[0].inLanguage, locale.htmlLang)
+      const items = toolFaq(tool.id, messages, locale.code)
+      assert.deepEqual(faq[0].mainEntity, items.map(({ question, answer }) => ({
+        '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer },
+      })), 'Schema matches the localized questions and answers rendered in main')
+    }
+    if (['local-llm-hardware-calculator', 'android-tv-debloat'].includes(tool.id)) {
+      for (const { title, body } of Object.values(copy.content.sections)) {
+        assert.ok(textContent(html).includes(title) && textContent(html).includes(body), 'Localized guide sections in HTML')
+      }
+    }
     if (tool.id === 'face-blur') {
-      const section = html.match(/<div\b[^>]*class="face-guide"[^>]*>([\s\S]*?)<\/ul>\s*<\/section>/)?.[1]
+      const section = main.querySelector('.face-guide')
       assert.ok(section, 'Face Blur guide and FAQ are rendered before image selection')
-      const visible = textContent(section)
+      const visible = visibleText(section)
       const { content } = copy
       for (const value of [content.methodBody, content.stylesBody, ...Object.values(content.steps), ...Object.values(content.faq).flatMap(({ question, answer }) => [question, answer])]) {
         assert.ok(visible.includes(value), 'Localized Face Blur guidance in HTML')
@@ -121,7 +145,7 @@ async function check(locale, path) {
   if (['/about', '/privacy', '/terms'].includes(path)) {
     assert.ok(html.includes(`mailto:${siteConfig.contact.email}`), 'Configured email is published')
   }
-  return { locale: locale.code, path: localized, schemas: nodes.map(node => node['@type']), status: 'passed' }
+  return { locale: locale.code, path: localized, schemas: nodes.map(node => node['@type']), editorial, status: 'passed' }
 }
 const cases = supportedLocales.flatMap(locale => pages.map(path => ({ locale, path })))
 for (let offset = 0; offset < cases.length; offset += 4) {
@@ -134,7 +158,7 @@ const robots = await fetch(new URL('/robots.txt', baseUrl), { signal: AbortSigna
 assert.equal(robots.status, 200)
 assert.match(await robots.text(), /User-agent: \*\s+Allow: \/\s/)
 const failed = results.filter(result => result.status === 'failed')
-console.log(`GEO audit: ${results.length - failed.length}/${cases.length} rendered page/language cases passed; ${tools.filter(tool => tool.status === 'ready').length * supportedLocales.length} ready tool fact blocks checked.`)
+console.log(`GEO audit: ${results.length - failed.length}/${cases.length} rendered page/language cases passed; ${results.filter(result => result.editorial).length} localized tool explanations verified.`)
 if (reportPath) await writeFile(reportPath, `${JSON.stringify({ baseUrl, siteUrl, results }, null, 2)}\n`)
 if (failed.length) {
   console.error(failed.map(result => `${result.path}: ${result.error}`).join('\n'))

@@ -1,4 +1,5 @@
 import { faceBlurTools, faceBlurUi } from './face-blur'
+import { changelogCopy } from './changelog'
 import { printToolsCopy } from './print-tools'
 import { smartPrintCopy } from './smart-print'
 import { spriteNormalMapCopy } from './sprite-normal-map'
@@ -7,11 +8,19 @@ import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
 import { blackAndWhiteCopy } from './black-and-white'
 import { documentMetadataCopy } from './document-metadata'
+import { fieldExtractorCopy } from './document-field-extractor'
+import { markdownToHtmlCopy } from './markdown-to-html'
 import { videoLoudnessCopy } from './video-loudness'
 import { videoTrimmerCopy } from './video-trimmer'
+import { svgAnimationCopy } from './svg-animation'
+import { qrGeneratorCopy } from './qr-generator'
+import { localLlmHardwareCopy } from './local-llm-hardware'
+import { androidTvDebloatCopy } from './android-tv-debloat'
+import { faviconCopy } from './favicon-generator'
 import type { Messages } from './en'
 
 export const messages = {
+  changelog: changelogCopy.es,
   common: {
     home: 'Inicio',
     breadcrumb: 'Ruta de navegación',
@@ -289,6 +298,12 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       short: 'Metadatos',
       hint: 'EXIF y GPS',
     },
+    'developer-tools': {
+      name: 'Herramientas para desarrolladores',
+      description: 'Compara los requisitos de memoria de modelos locales y revisa paquetes de Android TV para crear scripts de ADB en el navegador.',
+      short: 'Desarrollo',
+      hint: 'Hardware para LLM locales y ADB para Android TV',
+    },
   },
   homeCategories: {
     image: {
@@ -337,10 +352,16 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     'smart-print': smartPrintCopy.es.tool,
     ...printToolsCopy.es,
     'make-picture-black-and-white': blackAndWhiteCopy.es.tool,
+    'qr-generator': qrGeneratorCopy.es,
+    'local-llm-hardware-calculator': localLlmHardwareCopy.es,
+    'android-tv-debloat': androidTvDebloatCopy.es,
     'video-trimmer': videoTrimmerCopy['es'].tool,
+    'favicon-generator': faviconCopy.es.tool,
     'sensitive-text-redactor': sensitiveRedactorCopy['es'].text,
     'sensitive-file-redactor': sensitiveRedactorCopy['es'].file,
     'document-metadata-remover': documentMetadataCopy.es.tool,
+    'document-field-extractor': fieldExtractorCopy.es.tool,
+    'markdown-to-html': markdownToHtmlCopy.es.tool,
     'increase-video-volume': videoLoudnessCopy['es'].increase,
     'decrease-video-volume': videoLoudnessCopy['es'].decrease,
     'exif-viewer': {
@@ -417,7 +438,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       detail: 'Quita GPS y EXIF',
       badge: 'Privacidad',
       seoTitle: 'Quitar metadatos EXIF y GPS de las fotos | Webify',
-      seoDescription: 'Elimina los metadatos EXIF, GPS y otros datos ocultos de las imágenes en tu navegador antes de compartirlas. Sin subidas ni cuentas.',
+      seoDescription: 'Elimina los datos de captura y las etiquetas GPS de fotos estáticas JPG, PNG y WebP. Descarga una copia en el formato original sin recodificar la imagen.',
     },
     'resize-image': {
       facts: {
@@ -510,6 +531,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       seoTitle: 'Quitar el canal alfa de iconos PNG | Webify',
       seoDescription: 'Quita el canal alfa de un icono PNG y descarga un PNG RGB opaco de 8 bits. La imagen permanece en el navegador.',
     },
+    'svg-animation-presets': svgAnimationCopy.es.tool,
     'svg-optimizer': {
       facts: {
         input: 'Un archivo SVG de hasta 5 MiB.',
@@ -557,10 +579,10 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     },
     'document-viewer': {
       facts: {
-        input: 'Un archivo PDF, DOC, DOCX, TXT o Markdown de hasta 50 MB.',
+        input: 'Un archivo PDF, DOC, DOCX, TXT o Markdown de hasta 50 MiB.',
         output: 'Vista previa en el navegador, sin editar el archivo original.',
         how: 'Elige un archivo, lee la vista previa o recorre las páginas del PDF y ciérralo o abre otro al terminar.',
-        limitations: 'No admite archivos con contraseña ni formatos que no coincidan con la extensión. DOC solo muestra el cuerpo y TXT los primeros 200.000 caracteres. El diseño puede variar; no se ejecutan scripts, macros ni se cargan imágenes remotas.',
+        limitations: 'No admite archivos con contraseña o cuyo formato no coincida con la extensión. TXT muestra hasta 200.000 caracteres. La maquetación de Word puede variar.',
       },
       name: 'Visor de documentos',
       description: 'Abre y lee archivos PDF, DOC, DOCX, TXT y Markdown en tu navegador, sin subir nada.',
@@ -568,7 +590,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       detail: 'PDF · DOC · DOCX · TXT · Markdown',
       badge: '',
       seoTitle: 'Visor de documentos: abre PDF, Word y texto en el navegador | Webify',
-      seoDescription: 'Abre y previsualiza archivos PDF, DOC, DOCX, TXT y Markdown directamente en tu navegador. Los archivos se leen en tu dispositivo y nunca se suben, y se bloquean los scripts, las macros y las imágenes remotas.',
+      seoDescription: 'Abre PDF, Word, TXT y Markdown en tu dispositivo. Recorre las páginas del PDF o lee el contenido compatible del documento sin subir el original.',
     },
     'word-counter': {
       facts: {
@@ -608,12 +630,12 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
         limitations: 'Sin URL ni lotes. Los fotogramas grandes se reducen a un máximo de 4096 píxeles por lado y 16 millones de píxeles; nunca se amplían. Los títulos deben caber en tres líneas.',
       },
       name: 'Generador de miniaturas de vídeo',
-      description: 'Crea miniaturas personalizadas a partir de cualquier fotograma del vídeo. Recorta, añade texto y descarga la portada en tu navegador.',
+      description: 'Crea una portada a partir de un fotograma de un vídeo local. Recorta la imagen, añade un título si lo necesitas y guárdala en el navegador.',
       keywords: 'generador de miniaturas de vídeo crear miniatura de vídeo portada de vídeo miniatura con texto fotograma',
       detail: 'Fotograma · Recorte · Título',
       badge: '',
       seoTitle: 'Generador de miniaturas de vídeo — Portada desde un fotograma | Webify',
-      seoDescription: 'Elige un fotograma de un vídeo local, recórtalo a 16:9, 9:16 o 1:1, añade un título y exporta la miniatura en PNG o JPG desde el navegador. Sin subir archivos.',
+      seoDescription: 'Elige un fotograma de un MP4 o WebM compatible, recórtalo a 16:9, 9:16 o 1:1 y añade un título opcional. Guarda en PNG o JPG sin subir el vídeo.',
     },
     'video-contact-sheet': {
       facts: {
@@ -623,12 +645,12 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
         limitations: 'Sin URL, lotes, detección de escenas ni tiempos personalizados. Los fotogramas no se amplían y su lado mayor no supera 480 píxeles. La imagen se limita a 4096 píxeles por lado y 16 millones de píxeles.',
       },
       name: 'Generador de hojas de contactos de vídeo',
-      description: 'Captura fotogramas a intervalos regulares de un vídeo MP4 o WebM y los combina en una sola imagen con marcas de tiempo.',
+      description: 'Organiza fotogramas de un MP4 o WebM en una sola imagen, con muestras a intervalos regulares y marcas de tiempo opcionales.',
       keywords: 'generador de hoja de contactos hoja de contactos de vídeo cuadrícula de fotogramas guion gráfico miniaturas',
       detail: 'Cuadrículas configurables',
       badge: '',
       seoTitle: 'Generador de hojas de contacto de vídeo MP4 y WebM | Webify',
-      seoDescription: 'Captura fotogramas a intervalos regulares de un vídeo MP4 o WebM y únelos en una hoja de contactos con marcas de tiempo. Elige de 4 a 25 fotogramas, columnas, espaciado y fondo, y descarga en PNG o JPG. No se sube nada.',
+      seoDescription: 'Crea una hoja de contactos PNG o JPG a partir de un MP4 o WebM. Elige 4, 9, 16 o 25 fotogramas, ajusta las columnas y añade marcas de tiempo si las necesitas.',
     },
     'video-mute': {
       facts: {
@@ -869,11 +891,15 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
   pages: {
     faceBlur: faceBlurUi['es'],
     spriteNormals: spriteNormalMapCopy['es'].ui,
+    svgAnimation: svgAnimationCopy.es.ui,
     smartPrint: smartPrintCopy.es.ui,
     blackWhite: blackAndWhiteCopy.es.ui,
     trimmer: videoTrimmerCopy['es'].ui,
+    favicon: faviconCopy.es.ui,
     redaction: sensitiveRedactorCopy['es'].ui,
     documentMetadata: documentMetadataCopy.es.ui,
+    fieldExtractor: fieldExtractorCopy.es.ui,
+    markdownToHtml: markdownToHtmlCopy.es.ui,
     pngdeer: pngdeerCopy['es'].ui,
     loudness: videoLoudnessCopy['es'].ui,
     compress: {

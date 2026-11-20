@@ -6,6 +6,7 @@ import { tools } from '../app/data/tools.ts'
 import { toolCategories } from '../app/data/tool-categories.ts'
 import { en } from '../app/i18n/en.ts'
 import { lookup } from '../app/i18n/translate.ts'
+import { checkToolInstructions } from './lib/tool-editorial.mjs'
 
 // Audit rendered HTML against the catalogs, including pages omitted from sitemap.xml.
 const [baseUrl = 'http://localhost:3001', siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000', reportPath] = process.argv.slice(2)
@@ -22,6 +23,7 @@ const publicPages = [
   { path: '/terms', title: 'legal.termsTitle', description: 'legal.termsDescription' },
   { path: '/about', title: 'about.seoTitle', description: 'about.seoDescription', branded: true, h1: 'about.title', bodyCopy: 'about.lead' },
   { path: '/faq', title: 'faq.seoTitle', description: 'faq.seoDescription', branded: true, h1: 'faq.title', bodyCopy: 'faq.lead' },
+  { path: '/changelog', title: 'changelog.seoTitle', description: 'changelog.seoDescription', branded: true, h1: 'changelog.title', bodyCopy: 'changelog.lead' },
   { path: '/refund-policy', title: 'legal.refundTitle', description: 'legal.refundDescription', robots: 'noindex', h1: 'legal.refundHeading' },
   ...toolCategories.map(({ slug }) => ({
     path: `/${slug}`, title: `categories.${slug}.name`, description: `categories.${slug}.description`, bodyCopy: `categories.${slug}.description`,
@@ -32,9 +34,9 @@ const publicPages = [
     h1: id === 'video-trimmer' ? 'pages.trimmer.heading'
       : id === 'smart-print' ? 'pages.smartPrint.heading'
         : id === 'sprite-normal-map-generator' ? 'pages.spriteNormals.heading'
-          : ['make-picture-black-and-white', 'face-blur'].includes(id) ? `tools.${id}.content.heading` : `tools.${id}.name`,
+          : ['make-picture-black-and-white', 'face-blur', 'favicon-generator', 'qr-generator', 'markdown-to-html', 'svg-animation-presets'].includes(id) ? `tools.${id}.content.heading` : `tools.${id}.name`,
     h1Optional: status === 'coming',
-    toolInstructions: status === 'ready' ? `tools.${id}.facts.how` : undefined,
+    tool: status === 'ready' ? tools.find(item => item.id === id) : undefined,
   })),
 ]
 const faqSections = Object.entries(en.faq).filter(([, value]) => typeof value === 'object' && 'title' in value)
@@ -227,10 +229,7 @@ async function checkPage(page) {
     const copy = normalizeText(lookup(messages, page.bodyCopy))
     assert.ok(copy && ssrText(main).includes(copy), 'Localized body copy is in SSR <main>')
   }
-  if (page.toolInstructions) {
-    const instructions = normalizeText(lookup(messages, page.toolInstructions))
-    assert.ok(instructions && ssrText(main.querySelector('.tool-facts')).includes(instructions), 'Localized tool instructions are in SSR <main>')
-  }
+  if (page.tool) checkToolInstructions(main, page.tool, messages, page.locale.code)
   if (page.publicPath === '/faq') result.faqQuestions = checkFaq(main, messages)
   const indexable = !page.robots?.includes('noindex')
   if (indexable) {
@@ -287,8 +286,12 @@ for (const { code } of supportedLocales) {
 }
 
 for (const { code } of supportedLocales) {
-  const titles = pageResults.filter(page => (code === 'en' && page.path === '/') || page.path.startsWith(`/${code}/`)).flatMap(page => page.title)
+  const localized = pageResults.filter(page => (code === 'en' && page.path === '/') || page.path.startsWith(`/${code}/`))
+  const titles = localized.flatMap(page => page.title)
   if (new Set(titles).size !== titles.length) failures.push(`${code}: Duplicate titles across distinct pages`)
+  const toolPaths = new Set(tools.filter(tool => tool.status === 'ready' && tool.indexable).map(tool => localizedPath(code, tool.url)))
+  const descriptions = localized.filter(page => toolPaths.has(page.path)).flatMap(page => page.description.map(normalizeText))
+  if (new Set(descriptions).size !== descriptions.length) failures.push(`${code}: Duplicate descriptions across distinct tools`)
 }
 
 const redirectCases = [

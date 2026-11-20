@@ -38,6 +38,7 @@ use `pnpm check:geo` for the combined workflow.
 | Add a URL category | `app/data/tool-categories.ts` and its page component |
 | Change homepage utility ideas, display order or badges | `app/data/home-upcoming.js`; localized names in `app/i18n/*.ts`: `home.upcoming` |
 | Change a tool's name, purpose, SEO, accepted/output formats, instructions or limitations | `app/i18n/*.ts`: `tools[id]`, including `facts.input`, `facts.output`, `facts.how`, `facts.limitations` |
+| Change a shared guide's explanation, FAQ or suggested next tool | `app/i18n/tool-guides/`. The pages and the llms generator use the same localized copy and ready, indexable tool links. |
 | Change general page titles/descriptions or FAQ | `app/i18n/*.ts`: `home`, `about`, `faq`, `legal`, `categories` |
 | Change sensitive redactor rules, formats, export policy or limits | `app/i18n/sensitive-redactor.ts`, `app/i18n/redaction-runtime.ts`; verify against `app/processing/redaction/` |
 | Change detailed word-counter/file-counter instructions or FAQ | `app/data/word-counter-content.ts`, `app/data/file-text-count-content.ts` |
@@ -96,12 +97,12 @@ promotions are omitted. Legal external link labels are preserved as text;
 internal policy links use the correct localized canonical URL. The legal pages
 remain the authoritative policies; these artifacts create no new policy.
 
-Document Viewer's old FAQ includes absolute safety and offline claims. Those
-answers are intentionally not copied. Its structured instructions and concrete
-security measures are included, alongside the global FAQ's accurate network,
-offline and browser limits. These editorial selections live in `pageContent`
-and `longToolContent`; review them if page content structure changes. No missing
-technical content required a separately maintained definition.
+Document Viewer contributes its localized instructions, preview behavior,
+security measures and FAQ from the same source used by the page. The sections
+and next steps rendered by `ToolsGuide` come from `app/i18n/tool-guides`. Use
+those catalogs to update the page and the generated text together. The existing
+adapters in `pageContent` and `longToolContent` cover tools with specialized
+content structures.
 
 No sitemap entries are excluded. Outside the inventory are planned/noindex
 tools, unpublished `/refund-policy`, legacy `/pdf-tools/**` and tool aliases,

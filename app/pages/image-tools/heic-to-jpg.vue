@@ -223,6 +223,7 @@ onBeforeUnmount(reset)
     </TransformToolLayout>
 
     <ToolsFacts id="heic-to-jpg" />
+    <ToolsGuide id="heic-to-jpg" />
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems" />
     <ImagePreviewer v-model:open="outputPreviewOpen" :items="localizedOutputItems">
       <template #actions>

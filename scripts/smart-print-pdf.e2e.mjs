@@ -46,10 +46,12 @@ await context.addInitScript(() => {
     }
     return read.call(this)
   }
-  const createElement = document.createElement.bind(document)
-  document.createElement = function (name, ...args) { const element = createElement(name, ...args); if (name.toLowerCase() === 'canvas') state.canvases.push(element); return element }
   const toBlob = HTMLCanvasElement.prototype.toBlob
-  HTMLCanvasElement.prototype.toBlob = function (...args) { state.conversions++; return toBlob.apply(this, args) }
+  HTMLCanvasElement.prototype.toBlob = function (...args) {
+    state.canvases.push(this)
+    state.conversions++
+    return toBlob.apply(this, args)
+  }
   const NativeImage = Image
   window.Image = class extends NativeImage { constructor(...args) { super(...args); state.decodes++ } }
   state.resume = () => { state.paused = false; state.pending.splice(0).forEach(resolve => resolve()) }
