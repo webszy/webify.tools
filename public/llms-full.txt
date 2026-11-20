@@ -530,6 +530,55 @@ Send me an email and tell me what you would like Webify to build next. Describe 
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
+###### About Compress Image
+
+Reduce the file size of a photo or graphic for a web page or attachment. The tool works on one image at a time and keeps the file format and the dimensions of the decoded image. It uses quality-based encoding for photos and lossless optimization for PNG graphics.
+
+###### How to compress an image
+
+1. Choose or drop one JPEG, WebP, or static PNG. The original panel shows its dimensions and file size.
+2. For JPEG or WebP, start at the default quality of 82. Leave PNG in its automatic lossless mode.
+3. Run compression. Compare the file sizes in the two panels and click either image to inspect it at a larger size. If you need a smaller JPEG or WebP, lower the quality in small steps and recompress.
+4. Download the result if it is smaller. If the result is the same size or larger, the download button saves your original.
+
+###### How each format is compressed
+
+- **JPEG:** Lossy re-encoding. Quality ranges from 40 to 100. Lower values can soften texture or create visible blocks. Photos and other images with lots of color detail.
+- **PNG:** Lossless optimization. The tool repacks the PNG while preserving decoded pixels and transparency. There is no quality slider. Logos, icons, and transparent graphics that need exact pixels.
+- **WebP:** Lossy re-encoding with quality from 40 to 100. Check fine edges and smooth gradients after lowering quality. Existing WebP images for the web.
+
+###### When to use this tool
+
+Use compression when a photo or web image is too large in bytes and its pixel dimensions already fit. For a PNG with sharp edges or transparency, use the lossless mode to keep those details. Use Resize Image when a site asks for a specific width or height in pixels.
+
+###### Frequently asked questions
+
+**Why did the file stay the same size or get larger?**
+
+Savings depend on the image detail and how the original was encoded. An optimized PNG may have little room to shrink, and re-encoding a JPEG or WebP at high quality may produce a larger file. For JPEG or WebP, try a lower setting and compare the preview again.
+
+**Can I compress animated images?**
+
+Compress Image accepts static images. Animated PNG (APNG) and animated WebP are rejected. The pngdeer tool below supports APNG.
+
+**Is my image uploaded?**
+
+The page and its processing code load into your browser. Your selected image and compressed result are handled on your device, with no image upload to Webify.
+
+**Will compression remove metadata?**
+
+JPEG and WebP are re-encoded, so source metadata such as EXIF can be lost. Lossless PNG optimization can retain metadata. If the tool offers your original for download, that file keeps its original bytes, including its metadata.
+
+**What can I do if compression fails?**
+
+If the file cannot be read, choose a valid, static image. If compression fails after selection, you can retry or replace the image. Very large images can exceed browser memory or canvas limits. PNG optimization requires Web Workers and WebAssembly, and WebP requires a browser that can encode it.
+
+###### Related tools
+
+- [PNG Optimizer](https://webify.tools/en/image-tools/png-optimizer): A dedicated lossless tool for static PNGs when decoded pixels and transparency must be preserved.
+- [Compress Images with pngdeer](https://webify.tools/en/image-tools/compress-image-with-pngdeer): Automatically balances visual quality and file size for PNG, animated APNG, and JPEG. Use it if some visual change is acceptable.
+- [Resize Image](https://webify.tools/en/image-tools/resize-image): Change width and height in pixels to fit a specific size or layout.
+
 ##### Resize Image
 
 - Canonical URL: [https://webify.tools/en/image-tools/resize-image](https://webify.tools/en/image-tools/resize-image)
@@ -1759,6 +1808,55 @@ Webify 优先支持能够在浏览器中可靠、本地处理的格式。某些�
 - 限制: 不支持 APNG 和动画 WebP。JPEG 和 WebP 压缩可能降低视觉质量。PNG 优化可能保留元数据；不保证文件一定变小。
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+###### 关于图片压缩
+
+把照片或图形文件缩小，便于在网页上使用或作为附件发送。工具一次处理一张图，保留文件格式和图片解码后的像素尺寸。照片类格式可调节画质，PNG 则采用无损优化。
+
+###### 如何压缩图片
+
+1. 选择或拖入一张 JPEG、WebP 或静态 PNG。原图面板会显示图片尺寸和文件大小。
+2. JPEG 或 WebP 可以先用默认画质 82。PNG 会自动进行无损优化。
+3. 开始压缩后，对照两侧面板的文件大小，点击任一图片放大查看。若 JPEG 或 WebP 还需要缩小，可逐步调低画质并重新压缩。
+4. 压缩结果更小时可直接下载结果。结果大小相同或更大时，下载按钮会保存原图。
+
+###### 不同格式如何压缩
+
+- **JPEG:** 有损重编码，画质范围为 40–100。数值较低时，纹理可能变模糊，也可能出现块状痕迹。 照片和色彩细节丰富的图片。
+- **PNG:** 无损优化，重新打包 PNG 数据，保留解码后的像素和透明度。没有画质滑块。 需要精确保留像素的标志、图标和透明图形。
+- **WebP:** 有损重编码，画质范围为 40–100。调低画质后，建议放大查看细边缘和渐变区域。 已是 WebP 格式的网页图片。
+
+###### 什么时候适合使用
+
+照片或网页图片的像素尺寸合适，但文件太大时，可以使用压缩。锐利边缘或透明区域需要原样保留的 PNG，适合用无损优化。如果网站要求特定的像素宽度或高度，请使用调整图片尺寸工具。
+
+###### 常见问题
+
+**为什么文件没变小，甚至变大了？**
+
+压缩效果取决于图片细节和原文件的编码方式。已经优化过的 PNG 可能很难再缩小，JPEG 或 WebP 用高画质重编码后也可能更大。对于 JPEG 或 WebP，可以调低画质后再比较预览。
+
+**可以压缩动图吗？**
+
+本工具处理静态图片，会拒绝动态 PNG（APNG）和动态 WebP。如果要处理 APNG，可以使用下方的 pngdeer 工具。
+
+**我的图片会被上传吗？**
+
+页面和处理代码会加载到浏览器。选中的图片和压缩结果在设备上处理，无需将图片上传到 Webify。
+
+**压缩会移除元数据吗？**
+
+JPEG 和 WebP 会重新编码，原图中的 EXIF 等元数据可能丢失。PNG 无损优化可能保留元数据。如果下载的是原图，原始字节及其中的元数据都会保留。
+
+**压缩失败怎么办？**
+
+文件无法读取时，请重新选择有效的静态图片。如果选图后压缩失败，可以重试或更换图片。过大的图片可能超出浏览器的内存或画布限制。PNG 优化需要 Web Worker 和 WebAssembly，WebP 则需要浏览器支持 WebP 编码。
+
+###### 相关工具
+
+- [PNG 优化](https://webify.tools/zh-cn/image-tools/png-optimizer): 专门无损优化静态 PNG，适合必须保留解码像素和透明度的素材。
+- [使用 pngdeer 压缩图片](https://webify.tools/zh-cn/image-tools/compress-image-with-pngdeer): 为 PNG、动态 APNG 和 JPEG 自动平衡视觉质量与文件大小，适合能接受一定视觉变化的素材。
+- [调整图片尺寸](https://webify.tools/zh-cn/image-tools/resize-image): 调整图片的像素宽高，使它符合指定尺寸或排版要求。
 
 ##### 调整图片尺寸
 
@@ -2990,6 +3088,55 @@ Webify 優先支援能夠在瀏覽器中可靠、本機處理的格式。某些�
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
+###### 關於圖片壓縮
+
+縮小照片或圖像檔案，方便放到網頁或當成附件傳送。工具一次處理一張圖片，保留檔案格式與圖片解碼後的像素尺寸。照片類格式可以調整畫質，PNG 則採用無損最佳化。
+
+###### 如何壓縮圖片
+
+1. 選取或拖入一張 JPEG、WebP 或靜態 PNG。原圖面板會顯示圖片尺寸與檔案大小。
+2. JPEG 或 WebP 可以先使用預設畫質 82。PNG 會自動進行無損最佳化。
+3. 開始壓縮後，比較兩側面板的檔案大小，點選任一圖片放大檢查。如果 JPEG 或 WebP 還需要縮小，可以逐步調低畫質再壓縮。
+4. 壓縮結果較小時可直接下載結果。結果大小相同或更大時，下載按鈕會儲存原圖。
+
+###### 各種格式如何壓縮
+
+- **JPEG:** 失真重新編碼，畫質範圍為 40–100。數值較低時，紋理可能變得模糊或出現區塊痕跡。 照片及色彩細節豐富的圖片。
+- **PNG:** 無損最佳化，重新封裝 PNG 資料，保留解碼後的像素和透明度。沒有畫質滑桿。 需要精確保留像素的商標、圖示和透明圖形。
+- **WebP:** 失真重新編碼，畫質範圍為 40–100。調低畫質後，建議放大檢查細邊緣和漸層區域。 已採用 WebP 格式的網頁圖片。
+
+###### 何時適合使用
+
+照片或網頁圖片的像素尺寸合適、檔案卻太大時，可以使用壓縮。PNG 若有要原樣保留的銳利邊緣或透明區域，適合用無損最佳化。如果網站要求特定的像素寬度或高度，請使用調整圖片尺寸工具。
+
+###### 常見問題
+
+**為什麼檔案沒有變小，甚至變大了？**
+
+能縮小多少取決於圖像細節及原檔的編碼方式。已最佳化的 PNG 可能很難再縮小，JPEG 或 WebP 以高畫質重新編碼後也可能變大。JPEG 或 WebP 可以調低畫質，再比較預覽。
+
+**可以壓縮動畫圖片嗎？**
+
+本工具處理靜態圖片，會拒絕動態 PNG（APNG）和動態 WebP。APNG 可使用下方的 pngdeer 工具。
+
+**我的圖片會上傳嗎？**
+
+頁面和處理程式會載入瀏覽器。選取的圖片和壓縮結果都在裝置上處理，無須將圖片上傳到 Webify。
+
+**壓縮會移除中繼資料嗎？**
+
+JPEG 和 WebP 會重新編碼，原圖中的 EXIF 等中繼資料可能遺失。PNG 無損最佳化可能保留中繼資料。若下載的是原圖，原始位元組及其中的中繼資料都會保留。
+
+**壓縮失敗怎麼辦？**
+
+檔案無法讀取時，請重新選取有效的靜態圖片。如果選圖後壓縮失敗，可以重試或更換圖片。過大的圖片可能超出瀏覽器的記憶體或畫布限制。PNG 最佳化需要 Web Worker 和 WebAssembly，WebP 則需要瀏覽器支援 WebP 編碼。
+
+###### 相關工具
+
+- [PNG 最佳化](https://webify.tools/zh-tw/image-tools/png-optimizer): 專門無損最佳化靜態 PNG，適合必須保留解碼像素和透明度的素材。
+- [使用 pngdeer 壓縮圖片](https://webify.tools/zh-tw/image-tools/compress-image-with-pngdeer): 自動平衡 PNG、動態 APNG 和 JPEG 的視覺品質與檔案大小，適合能接受些許視覺變化的素材。
+- [調整圖片尺寸](https://webify.tools/zh-tw/image-tools/resize-image): 調整圖片的像素寬高，以符合指定尺寸或版面要求。
+
 ##### 調整圖片尺寸
 
 - Canonical URL: [https://webify.tools/zh-tw/image-tools/resize-image](https://webify.tools/zh-tw/image-tools/resize-image)
@@ -4220,6 +4367,55 @@ Webify は、ブラウザ内で安定してローカル処理できる形式を�
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
+###### 画像圧縮ツールについて
+
+写真やグラフィックのファイルサイズを小さくして、ウェブページへの掲載や添付に使いやすくします。画像は1枚ずつ処理し、ファイル形式とデコード後のピクセル寸法を維持します。写真向けの形式は画質を調整して再エンコードし、PNGは可逆最適化します。
+
+###### 画像を圧縮する手順
+
+1. JPEG、WebP、静止PNGのいずれか1枚を選択するか、ドラッグ＆ドロップします。元画像のパネルに寸法とファイルサイズが表示されます。
+2. JPEGやWebPは、まず既定の画質82で試します。PNGには自動で可逆最適化が適用されます。
+3. 圧縮を実行し、両方のパネルでファイルサイズを比べます。画像をクリックすると拡大して確認できます。JPEGやWebPをさらに小さくしたい場合は、画質を少しずつ下げて再圧縮します。
+4. 結果が小さくなった場合は、圧縮した画像をダウンロードできます。同じサイズか大きくなった場合は、ダウンロードボタンで元画像が保存されます。
+
+###### 形式ごとの圧縮方法
+
+- **JPEG:** 非可逆の再エンコード。画質は40〜100で調整できます。値を下げると、細かい質感がぼやけたり、ブロック状のノイズが出たりすることがあります。 写真や色の変化が多い画像。
+- **PNG:** 可逆最適化。デコード後のピクセルと透明度を保ったままPNGデータを再構成します。画質スライダーはありません。 ピクセルを正確に保ちたいロゴ、アイコン、透明素材。
+- **WebP:** 非可逆の再エンコード。画質は40〜100で調整できます。画質を下げたら、細い輪郭やグラデーションを確認してください。 すでにWebP形式のウェブ用画像。
+
+###### このツールが役立つ場面
+
+写真やウェブ用画像のピクセル寸法は適切でも、ファイルサイズが大きすぎるときに使えます。くっきりした輪郭や透明部分を維持したいPNGには、可逆最適化が適しています。幅や高さを指定されている場合は、画像のサイズ変更ツールを使ってください。
+
+###### よくある質問
+
+**ファイルが小さくならない、または大きくなるのはなぜですか？**
+
+圧縮の効果は、画像の細かさや元ファイルのエンコード方法によって異なります。最適化済みのPNGはあまり小さくならず、JPEGやWebPは高い画質で再エンコードすると大きくなる場合があります。JPEGやWebPは画質を下げて、もう一度プレビューを比べてください。
+
+**アニメーション画像を圧縮できますか？**
+
+このツールは静止画像に対応しています。アニメーションPNG（APNG）とアニメーションWebPは読み込めません。APNGには下のpngdeerツールを使えます。
+
+**画像はアップロードされますか？**
+
+ページと処理プログラムはブラウザーに読み込まれます。選択した画像と圧縮結果は端末上で処理され、Webifyに画像をアップロードする必要はありません。
+
+**圧縮するとメタデータは削除されますか？**
+
+JPEGとWebPは再エンコードされるため、EXIFなどのメタデータが失われることがあります。PNGの可逆最適化ではメタデータが残る場合があります。元画像をダウンロードした場合は、メタデータを含む元のファイルがそのまま保存されます。
+
+**圧縮できない場合はどうすればいいですか？**
+
+ファイルが読み込めないときは、対応する有効な静止画像を選び直してください。選択後に圧縮に失敗した場合は、再試行するか画像を入れ替えられます。大きな画像はブラウザーのメモリやキャンバスの上限を超えることがあります。PNGの最適化にはWeb WorkerとWebAssemblyが、WebPには対応するエンコーダーが必要です。
+
+###### 関連ツール
+
+- [PNG 最適化](https://webify.tools/ja/image-tools/png-optimizer): 静止PNG専用の可逆最適化ツール。デコード後のピクセルと透明度を維持したいときに使えます。
+- [pngdeer で画像を圧縮](https://webify.tools/ja/image-tools/compress-image-with-pngdeer): PNG、アニメーションAPNG、JPEGの見た目とファイルサイズのバランスを自動調整します。多少の見た目の変化を許容できる場合に適しています。
+- [画像をリサイズ](https://webify.tools/ja/image-tools/resize-image): 指定サイズやレイアウトに合わせて、画像の幅と高さをピクセル単位で変更できます。
+
 ##### 画像をリサイズ
 
 - Canonical URL: [https://webify.tools/ja/image-tools/resize-image](https://webify.tools/ja/image-tools/resize-image)
@@ -5449,6 +5645,55 @@ Envíame un correo y dime qué te gustaría que Webify creara a continuación. D
 - Limitaciones: APNG y WebP animado no son compatibles. La compresión JPEG y WebP puede reducir la calidad visual. La optimización PNG puede conservar metadatos; no se garantiza una reducción de tamaño.
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+###### Acerca del compresor de imágenes
+
+Reduce el tamaño de una foto o un gráfico para publicarlo en una web o enviarlo como adjunto. La herramienta procesa una imagen a la vez y conserva el formato y las dimensiones de la imagen decodificada. Permite ajustar la calidad en los formatos fotográficos y optimiza los PNG sin pérdida.
+
+###### Cómo comprimir una imagen
+
+1. Selecciona o arrastra un JPEG, un WebP o un PNG estático. El panel del original muestra sus dimensiones y el tamaño del archivo.
+2. Para JPEG o WebP, empieza con la calidad predeterminada de 82. Los PNG se optimizan automáticamente sin pérdida.
+3. Comprime la imagen y compara el tamaño de los archivos en ambos paneles. Haz clic en cualquiera de las imágenes para verla ampliada. Si necesitas un JPEG o WebP más pequeño, baja la calidad poco a poco y vuelve a comprimir.
+4. Descarga el resultado si ocupa menos. Si el tamaño es igual o mayor, el botón de descarga guarda el archivo original.
+
+###### Cómo se comprime cada formato
+
+- **JPEG:** Recodificación con pérdida. La calidad se puede ajustar de 40 a 100. Los valores bajos pueden difuminar texturas o crear bloques visibles. Fotos e imágenes con muchos matices de color.
+- **PNG:** Optimización sin pérdida. Se reorganizan los datos del PNG y se conservan los píxeles decodificados y la transparencia. No hay control de calidad. Logos, iconos y gráficos transparentes que requieren píxeles exactos.
+- **WebP:** Recodificación con pérdida, con calidad de 40 a 100. Revisa los bordes finos y los degradados después de bajar la calidad. Imágenes web que ya están en formato WebP.
+
+###### Cuándo usar esta herramienta
+
+Usa la compresión cuando una foto o imagen web ocupe demasiado espacio, pero sus dimensiones en píxeles ya sean adecuadas. Si un PNG tiene bordes nítidos o transparencias que quieras conservar, usa la optimización sin pérdida. Si un sitio exige un ancho o alto concreto, usa la herramienta para redimensionar imágenes.
+
+###### Preguntas frecuentes
+
+**¿Por qué el archivo ocupa lo mismo o más?**
+
+El ahorro depende del detalle de la imagen y de cómo se codificó el original. Un PNG ya optimizado puede reducirse muy poco. Al volver a codificar un JPEG o WebP con una calidad alta, el archivo puede crecer. Si es JPEG o WebP, prueba con una calidad más baja y vuelve a comparar la vista previa.
+
+**¿Puedo comprimir imágenes animadas?**
+
+Esta herramienta admite imágenes estáticas. Rechaza los PNG animados (APNG) y los WebP animados. Para APNG, puedes usar la herramienta pngdeer de abajo.
+
+**¿Se sube mi imagen a un servidor?**
+
+La página y el código de procesamiento se cargan en el navegador. La imagen seleccionada y el resultado se procesan en tu dispositivo sin subir la imagen a Webify.
+
+**¿La compresión elimina los metadatos?**
+
+JPEG y WebP se vuelven a codificar y pueden perder metadatos del original, como EXIF. La optimización sin pérdida de PNG puede conservar metadatos. Si descargas el original, sus bytes y metadatos se conservan íntegros.
+
+**¿Qué puedo hacer si falla la compresión?**
+
+Si el archivo no se puede leer, elige una imagen estática válida. Si falla la compresión después de seleccionarla, vuelve a intentarlo o cambia de imagen. Las imágenes muy grandes pueden superar los límites de memoria o del lienzo. La optimización de PNG requiere Web Workers y WebAssembly, y WebP necesita un navegador capaz de codificarlo.
+
+###### Herramientas relacionadas
+
+- [Optimizador de PNG](https://webify.tools/es/image-tools/png-optimizer): Optimización sin pérdida para PNG estáticos cuando necesitas conservar los píxeles decodificados y la transparencia.
+- [Comprimir imágenes con pngdeer](https://webify.tools/es/image-tools/compress-image-with-pngdeer): Equilibra automáticamente calidad visual y tamaño en PNG, APNG animados y JPEG. Úsala si puedes aceptar algunos cambios visuales.
+- [Cambiar tamaño de imagen](https://webify.tools/es/image-tools/resize-image): Cambia el ancho y el alto en píxeles para ajustarlos a un tamaño o diseño concreto.
 
 ##### Cambiar tamaño de imagen
 

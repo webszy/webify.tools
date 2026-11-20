@@ -1,4 +1,5 @@
 import { smartPrintCopy } from './smart-print'
+import { compressImageContent } from './compress-image'
 import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
 import { blackAndWhiteCopy } from './black-and-white'
@@ -384,6 +385,7 @@ export const messages = {
       seoDescription: 'スクリーンショットの機密部分をぼかし、モザイク、塗りつぶしで隠せます。処理はすべて端末内で行われます。',
     },
     'compress-image': {
+      content: compressImageContent['ja'],
       facts: {
         input: '静止画の JPEG、PNG、WebP 画像。',
         output: '入力と同じ形式の画像。圧縮しても小さくならない場合は元のファイルをダウンロードできます。',

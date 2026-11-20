@@ -1,4 +1,5 @@
 import { smartPrintCopy } from './smart-print'
+import { compressImageContent } from './compress-image'
 import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
 import { blackAndWhiteCopy } from './black-and-white'
@@ -389,6 +390,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       seoDescription: 'Blur, pixelate, or cover sensitive parts of a screenshot in your browser. Redaction happens on your device.',
     },
     'compress-image': {
+      content: compressImageContent['en'],
       facts: {
         input: 'Static JPEG, PNG, and WebP images.',
         output: 'An image in the input format; the original is offered if compression does not reduce its size.',

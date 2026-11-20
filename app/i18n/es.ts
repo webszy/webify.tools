@@ -1,4 +1,5 @@
 import { smartPrintCopy } from './smart-print'
+import { compressImageContent } from './compress-image'
 import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
 import { blackAndWhiteCopy } from './black-and-white'
@@ -382,6 +383,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       seoDescription: 'Desenfoca, pixeliza o cubre las partes sensibles de una captura de pantalla en tu navegador. La edición ocurre en tu dispositivo.',
     },
     'compress-image': {
+      content: compressImageContent['es'],
       facts: {
         input: 'Imágenes estáticas JPEG, PNG y WebP.',
         output: 'Una imagen en el formato de entrada; se ofrece el original si la compresión no reduce su tamaño.',

@@ -439,7 +439,7 @@ onBeforeUnmount(reset)
         <button v-if="result" type="button" :aria-label="downloadLabel" :title="downloadLabel" @click.stop="downloadImage"><UIcon name="i-lucide-download" aria-hidden="true" /></button>
       </template>
     </ImagePreviewer>
-    <ToolsFacts id="compress-image" />
+    <ToolsCompressImageContent />
   </div>
 </template>
 

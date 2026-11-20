@@ -1,4 +1,5 @@
 import { smartPrintCopy } from './smart-print'
+import { compressImageContent } from './compress-image'
 import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
 import { blackAndWhiteCopy } from './black-and-white'
@@ -384,6 +385,7 @@ export const messages = {
       seoDescription: '在瀏覽器中模糊、馬賽克或遮蓋截圖的敏感內容，全部處理都在你的裝置上完成。',
     },
     'compress-image': {
+      content: compressImageContent['zh-tw'],
       facts: {
         input: '靜態 JPEG、PNG 和 WebP 圖片。',
         output: '與輸入格式相同的圖片；若壓縮未減小檔案體積，則提供原檔案下載。',
