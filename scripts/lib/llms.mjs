@@ -191,6 +191,12 @@ function pageContent(page, copy) {
       // concrete measures above and the shared FAQ describe the actual boundary.
     }
     const authored = copy.tools[tool.id].content
+    if (tool.id === 'face-blur' && authored) {
+      lines.push(`###### ${inline(authored.howTitle)}`, '', ...Object.values(authored.steps).map((step, index) => `${index + 1}. ${inline(step)}`), '',
+        `###### ${inline(authored.methodTitle)}`, '', prose(authored.methodBody, locale), '',
+        `###### ${inline(authored.stylesTitle)}`, '', prose(authored.stylesBody, locale), '',
+        `###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
+    }
     if (tool.id === 'compress-image' && authored) {
       lines.push(`###### ${inline(authored.introTitle)}`, '', prose(authored.introBody, locale), '',
         `###### ${inline(authored.howTitle)}`, '', ...Object.values(authored.steps).map((step, index) => `${index + 1}. ${inline(step)}`), '',

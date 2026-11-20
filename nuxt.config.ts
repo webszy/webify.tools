@@ -45,6 +45,8 @@ export default defineNuxtConfig({
   routeRules: {
     ...legacyDocumentRedirectRules(),
     '/ffmpeg/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+    '/wasm/mediapipe/0.10.21/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+    '/models/face-detector/1/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
   },
   runtimeConfig: {
     creemPaymentEnabled,

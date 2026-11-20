@@ -1,3 +1,4 @@
+import { faceBlurTools, faceBlurUi } from './face-blur'
 import { printToolsCopy } from './print-tools'
 import { smartPrintCopy } from './smart-print'
 import { compressImageContent } from './compress-image'
@@ -332,6 +333,7 @@ export const messages = {
     localProcessing: '選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。',
   },
   tools: {
+    'face-blur': faceBlurTools['ja'],
     'smart-print': smartPrintCopy.ja.tool,
     ...printToolsCopy.ja,
     'make-picture-black-and-white': blackAndWhiteCopy.ja.tool,
@@ -865,6 +867,7 @@ export const messages = {
     drop: '画像をここにドロップ',
   },
   pages: {
+    faceBlur: faceBlurUi['ja'],
     smartPrint: smartPrintCopy.ja.ui,
     blackWhite: blackAndWhiteCopy.ja.ui,
     trimmer: videoTrimmerCopy['ja'].ui,

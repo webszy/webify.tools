@@ -31,7 +31,7 @@ const publicPages = [
     robots: status === 'ready' && indexable ? 'index, follow' : 'noindex',
     h1: id === 'video-trimmer' ? 'pages.trimmer.heading'
       : id === 'smart-print' ? 'pages.smartPrint.heading'
-        : id === 'make-picture-black-and-white' ? `tools.${id}.content.heading` : `tools.${id}.name`,
+        : ['make-picture-black-and-white', 'face-blur'].includes(id) ? `tools.${id}.content.heading` : `tools.${id}.name`,
     h1Optional: status === 'coming',
     toolInstructions: status === 'ready' ? `tools.${id}.facts.how` : undefined,
   })),

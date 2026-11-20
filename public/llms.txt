@@ -16,6 +16,7 @@ Use available tools without signing in or creating an account.
 - [Compress Image](https://webify.tools/en/image-tools/compress-image): Compress JPEG, WebP, and PNG images directly in your browser.
 - [Resize Image](https://webify.tools/en/image-tools/resize-image): Resize image dimensions directly in your browser.
 - [Image Converter](https://webify.tools/en/image-tools/convert-image): Convert images between common formats directly in your browser.
+- [Face Blur Tool](https://webify.tools/en/image-tools/face-blur): Detect faces in photos and blur, pixelate, or cover the areas you choose, right in your browser.
 - [Make Picture Black and White](https://webify.tools/en/make-picture-black-and-white): Convert any picture to black and white online. Free, private, and processed entirely in your browser.
 - [Crop Image](https://webify.tools/en/image-tools/crop-image): Crop images to a free area or a fixed aspect ratio in your browser.
 - [HEIC to JPG](https://webify.tools/en/image-tools/heic-to-jpg): Convert HEIC images to JPG directly in your browser.

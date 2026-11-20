@@ -37,6 +37,7 @@ Technical behavior is shared across locales. Each inventory entry below uses the
 - [Compress Image](https://webify.tools/en/image-tools/compress-image): Compress JPEG, WebP, and PNG images directly in your browser.
 - [Resize Image](https://webify.tools/en/image-tools/resize-image): Resize image dimensions directly in your browser.
 - [Image Converter](https://webify.tools/en/image-tools/convert-image): Convert images between common formats directly in your browser.
+- [Face Blur Tool](https://webify.tools/en/image-tools/face-blur): Detect faces in photos and blur, pixelate, or cover the areas you choose, right in your browser.
 - [Make Picture Black and White](https://webify.tools/en/make-picture-black-and-white): Convert any picture to black and white online. Free, private, and processed entirely in your browser.
 - [Crop Image](https://webify.tools/en/image-tools/crop-image): Crop images to a free area or a fixed aspect ratio in your browser.
 - [HEIC to JPG](https://webify.tools/en/image-tools/heic-to-jpg): Convert HEIC images to JPG directly in your browser.
@@ -101,9 +102,9 @@ The homepage also lists these ideas without an available tool registration or wo
 
 ## Public page inventory
 
-215 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
+220 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
 
-### English (en) — 43 pages
+### English (en) — 44 pages
 
 #### General Information
 
@@ -612,6 +613,64 @@ If the file cannot be read, choose a valid, static image. If compression fails a
 - Limitations: APNG and animated WebP are unsupported. JPEG replaces transparency with white. Conversion re-encodes pixels and does not copy source metadata; output format support depends on the browser.
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+##### Face Blur Tool
+
+- Canonical URL: [https://webify.tools/en/image-tools/face-blur](https://webify.tools/en/image-tools/face-blur)
+- Title: Blur Faces in Photos Online — Free Face Blur Tool | Webify
+- Description: Automatically detect and blur faces in photos directly in your browser. Blur, pixelate, or hide faces without uploading your images.
+
+- Status: Available
+- Category: Image Tools
+- Purpose: Detect faces in photos and blur, pixelate, or cover the areas you choose, right in your browser.
+- Input formats: One still JPEG, PNG, or WebP image.
+- Output: A full-resolution PNG, JPEG, or WebP. PNG and WebP support transparency. JPEG fills transparent areas with white.
+- How to use: Open a photo, review the detected faces, adjust or add areas, choose an effect, then download.
+- Limitations: Up to 25 MiB, 16 megapixels, and 8192 pixels on the longest side. Automatic detection can miss small, turned, or partly hidden faces. Canvas and format support depend on the browser.
+
+**File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+###### How to Blur Faces in a Photo
+
+1. Choose or drop a photo.
+2. Wait for the browser to detect faces automatically.
+3. Review the whole photo and select, adjust, or add areas.
+4. Choose Blur, Pixelate, or Solid Mask.
+5. Check the edited preview and download the image.
+
+###### How Automatic Face Detection Works
+
+The browser loads a BlazeFace model from Webify and scans a smaller copy of the photo on your device. Each box maps back to the original image. You can add areas by hand if detection misses a face or cannot run.
+
+###### Blur vs. Pixelate vs. Solid Mask
+
+Blur softens facial details. Pixelate replaces details with larger blocks. Solid Mask covers the selected pixels with opaque black and is the better choice for stricter privacy. People may still be recognizable from other details in the photo.
+
+###### Face Blur Tool FAQ
+
+**How can I blur faces in a photo?**
+
+Open a JPEG, PNG, or WebP, check which areas are selected, and download with Blur enabled.
+
+**Can I blur multiple faces at once?**
+
+Yes. Every detected face starts selected, and the effect applies to all selected areas in one download.
+
+**Can I choose which faces to blur?**
+
+Yes. Toggle each face separately. Move or resize the boxes, or draw a new box over a missed face.
+
+**Are my photos uploaded to a server?**
+
+No. The model and runtime load from Webify, and the photo is processed in your browser.
+
+**Can the tool detect every face?**
+
+Detection can miss profile views, distant faces, tilted heads, and faces partly hidden by objects. Check the entire photo and add missing areas yourself.
+
+**Is blurring enough to protect someone’s identity?**
+
+Blur and pixelation can leave recognizable clues. Use Solid Mask for opaque coverage of the full face and check for other identifying details before sharing.
 
 ##### Make Picture Black and White
 
@@ -1446,7 +1505,7 @@ Comments, tracked changes, hidden worksheets, document text and embedded files a
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
-### 简体中文 (zh-cn) — 43 pages
+### 简体中文 (zh-cn) — 44 pages
 
 #### General Information
 
@@ -1955,6 +2014,64 @@ JPEG 和 WebP 会重新编码，原图中的 EXIF 等元数据可能丢失。PNG
 - 限制: 不支持 APNG 和动画 WebP。JPEG 会将透明区域填充为白色。转换会重新编码像素且不复制原始元数据；输出格式支持取决于浏览器。
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+##### 照片人脸打码
+
+- Canonical URL: [https://webify.tools/zh-cn/image-tools/face-blur](https://webify.tools/zh-cn/image-tools/face-blur)
+- Title: 照片人脸打码｜免费在线自动模糊人脸 | Webify
+- Description: 在浏览器中自动检测照片里的人脸。可以手动补框，再用模糊、马赛克或纯黑遮挡保护隐私。照片无需上传。
+
+- Status: Available
+- Category: 图片工具
+- Purpose: 在浏览器中识别照片里的人脸，对选定区域应用模糊、马赛克或纯黑遮挡。
+- 输入格式: 一张静态 JPEG、PNG 或 WebP 图片。
+- 输出结果: 原始分辨率的 PNG、JPEG 或 WebP。PNG 和 WebP 支持透明背景，JPEG 将透明区域填为白色。
+- 使用方法: 打开照片，检查检测到的人脸，调整或补画选区，选择效果后下载。
+- 限制: 文件最多 25 MiB、1600 万像素，最长边最多 8192 像素。自动检测可能漏掉小脸、侧脸或部分被遮挡的人脸。画布和格式支持取决于浏览器。
+
+**文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+###### 如何给照片里的人脸打码
+
+1. 选取或拖入一张照片。
+2. 等待浏览器自动检测人脸。
+3. 检查整张照片，勾选、调整或补画选区。
+4. 选择模糊、马赛克或纯黑遮挡。
+5. 检查处理后的预览，再下载图片。
+
+###### 自动人脸检测如何工作
+
+浏览器从 Webify 加载 BlazeFace 模型，并在设备上分析缩小后的照片。每个检测框都会映射回原图。如果有漏检或自动检测无法运行，可以手动补框。
+
+###### 模糊、马赛克和纯黑遮挡的区别
+
+模糊会柔化面部细节，马赛克将细节变成色块，纯黑遮挡则用不透明的黑色覆盖所选像素。隐私要求较高时可以用纯黑遮挡，并留意照片中其他可能暴露身份的细节。
+
+###### 人脸打码常见问题
+
+**怎么模糊照片里的人脸？**
+
+打开 JPEG、PNG 或 WebP 照片，检查所选区域，选择模糊后下载。
+
+**可以一次给多张脸打码吗？**
+
+可以。检测到的人脸默认全部勾选，一次导出即可遮挡所有勾选的区域。
+
+**可以只给指定的人脸打码吗？**
+
+可以。每个检测框都能单独勾选、移动或缩放，也能给漏检的人脸补画框。
+
+**照片会上传到服务器吗？**
+
+不会。浏览器从 Webify 加载模型和运行文件，照片在当前浏览器中处理。
+
+**自动检测能找到每一张脸吗？**
+
+侧脸、远处的小脸、倾斜或部分被挡住的人脸都可能漏检。请检查整张照片并手动补框。
+
+**模糊能充分保护身份吗？**
+
+模糊和马赛克可能留下可辨认线索。可以用纯黑遮挡盖住整张脸，并在分享前检查其他身份线索。
 
 ##### 图片转黑白
 
@@ -2789,7 +2906,7 @@ LUFS 用于衡量一段时间内感知到的响度。−16 LUFS 比 −24 LUFS �
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
-### 繁體中文 (zh-tw) — 43 pages
+### 繁體中文 (zh-tw) — 44 pages
 
 #### General Information
 
@@ -3298,6 +3415,64 @@ JPEG 和 WebP 會重新編碼，原圖中的 EXIF 等中繼資料可能遺失。
 - 限制: 不支援 APNG 和動畫 WebP。JPEG 會將透明區域填充為白色。轉換會重新編碼像素且不複製原始中繼資料；輸出格式支援取決於瀏覽器。
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+##### 照片人臉遮蔽
+
+- Canonical URL: [https://webify.tools/zh-tw/image-tools/face-blur](https://webify.tools/zh-tw/image-tools/face-blur)
+- Title: 照片人臉遮蔽｜免費線上自動模糊人臉 | Webify
+- Description: 在瀏覽器中自動偵測照片裡的人臉。可手動補畫選取框，再套用模糊、馬賽克或純黑遮蔽。照片無須上傳。
+
+- Status: Available
+- Category: 圖片工具
+- Purpose: 在瀏覽器中偵測照片裡的人臉，對選取的區域套用模糊、馬賽克或純黑遮蔽。
+- 輸入格式: 一張靜態 JPEG、PNG 或 WebP 圖片。
+- 輸出結果: 原始解析度的 PNG、JPEG 或 WebP。PNG 和 WebP 支援透明背景，JPEG 以白色填滿透明區域。
+- 使用方法: 開啟照片，檢查偵測到的人臉，調整或補畫區域，選擇效果後下載。
+- 限制: 檔案上限為 25 MiB、1600 萬像素，最長邊為 8192 像素。自動偵測可能漏掉小臉、側臉或部分被遮住的臉。畫布和格式支援因瀏覽器而異。
+
+**檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+###### 如何模糊照片裡的人臉
+
+1. 選擇或拖放一張照片。
+2. 等待瀏覽器自動偵測人臉。
+3. 檢查整張照片，勾選、調整或補畫區域。
+4. 選擇模糊、馬賽克或純黑遮蔽。
+5. 檢查編輯後的預覽，再下載圖片。
+
+###### 自動人臉偵測的運作方式
+
+瀏覽器從 Webify 載入 BlazeFace 模型，在裝置上分析縮小的照片。每個偵測框都會對應回原始圖片。若有漏偵測或無法執行偵測，可以手動補畫。
+
+###### 模糊、馬賽克與純黑遮蔽的差異
+
+模糊會柔化臉部細節，馬賽克會將細節變成色塊，純黑遮蔽則以不透明的黑色蓋住所選像素。對隱私要求較高時可選擇純黑遮蔽，也要留意照片裡其他可能暴露身分的細節。
+
+###### 人臉遮蔽常見問題
+
+**如何模糊照片裡的人臉？**
+
+開啟 JPEG、PNG 或 WebP 照片，檢查選取的區域，選擇模糊後下載。
+
+**可以一次遮蔽多張臉嗎？**
+
+可以。偵測到的人臉預設全部勾選，一次匯出即可遮蔽所有選取的區域。
+
+**可以只遮蔽指定的人臉嗎？**
+
+可以。每個偵測框都能單獨勾選、移動或縮放，也可以為漏掉的人臉補畫區域。
+
+**我的照片會上傳到伺服器嗎？**
+
+不會。瀏覽器從 Webify 載入模型和執行檔，照片在目前的瀏覽器中處理。
+
+**自動偵測能找出每一張臉嗎？**
+
+側臉、遠處的小臉、傾斜或部分被遮住的人臉都可能漏掉。請檢查整張照片，並手動補畫區域。
+
+**模糊足以保護身分嗎？**
+
+模糊和馬賽克可能留下可辨認的線索。可用純黑遮蔽蓋住整張臉，並在分享前檢查其他身分線索。
 
 ##### 圖片轉黑白
 
@@ -4132,7 +4307,7 @@ LUFS 用於衡量一段時間內感知到的響度。−16 LUFS 比 −24 LUFS �
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
-### 日本語 (ja) — 43 pages
+### 日本語 (ja) — 44 pages
 
 #### General Information
 
@@ -4641,6 +4816,64 @@ JPEGとWebPは再エンコードされるため、EXIFなどのメタデータ�
 - 制限: APNG とアニメーション WebP は非対応です。JPEG では透明部分を白に置き換えます。変換は画素を再エンコードし、元のメタデータをコピーしません。出力形式の対応状況はブラウザによります。
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+##### 顔ぼかしツール
+
+- Canonical URL: [https://webify.tools/ja/image-tools/face-blur](https://webify.tools/ja/image-tools/face-blur)
+- Title: 写真の顔を自動でぼかす 無料オンラインツール | Webify
+- Description: 写真に写った顔をブラウザーで自動検出。範囲を調整して、ぼかし、モザイク、黒塗りで隠せます。写真のアップロードは不要です。
+
+- Status: Available
+- Category: 画像ツール
+- Purpose: 写真の顔をブラウザーで検出し、選んだ範囲にぼかし、モザイク、黒塗りを適用できます。
+- 入力形式: JPEG、PNG、WebP の静止画像 1 枚。
+- 出力: 元の解像度の PNG、JPEG、WebP。PNG と WebP は透過に対応し、JPEG の透明部分は白で塗りつぶされます。
+- 使い方: 写真を開いて検出された顔を確認し、範囲を調整または追加して、効果を選んでダウンロードします。
+- 制限: 25 MiB、1600 万画素、長辺 8192 ピクセルまで。小さい顔、横顔、一部が隠れた顔は検出できない場合があります。対応形式や処理できる画像の大きさはブラウザーによって異なります。
+
+**ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+###### 写真に写った顔をぼかす方法
+
+1. 写真を選ぶか、ドラッグして追加します。
+2. ブラウザーによる顔の自動検出を待ちます。
+3. 写真全体を見て、隠す範囲を選択、調整、または追加します。
+4. ぼかし、モザイク、黒塗りのいずれかを選びます。
+5. 加工後のプレビューを確認し、画像をダウンロードします。
+
+###### 顔の自動検出の仕組み
+
+ブラウザーが Webify から BlazeFace モデルを読み込み、縮小した写真を端末内で分析します。検出枠は元の画像の位置に対応します。検出されなかった箇所は手動で範囲を追加できます。
+
+###### ぼかし、モザイク、黒塗りの違い
+
+ぼかしは顔の輪郭や細部をなめらかにし、モザイクは粗いブロックに置き換えます。黒塗りは選んだ画素を不透明な黒で覆います。身元を強く保護したいときは黒塗りを選び、写真に残るほかの手掛かりも確認してください。
+
+###### 顔ぼかしツールのよくある質問
+
+**写真に写った顔をどうやってぼかしますか？**
+
+JPEG、PNG、WebP の写真を開き、対象の範囲を確認し、「ぼかし」を選んでダウンロードします。
+
+**複数の顔を一度にぼかせますか？**
+
+はい。検出された顔は初めからすべて選択されており、選択した範囲をまとめて加工できます。
+
+**ぼかす顔を選べますか？**
+
+はい。範囲ごとにオン、オフを切り替え、枠を移動または拡大縮小できます。検出されなかった顔には枠を追加できます。
+
+**写真はサーバーにアップロードされますか？**
+
+いいえ。モデルと実行ファイルは Webify から読み込み、写真はブラウザー内で処理します。
+
+**すべての顔を検出できますか？**
+
+横顔、遠くにある小さな顔、傾いた顔、一部が隠れた顔は検出されない場合があります。写真全体を確認し、必要な範囲を追加してください。
+
+**ぼかすだけで身元を隠せますか？**
+
+ぼかしやモザイクでは、人物を見分ける手掛かりが残る場合があります。顔全体を黒塗りし、共有前にほかの手掛かりも確認してください。
 
 ##### 画像を白黒に変換
 
@@ -5475,7 +5708,7 @@ PPTX のコアプロパティ、対応する拡張プロパティ、カスタム
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
-### Español (es) — 43 pages
+### Español (es) — 44 pages
 
 #### General Information
 
@@ -5984,6 +6217,64 @@ Si el archivo no se puede leer, elige una imagen estática válida. Si falla la 
 - Limitaciones: APNG y WebP animado no son compatibles. JPEG sustituye la transparencia por blanco. La conversión recodifica los píxeles y no copia los metadatos originales; los formatos de salida dependen del navegador.
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+##### Difuminador de rostros
+
+- Canonical URL: [https://webify.tools/es/image-tools/face-blur](https://webify.tools/es/image-tools/face-blur)
+- Title: Difuminar rostros en fotos gratis en línea | Webify
+- Description: Detecta rostros en fotos desde el navegador y elige si quieres difuminarlos, pixelarlos o cubrirlos de negro. No hace falta subir la imagen.
+
+- Status: Available
+- Category: Herramientas de imagen
+- Purpose: Detecta rostros en fotos y difumina, pixela o cubre las zonas que elijas desde el navegador.
+- Formatos de entrada: Una imagen estática JPEG, PNG o WebP.
+- Resultado: Un PNG, JPEG o WebP con la resolución original. PNG y WebP admiten transparencia. En JPEG, las zonas transparentes se rellenan de blanco.
+- Cómo usar: Abre una foto, revisa los rostros detectados, ajusta o añade zonas, elige un efecto y descarga la imagen.
+- Limitaciones: Hasta 25 MiB, 16 megapíxeles y 8192 píxeles en el lado más largo. Pueden pasar desapercibidos rostros pequeños, de perfil o parcialmente ocultos. Los límites de lienzo y formatos dependen del navegador.
+
+**Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+###### Cómo difuminar rostros en una foto
+
+1. Elige o arrastra una foto.
+2. Espera a que el navegador detecte los rostros.
+3. Revisa toda la foto y selecciona, ajusta o añade zonas.
+4. Elige Difuminar, Pixelar o Cubrir de negro.
+5. Comprueba la vista previa editada y descarga la imagen.
+
+###### Cómo funciona la detección automática de rostros
+
+El navegador carga un modelo BlazeFace desde Webify y analiza una versión reducida de la foto en tu dispositivo. Cada recuadro se ajusta a la imagen original. Añade zonas manualmente si la detección omite un rostro o no está disponible.
+
+###### Difuminar, pixelar o cubrir de negro
+
+Difuminar suaviza los rasgos. Pixelar sustituye los detalles por bloques. Cubrir de negro tapa los píxeles seleccionados con un color opaco y ofrece mayor privacidad en esas zonas. Comprueba si quedan otros detalles que permiten reconocer a alguien.
+
+###### Preguntas frecuentes sobre difuminar rostros
+
+**¿Cómo difumino los rostros en una foto?**
+
+Abre una foto JPEG, PNG o WebP, comprueba las zonas seleccionadas y descarga la imagen con el efecto Difuminar.
+
+**¿Puedo difuminar varios rostros a la vez?**
+
+Sí. Los rostros detectados se seleccionan automáticamente y el efecto se aplica a todas las zonas marcadas en una sola descarga.
+
+**¿Puedo elegir los rostros que quiero difuminar?**
+
+Sí. Activa o desactiva cada zona, mueve o cambia el tamaño del recuadro y dibuja uno nuevo si falta un rostro.
+
+**¿Se suben mis fotos a un servidor?**
+
+No. El modelo y los archivos de ejecución se cargan desde Webify y la foto se procesa en tu navegador.
+
+**¿Puede detectar todos los rostros?**
+
+Puede omitir rostros de perfil, lejanos, inclinados o parcialmente tapados. Revisa toda la foto y añade las zonas que falten.
+
+**¿Difuminar basta para proteger la identidad?**
+
+El desenfoque y el pixelado pueden dejar detalles reconocibles. Cubre todo el rostro de negro y comprueba si quedan otros datos identificativos antes de compartir la imagen.
 
 ##### Convertir imagen a blanco y negro
 

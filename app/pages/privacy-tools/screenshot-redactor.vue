@@ -13,6 +13,7 @@ import type { RedactionMode, RedactionRegion, ScreenshotRedactionResult } from '
 definePageMeta({ layout: 'default' })
 const { t, localePath } = useI18n()
 const tool = useLocalizedTool('screenshot-redactor')
+const faceBlur = useLocalizedTool('face-blur')
 const category = useCategoryCopy('privacy-tools')
 usePageSeo({
   title: () => tool.value.seoTitle,
@@ -462,6 +463,11 @@ onBeforeUnmount(() => {
       </template>
     </ImagePreviewer>
     <ToolsFacts id="screenshot-redactor" />
+    <section class="redactor-related">
+      <h2>{{ t('tools.face-blur.content.related') }}</h2>
+      <NuxtLink :to="localePath(faceBlur.url)">{{ faceBlur.name }}</NuxtLink>
+      <p>{{ faceBlur.description }}</p>
+    </section>
   </div>
 </template>
 
@@ -475,6 +481,10 @@ onBeforeUnmount(() => {
 .redactor-tool .redactor-heading h1 { margin: 0 0 12px; color: var(--color-on-surface); font-size: 42px; line-height: 1.12; font-weight: 700; letter-spacing: -.035em; }
 .redactor-tool .redactor-heading p { margin: 0; color: var(--color-secondary); font-size: 15px; line-height: 1.6; }
 .redactor-entry { max-width: 960px; margin-inline: auto; }
+.redactor-related { max-width: 960px; margin: 24px auto 0; overflow-wrap: anywhere; font-size: 13px; }
+.redactor-related h2 { margin-bottom: 6px; color: var(--color-on-surface); font-size: 16px; font-weight: 600; }
+.redactor-related a { text-decoration: underline; }
+.redactor-related p { color: var(--color-secondary); }
 .redactor-workspace { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 20px; min-width: 0; }
 .redactor-stage-column, .redactor-source, .redactor-inspector { min-width: 0; }
 .redactor-source { padding-top: 14px; }

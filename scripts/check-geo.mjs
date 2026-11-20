@@ -72,6 +72,15 @@ async function check(locale, path) {
     const visible = textContent(section)
     for (const value of Object.values(copy.facts)) assert.ok(visible.includes(value.replace(/\s+/g, ' ')), 'Localized fact in HTML')
     assert.ok(visible.includes(messages.toolFacts.localProcessing), 'Local processing and load requirements')
+    if (tool.id === 'face-blur') {
+      const section = html.match(/<div\b[^>]*class="face-guide"[^>]*>([\s\S]*?)<\/ul>\s*<\/section>/)?.[1]
+      assert.ok(section, 'Face Blur guide and FAQ are rendered before image selection')
+      const visible = textContent(section)
+      const { content } = copy
+      for (const value of [content.methodBody, content.stylesBody, ...Object.values(content.steps), ...Object.values(content.faq).flatMap(({ question, answer }) => [question, answer])]) {
+        assert.ok(visible.includes(value), 'Localized Face Blur guidance in HTML')
+      }
+    }
   }
   if (tool?.status === 'coming') {
     assert.match(html, /<meta[^>]*name="robots"[^>]*content="noindex"/, 'Placeholders stay noindex')

@@ -1,3 +1,4 @@
+import { faceBlurTools, faceBlurUi } from './face-blur'
 import { printToolsCopy } from './print-tools'
 import { smartPrintCopy } from './smart-print'
 import { compressImageContent } from './compress-image'
@@ -330,6 +331,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     localProcessing: 'Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.',
   },
   tools: {
+    'face-blur': faceBlurTools['es'],
     'smart-print': smartPrintCopy.es.tool,
     ...printToolsCopy.es,
     'make-picture-black-and-white': blackAndWhiteCopy.es.tool,
@@ -863,6 +865,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     drop: 'Suelta tu imagen aquí',
   },
   pages: {
+    faceBlur: faceBlurUi['es'],
     smartPrint: smartPrintCopy.es.ui,
     blackWhite: blackAndWhiteCopy.es.ui,
     trimmer: videoTrimmerCopy['es'].ui,

@@ -1,3 +1,4 @@
+import { faceBlurTools, faceBlurUi } from './face-blur'
 import { printToolsCopy } from './print-tools'
 import { smartPrintCopy } from './smart-print'
 import { compressImageContent } from './compress-image'
@@ -332,6 +333,7 @@ export const messages = {
     localProcessing: '所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。',
   },
   tools: {
+    'face-blur': faceBlurTools['zh-tw'],
     'smart-print': smartPrintCopy['zh-tw'].tool,
     ...printToolsCopy['zh-tw'],
     'make-picture-black-and-white': blackAndWhiteCopy['zh-tw'].tool,
@@ -865,6 +867,7 @@ export const messages = {
     drop: '將圖片拖放到這裡',
   },
   pages: {
+    faceBlur: faceBlurUi['zh-tw'],
     smartPrint: smartPrintCopy['zh-tw'].ui,
     blackWhite: blackAndWhiteCopy['zh-tw'].ui,
     trimmer: videoTrimmerCopy['zh-tw'].ui,

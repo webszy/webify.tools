@@ -39,6 +39,7 @@ const toolDefinitions = [
   { id: 'remove-metadata', url: '/privacy-tools/remove-metadata', category: 'privacy-tools', homeCategory: 'privacy', status: 'ready', localOnly: true, indexable: true, icon: 'i-lucide-braces', section: 'popular', badgeTone: 'privacy', tone: 'purple' },
   { id: 'resize-image', url: '/image-tools/resize-image', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-ratio', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'convert-image', url: '/image-tools/convert-image', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-arrow-right-left', localOnly: true, indexable: true, tone: 'neutral' },
+  { id: 'face-blur', url: '/image-tools/face-blur', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-scan-face', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'make-picture-black-and-white', url: '/make-picture-black-and-white', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-contrast', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'crop-image', url: '/image-tools/crop-image', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-crop', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'heic-to-jpg', url: '/image-tools/heic-to-jpg', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-smartphone', localOnly: true, indexable: true, tone: 'neutral' },
