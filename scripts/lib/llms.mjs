@@ -190,6 +190,13 @@ function pageContent(page, copy) {
       // Do not propagate the old FAQ's absolute safety/offline promises. The
       // concrete measures above and the shared FAQ describe the actual boundary.
     }
+    if (tool.id === 'sprite-normal-map-generator') {
+      const content = copy.pages.spriteNormals
+      lines.push(`###### ${inline(content.aboutTitle)}`, '', prose(content.about, locale), '',
+        `###### ${inline(content.howTitle)}`, '', ...content.steps.map((step, index) => `${index + 1}. ${inline(step)}`), '',
+        `###### ${inline(content.enginesTitle)}`, '', prose(content.engines, locale), '',
+        `###### ${inline(content.faqTitle)}`, '', ...content.faq.flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
+    }
     const authored = copy.tools[tool.id].content
     if (tool.id === 'smart-print' && authored) {
       lines.push(`###### ${inline(authored.howTitle)}`, '', ...Object.values(authored.steps).map((step, index) => `${index + 1}. ${inline(step)}`), '',

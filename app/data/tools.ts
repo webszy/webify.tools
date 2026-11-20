@@ -40,6 +40,7 @@ const toolDefinitions = [
   { id: 'resize-image', url: '/image-tools/resize-image', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-ratio', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'convert-image', url: '/image-tools/convert-image', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-arrow-right-left', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'make-picture-black-and-white', url: '/make-picture-black-and-white', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-contrast', localOnly: true, indexable: true, tone: 'neutral' },
+  { id: 'sprite-normal-map-generator', url: '/image-tools/sprite-normal-map-generator', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-box', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'crop-image', url: '/image-tools/crop-image', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-crop', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'heic-to-jpg', url: '/image-tools/heic-to-jpg', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-smartphone', localOnly: true, indexable: true, tone: 'neutral' },
   { id: 'compress-image-with-pngdeer', url: '/image-tools/compress-image-with-pngdeer', category: 'image-tools', homeCategory: 'image', status: 'ready', icon: 'i-lucide-shrink', localOnly: true, indexable: true, tone: 'neutral' },

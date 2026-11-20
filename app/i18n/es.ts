@@ -1,3 +1,4 @@
+import { spriteNormalMapCopy } from './sprite-normal-map'
 import { printToolsCopy } from './print-tools'
 import { smartPrintCopy } from './smart-print'
 import { sensitiveRedactorCopy } from './sensitive-redactor'
@@ -329,6 +330,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     localProcessing: 'Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.',
   },
   tools: {
+    'sprite-normal-map-generator': spriteNormalMapCopy['es'].tool,
     'smart-print': smartPrintCopy.es.tool,
     ...printToolsCopy.es,
     'make-picture-black-and-white': blackAndWhiteCopy.es.tool,
@@ -861,6 +863,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     drop: 'Suelta tu imagen aquí',
   },
   pages: {
+    spriteNormals: spriteNormalMapCopy['es'].ui,
     smartPrint: smartPrintCopy.es.ui,
     blackWhite: blackAndWhiteCopy.es.ui,
     trimmer: videoTrimmerCopy['es'].ui,

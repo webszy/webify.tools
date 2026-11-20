@@ -1,3 +1,4 @@
+import { spriteNormalMapCopy } from './sprite-normal-map'
 import { printToolsCopy } from './print-tools'
 import { smartPrintCopy } from './smart-print'
 import { sensitiveRedactorCopy } from './sensitive-redactor'
@@ -331,6 +332,7 @@ export const messages = {
     localProcessing: '所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。',
   },
   tools: {
+    'sprite-normal-map-generator': spriteNormalMapCopy['zh-cn'].tool,
     'smart-print': smartPrintCopy['zh-cn'].tool,
     ...printToolsCopy['zh-cn'],
     'make-picture-black-and-white': blackAndWhiteCopy['zh-cn'].tool,
@@ -863,6 +865,7 @@ export const messages = {
     drop: '将图片拖到这里',
   },
   pages: {
+    spriteNormals: spriteNormalMapCopy['zh-cn'].ui,
     smartPrint: smartPrintCopy['zh-cn'].ui,
     blackWhite: blackAndWhiteCopy['zh-cn'].ui,
     trimmer: videoTrimmerCopy['zh-cn'].ui,
