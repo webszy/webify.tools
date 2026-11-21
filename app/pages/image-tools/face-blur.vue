@@ -8,6 +8,8 @@ import { exportFaceBlur, faceBlurFilename } from '~/processing/face-blur/render'
 import { formatImageBytes } from '~/processing/image-compression/image'
 import type { NormalizedRect } from '~/processing/screenshot-redactor/geometry'
 
+definePageMeta({ key: 'face-blur' })
+
 const { messages, t, tp } = useI18n()
 const tool = useLocalizedTool('face-blur')
 const category = useCategoryCopy('image-tools')

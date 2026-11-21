@@ -4,7 +4,7 @@ import { useSpriteNormalMap } from '~/composables/useSpriteNormalMap'
 import TransformToolPage from '~/components/tools/TransformToolPage.vue'
 import { MAX_SPRITE_BYTES, normalSliders } from '~/processing/sprite-normal-map/settings'
 
-definePageMeta({ layout: 'default' })
+definePageMeta({ layout: 'default', key: 'sprite-normal-map-generator' })
 const id = 'sprite-normal-map-generator'
 const { t, messages, htmlLang } = useI18n()
 const tool = useLocalizedTool(id)
