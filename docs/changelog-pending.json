@@ -1,6 +1,13 @@
 {
   "entries": [
     {
+      "id": "home-upcoming-available-tools",
+      "date": null,
+      "title": "Remove three available tools from the homepage upcoming list",
+      "url": "/",
+      "type": "fixed"
+    },
+    {
       "id": "calendar-changelog",
       "date": null,
       "title": "Calendar Changelog and Recorded Development Tokens",
@@ -402,6 +409,13 @@
     }
   ],
   "tokenRecords": [
+    {
+      "id": "home-upcoming-available-tools-usage",
+      "entryIds": ["home-upcoming-available-tools"],
+      "agent": "Codex",
+      "source": "Unavailable",
+      "tokens": null
+    },
     {
       "id": "codex-calendar-changelog",
       "entryIds": ["calendar-changelog"],
