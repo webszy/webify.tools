@@ -12,7 +12,7 @@ export interface ChangelogEntry {
 export const changelogEntries: readonly ChangelogEntry[] = [
   {
     id: 'document-field-extractor-v0-1',
-    date: '2026-11-21',
+    date: '2026-11-20',
     title: 'Document Field Extractor',
     titleKey: 'tools.document-field-extractor.name',
     url: '/document-tools/document-field-extractor',
@@ -20,7 +20,7 @@ export const changelogEntries: readonly ChangelogEntry[] = [
   },
   {
     id: 'markdown-to-html-v0-1',
-    date: '2026-11-21',
+    date: '2026-11-20',
     title: 'Markdown to HTML Converter',
     titleKey: 'tools.markdown-to-html.content.heading',
     url: '/document-tools/markdown-to-html',
@@ -28,7 +28,7 @@ export const changelogEntries: readonly ChangelogEntry[] = [
   },
   {
     id: 'favicon-generator',
-    date: '2026-11-21',
+    date: '2026-11-20',
     title: 'Favicon Generator',
     titleKey: 'tools.favicon-generator.name',
     url: '/favicon-generator',
@@ -36,7 +36,7 @@ export const changelogEntries: readonly ChangelogEntry[] = [
   },
   {
     id: 'svg-animation-presets-v0-1',
-    date: '2026-11-21',
+    date: '2026-11-20',
     title: 'SVG Animation Presets',
     titleKey: 'tools.svg-animation-presets.name',
     url: '/image-tools/svg-animation-presets',
@@ -44,7 +44,7 @@ export const changelogEntries: readonly ChangelogEntry[] = [
   },
   {
     id: 'qr-generator-v0-1',
-    date: '2026-11-21',
+    date: '2026-11-20',
     title: 'QR Generator',
     titleKey: 'tools.qr-generator.name',
     url: '/qr-generator',
@@ -52,7 +52,7 @@ export const changelogEntries: readonly ChangelogEntry[] = [
   },
   {
     id: 'local-llm-hardware-calculator-v0-2',
-    date: '2026-11-21',
+    date: '2026-11-20',
     title: 'Local LLM Hardware Calculator',
     titleKey: 'tools.local-llm-hardware-calculator.name',
     url: '/local-llm-hardware-calculator',
@@ -60,7 +60,7 @@ export const changelogEntries: readonly ChangelogEntry[] = [
   },
   {
     id: 'android-tv-debloat-v0-1',
-    date: '2026-11-21',
+    date: '2026-11-20',
     title: 'Android TV Debloat v0.1',
     titleKey: 'tools.android-tv-debloat.name',
     url: '/android-tv-debloat',
@@ -68,7 +68,7 @@ export const changelogEntries: readonly ChangelogEntry[] = [
   },
   {
     id: 'face-blur-launch',
-    date: '2026-11-21',
+    date: '2026-11-20',
     title: 'Face Blur',
     titleKey: 'tools.face-blur.name',
     url: '/image-tools/face-blur',
@@ -76,7 +76,7 @@ export const changelogEntries: readonly ChangelogEntry[] = [
   },
   {
     id: 'sprite-normal-map-generator-launch',
-    date: '2026-11-21',
+    date: '2026-11-20',
     title: 'Sprite Normal Map Generator',
     titleKey: 'tools.sprite-normal-map-generator.name',
     url: '/image-tools/sprite-normal-map-generator',
@@ -92,7 +92,7 @@ export const changelogEntries: readonly ChangelogEntry[] = [
   },
   {
     id: 'image-to-pdf-launch',
-    date: '2026-11-20',
+    date: '2026-11-21',
     title: 'Image to PDF',
     titleKey: 'tools.image-to-pdf.name',
     url: '/document-tools/image-to-pdf',
@@ -100,7 +100,7 @@ export const changelogEntries: readonly ChangelogEntry[] = [
   },
   {
     id: 'pdf-to-image-launch',
-    date: '2026-11-20',
+    date: '2026-11-21',
     title: 'PDF to Image',
     titleKey: 'tools.pdf-to-image.name',
     url: '/document-tools/pdf-to-image',
@@ -108,7 +108,7 @@ export const changelogEntries: readonly ChangelogEntry[] = [
   },
   {
     id: 'smart-print-launch',
-    date: '2026-11-19',
+    date: '2026-11-13',
     title: 'Print Multiple Images on One Page',
     titleKey: 'tools.smart-print.name',
     url: '/print-multiple-images-on-one-page',
