@@ -53,7 +53,7 @@ const cells = computed(() => calendarDays(selection.value.month).map((date) => {
   const updates = day ? tp('changelog.updatesCount', day.entries.length) : ''
   const tokens = day?.totals?.total
   const tokenLabel = tokens === undefined ? '' : tp('changelog.tokenCount', tokens, { value: formatCompactTokens(tokens) })
-  const label = [dateFormatter.value.format(calendarDate(date)), updates, tokenLabel, day?.incomplete && t('changelog.incomplete')]
+  const label = [dateFormatter.value.format(calendarDate(date)), updates, tokenLabel]
     .filter(Boolean).join(', ')
   return { date, day, updates, tokenLabel, label }
 }))
@@ -95,7 +95,7 @@ usePageSeo({ title: () => t('changelog.seoTitle'), description: () => t('changel
           <dd>{{ numberFormatter.format(summary.days.size) }}</dd>
         </div>
       </dl>
-      <p class="changelog-note">{{ t(summary.incomplete ? 'changelog.incompleteNote' : 'changelog.releaseNote') }}</p>
+      <p class="changelog-note">{{ t('changelog.releaseNote') }}</p>
     </header>
 
     <ContentPageCard size="wide" class="changelog-card">
@@ -138,9 +138,8 @@ usePageSeo({ title: () => t('changelog.seoTitle'), description: () => t('changel
                 <time :datetime="cell.date" class="calendar-number">{{ Number(cell.date.slice(-2)) }}</time>
                 <span v-if="cell.day" aria-hidden="true" class="calendar-day-info">
                   <span class="calendar-count">{{ cell.updates }}</span>
-                  <span class="calendar-count-short">{{ cell.day.entries.length }}<sup v-if="cell.day.incomplete" :title="t('changelog.incomplete')">*</sup></span>
-                  <span v-if="cell.tokenLabel" class="calendar-token">{{ cell.tokenLabel }}</span>
-                  <span v-if="cell.day.incomplete" class="calendar-token">{{ t('changelog.incomplete') }}</span>
+                  <span class="calendar-count-short">{{ cell.day.entries.length }}</span>
+                  <span class="calendar-token">{{ cell.tokenLabel || '—' }}</span>
                 </span>
               </button>
               <span v-else class="calendar-blank" aria-hidden="true" />
@@ -162,7 +161,6 @@ usePageSeo({ title: () => t('changelog.seoTitle'), description: () => t('changel
               <dd v-else :aria-label="t('changelog.unavailable')">—</dd>
             </div>
           </dl>
-          <p v-if="selectedDay.incomplete" class="changelog-note">{{ t('changelog.incompleteNote') }}</p>
           <p v-if="selectedDay.unassigned" class="changelog-note">{{ t('changelog.unassignedNote') }}</p>
           <p v-if="selectedDay.hasSharedUsage" class="changelog-note">{{ t('changelog.sharedNote') }}</p>
           <ul class="changelog-entries">
