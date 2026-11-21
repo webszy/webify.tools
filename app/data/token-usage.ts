@@ -12,4 +12,75 @@ export interface TokenRecord {
   tokens: TokenUsage | null
 }
 
-export const tokenRecords: readonly TokenRecord[] = []
+export const tokenRecords: readonly TokenRecord[] = [
+  {
+    id: 'codex-document-field-extractor-v0-1',
+    entryIds: ['document-field-extractor-v0-1'],
+    agent: 'Codex',
+    source: 'Codex task telemetry at verification checkpoint',
+    tokens: { input: 41023539, output: 139239, cached: 40263296 },
+  },
+  {
+    id: 'codex-markdown-to-html-v0-1',
+    entryIds: ['markdown-to-html-v0-1'],
+    agent: 'Codex',
+    source: 'Unavailable',
+    tokens: null,
+  },
+  {
+    id: 'codex-favicon-generator-v0-1',
+    entryIds: ['favicon-generator'],
+    agent: 'Codex',
+    source: 'Codex task telemetry at verification checkpoint',
+    tokens: { input: 17510437, output: 102549, cached: 17215232 },
+  },
+  {
+    id: 'codex-svg-animation-presets-v0-1',
+    entryIds: ['svg-animation-presets-v0-1'],
+    agent: 'Codex',
+    source: 'Codex task telemetry at verification checkpoint',
+    tokens: { input: 16502137, output: 106704, cached: 16200192 },
+  },
+  {
+    id: 'codex-qr-generator-v0-1',
+    entryIds: ['qr-generator-v0-1'],
+    agent: 'Codex',
+    source: 'Codex CLI token telemetry at verification checkpoint',
+    tokens: { input: 24568990, output: 86250, cached: 24277376 },
+  },
+  {
+    id: 'codex-local-llm-hardware-calculator-v0-2',
+    entryIds: ['local-llm-hardware-calculator-v0-2'],
+    agent: 'Codex',
+    source: 'Codex task telemetry at verification checkpoint',
+    tokens: { input: 12968053, output: 94766, cached: 12673280 },
+  },
+  {
+    id: 'codex-android-tv-debloat-v0-1',
+    entryIds: ['android-tv-debloat-v0-1'],
+    agent: 'Codex',
+    source: 'Codex CLI token telemetry at verification checkpoint',
+    tokens: { input: 15637163, output: 101279, cached: 15236992 },
+  },
+  {
+    id: 'codex-face-blur-launch',
+    entryIds: ['face-blur-launch'],
+    agent: 'Codex',
+    source: 'Unavailable',
+    tokens: null,
+  },
+  {
+    id: 'codex-sprite-normal-map-generator-launch',
+    entryIds: ['sprite-normal-map-generator-launch'],
+    agent: 'Codex',
+    source: 'Unavailable',
+    tokens: null,
+  },
+  {
+    id: 'codex-pdf-image-palette-launch-registration',
+    entryIds: ['image-to-pdf-launch', 'pdf-to-image-launch', 'palette-extractor-launch'],
+    agent: 'Codex',
+    source: 'Unavailable',
+    tokens: null,
+  },
+]
