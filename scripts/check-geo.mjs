@@ -96,6 +96,14 @@ async function check(locale, path) {
         assert.ok(textContent(html).includes(title) && textContent(html).includes(body), 'Localized guide sections in HTML')
       }
     }
+    if (tool.id === 'compress-image') {
+      const section = main.querySelector('.compress-content')
+      const { content } = copy
+      assert.deepEqual([...section.querySelectorAll('h2')].map(heading => visibleText(heading)), [
+        content.introTitle, content.howTitle, content.formatsTitle, content.useTitle, content.faqTitle, content.relatedTitle,
+      ])
+      assert.ok(visibleText(section).includes(content.useBody), 'Localized compression use cases in HTML')
+    }
     if (tool.id === 'face-blur') {
       const section = main.querySelector('.face-guide')
       assert.ok(section, 'Face Blur guide and FAQ are rendered before image selection')

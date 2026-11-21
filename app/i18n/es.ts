@@ -1,6 +1,8 @@
 import { faceBlurTools, faceBlurUi } from './face-blur'
 import { changelogCopy } from './changelog'
+import { paletteTools, paletteUi } from './palette'
 import { printToolsCopy } from './print-tools'
+import { pdfImageTools, pdfImageUi } from './pdf-image'
 import { smartPrintCopy } from './smart-print'
 import { spriteNormalMapCopy } from './sprite-normal-map'
 import { compressImageContent } from './compress-image'
@@ -121,7 +123,6 @@ export const messages = {
     upcoming: {
       json: 'Formateador de JSON',
       base64: 'Codificador Base64',
-      palette: 'Extractor de paleta',
       qr: 'Generador de QR',
       markdown: 'Markdown a HTML',
       favicon: 'Generador de favicon',
@@ -349,6 +350,8 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
   tools: {
     'face-blur': faceBlurTools['es'],
     'sprite-normal-map-generator': spriteNormalMapCopy['es'].tool,
+    'palette-extractor': paletteTools['es'],
+    ...pdfImageTools['es'],
     'smart-print': smartPrintCopy.es.tool,
     ...printToolsCopy.es,
     'make-picture-black-and-white': blackAndWhiteCopy.es.tool,
@@ -892,6 +895,8 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     faceBlur: faceBlurUi['es'],
     spriteNormals: spriteNormalMapCopy['es'].ui,
     svgAnimation: svgAnimationCopy.es.ui,
+    palette: paletteUi['es'],
+    pdfImage: pdfImageUi['es'],
     smartPrint: smartPrintCopy.es.ui,
     blackWhite: blackAndWhiteCopy.es.ui,
     trimmer: videoTrimmerCopy['es'].ui,

@@ -52,6 +52,8 @@ test('sitemap lists Document Tools and does not keep PDF Tools as canonical', ()
       `/${locale}/document-tools/split-pdf`,
       `/${locale}/document-tools/markdown-to-html`,
       `/${locale}/document-tools/document-field-extractor`,
+      `/${locale}/document-tools/pdf-to-image`,
+      `/${locale}/document-tools/image-to-pdf`,
       `/${locale}/print-multiple-images-on-one-page`,
       `/${locale}/save-your-paper`,
       `/${locale}/chinese-homework-printer`,
@@ -71,7 +73,7 @@ test('sitemap lists Document Tools and does not keep PDF Tools as canonical', ()
   assert.equal((slugs as string[]).includes('pdf-tools'), false)
   assert.deepEqual(
     tools.filter(tool => tool.category === 'document-tools').map(tool => tool.id),
-    ['smart-print', 'save-your-paper', 'chinese-homework-printer', 'merge-pdf', 'split-pdf', 'document-viewer', 'markdown-to-html', 'document-field-extractor'],
+    ['smart-print', 'save-your-paper', 'chinese-homework-printer', 'merge-pdf', 'split-pdf', 'pdf-to-image', 'image-to-pdf', 'document-viewer', 'markdown-to-html', 'document-field-extractor'],
   )
 })
 

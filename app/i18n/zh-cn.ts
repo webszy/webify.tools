@@ -1,6 +1,8 @@
 import { faceBlurTools, faceBlurUi } from './face-blur'
 import { changelogCopy } from './changelog'
+import { paletteTools, paletteUi } from './palette'
 import { printToolsCopy } from './print-tools'
+import { pdfImageTools, pdfImageUi } from './pdf-image'
 import { smartPrintCopy } from './smart-print'
 import { spriteNormalMapCopy } from './sprite-normal-map'
 import { compressImageContent } from './compress-image'
@@ -123,7 +125,6 @@ export const messages = {
     upcoming: {
       json: 'JSON 格式化',
       base64: 'Base64 编码',
-      palette: '配色提取',
       qr: 'QR 生成',
       markdown: 'Markdown 转 HTML',
       favicon: 'Favicon 生成',
@@ -351,6 +352,8 @@ export const messages = {
   tools: {
     'face-blur': faceBlurTools['zh-cn'],
     'sprite-normal-map-generator': spriteNormalMapCopy['zh-cn'].tool,
+    'palette-extractor': paletteTools['zh-cn'],
+    ...pdfImageTools['zh-cn'],
     'smart-print': smartPrintCopy['zh-cn'].tool,
     ...printToolsCopy['zh-cn'],
     'make-picture-black-and-white': blackAndWhiteCopy['zh-cn'].tool,
@@ -894,6 +897,8 @@ export const messages = {
     faceBlur: faceBlurUi['zh-cn'],
     spriteNormals: spriteNormalMapCopy['zh-cn'].ui,
     svgAnimation: svgAnimationCopy['zh-cn'].ui,
+    palette: paletteUi['zh-cn'],
+    pdfImage: pdfImageUi['zh-cn'],
     smartPrint: smartPrintCopy['zh-cn'].ui,
     blackWhite: blackAndWhiteCopy['zh-cn'].ui,
     trimmer: videoTrimmerCopy['zh-cn'].ui,

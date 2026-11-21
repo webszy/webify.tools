@@ -237,10 +237,20 @@ function pageContent(page, copy) {
         `###### ${inline(authored.devicesTitle)}`, '', prose(authored.devices, locale), '',
         `###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
     }
+    if (['pdf-to-image', 'image-to-pdf'].includes(tool.id) && authored) {
+      lines.push(`###### ${inline(authored.faqTitle)}`, '',
+        ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
+    }
     if (tool.id === 'face-blur' && authored) {
       lines.push(`###### ${inline(authored.howTitle)}`, '', ...Object.values(authored.steps).map((step, index) => `${index + 1}. ${inline(step)}`), '',
         `###### ${inline(authored.methodTitle)}`, '', prose(authored.methodBody, locale), '',
         `###### ${inline(authored.stylesTitle)}`, '', prose(authored.stylesBody, locale), '',
+        `###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
+    }
+    if (tool.id === 'palette-extractor' && authored) {
+      lines.push(`###### ${inline(authored.howTitle)}`, '', ...Object.values(authored.steps).map((step, index) => `${index + 1}. ${inline(step)}`), '',
+        `###### ${inline(authored.formatsTitle)}`, '', prose(authored.formatsBody, locale), '',
+        `###### ${inline(authored.methodTitle)}`, '', prose(authored.methodBody, locale), '',
         `###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
     }
     if (tool.id === 'compress-image' && authored) {

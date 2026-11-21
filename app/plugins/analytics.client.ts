@@ -2,6 +2,7 @@ type AnalyticsWindow = Window & { dataLayer?: unknown[], gtag?: (...args: unknow
 
 function isSensitivePage(path: string) {
   return /\/(?:privacy-tools\/sensitive-(?:text|file)-redactor|document-tools\/(?:document-field-extractor|markdown-to-html)|qr-generator|local-llm-hardware-calculator|android-tv-debloat)\/?$/i.test(path)
+    || /\/image-tools\/palette-extractor\/?$/i.test(path)
 }
 
 function analyticsUrl(value: string) {

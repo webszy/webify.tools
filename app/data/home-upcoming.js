@@ -6,7 +6,6 @@
 export const homeUpcomingTools = [
   { id: 'json', icon: 'i-lucide-braces', status: 'wip' },
   { id: 'base64', icon: 'i-lucide-hash', status: 'wip' },
-  { id: 'palette', icon: 'i-lucide-palette', status: 'soon' },
   { id: 'css', icon: 'i-lucide-file-code-2', status: 'soon' },
   { id: 'uuid', icon: 'i-lucide-fingerprint', status: 'soon' },
 ]

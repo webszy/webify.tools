@@ -1,6 +1,8 @@
 import { faceBlurTools, faceBlurUi } from './face-blur'
 import { changelogCopy } from './changelog'
+import { paletteTools, paletteUi } from './palette'
 import { printToolsCopy } from './print-tools'
+import { pdfImageTools, pdfImageUi } from './pdf-image'
 import { smartPrintCopy } from './smart-print'
 import { spriteNormalMapCopy } from './sprite-normal-map'
 import { compressImageContent } from './compress-image'
@@ -123,7 +125,6 @@ export const messages = {
     upcoming: {
       json: 'JSON フォーマッター',
       base64: 'Base64 エンコーダー',
-      palette: 'パレット抽出',
       qr: 'QR 生成',
       markdown: 'Markdown を HTML に',
       favicon: 'ファビコン生成',
@@ -351,6 +352,8 @@ export const messages = {
   tools: {
     'face-blur': faceBlurTools['ja'],
     'sprite-normal-map-generator': spriteNormalMapCopy['ja'].tool,
+    'palette-extractor': paletteTools['ja'],
+    ...pdfImageTools['ja'],
     'smart-print': smartPrintCopy.ja.tool,
     ...printToolsCopy.ja,
     'make-picture-black-and-white': blackAndWhiteCopy.ja.tool,
@@ -894,6 +897,8 @@ export const messages = {
     faceBlur: faceBlurUi['ja'],
     spriteNormals: spriteNormalMapCopy['ja'].ui,
     svgAnimation: svgAnimationCopy.ja.ui,
+    palette: paletteUi['ja'],
+    pdfImage: pdfImageUi['ja'],
     smartPrint: smartPrintCopy.ja.ui,
     blackWhite: blackAndWhiteCopy.ja.ui,
     trimmer: videoTrimmerCopy['ja'].ui,

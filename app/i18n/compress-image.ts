@@ -22,7 +22,7 @@ export const compressImageContent = {
     faq: {
       savings: { question: 'Why did the file stay the same size or get larger?', answer: 'Savings depend on the image detail and how the original was encoded. An optimized PNG may have little room to shrink, and re-encoding a JPEG or WebP at high quality may produce a larger file. For JPEG or WebP, try a lower setting and compare the preview again.' },
       animation: { question: 'Can I compress animated images?', answer: 'Compress Image accepts static images. Animated PNG (APNG) and animated WebP are rejected. The pngdeer tool below supports APNG.' },
-      privacy: { question: 'Is my image uploaded?', answer: 'The page and its processing code load into your browser. Your selected image and compressed result are handled on your device, with no image upload to Webify.' },
+      privacy: { question: 'Is my image uploaded?', answer: 'Your selected image and compressed result are handled on your device, with no image upload to Webify. You can compress without an account. An internet connection is needed to load the page and any processing resources that are not cached.' },
       metadata: { question: 'Will compression remove metadata?', answer: 'JPEG and WebP are re-encoded, so source metadata such as EXIF can be lost. Lossless PNG optimization can retain metadata. If the tool offers your original for download, that file keeps its original bytes, including its metadata.' },
       failure: { question: 'What can I do if compression fails?', answer: 'If the file cannot be read, choose a valid, static image. If compression fails after selection, you can retry or replace the image. Very large images can exceed browser memory or canvas limits. PNG optimization requires Web Workers and WebAssembly, and WebP requires a browser that can encode it.' },
     },
@@ -32,6 +32,7 @@ export const compressImageContent = {
       'compress-image-with-pngdeer': 'Automatically balances visual quality and file size for PNG, animated APNG, and JPEG. Use it if some visual change is acceptable.',
       'resize-image': 'Change width and height in pixels to fit a specific size or layout.',
       'favicon-generator': 'Turn your logo into browser favicons, Apple Touch Icons, and PWA icons.',
+      'palette-extractor': 'Extract the main colors from a photo or graphic.',
     },
   },
   'zh-cn': {
@@ -57,7 +58,7 @@ export const compressImageContent = {
     faq: {
       savings: { question: '为什么文件没变小，甚至变大了？', answer: '压缩效果取决于图片细节和原文件的编码方式。已经优化过的 PNG 可能很难再缩小，JPEG 或 WebP 用高画质重编码后也可能更大。对于 JPEG 或 WebP，可以调低画质后再比较预览。' },
       animation: { question: '可以压缩动图吗？', answer: '本工具处理静态图片，会拒绝动态 PNG（APNG）和动态 WebP。如果要处理 APNG，可以使用下方的 pngdeer 工具。' },
-      privacy: { question: '我的图片会被上传吗？', answer: '页面和处理代码会加载到浏览器。选中的图片和压缩结果在设备上处理，无需将图片上传到 Webify。' },
+      privacy: { question: '我的图片会被上传吗？', answer: '选中的图片和压缩结果在设备上处理，无需将图片上传到 Webify。压缩图片无需账号。加载页面和未缓存的处理资源需要联网。' },
       metadata: { question: '压缩会移除元数据吗？', answer: 'JPEG 和 WebP 会重新编码，原图中的 EXIF 等元数据可能丢失。PNG 无损优化可能保留元数据。如果下载的是原图，原始字节及其中的元数据都会保留。' },
       failure: { question: '压缩失败怎么办？', answer: '文件无法读取时，请重新选择有效的静态图片。如果选图后压缩失败，可以重试或更换图片。过大的图片可能超出浏览器的内存或画布限制。PNG 优化需要 Web Worker 和 WebAssembly，WebP 则需要浏览器支持 WebP 编码。' },
     },
@@ -67,6 +68,7 @@ export const compressImageContent = {
       'compress-image-with-pngdeer': '为 PNG、动态 APNG 和 JPEG 自动平衡视觉质量与文件大小，适合能接受一定视觉变化的素材。',
       'resize-image': '调整图片的像素宽高，使它符合指定尺寸或排版要求。',
       'favicon-generator': '用标志制作浏览器图标、Apple 主屏幕图标和 PWA 图标。',
+      'palette-extractor': '从照片或图形中提取主要颜色。',
     },
   },
   'zh-tw': {
@@ -92,7 +94,7 @@ export const compressImageContent = {
     faq: {
       savings: { question: '為什麼檔案沒有變小，甚至變大了？', answer: '能縮小多少取決於圖像細節及原檔的編碼方式。已最佳化的 PNG 可能很難再縮小，JPEG 或 WebP 以高畫質重新編碼後也可能變大。JPEG 或 WebP 可以調低畫質，再比較預覽。' },
       animation: { question: '可以壓縮動畫圖片嗎？', answer: '本工具處理靜態圖片，會拒絕動態 PNG（APNG）和動態 WebP。APNG 可使用下方的 pngdeer 工具。' },
-      privacy: { question: '我的圖片會上傳嗎？', answer: '頁面和處理程式會載入瀏覽器。選取的圖片和壓縮結果都在裝置上處理，無須將圖片上傳到 Webify。' },
+      privacy: { question: '我的圖片會上傳嗎？', answer: '選取的圖片和壓縮結果都在裝置上處理，無須將圖片上傳到 Webify。壓縮圖片無須帳號。載入頁面和尚未快取的處理資源需要網路連線。' },
       metadata: { question: '壓縮會移除中繼資料嗎？', answer: 'JPEG 和 WebP 會重新編碼，原圖中的 EXIF 等中繼資料可能遺失。PNG 無損最佳化可能保留中繼資料。若下載的是原圖，原始位元組及其中的中繼資料都會保留。' },
       failure: { question: '壓縮失敗怎麼辦？', answer: '檔案無法讀取時，請重新選取有效的靜態圖片。如果選圖後壓縮失敗，可以重試或更換圖片。過大的圖片可能超出瀏覽器的記憶體或畫布限制。PNG 最佳化需要 Web Worker 和 WebAssembly，WebP 則需要瀏覽器支援 WebP 編碼。' },
     },
@@ -102,6 +104,7 @@ export const compressImageContent = {
       'compress-image-with-pngdeer': '自動平衡 PNG、動態 APNG 和 JPEG 的視覺品質與檔案大小，適合能接受些許視覺變化的素材。',
       'resize-image': '調整圖片的像素寬高，以符合指定尺寸或版面要求。',
       'favicon-generator': '用標誌製作瀏覽器圖示、Apple 主畫面圖示和 PWA 圖示。',
+      'palette-extractor': '從照片或圖形擷取主要顏色。',
     },
   },
   ja: {
@@ -127,7 +130,7 @@ export const compressImageContent = {
     faq: {
       savings: { question: 'ファイルが小さくならない、または大きくなるのはなぜですか？', answer: '圧縮の効果は、画像の細かさや元ファイルのエンコード方法によって異なります。最適化済みのPNGはあまり小さくならず、JPEGやWebPは高い画質で再エンコードすると大きくなる場合があります。JPEGやWebPは画質を下げて、もう一度プレビューを比べてください。' },
       animation: { question: 'アニメーション画像を圧縮できますか？', answer: 'このツールは静止画像に対応しています。アニメーションPNG（APNG）とアニメーションWebPは読み込めません。APNGには下のpngdeerツールを使えます。' },
-      privacy: { question: '画像はアップロードされますか？', answer: 'ページと処理プログラムはブラウザーに読み込まれます。選択した画像と圧縮結果は端末上で処理され、Webifyに画像をアップロードする必要はありません。' },
+      privacy: { question: '画像はアップロードされますか？', answer: '選択した画像と圧縮結果は端末上で処理され、Webifyに画像をアップロードする必要はありません。アカウントなしで圧縮できます。ページやキャッシュされていない処理用リソースを読み込むには、インターネット接続が必要です。' },
       metadata: { question: '圧縮するとメタデータは削除されますか？', answer: 'JPEGとWebPは再エンコードされるため、EXIFなどのメタデータが失われることがあります。PNGの可逆最適化ではメタデータが残る場合があります。元画像をダウンロードした場合は、メタデータを含む元のファイルがそのまま保存されます。' },
       failure: { question: '圧縮できない場合はどうすればいいですか？', answer: 'ファイルが読み込めないときは、対応する有効な静止画像を選び直してください。選択後に圧縮に失敗した場合は、再試行するか画像を入れ替えられます。大きな画像はブラウザーのメモリやキャンバスの上限を超えることがあります。PNGの最適化にはWeb WorkerとWebAssemblyが、WebPには対応するエンコーダーが必要です。' },
     },
@@ -137,6 +140,7 @@ export const compressImageContent = {
       'compress-image-with-pngdeer': 'PNG、アニメーションAPNG、JPEGの見た目とファイルサイズのバランスを自動調整します。多少の見た目の変化を許容できる場合に適しています。',
       'resize-image': '指定サイズやレイアウトに合わせて、画像の幅と高さをピクセル単位で変更できます。',
       'favicon-generator': 'ロゴからファビコン、Appleのホーム画面アイコン、PWAアイコンを作成できます。',
+      'palette-extractor': '写真やイラストの主な色を抽出します。',
     },
   },
   es: {
@@ -162,7 +166,7 @@ export const compressImageContent = {
     faq: {
       savings: { question: '¿Por qué el archivo ocupa lo mismo o más?', answer: 'El ahorro depende del detalle de la imagen y de cómo se codificó el original. Un PNG ya optimizado puede reducirse muy poco. Al volver a codificar un JPEG o WebP con una calidad alta, el archivo puede crecer. Si es JPEG o WebP, prueba con una calidad más baja y vuelve a comparar la vista previa.' },
       animation: { question: '¿Puedo comprimir imágenes animadas?', answer: 'Esta herramienta admite imágenes estáticas. Rechaza los PNG animados (APNG) y los WebP animados. Para APNG, puedes usar la herramienta pngdeer de abajo.' },
-      privacy: { question: '¿Se sube mi imagen a un servidor?', answer: 'La página y el código de procesamiento se cargan en el navegador. La imagen seleccionada y el resultado se procesan en tu dispositivo sin subir la imagen a Webify.' },
+      privacy: { question: '¿Se sube mi imagen a un servidor?', answer: 'La imagen seleccionada y el resultado se procesan en tu dispositivo sin subir la imagen a Webify. Puedes comprimir imágenes sin una cuenta. Se necesita conexión a internet para cargar la página y los recursos de procesamiento que aún no estén en la caché.' },
       metadata: { question: '¿La compresión elimina los metadatos?', answer: 'JPEG y WebP se vuelven a codificar y pueden perder metadatos del original, como EXIF. La optimización sin pérdida de PNG puede conservar metadatos. Si descargas el original, sus bytes y metadatos se conservan íntegros.' },
       failure: { question: '¿Qué puedo hacer si falla la compresión?', answer: 'Si el archivo no se puede leer, elige una imagen estática válida. Si falla la compresión después de seleccionarla, vuelve a intentarlo o cambia de imagen. Las imágenes muy grandes pueden superar los límites de memoria o del lienzo. La optimización de PNG requiere Web Workers y WebAssembly, y WebP necesita un navegador capaz de codificarlo.' },
     },
@@ -172,6 +176,7 @@ export const compressImageContent = {
       'compress-image-with-pngdeer': 'Equilibra automáticamente calidad visual y tamaño en PNG, APNG animados y JPEG. Úsala si puedes aceptar algunos cambios visuales.',
       'resize-image': 'Cambia el ancho y el alto en píxeles para ajustarlos a un tamaño o diseño concreto.',
       'favicon-generator': 'Convierte tu logotipo en favicons, iconos Apple Touch e iconos PWA.',
+      'palette-extractor': 'Extrae los colores principales de una foto o un gráfico.',
     },
   },
 } as const

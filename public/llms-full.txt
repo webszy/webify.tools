@@ -39,6 +39,7 @@ Technical behavior is shared across locales. Each inventory entry below uses the
 - [Image Converter](https://webify.tools/en/image-tools/convert-image): Convert images between common formats directly in your browser.
 - [QR Generator](https://webify.tools/en/qr-generator): Turn text, URLs, or UTF-8 TXT files into static black and white QR codes in your browser.
 - [Face Blur Tool](https://webify.tools/en/image-tools/face-blur): Detect faces in photos and blur, pixelate, or cover the areas you choose, right in your browser.
+- [Palette Extractor](https://webify.tools/en/image-tools/palette-extractor): Find the main colors in a photo or graphic and turn them into a palette.
 - [Make Picture Black and White](https://webify.tools/en/make-picture-black-and-white): Convert any picture to black and white online. Free, private, and processed entirely in your browser.
 - [Sprite Normal Map Generator](https://webify.tools/en/image-tools/sprite-normal-map-generator): Turn a PNG sprite or sprite sheet into a normal map. Tune the surface relief, move a light across the sprite, and export at the original pixel size.
 - [Crop Image](https://webify.tools/en/image-tools/crop-image): Crop images to a free area or a fixed aspect ratio in your browser.
@@ -57,6 +58,8 @@ Technical behavior is shared across locales. Each inventory entry below uses the
 - [Print Chinese Homework Photos](https://webify.tools/en/chinese-homework-printer): Turn photos of Chinese worksheets, reading passages and handwritten exercises into an A4 PDF. Put the questions in order and check the size of the characters before printing.
 - [Merge PDF](https://webify.tools/en/document-tools/merge-pdf): Combine multiple PDF files into one.
 - [Split PDF](https://webify.tools/en/document-tools/split-pdf): Split a PDF by page or custom ranges.
+- [PDF to Image](https://webify.tools/en/document-tools/pdf-to-image): Convert PDF pages to PNG or JPG images directly in your browser. Free, private, and no uploads required.
+- [Image to PDF](https://webify.tools/en/document-tools/image-to-pdf): Combine JPG, PNG, and WebP images into one PDF directly in your browser. Free, private, and no uploads required.
 - [Document Viewer](https://webify.tools/en/document-tools/document-viewer): Open PDF, DOC, DOCX, TXT and Markdown files in your browser and read them without uploading anything.
 - [Markdown to HTML](https://webify.tools/en/document-tools/markdown-to-html): Turn Markdown into HTML in your browser with a live preview, copyable code, and an HTML file you can download.
 - [Document Field Extractor](https://webify.tools/en/document-tools/document-field-extractor): Extract named fields from PDF, Word, Excel, plain text, or Markdown and save the results as JSON.
@@ -104,15 +107,14 @@ The homepage also lists these ideas without an available tool registration or wo
 
 - JSON Formatter
 - Base64 Encoder
-- Palette Extractor
 - CSS Minifier
 - UUID Generator
 
 ## Public page inventory
 
-270 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
+285 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
 
-### English (en) — 54 pages
+### English (en) — 57 pages
 
 #### General Information
 
@@ -590,7 +592,7 @@ Compress Image accepts static images. Animated PNG (APNG) and animated WebP are 
 
 **Is my image uploaded?**
 
-The page and its processing code load into your browser. Your selected image and compressed result are handled on your device, with no image upload to Webify.
+Your selected image and compressed result are handled on your device, with no image upload to Webify. You can compress without an account. An internet connection is needed to load the page and any processing resources that are not cached.
 
 **Will compression remove metadata?**
 
@@ -606,6 +608,7 @@ If the file cannot be read, choose a valid, static image. If compression fails a
 - [Compress Images with pngdeer](https://webify.tools/en/image-tools/compress-image-with-pngdeer): Automatically balances visual quality and file size for PNG, animated APNG, and JPEG. Use it if some visual change is acceptable.
 - [Resize Image](https://webify.tools/en/image-tools/resize-image): Change width and height in pixels to fit a specific size or layout.
 - [Favicon Generator](https://webify.tools/en/favicon-generator): Turn your logo into browser favicons, Apple Touch Icons, and PWA icons.
+- [Palette Extractor](https://webify.tools/en/image-tools/palette-extractor): Extract the main colors from a photo or graphic.
 
 ##### Resize Image
 
@@ -792,6 +795,54 @@ Blur and pixelation can leave recognizable clues. Use Solid Mask for opaque cove
 
 - [Screenshot Redactor](https://webify.tools/en/privacy-tools/screenshot-redactor): Cover visible names, badges or other areas outside the detected faces.
 - [Remove Metadata](https://webify.tools/en/privacy-tools/remove-metadata): Remove location tags when sharing a photo that otherwise needs no edits.
+
+##### Palette Extractor
+
+- Canonical URL: [https://webify.tools/en/image-tools/palette-extractor](https://webify.tools/en/image-tools/palette-extractor)
+- Title: Image Color Palette Extractor — Free Online | Webify
+- Description: Extract beautiful color palettes from JPG, PNG, and WebP images. Copy HEX, RGB, and HSL colors or export your palette. Free and private.
+
+- Status: Available
+- Category: Image Tools
+- Purpose: Find the main colors in a photo or graphic and turn them into a palette.
+- Input formats: One static JPG, JPEG, PNG or WebP image.
+- Output: Up to 12 sRGB colors. Copy HEX, RGB or HSL, or download CSS, JSON or a PNG color chart.
+- How to use: Choose an image, adjust the color count or white filter, then copy the color values or download the palette.
+- Limitations: Up to 25 MiB, 16 megapixels and 8192 pixels on the longest side. Color order estimates how prominent the colors are in the sample.
+
+**File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+###### How to Extract Colors from an Image
+
+1. Choose or drop an image. The palette appears automatically.
+2. Set the color count and decide whether to skip near-white pixels.
+3. Choose HEX, RGB or HSL to copy, or export a CSS, JSON or PNG file.
+
+###### Supported Image Formats
+
+Use static JPG, JPEG, PNG or WebP files. PNG and WebP can have transparent backgrounds.
+
+###### How Color Extraction Works
+
+The tool samples the image and groups similar colors in OKLCH. It reports sRGB colors, ordered by their estimated prominence. Fully transparent pixels are skipped, while partly transparent pixels have less weight.
+
+###### Palette Extractor FAQ
+
+**How do I extract colors from an image?**
+
+Add a photo or graphic and wait for the palette. Adjust the color count or the white filter to refine it.
+
+**Can I copy HEX and RGB color codes?**
+
+Yes. Choose HEX, RGB or HSL, then click a swatch to copy its code or select Copy all for the entire palette.
+
+**How many colors can I extract?**
+
+Choose 4, 6, 8 or 12 colors. If the image has fewer usable colors, the result can contain fewer swatches.
+
+**Are my images uploaded to a server?**
+
+No. The image, sampled pixels and generated palette all stay in your browser.
 
 ##### Make Picture Black and White
 
@@ -1447,6 +1498,58 @@ In each range, the first page must come before or equal the last. Keep every num
 
 - [Merge PDF](https://webify.tools/en/document-tools/merge-pdf): Join downloaded parts in the order you need for a new PDF.
 - [Document Viewer](https://webify.tools/en/document-tools/document-viewer): Find the page positions in the original PDF before entering a range.
+
+##### PDF to Image
+
+- Canonical URL: [https://webify.tools/en/document-tools/pdf-to-image](https://webify.tools/en/document-tools/pdf-to-image)
+- Title: PDF to Image Converter – PNG or JPG | Webify
+- Description: Convert PDF pages to PNG or JPG images directly in your browser. Free, private, and no uploads required.
+
+- Status: Available
+- Category: Document Tools
+- Purpose: Convert PDF pages to PNG or JPG images directly in your browser. Free, private, and no uploads required.
+- Input formats: One PDF, up to 50 MiB and 100 pages.
+- Output: One PNG or JPG image for each selected page. Multiple images download in a ZIP file.
+- How to use: Choose a PDF and check the page thumbnails. Select all or specific pages, choose PNG or JPG and a resolution, then convert and download.
+- Limitations: Encrypted PDFs and XFA forms are unsupported. Very large pages render at a lower resolution to fit browser limits. Results may total up to 128 MiB.
+
+**File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+###### PDF to Image FAQ
+
+**What do the DPI presets change?**
+
+Standard, High and Print render at pixel dimensions targeting 150, 216 and 300 DPI. A large page may be rendered at a lower resolution. These settings control pixel dimensions, and the image file’s DPI metadata may differ.
+
+**Does this extract the original photos from a PDF?**
+
+The tool renders the entire page as an image. Text, graphics and photos become pixels in the same image. There is no OCR or extraction of embedded images.
+
+##### Image to PDF
+
+- Canonical URL: [https://webify.tools/en/document-tools/image-to-pdf](https://webify.tools/en/document-tools/image-to-pdf)
+- Title: Image to PDF Converter – JPG, PNG & WebP | Webify
+- Description: Combine JPG, PNG, and WebP images into one PDF directly in your browser. Free, private, and no uploads required.
+
+- Status: Available
+- Category: Document Tools
+- Purpose: Combine JPG, PNG, and WebP images into one PDF directly in your browser. Free, private, and no uploads required.
+- Input formats: Up to 20 static JPG, PNG or WebP images, 25 MiB and 16 megapixels each, up to 80 MiB and 40 megapixels per batch.
+- Output: One PDF with one centered image per page, in the displayed order.
+- How to use: Add images, drag to reorder or use the arrow buttons, choose a page size and margin, then create and download the PDF.
+- Limitations: Animated files are unsupported. A single image can be up to 8192 pixels on its longest side. The export limit is 128 MiB.
+
+**File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+###### Image to PDF FAQ
+
+**How does Fit to Image size the page?**
+
+It sizes each page at 96 image pixels per inch and adds the selected margin around the image. A4 and US Letter use fixed paper sizes and choose portrait or landscape for each image.
+
+**What happens to photo orientation and transparency?**
+
+The converter respects the source image’s EXIF orientation. PNG and WebP transparency is retained in the PDF. Most standard JPEGs are embedded directly, and images that need orientation correction are rendered at their full pixel dimensions.
 
 ##### Document Viewer
 
@@ -2447,7 +2550,7 @@ No. Webify prepares commands and scripts. You run them in your own terminal.
 
 No. The package list and connection fields are processed in this browser tab.
 
-### 简体中文 (zh-cn) — 54 pages
+### 简体中文 (zh-cn) — 57 pages
 
 #### General Information
 
@@ -2925,7 +3028,7 @@ Token 总量反映与各发布日期关联的开发用量。
 
 **我的图片会被上传吗？**
 
-页面和处理代码会加载到浏览器。选中的图片和压缩结果在设备上处理，无需将图片上传到 Webify。
+选中的图片和压缩结果在设备上处理，无需将图片上传到 Webify。压缩图片无需账号。加载页面和未缓存的处理资源需要联网。
 
 **压缩会移除元数据吗？**
 
@@ -2941,6 +3044,7 @@ JPEG 和 WebP 会重新编码，原图中的 EXIF 等元数据可能丢失。PNG
 - [使用 pngdeer 压缩图片](https://webify.tools/zh-cn/image-tools/compress-image-with-pngdeer): 为 PNG、动态 APNG 和 JPEG 自动平衡视觉质量与文件大小，适合能接受一定视觉变化的素材。
 - [调整图片尺寸](https://webify.tools/zh-cn/image-tools/resize-image): 调整图片的像素宽高，使它符合指定尺寸或排版要求。
 - [Favicon 生成器](https://webify.tools/zh-cn/favicon-generator): 用标志制作浏览器图标、Apple 主屏幕图标和 PWA 图标。
+- [图片配色提取](https://webify.tools/zh-cn/image-tools/palette-extractor): 从照片或图形中提取主要颜色。
 
 ##### 调整图片尺寸
 
@@ -3127,6 +3231,54 @@ PNG 是 1024 × 1024 像素的图片，适合分享或插入文档。SVG 是矢�
 
 - [截图遮盖](https://webify.tools/zh-cn/privacy-tools/screenshot-redactor): 遮盖人脸以外的可见姓名、工牌或其他区域。
 - [移除元数据](https://webify.tools/zh-cn/privacy-tools/remove-metadata): 照片画面无需编辑时，可单独移除位置标签后再分享。
+
+##### 图片配色提取
+
+- Canonical URL: [https://webify.tools/zh-cn/image-tools/palette-extractor](https://webify.tools/zh-cn/image-tools/palette-extractor)
+- Title: 图片配色提取工具 — 在线生成调色板 | Webify
+- Description: 从 JPG、PNG 或 WebP 图片提取配色，复制 HEX、RGB、HSL 色值，或导出 CSS、JSON 和 PNG 色卡。免费，浏览器本地处理。
+
+- Status: Available
+- Category: 图片工具
+- Purpose: 从照片或图形中找出主要颜色，自动生成调色板。
+- 输入格式: 单张静态 JPG、JPEG、PNG 或 WebP 图片。
+- 输出结果: 最多 12 种 sRGB 颜色。可复制 HEX、RGB 或 HSL，也可下载 CSS、JSON 或 PNG 色卡。
+- 使用方法: 选择图片，调整颜色数量或近白过滤，再复制色值或下载调色板。
+- 限制: 单张图片最多 25 MiB、1600 万像素，最长边不超过 8192 像素。颜色顺序反映样本中估算的代表性。
+
+**文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+###### 如何从图片提取颜色
+
+1. 选择或拖入一张图片，工具会自动生成调色板。
+2. 调整颜色数量，并选择是否忽略接近白色的像素。
+3. 选择 HEX、RGB 或 HSL 复制色值，或导出 CSS、JSON、PNG。
+
+###### 支持的图片格式
+
+支持静态 JPG、JPEG、PNG 和 WebP。PNG 和 WebP 可以带透明背景。
+
+###### 颜色提取原理
+
+工具对图片采样，使用 OKLCH 将相近颜色分组，输出按估算代表性排序的 sRGB 色值。完全透明的像素会跳过，半透明像素的权重较低。
+
+###### 图片配色提取常见问题
+
+**如何从图片提取颜色？**
+
+添加照片或图形后，调色板会自动显示。你可以调整颜色数量或近白过滤。
+
+**可以复制 HEX 和 RGB 色值吗？**
+
+可以。选择 HEX、RGB 或 HSL，点击色块复制单个色值，或点击「复制全部」复制整组。
+
+**最多可以提取多少种颜色？**
+
+可选 4、6、8 或 12 色。图片中可用颜色较少时，结果也会少一些。
+
+**图片会上传到服务器吗？**
+
+不会。图片、像素样本和生成的调色板都留在当前浏览器。
 
 ##### 图片转黑白
 
@@ -3782,6 +3934,58 @@ Apple 设备使用 180×180 图标作为主屏幕快捷方式。PWA 使用应用
 
 - [合并 PDF](https://webify.tools/zh-cn/document-tools/merge-pdf): 把拆出的文件按需要的顺序合成一份 PDF。
 - [文档查看器](https://webify.tools/zh-cn/document-tools/document-viewer): 输入范围前，先打开源 PDF 确认页面位置。
+
+##### PDF 转图片
+
+- Canonical URL: [https://webify.tools/zh-cn/document-tools/pdf-to-image](https://webify.tools/zh-cn/document-tools/pdf-to-image)
+- Title: PDF 转图片工具 – 导出 PNG 或 JPG | Webify
+- Description: 免费将 PDF 的全部或指定页面转换为 PNG 或 JPG，支持多页打包下载。文件在浏览器本地处理，无需上传。
+
+- Status: Available
+- Category: 文档工具
+- Purpose: 直接在浏览器中将 PDF 页面转换为 PNG 或 JPG 图片。免费、本地处理，无需上传。
+- 输入格式: 单个 PDF，最大 50 MiB、100 页。
+- 输出结果: 每个所选页面生成一张 PNG 或 JPG。多张图片打包为 ZIP。
+- 使用方法: 选择 PDF 并查看缩略图，选择全部或指定页面，设置图片格式和分辨率，然后转换并下载。
+- 限制: 暂不支持加密 PDF 和 XFA 表单。超大页面会降低分辨率以适应浏览器限制。导出结果上限为 128 MiB。
+
+**文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+###### PDF 转图片常见问题
+
+**DPI 预设会改变什么？**
+
+标准、高清和打印模式的目标分别为 150、216、300 DPI，用于计算导出像素尺寸。超大页面会适当降低分辨率。图片文件内标注的 DPI 可能与预设不同。
+
+**可以提取 PDF 内的原始照片吗？**
+
+此工具将整页的文字、图形和照片渲染到同一张图片。暂不支持 OCR 或提取嵌入图片。
+
+##### 图片转 PDF
+
+- Canonical URL: [https://webify.tools/zh-cn/document-tools/image-to-pdf](https://webify.tools/zh-cn/document-tools/image-to-pdf)
+- Title: 图片转 PDF 工具 – 合并 JPG、PNG 和 WebP | Webify
+- Description: 免费将 JPG、PNG 或 WebP 合并成一个 PDF，可调整顺序、纸张和页边距。浏览器本地处理，无需上传。
+
+- Status: Available
+- Category: 文档工具
+- Purpose: 直接在浏览器中将 JPG、PNG 和 WebP 合并为一个 PDF。免费、本地处理，无需上传。
+- 输入格式: 最多 20 张静态 JPG、PNG 或 WebP。每张最大 25 MiB、1600 万像素，整批最多 80 MiB、4000 万像素。
+- 输出结果: 一个 PDF，按列表顺序每页居中放置一张图片。
+- 使用方法: 添加图片，拖动或用箭头按钮调整顺序，选择纸张和页边距，然后生成并下载 PDF。
+- 限制: 不支持动图。单张图片长边上限为 8192 像素，导出上限为 128 MiB。
+
+**文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+###### 图片转 PDF 常见问题
+
+**「适应图片」如何确定页面尺寸？**
+
+按每英寸 96 个像素换算图片尺寸，再加上所选页边距。A4 和美式信纸使用固定纸张尺寸，并为每张图片选择横向或纵向。
+
+**转换后会保留照片方向和透明背景吗？**
+
+转换时会遵循图片的 EXIF 方向，保留 PNG 和 WebP 的透明区域。多数普通 JPEG 会直接嵌入，需要纠正方向的图片会按原像素尺寸渲染。
 
 ##### 文档查看器
 
@@ -4782,7 +4986,7 @@ ADB 可以更改电视的运行状态。请确认目标设备，核对软件包�
 
 不会。软件包列表和连接信息都在当前浏览器标签页中处理。
 
-### 繁體中文 (zh-tw) — 54 pages
+### 繁體中文 (zh-tw) — 57 pages
 
 #### General Information
 
@@ -5260,7 +5464,7 @@ Token 總量反映與各發布日期相關的開發用量。
 
 **我的圖片會上傳嗎？**
 
-頁面和處理程式會載入瀏覽器。選取的圖片和壓縮結果都在裝置上處理，無須將圖片上傳到 Webify。
+選取的圖片和壓縮結果都在裝置上處理，無須將圖片上傳到 Webify。壓縮圖片無須帳號。載入頁面和尚未快取的處理資源需要網路連線。
 
 **壓縮會移除中繼資料嗎？**
 
@@ -5276,6 +5480,7 @@ JPEG 和 WebP 會重新編碼，原圖中的 EXIF 等中繼資料可能遺失。
 - [使用 pngdeer 壓縮圖片](https://webify.tools/zh-tw/image-tools/compress-image-with-pngdeer): 自動平衡 PNG、動態 APNG 和 JPEG 的視覺品質與檔案大小，適合能接受些許視覺變化的素材。
 - [調整圖片尺寸](https://webify.tools/zh-tw/image-tools/resize-image): 調整圖片的像素寬高，以符合指定尺寸或版面要求。
 - [Favicon 產生器](https://webify.tools/zh-tw/favicon-generator): 用標誌製作瀏覽器圖示、Apple 主畫面圖示和 PWA 圖示。
+- [圖片配色擷取](https://webify.tools/zh-tw/image-tools/palette-extractor): 從照片或圖形擷取主要顏色。
 
 ##### 調整圖片尺寸
 
@@ -5462,6 +5667,54 @@ PNG 是 1024 × 1024 像素的圖片，適合分享或插入文件。SVG 是向�
 
 - [截圖遮蓋](https://webify.tools/zh-tw/privacy-tools/screenshot-redactor): 遮蔽人臉以外可見的姓名、識別證或其他區域。
 - [移除中繼資料](https://webify.tools/zh-tw/privacy-tools/remove-metadata): 相片本身無需編輯時，只移除位置標籤再分享。
+
+##### 圖片配色擷取
+
+- Canonical URL: [https://webify.tools/zh-tw/image-tools/palette-extractor](https://webify.tools/zh-tw/image-tools/palette-extractor)
+- Title: 圖片配色擷取工具 — 線上建立調色盤 | Webify
+- Description: 從 JPG、PNG 或 WebP 圖片擷取配色，複製 HEX、RGB、HSL 色碼，或匯出 CSS、JSON 和 PNG 色卡。免費在瀏覽器本機處理。
+
+- Status: Available
+- Category: 圖片工具
+- Purpose: 找出照片或圖形的主要顏色，自動建立調色盤。
+- 輸入格式: 單張靜態 JPG、JPEG、PNG 或 WebP 圖片。
+- 輸出結果: 最多 12 種 sRGB 顏色。可複製 HEX、RGB 或 HSL，也可下載 CSS、JSON 或 PNG 色卡。
+- 使用方法: 選擇圖片，調整顏色數量或近白色過濾，再複製色碼或下載調色盤。
+- 限制: 單張圖片最多 25 MiB、1600 萬像素，長邊最多 8192 像素。顏色排序根據樣本中估計的代表性。
+
+**檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+###### 如何擷取圖片中的顏色
+
+1. 選擇或拖曳圖片，系統會自動建立調色盤。
+2. 選擇顏色數量，並決定是否略過接近白色的像素。
+3. 選擇 HEX、RGB 或 HSL 複製色碼，或匯出 CSS、JSON、PNG。
+
+###### 支援的圖片格式
+
+支援靜態 JPG、JPEG、PNG 與 WebP。PNG 和 WebP 可使用透明背景。
+
+###### 顏色擷取原理
+
+工具對圖片取樣，用 OKLCH 將相近顏色分組，再依估計的代表性排列 sRGB 顏色。完全透明的像素會略過，半透明像素權重較低。
+
+###### 圖片配色擷取常見問題
+
+**如何擷取圖片中的顏色？**
+
+加入照片或圖形後，調色盤會自動顯示。也可以調整顏色數量或近白色過濾。
+
+**可以複製 HEX 和 RGB 色碼嗎？**
+
+可以。選擇 HEX、RGB 或 HSL，點一下色塊可複製單一色碼，或按「全部複製」。
+
+**最多可以擷取多少種顏色？**
+
+可選 4、6、8 或 12 色。若圖片中的可用顏色較少，結果也會較少。
+
+**圖片會上傳到伺服器嗎？**
+
+不會。圖片、取樣像素與產生的調色盤都留在瀏覽器裡。
 
 ##### 圖片轉黑白
 
@@ -6117,6 +6370,58 @@ Apple 裝置使用 180×180 圖示顯示主畫面捷徑。PWA 採用資訊清單
 
 - [合併 PDF](https://webify.tools/zh-tw/document-tools/merge-pdf): 依所需順序將分割出的檔案合成一份 PDF。
 - [文件檢視器](https://webify.tools/zh-tw/document-tools/document-viewer): 填寫範圍前，先在來源 PDF 中確認頁面位置。
+
+##### PDF 轉圖片
+
+- Canonical URL: [https://webify.tools/zh-tw/document-tools/pdf-to-image](https://webify.tools/zh-tw/document-tools/pdf-to-image)
+- Title: PDF 轉圖片工具 – 轉為 PNG 或 JPG | Webify
+- Description: 免費將 PDF 的全部或指定頁面轉成 PNG 或 JPG，支援多頁打包下載。檔案在瀏覽器本機處理，無需上傳。
+
+- Status: Available
+- Category: 文件工具
+- Purpose: 直接在瀏覽器中將 PDF 頁面轉為 PNG 或 JPG 圖片。免費、本機處理，無需上傳。
+- 輸入格式: 單一 PDF，最多 50 MiB、100 頁。
+- 輸出結果: 每個選取頁面各產生一張 PNG 或 JPG。多張圖片會打包成 ZIP。
+- 使用方法: 選擇 PDF 並查看縮圖，選取全部或指定頁面，設定圖片格式及解析度，再轉換並下載。
+- 限制: 目前不支援加密 PDF 與 XFA 表單。特大頁面會降低解析度，以符合瀏覽器限制。匯出上限為 128 MiB。
+
+**檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+###### PDF 轉圖片常見問題
+
+**DPI 預設會改變什麼？**
+
+標準、高畫質和列印模式的目標分別為 150、216、300 DPI，用來計算匯出像素尺寸。特大頁面可能降低解析度。圖片檔案內的 DPI 標示可能與預設不同。
+
+**可以擷取 PDF 裡的原始照片嗎？**
+
+此工具會將整頁的文字、圖形和照片轉成同一張圖片。這個版本不提供 OCR 或擷取內嵌圖片。
+
+##### 圖片轉 PDF
+
+- Canonical URL: [https://webify.tools/zh-tw/document-tools/image-to-pdf](https://webify.tools/zh-tw/document-tools/image-to-pdf)
+- Title: 圖片轉 PDF 工具 – 合併 JPG、PNG 和 WebP | Webify
+- Description: 免費將 JPG、PNG 或 WebP 合併成一份 PDF，可調整順序、紙張和邊界。瀏覽器本機處理，無需上傳。
+
+- Status: Available
+- Category: 文件工具
+- Purpose: 直接在瀏覽器中將 JPG、PNG 和 WebP 合併為一份 PDF。免費、本機處理，無需上傳。
+- 輸入格式: 最多 20 張靜態 JPG、PNG 或 WebP。每張最多 25 MiB、1600 萬像素，整批最多 80 MiB、4000 萬像素。
+- 輸出結果: 一份 PDF，依清單順序每頁置中放置一張圖片。
+- 使用方法: 新增圖片，拖曳或使用箭頭按鈕調整順序，選擇紙張和邊界，再建立並下載 PDF。
+- 限制: 不支援動畫圖片。單張圖片長邊上限為 8192 像素，匯出上限為 128 MiB。
+
+**檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+###### 圖片轉 PDF 常見問題
+
+**「符合圖片」如何決定頁面大小？**
+
+以每英吋 96 像素換算圖片尺寸，再加上選取的邊界。A4 和美式信紙使用固定紙張尺寸，並依每張圖片選擇橫向或直向。
+
+**轉換後會保留照片方向和透明背景嗎？**
+
+轉換時會遵循圖片的 EXIF 方向，保留 PNG 和 WebP 的透明區域。多數一般 JPEG 會直接嵌入，需要校正方向的圖片會以原像素尺寸繪製。
 
 ##### 文件檢視器
 
@@ -7117,7 +7422,7 @@ ADB 可以改變電視的運作方式。請確認目標裝置，核對套件風�
 
 不會。套件清單與連線欄位都在目前的瀏覽器分頁內處理。
 
-### 日本語 (ja) — 54 pages
+### 日本語 (ja) — 57 pages
 
 #### General Information
 
@@ -7595,7 +7900,7 @@ Webify は、ブラウザ内で安定してローカル処理できる形式を�
 
 **画像はアップロードされますか？**
 
-ページと処理プログラムはブラウザーに読み込まれます。選択した画像と圧縮結果は端末上で処理され、Webifyに画像をアップロードする必要はありません。
+選択した画像と圧縮結果は端末上で処理され、Webifyに画像をアップロードする必要はありません。アカウントなしで圧縮できます。ページやキャッシュされていない処理用リソースを読み込むには、インターネット接続が必要です。
 
 **圧縮するとメタデータは削除されますか？**
 
@@ -7611,6 +7916,7 @@ JPEGとWebPは再エンコードされるため、EXIFなどのメタデータ�
 - [pngdeer で画像を圧縮](https://webify.tools/ja/image-tools/compress-image-with-pngdeer): PNG、アニメーションAPNG、JPEGの見た目とファイルサイズのバランスを自動調整します。多少の見た目の変化を許容できる場合に適しています。
 - [画像をリサイズ](https://webify.tools/ja/image-tools/resize-image): 指定サイズやレイアウトに合わせて、画像の幅と高さをピクセル単位で変更できます。
 - [ファビコン作成ツール](https://webify.tools/ja/favicon-generator): ロゴからファビコン、Appleのホーム画面アイコン、PWAアイコンを作成できます。
+- [画像の配色抽出](https://webify.tools/ja/image-tools/palette-extractor): 写真やイラストの主な色を抽出します。
 
 ##### 画像をリサイズ
 
@@ -7797,6 +8103,54 @@ JPEG、PNG、WebP の写真を開き、対象の範囲を確認し、「ぼか�
 
 - [スクリーンショット墨消し](https://webify.tools/ja/privacy-tools/screenshot-redactor): 顔の外に見える氏名、名札、その他の範囲を隠します。
 - [メタデータを削除](https://webify.tools/ja/privacy-tools/remove-metadata): 写真に手を加える必要がなければ、共有前に位置情報タグだけを削除できます。
+
+##### 画像の配色抽出
+
+- Canonical URL: [https://webify.tools/ja/image-tools/palette-extractor](https://webify.tools/ja/image-tools/palette-extractor)
+- Title: 画像から色を抽出する無料カラーパレットツール | Webify
+- Description: JPG、PNG、WebP から配色を抽出。HEX、RGB、HSL をコピーし、CSS、JSON、PNG に書き出せます。無料でブラウザー内で処理します。
+
+- Status: Available
+- Category: 画像ツール
+- Purpose: 写真やイラストの主な色を見つけ、カラーパレットを作成します。
+- 入力形式: 静止画像の JPG、JPEG、PNG、WebP のうち 1 枚。
+- 出力: 最大 12 色の sRGB カラー。HEX、RGB、HSL のコピーや、CSS、JSON、PNG の保存に対応。
+- 使い方: 画像を選び、色数や白系の除外を設定して、カラーコードをコピーするかパレットを保存します。
+- 制限: 最大 25 MiB、1600 万画素、長辺 8192 ピクセル。色の順番はサンプル内での目立ちやすさの推定値に基づきます。
+
+**ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+###### 画像から色を抽出する方法
+
+1. 画像を選択またはドロップすると、自動でパレットが作成されます。
+2. 色数を選び、白に近い色を除外するか決めます。
+3. HEX、RGB、HSL のコードをコピーするか、CSS、JSON、PNG で保存します。
+
+###### 対応画像形式
+
+静止画像の JPG、JPEG、PNG、WebP に対応しています。PNG と WebP は透明な背景も使えます。
+
+###### 色抽出の仕組み
+
+画像からピクセルを抽出し、OKLCH で近い色をまとめて、目立ちやすさの推定順に sRGB で表示します。完全に透明なピクセルは除外し、半透明のピクセルは重みを下げます。
+
+###### 配色抽出のよくある質問
+
+**画像から色を抽出するには？**
+
+写真やイラストを追加するとパレットが表示されます。色数と白に近い色の除外は後から変更できます。
+
+**HEX や RGB のコードをコピーできますか？**
+
+はい。HEX、RGB、HSL を選び、色見本をクリックしてコピーするか、すべての色を一括でコピーできます。
+
+**何色まで抽出できますか？**
+
+4、6、8、12 色から選べます。使える色が少ない画像では、結果の色数も少なくなります。
+
+**画像はサーバーにアップロードされますか？**
+
+いいえ。画像、サンプルのピクセル、作成したパレットはブラウザー内にとどまります。
 
 ##### 画像を白黒に変換
 
@@ -8452,6 +8806,58 @@ SVG ファイルを開くかコードを貼り付け、効果と再生設定を�
 
 - [PDF を結合](https://webify.tools/ja/document-tools/merge-pdf): 取り出したファイルを必要な順に並べ、1 つの PDF に結合します。
 - [ドキュメントビューア](https://webify.tools/ja/document-tools/document-viewer): 範囲を入力する前に、元の PDF でページの位置を確認します。
+
+##### PDF を画像に変換
+
+- Canonical URL: [https://webify.tools/ja/document-tools/pdf-to-image](https://webify.tools/ja/document-tools/pdf-to-image)
+- Title: PDF を画像に変換 – PNG・JPG | Webify
+- Description: PDF の全ページまたは指定ページを無料で PNG や JPG に変換。複数ページの ZIP 保存に対応し、ファイルはブラウザー内で処理されます。
+
+- Status: Available
+- Category: ドキュメントツール
+- Purpose: PDF のページをブラウザーで PNG または JPG に変換できます。無料で、ファイルのアップロードは不要です。
+- 入力形式: PDF 1 ファイル。最大 50 MiB、100 ページ。
+- 出力: 選択した各ページを PNG または JPG に変換します。複数の画像は ZIP にまとめます。
+- 使い方: PDF を選び、サムネイルを確認します。すべてのページまたは必要なページを選び、形式と解像度を指定して変換・保存します。
+- 制限: 暗号化 PDF と XFA フォームには対応していません。大きすぎるページはブラウザーの上限に合わせて解像度を下げます。出力は最大 128 MiB です。
+
+**ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+###### PDF の画像変換に関するよくある質問
+
+**DPI プリセットで何が変わりますか？**
+
+標準、高画質、印刷用はそれぞれ 150、216、300 DPI を目安に出力画像のピクセル数を決めます。大きなページでは解像度が下がることがあります。画像ファイルに記録される DPI とは異なる場合があります。
+
+**PDF 内の元の写真を抽出できますか？**
+
+文字、図形、写真を含むページ全体を一枚の画像に変換します。OCR や埋め込まれた画像の取り出しには対応していません。
+
+##### 画像を PDF に変換
+
+- Canonical URL: [https://webify.tools/ja/document-tools/image-to-pdf](https://webify.tools/ja/document-tools/image-to-pdf)
+- Title: 画像を PDF に変換 – JPG・PNG・WebP | Webify
+- Description: JPG、PNG、WebP を一つの PDF にまとめる無料ツール。画像の順番、用紙、余白を選べます。ファイルはブラウザー内で処理されます。
+
+- Status: Available
+- Category: ドキュメントツール
+- Purpose: JPG、PNG、WebP の画像をブラウザーで一つの PDF にまとめます。無料で、アップロードは不要です。
+- 入力形式: 静止画の JPG、PNG、WebP を最大 20 枚。1 枚あたり 25 MiB・1600 万画素、合計 80 MiB・4000 万画素まで。
+- 出力: 一覧の順番で、各ページの中央に画像を 1 枚ずつ配置した PDF。
+- 使い方: 画像を追加し、ドラッグまたは矢印ボタンで並べ替えます。用紙と余白を選び、PDF を作成して保存します。
+- 制限: アニメーション画像には対応していません。画像の長辺は最大 8192 ピクセル、出力は最大 128 MiB です。
+
+**ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+###### 画像の PDF 変換に関するよくある質問
+
+**「画像に合わせる」ではページサイズをどう決めますか？**
+
+1 インチを 96 ピクセルとして画像サイズを換算し、選んだ余白を加えます。A4 と US レターでは用紙サイズが固定で、画像ごとに縦向きか横向きを選択します。
+
+**写真の向きや画像の透過は維持されますか？**
+
+EXIF の向きが反映され、PNG と WebP の透明部分も PDF に保持されます。一般的な JPEG の多くは直接埋め込み、方向の補正が必要な場合は元のピクセル寸法で描画します。
 
 ##### ドキュメントビューア
 
@@ -9452,7 +9858,7 @@ ADB に再接続し、対応する復元スクリプトを実行すると選択�
 
 アップロードされません。パッケージ一覧と接続情報は、このブラウザーのタブ内で処理します。
 
-### Español (es) — 54 pages
+### Español (es) — 57 pages
 
 #### General Information
 
@@ -9930,7 +10336,7 @@ Esta herramienta admite imágenes estáticas. Rechaza los PNG animados (APNG) y 
 
 **¿Se sube mi imagen a un servidor?**
 
-La página y el código de procesamiento se cargan en el navegador. La imagen seleccionada y el resultado se procesan en tu dispositivo sin subir la imagen a Webify.
+La imagen seleccionada y el resultado se procesan en tu dispositivo sin subir la imagen a Webify. Puedes comprimir imágenes sin una cuenta. Se necesita conexión a internet para cargar la página y los recursos de procesamiento que aún no estén en la caché.
 
 **¿La compresión elimina los metadatos?**
 
@@ -9946,6 +10352,7 @@ Si el archivo no se puede leer, elige una imagen estática válida. Si falla la 
 - [Comprimir imágenes con pngdeer](https://webify.tools/es/image-tools/compress-image-with-pngdeer): Equilibra automáticamente calidad visual y tamaño en PNG, APNG animados y JPEG. Úsala si puedes aceptar algunos cambios visuales.
 - [Cambiar tamaño de imagen](https://webify.tools/es/image-tools/resize-image): Cambia el ancho y el alto en píxeles para ajustarlos a un tamaño o diseño concreto.
 - [Generador de favicons](https://webify.tools/es/favicon-generator): Convierte tu logotipo en favicons, iconos Apple Touch e iconos PWA.
+- [Extractor de paletas](https://webify.tools/es/image-tools/palette-extractor): Extrae los colores principales de una foto o un gráfico.
 
 ##### Cambiar tamaño de imagen
 
@@ -10132,6 +10539,54 @@ El desenfoque y el pixelado pueden dejar detalles reconocibles. Cubre todo el ro
 
 - [Redactor de capturas de pantalla](https://webify.tools/es/privacy-tools/screenshot-redactor): Tapa nombres, credenciales y otras zonas visibles fuera de las caras.
 - [Quitar metadatos](https://webify.tools/es/privacy-tools/remove-metadata): Elimina las etiquetas de ubicación si la foto no requiere retoques antes de compartirla.
+
+##### Extractor de paletas
+
+- Canonical URL: [https://webify.tools/es/image-tools/palette-extractor](https://webify.tools/es/image-tools/palette-extractor)
+- Title: Extrae paletas de colores de imágenes gratis | Webify
+- Description: Extrae colores de JPG, PNG y WebP. Copia los códigos HEX, RGB y HSL o exporta la paleta en CSS, JSON o PNG. Gratis y sin subir archivos.
+
+- Status: Available
+- Category: Herramientas de imagen
+- Purpose: Encuentra los colores principales de una imagen y crea una paleta.
+- Formatos de entrada: Una imagen estática JPG, JPEG, PNG o WebP.
+- Resultado: Hasta 12 colores sRGB. Copia HEX, RGB o HSL o descarga la paleta en CSS, JSON o PNG.
+- Cómo usar: Elige una imagen, ajusta el número de colores o el filtro de blancos y copia los códigos o descarga la paleta.
+- Limitaciones: Hasta 25 MiB, 16 megapíxeles y 8192 píxeles en el lado más largo. El orden estima la relevancia de cada color en la muestra.
+
+**Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+###### Cómo extraer colores de una imagen
+
+1. Elige o arrastra una imagen para que aparezca la paleta.
+2. Ajusta el número de colores y decide si quieres omitir los tonos casi blancos.
+3. Copia códigos HEX, RGB o HSL, o exporta un archivo CSS, JSON o PNG.
+
+###### Formatos de imagen compatibles
+
+Admite imágenes estáticas JPG, JPEG, PNG y WebP. PNG y WebP pueden tener fondos transparentes.
+
+###### Cómo funciona la extracción de colores
+
+La herramienta toma muestras y agrupa los colores similares en OKLCH. Los muestra en sRGB según su relevancia estimada. Omite los píxeles totalmente transparentes y da menos peso a los semitransparentes.
+
+###### Preguntas frecuentes sobre la extracción de paletas
+
+**¿Cómo extraigo colores de una imagen?**
+
+Añade una foto o un gráfico. La paleta aparece automáticamente y puedes ajustar el número de colores o el filtro de blancos.
+
+**¿Puedo copiar códigos de color HEX y RGB?**
+
+Sí. Elige HEX, RGB o HSL y pulsa una muestra para copiar su código, o copia todos los colores a la vez.
+
+**¿Cuántos colores puedo extraer?**
+
+Puedes elegir 4, 6, 8 o 12. Si hay menos colores utilizables, la paleta tendrá menos muestras.
+
+**¿Se suben mis imágenes a un servidor?**
+
+No. La imagen, los píxeles de la muestra y la paleta se quedan en tu navegador.
 
 ##### Convertir imagen a blanco y negro
 
@@ -10787,6 +11242,58 @@ Dentro de cada intervalo, la primera página debe ser menor o igual que la últi
 
 - [Combinar PDF](https://webify.tools/es/document-tools/merge-pdf): Une las partes descargadas en el orden que necesites para crear otro PDF.
 - [Visor de documentos](https://webify.tools/es/document-tools/document-viewer): Consulta las posiciones de las páginas del original antes de escribir un intervalo.
+
+##### PDF a imagen
+
+- Canonical URL: [https://webify.tools/es/document-tools/pdf-to-image](https://webify.tools/es/document-tools/pdf-to-image)
+- Title: Convertir PDF a imagen PNG o JPG | Webify
+- Description: Convierte todas las páginas de un PDF o solo algunas a PNG o JPG. Descarga varias imágenes en un ZIP. Gratis y sin subir archivos.
+
+- Status: Available
+- Category: Herramientas de documentos
+- Purpose: Convierte páginas de PDF a PNG o JPG directamente en tu navegador. Gratis y sin subir archivos.
+- Formatos de entrada: Un PDF de hasta 50 MiB y 100 páginas.
+- Resultado: Una imagen PNG o JPG por página seleccionada. Si hay varias imágenes, se descargan en un ZIP.
+- Cómo usar: Elige un PDF y revisa las miniaturas. Selecciona todas las páginas o solo las que quieras. Elige el formato y la resolución, convierte y descarga.
+- Limitaciones: No admite PDF cifrados ni formularios XFA. Las páginas muy grandes se reducen para ajustarse a los límites del navegador. El límite de exportación es de 128 MiB.
+
+**Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+###### Preguntas frecuentes sobre PDF a imagen
+
+**¿Qué cambian los ajustes de resolución?**
+
+Estándar, Alta e Impresión calculan el tamaño en píxeles con objetivos de 150, 216 y 300 ppp. Las páginas muy grandes se pueden exportar con una resolución inferior. Los ppp guardados como metadato pueden ser distintos.
+
+**¿Puedo extraer las fotos originales del PDF?**
+
+La herramienta convierte la página entera, incluido el texto, los gráficos y las fotos, en una sola imagen. No admite OCR ni la extracción de imágenes incrustadas.
+
+##### Imagen a PDF
+
+- Canonical URL: [https://webify.tools/es/document-tools/image-to-pdf](https://webify.tools/es/document-tools/image-to-pdf)
+- Title: Convertir imágenes a PDF – JPG, PNG y WebP | Webify
+- Description: Combina imágenes JPG, PNG y WebP en un PDF gratuito. Ajusta el orden, el papel y los márgenes en tu navegador, sin subir archivos.
+
+- Status: Available
+- Category: Herramientas de documentos
+- Purpose: Combina imágenes JPG, PNG y WebP en un PDF directamente en tu navegador. Gratis y sin subir archivos.
+- Formatos de entrada: Hasta 20 imágenes estáticas JPG, PNG o WebP, con un máximo de 25 MiB y 16 megapíxeles por imagen, y 80 MiB y 40 megapíxeles en total.
+- Resultado: Un PDF con una imagen centrada por página, en el orden mostrado.
+- Cómo usar: Añade imágenes y ordénalas arrastrándolas o usando las flechas. Elige el tamaño de página y el margen. Luego crea y descarga el PDF.
+- Limitaciones: No admite imágenes animadas. El lado más largo de cada imagen puede medir hasta 8192 píxeles. El límite de exportación es de 128 MiB.
+
+**Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+###### Preguntas frecuentes sobre imagen a PDF
+
+**¿Cómo se calcula el tamaño al ajustar a la imagen?**
+
+Usa 96 píxeles por pulgada para calcular el tamaño de cada página y añade el margen seleccionado. A4 y Carta de EE. UU. usan medidas fijas y eligen la orientación según cada imagen.
+
+**¿Se conservan la orientación y la transparencia?**
+
+Se respeta la orientación EXIF y se conserva la transparencia de los archivos PNG y WebP. La mayoría de los JPEG estándar se incrustan directamente. Las imágenes que requieren una corrección de orientación se dibujan con sus dimensiones originales en píxeles.
 
 ##### Visor de documentos
 

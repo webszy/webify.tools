@@ -18,6 +18,7 @@ Use available tools without signing in or creating an account.
 - [Image Converter](https://webify.tools/en/image-tools/convert-image): Convert images between common formats directly in your browser.
 - [QR Generator](https://webify.tools/en/qr-generator): Turn text, URLs, or UTF-8 TXT files into static black and white QR codes in your browser.
 - [Face Blur Tool](https://webify.tools/en/image-tools/face-blur): Detect faces in photos and blur, pixelate, or cover the areas you choose, right in your browser.
+- [Palette Extractor](https://webify.tools/en/image-tools/palette-extractor): Find the main colors in a photo or graphic and turn them into a palette.
 - [Make Picture Black and White](https://webify.tools/en/make-picture-black-and-white): Convert any picture to black and white online. Free, private, and processed entirely in your browser.
 - [Sprite Normal Map Generator](https://webify.tools/en/image-tools/sprite-normal-map-generator): Turn a PNG sprite or sprite sheet into a normal map. Tune the surface relief, move a light across the sprite, and export at the original pixel size.
 - [Crop Image](https://webify.tools/en/image-tools/crop-image): Crop images to a free area or a fixed aspect ratio in your browser.
@@ -37,6 +38,8 @@ Use available tools without signing in or creating an account.
 - [Print Chinese Homework Photos](https://webify.tools/en/chinese-homework-printer): Turn photos of Chinese worksheets, reading passages and handwritten exercises into an A4 PDF. Put the questions in order and check the size of the characters before printing.
 - [Merge PDF](https://webify.tools/en/document-tools/merge-pdf): Combine multiple PDF files into one.
 - [Split PDF](https://webify.tools/en/document-tools/split-pdf): Split a PDF by page or custom ranges.
+- [PDF to Image](https://webify.tools/en/document-tools/pdf-to-image): Convert PDF pages to PNG or JPG images directly in your browser. Free, private, and no uploads required.
+- [Image to PDF](https://webify.tools/en/document-tools/image-to-pdf): Combine JPG, PNG, and WebP images into one PDF directly in your browser. Free, private, and no uploads required.
 - [Document Viewer](https://webify.tools/en/document-tools/document-viewer): Open PDF, DOC, DOCX, TXT and Markdown files in your browser and read them without uploading anything.
 - [Markdown to HTML](https://webify.tools/en/document-tools/markdown-to-html): Turn Markdown into HTML in your browser with a live preview, copyable code, and an HTML file you can download.
 - [Document Field Extractor](https://webify.tools/en/document-tools/document-field-extractor): Extract named fields from PDF, Word, Excel, plain text, or Markdown and save the results as JSON.

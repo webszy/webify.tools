@@ -34,7 +34,7 @@ const publicPages = [
     h1: id === 'video-trimmer' ? 'pages.trimmer.heading'
       : id === 'smart-print' ? 'pages.smartPrint.heading'
         : id === 'sprite-normal-map-generator' ? 'pages.spriteNormals.heading'
-          : ['make-picture-black-and-white', 'face-blur', 'favicon-generator', 'qr-generator', 'markdown-to-html', 'svg-animation-presets'].includes(id) ? `tools.${id}.content.heading` : `tools.${id}.name`,
+          : ['make-picture-black-and-white', 'face-blur', 'favicon-generator', 'qr-generator', 'markdown-to-html', 'svg-animation-presets', 'pdf-to-image', 'image-to-pdf', 'palette-extractor'].includes(id) ? `tools.${id}.content.heading` : `tools.${id}.name`,
     h1Optional: status === 'coming',
     tool: status === 'ready' ? tools.find(item => item.id === id) : undefined,
   })),
@@ -230,6 +230,11 @@ async function checkPage(page) {
     assert.ok(copy && ssrText(main).includes(copy), 'Localized body copy is in SSR <main>')
   }
   if (page.tool) checkToolInstructions(main, page.tool, messages, page.locale.code)
+  if (page.tool?.id === 'compress-image') {
+    const steps = Object.values(messages.tools['compress-image'].content.steps).map(normalizeText)
+    const rendered = [...main.querySelectorAll('.compress-content ol li')].map(ssrText)
+    assert.deepEqual(rendered, steps, 'Localized compression steps are in SSR <main>')
+  }
   if (page.publicPath === '/faq') result.faqQuestions = checkFaq(main, messages)
   const indexable = !page.robots?.includes('noindex')
   if (indexable) {
