@@ -10,7 +10,7 @@ definePageMeta({ layout: 'default' })
 const { t, messages, localePath } = useI18n()
 const copy = computed(() => messages.value.tools['compress-image-with-pngdeer'].content)
 const { localizedTools } = useLocalizedTools()
-const related = computed(() => localizedTools.value.filter(item => item.status === 'ready' && item.indexable && ['png-optimizer', 'compress-image'].includes(item.id)))
+const related = computed(() => localizedTools.value.filter(item => item.status === 'ready' && item.indexable && ['png-optimizer', 'compress-image', 'compress-image-to-target-size'].includes(item.id)))
 const tool = useLocalizedTool('compress-image-with-pngdeer')
 const category = useCategoryCopy('image-tools')
 usePageSeo({

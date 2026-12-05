@@ -14,6 +14,13 @@ export interface TokenRecord {
 
 export const tokenRecords: readonly TokenRecord[] = [
   {
+    id: 'grok-compress-image-to-target-size-v0-1',
+    entryIds: ['compress-image-to-target-size-v0-1'],
+    agent: 'Grok',
+    source: 'Unavailable',
+    tokens: null,
+  },
+  {
     id: 'codex-document-field-extractor-v0-1',
     entryIds: ['document-field-extractor-v0-1'],
     agent: 'Codex',

@@ -17,6 +17,7 @@ export const imageGuides = {
       related: {
         'heic-to-jpg': 'Start here when the source is an iPhone HEIC or HEIF file.',
         'compress-image': 'Keep the format and dimensions when you only need a smaller attachment.',
+        'compress-image-to-target-size': 'After converting, compress the file to a maximum size in KB or MB.',
       },
     },
     'resize-image': {
@@ -31,6 +32,7 @@ export const imageGuides = {
       related: {
         'crop-image': 'Choose the area to keep when a profile photo or banner needs a new shape.',
         'compress-image': 'Reduce bytes while keeping the existing width and height.',
+        'compress-image-to-target-size': 'When the resized image still exceeds an upload limit, compress it to that size.',
       },
     },
     'crop-image': {
@@ -73,6 +75,7 @@ export const imageGuides = {
       related: {
         'compress-image-with-pngdeer': 'Try the APNG-compatible option when a visual change is acceptable.',
         'remove-metadata': 'Strip nonessential metadata from a static image before sharing it.',
+        'compress-image-to-target-size': 'When lossless optimization is not small enough, set a target size and try another format or smaller dimensions.',
       },
     },
     'app-icon-alpha-remover': {
@@ -120,6 +123,7 @@ export const imageGuides = {
       related: {
         'heic-to-jpg': '原文件是 iPhone 拍摄的 HEIC 或 HEIF 时，先用这个工具转换。',
         'compress-image': '仅需缩小附件时，保留原格式和像素尺寸。',
+        'compress-image-to-target-size': '转换完成后，可按 KB 或 MB 把文件压到指定上限。',
       },
     },
     'resize-image': {
@@ -134,6 +138,7 @@ export const imageGuides = {
       related: {
         'crop-image': '头像或横幅需要改变画幅时，先选出要保留的区域。',
         'compress-image': '保留像素宽高，只缩小文件体积。',
+        'compress-image-to-target-size': '调整尺寸后如果仍超过上传限制，可以再压缩到该大小。',
       },
     },
     'crop-image': {
@@ -176,6 +181,7 @@ export const imageGuides = {
       related: {
         'compress-image-with-pngdeer': '需要处理 APNG 且能接受画面变化时，使用支持动图的压缩工具。',
         'remove-metadata': '分享静态图片前，移除不必要的元数据。',
+        'compress-image-to-target-size': '无损优化后仍然太大时，设定目标大小，或改用其他格式、缩小尺寸。',
       },
     },
     'app-icon-alpha-remover': {
@@ -223,6 +229,7 @@ export const imageGuides = {
       related: {
         'heic-to-jpg': '來源是 iPhone 拍攝的 HEIC 或 HEIF 時，先用此工具轉檔。',
         'compress-image': '只需要縮小附件時，保留原格式和像素尺寸。',
+        'compress-image-to-target-size': '轉換完成後，可以依 KB 或 MB 把檔案壓到指定上限。',
       },
     },
     'resize-image': {
@@ -237,6 +244,7 @@ export const imageGuides = {
       related: {
         'crop-image': '大頭照或橫幅需要改變畫幅時，先選出要保留的區域。',
         'compress-image': '保留像素寬高，縮小檔案大小。',
+        'compress-image-to-target-size': '調整尺寸後若仍超過上傳限制，可以再壓縮到該大小。',
       },
     },
     'crop-image': {
@@ -279,6 +287,7 @@ export const imageGuides = {
       related: {
         'compress-image-with-pngdeer': '要壓縮 APNG 且能接受畫面變化時，選擇支援動畫的工具。',
         'remove-metadata': '分享靜態圖片前，移除不必要的中繼資料。',
+        'compress-image-to-target-size': '無損最佳化後仍然太大時，設定目標大小，或改用其他格式、縮小尺寸。',
       },
     },
     'app-icon-alpha-remover': {
@@ -326,6 +335,7 @@ export const imageGuides = {
       related: {
         'heic-to-jpg': 'iPhone の HEIC・HEIF が元ファイルなら、こちらで先に変換します。',
         'compress-image': '添付ファイルの容量だけを減らしたい場合に形式とピクセル数を維持します。',
+        'compress-image-to-target-size': '変換したあと、KB または MB で上限を指定してファイルを圧縮できます。',
       },
     },
     'resize-image': {
@@ -340,6 +350,7 @@ export const imageGuides = {
       related: {
         'crop-image': 'プロフィール写真やバナーに合わせて残す範囲を決めます。',
         'compress-image': '縦横のピクセル数を維持したまま容量を減らします。',
+        'compress-image-to-target-size': 'サイズ変更後もアップロード上限を超える場合は、その容量まで圧縮できます。',
       },
     },
     'crop-image': {
@@ -382,6 +393,7 @@ export const imageGuides = {
       related: {
         'compress-image-with-pngdeer': '画質の変化を許容できる APNG の圧縮に使えます。',
         'remove-metadata': '共有する静止画から不要なメタデータを取り除きます。',
+        'compress-image-to-target-size': '可逆圧縮では足りないとき、目標サイズを指定し、別の形式や小さい寸法を試せます。',
       },
     },
     'app-icon-alpha-remover': {
@@ -429,6 +441,7 @@ export const imageGuides = {
       related: {
         'heic-to-jpg': 'Convierte primero los originales HEIC o HEIF de un iPhone.',
         'compress-image': 'Reduce el peso de un adjunto conservando su formato y dimensiones.',
+        'compress-image-to-target-size': 'Después de convertir, comprime el archivo hasta un máximo en KB o MB.',
       },
     },
     'resize-image': {
@@ -443,6 +456,7 @@ export const imageGuides = {
       related: {
         'crop-image': 'Elige qué parte conservar cuando el perfil o el banner requieren otra proporción.',
         'compress-image': 'Reduce el peso del archivo conservando su ancho y alto.',
+        'compress-image-to-target-size': 'Si la imagen redimensionada sigue superando un límite de subida, comprímela a ese tamaño.',
       },
     },
     'crop-image': {
@@ -485,6 +499,7 @@ export const imageGuides = {
       related: {
         'compress-image-with-pngdeer': 'Comprime APNG si puedes aceptar cambios en la imagen.',
         'remove-metadata': 'Quita los metadatos prescindibles de una imagen fija antes de compartirla.',
+        'compress-image-to-target-size': 'Si la optimización sin pérdida no basta, fija un tamaño y prueba otro formato o dimensiones menores.',
       },
     },
     'app-icon-alpha-remover': {

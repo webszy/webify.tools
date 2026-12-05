@@ -6,6 +6,7 @@ import { pdfImageTools, pdfImageUi } from './pdf-image'
 import { smartPrintCopy } from './smart-print'
 import { spriteNormalMapCopy } from './sprite-normal-map'
 import { compressImageContent } from './compress-image'
+import { targetSizeTools } from './target-size'
 import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
 import { blackAndWhiteCopy } from './black-and-white'
@@ -435,6 +436,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       seoTitle: 'Compress Images Online for Free | Webify',
       seoDescription: 'Compress JPEG, PNG, and WebP images in your browser. Reduce photo file size without uploading your files.',
     },
+    'compress-image-to-target-size': targetSizeTools.en,
     'remove-metadata': {
       facts: {
         input: 'Static JPEG, PNG, and WebP images.',
@@ -750,6 +752,9 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     unableDownloadImage: 'Unable to download this image. Try again.',
     unableCompressImage: 'Unable to compress this image.',
     unableCompressPng: 'Unable to compress this PNG.',
+    targetInvalid: 'Enter a target size greater than zero.',
+    targetTooSmall: 'Enter a target size of at least 1 KB.',
+    targetTooLarge: 'Enter a target size of 20 MB or less.',
     pngUnsupported: 'PNG compression isn’t supported by this browser.',
     animatedImages: 'Animated images aren’t supported yet.',
     animatedPng: 'Animated PNG isn’t supported yet.',

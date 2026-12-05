@@ -230,8 +230,8 @@ async function checkPage(page) {
     assert.ok(copy && ssrText(main).includes(copy), 'Localized body copy is in SSR <main>')
   }
   if (page.tool) checkToolInstructions(main, page.tool, messages, page.locale.code)
-  if (page.tool?.id === 'compress-image') {
-    const steps = Object.values(messages.tools['compress-image'].content.steps).map(normalizeText)
+  if (page.tool?.id === 'compress-image' || page.tool?.id === 'compress-image-to-target-size') {
+    const steps = Object.values(messages.tools[page.tool.id].content.steps).map(normalizeText)
     const rendered = [...main.querySelectorAll('.compress-content ol li')].map(ssrText)
     assert.deepEqual(rendered, steps, 'Localized compression steps are in SSR <main>')
   }

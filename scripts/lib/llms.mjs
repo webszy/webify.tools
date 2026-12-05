@@ -267,6 +267,23 @@ function pageContent(page, copy) {
           return `- ${link(copy.tools[id].name, absoluteLocaleUrl(siteOrigin, locale, related.url))}: ${inline(description)}`
         }), '')
     }
+    if (tool.id === 'compress-image-to-target-size' && authored) {
+      lines.push(`###### ${inline(authored.introTitle)}`, '', prose(authored.introBody, locale), '',
+        `###### ${inline(authored.howTitle)}`, '', ...Object.values(authored.steps).map((step, index) => `${index + 1}. ${inline(step)}`), '',
+        `###### ${inline(authored.presetsTitle)}`, '', prose(authored.presetsBody, locale), '',
+        `###### ${inline(authored.worksTitle)}`, '', prose(authored.worksBody, locale), '',
+        `###### ${inline(authored.formatsTitle)}`, '',
+        ...Object.entries(authored.formats).map(([format, row]) => `- **${format}:** ${inline(row.behavior)} ${inline(row.use)}`), '',
+        `###### ${inline(authored.qualityTitle)}`, '', prose(authored.qualityBody, locale), '',
+        `###### ${inline(authored.limitsTitle)}`, '', prose(authored.limitsBody, locale), '',
+        `###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']),
+        `###### ${inline(authored.relatedTitle)}`, '',
+        ...Object.entries(authored.related).map(([id, description]) => {
+          const related = tools.find(item => item.id === id)
+          assert.ok(related?.indexable && related.status === 'ready', `Target size related tool must be indexable: ${id}`)
+          return `- ${link(copy.tools[id].name, absoluteLocaleUrl(siteOrigin, locale, related.url))}: ${inline(description)}`
+        }), '')
+    }
     if (tool.id === 'smart-print' && authored) {
       lines.push(`###### ${inline(authored.howTitle)}`, '', ...Object.values(authored.steps).map((step, index) => `${index + 1}. ${inline(step)}`), '',
         `###### ${inline(authored.whyTitle)}`, '', ...Object.values(authored.why).map(reason => `- ${inline(reason)}`), '',

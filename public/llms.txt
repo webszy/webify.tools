@@ -14,6 +14,7 @@ Use available tools without signing in or creating an account.
 
 - [Image Tools](https://webify.tools/en/image-tools): Compress, resize, and convert images directly in your browser.
 - [Compress Image](https://webify.tools/en/image-tools/compress-image): Compress JPEG, WebP, and PNG images directly in your browser.
+- [Compress Image to Target Size](https://webify.tools/en/image-tools/compress-image-to-target-size): Compress a JPEG, PNG, or WebP image to a file size you choose, such as 100 KB or 200 KB.
 - [Resize Image](https://webify.tools/en/image-tools/resize-image): Resize image dimensions directly in your browser.
 - [Image Converter](https://webify.tools/en/image-tools/convert-image): Convert images between common formats directly in your browser.
 - [QR Generator](https://webify.tools/en/qr-generator): Turn text, URLs, or UTF-8 TXT files into static black and white QR codes in your browser.

@@ -6,6 +6,7 @@ import { pdfImageTools, pdfImageUi } from './pdf-image'
 import { smartPrintCopy } from './smart-print'
 import { spriteNormalMapCopy } from './sprite-normal-map'
 import { compressImageContent } from './compress-image'
+import { targetSizeTools } from './target-size'
 import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
 import { blackAndWhiteCopy } from './black-and-white'
@@ -430,6 +431,7 @@ export const messages = {
       seoTitle: '在线免费压缩图片 | Webify',
       seoDescription: '在浏览器中压缩 JPEG、PNG 和 WebP 图片，缩小照片文件体积，无需上传文件。',
     },
+    'compress-image-to-target-size': targetSizeTools['zh-cn'],
     'remove-metadata': {
       facts: {
         input: '静态 JPEG、PNG 和 WebP 图片。',
@@ -745,6 +747,9 @@ export const messages = {
     unableDownloadImage: '无法下载这张图片。请重试。',
     unableCompressImage: '无法压缩这张图片。',
     unableCompressPng: '无法压缩此 PNG。',
+    targetInvalid: '请输入大于 0 的目标大小。',
+    targetTooSmall: '目标大小至少为 1 KB。',
+    targetTooLarge: '目标大小不能超过 20 MB。',
     pngUnsupported: '此浏览器不支持 PNG 压缩。',
     animatedImages: '暂不支持动态图片。',
     animatedPng: '暂不支持动态 PNG。',

@@ -33,6 +33,7 @@ export const compressImageContent = {
       'resize-image': 'Change width and height in pixels to fit a specific size or layout.',
       'favicon-generator': 'Turn your logo into browser favicons, Apple Touch Icons, and PWA icons.',
       'palette-extractor': 'Extract the main colors from a photo or graphic.',
+      'compress-image-to-target-size': 'Set a maximum file size in KB or MB when an upload form rejects the image.',
     },
   },
   'zh-cn': {
@@ -69,6 +70,7 @@ export const compressImageContent = {
       'resize-image': '调整图片的像素宽高，使它符合指定尺寸或排版要求。',
       'favicon-generator': '用标志制作浏览器图标、Apple 主屏幕图标和 PWA 图标。',
       'palette-extractor': '从照片或图形中提取主要颜色。',
+      'compress-image-to-target-size': '上传表单限制文件大小时，按 KB 或 MB 设定上限。',
     },
   },
   'zh-tw': {
@@ -105,6 +107,7 @@ export const compressImageContent = {
       'resize-image': '調整圖片的像素寬高，以符合指定尺寸或版面要求。',
       'favicon-generator': '用標誌製作瀏覽器圖示、Apple 主畫面圖示和 PWA 圖示。',
       'palette-extractor': '從照片或圖形擷取主要顏色。',
+      'compress-image-to-target-size': '上傳表單限制檔案大小時，以 KB 或 MB 設定上限。',
     },
   },
   ja: {
@@ -141,6 +144,7 @@ export const compressImageContent = {
       'resize-image': '指定サイズやレイアウトに合わせて、画像の幅と高さをピクセル単位で変更できます。',
       'favicon-generator': 'ロゴからファビコン、Appleのホーム画面アイコン、PWAアイコンを作成できます。',
       'palette-extractor': '写真やイラストの主な色を抽出します。',
+      'compress-image-to-target-size': 'アップロードの容量制限があるときは、KB または MB で上限を指定できます。',
     },
   },
   es: {
@@ -177,6 +181,7 @@ export const compressImageContent = {
       'resize-image': 'Cambia el ancho y el alto en píxeles para ajustarlos a un tamaño o diseño concreto.',
       'favicon-generator': 'Convierte tu logotipo en favicons, iconos Apple Touch e iconos PWA.',
       'palette-extractor': 'Extrae los colores principales de una foto o un gráfico.',
+      'compress-image-to-target-size': 'Define un tamaño máximo en KB o MB cuando un formulario rechaza la imagen por su peso.',
     },
   },
 } as const

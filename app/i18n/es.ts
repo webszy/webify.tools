@@ -6,6 +6,7 @@ import { pdfImageTools, pdfImageUi } from './pdf-image'
 import { smartPrintCopy } from './smart-print'
 import { spriteNormalMapCopy } from './sprite-normal-map'
 import { compressImageContent } from './compress-image'
+import { targetSizeTools } from './target-size'
 import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
 import { blackAndWhiteCopy } from './black-and-white'
@@ -428,6 +429,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       seoTitle: 'Comprimir imágenes online gratis | Webify',
       seoDescription: 'Comprime imágenes JPEG, PNG y WebP en tu navegador y reduce el tamaño del archivo sin subirlo a ningún servidor.',
     },
+    'compress-image-to-target-size': targetSizeTools.es,
     'remove-metadata': {
       facts: {
         input: 'Imágenes estáticas JPEG, PNG y WebP.',
@@ -743,6 +745,9 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     unableDownloadImage: 'No se pudo descargar esta imagen. Inténtalo de nuevo.',
     unableCompressImage: 'No se pudo comprimir esta imagen.',
     unableCompressPng: 'No se pudo comprimir este PNG.',
+    targetInvalid: 'Introduce un tamaño de destino mayor que cero.',
+    targetTooSmall: 'El tamaño de destino debe ser de al menos 1 KB.',
+    targetTooLarge: 'El tamaño de destino no puede superar los 20 MB.',
     pngUnsupported: 'Este navegador no admite la compresión de PNG.',
     animatedImages: 'Las imágenes animadas aún no son compatibles.',
     animatedPng: 'El PNG animado aún no es compatible.',

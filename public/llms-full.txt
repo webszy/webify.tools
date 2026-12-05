@@ -35,6 +35,7 @@ Technical behavior is shared across locales. Each inventory entry below uses the
 ### Image Tools
 
 - [Compress Image](https://webify.tools/en/image-tools/compress-image): Compress JPEG, WebP, and PNG images directly in your browser.
+- [Compress Image to Target Size](https://webify.tools/en/image-tools/compress-image-to-target-size): Compress a JPEG, PNG, or WebP image to a file size you choose, such as 100 KB or 200 KB.
 - [Resize Image](https://webify.tools/en/image-tools/resize-image): Resize image dimensions directly in your browser.
 - [Image Converter](https://webify.tools/en/image-tools/convert-image): Convert images between common formats directly in your browser.
 - [QR Generator](https://webify.tools/en/qr-generator): Turn text, URLs, or UTF-8 TXT files into static black and white QR codes in your browser.
@@ -112,9 +113,9 @@ The homepage also lists these ideas without an available tool registration or wo
 
 ## Public page inventory
 
-285 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
+290 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
 
-### English (en) — 57 pages
+### English (en) — 58 pages
 
 #### General Information
 
@@ -485,11 +486,11 @@ Send me an email and tell me what you would like Webify to build next. Describe 
 
 - Canonical URL: [https://webify.tools/en/changelog](https://webify.tools/en/changelog)
 - Title: Changelog | Webify.tools
-- Description: Browse Webify.tools releases by date, find new and improved tools, and see recorded development token usage.
+- Description: Browse new Webify.tools tools by the date their code was committed and see recorded development token usage.
 
 See what we've been building.
 
-Token totals reflect development work associated with each release date.
+Token totals reflect development work associated with each commit date.
 
 #### Category Pages
 
@@ -609,6 +610,87 @@ If the file cannot be read, choose a valid, static image. If compression fails a
 - [Resize Image](https://webify.tools/en/image-tools/resize-image): Change width and height in pixels to fit a specific size or layout.
 - [Favicon Generator](https://webify.tools/en/favicon-generator): Turn your logo into browser favicons, Apple Touch Icons, and PWA icons.
 - [Palette Extractor](https://webify.tools/en/image-tools/palette-extractor): Extract the main colors from a photo or graphic.
+- [Compress Image to Target Size](https://webify.tools/en/image-tools/compress-image-to-target-size): Set a maximum file size in KB or MB when an upload form rejects the image.
+
+##### Compress Image to Target Size
+
+- Canonical URL: [https://webify.tools/en/image-tools/compress-image-to-target-size](https://webify.tools/en/image-tools/compress-image-to-target-size)
+- Title: Compress Image to a Specific Size (KB or MB) | Webify
+- Description: Compress images to a specific file size, such as 50KB, 100KB or 200KB. Automatically optimize JPG, PNG and WebP in your browser. Free and private, with no file uploads.
+
+- Status: Available
+- Category: Image Tools
+- Purpose: Compress a JPEG, PNG, or WebP image to a file size you choose, such as 100 KB or 200 KB.
+- Input formats: One static JPEG, PNG, or WebP image.
+- Output: A file at or below the target size when that is possible. If it is not, the smallest result can still be downloaded and is marked as over the target.
+- How to use: Choose one image, enter a maximum size in KB or MB, choose an output format, then compress and download.
+- Limitations: The target is a maximum, not a guarantee at the original format and dimensions. PNG optimization is lossless. JPEG and WebP search quality from 40 to 100. Smaller dimensions are used only when you allow them, and the aspect ratio stays the same. Animated images are rejected. Re-encoding drops metadata; an unchanged original keeps its bytes. Images wider or taller than 32,767 pixels, or with more than 67,108,864 pixels, can exceed browser limits.
+
+**Privacy:** The image, its file name, and its contents are processed on your device and are not uploaded.
+
+###### Compress an image to a file-size limit
+
+Use this tool when a form, email, or website rejects an image for taking up too much space. Set a maximum file size in kilobytes or megabytes. The search runs in your browser and keeps the original resolution unless you allow the image to be scaled down.
+
+###### How to Compress an Image to a Specific Size
+
+1. Choose or drop one static JPEG, PNG, or WebP image. The original panel shows its dimensions and file size.
+2. Enter a target such as 100 KB, or choose a preset. The target is a ceiling: a successful file is at or below that size, measured in bytes.
+3. Keep the original format, or choose JPEG, PNG, or WebP. If a transparent image is saved as JPEG, choose the background color that replaces the transparency.
+4. Leave the dimensions unchanged, or allow smaller dimensions only when the original resolution cannot meet the target. The aspect ratio stays the same, and the image is never cropped or enlarged.
+5. Compress the image and read the target status. Download a file that meets the target, or download the closest file after the page tells you it is still too large.
+
+###### Compress Images to 50KB, 100KB or 200KB
+
+The 20 KB, 50 KB, 100 KB, 200 KB, 500 KB, and 1 MB buttons fill in common upload limits. They are shortcuts on this page, not separate tools. This page uses decimal units throughout: 1 KB is 1,000 bytes and 1 MB is 1,000,000 bytes.
+
+###### How Target Size Compression Works
+
+If the original file is already within the target and you keep its format, the tool returns that file unchanged. It is not re-encoded, and its metadata is not removed. JPEG and WebP are encoded again from the original pixels. The tool tries qualities from 100 down to 40, checks the real file size after every encode, and keeps the highest quality that fits. It does not compress an already compressed copy again. PNG uses lossless optimization only. If that cannot reach the target, the file stays PNG and the tool does not apply lossy color reduction. When you allow smaller dimensions, the tool scales down in steps and stops at the largest size that fits. A file above the target is never marked successful.
+
+###### Supported Image Formats
+
+- **JPEG:** Lossy re-encoding from the original pixels, with quality from 40 to 100. Transparency is filled with the background color you choose. Photos that need to fit a JPEG upload limit.
+- **PNG:** Lossless optimization of a static PNG. There is no quality slider and no automatic lossy quantization. Smaller dimensions are used only if you allow them. Graphics that should stay PNG, including images with transparency.
+- **WebP:** Lossy re-encoding from the original pixels, with quality from 40 to 100. Transparency can be kept when the browser encodes WebP. Images for a destination that accepts WebP and a byte limit.
+
+###### Image Quality and Resolution
+
+The default result keeps the original width and height. JPEG and WebP quality never goes below 40, so the tool does not keep degrading a picture to chase a very small target. Turn on dimension reduction when the limit is tighter than a full-resolution file can reach. The tool never enlarges the image and never crops it.
+
+###### Limitations
+
+Not every image can reach a target while keeping its format and dimensions. A detailed PNG may stay large after lossless optimization. Animated PNG and animated WebP are rejected instead of being saved as one frame. Very large images can exceed the browser limit of 32,767 pixels on a side or 67,108,864 pixels in total. Re-encoded files do not keep source metadata such as EXIF. An unchanged original does. The image is not uploaded.
+
+###### Frequently asked questions
+
+**Is the target an exact file size?**
+
+No. The target is a maximum. A successful result is at or below it. The tool does not add bytes to make the file match the number exactly.
+
+**Why can a target be missed?**
+
+The format, the amount of detail, and keeping the original dimensions can make the limit unreachable. Raise the target, switch to JPEG or WebP, or allow smaller dimensions. The page shows the smallest file it could produce and does not call that file successful.
+
+**Why is PNG handled differently from JPEG and WebP?**
+
+PNG optimization here is lossless and has no quality control. JPEG and WebP can trade visual detail for a smaller file. This tool does not quantize a PNG unless you choose another format or allow a smaller resolution.
+
+**Is my image uploaded?**
+
+No. The image, its file name, and its contents stay in your browser. Loading the page can download the app, and PNG optimization can download a compression library. The image itself is not sent to a server.
+
+**Does this remove EXIF and other metadata?**
+
+Re-encoding a JPEG, WebP, or resized image drops source metadata. If the original file is returned because it already fits, those bytes are unchanged and can still contain metadata. Lossless PNG optimization can also keep metadata. This tool does not claim to strip EXIF.
+
+###### Related tools
+
+- [Compress Image](https://webify.tools/en/image-tools/compress-image): Choose a JPEG or WebP quality yourself, or run lossless PNG optimization, without setting a byte limit.
+- [Resize Image](https://webify.tools/en/image-tools/resize-image): Set an exact width and height in pixels when the destination asks for dimensions rather than a file size.
+- [Image Converter](https://webify.tools/en/image-tools/convert-image): Change JPEG, PNG, and WebP when the limit is about format rather than bytes.
+- [PNG Optimizer](https://webify.tools/en/image-tools/png-optimizer): Optimize a static PNG losslessly when the pixels and transparency must stay the same.
+- [Compress Images with pngdeer](https://webify.tools/en/image-tools/compress-image-with-pngdeer): Balance visual quality and file size for PNG, animated APNG, and JPEG when some visual change is acceptable.
 
 ##### Resize Image
 
@@ -640,6 +722,7 @@ The browser resamples the existing pixels to fill the larger canvas. Fine text o
 
 - [Crop Image](https://webify.tools/en/image-tools/crop-image): Choose the area to keep when a profile photo or banner needs a new shape.
 - [Compress Image](https://webify.tools/en/image-tools/compress-image): Reduce bytes while keeping the existing width and height.
+- [Compress Image to Target Size](https://webify.tools/en/image-tools/compress-image-to-target-size): When the resized image still exceeds an upload limit, compress it to that size.
 
 ##### Image Converter
 
@@ -672,6 +755,7 @@ The encoding changes while the pixel dimensions stay the same. A lossless PNG fr
 
 - [HEIC to JPG](https://webify.tools/en/image-tools/heic-to-jpg): Start here when the source is an iPhone HEIC or HEIF file.
 - [Compress Image](https://webify.tools/en/image-tools/compress-image): Keep the format and dimensions when you only need a smaller attachment.
+- [Compress Image to Target Size](https://webify.tools/en/image-tools/compress-image-to-target-size): After converting, compress the file to a maximum size in KB or MB.
 
 ##### QR Generator
 
@@ -1100,6 +1184,7 @@ The optimizer can keep embedded metadata, and falling back to the original keeps
 
 - [Compress Images with pngdeer](https://webify.tools/en/image-tools/compress-image-with-pngdeer): Try the APNG-compatible option when a visual change is acceptable.
 - [Remove Metadata](https://webify.tools/en/privacy-tools/remove-metadata): Strip nonessential metadata from a static image before sharing it.
+- [Compress Image to Target Size](https://webify.tools/en/image-tools/compress-image-to-target-size): When lossless optimization is not small enough, set a target size and try another format or smaller dimensions.
 
 ##### App Icon Alpha Remover
 
@@ -2550,7 +2635,7 @@ No. Webify prepares commands and scripts. You run them in your own terminal.
 
 No. The package list and connection fields are processed in this browser tab.
 
-### 简体中文 (zh-cn) — 57 pages
+### 简体中文 (zh-cn) — 58 pages
 
 #### General Information
 
@@ -2921,11 +3006,11 @@ Webify 优先支持能够在浏览器中可靠、本地处理的格式。某些�
 
 - Canonical URL: [https://webify.tools/zh-cn/changelog](https://webify.tools/zh-cn/changelog)
 - Title: 更新日志 | Webify.tools
-- Description: 按日期查看 Webify.tools 的发布记录，发现新工具和功能改进，了解已记录的开发 Token 用量。
+- Description: 按代码提交日期查看 Webify.tools 的新增工具，了解已记录的开发 Token 用量。
 
 看看我们最近做了什么。
 
-Token 总量反映与各发布日期关联的开发用量。
+Token 总量反映与各提交日期关联的开发用量。
 
 #### Category Pages
 
@@ -3045,6 +3130,87 @@ JPEG 和 WebP 会重新编码，原图中的 EXIF 等元数据可能丢失。PNG
 - [调整图片尺寸](https://webify.tools/zh-cn/image-tools/resize-image): 调整图片的像素宽高，使它符合指定尺寸或排版要求。
 - [Favicon 生成器](https://webify.tools/zh-cn/favicon-generator): 用标志制作浏览器图标、Apple 主屏幕图标和 PWA 图标。
 - [图片配色提取](https://webify.tools/zh-cn/image-tools/palette-extractor): 从照片或图形中提取主要颜色。
+- [压缩图片到指定大小](https://webify.tools/zh-cn/image-tools/compress-image-to-target-size): 上传表单限制文件大小时，按 KB 或 MB 设定上限。
+
+##### 压缩图片到指定大小
+
+- Canonical URL: [https://webify.tools/zh-cn/image-tools/compress-image-to-target-size](https://webify.tools/zh-cn/image-tools/compress-image-to-target-size)
+- Title: 把图片压缩到指定大小（KB 或 MB） | Webify
+- Description: 把图片压缩到指定文件大小，例如 50KB、100KB 或 200KB。在浏览器中自动优化 JPG、PNG 和 WebP，免费且私密，不会上传文件。
+
+- Status: Available
+- Category: 图片工具
+- Purpose: 把 JPEG、PNG 或 WebP 压缩到你指定的文件大小，例如 100 KB 或 200 KB。
+- 输入格式: 一张静态 JPEG、PNG 或 WebP 图片。
+- 输出结果: 在能够达到时，输出不超过目标大小的文件。若无法达到，仍可下载当前最小结果，并标明它超过目标。
+- 使用方法: 选择一张图片，用 KB 或 MB 输入上限，选择输出格式，然后压缩并下载。
+- 限制: 目标大小是上限，不保证在原格式和原尺寸下一定达到。PNG 只做无损优化。JPEG 和 WebP 的质量搜索范围是 40 到 100。只有你允许时才会缩小尺寸，且保持宽高比。不支持动画图片。重新编码会去掉元数据；未改动的原文件会保留原始字节。宽度或高度超过 32,767 像素，或总像素超过 67,108,864，可能超出浏览器限制。
+
+**隐私:** 图片、文件名和图片内容都在你的设备上处理，不会上传。
+
+###### 把图片压到文件大小上限以内
+
+当表单、邮件或网站因图片太大而拒绝上传时，可以使用这个工具。以 KB 或 MB 设定文件大小上限。搜索在浏览器中完成，除非你允许缩小，否则保持原始分辨率。
+
+###### 如何把图片压缩到指定大小
+
+1. 选择或拖入一张静态 JPEG、PNG 或 WebP。原图区域会显示尺寸和文件大小。
+2. 输入目标，例如 100 KB，或点选预设。目标是上限：成功的文件必须小于或等于该大小，并以实际字节数为准。
+3. 保留原格式，或改成 JPEG、PNG、WebP。透明图片存成 JPEG 时，请选择用来替换透明区域的背景色。
+4. 默认不改变尺寸。只有在原分辨率无法达到目标、并且你打开该选项时，才会等比例缩小。不会裁剪，也不会放大。
+5. 开始压缩并查看目标状态。达到目标后可下载；若仍超出目标，页面会说明，你仍可下载最接近的结果。
+
+###### 压缩到 50KB、100KB 或 200KB
+
+20 KB、50 KB、100 KB、200 KB、500 KB 和 1 MB 是常见上传限制的快捷填入，不是各自独立的页面。本页统一使用十进制：1 KB 等于 1,000 字节，1 MB 等于 1,000,000 字节。
+
+###### 指定大小压缩如何工作
+
+如果原文件已经不超过目标，并且你没有要求转换格式，工具会直接使用原文件，不会重新编码，也不会删除元数据。JPEG 和 WebP 每次都从原始像素重新编码，在 100 到 40 的质量范围内搜索，并以每次编码后的实际字节数判断，保留能达标的最高质量，不会对已压缩结果再次压缩。PNG 只做无损优化；若仍达不到目标，就保持 PNG，不会自动做有损量化。只有你允许缩小尺寸时，才会分步缩小并停在能够达标的最大尺寸。超过目标的文件不会被标为成功。
+
+###### 支持的图片格式
+
+- **JPEG:** 从原始像素有损重编码，质量范围为 40 到 100。透明区域会用你选择的背景色填充。 需要符合 JPEG 上传大小限制的照片。
+- **PNG:** 对静态 PNG 做无损优化。没有质量滑杆，也不会自动有损量化。只有你允许时才会缩小尺寸。 需要继续使用 PNG 的图形，包括带透明区域的图片。
+- **WebP:** 从原始像素有损重编码，质量范围为 40 到 100。浏览器支持时可以保留透明度。 接受 WebP 并且有字节上限的场景。
+
+###### 画质与分辨率
+
+默认保持原始宽高。JPEG 和 WebP 的质量不会低于 40，因此不会为了极小的目标无限降低画质。当完整分辨率无法达到限制时，再打开缩小尺寸。工具不会放大图片，也不会裁剪。
+
+###### 限制
+
+并非每张图片都能在保持原格式和原尺寸时达到目标。细节较多的 PNG 在无损优化后仍可能很大。动态 PNG 和动态 WebP 会被拒绝，不会静默丢掉动画帧。过大的图片可能超过单边 32,767 像素或总计 67,108,864 像素的浏览器限制。重新编码不会保留 EXIF 等元数据；未改动的原文件会保留。图片不会上传。
+
+###### 常见问题
+
+**目标大小是精确值吗？**
+
+不是。目标是上限。成功的结果小于或等于该值，工具不会为了凑齐这个数字而增加字节。
+
+**为什么有时达不到目标？**
+
+格式、画面细节以及保持原始尺寸，都可能让上限无法达到。可以提高目标、改用 JPEG 或 WebP，或允许缩小尺寸。页面会显示当前能得到的最小文件，并且不会把它标为成功。
+
+**为什么 PNG 和 JPEG、WebP 的方式不同？**
+
+这里的 PNG 优化是无损的，没有质量调节。JPEG 和 WebP 可以用画质换取更小的文件。除非你改用其他格式或允许降低分辨率，否则不会对 PNG 做有损量化。
+
+**图片会上传吗？**
+
+不会。图片、文件名和内容都留在浏览器中。加载页面时会下载应用，PNG 优化时还可能下载压缩库，但图片本身不会发到服务器。
+
+**会清除 EXIF 和其他元数据吗？**
+
+重新编码 JPEG、WebP 或缩小后的图片会去掉来源元数据。若因为原文件已经达标而直接返回，字节不会改变，其中的元数据仍会保留。PNG 无损优化也可能保留元数据。本工具不会声称已清除 EXIF。
+
+###### 相关工具
+
+- [压缩图片](https://webify.tools/zh-cn/image-tools/compress-image): 不设字节上限，自行选择 JPEG 或 WebP 质量，或对 PNG 做无损优化。
+- [调整图片尺寸](https://webify.tools/zh-cn/image-tools/resize-image): 当对方要求的是像素宽高而不是文件大小时，设置精确尺寸。
+- [图片转换](https://webify.tools/zh-cn/image-tools/convert-image): 限制来自格式而不是字节数时，在 JPEG、PNG 和 WebP 之间转换。
+- [PNG 优化](https://webify.tools/zh-cn/image-tools/png-optimizer): 需要像素和透明度保持不变时，对静态 PNG 做无损优化。
+- [使用 pngdeer 压缩图片](https://webify.tools/zh-cn/image-tools/compress-image-with-pngdeer): 可以接受一定画面变化时，为 PNG、动态 APNG 和 JPEG 平衡画质与体积。
 
 ##### 调整图片尺寸
 
@@ -3076,6 +3242,7 @@ JPEG 和 WebP 会重新编码，原图中的 EXIF 等元数据可能丢失。PNG
 
 - [裁剪图片](https://webify.tools/zh-cn/image-tools/crop-image): 头像或横幅需要改变画幅时，先选出要保留的区域。
 - [压缩图片](https://webify.tools/zh-cn/image-tools/compress-image): 保留像素宽高，只缩小文件体积。
+- [压缩图片到指定大小](https://webify.tools/zh-cn/image-tools/compress-image-to-target-size): 调整尺寸后如果仍超过上传限制，可以再压缩到该大小。
 
 ##### 图片转换
 
@@ -3108,6 +3275,7 @@ JPEG 和 WebP 会重新编码，原图中的 EXIF 等元数据可能丢失。PNG
 
 - [HEIC 转 JPG](https://webify.tools/zh-cn/image-tools/heic-to-jpg): 原文件是 iPhone 拍摄的 HEIC 或 HEIF 时，先用这个工具转换。
 - [压缩图片](https://webify.tools/zh-cn/image-tools/compress-image): 仅需缩小附件时，保留原格式和像素尺寸。
+- [压缩图片到指定大小](https://webify.tools/zh-cn/image-tools/compress-image-to-target-size): 转换完成后，可按 KB 或 MB 把文件压到指定上限。
 
 ##### 二维码生成器
 
@@ -3536,6 +3704,7 @@ pngdeer 支持 PNG、APNG 动画和 JPEG 输入。本工具保留原格式，并
 
 - [使用 pngdeer 压缩图片](https://webify.tools/zh-cn/image-tools/compress-image-with-pngdeer): 需要处理 APNG 且能接受画面变化时，使用支持动图的压缩工具。
 - [移除元数据](https://webify.tools/zh-cn/privacy-tools/remove-metadata): 分享静态图片前，移除不必要的元数据。
+- [压缩图片到指定大小](https://webify.tools/zh-cn/image-tools/compress-image-to-target-size): 无损优化后仍然太大时，设定目标大小，或改用其他格式、缩小尺寸。
 
 ##### 去除应用图标透明通道
 
@@ -4986,7 +5155,7 @@ ADB 可以更改电视的运行状态。请确认目标设备，核对软件包�
 
 不会。软件包列表和连接信息都在当前浏览器标签页中处理。
 
-### 繁體中文 (zh-tw) — 57 pages
+### 繁體中文 (zh-tw) — 58 pages
 
 #### General Information
 
@@ -5357,11 +5526,11 @@ Webify 優先支援能夠在瀏覽器中可靠、本機處理的格式。某些�
 
 - Canonical URL: [https://webify.tools/zh-tw/changelog](https://webify.tools/zh-tw/changelog)
 - Title: 更新日誌 | Webify.tools
-- Description: 依日期瀏覽 Webify.tools 的發布紀錄，探索新工具與功能改進，查看已記錄的開發 Token 用量。
+- Description: 依程式碼提交日期瀏覽 Webify.tools 的新增工具，查看已記錄的開發 Token 用量。
 
 看看我們最近做了什麼。
 
-Token 總量反映與各發布日期相關的開發用量。
+Token 總量反映與各提交日期相關的開發用量。
 
 #### Category Pages
 
@@ -5481,6 +5650,87 @@ JPEG 和 WebP 會重新編碼，原圖中的 EXIF 等中繼資料可能遺失。
 - [調整圖片尺寸](https://webify.tools/zh-tw/image-tools/resize-image): 調整圖片的像素寬高，以符合指定尺寸或版面要求。
 - [Favicon 產生器](https://webify.tools/zh-tw/favicon-generator): 用標誌製作瀏覽器圖示、Apple 主畫面圖示和 PWA 圖示。
 - [圖片配色擷取](https://webify.tools/zh-tw/image-tools/palette-extractor): 從照片或圖形擷取主要顏色。
+- [壓縮圖片到指定大小](https://webify.tools/zh-tw/image-tools/compress-image-to-target-size): 上傳表單限制檔案大小時，以 KB 或 MB 設定上限。
+
+##### 壓縮圖片到指定大小
+
+- Canonical URL: [https://webify.tools/zh-tw/image-tools/compress-image-to-target-size](https://webify.tools/zh-tw/image-tools/compress-image-to-target-size)
+- Title: 把圖片壓縮到指定大小（KB 或 MB） | Webify
+- Description: 把圖片壓縮到指定檔案大小，例如 50KB、100KB 或 200KB。在瀏覽器中自動最佳化 JPG、PNG 與 WebP，免費且私密，不會上傳檔案。
+
+- Status: Available
+- Category: 圖片工具
+- Purpose: 把 JPEG、PNG 或 WebP 壓縮到你指定的檔案大小，例如 100 KB 或 200 KB。
+- 輸入格式: 一張靜態 JPEG、PNG 或 WebP 圖片。
+- 輸出結果: 能達到時，輸出不超過目標大小的檔案。若無法達到，仍可下載目前最小的結果，並標明它超過目標。
+- 使用方法: 選擇一張圖片，以 KB 或 MB 輸入上限，選擇輸出格式，然後壓縮並下載。
+- 限制: 目標大小是上限，不保證在原格式與原尺寸下一定達到。PNG 只做無損最佳化。JPEG 與 WebP 的品質搜尋範圍是 40 到 100。只有你允許時才會縮小尺寸，且維持寬高比。不支援動畫圖片。重新編碼會移除中繼資料；未改動的原檔會保留原始位元組。寬度或高度超過 32,767 像素，或總像素超過 67,108,864，可能超出瀏覽器限制。
+
+**隱私:** 圖片、檔名和圖片內容都在你的裝置上處理，不會上傳。
+
+###### 把圖片壓到檔案大小上限以內
+
+當表單、郵件或網站因圖片太大而拒絕上傳時，可以使用這個工具。以 KB 或 MB 設定檔案大小上限。搜尋在瀏覽器中完成，除非你允許縮小，否則保持原始解析度。
+
+###### 如何把圖片壓縮到指定大小
+
+1. 選擇或拖入一張靜態 JPEG、PNG 或 WebP。原圖區域會顯示尺寸和檔案大小。
+2. 輸入目標，例如 100 KB，或點選預設。目標是上限：成功的檔案必須小於或等於該大小，並以實際位元組數為準。
+3. 保留原格式，或改成 JPEG、PNG、WebP。透明圖片存成 JPEG 時，請選擇用來取代透明區域的背景色。
+4. 預設不改變尺寸。只有在原解析度無法達到目標，而且你開啟該選項時，才會等比例縮小。不會裁切，也不會放大。
+5. 開始壓縮並查看目標狀態。達到目標後可下載；若仍超出目標，頁面會說明，你仍可下載最接近的結果。
+
+###### 壓縮到 50KB、100KB 或 200KB
+
+20 KB、50 KB、100 KB、200 KB、500 KB 和 1 MB 是常見上傳限制的快捷填入，不是各自獨立的頁面。本頁統一使用十進位：1 KB 等於 1,000 位元組，1 MB 等於 1,000,000 位元組。
+
+###### 指定大小壓縮如何運作
+
+如果原檔已經不超過目標，而且你沒有要求轉換格式，工具會直接使用原檔，不會重新編碼，也不會刪除中繼資料。JPEG 和 WebP 每次都從原始像素重新編碼，在 100 到 40 的品質範圍內搜尋，並以每次編碼後的實際位元組數判斷，保留能達標的最高品質，不會對已壓縮結果再次壓縮。PNG 只做無損最佳化；若仍達不到目標，就保持 PNG，不會自動做有損量化。只有你允許縮小尺寸時，才會分步縮小並停在能夠達標的最大尺寸。超過目標的檔案不會被標為成功。
+
+###### 支援的圖片格式
+
+- **JPEG:** 從原始像素有損重新編碼，品質範圍為 40 到 100。透明區域會用你選擇的背景色填滿。 需要符合 JPEG 上傳大小限制的照片。
+- **PNG:** 對靜態 PNG 做無損最佳化。沒有品質滑桿，也不會自動有損量化。只有你允許時才會縮小尺寸。 需要繼續使用 PNG 的圖形，包括有透明區域的圖片。
+- **WebP:** 從原始像素有損重新編碼，品質範圍為 40 到 100。瀏覽器支援時可以保留透明度。 接受 WebP 並且有位元組上限的情況。
+
+###### 畫質與解析度
+
+預設保持原始寬高。JPEG 和 WebP 的品質不會低於 40，因此不會為了極小的目標無限降低畫質。當完整解析度無法達到限制時，再開啟縮小尺寸。工具不會放大圖片，也不會裁切。
+
+###### 限制
+
+並非每張圖片都能在保持原格式和原尺寸時達到目標。細節較多的 PNG 在無損最佳化後仍可能很大。動態 PNG 和動態 WebP 會被拒絕，不會悄悄丟掉動畫畫格。過大的圖片可能超過單邊 32,767 像素或總計 67,108,864 像素的瀏覽器限制。重新編碼不會保留 EXIF 等中繼資料；未改動的原檔會保留。圖片不會上傳。
+
+###### 常見問題
+
+**目標大小是精確值嗎？**
+
+不是。目標是上限。成功的結果小於或等於該值，工具不會為了湊齊這個數字而增加位元組。
+
+**為什麼有時達不到目標？**
+
+格式、畫面細節以及保持原始尺寸，都可能讓上限無法達到。可以提高目標、改用 JPEG 或 WebP，或允許縮小尺寸。頁面會顯示目前能得到的最小檔案，並且不會把它標為成功。
+
+**為什麼 PNG 和 JPEG、WebP 的方式不同？**
+
+這裡的 PNG 最佳化是無損的，沒有品質調節。JPEG 和 WebP 可以用畫質換取更小的檔案。除非你改用其他格式或允許降低解析度，否則不會對 PNG 做有損量化。
+
+**圖片會上傳嗎？**
+
+不會。圖片、檔名和內容都留在瀏覽器中。載入頁面時會下載應用，PNG 最佳化時還可能下載壓縮庫，但圖片本身不會送到伺服器。
+
+**會清除 EXIF 和其他中繼資料嗎？**
+
+重新編碼 JPEG、WebP 或縮小後的圖片會去掉來源中繼資料。若因為原檔已經達標而直接返回，位元組不會改變，其中的中繼資料仍會保留。PNG 無損最佳化也可能保留中繼資料。本工具不會聲稱已清除 EXIF。
+
+###### 相關工具
+
+- [壓縮圖片](https://webify.tools/zh-tw/image-tools/compress-image): 不設位元組上限，自行選擇 JPEG 或 WebP 品質，或對 PNG 做無損最佳化。
+- [調整圖片尺寸](https://webify.tools/zh-tw/image-tools/resize-image): 當對方要求的是像素寬高而不是檔案大小時，設定精確尺寸。
+- [圖片轉換](https://webify.tools/zh-tw/image-tools/convert-image): 限制來自格式而不是位元組數時，在 JPEG、PNG 和 WebP 之間轉換。
+- [PNG 最佳化](https://webify.tools/zh-tw/image-tools/png-optimizer): 需要像素和透明度保持不變時，對靜態 PNG 做無損最佳化。
+- [使用 pngdeer 壓縮圖片](https://webify.tools/zh-tw/image-tools/compress-image-with-pngdeer): 可以接受一定畫面變化時，為 PNG、動態 APNG 和 JPEG 平衡畫質與體積。
 
 ##### 調整圖片尺寸
 
@@ -5512,6 +5762,7 @@ JPEG 和 WebP 會重新編碼，原圖中的 EXIF 等中繼資料可能遺失。
 
 - [裁切圖片](https://webify.tools/zh-tw/image-tools/crop-image): 大頭照或橫幅需要改變畫幅時，先選出要保留的區域。
 - [壓縮圖片](https://webify.tools/zh-tw/image-tools/compress-image): 保留像素寬高，縮小檔案大小。
+- [壓縮圖片到指定大小](https://webify.tools/zh-tw/image-tools/compress-image-to-target-size): 調整尺寸後若仍超過上傳限制，可以再壓縮到該大小。
 
 ##### 圖片轉換
 
@@ -5544,6 +5795,7 @@ JPEG 和 WebP 會重新編碼，原圖中的 EXIF 等中繼資料可能遺失。
 
 - [HEIC 轉 JPG](https://webify.tools/zh-tw/image-tools/heic-to-jpg): 來源是 iPhone 拍攝的 HEIC 或 HEIF 時，先用此工具轉檔。
 - [壓縮圖片](https://webify.tools/zh-tw/image-tools/compress-image): 只需要縮小附件時，保留原格式和像素尺寸。
+- [壓縮圖片到指定大小](https://webify.tools/zh-tw/image-tools/compress-image-to-target-size): 轉換完成後，可以依 KB 或 MB 把檔案壓到指定上限。
 
 ##### QR Code 產生器
 
@@ -5972,6 +6224,7 @@ pngdeer 支援 PNG、APNG 動畫與 JPEG 輸入。本工具保留原格式，並
 
 - [使用 pngdeer 壓縮圖片](https://webify.tools/zh-tw/image-tools/compress-image-with-pngdeer): 要壓縮 APNG 且能接受畫面變化時，選擇支援動畫的工具。
 - [移除中繼資料](https://webify.tools/zh-tw/privacy-tools/remove-metadata): 分享靜態圖片前，移除不必要的中繼資料。
+- [壓縮圖片到指定大小](https://webify.tools/zh-tw/image-tools/compress-image-to-target-size): 無損最佳化後仍然太大時，設定目標大小，或改用其他格式、縮小尺寸。
 
 ##### 移除 App 圖示透明通道
 
@@ -7422,7 +7675,7 @@ ADB 可以改變電視的運作方式。請確認目標裝置，核對套件風�
 
 不會。套件清單與連線欄位都在目前的瀏覽器分頁內處理。
 
-### 日本語 (ja) — 57 pages
+### 日本語 (ja) — 58 pages
 
 #### General Information
 
@@ -7793,11 +8046,11 @@ Webify は、ブラウザ内で安定してローカル処理できる形式を�
 
 - Canonical URL: [https://webify.tools/ja/changelog](https://webify.tools/ja/changelog)
 - Title: 更新履歴 | Webify.tools
-- Description: Webify.tools の新しいツールや改善をリリース日ごとに確認し、記録された開発トークンの使用量を閲覧できます。
+- Description: Webify.tools の新しいツールをコードのコミット日ごとに確認し、記録された開発トークンの使用量を閲覧できます。
 
-最近の開発とリリースをご紹介します。
+最近追加したツールをご紹介します。
 
-トークンの合計は、各リリースに関連する開発作業の使用量です。
+トークンの合計は、各コミット日に関連する開発作業の使用量です。
 
 #### Category Pages
 
@@ -7917,6 +8170,87 @@ JPEGとWebPは再エンコードされるため、EXIFなどのメタデータ�
 - [画像をリサイズ](https://webify.tools/ja/image-tools/resize-image): 指定サイズやレイアウトに合わせて、画像の幅と高さをピクセル単位で変更できます。
 - [ファビコン作成ツール](https://webify.tools/ja/favicon-generator): ロゴからファビコン、Appleのホーム画面アイコン、PWAアイコンを作成できます。
 - [画像の配色抽出](https://webify.tools/ja/image-tools/palette-extractor): 写真やイラストの主な色を抽出します。
+- [指定サイズへ画像を圧縮](https://webify.tools/ja/image-tools/compress-image-to-target-size): アップロードの容量制限があるときは、KB または MB で上限を指定できます。
+
+##### 指定サイズへ画像を圧縮
+
+- Canonical URL: [https://webify.tools/ja/image-tools/compress-image-to-target-size](https://webify.tools/ja/image-tools/compress-image-to-target-size)
+- Title: 画像を指定サイズ（KB・MB）に圧縮 | Webify
+- Description: 50KB、100KB、200KB など指定したファイルサイズへ画像を圧縮します。JPG、PNG、WebP をブラウザー内で自動調整。無料で、ファイルはアップロードしません。
+
+- Status: Available
+- Category: 画像ツール
+- Purpose: JPEG、PNG、WebP を 100 KB や 200 KB など指定したファイルサイズへ圧縮します。
+- 入力形式: 静止画の JPEG、PNG、WebP を1枚。
+- 出力: 可能なら目標以下のファイル。届かない場合は最小の結果をダウンロードでき、目標超過と表示します。
+- 使い方: 画像を1枚選び、KB または MB で上限を入力し、出力形式を選んで圧縮し、ダウンロードします。
+- 制限: 目標は上限であり、元の形式と寸法のまま達成できる保証はありません。PNG は可逆最適化のみです。JPEG と WebP の品質は 40 から 100 です。縮小は許可したときだけ行い、縦横比は維持します。アニメーション画像は拒否します。再エンコードするとメタデータは失われ、未変更の元ファイルはバイト列を保持します。一辺 32,767 ピクセル超、または総画素 67,108,864 超の画像はブラウザーの制限を超えることがあります。
+
+**プライバシー:** 画像、ファイル名、内容はこの端末で処理され、アップロードされません。
+
+###### アップロード上限に合わせて画像を圧縮する
+
+フォームやメール、ウェブサイトが容量オーバーで画像を拒むときに使います。キロバイトまたはメガバイトで上限を指定します。処理はブラウザー内で行われ、縮小を許可しない限り元の解像度を維持します。
+
+###### 画像を指定サイズに圧縮する手順
+
+1. 静止画の JPEG、PNG、WebP を1枚選びます。元画像の寸法とファイルサイズが表示されます。
+2. 100 KB などの目標を入力するか、プリセットを選びます。目標は上限です。成功したファイルは、実バイト数でその値以下になります。
+3. 元の形式を保つか、JPEG、PNG、WebP を選びます。透明部分のある画像を JPEG にするときは、透明の代わりに使う背景色を選びます。
+4. 初期状態では寸法を変えません。元の解像度では届かず、この項目をオンにしたときだけ縦横比を保って縮小します。切り抜きや拡大はしません。
+5. 圧縮して目標の状態を確認します。達成した結果をダウンロードするか、まだ大きいと表示された最も近いファイルをダウンロードできます。
+
+###### 50KB、100KB、200KB への圧縮
+
+20 KB、50 KB、100 KB、200 KB、500 KB、1 MB は、よくある上限を入力するショートカットです。数字ごとの別ページではありません。このページでは 1 KB を 1,000 バイト、1 MB を 1,000,000 バイトとして計算し、表示も同じ単位です。
+
+###### 目標サイズ圧縮の仕組み
+
+元ファイルがすでに目標以下で、形式を変えない場合は、そのファイルをそのまま返します。再エンコードせず、メタデータも削除しません。JPEG と WebP は毎回元のピクセルから符号化し、品質 100 から 40 を試し、符号化のたびに実際のバイト数を確認して、収まる最も高い品質を残します。圧縮済みの結果を重ねて圧縮しません。PNG は可逆最適化だけです。それでも届かない場合は PNG のままにし、自動では非可逆の減色をしません。縮小を許可したときだけ段階的に縮小し、収まる最大の寸法で止めます。目標を超えるファイルを成功とは表示しません。
+
+###### 対応する画像形式
+
+- **JPEG:** 元のピクセルから品質 40〜100 で再エンコードします。透明部分は選んだ背景色で塗ります。 JPEG のアップロード上限に合わせたい写真。
+- **PNG:** 静止 PNG を可逆最適化します。品質スライダーはなく、自動の非可逆量子化もしません。縮小は許可したときだけです。 透明を含む、PNG のままにしたいグラフィック。
+- **WebP:** 元のピクセルから品質 40〜100 で再エンコードします。ブラウザーが対応していれば透明を保持できます。 WebP を受け付け、バイト数の上限がある場合。
+
+###### 画質と解像度
+
+初期設定では幅と高さを維持します。JPEG と WebP の品質は 40 より下げないため、ごく小さい目標のために画質を際限なく落としません。原寸では届かないときに寸法の縮小をオンにしてください。拡大と切り抜きは行いません。
+
+###### 制限
+
+すべての画像が、形式と寸法を保ったまま目標に届くわけではありません。細部の多い PNG は可逆最適化後も大きいことがあります。アニメーション PNG とアニメーション WebP は、コマを捨てずに拒否します。一辺 32,767 ピクセル、または合計 67,108,864 ピクセルを超える画像はブラウザーの制限に達することがあります。再エンコードしたファイルに EXIF などの元メタデータは残りません。未変更の元ファイルには残ります。画像はアップロードしません。
+
+###### よくある質問
+
+**目標はぴったり同じサイズですか？**
+
+いいえ。目標は上限です。成功した結果はその値以下です。数字をちょうど一致させるためにバイトを足すことはありません。
+
+**目標に届かないことがあるのはなぜですか？**
+
+形式、細部の量、元の寸法を維持することが原因になります。目標を上げる、JPEG か WebP に変える、縮小を許可する、のいずれかが有効です。ページは作れた最小のファイルを示し、それを成功とは呼びません。
+
+**PNG は JPEG や WebP とどう違いますか？**
+
+ここでの PNG 最適化は可逆で、品質の調整がありません。JPEG と WebP は見た目の情報を減らして容量を下げられます。別形式を選ぶか解像度の低下を許可しない限り、PNG を非可逆で量子化しません。
+
+**画像はアップロードされますか？**
+
+されません。画像、ファイル名、内容はブラウザー内に残ります。ページの読み込みでアプリを取得し、PNG 最適化では圧縮ライブラリを取得することがありますが、画像自体はサーバーへ送りません。
+
+**EXIF などのメタデータは削除されますか？**
+
+JPEG、WebP、縮小した画像を再エンコードすると、元のメタデータは失われます。すでに目標以下のため元ファイルを返す場合、バイト列は変わらずメタデータも残ります。PNG の可逆最適化でも残ることがあります。このツールは EXIF を削除したとは表示しません。
+
+###### 関連ツール
+
+- [画像を圧縮](https://webify.tools/ja/image-tools/compress-image): バイト数の上限を決めず、JPEG や WebP の品質を自分で選ぶか、PNG を可逆最適化します。
+- [画像をリサイズ](https://webify.tools/ja/image-tools/resize-image): 必要なのがファイルサイズではなく幅と高さのときは、ピクセル寸法を指定します。
+- [画像変換](https://webify.tools/ja/image-tools/convert-image): 制限が容量ではなく形式のときは、JPEG、PNG、WebP を変換します。
+- [PNG 最適化](https://webify.tools/ja/image-tools/png-optimizer): ピクセルと透明を維持したまま、静止 PNG を可逆最適化します。
+- [pngdeer で画像を圧縮](https://webify.tools/ja/image-tools/compress-image-with-pngdeer): 見た目の変化を許容できるとき、PNG、アニメーション APNG、JPEG の画質と容量を調整します。
 
 ##### 画像をリサイズ
 
@@ -7948,6 +8282,7 @@ JPEGとWebPは再エンコードされるため、EXIFなどのメタデータ�
 
 - [画像をトリミング](https://webify.tools/ja/image-tools/crop-image): プロフィール写真やバナーに合わせて残す範囲を決めます。
 - [画像を圧縮](https://webify.tools/ja/image-tools/compress-image): 縦横のピクセル数を維持したまま容量を減らします。
+- [指定サイズへ画像を圧縮](https://webify.tools/ja/image-tools/compress-image-to-target-size): サイズ変更後もアップロード上限を超える場合は、その容量まで圧縮できます。
 
 ##### 画像変換
 
@@ -7980,6 +8315,7 @@ JPEGとWebPは再エンコードされるため、EXIFなどのメタデータ�
 
 - [HEIC を JPG に](https://webify.tools/ja/image-tools/heic-to-jpg): iPhone の HEIC・HEIF が元ファイルなら、こちらで先に変換します。
 - [画像を圧縮](https://webify.tools/ja/image-tools/compress-image): 添付ファイルの容量だけを減らしたい場合に形式とピクセル数を維持します。
+- [指定サイズへ画像を圧縮](https://webify.tools/ja/image-tools/compress-image-to-target-size): 変換したあと、KB または MB で上限を指定してファイルを圧縮できます。
 
 ##### QRコード作成
 
@@ -8408,6 +8744,7 @@ pngdeer は PNG、APNG アニメーション、JPEG の入力に対応します�
 
 - [pngdeer で画像を圧縮](https://webify.tools/ja/image-tools/compress-image-with-pngdeer): 画質の変化を許容できる APNG の圧縮に使えます。
 - [メタデータを削除](https://webify.tools/ja/privacy-tools/remove-metadata): 共有する静止画から不要なメタデータを取り除きます。
+- [指定サイズへ画像を圧縮](https://webify.tools/ja/image-tools/compress-image-to-target-size): 可逆圧縮では足りないとき、目標サイズを指定し、別の形式や小さい寸法を試せます。
 
 ##### アプリアイコンのアルファを削除
 
@@ -9858,7 +10195,7 @@ ADB に再接続し、対応する復元スクリプトを実行すると選択�
 
 アップロードされません。パッケージ一覧と接続情報は、このブラウザーのタブ内で処理します。
 
-### Español (es) — 57 pages
+### Español (es) — 58 pages
 
 #### General Information
 
@@ -10229,11 +10566,11 @@ Envíame un correo y dime qué te gustaría que Webify creara a continuación. D
 
 - Canonical URL: [https://webify.tools/es/changelog](https://webify.tools/es/changelog)
 - Title: Registro de cambios | Webify.tools
-- Description: Consulta las novedades de Webify.tools por fecha, descubre herramientas y mejoras, y revisa el uso registrado de tokens de desarrollo.
+- Description: Consulta las nuevas herramientas de Webify.tools por fecha de commit, y revisa el uso registrado de tokens de desarrollo.
 
 Descubre en qué hemos estado trabajando.
 
-Los totales de tokens corresponden al trabajo de desarrollo asociado a cada fecha de lanzamiento.
+Los totales de tokens corresponden al trabajo de desarrollo asociado a cada fecha de commit.
 
 #### Category Pages
 
@@ -10353,6 +10690,87 @@ Si el archivo no se puede leer, elige una imagen estática válida. Si falla la 
 - [Cambiar tamaño de imagen](https://webify.tools/es/image-tools/resize-image): Cambia el ancho y el alto en píxeles para ajustarlos a un tamaño o diseño concreto.
 - [Generador de favicons](https://webify.tools/es/favicon-generator): Convierte tu logotipo en favicons, iconos Apple Touch e iconos PWA.
 - [Extractor de paletas](https://webify.tools/es/image-tools/palette-extractor): Extrae los colores principales de una foto o un gráfico.
+- [Comprimir imagen a un tamaño](https://webify.tools/es/image-tools/compress-image-to-target-size): Define un tamaño máximo en KB o MB cuando un formulario rechaza la imagen por su peso.
+
+##### Comprimir imagen a un tamaño
+
+- Canonical URL: [https://webify.tools/es/image-tools/compress-image-to-target-size](https://webify.tools/es/image-tools/compress-image-to-target-size)
+- Title: Comprimir imagen a un tamaño concreto (KB o MB) | Webify
+- Description: Comprime imágenes a un tamaño concreto, como 50KB, 100KB o 200KB. Optimiza JPG, PNG y WebP en tu navegador. Gratis y privado, sin subir archivos.
+
+- Status: Available
+- Category: Herramientas de imagen
+- Purpose: Comprime un JPEG, PNG o WebP al tamaño de archivo que indiques, como 100 KB o 200 KB.
+- Formatos de entrada: Una imagen estática JPEG, PNG o WebP.
+- Resultado: Un archivo igual o inferior al objetivo cuando es posible. Si no lo es, se puede descargar el resultado más pequeño, marcado como superior al objetivo.
+- Cómo usar: Elige una imagen, indica un máximo en KB o MB, elige el formato de salida y descarga el resultado.
+- Limitaciones: El objetivo es un máximo, no una garantía con el formato y las dimensiones originales. El PNG solo se optimiza sin pérdida. JPEG y WebP buscan una calidad entre 40 y 100. Las dimensiones solo se reducen si lo permites, y se mantiene la proporción. Las imágenes animadas se rechazan. Volver a codificar elimina los metadatos; un original sin cambios conserva sus bytes. Las imágenes de más de 32.767 píxeles por lado o de más de 67.108.864 píxeles pueden superar los límites del navegador.
+
+**Privacidad:** La imagen, su nombre y su contenido se procesan en tu dispositivo y no se suben.
+
+###### Comprime una imagen hasta un límite de tamaño
+
+Usa esta herramienta cuando un formulario, un correo o una web rechaza una imagen por su peso. Indica un tamaño máximo en kilobytes o megabytes. La búsqueda se hace en tu navegador y mantiene la resolución original salvo que permitas reducirla.
+
+###### Cómo comprimir una imagen a un tamaño concreto
+
+1. Elige o arrastra un JPEG, PNG o WebP estático. El panel del original muestra sus dimensiones y el tamaño del archivo.
+2. Escribe un objetivo, como 100 KB, o usa un atajo. El objetivo es un máximo: un archivo logrado queda en ese tamaño o por debajo, medido en bytes.
+3. Conserva el formato original o elige JPEG, PNG o WebP. Si una imagen con transparencia se guarda como JPEG, elige el color de fondo que la sustituye.
+4. Deja las dimensiones como están, o permite reducirlas solo cuando la resolución original no alcanza el objetivo. Se mantiene la proporción, sin recortar ni ampliar.
+5. Comprime la imagen y lee el estado del objetivo. Descarga el archivo que lo cumple, o el más cercano después de que la página indique que todavía lo supera.
+
+###### Comprimir imágenes a 50KB, 100KB o 200KB
+
+Los botones de 20 KB, 50 KB, 100 KB, 200 KB, 500 KB y 1 MB rellenan límites de subida habituales. Son atajos de esta página, no herramientas distintas. Aquí 1 KB son 1.000 bytes y 1 MB son 1.000.000 bytes, tanto en el formulario como en el cálculo y en el resultado.
+
+###### Cómo funciona la compresión a un tamaño objetivo
+
+Si el archivo original ya está dentro del objetivo y no cambias el formato, la herramienta lo devuelve sin modificar. No lo vuelve a codificar ni elimina sus metadatos. JPEG y WebP se codifican de nuevo desde los píxeles originales. Prueba calidades de 100 a 40, comprueba el tamaño real después de cada codificación y conserva la calidad más alta que quepa. No comprime otra vez una copia ya comprimida. El PNG solo recibe optimización sin pérdida. Si no alcanza el objetivo, sigue siendo PNG y no se cuantiza con pérdida. Si permites dimensiones menores, reduce por pasos y se detiene en el tamaño más grande que quepa. Un archivo por encima del objetivo nunca se marca como logrado.
+
+###### Formatos de imagen compatibles
+
+- **JPEG:** Recodificación con pérdida desde los píxeles originales, con calidad de 40 a 100. La transparencia se rellena con el color de fondo elegido. Fotos que deben caber en un límite de subida JPEG.
+- **PNG:** Optimización sin pérdida de un PNG estático. No hay control de calidad ni cuantización con pérdida automática. Las dimensiones solo bajan si lo permites. Gráficos que deben seguir en PNG, también con transparencia.
+- **WebP:** Recodificación con pérdida desde los píxeles originales, con calidad de 40 a 100. La transparencia puede conservarse si el navegador codifica WebP. Imágenes para un destino que acepta WebP y un límite en bytes.
+
+###### Calidad y resolución
+
+El resultado predeterminado conserva el ancho y el alto originales. La calidad de JPEG y WebP no baja de 40, así que la herramienta no degrada la imagen sin límite para perseguir un objetivo diminuto. Activa la reducción de dimensiones cuando el límite sea más estricto de lo que permite la resolución original. Nunca amplía ni recorta la imagen.
+
+###### Limitaciones
+
+No todas las imágenes pueden alcanzar un objetivo conservando formato y dimensiones. Un PNG detallado puede seguir siendo grande tras la optimización sin pérdida. Los PNG animados y los WebP animados se rechazan en lugar de guardarse como un solo fotograma. Las imágenes muy grandes pueden superar el límite del navegador de 32.767 píxeles por lado o 67.108.864 píxeles en total. Los archivos recodificados no conservan metadatos como EXIF. Un original sin cambios sí. La imagen no se sube.
+
+###### Preguntas frecuentes
+
+**¿El objetivo es un tamaño exacto?**
+
+No. El objetivo es un máximo. Un resultado logrado queda en ese valor o por debajo. La herramienta no añade bytes para igualar el número.
+
+**¿Por qué puede no alcanzarse el objetivo?**
+
+El formato, la cantidad de detalle y mantener las dimensiones originales pueden hacer inalcanzable el límite. Sube el objetivo, cambia a JPEG o WebP, o permite dimensiones menores. La página muestra el archivo más pequeño que pudo crear y no lo llama logrado.
+
+**¿Por qué el PNG se trata distinto de JPEG y WebP?**
+
+La optimización PNG de esta herramienta es sin pérdida y no tiene control de calidad. JPEG y WebP pueden cambiar detalle visual por un archivo más pequeño. No se cuantiza un PNG salvo que elijas otro formato o permitas una resolución menor.
+
+**¿Se sube mi imagen?**
+
+No. La imagen, su nombre y su contenido permanecen en el navegador. Cargar la página puede descargar la aplicación, y la optimización PNG puede descargar una biblioteca de compresión. La imagen no se envía a un servidor.
+
+**¿Esto elimina EXIF y otros metadatos?**
+
+Volver a codificar un JPEG, un WebP o una imagen redimensionada elimina los metadatos de origen. Si se devuelve el original porque ya cumple el objetivo, sus bytes no cambian y pueden seguir conteniendo metadatos. La optimización PNG sin pérdida también puede conservarlos. Esta herramienta no afirma haber eliminado el EXIF.
+
+###### Herramientas relacionadas
+
+- [Comprimir imagen](https://webify.tools/es/image-tools/compress-image): Elige tú la calidad JPEG o WebP, u optimiza un PNG sin pérdida, sin fijar un límite en bytes.
+- [Cambiar tamaño de imagen](https://webify.tools/es/image-tools/resize-image): Indica un ancho y un alto exactos en píxeles cuando el destino pide dimensiones y no un peso.
+- [Convertidor de imágenes](https://webify.tools/es/image-tools/convert-image): Cambia entre JPEG, PNG y WebP cuando el límite es de formato y no de bytes.
+- [Optimizador de PNG](https://webify.tools/es/image-tools/png-optimizer): Optimiza un PNG estático sin pérdida cuando los píxeles y la transparencia deben permanecer.
+- [Comprimir imágenes con pngdeer](https://webify.tools/es/image-tools/compress-image-with-pngdeer): Equilibra calidad visual y tamaño en PNG, APNG animado y JPEG cuando puedes aceptar cambios visuales.
 
 ##### Cambiar tamaño de imagen
 
@@ -10384,6 +10802,7 @@ El navegador interpola los píxeles existentes para llenar el lienzo más grande
 
 - [Recortar imagen](https://webify.tools/es/image-tools/crop-image): Elige qué parte conservar cuando el perfil o el banner requieren otra proporción.
 - [Comprimir imagen](https://webify.tools/es/image-tools/compress-image): Reduce el peso del archivo conservando su ancho y alto.
+- [Comprimir imagen a un tamaño](https://webify.tools/es/image-tools/compress-image-to-target-size): Si la imagen redimensionada sigue superando un límite de subida, comprímela a ese tamaño.
 
 ##### Convertidor de imágenes
 
@@ -10416,6 +10835,7 @@ Cambia la codificación y se mantienen las dimensiones en píxeles. Un PNG sin p
 
 - [HEIC a JPG](https://webify.tools/es/image-tools/heic-to-jpg): Convierte primero los originales HEIC o HEIF de un iPhone.
 - [Comprimir imagen](https://webify.tools/es/image-tools/compress-image): Reduce el peso de un adjunto conservando su formato y dimensiones.
+- [Comprimir imagen a un tamaño](https://webify.tools/es/image-tools/compress-image-to-target-size): Después de convertir, comprime el archivo hasta un máximo en KB o MB.
 
 ##### Generador de códigos QR
 
@@ -10844,6 +11264,7 @@ La optimización puede conservar los metadatos incrustados. Si devuelve el origi
 
 - [Comprimir imágenes con pngdeer](https://webify.tools/es/image-tools/compress-image-with-pngdeer): Comprime APNG si puedes aceptar cambios en la imagen.
 - [Quitar metadatos](https://webify.tools/es/privacy-tools/remove-metadata): Quita los metadatos prescindibles de una imagen fija antes de compartirla.
+- [Comprimir imagen a un tamaño](https://webify.tools/es/image-tools/compress-image-to-target-size): Si la optimización sin pérdida no basta, fija un tamaño y prueba otro formato o dimensiones menores.
 
 ##### Quitar alfa de iconos de app
 

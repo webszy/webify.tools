@@ -6,6 +6,7 @@ import { pdfImageTools, pdfImageUi } from './pdf-image'
 import { smartPrintCopy } from './smart-print'
 import { spriteNormalMapCopy } from './sprite-normal-map'
 import { compressImageContent } from './compress-image'
+import { targetSizeTools } from './target-size'
 import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
 import { blackAndWhiteCopy } from './black-and-white'
@@ -430,6 +431,7 @@ export const messages = {
       seoTitle: '画像を無料でオンライン圧縮 | Webify',
       seoDescription: 'JPEG・PNG・WebP 画像をブラウザで圧縮し、ファイルサイズを削減します。アップロードは不要です。',
     },
+    'compress-image-to-target-size': targetSizeTools.ja,
     'remove-metadata': {
       facts: {
         input: '静止画の JPEG、PNG、WebP 画像。',
@@ -745,6 +747,9 @@ export const messages = {
     unableDownloadImage: 'この画像をダウンロードできません。もう一度お試しください。',
     unableCompressImage: 'この画像を圧縮できません。',
     unableCompressPng: 'この PNG を圧縮できません。',
+    targetInvalid: '0より大きい目標サイズを入力してください。',
+    targetTooSmall: '目標サイズは 1 KB 以上にしてください。',
+    targetTooLarge: '目標サイズは 20 MB 以下にしてください。',
     pngUnsupported: 'このブラウザは PNG の圧縮に対応していません。',
     animatedImages: 'アニメーション画像にはまだ対応していません。',
     animatedPng: 'アニメーション PNG にはまだ対応していません。',

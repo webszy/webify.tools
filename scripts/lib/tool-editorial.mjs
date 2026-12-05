@@ -49,6 +49,10 @@ export function visibleText(element) {
   return normalizedText(copy.textContent)
 }
 
+function independentArticle(id) {
+  return id === 'compress-image' || id === 'compress-image-to-target-size'
+}
+
 function assertCopy(surface, values, label) {
   const rendered = visibleText(surface)
   for (const value of values) {
@@ -59,10 +63,10 @@ function assertCopy(surface, values, label) {
 
 export function checkToolInstructions(main, tool, messages, locale) {
   const { facts, content } = messages.tools[tool.id]
-  if (tool.id === 'compress-image') {
-    const article = main.querySelector('[data-tool-editorial="compress-image"]')
-    assert.ok(article, 'Compress Image guide is rendered independently')
-    assert.equal(main.querySelectorAll('.tool-facts').length, 0, 'Compress Image has one explanation of its features')
+  if (independentArticle(tool.id)) {
+    const article = main.querySelector(`[data-tool-editorial="${tool.id}"]`)
+    assert.ok(article, `${tool.id} guide is rendered independently`)
+    assert.equal(main.querySelectorAll('.tool-facts').length, 0, `${tool.id} has one explanation of its features`)
     assertCopy(article, Object.values(content.steps), 'Compression instructions')
     return
   }
@@ -80,13 +84,17 @@ export function checkToolInstructions(main, tool, messages, locale) {
 
 export function checkToolEditorial(main, tool, messages, locale) {
   const { facts, content } = messages.tools[tool.id]
-  if (tool.id === 'compress-image') {
-    const article = main.querySelector('[data-tool-editorial="compress-image"]')
-    assertCopy(article, [
+  if (independentArticle(tool.id)) {
+    const article = main.querySelector(`[data-tool-editorial="${tool.id}"]`)
+    const values = [
       content.introBody,
       ...Object.values(content.formats).flatMap(row => [row.behavior, row.use]),
       ...Object.values(content.faq).flatMap(item => [item.question, item.answer]),
-    ], 'Compression formats, output behavior, privacy and limits')
+    ]
+    if (tool.id === 'compress-image-to-target-size') {
+      values.push(content.presetsBody, content.worksBody, content.qualityBody, content.limitsBody)
+    }
+    assertCopy(article, values, 'Compression formats, output behavior, privacy and limits')
     const links = [...article.querySelectorAll('.compress-related li')]
     const recommendations = Object.entries(content.related)
     assert.equal(links.length, recommendations.length, 'All compression recommendations rendered')
@@ -118,7 +126,7 @@ export function checkToolEditorial(main, tool, messages, locale) {
   }
 
   const guide = toolGuideCopy(locale, tool.id)
-  if (!guide) return { sections: 0, questions: existingFaq.length, recommendations: tool.id === 'compress-image' ? Object.keys(content.related).length : 0 }
+  if (!guide) return { sections: 0, questions: existingFaq.length, recommendations: independentArticle(tool.id) ? Object.keys(content.related).length : 0 }
   const surface = main.querySelector(`[data-tool-guide="${tool.id}"]`)
   assert.ok(surface, 'Tool guidance is rendered in SSR before input')
   const sections = guide.sections ?? []

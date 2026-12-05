@@ -104,6 +104,14 @@ async function check(locale, path) {
       ])
       assert.ok(visibleText(section).includes(content.useBody), 'Localized compression use cases in HTML')
     }
+    if (tool.id === 'compress-image-to-target-size') {
+      const section = main.querySelector('.compress-content')
+      const { content } = copy
+      assert.deepEqual([...section.querySelectorAll('h2')].map(heading => visibleText(heading)), [
+        content.introTitle, content.howTitle, content.presetsTitle, content.worksTitle, content.formatsTitle,
+        content.qualityTitle, content.limitsTitle, content.faqTitle, content.relatedTitle,
+      ])
+    }
     if (tool.id === 'face-blur') {
       const section = main.querySelector('.face-guide')
       assert.ok(section, 'Face Blur guide and FAQ are rendered before image selection')

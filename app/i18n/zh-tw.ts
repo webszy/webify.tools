@@ -6,6 +6,7 @@ import { pdfImageTools, pdfImageUi } from './pdf-image'
 import { smartPrintCopy } from './smart-print'
 import { spriteNormalMapCopy } from './sprite-normal-map'
 import { compressImageContent } from './compress-image'
+import { targetSizeTools } from './target-size'
 import { sensitiveRedactorCopy } from './sensitive-redactor'
 import { pngdeerCopy } from './pngdeer'
 import { blackAndWhiteCopy } from './black-and-white'
@@ -430,6 +431,7 @@ export const messages = {
       seoTitle: '線上免費壓縮圖片 | Webify',
       seoDescription: '在瀏覽器中壓縮 JPEG、PNG 與 WebP 圖片，縮小相片檔案大小，不需上傳檔案。',
     },
+    'compress-image-to-target-size': targetSizeTools['zh-tw'],
     'remove-metadata': {
       facts: {
         input: '靜態 JPEG、PNG 和 WebP 圖片。',
@@ -745,6 +747,9 @@ export const messages = {
     unableDownloadImage: '無法下載這張圖片。請再試一次。',
     unableCompressImage: '無法壓縮這張圖片。',
     unableCompressPng: '無法壓縮這個 PNG。',
+    targetInvalid: '請輸入大於 0 的目標大小。',
+    targetTooSmall: '目標大小至少為 1 KB。',
+    targetTooLarge: '目標大小不能超過 20 MB。',
     pngUnsupported: '此瀏覽器不支援 PNG 壓縮。',
     animatedImages: '尚未支援動畫圖片。',
     animatedPng: '尚未支援動畫 PNG。',

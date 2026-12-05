@@ -11,6 +11,14 @@ export interface ChangelogEntry {
 
 export const changelogEntries: readonly ChangelogEntry[] = [
   {
+    id: 'compress-image-to-target-size-v0-1',
+    date: '2026-12-05',
+    title: 'Compress Image to Target Size',
+    titleKey: 'tools.compress-image-to-target-size.name',
+    url: '/image-tools/compress-image-to-target-size',
+    type: 'new',
+  },
+  {
     id: 'document-field-extractor-v0-1',
     date: '2026-11-20',
     title: 'Document Field Extractor',
