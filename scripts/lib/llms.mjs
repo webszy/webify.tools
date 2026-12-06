@@ -15,6 +15,7 @@ import { toolGuideCopy, toolGuideLabels, toolGuideLinks } from '../../app/i18n/t
 import { absoluteLocaleUrl } from '../../app/utils/locale-seo.ts'
 import { normalizePublicPath } from '../../app/utils/locale.ts'
 import { parseLegalText } from '../../app/utils/legal-text.ts'
+import { resolveToolStory, toolStoryBrand } from '../../app/utils/tool-story.ts'
 import { getIndexablePublicPaths, isIndexablePublicPath, knownPublicPaths } from '../../app/utils/public-paths.ts'
 import { getSitemapPaths, renderLocalizedSitemapXml } from '../../server/utils/sitemap.ts'
 
@@ -205,6 +206,12 @@ function pageContent(page, copy) {
       `- ${inline(copy.toolFacts.limitations)}: ${inline(facts.limitations)}`, '',
     ]
     if (tool.localOnly) lines.push(`**${inline(facts.privacy ? copy.nav.privacy : copy.toolFacts.privacy)}:** ${inline(facts.privacy ?? copy.toolFacts.localProcessing)}`, '')
+    const story = resolveToolStory(copy.tools[tool.id].story, copy.toolStory.defaultTitle)
+    if (story) {
+      lines.push(`**${toolStoryBrand}**`, '', `###### ${inline(story.title)}`, '',
+        ...story.paragraphs.flatMap(paragraph => [inline(paragraph), '']))
+      if (story.author || story.publishedAt) lines.push([story.author, story.publishedAt].filter(Boolean).map(inline).join(' · '), '')
+    }
     if (tool.id === 'document-viewer') {
       const content = documentViewerCopy(locale)
       lines.push(`###### ${inline(content.howToTitle)}`, '', ...content.howToSteps.map((step, index) => `${index + 1}. ${inline(step)}`), '',
@@ -268,8 +275,7 @@ function pageContent(page, copy) {
         }), '')
     }
     if (tool.id === 'compress-image-to-target-size' && authored) {
-      lines.push(`###### ${inline(authored.introTitle)}`, '', prose(authored.introBody, locale), '',
-        `###### ${inline(authored.howTitle)}`, '', ...Object.values(authored.steps).map((step, index) => `${index + 1}. ${inline(step)}`), '',
+      lines.push(`###### ${inline(authored.howTitle)}`, '', ...Object.values(authored.steps).map((step, index) => `${index + 1}. ${inline(step)}`), '',
         `###### ${inline(authored.presetsTitle)}`, '', prose(authored.presetsBody, locale), '',
         `###### ${inline(authored.worksTitle)}`, '', prose(authored.worksBody, locale), '',
         `###### ${inline(authored.formatsTitle)}`, '',

@@ -418,6 +418,14 @@ try {
   assert.match(clearDownload.suggestedFilename(), /\.jpg$/)
   pass('transparent png converted to jpeg uses the chosen background')
 
+  const tiny = encode({ width: 16, height: 16, channels: 3, data: new Uint8Array(16 * 16 * 3) })
+  await choose(save('private-target-size-tiny.png', tiny))
+  await compress()
+  const increase = (Number(await summary().getAttribute('data-output-bytes')) / tiny.length - 1) * 100
+  assert.ok(increase > 100)
+  assert.ok((await summary().innerText()).includes(`${new Intl.NumberFormat('en', { maximumFractionDigits: 1 }).format(increase)}% larger`))
+  pass('size increase above 100% matches the actual encoded bytes')
+
   const invalid = [
     ['0', 'kb', en.errors.targetInvalid],
     ['-5', 'kb', en.errors.targetInvalid],
@@ -461,6 +469,18 @@ try {
   assert.match(await page.locator('.compression-file-row h3').first().innerText(), /private-target-size-photo/)
   pass('the same file can be selected again')
 
+  await replaceIfNeeded()
+  await page.locator('.file-picker').evaluate((picker, bytes) => {
+    const transfer = new DataTransfer()
+    transfer.items.add(new File([new Uint8Array(bytes)], 'private-target-size-untyped.jpg'))
+    picker.dispatchEvent(new DragEvent('drop', { bubbles: true, dataTransfer: transfer }))
+  }, [...small.bytes])
+  await page.locator('[data-compress]:not([disabled])').waitFor()
+  await compress()
+  assert.equal(await summary().getAttribute('data-output-bytes'), String(small.size))
+  pass('dropped JPEG with no declared MIME type is validated from its bytes')
+
+  await choose(photo.path)
   await page.evaluate(() => { window.__targetSizeGate.hold = true })
   await setTarget(100, 'kb')
   await page.locator('[data-output-format]').selectOption('keep')
@@ -496,6 +516,22 @@ try {
   assert.equal(sameDownload.suggestedFilename(), 'private-target-size-small-compressed-500kb.jpg')
   pass('download name uses the target token and the encoded extension')
 
+  let limitedWorkers = 0
+  const workerModule = /\/target-size\.worker\.ts\?/
+  await context.route(workerModule, async (route) => {
+    const response = await route.fetch()
+    limitedWorkers++
+    await route.fulfill({ response, body: `self.OffscreenCanvas = undefined;\n${await response.text()}` })
+  })
+  await open()
+  await choose(photo.path)
+  await compress()
+  assert.ok(limitedWorkers > 0)
+  assert.equal(await summary().getAttribute('data-target-status'), 'achieved')
+  assert.ok(Number(await summary().getAttribute('data-output-bytes')) <= 100_000)
+  await context.unroute(workerModule)
+  pass('main-thread encoder produces a fitting JPEG when worker canvas is unavailable')
+
   await choose(longName)
   for (const width of [1440, 1280, 768, 390, 320]) {
     await page.setViewportSize({ width, height: width < 800 ? 900 : 1100 })
@@ -515,15 +551,27 @@ try {
   }
 
   await page.setViewportSize({ width: 1440, height: 1100 })
-  for (const code of supportedLocales.map(locale => locale.code)) {
-    if (code === 'en') continue
+  for (const { code, name } of supportedLocales) {
     const copy = catalogs[code]
     const tool = targetSizeTools[code]
-    await open(code)
-    assert.notEqual(tool.name, targetSizeTools.en.name)
+    if (code !== 'en') {
+      await page.locator('header button[aria-label][aria-haspopup="menu"]').click()
+      await page.getByRole('menuitem', { name, exact: true }).click()
+      await page.waitForURL(`**/${code}/image-tools/compress-image-to-target-size`)
+      await summary().waitFor()
+      assert.equal(await page.locator('h1').innerText(), tool.name)
+      assert.equal(await summary().getAttribute('data-target-status'), 'achieved')
+    }
     assert.doesNotMatch(await page.locator('body').innerText(), /tools\.compress-image-to-target-size/)
-    await choose(small.path)
-    await setTarget(1, 'mb')
+    await choose(longName)
+    await setTarget(code === 'es' ? '1,5' : '1.5', 'mb')
+    await page.locator('[data-output-format]').selectOption('keep')
+    await page.evaluate(() => { window.__targetSizeGate.hold = true })
+    await page.locator('[data-output-format]').selectOption('image/webp')
+    await page.locator('[data-compress]').click()
+    await page.getByRole('status').filter({ hasText: tool.ui.stagePreparing }).waitFor()
+    await page.evaluate(() => window.__targetSizeGate.release())
+    await summary().waitFor()
     await page.locator('[data-output-format]').selectOption('keep')
     await compress()
     assert.equal(await summary().getAttribute('data-target-status'), 'achieved')
@@ -533,10 +581,43 @@ try {
     assert.match(await page.locator('[role="alert"]').innerText(), new RegExp(copy.errors.targetInvalid.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
     await page.locator('[data-target-amount]').fill('0.2')
     assert.match(await page.locator('[role="alert"]').innerText(), new RegExp(copy.errors.targetTooSmall.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
+    await setTarget(code === 'es' ? '1,5' : '1.5', 'mb')
+    assert.equal(await summary().getAttribute('data-target-status'), 'achieved')
+    for (const width of [1440, 768, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 })
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1))
+      const story = page.getByRole('region', { name: copy.toolStory.defaultTitle, exact: true })
+      assert.deepEqual(await story.locator('p').allTextContents(), tool.story.paragraphs)
+      assert.equal(await story.locator('footer').count(), 0)
+      if ((code === 'en' && width === 1440) || (code === 'zh-cn' && width === 390)) {
+        const shot = join(evidence, `story-${code}-${width}.png`)
+        await story.screenshot({ path: shot })
+        report.screenshots.push(shot)
+      }
+      const workspace = await page.locator('.compression-tool').boundingBox()
+      assert.ok(workspace.width <= 960 && Math.abs(workspace.x * 2 + workspace.width - width) <= 2)
+      await page.locator('.compression-preview').last().click()
+      const dialog = page.getByRole('dialog')
+      await dialog.waitFor()
+      const box = await dialog.boundingBox()
+      assert.ok(box.width <= width + 1)
+      await page.keyboard.press('Escape')
+      await dialog.waitFor({ state: 'hidden' })
+      report.responsive.push({ locale: code, width, workspaceWidth: workspace.width })
+    }
+    await page.setViewportSize({ width: 1440, height: 1100 })
     report.locales.push(code)
     pass(`locale ${code}`)
   }
 
+  for (const { code } of supportedLocales) {
+    await open(code)
+    const picker = page.locator('.compression-picker')
+    await picker.waitFor()
+    assert.ok((await picker.innerText()).includes(targetSizeTools[code].ui.drop))
+  }
+
+  assert.deepEqual(report.externalRequests, [], 'Direct visits and tool actions must stay local')
   for (const path of [
     '/en/image-tools/compress-image',
     '/en/image-tools/resize-image',

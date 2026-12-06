@@ -23,6 +23,7 @@ import { faviconCopy } from './favicon-generator'
 import type { Messages } from './en'
 
 export const messages = {
+  toolStory: { defaultTitle: 'Por qué creamos esta herramienta' },
   changelog: changelogCopy.es,
   common: {
     home: 'Inicio',

@@ -628,9 +628,15 @@ If the file cannot be read, choose a valid, static image. If compression fails a
 
 **Privacy:** The image, its file name, and its contents are processed on your device and are not uploaded.
 
-###### Compress an image to a file-size limit
+**ONE TOOL, ONE STORY**
 
-Use this tool when a form, email, or website rejects an image for taking up too much space. Set a maximum file size in kilobytes or megabytes. The search runs in your browser and keeps the original resolution unless you allow the image to be scaled down.
+###### Why we built this tool
+
+When registering for an exam, filling out an online application, or submitting an official form, you may be asked to upload a photo smaller than 100 KB or 200 KB.
+
+The problem is that most image compressors ask you to adjust the compression quality instead of setting a target file size. You end up compressing the same image over and over, trying to meet the limit without making it unnecessarily blurry.
+
+That's why we built this tool. Instead of guessing the right compression settings, you simply specify the maximum file size you need. The tool searches for suitable compression settings while preserving as much image quality as possible.
 
 ###### How to Compress an Image to a Specific Size
 
@@ -646,7 +652,7 @@ The 20 KB, 50 KB, 100 KB, 200 KB, 500 KB, and 1 MB buttons fill in common upload
 
 ###### How Target Size Compression Works
 
-If the original file is already within the target and you keep its format, the tool returns that file unchanged. It is not re-encoded, and its metadata is not removed. JPEG and WebP are encoded again from the original pixels. The tool tries qualities from 100 down to 40, checks the real file size after every encode, and keeps the highest quality that fits. It does not compress an already compressed copy again. PNG uses lossless optimization only. If that cannot reach the target, the file stays PNG and the tool does not apply lossy color reduction. When you allow smaller dimensions, the tool scales down in steps and stops at the largest size that fits. A file above the target is never marked successful.
+If the original file is already within the target and you keep its format, the tool returns that file unchanged. It is not re-encoded, and its metadata is not removed. JPEG and WebP are encoded again from the original pixels. The tool tries qualities from 100 down to 40, checks the real file size after every encode, and keeps the highest tested quality that fits. It does not compress an already compressed copy again. PNG uses lossless optimization only. If that cannot reach the target, the file stays PNG and the tool does not apply lossy color reduction. When you allow smaller dimensions, the tool scales down in steps and stops at the largest tested size that fits. A file above the target is never marked successful.
 
 ###### Supported Image Formats
 
@@ -674,7 +680,7 @@ The format, the amount of detail, and keeping the original dimensions can make t
 
 **Why is PNG handled differently from JPEG and WebP?**
 
-PNG optimization here is lossless and has no quality control. JPEG and WebP can trade visual detail for a smaller file. This tool does not quantize a PNG unless you choose another format or allow a smaller resolution.
+PNG optimization here is lossless and has no quality control. JPEG and WebP can trade visual detail for a smaller file. Reducing the dimensions resamples the image. PNG output still uses lossless encoding.
 
 **Is my image uploaded?**
 
@@ -1465,6 +1471,22 @@ An image with few pixels can look blurry when printed too large. The DPI advice 
 - Limitations: A4 only; up to 20 static images. Auto uses a 45mm short-edge target where possible, not a readability guarantee. DPI advice does not guarantee sharpness. Printer margins and available browser memory can limit results.
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+**ONE TOOL, ONE STORY**
+
+###### Why we built this tool
+
+I went through 500 sheets of paper in a single month printing homework for my son.
+
+His teacher sends assignments as images, and printing one image per page was driving me crazy. There was so much unused space on each sheet, but manually arranging the images in a document every time was just as frustrating.
+
+So I built Save Your Paper — a simple browser-based tool that automatically arranges multiple images onto a single PDF page, ready to print.
+
+What started as a small solution to an everyday problem at home eventually became three tools, all powered by the same layout engine, each designed for a different printing need.
+
+Sometimes the best product ideas don't come from market research. They just come from being a dad.
+
+Walter Sun — Founder of Webify
 
 ###### How to use fewer sheets for the same images
 
@@ -3148,9 +3170,15 @@ JPEG 和 WebP 会重新编码，原图中的 EXIF 等元数据可能丢失。PNG
 
 **隐私:** 图片、文件名和图片内容都在你的设备上处理，不会上传。
 
-###### 把图片压到文件大小上限以内
+**ONE TOOL, ONE STORY**
 
-当表单、邮件或网站因图片太大而拒绝上传时，可以使用这个工具。以 KB 或 MB 设定文件大小上限。搜索在浏览器中完成，除非你允许缩小，否则保持原始分辨率。
+###### 为什么我们开发了这个工具
+
+在考试报名、填写在线申请表或提交各种资料时，我们经常会遇到这样的要求：上传的图片不能超过 100 KB 或 200 KB。
+
+然而，大多数图片压缩工具只能调整压缩质量，而不能直接指定目标文件大小。为了满足上传要求，我们不得不反复尝试压缩，同时还要避免图片变得过于模糊。
+
+这就是我们开发这个工具的原因。你不需要猜测合适的压缩参数，只需要输入目标文件大小，工具就会自动寻找合适的压缩方案，在满足文件大小限制的前提下，尽可能保留图片清晰度。
 
 ###### 如何把图片压缩到指定大小
 
@@ -3166,7 +3194,7 @@ JPEG 和 WebP 会重新编码，原图中的 EXIF 等元数据可能丢失。PNG
 
 ###### 指定大小压缩如何工作
 
-如果原文件已经不超过目标，并且你没有要求转换格式，工具会直接使用原文件，不会重新编码，也不会删除元数据。JPEG 和 WebP 每次都从原始像素重新编码，在 100 到 40 的质量范围内搜索，并以每次编码后的实际字节数判断，保留能达标的最高质量，不会对已压缩结果再次压缩。PNG 只做无损优化；若仍达不到目标，就保持 PNG，不会自动做有损量化。只有你允许缩小尺寸时，才会分步缩小并停在能够达标的最大尺寸。超过目标的文件不会被标为成功。
+如果原文件已经不超过目标，并且你没有要求转换格式，工具会直接使用原文件，不会重新编码，也不会删除元数据。JPEG 和 WebP 每次都从原始像素重新编码，在 100 到 40 的质量范围内搜索，并以每次编码后的实际字节数判断，保留已尝试且达标的最高质量，不会对已压缩结果再次压缩。PNG 只做无损优化；若仍达不到目标，就保持 PNG，不会自动做有损量化。只有你允许缩小尺寸时，才会分步缩小并在首个达标的候选尺寸停止。超过目标的文件不会被标为成功。
 
 ###### 支持的图片格式
 
@@ -3194,7 +3222,7 @@ JPEG 和 WebP 会重新编码，原图中的 EXIF 等元数据可能丢失。PNG
 
 **为什么 PNG 和 JPEG、WebP 的方式不同？**
 
-这里的 PNG 优化是无损的，没有质量调节。JPEG 和 WebP 可以用画质换取更小的文件。除非你改用其他格式或允许降低分辨率，否则不会对 PNG 做有损量化。
+这里的 PNG 优化是无损的，没有质量调节。JPEG 和 WebP 可以用画质换取更小的文件。缩小尺寸会重新采样像素，输出 PNG 时仍使用无损编码。
 
 **图片会上传吗？**
 
@@ -3985,6 +4013,22 @@ Apple 设备使用 180×180 图标作为主屏幕快捷方式。PWA 使用应用
 - 限制: 仅支持 A4，最多 20 张静态图片。自动排版在可行时以 45mm 短边为目标，不保证文字可读性；DPI 提示也不保证清晰度。打印机边缘限制和浏览器可用内存可能影响结果。
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+**ONE TOOL, ONE STORY**
+
+###### 为什么我们开发了这个工具
+
+有一个月，仅仅是给儿子打印家庭作业，我就用掉了整整 500 张纸。
+
+老师经常以图片的形式发送作业，一张图片打印一页纸让我很头疼。每张纸上都有大量的空白，但每次打开文档编辑器手动排版，也同样麻烦。
+
+于是我开发了 Save Your Paper，一个简单的浏览器工具，可以自动将多张图片排版到同一页 PDF 中，方便直接打印。
+
+这个最初为了解决家庭日常问题而开发的小工具，后来演变成了三个工具。它们共用同一个排版引擎，分别服务于不同的打印需求。
+
+有时候，最好的产品灵感并不来自市场调研，而仅仅来自做一个父亲的日常生活。
+
+Walter Sun — Webify 创始人
 
 ###### 怎样用更少的纸打印同一组图片
 
@@ -5668,9 +5712,15 @@ JPEG 和 WebP 會重新編碼，原圖中的 EXIF 等中繼資料可能遺失。
 
 **隱私:** 圖片、檔名和圖片內容都在你的裝置上處理，不會上傳。
 
-###### 把圖片壓到檔案大小上限以內
+**ONE TOOL, ONE STORY**
 
-當表單、郵件或網站因圖片太大而拒絕上傳時，可以使用這個工具。以 KB 或 MB 設定檔案大小上限。搜尋在瀏覽器中完成，除非你允許縮小，否則保持原始解析度。
+###### 我們為什麼開發這個工具
+
+報名考試、填寫線上申請表或繳交資料時，常會看到一項要求：上傳的照片不能超過 100 KB 或 200 KB。
+
+麻煩的是，多數圖片壓縮工具只能調整畫質，沒辦法直接指定檔案大小。為了讓照片符合上傳限制，又不至於模糊到看不清楚，同一張照片往往得反覆壓縮好幾次。
+
+我們希望省下這段反覆嘗試的時間。你只要輸入檔案大小上限，工具就會尋找合適的壓縮設定，盡可能保留照片的清晰度。
 
 ###### 如何把圖片壓縮到指定大小
 
@@ -5686,7 +5736,7 @@ JPEG 和 WebP 會重新編碼，原圖中的 EXIF 等中繼資料可能遺失。
 
 ###### 指定大小壓縮如何運作
 
-如果原檔已經不超過目標，而且你沒有要求轉換格式，工具會直接使用原檔，不會重新編碼，也不會刪除中繼資料。JPEG 和 WebP 每次都從原始像素重新編碼，在 100 到 40 的品質範圍內搜尋，並以每次編碼後的實際位元組數判斷，保留能達標的最高品質，不會對已壓縮結果再次壓縮。PNG 只做無損最佳化；若仍達不到目標，就保持 PNG，不會自動做有損量化。只有你允許縮小尺寸時，才會分步縮小並停在能夠達標的最大尺寸。超過目標的檔案不會被標為成功。
+如果原檔已經不超過目標，而且你沒有要求轉換格式，工具會直接使用原檔，不會重新編碼，也不會刪除中繼資料。JPEG 和 WebP 每次都從原始像素重新編碼，在 100 到 40 的品質範圍內搜尋，並以每次編碼後的實際位元組數判斷，保留已嘗試且達標的最高品質，不會對已壓縮結果再次壓縮。PNG 只做無損最佳化；若仍達不到目標，就保持 PNG，不會自動做有損量化。只有你允許縮小尺寸時，才會分步縮小並在第一個達標的候選尺寸停止。超過目標的檔案不會被標為成功。
 
 ###### 支援的圖片格式
 
@@ -5714,7 +5764,7 @@ JPEG 和 WebP 會重新編碼，原圖中的 EXIF 等中繼資料可能遺失。
 
 **為什麼 PNG 和 JPEG、WebP 的方式不同？**
 
-這裡的 PNG 最佳化是無損的，沒有品質調節。JPEG 和 WebP 可以用畫質換取更小的檔案。除非你改用其他格式或允許降低解析度，否則不會對 PNG 做有損量化。
+這裡的 PNG 最佳化是無損的，沒有品質調節。JPEG 和 WebP 可以用畫質換取更小的檔案。縮小尺寸會重新取樣像素，輸出 PNG 時仍使用無損編碼。
 
 **圖片會上傳嗎？**
 
@@ -6505,6 +6555,22 @@ Apple 裝置使用 180×180 圖示顯示主畫面捷徑。PWA 採用資訊清單
 - 限制: 僅支援 A4，最多 20 張靜態圖片。自動排版在可行時以 45mm 短邊為目標，不保證文字可讀性；DPI 提示也不保證清晰度。印表機邊緣限制和瀏覽器可用記憶體可能影響結果。
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+**ONE TOOL, ONE STORY**
+
+###### 我們為什麼開發這個工具
+
+有一個月，光是幫兒子印回家作業，我就用掉了整整 500 張紙。
+
+老師常常把作業以圖片的形式傳來。一張圖印一頁，紙上總會留下大片空白，看了實在心疼。可是每次都要打開文書軟體，一張一張把圖片排好，也很傷腦筋。
+
+於是我做了 Save Your Paper。這個小工具直接在瀏覽器裡就能用，會自動把多張圖片排在同一頁 PDF 上，排好就能印。
+
+原本只是想解決家裡的一件小事，後來卻陸續做出了三個工具。它們共用同一套排版引擎，各自處理不同的列印需求。
+
+有時候，最好的產品點子並不是做市場調查得來的。當了爸爸，靈感就藏在這些日常小事裡。
+
+Walter Sun — Webify 創辦人
 
 ###### 如何用較少的紙印出同一批圖片
 
@@ -8188,9 +8254,15 @@ JPEGとWebPは再エンコードされるため、EXIFなどのメタデータ�
 
 **プライバシー:** 画像、ファイル名、内容はこの端末で処理され、アップロードされません。
 
-###### アップロード上限に合わせて画像を圧縮する
+**ONE TOOL, ONE STORY**
 
-フォームやメール、ウェブサイトが容量オーバーで画像を拒むときに使います。キロバイトまたはメガバイトで上限を指定します。処理はブラウザー内で行われ、縮小を許可しない限り元の解像度を維持します。
+###### このツールを作った理由
+
+試験の申込みやオンラインの申請手続きで、顔写真をアップロードする直前に「100 KB 以下」「200 KB 以下」といった条件に気づくことがあります。
+
+ところが、多くの画像圧縮ツールで指定できるのは画質です。どこまで下げれば容量の上限に収まるかは、保存してみるまで分かりません。写真がぼやけないよう気を配りながら、同じ画像を何度も圧縮することになります。
+
+この手間を減らしたくて、このツールを作りました。アップロード先が指定するファイルサイズの上限を入力すると、写真の鮮明さをできるだけ保ちながら、その容量に収まる圧縮設定を探します。
 
 ###### 画像を指定サイズに圧縮する手順
 
@@ -8206,7 +8278,7 @@ JPEGとWebPは再エンコードされるため、EXIFなどのメタデータ�
 
 ###### 目標サイズ圧縮の仕組み
 
-元ファイルがすでに目標以下で、形式を変えない場合は、そのファイルをそのまま返します。再エンコードせず、メタデータも削除しません。JPEG と WebP は毎回元のピクセルから符号化し、品質 100 から 40 を試し、符号化のたびに実際のバイト数を確認して、収まる最も高い品質を残します。圧縮済みの結果を重ねて圧縮しません。PNG は可逆最適化だけです。それでも届かない場合は PNG のままにし、自動では非可逆の減色をしません。縮小を許可したときだけ段階的に縮小し、収まる最大の寸法で止めます。目標を超えるファイルを成功とは表示しません。
+元ファイルがすでに目標以下で、形式を変えない場合は、そのファイルをそのまま返します。再エンコードせず、メタデータも削除しません。JPEG と WebP は毎回元のピクセルから符号化し、品質 100 から 40 を試し、符号化のたびに実際のバイト数を確認して、試した中で上限に収まる最も高い品質を採用します。圧縮済みの結果を重ねて圧縮しません。PNG は可逆最適化だけです。それでも届かない場合は PNG のままにし、自動では非可逆の減色をしません。縮小を許可したときだけ段階的に縮小し、最初に上限に収まった寸法で止めます。目標を超えるファイルを成功とは表示しません。
 
 ###### 対応する画像形式
 
@@ -8234,7 +8306,7 @@ JPEGとWebPは再エンコードされるため、EXIFなどのメタデータ�
 
 **PNG は JPEG や WebP とどう違いますか？**
 
-ここでの PNG 最適化は可逆で、品質の調整がありません。JPEG と WebP は見た目の情報を減らして容量を下げられます。別形式を選ぶか解像度の低下を許可しない限り、PNG を非可逆で量子化しません。
+ここでの PNG 最適化は可逆で、品質の調整がありません。JPEG と WebP は見た目の情報を減らして容量を下げられます。縮小時には画素を再サンプリングし、PNG 出力には引き続き可逆圧縮を使います。
 
 **画像はアップロードされますか？**
 
@@ -9025,6 +9097,22 @@ SVG ファイルを開くかコードを貼り付け、効果と再生設定を�
 - 制限: A4 のみ、静止画20枚まで。自動配置は可能な場合に短辺45mmを目標にしますが、文字の読みやすさを保証しません。DPI の目安も鮮明さを保証するものではなく、プリンターの余白やブラウザーのメモリー制限が影響する場合があります。
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+**ONE TOOL, ONE STORY**
+
+###### このツールを作った理由
+
+ある月、息子の宿題を印刷するだけで、紙を500枚も使ってしまいました。
+
+先生から届く宿題は画像です。画像を1枚ずつ印刷すると、どの紙にも大きな余白が残るのが気になって仕方ありませんでした。かといって、毎回文書を開いて画像を手で並べるのもひと苦労です。
+
+そこで作ったのが Save Your Paper です。ブラウザー上で複数の画像をPDFの1ページに自動で並べて、そのまま印刷できるシンプルなツールです。
+
+最初はわが家のちょっとした困りごとを解決するためのものでした。それがやがて、同じレイアウトエンジンを使いながら、それぞれ違う印刷の用途に応える3つのツールになりました。
+
+いい製品のアイデアは、いつも市場調査から生まれるわけではありません。父親として過ごす毎日の中で、ふと思いつくこともあるんです。
+
+Walter Sun — Webify 創業者
 
 ###### 同じ写真を少ない枚数の用紙で印刷するには
 
@@ -10708,9 +10796,15 @@ Si el archivo no se puede leer, elige una imagen estática válida. Si falla la 
 
 **Privacidad:** La imagen, su nombre y su contenido se procesan en tu dispositivo y no se suben.
 
-###### Comprime una imagen hasta un límite de tamaño
+**ONE TOOL, ONE STORY**
 
-Usa esta herramienta cuando un formulario, un correo o una web rechaza una imagen por su peso. Indica un tamaño máximo en kilobytes o megabytes. La búsqueda se hace en tu navegador y mantiene la resolución original salvo que permitas reducirla.
+###### Por qué creamos esta herramienta
+
+Al inscribirte en un examen, rellenar una solicitud por internet o presentar un formulario oficial, es habitual que te pidan una foto de menos de 100 KB o 200 KB.
+
+El problema es que la mayoría de los compresores te piden que elijas la calidad de la imagen, aunque el formulario solo te diga cuánto puede pesar el archivo. Acabas comprimiendo la misma foto varias veces para que cumpla el límite sin que se vea demasiado borrosa.
+
+Por eso creamos esta herramienta. Solo tienes que indicar el tamaño máximo que admite el formulario. La herramienta busca los ajustes de compresión que permitan respetar ese límite y conservar la mayor nitidez posible.
 
 ###### Cómo comprimir una imagen a un tamaño concreto
 
@@ -10726,7 +10820,7 @@ Los botones de 20 KB, 50 KB, 100 KB, 200 KB, 500 KB y 1 MB rellenan límites de 
 
 ###### Cómo funciona la compresión a un tamaño objetivo
 
-Si el archivo original ya está dentro del objetivo y no cambias el formato, la herramienta lo devuelve sin modificar. No lo vuelve a codificar ni elimina sus metadatos. JPEG y WebP se codifican de nuevo desde los píxeles originales. Prueba calidades de 100 a 40, comprueba el tamaño real después de cada codificación y conserva la calidad más alta que quepa. No comprime otra vez una copia ya comprimida. El PNG solo recibe optimización sin pérdida. Si no alcanza el objetivo, sigue siendo PNG y no se cuantiza con pérdida. Si permites dimensiones menores, reduce por pasos y se detiene en el tamaño más grande que quepa. Un archivo por encima del objetivo nunca se marca como logrado.
+Si el archivo original ya está dentro del objetivo y no cambias el formato, la herramienta lo devuelve sin modificar. No lo vuelve a codificar ni elimina sus metadatos. JPEG y WebP se codifican de nuevo desde los píxeles originales. Prueba calidades de 100 a 40, comprueba el tamaño real después de cada codificación y conserva la mayor calidad probada que cumpla el objetivo. No comprime otra vez una copia ya comprimida. El PNG solo recibe optimización sin pérdida. Si no alcanza el objetivo, sigue siendo PNG y no se cuantiza con pérdida. Si permites dimensiones menores, reduce por pasos y se detiene en el primer tamaño que cumpla el objetivo. Un archivo por encima del objetivo nunca se marca como logrado.
 
 ###### Formatos de imagen compatibles
 
@@ -10754,7 +10848,7 @@ El formato, la cantidad de detalle y mantener las dimensiones originales pueden 
 
 **¿Por qué el PNG se trata distinto de JPEG y WebP?**
 
-La optimización PNG de esta herramienta es sin pérdida y no tiene control de calidad. JPEG y WebP pueden cambiar detalle visual por un archivo más pequeño. No se cuantiza un PNG salvo que elijas otro formato o permitas una resolución menor.
+La optimización PNG de esta herramienta es sin pérdida y no tiene control de calidad. JPEG y WebP pueden cambiar detalle visual por un archivo más pequeño. Al reducir las dimensiones se remuestrean los píxeles. El PNG resultante se codifica sin pérdida.
 
 **¿Se sube mi imagen?**
 
@@ -11545,6 +11639,22 @@ Una imagen con pocos píxeles puede verse borrosa si se imprime demasiado grande
 - Limitaciones: Solo A4 y hasta 20 imágenes estáticas. El modo automático intenta mantener un lado corto de 45mm cuando es posible; no garantiza la legibilidad. Los DPI tampoco garantizan la nitidez. Pueden influir los bordes de la impresora y la memoria del navegador.
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+**ONE TOOL, ONE STORY**
+
+###### Por qué creamos esta herramienta
+
+En un solo mes gasté 500 hojas de papel solo para imprimir los deberes de mi hijo.
+
+Su profesor envía las tareas como imágenes. Me sacaba de quicio imprimir una por página y ver cuánto espacio quedaba en blanco. Pero abrir un documento y colocar las imágenes a mano cada vez era igual de frustrante.
+
+Así nació Save Your Paper. Es una herramienta sencilla que funciona en el navegador y coloca automáticamente varias imágenes en una sola página de un PDF, lista para imprimir.
+
+Lo que empecé para resolver un problema cotidiano en casa acabó dando lugar a tres herramientas. Las tres comparten el mismo motor de maquetación y cada una responde a una necesidad de impresión distinta.
+
+A veces las mejores ideas para un producto no salen de un estudio de mercado. A mí esta se me ocurrió, sencillamente, por ser padre.
+
+Walter Sun — fundador de Webify
 
 ###### Cómo imprimir las mismas imágenes en menos hojas
 

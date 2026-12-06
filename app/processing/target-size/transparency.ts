@@ -12,22 +12,17 @@ export function webpMayContainTransparency(bytes: Uint8Array): boolean {
   return kind === 'VP8X' && (bytes[20]! & 0x10) !== 0
 }
 
-export function pngMayContainTransparency(bytes: Uint8Array): boolean {
-  if (bytes.length < 26 || text(bytes, 12, 4) !== 'IHDR') return false
-  const colorType = bytes[25]!
-  if (colorType === 4 || colorType === 6) return true
+// Return the offset of the next header when it falls outside this slice.
+function scanPngChunks(bytes: Uint8Array, offset: number): boolean | number {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
-  let offset = 8
   while (offset + 8 <= bytes.length) {
     const length = view.getUint32(offset)
     const kind = text(bytes, offset + 4, 4)
     if (kind === 'tRNS') return true
     if (kind === 'IDAT' || kind === 'IEND') return false
-    const next = offset + 12 + length
-    if (next <= offset) return false
-    offset = next
+    offset += 12 + length
   }
-  return false
+  return offset
 }
 
 export async function imageMayContainTransparency(file: Blob, mimeType: ImageCompressionMimeType, signal?: AbortSignal): Promise<boolean> {
@@ -36,9 +31,16 @@ export async function imageMayContainTransparency(file: Blob, mimeType: ImageCom
   const header = new Uint8Array(await file.slice(0, mimeType === 'image/webp' ? 32 : Math.min(file.size, 64 * 1024)).arrayBuffer())
   throwIfProcessingAborted(signal)
   if (mimeType === 'image/webp') return webpMayContainTransparency(header)
-  if (pngMayContainTransparency(header)) return true
-  if (file.size <= header.length) return false
-  const rest = new Uint8Array(await file.arrayBuffer())
-  throwIfProcessingAborted(signal)
-  return pngMayContainTransparency(rest)
+  if (header.length < 26 || text(header, 12, 4) !== 'IHDR') return false
+  if (header[25] === 4 || header[25] === 6) return true
+  let start = 0
+  let scan = scanPngChunks(header, 8)
+  while (typeof scan === 'number') {
+    start += scan
+    if (start + 8 > file.size) return false
+    const bytes = new Uint8Array(await file.slice(start, start + 64 * 1024).arrayBuffer())
+    throwIfProcessingAborted(signal)
+    scan = scanPngChunks(bytes, 0)
+  }
+  return scan
 }

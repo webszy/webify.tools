@@ -25,6 +25,7 @@ import type { Messages } from './en'
 const plural = (text: string) => ({ one: text, other: text })
 
 export const messages = {
+  toolStory: { defaultTitle: '我們為什麼開發這個工具' },
   changelog: changelogCopy['zh-tw'],
   common: {
     home: '首頁',

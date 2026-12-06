@@ -11,6 +11,22 @@ export interface ChangelogEntry {
 
 export const changelogEntries: readonly ChangelogEntry[] = [
   {
+    id: 'target-size-one-tool-one-story',
+    date: '2026-12-06',
+    title: 'Read the story behind Compress Image to Target Size',
+    titleKey: 'changelog.targetSizeStory',
+    url: '/image-tools/compress-image-to-target-size',
+    type: 'improved',
+  },
+  {
+    id: 'compress-image-to-target-size-review-fixes',
+    date: '2026-12-06',
+    title: 'Keep target-size compression results across language changes and show accurate file-size increases',
+    titleKey: 'changelog.targetSizeCompressionFix',
+    url: '/image-tools/compress-image-to-target-size',
+    type: 'fixed',
+  },
+  {
     id: 'compress-image-to-target-size-v0-1',
     date: '2026-12-05',
     title: 'Compress Image to Target Size',

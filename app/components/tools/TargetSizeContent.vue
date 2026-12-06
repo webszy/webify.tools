@@ -11,10 +11,6 @@ const related = computed(() => Object.entries(content.value.related).flatMap(([i
 <template>
   <div class="compress-content" data-tool-editorial="compress-image-to-target-size">
     <section class="compress-content-section">
-      <h2>{{ content.introTitle }}</h2>
-      <p>{{ content.introBody }}</p>
-    </section>
-    <section class="compress-content-section">
       <h2>{{ content.howTitle }}</h2>
       <ol>
         <li v-for="(step, id) in content.steps" :key="id">{{ step }}</li>

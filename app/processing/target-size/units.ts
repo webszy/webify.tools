@@ -15,10 +15,10 @@ export function parseTargetSize(raw: string, unit: TargetUnit): ParsedTargetSize
   const text = raw.trim()
   if (!/^\d+(\.\d{1,3})?$/.test(text)) return 'invalid'
   const amount = Number(text)
-  if (!Number.isFinite(amount) || amount <= 0) return 'invalid'
+  if (amount <= 0) return 'invalid'
   const bytes = Math.round(amount * (unit === 'mb' ? TARGET_MEGABYTE : TARGET_KILOBYTE))
-  if (!Number.isSafeInteger(bytes) || bytes < MIN_TARGET_BYTES) return 'too-small'
   if (bytes > MAX_TARGET_BYTES) return 'too-large'
+  if (bytes < MIN_TARGET_BYTES) return 'too-small'
   return { bytes, amount, unit, token: targetSizeToken(amount, unit) }
 }
 

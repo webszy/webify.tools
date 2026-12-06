@@ -24,10 +24,12 @@ import type { ToolCategorySlug } from '~/data/tool-categories'
 import type { HomeCategory } from '~/data/home-categories'
 import type { ToolId } from '~/data/tools'
 import type { DeepString } from './translate'
+import type { ToolStory } from '~/utils/tool-story'
 
 const plural = (one: string, other: string) => ({ one, other })
 
 export const en = {
+  toolStory: { defaultTitle: 'Why we built this tool' },
   changelog: changelogCopy.en,
   common: {
     home: 'Home',
@@ -1766,6 +1768,7 @@ The tools are not legal, financial, medical, or other professional advice. Do no
 export type Messages = DeepString<typeof en>
 
 export interface ToolCopy {
+  story?: ToolStory
   facts?: { input: string, output: string, how: string, limitations: string, privacy?: string }
   name: string
   description: string

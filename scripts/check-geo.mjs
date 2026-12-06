@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { writeFile } from 'node:fs/promises'
 import { JSDOM } from 'jsdom'
+import { resolveToolStory, toolStoryBrand } from '../app/utils/tool-story.ts'
 import { supportedLocales } from '../app/config/locales.ts'
 import { siteConfig } from '../app/config/siteConfig.ts'
 import { tools } from '../app/data/tools.ts'
@@ -79,6 +80,15 @@ async function check(locale, path) {
     assert.ok(textContent(html).includes(copy.description), 'Purpose in ordinary HTML')
     const main = JSDOM.fragment(html).querySelector('main')
     assert.ok(main, 'Tool renders a main landmark')
+    const story = resolveToolStory(copy.story, messages.toolStory.defaultTitle)
+    const sections = main.querySelectorAll('section.tool-story')
+    assert.equal(sections.length, story ? 1 : 0, 'Only tools with a story render the section')
+    if (story) {
+      const section = sections[0]
+      assert.equal(visibleText(section.querySelector('.tool-story-brand')), toolStoryBrand)
+      assert.equal(visibleText(section.querySelector('h2')), story.title)
+      assert.deepEqual([...section.querySelectorAll('p')].map(visibleText), story.paragraphs, 'Complete localized story in SSR')
+    }
     editorial = checkToolEditorial(main, tool, messages, locale.code)
     const faq = nodes.filter(node => node['@type'] === 'FAQPage')
     const faqId = faqIds[tool.id]
@@ -107,8 +117,11 @@ async function check(locale, path) {
     if (tool.id === 'compress-image-to-target-size') {
       const section = main.querySelector('.compress-content')
       const { content } = copy
+      const workspace = main.querySelector('.transform-layout')
+      assert.ok(workspace.compareDocumentPosition(sections[0]) & 4, 'Workspace precedes the story')
+      assert.equal(sections[0].nextElementSibling, section, 'Story directly precedes the instructions')
       assert.deepEqual([...section.querySelectorAll('h2')].map(heading => visibleText(heading)), [
-        content.introTitle, content.howTitle, content.presetsTitle, content.worksTitle, content.formatsTitle,
+        content.howTitle, content.presetsTitle, content.worksTitle, content.formatsTitle,
         content.qualityTitle, content.limitsTitle, content.faqTitle, content.relatedTitle,
       ])
     }

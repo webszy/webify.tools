@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ToolStory from '~/components/tools/ToolStory.vue'
 import TransformToolLayout, { type TransformStatus } from '~/components/tools/TransformToolLayout.vue'
 import type { PreviewImage } from '~/components/image/types'
 import { ProcessingError } from '~/processing/errors'
@@ -6,13 +7,14 @@ import { imageCompressionError, readCompressionImageMetadata } from '~/processin
 import type { CompressionImageMetadata, ImageCompressionMimeType } from '~/processing/image-compression/types'
 import type { ProcessingProgress } from '~/processing/types'
 import { DEFAULT_BACKGROUND, DEFAULT_TARGET_AMOUNT, DEFAULT_TARGET_UNIT, TARGET_PRESETS, type TargetOutputFormat, type TargetUnit } from '~/processing/target-size/constants'
+import { assertEncodableDimensions } from '~/processing/target-size/dimensions'
 import { targetSizeFilename } from '~/processing/target-size/filename'
 import { TargetSizeProcessor } from '~/processing/target-size/processor'
 import { imageMayContainTransparency } from '~/processing/target-size/transparency'
 import type { TargetSizeResult } from '~/processing/target-size/types'
 import { decimalSizeParts, normalizeBackground, parseTargetSize, targetSettingsKey } from '~/processing/target-size/units'
 
-definePageMeta({ layout: 'default' })
+definePageMeta({ layout: 'default', key: 'compress-image-to-target-size' })
 const { t, htmlLang, localePath } = useI18n()
 const tool = useLocalizedTool('compress-image-to-target-size')
 const category = useCategoryCopy('image-tools')
@@ -108,7 +110,7 @@ const reduction = computed(() => {
   const original = result.value.originalSize
   const output = result.value.outputSize
   if (!original || Math.abs(original - output) / original < 0.001) return { kind: 'none' as const, label: ui('reductionNone') }
-  const percent = new Intl.NumberFormat(htmlLang.value, { maximumFractionDigits: 1 }).format(Math.min(99.9, Math.round(Math.abs(original - output) / original * 1000) / 10))
+  const percent = new Intl.NumberFormat(htmlLang.value, { maximumFractionDigits: 1 }).format(Math.abs(original - output) / original * 100)
   return original > output
     ? { kind: 'smaller' as const, label: ui('reductionSmaller', { percent }) }
     : { kind: 'larger' as const, label: ui('reductionLarger', { percent }) }
@@ -216,12 +218,11 @@ async function selectImage(files: File[]) {
   try {
     const info = await readCompressionImageMetadata(selected, current.signal)
     if (token !== generation || current.signal.aborted) return
-    metadata.value = info
-    if (info.mimeType !== 'image/jpeg') {
-      try { mayBeTransparent.value = await imageMayContainTransparency(selected, info.mimeType, current.signal) }
-      catch { if (token === generation) mayBeTransparent.value = true }
-    }
+    assertEncodableDimensions(info.width, info.height)
+    const transparent = await imageMayContainTransparency(selected, info.mimeType, current.signal)
     if (token !== generation || current.signal.aborted) return
+    metadata.value = info
+    mayBeTransparent.value = transparent
   }
   catch (cause) {
     if (token !== generation || current.signal.aborted) return
@@ -247,7 +248,7 @@ function applyPreset(amount: number, unit: TargetUnit) {
 }
 function updateAmount(event: Event) {
   const input = event.target
-  if (input instanceof HTMLInputElement) targetAmount.value = input.value
+  if (input instanceof HTMLInputElement) targetAmount.value = htmlLang.value === 'es' ? input.value.replace(',', '.') : input.value
 }
 async function compress() {
   const original = file.value
@@ -296,7 +297,6 @@ async function compress() {
     else {
       error.value = imageCompressionError(cause, 'Unable to compress this image.').message
       state.value = metadata.value ? 'selected' : 'error'
-      if (import.meta.dev) console.error('Target size compression failed', cause)
     }
   }
   finally {
@@ -368,7 +368,7 @@ onBeforeUnmount(clearFile)
       <template #input>
         <div v-if="!file" ref="pickerArea" class="compression-picker">
           <FilePicker
-            accept="image/jpeg,image/png,image/webp"
+            accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
             :primary-text="ui('drop')"
             :multiple="false"
             :local-only="true"
@@ -447,7 +447,7 @@ onBeforeUnmount(clearFile)
               <p class="compression-metadata-note">{{ ui('metadataNote') }}</p>
               <div class="target-size-row">
                 <label for="target-size-amount">{{ ui('targetSize') }}</label>
-                <input id="target-size-amount" data-target-amount :value="targetAmount" class="target-amount" type="text" inputmode="decimal" autocomplete="off" :aria-invalid="targetError ? 'true' : 'false'" @input="updateAmount">
+                <input id="target-size-amount" data-target-amount :value="htmlLang === 'es' ? targetAmount.replace('.', ',') : targetAmount" class="target-amount" type="text" inputmode="decimal" autocomplete="off" :aria-invalid="targetError ? 'true' : 'false'" @input="updateAmount">
                 <label class="sr-only" for="target-size-unit">{{ ui('unitLabel') }}</label>
                 <select id="target-size-unit" v-model="targetUnit" data-target-unit class="target-select">
                   <option value="kb">{{ ui('unitKb') }}</option>
@@ -490,7 +490,7 @@ onBeforeUnmount(clearFile)
           <span v-if="processing && showProcessing" role="progressbar" :aria-valuenow="progressPercent" aria-valuemin="0" aria-valuemax="100">{{ statusMessage }}</span>
           <template v-else>{{ statusMessage }}</template>
         </p>
-        <p v-if="targetError || error" class="compression-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ userMessage(targetError || error) }}</p>
+        <p v-if="error || (metadata && targetError)" class="compression-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ userMessage(error || targetError) }}</p>
       </template>
     </TransformToolLayout>
 
@@ -500,6 +500,7 @@ onBeforeUnmount(clearFile)
         <button v-if="downloadEnabled" type="button" :aria-label="downloadLabel" :title="downloadLabel" @click.stop="downloadImage"><UIcon name="i-lucide-download" aria-hidden="true" /></button>
       </template>
     </ImagePreviewer>
+    <ToolStory :story="tool.story" />
     <ToolsTargetSizeContent />
   </div>
 </template>

@@ -1,7 +1,11 @@
 import type { Locale } from '../config/locales'
+import type { ToolStory } from '../utils/tool-story'
 import { smartPrintCopy } from './smart-print'
 
+const originalStoryUrl = 'https://x.com/WalterAIBuilder/status/2125603432929329562'
+
 interface PrintToolCopy {
+  story?: ToolStory
   name: string
   description: string
   keywords: string
@@ -29,6 +33,17 @@ function printTool(locale: Locale, copy: PrintToolCopy) {
 export const printToolsCopy = {
   en: {
     'save-your-paper': printTool('en', {
+      story: {
+        author: 'Walter Sun — Founder of Webify',
+        source: { href: originalStoryUrl, label: 'Read the original story on X' },
+        paragraphs: [
+          'I went through 500 sheets of paper in a single month printing homework for my son.',
+          'His teacher sends assignments as images, and printing one image per page was driving me crazy. There was so much unused space on each sheet, but manually arranging the images in a document every time was just as frustrating.',
+          'So I built Save Your Paper — a simple browser-based tool that automatically arranges multiple images onto a single PDF page, ready to print.',
+          'What started as a small solution to an everyday problem at home eventually became three tools, all powered by the same layout engine, each designed for a different printing need.',
+          'Sometimes the best product ideas don\'t come from market research. They just come from being a dad.',
+        ],
+      },
       name: 'Save Paper When Printing Images',
       description: 'Try different layouts for the same set of images. The A4 preview shows how many pages you’ll print and how much space each picture gets.',
       keywords: 'save your paper save paper printing photos fewer sheets A4',
@@ -73,6 +88,17 @@ export const printToolsCopy = {
   },
   'zh-cn': {
     'save-your-paper': printTool('zh-cn', {
+      story: {
+        author: 'Walter Sun — Webify 创始人',
+        source: { href: originalStoryUrl, label: '在 X 上阅读原文' },
+        paragraphs: [
+          '有一个月，仅仅是给儿子打印家庭作业，我就用掉了整整 500 张纸。',
+          '老师经常以图片的形式发送作业，一张图片打印一页纸让我很头疼。每张纸上都有大量的空白，但每次打开文档编辑器手动排版，也同样麻烦。',
+          '于是我开发了 Save Your Paper，一个简单的浏览器工具，可以自动将多张图片排版到同一页 PDF 中，方便直接打印。',
+          '这个最初为了解决家庭日常问题而开发的小工具，后来演变成了三个工具。它们共用同一个排版引擎，分别服务于不同的打印需求。',
+          '有时候，最好的产品灵感并不来自市场调研，而仅仅来自做一个父亲的日常生活。',
+        ],
+      },
       name: '图片节纸打印',
       description: '同一组照片或截图，换一种排法要用几页纸？切换每页张数，对照 A4 预览里的页数和图片大小，再决定怎么打。',
       keywords: '节纸打印 省纸打印 照片 截图 合并打印 A4',
@@ -117,6 +143,17 @@ export const printToolsCopy = {
   },
   'zh-tw': {
     'save-your-paper': printTool('zh-tw', {
+      story: {
+        author: 'Walter Sun — Webify 創辦人',
+        source: { href: originalStoryUrl, label: '到 X 閱讀原文' },
+        paragraphs: [
+          '有一個月，光是幫兒子印回家作業，我就用掉了整整 500 張紙。',
+          '老師常常把作業以圖片的形式傳來。一張圖印一頁，紙上總會留下大片空白，看了實在心疼。可是每次都要打開文書軟體，一張一張把圖片排好，也很傷腦筋。',
+          '於是我做了 Save Your Paper。這個小工具直接在瀏覽器裡就能用，會自動把多張圖片排在同一頁 PDF 上，排好就能印。',
+          '原本只是想解決家裡的一件小事，後來卻陸續做出了三個工具。它們共用同一套排版引擎，各自處理不同的列印需求。',
+          '有時候，最好的產品點子並不是做市場調查得來的。當了爸爸，靈感就藏在這些日常小事裡。',
+        ],
+      },
       name: '圖片省紙列印',
       description: '同一批相片或螢幕截圖，不同排法會用掉幾頁？切換每頁張數，在 A4 預覽中比較頁數和圖片大小，再決定怎麼印。',
       keywords: '省紙列印 相片 螢幕截圖 合併列印 A4',
@@ -161,6 +198,17 @@ export const printToolsCopy = {
   },
   ja: {
     'save-your-paper': printTool('ja', {
+      story: {
+        author: 'Walter Sun — Webify 創業者',
+        source: { href: originalStoryUrl, label: 'Xで元の投稿を読む' },
+        paragraphs: [
+          'ある月、息子の宿題を印刷するだけで、紙を500枚も使ってしまいました。',
+          '先生から届く宿題は画像です。画像を1枚ずつ印刷すると、どの紙にも大きな余白が残るのが気になって仕方ありませんでした。かといって、毎回文書を開いて画像を手で並べるのもひと苦労です。',
+          'そこで作ったのが Save Your Paper です。ブラウザー上で複数の画像をPDFの1ページに自動で並べて、そのまま印刷できるシンプルなツールです。',
+          '最初はわが家のちょっとした困りごとを解決するためのものでした。それがやがて、同じレイアウトエンジンを使いながら、それぞれ違う印刷の用途に応える3つのツールになりました。',
+          'いい製品のアイデアは、いつも市場調査から生まれるわけではありません。父親として過ごす毎日の中で、ふと思いつくこともあるんです。',
+        ],
+      },
       name: '写真をまとめて用紙を節約',
       description: '同じ写真やスクリーンショットでも、並べ方によって必要なページ数が変わります。A4のプレビューで枚数と細部の見やすさを比べてから印刷できます。',
       keywords: '節約印刷 用紙節約 写真 スクリーンショット まとめて印刷 A4',
@@ -205,6 +253,17 @@ export const printToolsCopy = {
   },
   es: {
     'save-your-paper': printTool('es', {
+      story: {
+        author: 'Walter Sun — fundador de Webify',
+        source: { href: originalStoryUrl, label: 'Leer la historia original en X' },
+        paragraphs: [
+          'En un solo mes gasté 500 hojas de papel solo para imprimir los deberes de mi hijo.',
+          'Su profesor envía las tareas como imágenes. Me sacaba de quicio imprimir una por página y ver cuánto espacio quedaba en blanco. Pero abrir un documento y colocar las imágenes a mano cada vez era igual de frustrante.',
+          'Así nació Save Your Paper. Es una herramienta sencilla que funciona en el navegador y coloca automáticamente varias imágenes en una sola página de un PDF, lista para imprimir.',
+          'Lo que empecé para resolver un problema cotidiano en casa acabó dando lugar a tres herramientas. Las tres comparten el mismo motor de maquetación y cada una responde a una necesidad de impresión distinta.',
+          'A veces las mejores ideas para un producto no salen de un estudio de mercado. A mí esta se me ocurrió, sencillamente, por ser padre.',
+        ],
+      },
       name: 'Ahorra papel al imprimir imágenes',
       description: 'Prueba distintas distribuciones con las mismas fotos o capturas. La vista previa en A4 muestra cuántas páginas ocuparán y a qué tamaño quedará cada imagen.',
       keywords: 'ahorrar papel imprimir fotos capturas menos hojas A4',

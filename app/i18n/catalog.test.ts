@@ -7,6 +7,7 @@ import { supportedLocales } from '../config/locales'
 import { en } from './en'
 import { lookup, messageKeys } from './translate'
 import { toolGuideCopy, toolGuideLinks } from './tool-guides'
+import { resolveToolStory } from '../utils/tool-story'
 
 const catalogs = {
   'zh-cn': () => import('./zh-cn'),
@@ -16,6 +17,23 @@ const catalogs = {
 } as const
 
 const englishKeys = messageKeys(en).sort()
+
+test('stories require a paragraph and use only supplied, valid credits', () => {
+  assert.equal(resolveToolStory(undefined, 'Default'), undefined)
+  assert.equal(resolveToolStory({ title: 'Title', paragraphs: ['  ', ''], author: 'Editor' }, 'Default'), undefined)
+  assert.deepEqual(resolveToolStory({ title: ' ', paragraphs: [' One ', '', 'Two'], publishedAt: '2026-02-30' }, 'Default'), {
+    title: 'Default', paragraphs: ['One', 'Two'], author: undefined, publishedAt: undefined, source: undefined,
+  })
+  assert.deepEqual(resolveToolStory({ title: 'Custom', paragraphs: ['Body'], author: 'Editor', publishedAt: '2026-02-28' }, 'Default'), {
+    title: 'Custom', paragraphs: ['Body'], author: 'Editor', publishedAt: '2026-02-28', source: undefined,
+  })
+  const source = { href: 'https://example.com/story', label: 'Original story' }
+  const resolveSource = (href: string, label: string) => resolveToolStory({ paragraphs: ['Body'], source: { href, label } }, 'Default')?.source
+  assert.deepEqual(resolveSource(source.href, source.label), source)
+  assert.equal(resolveSource('javascript:void(0)', source.label), undefined)
+  assert.equal(resolveSource('https://', source.label), undefined)
+  assert.equal(resolveSource(source.href, ' '), undefined)
+})
 
 function placeholders(value: string) {
   return [...value.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort()

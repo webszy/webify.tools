@@ -25,14 +25,18 @@ function releaseCanvas(canvas: OffscreenCanvas | undefined) {
 
 async function encodeBitmap(bitmap: ImageBitmap, request: EncodeRequest, signal: AbortSignal): Promise<Blob> {
   if (signal.aborted) throw new ProcessingError('cancelled', 'Processing cancelled')
+  if (typeof OffscreenCanvas === 'undefined' || typeof OffscreenCanvas.prototype.convertToBlob !== 'function') {
+    throw new ProcessingError('worker-error', 'Worker canvas encoding unavailable')
+  }
   const canvas = new OffscreenCanvas(request.width, request.height)
   try {
     const context = canvas.getContext('2d')
-    if (!context) throw new ProcessingError('processing-failed', 'This image is too large for your browser to process.')
+    if (!context) throw new ProcessingError('worker-error', 'Worker 2D context unavailable')
     paintTarget(context, bitmap, request)
     const quality = request.mimeType === 'image/png' || request.quality == null ? undefined : lossyEncoderQuality(request.quality)
     const blob = await canvas.convertToBlob({ type: request.mimeType, quality })
     if (signal.aborted) throw new ProcessingError('cancelled', 'Processing cancelled')
+    if (blob.type !== request.mimeType) throw new ProcessingError('worker-error', 'Worker output format unavailable')
     return assertEncodedBlob(blob, request.mimeType)
   }
   finally { releaseCanvas(canvas) }
@@ -63,6 +67,7 @@ self.addEventListener('message', async (event: MessageEvent<WorkerRequest<Target
     const payload = request.payload
     if (job.cancelled) throw new ProcessingError('cancelled', 'Processing cancelled')
     job.report({ value: 0.05, stage: 'preparing' })
+    if (typeof createImageBitmap !== 'function') throw new ProcessingError('worker-error', 'Worker image decoding unavailable')
     try { bitmap = await createImageBitmap(payload.file) }
     catch (cause) { throw imageCompressionError(cause, 'Unable to read this image.') }
     if (job.cancelled) throw new ProcessingError('cancelled', 'Processing cancelled')
@@ -93,7 +98,6 @@ self.addEventListener('message', async (event: MessageEvent<WorkerRequest<Target
     response = { type: 'result', jobId: request.jobId, result: output }
   }
   catch (cause) {
-    if (import.meta.dev && !(cause instanceof ProcessingError && cause.code === 'cancelled')) console.error('Target size Worker failed', cause)
     const png = request.payload.outputFormat === 'image/png' || (request.payload.outputFormat === 'keep' && request.payload.mimeType === 'image/png')
     response = {
       type: 'error',

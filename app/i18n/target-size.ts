@@ -13,9 +13,14 @@ const en = {
   badge: 'Image',
   seoTitle: 'Compress Image to a Specific Size (KB or MB) | Webify',
   seoDescription: 'Compress images to a specific file size, such as 50KB, 100KB or 200KB. Automatically optimize JPG, PNG and WebP in your browser. Free and private, with no file uploads.',
+  story: {
+    paragraphs: [
+      'When registering for an exam, filling out an online application, or submitting an official form, you may be asked to upload a photo smaller than 100 KB or 200 KB.',
+      'The problem is that most image compressors ask you to adjust the compression quality instead of setting a target file size. You end up compressing the same image over and over, trying to meet the limit without making it unnecessarily blurry.',
+      'That\'s why we built this tool. Instead of guessing the right compression settings, you simply specify the maximum file size you need. The tool searches for suitable compression settings while preserving as much image quality as possible.',
+    ],
+  },
   content: {
-    introTitle: 'Compress an image to a file-size limit',
-    introBody: 'Use this tool when a form, email, or website rejects an image for taking up too much space. Set a maximum file size in kilobytes or megabytes. The search runs in your browser and keeps the original resolution unless you allow the image to be scaled down.',
     howTitle: 'How to Compress an Image to a Specific Size',
     steps: {
       select: 'Choose or drop one static JPEG, PNG, or WebP image. The original panel shows its dimensions and file size.',
@@ -27,7 +32,7 @@ const en = {
     presetsTitle: 'Compress Images to 50KB, 100KB or 200KB',
     presetsBody: 'The 20 KB, 50 KB, 100 KB, 200 KB, 500 KB, and 1 MB buttons fill in common upload limits. They are shortcuts on this page, not separate tools. This page uses decimal units throughout: 1 KB is 1,000 bytes and 1 MB is 1,000,000 bytes.',
     worksTitle: 'How Target Size Compression Works',
-    worksBody: 'If the original file is already within the target and you keep its format, the tool returns that file unchanged. It is not re-encoded, and its metadata is not removed. JPEG and WebP are encoded again from the original pixels. The tool tries qualities from 100 down to 40, checks the real file size after every encode, and keeps the highest quality that fits. It does not compress an already compressed copy again. PNG uses lossless optimization only. If that cannot reach the target, the file stays PNG and the tool does not apply lossy color reduction. When you allow smaller dimensions, the tool scales down in steps and stops at the largest size that fits. A file above the target is never marked successful.',
+    worksBody: 'If the original file is already within the target and you keep its format, the tool returns that file unchanged. It is not re-encoded, and its metadata is not removed. JPEG and WebP are encoded again from the original pixels. The tool tries qualities from 100 down to 40, checks the real file size after every encode, and keeps the highest tested quality that fits. It does not compress an already compressed copy again. PNG uses lossless optimization only. If that cannot reach the target, the file stays PNG and the tool does not apply lossy color reduction. When you allow smaller dimensions, the tool scales down in steps and stops at the largest tested size that fits. A file above the target is never marked successful.',
     formatsTitle: 'Supported Image Formats',
     columns: { format: 'Format', behavior: 'What the tool does', use: 'Useful when' },
     formats: {
@@ -43,7 +48,7 @@ const en = {
     faq: {
       ceiling: { question: 'Is the target an exact file size?', answer: 'No. The target is a maximum. A successful result is at or below it. The tool does not add bytes to make the file match the number exactly.' },
       miss: { question: 'Why can a target be missed?', answer: 'The format, the amount of detail, and keeping the original dimensions can make the limit unreachable. Raise the target, switch to JPEG or WebP, or allow smaller dimensions. The page shows the smallest file it could produce and does not call that file successful.' },
-      png: { question: 'Why is PNG handled differently from JPEG and WebP?', answer: 'PNG optimization here is lossless and has no quality control. JPEG and WebP can trade visual detail for a smaller file. This tool does not quantize a PNG unless you choose another format or allow a smaller resolution.' },
+      png: { question: 'Why is PNG handled differently from JPEG and WebP?', answer: 'PNG optimization here is lossless and has no quality control. JPEG and WebP can trade visual detail for a smaller file. Reducing the dimensions resamples the image. PNG output still uses lossless encoding.' },
       privacy: { question: 'Is my image uploaded?', answer: 'No. The image, its file name, and its contents stay in your browser. Loading the page can download the app, and PNG optimization can download a compression library. The image itself is not sent to a server.' },
       metadata: { question: 'Does this remove EXIF and other metadata?', answer: 'Re-encoding a JPEG, WebP, or resized image drops source metadata. If the original file is returned because it already fits, those bytes are unchanged and can still contain metadata. Lossless PNG optimization can also keep metadata. This tool does not claim to strip EXIF.' },
     },
@@ -138,9 +143,14 @@ const zhCn = {
   badge: '图片',
   seoTitle: '把图片压缩到指定大小（KB 或 MB） | Webify',
   seoDescription: '把图片压缩到指定文件大小，例如 50KB、100KB 或 200KB。在浏览器中自动优化 JPG、PNG 和 WebP，免费且私密，不会上传文件。',
+  story: {
+    paragraphs: [
+      '在考试报名、填写在线申请表或提交各种资料时，我们经常会遇到这样的要求：上传的图片不能超过 100 KB 或 200 KB。',
+      '然而，大多数图片压缩工具只能调整压缩质量，而不能直接指定目标文件大小。为了满足上传要求，我们不得不反复尝试压缩，同时还要避免图片变得过于模糊。',
+      '这就是我们开发这个工具的原因。你不需要猜测合适的压缩参数，只需要输入目标文件大小，工具就会自动寻找合适的压缩方案，在满足文件大小限制的前提下，尽可能保留图片清晰度。',
+    ],
+  },
   content: {
-    introTitle: '把图片压到文件大小上限以内',
-    introBody: '当表单、邮件或网站因图片太大而拒绝上传时，可以使用这个工具。以 KB 或 MB 设定文件大小上限。搜索在浏览器中完成，除非你允许缩小，否则保持原始分辨率。',
     howTitle: '如何把图片压缩到指定大小',
     steps: {
       select: '选择或拖入一张静态 JPEG、PNG 或 WebP。原图区域会显示尺寸和文件大小。',
@@ -152,7 +162,7 @@ const zhCn = {
     presetsTitle: '压缩到 50KB、100KB 或 200KB',
     presetsBody: '20 KB、50 KB、100 KB、200 KB、500 KB 和 1 MB 是常见上传限制的快捷填入，不是各自独立的页面。本页统一使用十进制：1 KB 等于 1,000 字节，1 MB 等于 1,000,000 字节。',
     worksTitle: '指定大小压缩如何工作',
-    worksBody: '如果原文件已经不超过目标，并且你没有要求转换格式，工具会直接使用原文件，不会重新编码，也不会删除元数据。JPEG 和 WebP 每次都从原始像素重新编码，在 100 到 40 的质量范围内搜索，并以每次编码后的实际字节数判断，保留能达标的最高质量，不会对已压缩结果再次压缩。PNG 只做无损优化；若仍达不到目标，就保持 PNG，不会自动做有损量化。只有你允许缩小尺寸时，才会分步缩小并停在能够达标的最大尺寸。超过目标的文件不会被标为成功。',
+    worksBody: '如果原文件已经不超过目标，并且你没有要求转换格式，工具会直接使用原文件，不会重新编码，也不会删除元数据。JPEG 和 WebP 每次都从原始像素重新编码，在 100 到 40 的质量范围内搜索，并以每次编码后的实际字节数判断，保留已尝试且达标的最高质量，不会对已压缩结果再次压缩。PNG 只做无损优化；若仍达不到目标，就保持 PNG，不会自动做有损量化。只有你允许缩小尺寸时，才会分步缩小并在首个达标的候选尺寸停止。超过目标的文件不会被标为成功。',
     formatsTitle: '支持的图片格式',
     columns: { format: '格式', behavior: '处理方式', use: '适合场景' },
     formats: {
@@ -168,7 +178,7 @@ const zhCn = {
     faq: {
       ceiling: { question: '目标大小是精确值吗？', answer: '不是。目标是上限。成功的结果小于或等于该值，工具不会为了凑齐这个数字而增加字节。' },
       miss: { question: '为什么有时达不到目标？', answer: '格式、画面细节以及保持原始尺寸，都可能让上限无法达到。可以提高目标、改用 JPEG 或 WebP，或允许缩小尺寸。页面会显示当前能得到的最小文件，并且不会把它标为成功。' },
-      png: { question: '为什么 PNG 和 JPEG、WebP 的方式不同？', answer: '这里的 PNG 优化是无损的，没有质量调节。JPEG 和 WebP 可以用画质换取更小的文件。除非你改用其他格式或允许降低分辨率，否则不会对 PNG 做有损量化。' },
+      png: { question: '为什么 PNG 和 JPEG、WebP 的方式不同？', answer: '这里的 PNG 优化是无损的，没有质量调节。JPEG 和 WebP 可以用画质换取更小的文件。缩小尺寸会重新采样像素，输出 PNG 时仍使用无损编码。' },
       privacy: { question: '图片会上传吗？', answer: '不会。图片、文件名和内容都留在浏览器中。加载页面时会下载应用，PNG 优化时还可能下载压缩库，但图片本身不会发到服务器。' },
       metadata: { question: '会清除 EXIF 和其他元数据吗？', answer: '重新编码 JPEG、WebP 或缩小后的图片会去掉来源元数据。若因为原文件已经达标而直接返回，字节不会改变，其中的元数据仍会保留。PNG 无损优化也可能保留元数据。本工具不会声称已清除 EXIF。' },
     },
@@ -263,9 +273,14 @@ const zhTw = {
   badge: '圖片',
   seoTitle: '把圖片壓縮到指定大小（KB 或 MB） | Webify',
   seoDescription: '把圖片壓縮到指定檔案大小，例如 50KB、100KB 或 200KB。在瀏覽器中自動最佳化 JPG、PNG 與 WebP，免費且私密，不會上傳檔案。',
+  story: {
+    paragraphs: [
+      '報名考試、填寫線上申請表或繳交資料時，常會看到一項要求：上傳的照片不能超過 100 KB 或 200 KB。',
+      '麻煩的是，多數圖片壓縮工具只能調整畫質，沒辦法直接指定檔案大小。為了讓照片符合上傳限制，又不至於模糊到看不清楚，同一張照片往往得反覆壓縮好幾次。',
+      '我們希望省下這段反覆嘗試的時間。你只要輸入檔案大小上限，工具就會尋找合適的壓縮設定，盡可能保留照片的清晰度。',
+    ],
+  },
   content: {
-    introTitle: '把圖片壓到檔案大小上限以內',
-    introBody: '當表單、郵件或網站因圖片太大而拒絕上傳時，可以使用這個工具。以 KB 或 MB 設定檔案大小上限。搜尋在瀏覽器中完成，除非你允許縮小，否則保持原始解析度。',
     howTitle: '如何把圖片壓縮到指定大小',
     steps: {
       select: '選擇或拖入一張靜態 JPEG、PNG 或 WebP。原圖區域會顯示尺寸和檔案大小。',
@@ -277,7 +292,7 @@ const zhTw = {
     presetsTitle: '壓縮到 50KB、100KB 或 200KB',
     presetsBody: '20 KB、50 KB、100 KB、200 KB、500 KB 和 1 MB 是常見上傳限制的快捷填入，不是各自獨立的頁面。本頁統一使用十進位：1 KB 等於 1,000 位元組，1 MB 等於 1,000,000 位元組。',
     worksTitle: '指定大小壓縮如何運作',
-    worksBody: '如果原檔已經不超過目標，而且你沒有要求轉換格式，工具會直接使用原檔，不會重新編碼，也不會刪除中繼資料。JPEG 和 WebP 每次都從原始像素重新編碼，在 100 到 40 的品質範圍內搜尋，並以每次編碼後的實際位元組數判斷，保留能達標的最高品質，不會對已壓縮結果再次壓縮。PNG 只做無損最佳化；若仍達不到目標，就保持 PNG，不會自動做有損量化。只有你允許縮小尺寸時，才會分步縮小並停在能夠達標的最大尺寸。超過目標的檔案不會被標為成功。',
+    worksBody: '如果原檔已經不超過目標，而且你沒有要求轉換格式，工具會直接使用原檔，不會重新編碼，也不會刪除中繼資料。JPEG 和 WebP 每次都從原始像素重新編碼，在 100 到 40 的品質範圍內搜尋，並以每次編碼後的實際位元組數判斷，保留已嘗試且達標的最高品質，不會對已壓縮結果再次壓縮。PNG 只做無損最佳化；若仍達不到目標，就保持 PNG，不會自動做有損量化。只有你允許縮小尺寸時，才會分步縮小並在第一個達標的候選尺寸停止。超過目標的檔案不會被標為成功。',
     formatsTitle: '支援的圖片格式',
     columns: { format: '格式', behavior: '處理方式', use: '適合情況' },
     formats: {
@@ -293,7 +308,7 @@ const zhTw = {
     faq: {
       ceiling: { question: '目標大小是精確值嗎？', answer: '不是。目標是上限。成功的結果小於或等於該值，工具不會為了湊齊這個數字而增加位元組。' },
       miss: { question: '為什麼有時達不到目標？', answer: '格式、畫面細節以及保持原始尺寸，都可能讓上限無法達到。可以提高目標、改用 JPEG 或 WebP，或允許縮小尺寸。頁面會顯示目前能得到的最小檔案，並且不會把它標為成功。' },
-      png: { question: '為什麼 PNG 和 JPEG、WebP 的方式不同？', answer: '這裡的 PNG 最佳化是無損的，沒有品質調節。JPEG 和 WebP 可以用畫質換取更小的檔案。除非你改用其他格式或允許降低解析度，否則不會對 PNG 做有損量化。' },
+      png: { question: '為什麼 PNG 和 JPEG、WebP 的方式不同？', answer: '這裡的 PNG 最佳化是無損的，沒有品質調節。JPEG 和 WebP 可以用畫質換取更小的檔案。縮小尺寸會重新取樣像素，輸出 PNG 時仍使用無損編碼。' },
       privacy: { question: '圖片會上傳嗎？', answer: '不會。圖片、檔名和內容都留在瀏覽器中。載入頁面時會下載應用，PNG 最佳化時還可能下載壓縮庫，但圖片本身不會送到伺服器。' },
       metadata: { question: '會清除 EXIF 和其他中繼資料嗎？', answer: '重新編碼 JPEG、WebP 或縮小後的圖片會去掉來源中繼資料。若因為原檔已經達標而直接返回，位元組不會改變，其中的中繼資料仍會保留。PNG 無損最佳化也可能保留中繼資料。本工具不會聲稱已清除 EXIF。' },
     },
@@ -388,9 +403,14 @@ const ja = {
   badge: '画像',
   seoTitle: '画像を指定サイズ（KB・MB）に圧縮 | Webify',
   seoDescription: '50KB、100KB、200KB など指定したファイルサイズへ画像を圧縮します。JPG、PNG、WebP をブラウザー内で自動調整。無料で、ファイルはアップロードしません。',
+  story: {
+    paragraphs: [
+      '試験の申込みやオンラインの申請手続きで、顔写真をアップロードする直前に「100 KB 以下」「200 KB 以下」といった条件に気づくことがあります。',
+      'ところが、多くの画像圧縮ツールで指定できるのは画質です。どこまで下げれば容量の上限に収まるかは、保存してみるまで分かりません。写真がぼやけないよう気を配りながら、同じ画像を何度も圧縮することになります。',
+      'この手間を減らしたくて、このツールを作りました。アップロード先が指定するファイルサイズの上限を入力すると、写真の鮮明さをできるだけ保ちながら、その容量に収まる圧縮設定を探します。',
+    ],
+  },
   content: {
-    introTitle: 'アップロード上限に合わせて画像を圧縮する',
-    introBody: 'フォームやメール、ウェブサイトが容量オーバーで画像を拒むときに使います。キロバイトまたはメガバイトで上限を指定します。処理はブラウザー内で行われ、縮小を許可しない限り元の解像度を維持します。',
     howTitle: '画像を指定サイズに圧縮する手順',
     steps: {
       select: '静止画の JPEG、PNG、WebP を1枚選びます。元画像の寸法とファイルサイズが表示されます。',
@@ -402,7 +422,7 @@ const ja = {
     presetsTitle: '50KB、100KB、200KB への圧縮',
     presetsBody: '20 KB、50 KB、100 KB、200 KB、500 KB、1 MB は、よくある上限を入力するショートカットです。数字ごとの別ページではありません。このページでは 1 KB を 1,000 バイト、1 MB を 1,000,000 バイトとして計算し、表示も同じ単位です。',
     worksTitle: '目標サイズ圧縮の仕組み',
-    worksBody: '元ファイルがすでに目標以下で、形式を変えない場合は、そのファイルをそのまま返します。再エンコードせず、メタデータも削除しません。JPEG と WebP は毎回元のピクセルから符号化し、品質 100 から 40 を試し、符号化のたびに実際のバイト数を確認して、収まる最も高い品質を残します。圧縮済みの結果を重ねて圧縮しません。PNG は可逆最適化だけです。それでも届かない場合は PNG のままにし、自動では非可逆の減色をしません。縮小を許可したときだけ段階的に縮小し、収まる最大の寸法で止めます。目標を超えるファイルを成功とは表示しません。',
+    worksBody: '元ファイルがすでに目標以下で、形式を変えない場合は、そのファイルをそのまま返します。再エンコードせず、メタデータも削除しません。JPEG と WebP は毎回元のピクセルから符号化し、品質 100 から 40 を試し、符号化のたびに実際のバイト数を確認して、試した中で上限に収まる最も高い品質を採用します。圧縮済みの結果を重ねて圧縮しません。PNG は可逆最適化だけです。それでも届かない場合は PNG のままにし、自動では非可逆の減色をしません。縮小を許可したときだけ段階的に縮小し、最初に上限に収まった寸法で止めます。目標を超えるファイルを成功とは表示しません。',
     formatsTitle: '対応する画像形式',
     columns: { format: '形式', behavior: '処理', use: '向いている用途' },
     formats: {
@@ -418,7 +438,7 @@ const ja = {
     faq: {
       ceiling: { question: '目標はぴったり同じサイズですか？', answer: 'いいえ。目標は上限です。成功した結果はその値以下です。数字をちょうど一致させるためにバイトを足すことはありません。' },
       miss: { question: '目標に届かないことがあるのはなぜですか？', answer: '形式、細部の量、元の寸法を維持することが原因になります。目標を上げる、JPEG か WebP に変える、縮小を許可する、のいずれかが有効です。ページは作れた最小のファイルを示し、それを成功とは呼びません。' },
-      png: { question: 'PNG は JPEG や WebP とどう違いますか？', answer: 'ここでの PNG 最適化は可逆で、品質の調整がありません。JPEG と WebP は見た目の情報を減らして容量を下げられます。別形式を選ぶか解像度の低下を許可しない限り、PNG を非可逆で量子化しません。' },
+      png: { question: 'PNG は JPEG や WebP とどう違いますか？', answer: 'ここでの PNG 最適化は可逆で、品質の調整がありません。JPEG と WebP は見た目の情報を減らして容量を下げられます。縮小時には画素を再サンプリングし、PNG 出力には引き続き可逆圧縮を使います。' },
       privacy: { question: '画像はアップロードされますか？', answer: 'されません。画像、ファイル名、内容はブラウザー内に残ります。ページの読み込みでアプリを取得し、PNG 最適化では圧縮ライブラリを取得することがありますが、画像自体はサーバーへ送りません。' },
       metadata: { question: 'EXIF などのメタデータは削除されますか？', answer: 'JPEG、WebP、縮小した画像を再エンコードすると、元のメタデータは失われます。すでに目標以下のため元ファイルを返す場合、バイト列は変わらずメタデータも残ります。PNG の可逆最適化でも残ることがあります。このツールは EXIF を削除したとは表示しません。' },
     },
@@ -513,9 +533,14 @@ const es = {
   badge: 'Imagen',
   seoTitle: 'Comprimir imagen a un tamaño concreto (KB o MB) | Webify',
   seoDescription: 'Comprime imágenes a un tamaño concreto, como 50KB, 100KB o 200KB. Optimiza JPG, PNG y WebP en tu navegador. Gratis y privado, sin subir archivos.',
+  story: {
+    paragraphs: [
+      'Al inscribirte en un examen, rellenar una solicitud por internet o presentar un formulario oficial, es habitual que te pidan una foto de menos de 100 KB o 200 KB.',
+      'El problema es que la mayoría de los compresores te piden que elijas la calidad de la imagen, aunque el formulario solo te diga cuánto puede pesar el archivo. Acabas comprimiendo la misma foto varias veces para que cumpla el límite sin que se vea demasiado borrosa.',
+      'Por eso creamos esta herramienta. Solo tienes que indicar el tamaño máximo que admite el formulario. La herramienta busca los ajustes de compresión que permitan respetar ese límite y conservar la mayor nitidez posible.',
+    ],
+  },
   content: {
-    introTitle: 'Comprime una imagen hasta un límite de tamaño',
-    introBody: 'Usa esta herramienta cuando un formulario, un correo o una web rechaza una imagen por su peso. Indica un tamaño máximo en kilobytes o megabytes. La búsqueda se hace en tu navegador y mantiene la resolución original salvo que permitas reducirla.',
     howTitle: 'Cómo comprimir una imagen a un tamaño concreto',
     steps: {
       select: 'Elige o arrastra un JPEG, PNG o WebP estático. El panel del original muestra sus dimensiones y el tamaño del archivo.',
@@ -527,7 +552,7 @@ const es = {
     presetsTitle: 'Comprimir imágenes a 50KB, 100KB o 200KB',
     presetsBody: 'Los botones de 20 KB, 50 KB, 100 KB, 200 KB, 500 KB y 1 MB rellenan límites de subida habituales. Son atajos de esta página, no herramientas distintas. Aquí 1 KB son 1.000 bytes y 1 MB son 1.000.000 bytes, tanto en el formulario como en el cálculo y en el resultado.',
     worksTitle: 'Cómo funciona la compresión a un tamaño objetivo',
-    worksBody: 'Si el archivo original ya está dentro del objetivo y no cambias el formato, la herramienta lo devuelve sin modificar. No lo vuelve a codificar ni elimina sus metadatos. JPEG y WebP se codifican de nuevo desde los píxeles originales. Prueba calidades de 100 a 40, comprueba el tamaño real después de cada codificación y conserva la calidad más alta que quepa. No comprime otra vez una copia ya comprimida. El PNG solo recibe optimización sin pérdida. Si no alcanza el objetivo, sigue siendo PNG y no se cuantiza con pérdida. Si permites dimensiones menores, reduce por pasos y se detiene en el tamaño más grande que quepa. Un archivo por encima del objetivo nunca se marca como logrado.',
+    worksBody: 'Si el archivo original ya está dentro del objetivo y no cambias el formato, la herramienta lo devuelve sin modificar. No lo vuelve a codificar ni elimina sus metadatos. JPEG y WebP se codifican de nuevo desde los píxeles originales. Prueba calidades de 100 a 40, comprueba el tamaño real después de cada codificación y conserva la mayor calidad probada que cumpla el objetivo. No comprime otra vez una copia ya comprimida. El PNG solo recibe optimización sin pérdida. Si no alcanza el objetivo, sigue siendo PNG y no se cuantiza con pérdida. Si permites dimensiones menores, reduce por pasos y se detiene en el primer tamaño que cumpla el objetivo. Un archivo por encima del objetivo nunca se marca como logrado.',
     formatsTitle: 'Formatos de imagen compatibles',
     columns: { format: 'Formato', behavior: 'Qué hace', use: 'Cuándo usarlo' },
     formats: {
@@ -543,7 +568,7 @@ const es = {
     faq: {
       ceiling: { question: '¿El objetivo es un tamaño exacto?', answer: 'No. El objetivo es un máximo. Un resultado logrado queda en ese valor o por debajo. La herramienta no añade bytes para igualar el número.' },
       miss: { question: '¿Por qué puede no alcanzarse el objetivo?', answer: 'El formato, la cantidad de detalle y mantener las dimensiones originales pueden hacer inalcanzable el límite. Sube el objetivo, cambia a JPEG o WebP, o permite dimensiones menores. La página muestra el archivo más pequeño que pudo crear y no lo llama logrado.' },
-      png: { question: '¿Por qué el PNG se trata distinto de JPEG y WebP?', answer: 'La optimización PNG de esta herramienta es sin pérdida y no tiene control de calidad. JPEG y WebP pueden cambiar detalle visual por un archivo más pequeño. No se cuantiza un PNG salvo que elijas otro formato o permitas una resolución menor.' },
+      png: { question: '¿Por qué el PNG se trata distinto de JPEG y WebP?', answer: 'La optimización PNG de esta herramienta es sin pérdida y no tiene control de calidad. JPEG y WebP pueden cambiar detalle visual por un archivo más pequeño. Al reducir las dimensiones se remuestrean los píxeles. El PNG resultante se codifica sin pérdida.' },
       privacy: { question: '¿Se sube mi imagen?', answer: 'No. La imagen, su nombre y su contenido permanecen en el navegador. Cargar la página puede descargar la aplicación, y la optimización PNG puede descargar una biblioteca de compresión. La imagen no se envía a un servidor.' },
       metadata: { question: '¿Esto elimina EXIF y otros metadatos?', answer: 'Volver a codificar un JPEG, un WebP o una imagen redimensionada elimina los metadatos de origen. Si se devuelve el original porque ya cumple el objetivo, sus bytes no cambian y pueden seguir conteniendo metadatos. La optimización PNG sin pérdida también puede conservarlos. Esta herramienta no afirma haber eliminado el EXIF.' },
     },

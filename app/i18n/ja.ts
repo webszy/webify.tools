@@ -25,6 +25,7 @@ import type { Messages } from './en'
 const plural = (text: string) => ({ one: text, other: text })
 
 export const messages = {
+  toolStory: { defaultTitle: 'このツールを作った理由' },
   changelog: changelogCopy.ja,
   common: {
     home: 'ホーム',

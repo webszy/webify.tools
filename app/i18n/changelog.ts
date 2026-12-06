@@ -3,6 +3,8 @@ import type { DeepString } from './translate'
 
 const en = {
   title: 'Changelog',
+  targetSizeStory: 'Read the story behind Compress Image to Target Size',
+  targetSizeCompressionFix: 'Keep target-size compression results across language changes and show accurate file-size increases',
   lead: 'See what we\'ve been building.',
   seoTitle: 'Changelog | Webify.tools',
   seoDescription: 'Browse new Webify.tools tools by the date their code was committed and see recorded development token usage.',
@@ -33,6 +35,8 @@ const en = {
 export const changelogCopy = {
   en,
   'zh-cn': {
+    targetSizeStory: '按指定大小压缩图片工具背后的故事',
+    targetSizeCompressionFix: '切换语言后保留压缩结果，并准确显示文件增幅',
     title: '更新日志',
     lead: '看看我们最近做了什么。',
     seoTitle: '更新日志 | Webify.tools',
@@ -61,6 +65,8 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改进', fixed: '修复' },
   },
   'zh-tw': {
+    targetSizeStory: '按指定大小壓縮圖片工具背後的故事',
+    targetSizeCompressionFix: '切換語言後保留壓縮結果，並正確顯示檔案大小的增加幅度',
     title: '更新日誌',
     lead: '看看我們最近做了什麼。',
     seoTitle: '更新日誌 | Webify.tools',
@@ -89,6 +95,8 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改進', fixed: '修正' },
   },
   ja: {
+    targetSizeStory: '画像を指定サイズに圧縮するツールを作った理由',
+    targetSizeCompressionFix: '言語を切り替えても圧縮結果を保持し、ファイルサイズの増加率を正しく表示',
     title: '更新履歴',
     lead: '最近追加したツールをご紹介します。',
     seoTitle: '更新履歴 | Webify.tools',
@@ -117,6 +125,8 @@ export const changelogCopy = {
     types: { new: '新規', improved: '改善', fixed: '修正' },
   },
   es: {
+    targetSizeStory: 'Por qué creamos una herramienta para comprimir imágenes a un tamaño concreto',
+    targetSizeCompressionFix: 'Se conserva el resultado de la compresión al cambiar de idioma y se muestra el aumento real del tamaño del archivo',
     title: 'Registro de cambios',
     lead: 'Descubre en qué hemos estado trabajando.',
     seoTitle: 'Registro de cambios | Webify.tools',

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import TransformToolPage from '~/components/tools/TransformToolPage.vue'
+import ToolStory from '~/components/tools/ToolStory.vue'
 import PrintPreview from '~/components/smart-print/PrintPreview.vue'
 import PrintImageList from '~/components/smart-print/PrintImageList.vue'
 import type { PrintPreviewImage } from '~/utils/smart-print-display'
@@ -28,7 +29,10 @@ watchEffect(() => {
 
 <template>
   <TransformToolPage :title="toolId === 'smart-print' ? copy.heading : tool.name" :description="tool.description" :category-name="category.name" category-path="/document-tools">
-    <div v-if="toolId === 'smart-print'" class="smart-print-brand"><span>Smart Print · Save Your Paper</span><span>{{ copy.tagline }}</span></div>
+    <div v-if="toolId === 'smart-print' || toolId === 'save-your-paper'" class="smart-print-brand">
+      <span v-if="toolId === 'smart-print'">Smart Print · Save Your Paper</span>
+      <span>{{ copy.tagline }}</span>
+    </div>
     <div class="smart-print-workspace">
       <div class="smart-print-operations">
       <section class="smart-print-input" :aria-label="copy.upload">
@@ -107,6 +111,7 @@ watchEffect(() => {
       </div>
       <PrintPreview :result="layoutState.result" :images="previewImages" :error="images.length ? settingsError : ''" />
     </div>
+    <ToolStory v-if="'story' in tool" :story="tool.story" class="print-story" />
     <section class="smart-print-help" :aria-labelledby="`${controlId}-how`">
       <h2 :id="`${controlId}-how`">{{ content.howTitle }}</h2>
       <ol><li v-for="(step, key) in content.steps" :key="key">{{ step }}</li></ol>
@@ -124,6 +129,15 @@ watchEffect(() => {
 </template>
 
 <style scoped>
+@media (prefers-color-scheme: dark) {
+  .print-story {
+    color-scheme: dark;
+    --color-surface-container-low: var(--color-inverse-surface);
+    --color-on-surface: var(--color-inverse-on-surface);
+    --color-on-surface-variant: var(--color-secondary-fixed);
+    --color-secondary: var(--color-secondary-fixed-dim);
+  }
+}
 .smart-print-brand { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: -8px 0 16px; color: var(--color-secondary); font-size: 12px; }
 .smart-print-brand > span:first-child { color: var(--color-primary-container); font-weight: 600; }
 .smart-print-workspace { display: grid; grid-template-columns: minmax(300px, .85fr) minmax(0, 1.3fr); align-items: start; gap: 24px; width: 100%; max-width: 960px; margin-inline: auto; }

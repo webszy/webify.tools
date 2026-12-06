@@ -6,7 +6,7 @@ import { compressToTarget, type TargetSizeSource } from './compress'
 import { assertEncodableDimensions, resizeCandidates } from './dimensions'
 import { targetSizeFilename } from './filename'
 import { nextQualityProbe, selectMeeting, selectSmallest } from './search'
-import { pngMayContainTransparency, webpMayContainTransparency } from './transparency'
+import { imageMayContainTransparency, webpMayContainTransparency } from './transparency'
 import { MAX_QUALITY_PROBES } from './constants'
 import { assertTargetBytes, decimalSizeParts, parseTargetSize, targetSizeToken } from './units'
 import type { EncodeRequest } from './paint'
@@ -241,6 +241,7 @@ test('target parsing uses decimal units and rejects invalid values', () => {
   assert.equal(parseTargetSize('', 'kb'), 'invalid')
   assert.equal(parseTargetSize('1.2345', 'kb'), 'invalid')
   assert.equal(parseTargetSize('20.001', 'mb'), 'too-large')
+  assert.equal(parseTargetSize('999999999999999999', 'mb'), 'too-large')
   assert.equal(parsed('20', 'mb').bytes, 20_000_000)
   assert.throws(() => assertTargetBytes(999), (error: unknown) => error instanceof ProcessingError && error.message === 'Enter a target size of at least 1 KB.')
   assert.throws(() => assertTargetBytes(20_000_001), (error: unknown) => error instanceof ProcessingError && error.message === 'Enter a target size of 20 MB or less.')
@@ -288,7 +289,7 @@ test('quality probes stay inside the cap and prefer the larger fitting image', (
   ])?.bytes, 1_500)
 })
 
-test('transparency checks read png and webp headers', () => {
+test('transparency checks read png and webp headers', async () => {
   const webp = new Uint8Array(21)
   webp.set([0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0x57, 0x45, 0x42, 0x50, 0x56, 0x50, 0x38, 0x58])
   assert.equal(webpMayContainTransparency(webp), false)
@@ -299,7 +300,26 @@ test('transparency checks read png and webp headers', () => {
   png.set([0, 0, 0, 13], 8)
   png.set([0x49, 0x48, 0x44, 0x52], 12)
   png[25] = 6
-  assert.equal(pngMayContainTransparency(png), true)
+  assert.equal(await imageMayContainTransparency(new Blob([png]), 'image/png'), true)
   png[25] = 2
-  assert.equal(pngMayContainTransparency(png), false)
+  assert.equal(await imageMayContainTransparency(new Blob([png]), 'image/png'), false)
+})
+
+test('PNG transparency detection skips large chunks without reading the whole file', async () => {
+  const bytes = new Uint8Array(150_000)
+  const view = new DataView(bytes.buffer)
+  const header = (offset: number, type: string, length: number) => {
+    view.setUint32(offset, length)
+    bytes.set(new TextEncoder().encode(type), offset + 4)
+  }
+  header(8, 'IHDR', 13)
+  bytes[25] = 3
+  header(33, 'iCCP', 100_000)
+  class SlicedPng extends Blob {
+    override arrayBuffer(): Promise<ArrayBuffer> { throw new Error('Unexpected whole-file read') }
+  }
+  for (const type of ['tRNS', 'IDAT']) {
+    header(100_045, type, 10)
+    assert.equal(await imageMayContainTransparency(new SlicedPng([bytes]), 'image/png'), type === 'tRNS')
+  }
 })

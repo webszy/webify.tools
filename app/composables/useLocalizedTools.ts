@@ -31,7 +31,7 @@ export function useLocalizedTools() {
   return { localizedTools }
 }
 
-export function useLocalizedTool(id: ToolId) {
+export function useLocalizedTool<T extends ToolId>(id: T) {
   const { messages } = useI18n()
   return computed(() => messages.value.tools[id])
 }

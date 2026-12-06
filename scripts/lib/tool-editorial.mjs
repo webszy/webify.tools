@@ -87,13 +87,13 @@ export function checkToolEditorial(main, tool, messages, locale) {
   if (independentArticle(tool.id)) {
     const article = main.querySelector(`[data-tool-editorial="${tool.id}"]`)
     const values = [
-      content.introBody,
       ...Object.values(content.formats).flatMap(row => [row.behavior, row.use]),
       ...Object.values(content.faq).flatMap(item => [item.question, item.answer]),
     ]
     if (tool.id === 'compress-image-to-target-size') {
       values.push(content.presetsBody, content.worksBody, content.qualityBody, content.limitsBody)
     }
+    else values.push(content.introBody)
     assertCopy(article, values, 'Compression formats, output behavior, privacy and limits')
     const links = [...article.querySelectorAll('.compress-related li')]
     const recommendations = Object.entries(content.related)

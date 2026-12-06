@@ -172,6 +172,16 @@ BAD（这些 props 不属于当前 API，也不应加入 Layout）：
 - [Dockbar.vue](../app/components/home/Dockbar.vue) 使用 Teleport + Transition backdrop 与 `UPopover modal=false`；支持搜索、分类、方向键、Enter、Esc、⌘/Ctrl+K 和焦点恢复。它是非模态 launcher，不能假设拥有 ImagePreviewer 的 focus trap / scroll lock。
 - 新 overlay SHOULD 复用 Nuxt UI / Reka 的语义及共享样式；保留 reduced-motion / reduced-transparency 降级，不重造全屏环境。
 
+### ToolStory（One Tool, One Story）
+
+Every tool starts with a real problem, and every problem has a story.
+
+每个工具都从一个真实问题出发。可以在操作区之后、使用说明之前加入一段开发者说明，讲清使用者遇到的困难，以及开发这个工具的缘由。正文通常为 2–4 段，使用平实的口吻；操作步骤、参数和格式限制放在使用说明中。有真实使用场景时再编写，无需为每个工具补齐故事或虚构个人经历。
+
+在现有工具的五种语言 catalog 中配置 `tools[id].story`。共享类型 `ToolStory` 定义在 `app/utils/tool-story.ts`。`paragraphs` 是纯文本段落数组，`title` 可覆盖当前语言的默认标题，`author` 和 `publishedAt`（`YYYY-MM-DD`）只在有可核实信息时填写。
+
+从 `~/components/tools/ToolStory.vue` 导入组件，在页面中使用 `<ToolStory :story="tool.story" />`。组件通过 SSR 输出固定品牌标识、H2 和各段正文；省略故事或传入空白段落时不产生可见元素和间距。维护故事时同步各语言并重新生成 llms 文件，核对实际 SSR 内容及阅读顺序。
+
 ## 6. Preview Surface Rules
 
 **Preview Surface displays content. Metadata lives outside the Preview Surface.**

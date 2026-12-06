@@ -57,7 +57,13 @@ await context.addInitScript(() => {
     return read.call(this)
   }
   const NativeImage = Image
-  window.Image = class extends NativeImage { constructor(...args) { super(...args); resources.decodes++ } }
+  window.Image = class extends NativeImage {
+    get src() { return super.src }
+    set src(value) {
+      if (resources.urls.has(value)) resources.decodes++
+      super.src = value
+    }
+  }
   resources.resume = () => { resources.paused = false; for (const resolve of resources.pending.splice(0)) resolve() }
   window.__smartPrintResources = resources
 })
@@ -360,6 +366,7 @@ try {
     const dimensions = await page.locator('[data-image-dimensions]').allTextContents()
     sizes.forEach(([width, height], index) => assert.equal(dimensions[index], `${width} × ${height} px`))
     const before = await stats()
+    assert.ok(before.decodes >= files.length, 'The counter observes the selected source images')
     const mode = async value => page.locator('.smart-print-modes label').filter({ hasText: value === 'auto' ? copy.auto : copy.perPage.replace('{count}', value) }).click()
     await mode(4); await pageCount(2)
     assert.deepEqual(await stats(), before, 'Mode switch does not re-read or re-decode images or rebuild URLs')

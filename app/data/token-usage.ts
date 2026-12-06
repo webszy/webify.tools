@@ -14,6 +14,20 @@ export interface TokenRecord {
 
 export const tokenRecords: readonly TokenRecord[] = [
   {
+    id: 'codex-target-size-tool-story-20261206',
+    entryIds: ['target-size-one-tool-one-story'],
+    agent: 'Codex',
+    source: 'Codex task telemetry at verification checkpoint',
+    tokens: { input: 6114230, output: 11547, cached: 5927680 },
+  },
+  {
+    id: 'codex-target-size-review-fixes-20261206',
+    entryIds: ['compress-image-to-target-size-review-fixes'],
+    agent: 'Codex',
+    source: 'Codex task telemetry at verification checkpoint',
+    tokens: { input: 5924604, output: 14252, cached: 5806464 },
+  },
+  {
     id: 'grok-compress-image-to-target-size-v0-1',
     entryIds: ['compress-image-to-target-size-v0-1'],
     agent: 'Grok',
