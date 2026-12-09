@@ -611,15 +611,6 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-@media (prefers-color-scheme: dark) {
-  .alpha-story {
-    color-scheme: dark;
-    --color-surface-container-low: var(--color-inverse-surface);
-    --color-on-surface: var(--color-inverse-on-surface);
-    --color-on-surface-variant: var(--color-secondary-fixed);
-    --color-secondary: var(--color-secondary-fixed-dim);
-  }
-}
 .alpha-tool { width: 100%; min-width: 0; overflow-x: clip; }
 .alpha-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; color: var(--color-secondary); font-size: 12px; line-height: 18px; }
 .alpha-breadcrumb a { transition: color 180ms ease; }
@@ -628,7 +619,8 @@ onBeforeUnmount(() => {
 .alpha-heading { margin-bottom: 28px; }
 .alpha-tool .alpha-heading h1 { margin: 0 0 12px; color: var(--color-on-surface); font-size: 42px; line-height: 1.12; font-weight: 700; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .alpha-tool .alpha-heading p { margin: 0; color: var(--color-secondary); font-size: 15px; line-height: 1.6; }
-.alpha-entry { width: 100%; max-width: 960px; margin-inline: auto; }
+.alpha-entry,
+.alpha-story { width: 100%; max-width: 960px; margin-inline: auto; }
 .alpha-entry :deep(.file-picker-well) { min-height: clamp(280px, 42vw, 420px); padding: 48px 28px; }
 .alpha-entry :deep(.file-picker-primary) { font-size: 22px; font-weight: 650; line-height: 1.3; letter-spacing: -.02em; }
 .alpha-entry :deep(.file-picker-detail) { white-space: pre-line; }
