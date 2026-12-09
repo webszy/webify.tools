@@ -38,15 +38,18 @@ const dateLabel = computed(() => {
   margin-block-start: var(--spacing-space-2xl);
   padding: clamp(1rem, 3vw, 2rem);
   border-radius: 16px;
-  background: var(--color-surface-container-low);
+  color-scheme: light dark;
+  background: light-dark(var(--color-surface-container-low), var(--color-inverse-surface));
   overflow-wrap: anywhere;
 }
+:root.light .tool-story { color-scheme: light; }
+:root.dark .tool-story { color-scheme: dark; }
 .tool-story-brand, .tool-story-credit {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: var(--spacing-space-sm);
-  color: var(--color-secondary);
+  color: light-dark(var(--color-secondary), var(--color-secondary-fixed-dim));
 }
 .tool-story-brand {
   font-size: var(--text-label-sm);
@@ -59,7 +62,7 @@ const dateLabel = computed(() => {
   font-size: var(--text-headline-md);
   line-height: var(--text-headline-md--line-height);
   font-weight: 600;
-  color: var(--color-on-surface);
+  color: light-dark(var(--color-on-surface), var(--color-inverse-on-surface));
 }
 .tool-story-body {
   display: grid;
@@ -70,7 +73,7 @@ const dateLabel = computed(() => {
   margin: 0;
   font-size: var(--text-body-lg);
   line-height: 1.7;
-  color: var(--color-on-surface-variant);
+  color: light-dark(var(--color-on-surface-variant), var(--color-secondary-fixed));
 }
 .tool-story-credit { margin-block-start: var(--spacing-space-lg); font-size: var(--text-label-md); }
 .tool-story-credit a { text-decoration: underline; text-underline-offset: .18em; }

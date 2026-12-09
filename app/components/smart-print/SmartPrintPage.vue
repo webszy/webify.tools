@@ -111,7 +111,7 @@ watchEffect(() => {
       </div>
       <PrintPreview :result="layoutState.result" :images="previewImages" :error="images.length ? settingsError : ''" />
     </div>
-    <ToolStory v-if="'story' in tool" :story="tool.story" class="print-story" />
+    <ToolStory v-if="'story' in tool" :story="tool.story" />
     <section class="smart-print-help" :aria-labelledby="`${controlId}-how`">
       <h2 :id="`${controlId}-how`">{{ content.howTitle }}</h2>
       <ol><li v-for="(step, key) in content.steps" :key="key">{{ step }}</li></ol>
@@ -129,15 +129,6 @@ watchEffect(() => {
 </template>
 
 <style scoped>
-@media (prefers-color-scheme: dark) {
-  .print-story {
-    color-scheme: dark;
-    --color-surface-container-low: var(--color-inverse-surface);
-    --color-on-surface: var(--color-inverse-on-surface);
-    --color-on-surface-variant: var(--color-secondary-fixed);
-    --color-secondary: var(--color-secondary-fixed-dim);
-  }
-}
 .smart-print-brand { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: -8px 0 16px; color: var(--color-secondary); font-size: 12px; }
 .smart-print-brand > span:first-child { color: var(--color-primary-container); font-weight: 600; }
 .smart-print-workspace { display: grid; grid-template-columns: minmax(300px, .85fr) minmax(0, 1.3fr); align-items: start; gap: 24px; width: 100%; max-width: 960px; margin-inline: auto; }
