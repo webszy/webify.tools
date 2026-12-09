@@ -5,11 +5,23 @@ export interface ChangelogEntry {
   date: string
   title: string
   titleKey?: string
+  description?: string
+  descriptionKey?: string
   url: string
   type: ChangeType
 }
 
 export const changelogEntries: readonly ChangelogEntry[] = [
+  {
+    id: 'app-icon-alpha-remover-story',
+    date: '2026-12-09',
+    title: 'Added the story behind App Icon Alpha Remover',
+    titleKey: 'changelog.appIconAlphaRemoverStory',
+    description: 'Learn why a perfectly opaque app icon can still cause an alpha channel error, and why we built a dedicated tool to fix it.',
+    descriptionKey: 'changelog.appIconAlphaRemoverStoryDescription',
+    url: '/image-tools/app-icon-alpha-remover',
+    type: 'improved',
+  },
   {
     id: 'target-size-one-tool-one-story',
     date: '2026-12-06',

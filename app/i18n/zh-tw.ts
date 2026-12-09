@@ -525,6 +525,13 @@ export const messages = {
       seoDescription: '在瀏覽器中對靜態 PNG 圖片做無損最佳化，不犧牲畫質，檔案始終留在你的裝置上。',
     },
     'app-icon-alpha-remover': {
+      story: {
+        paragraphs: [
+          '你的 App 開發好了，螢幕截圖也準備齊了，終於可以上傳到 App Store。這時卻跳出一則意外的錯誤訊息：App 圖示含有 Alpha 通道。',
+          '圖示看起來完全正常，連一個透明像素都看不到，PNG 檔案裡卻仍可能有 Alpha 通道。為了這個小問題，你得重新開啟影像編輯器，或是另外找個命令列工具。',
+          '這就是我們開發 App Icon Alpha Remover 的原因。用一個小工具，解決這個惱人的小問題。移除 Alpha 通道、下載 PNG，就能繼續發布你的 App。',
+        ],
+      },
       facts: {
         input: '一張靜態 PNG，可以是帶有透明區域的 App 圖示。',
         output: '合成到純色背景上的不透明 8 位元 RGB PNG，不含 Alpha 通道。',

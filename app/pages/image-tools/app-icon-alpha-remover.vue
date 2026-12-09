@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ToolStory from '~/components/tools/ToolStory.vue'
 import { formatImageBytes } from '~/processing/image-compression/image'
 import {
   PNG_MAX_BYTES,
@@ -603,12 +604,22 @@ onBeforeUnmount(() => {
         </section>
       </aside>
     </section>
+    <ToolStory :story="tool.story" class="alpha-story" />
     <ToolsFacts id="app-icon-alpha-remover" />
     <ToolsGuide id="app-icon-alpha-remover" />
   </div>
 </template>
 
 <style scoped>
+@media (prefers-color-scheme: dark) {
+  .alpha-story {
+    color-scheme: dark;
+    --color-surface-container-low: var(--color-inverse-surface);
+    --color-on-surface: var(--color-inverse-on-surface);
+    --color-on-surface-variant: var(--color-secondary-fixed);
+    --color-secondary: var(--color-secondary-fixed-dim);
+  }
+}
 .alpha-tool { width: 100%; min-width: 0; overflow-x: clip; }
 .alpha-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; color: var(--color-secondary); font-size: 12px; line-height: 18px; }
 .alpha-breadcrumb a { transition: color 180ms ease; }

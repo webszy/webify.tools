@@ -2,6 +2,8 @@ import type { Locale } from '../config/locales'
 import type { DeepString } from './translate'
 
 const en = {
+  appIconAlphaRemoverStory: 'Added the story behind App Icon Alpha Remover',
+  appIconAlphaRemoverStoryDescription: 'Learn why a perfectly opaque app icon can still cause an alpha channel error, and why we built a dedicated tool to fix it.',
   title: 'Changelog',
   targetSizeStory: 'Read the story behind Compress Image to Target Size',
   targetSizeCompressionFix: 'Keep target-size compression results across language changes and show accurate file-size increases',
@@ -35,6 +37,8 @@ const en = {
 export const changelogCopy = {
   en,
   'zh-cn': {
+    appIconAlphaRemoverStory: '新增 App Icon Alpha Remover 背后的故事',
+    appIconAlphaRemoverStoryDescription: '为什么完全不透明的应用图标仍会触发 Alpha 通道错误？这段故事讲述了我们为这个问题专门做一个工具的原因。',
     targetSizeStory: '按指定大小压缩图片工具背后的故事',
     targetSizeCompressionFix: '切换语言后保留压缩结果，并准确显示文件增幅',
     title: '更新日志',
@@ -65,6 +69,8 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改进', fixed: '修复' },
   },
   'zh-tw': {
+    appIconAlphaRemoverStory: '新增 App Icon Alpha Remover 背後的故事',
+    appIconAlphaRemoverStoryDescription: '明明 App 圖示完全不透明，為什麼還會出現 Alpha 通道錯誤？這段故事說明了我們為什麼專程做了一個工具來解決這個問題。',
     targetSizeStory: '按指定大小壓縮圖片工具背後的故事',
     targetSizeCompressionFix: '切換語言後保留壓縮結果，並正確顯示檔案大小的增加幅度',
     title: '更新日誌',
@@ -95,6 +101,8 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改進', fixed: '修正' },
   },
   ja: {
+    appIconAlphaRemoverStory: 'App Icon Alpha Remover の開発エピソードを公開',
+    appIconAlphaRemoverStoryDescription: '完全に不透明なアプリアイコンでも、アルファチャンネルのエラーが出るのはなぜか。この問題に特化したツールを作った理由を紹介します。',
     targetSizeStory: '画像を指定サイズに圧縮するツールを作った理由',
     targetSizeCompressionFix: '言語を切り替えても圧縮結果を保持し、ファイルサイズの増加率を正しく表示',
     title: '更新履歴',
@@ -125,6 +133,8 @@ export const changelogCopy = {
     types: { new: '新規', improved: '改善', fixed: '修正' },
   },
   es: {
+    appIconAlphaRemoverStory: 'Ya puedes leer la historia de App Icon Alpha Remover',
+    appIconAlphaRemoverStoryDescription: 'Descubre por qué un icono de app completamente opaco puede dar un error de canal alfa y por qué creamos una herramienta para resolverlo.',
     targetSizeStory: 'Por qué creamos una herramienta para comprimir imágenes a un tamaño concreto',
     targetSizeCompressionFix: 'Se conserva el resultado de la compresión al cambiar de idioma y se muestra el aumento real del tamaño del archivo',
     title: 'Registro de cambios',

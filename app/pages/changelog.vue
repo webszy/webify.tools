@@ -166,10 +166,15 @@ usePageSeo({ title: () => t('changelog.seoTitle'), description: () => t('changel
           <ul class="changelog-entries">
             <li v-for="entry in selectedDay.entries" :key="entry.id" :data-changelog-entry="entry.id">
               <span class="entry-type" :data-type="entry.type">{{ t(`changelog.types.${entry.type}`) }}</span>
-              <NuxtLink :to="localePath(entry.url)" class="entry-link">
-                <span>{{ entry.titleKey ? t(entry.titleKey) || entry.title : entry.title }}</span>
-                <UIcon class="shrink-0" name="i-lucide-arrow-up-right" size="16" aria-hidden="true" />
-              </NuxtLink>
+              <div class="min-w-0">
+                <NuxtLink :to="localePath(entry.url)" class="entry-link">
+                  <span>{{ entry.titleKey ? t(entry.titleKey) || entry.title : entry.title }}</span>
+                  <UIcon class="shrink-0" name="i-lucide-arrow-up-right" size="16" aria-hidden="true" />
+                </NuxtLink>
+                <p v-if="entry.description" class="text-body-sm text-on-surface-variant">
+                  {{ entry.descriptionKey ? t(entry.descriptionKey) || entry.description : entry.description }}
+                </p>
+              </div>
             </li>
           </ul>
         </template>

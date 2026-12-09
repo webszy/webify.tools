@@ -531,6 +531,13 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       seoDescription: 'Optimize static PNG images without losing quality. Lossless PNG compression runs in your browser, so files stay on your device.',
     },
     'app-icon-alpha-remover': {
+      story: {
+        paragraphs: [
+          'You\'ve finished building your app, prepared your screenshots, and you\'re finally ready to submit it to the App Store. Then an unexpected error stops you: your app icon contains an alpha channel.',
+          'The icon looks perfectly fine. There isn\'t a single transparent pixel you can see, yet the PNG file can still contain an alpha channel. Fixing it means reopening an image editor or looking up another command-line tool.',
+          'That\'s why we built App Icon Alpha Remover. One small tool for one small but frustrating problem. Remove the alpha channel, download your PNG, and get back to shipping your app.',
+        ],
+      },
       facts: {
         input: 'One static PNG, including an app icon with transparency.',
         output: 'An opaque 8-bit RGB PNG composited onto a solid background, with no alpha channel.',

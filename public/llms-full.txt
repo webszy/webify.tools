@@ -1208,6 +1208,16 @@ The optimizer can keep embedded metadata, and falling back to the original keeps
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
+**ONE TOOL, ONE STORY**
+
+###### Why we built this tool
+
+You've finished building your app, prepared your screenshots, and you're finally ready to submit it to the App Store. Then an unexpected error stops you: your app icon contains an alpha channel.
+
+The icon looks perfectly fine. There isn't a single transparent pixel you can see, yet the PNG file can still contain an alpha channel. Fixing it means reopening an image editor or looking up another command-line tool.
+
+That's why we built App Icon Alpha Remover. One small tool for one small but frustrating problem. Remove the alpha channel, download your PNG, and get back to shipping your app.
+
 ###### Choose a background for the icon edges
 
 Use the preview to check the background behind transparent and partly transparent pixels. A soft shadow or an antialiased edge is composited onto the selected color. Pick the background that the artwork was designed for so outlines remain legible.
@@ -3749,6 +3759,16 @@ pngdeer 支持 PNG、APNG 动画和 JPEG 输入。本工具保留原格式，并
 - 限制: 不支持动态 PNG。不会缩放、裁剪、添加圆角，也不保留 16 位精度或源文件元数据。新文件不一定更小。超大图片取决于设备内存。
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+**ONE TOOL, ONE STORY**
+
+###### 为什么我们开发了这个工具
+
+你的 App 已经开发完成，截图也准备好了，终于可以提交到 App Store。可一个意想不到的错误拦住了你：应用图标包含 Alpha 通道。
+
+图标看起来完全正常，甚至看不到任何透明像素，但 PNG 文件中仍然可能存在 Alpha 通道。为了解决这个小问题，你不得不重新打开图片编辑器，或者寻找一个命令行工具。
+
+这就是我们开发 App Icon Alpha Remover 的原因。一个小工具，解决一个虽小却令人头疼的问题。移除 Alpha 通道，下载 PNG，然后继续发布你的 App。
 
 ###### 给图标边缘选合适的背景
 
@@ -6292,6 +6312,16 @@ pngdeer 支援 PNG、APNG 動畫與 JPEG 輸入。本工具保留原格式，並
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
+**ONE TOOL, ONE STORY**
+
+###### 我們為什麼開發這個工具
+
+你的 App 開發好了，螢幕截圖也準備齊了，終於可以上傳到 App Store。這時卻跳出一則意外的錯誤訊息：App 圖示含有 Alpha 通道。
+
+圖示看起來完全正常，連一個透明像素都看不到，PNG 檔案裡卻仍可能有 Alpha 通道。為了這個小問題，你得重新開啟影像編輯器，或是另外找個命令列工具。
+
+這就是我們開發 App Icon Alpha Remover 的原因。用一個小工具，解決這個惱人的小問題。移除 Alpha 通道、下載 PNG，就能繼續發布你的 App。
+
 ###### 為圖示邊緣選擇背景色
 
 在預覽中檢查透明及半透明像素後方的色彩。柔和陰影與反鋸齒邊緣會與指定背景合成。請選擇搭配原設計的底色，讓輪廓保持清楚。
@@ -8834,6 +8864,16 @@ pngdeer は PNG、APNG アニメーション、JPEG の入力に対応します�
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
+**ONE TOOL, ONE STORY**
+
+###### このツールを作った理由
+
+アプリが完成し、スクリーンショットもそろって、いよいよ App Store に提出する段階です。ところが、アップロード中に思いがけないエラーが表示されます。アプリアイコンにアルファチャンネルが含まれているというのです。
+
+アイコンは見たところ問題なく、透明なピクセルは一つも見当たりません。それでも、PNG ファイルにはアルファチャンネルが残っていることがあります。そのためだけに画像編集ソフトを開き直したり、コマンドラインツールを探したりするのは手間です。
+
+そこで作ったのが App Icon Alpha Remover です。こんなちょっとした手間を省くための小さなツールです。アルファチャンネルを取り除いて PNG をダウンロードしたら、アプリのリリース作業に戻れます。
+
 ###### アイコンの縁に合う背景色を選ぶ
 
 透過と半透過の部分が選んだ背景色にどう重なるかをプレビューで確認します。柔らかい影やアンチエイリアス処理された縁も合成されます。輪郭が読めるよう、元のデザインに合った背景を選んでください。
@@ -11375,6 +11415,16 @@ La optimización puede conservar los metadatos incrustados. Si devuelve el origi
 - Limitaciones: El PNG animado no es compatible. La herramienta no cambia el tamaño, no recorta, no redondea esquinas, no conserva la precisión de 16 bits ni copia los metadatos de origen. El archivo nuevo puede ser más grande. Las imágenes muy grandes dependen de la memoria del dispositivo.
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+**ONE TOOL, ONE STORY**
+
+###### Por qué creamos esta herramienta
+
+Has terminado de desarrollar tu app, ya tienes las capturas de pantalla y por fin puedes enviarla al App Store. Entonces aparece un error inesperado: el icono de la app contiene un canal alfa.
+
+El icono se ve bien. No se aprecia ni un solo píxel transparente y, aun así, el archivo PNG puede contener un canal alfa. Para quitarlo, tienes que volver a abrir un editor de imágenes o buscar una herramienta de línea de comandos.
+
+Por eso creamos App Icon Alpha Remover. Es una pequeña herramienta para resolver un problema tan pequeño como frustrante. Quita el canal alfa, descarga el PNG y sigue con la publicación de tu app.
 
 ###### Elige el fondo de los bordes del icono
 

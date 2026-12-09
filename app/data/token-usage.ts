@@ -14,6 +14,13 @@ export interface TokenRecord {
 
 export const tokenRecords: readonly TokenRecord[] = [
   {
+    id: 'codex-app-icon-alpha-remover-story-20261209',
+    entryIds: ['app-icon-alpha-remover-story'],
+    agent: 'Codex',
+    source: 'Codex task telemetry at verification checkpoint',
+    tokens: { input: 3138305, output: 13510, cached: 3034880 },
+  },
+  {
     id: 'codex-target-size-tool-story-20261206',
     entryIds: ['target-size-one-tool-one-story'],
     agent: 'Codex',

@@ -523,6 +523,13 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       seoDescription: 'Optimiza imágenes PNG estáticas sin perder calidad. La compresión sin pérdida se ejecuta en tu navegador y los archivos no salen de tu dispositivo.',
     },
     'app-icon-alpha-remover': {
+      story: {
+        paragraphs: [
+          'Has terminado de desarrollar tu app, ya tienes las capturas de pantalla y por fin puedes enviarla al App Store. Entonces aparece un error inesperado: el icono de la app contiene un canal alfa.',
+          'El icono se ve bien. No se aprecia ni un solo píxel transparente y, aun así, el archivo PNG puede contener un canal alfa. Para quitarlo, tienes que volver a abrir un editor de imágenes o buscar una herramienta de línea de comandos.',
+          'Por eso creamos App Icon Alpha Remover. Es una pequeña herramienta para resolver un problema tan pequeño como frustrante. Quita el canal alfa, descarga el PNG y sigue con la publicación de tu app.',
+        ],
+      },
       facts: {
         input: 'Un PNG estático, incluido un icono de aplicación con transparencia.',
         output: 'Un PNG RGB opaco de 8 bits compuesto sobre un fondo sólido, sin canal alfa.',
