@@ -2,6 +2,8 @@ import type { Locale } from '../config/locales'
 import type { DeepString } from './translate'
 
 const en = {
+  heicToJpgStory: 'Added the story behind HEIC to JPG',
+  heicToJpgStoryDescription: 'Why iPhone photos sometimes run into compatibility issues, and why converting them shouldn\'t require uploading them to a server.',
   appIconAlphaRemoverStory: 'Added the story behind App Icon Alpha Remover',
   appIconAlphaRemoverStoryDescription: 'Learn why a perfectly opaque app icon can still cause an alpha channel error, and why we built a dedicated tool to fix it.',
   title: 'Changelog',
@@ -37,6 +39,8 @@ const en = {
 export const changelogCopy = {
   en,
   'zh-cn': {
+    heicToJpgStory: '新增 HEIC to JPG 背后的故事',
+    heicToJpgStoryDescription: '为什么 iPhone 照片有时会遇到格式兼容问题？转换照片时，又为什么可以省去上传到服务器这一步？',
     appIconAlphaRemoverStory: '新增 App Icon Alpha Remover 背后的故事',
     appIconAlphaRemoverStoryDescription: '为什么完全不透明的应用图标仍会触发 Alpha 通道错误？这段故事讲述了我们为这个问题专门做一个工具的原因。',
     targetSizeStory: '按指定大小压缩图片工具背后的故事',
@@ -69,6 +73,8 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改进', fixed: '修复' },
   },
   'zh-tw': {
+    heicToJpgStory: '新增 HEIC to JPG 背後的故事',
+    heicToJpgStoryDescription: '為什麼 iPhone 照片有時會遇到格式相容問題？為什麼轉檔可以省去上傳到伺服器這一步？',
     appIconAlphaRemoverStory: '新增 App Icon Alpha Remover 背後的故事',
     appIconAlphaRemoverStoryDescription: '明明 App 圖示完全不透明，為什麼還會出現 Alpha 通道錯誤？這段故事說明了我們為什麼專程做了一個工具來解決這個問題。',
     targetSizeStory: '按指定大小壓縮圖片工具背後的故事',
@@ -101,6 +107,8 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改進', fixed: '修正' },
   },
   ja: {
+    heicToJpgStory: 'HEIC to JPGを作った理由を公開',
+    heicToJpgStoryDescription: 'iPhoneの写真が一部のサイトで使えない理由と、サーバーに写真を送らずに形式を変えられるようにした背景を紹介します。',
     appIconAlphaRemoverStory: 'App Icon Alpha Remover の開発エピソードを公開',
     appIconAlphaRemoverStoryDescription: '完全に不透明なアプリアイコンでも、アルファチャンネルのエラーが出るのはなぜか。この問題に特化したツールを作った理由を紹介します。',
     targetSizeStory: '画像を指定サイズに圧縮するツールを作った理由',
@@ -133,6 +141,8 @@ export const changelogCopy = {
     types: { new: '新規', improved: '改善', fixed: '修正' },
   },
   es: {
+    heicToJpgStory: 'Ya puedes leer la historia de HEIC to JPG',
+    heicToJpgStoryDescription: 'Por qué las fotos del iPhone a veces dan problemas de compatibilidad y por qué convertirlas no debería requerir subirlas a un servidor.',
     appIconAlphaRemoverStory: 'Ya puedes leer la historia de App Icon Alpha Remover',
     appIconAlphaRemoverStoryDescription: 'Descubre por qué un icono de app completamente opaco puede dar un error de canal alfa y por qué creamos una herramienta para resolverlo.',
     targetSizeStory: 'Por qué creamos una herramienta para comprimir imágenes a un tamaño concreto',

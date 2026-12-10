@@ -492,6 +492,14 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       seoDescription: 'Recorta imágenes JPG, PNG y WebP en el navegador, en zona libre o en proporciones como 1:1, 4:3 y 16:9. No se sube ningún archivo.',
     },
     'heic-to-jpg': {
+      story: {
+        paragraphs: [
+          'Haces una foto con tu iPhone, abres una web para subirla y te encuentras con un mensaje inesperado: «Formato de archivo no compatible». En el móvil la foto se ve perfectamente, pero la web no acepta HEIC.',
+          'HEIC es un buen formato de imagen. Ahorra espacio sin sacrificar la buena calidad de las fotos. El problema es que algunos sitios web, aplicaciones y dispositivos aún no lo admiten. Y si solo quieres convertir una foto familiar o la imagen de un documento personal, parece innecesario subirla a un servidor desconocido.',
+          'Por eso creamos HEIC to JPG. Puedes seguir haciendo fotos en HEIC con tu iPhone y convertirlas cuando necesites un formato compatible con más sitios y dispositivos. Todo se hace en tu navegador.',
+          'Tus fotos no deberían tener que salir de tu dispositivo solo para cambiar de formato.',
+        ],
+      },
       facts: {
         input: 'Archivos de imagen HEIC y HEIF.',
         output: 'Una imagen JPEG.',

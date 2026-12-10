@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PreviewImage } from '~/components/image/types'
+import ToolStory from '~/components/tools/ToolStory.vue'
 import TransformToolLayout, { type TransformStatus } from '~/components/tools/TransformToolLayout.vue'
 import TransformToolPage from '~/components/tools/TransformToolPage.vue'
 import { formatImageBytes, imageCompressionError } from '~/processing/image-compression/image'
@@ -222,6 +223,7 @@ onBeforeUnmount(reset)
       </template>
     </TransformToolLayout>
 
+    <ToolStory class="heic-story" :story="tool.story" />
     <ToolsFacts id="heic-to-jpg" />
     <ToolsGuide id="heic-to-jpg" />
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems" />
@@ -232,3 +234,12 @@ onBeforeUnmount(reset)
     </ImagePreviewer>
   </TransformToolPage>
 </template>
+
+<style scoped>
+/* Restore the story typography inside TransformToolPage's paragraph styles. */
+.heic-story :deep(.tool-story-body p) {
+  color: light-dark(var(--color-on-surface-variant), var(--color-secondary-fixed));
+  font-size: var(--text-body-lg);
+  line-height: 1.7;
+}
+</style>

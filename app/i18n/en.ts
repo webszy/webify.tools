@@ -500,6 +500,14 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       seoDescription: 'Crop JPG, PNG, and WebP images to a free area or a fixed ratio such as 1:1, 4:3, or 16:9. The crop runs in your browser and nothing is uploaded.',
     },
     'heic-to-jpg': {
+      story: {
+        paragraphs: [
+          'You take a photo on your iPhone, open a website to upload it, and get an unexpected message: unsupported file format. The photo looks perfectly normal on your phone, but the website doesn\'t accept HEIC.',
+          'HEIC is actually a great image format. It saves storage space while maintaining good image quality. The problem is that not every website, application, or device supports it. And when you just need to convert a family photo or a picture of a personal document, uploading it to an unfamiliar server feels unnecessary.',
+          'That\'s why we built HEIC to JPG. You can keep using HEIC on your iPhone and convert your photos whenever you need a more compatible format. Everything happens right in your browser.',
+          'Your photos shouldn\'t have to leave your device just to change their format.',
+        ],
+      },
       facts: {
         input: 'HEIC and HEIF image files.',
         output: 'A JPEG image.',

@@ -13,6 +13,16 @@ export interface ChangelogEntry {
 
 export const changelogEntries: readonly ChangelogEntry[] = [
   {
+    id: 'heic-to-jpg-story',
+    date: '2026-12-10',
+    title: 'Added the story behind HEIC to JPG',
+    titleKey: 'changelog.heicToJpgStory',
+    description: 'Why iPhone photos sometimes run into compatibility issues, and why converting them shouldn\'t require uploading them to a server.',
+    descriptionKey: 'changelog.heicToJpgStoryDescription',
+    url: '/image-tools/heic-to-jpg',
+    type: 'improved',
+  },
+  {
     id: 'app-icon-alpha-remover-story',
     date: '2026-12-09',
     title: 'Added the story behind App Icon Alpha Remover',

@@ -1099,6 +1099,18 @@ Select 1:1 for a square image or 16:9 for a widescreen crop, then move the recta
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
+**ONE TOOL, ONE STORY**
+
+###### Why we built this tool
+
+You take a photo on your iPhone, open a website to upload it, and get an unexpected message: unsupported file format. The photo looks perfectly normal on your phone, but the website doesn't accept HEIC.
+
+HEIC is actually a great image format. It saves storage space while maintaining good image quality. The problem is that not every website, application, or device supports it. And when you just need to convert a family photo or a picture of a personal document, uploading it to an unfamiliar server feels unnecessary.
+
+That's why we built HEIC to JPG. You can keep using HEIC on your iPhone and convert your photos whenever you need a more compatible format. Everything happens right in your browser.
+
+Your photos shouldn't have to leave your device just to change their format.
+
 ###### What changes when you export JPG?
 
 The converter exports a decoded still image to a single JPEG. Transparency gets a white background, and the download does not copy the source’s photo metadata. Keep the HEIC or HEIF original if you need its metadata or the other images in a sequence.
@@ -3650,6 +3662,18 @@ PNG 是 1024 × 1024 像素的图片，适合分享或插入文档。SVG 是矢�
 - 限制: 需要浏览器支持 Worker 并有足够内存。输出为静态图片，不是图片序列，也不复制原始 EXIF、GPS、XMP 或 IPTC。部分 HEIF 编码可能无法解码。
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+**ONE TOOL, ONE STORY**
+
+###### 为什么我们开发了这个工具
+
+你用 iPhone 拍了一张照片，准备上传到某个网站，却收到一条意想不到的提示：不支持此文件格式。照片在手机上明明可以正常查看，但这个网站却不接受 HEIC 格式。
+
+其实，HEIC 是一种很不错的图片格式。它能够在保持良好画质的同时节省存储空间。问题在于，并不是所有网站、应用和设备都支持它。而当你只是想转换一张家庭照片或者个人证件照片时，实在没有必要将它上传到一个陌生的服务器。
+
+这就是我们开发 HEIC to JPG 的原因。你可以继续在 iPhone 上使用 HEIC 格式，在需要更广泛的兼容性时再转换照片。整个过程直接在浏览器中完成。
+
+你的照片不应该仅仅为了改变文件格式，就离开你的设备。
 
 ###### 导出 JPG 会有哪些变化？
 
@@ -6203,6 +6227,18 @@ PNG 是 1024 × 1024 像素的圖片，適合分享或插入文件。SVG 是向�
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
+**ONE TOOL, ONE STORY**
+
+###### 我們為什麼開發這個工具
+
+你用 iPhone 拍了一張照片，打開網站準備上傳，卻看到一則意外的提示：「不支援此檔案格式」。照片在手機上明明看得好好的，這個網站卻不接受 HEIC。
+
+其實 HEIC 是很不錯的影像格式，能兼顧畫質，也能節省儲存空間。只是有些網站、應用程式和裝置還不支援它。如果只是想轉換一張家庭合照或個人證件的照片，實在沒必要把照片上傳到陌生的伺服器。
+
+這就是我們開發 HEIC to JPG 的原因。你可以繼續用 iPhone 拍攝 HEIC 照片，等到需要相容性更好的格式時再轉檔。整個過程都在瀏覽器中完成。
+
+只是換個檔案格式，你的照片不該為此離開裝置。
+
 ###### 匯出 JPG 會改變什麼？
 
 工具會將解碼後的靜態影像儲存為一張 JPEG。透明區域會填上白底，下載檔也不會複製原始照片的中繼資料。若需要保留這些資料或序列內的其他影像，請留存 HEIC 或 HEIF 原檔。
@@ -8755,6 +8791,18 @@ EXIF の向きを補正した元のピクセル寸法で書き出します。PNG
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
+**ONE TOOL, ONE STORY**
+
+###### このツールを作った理由
+
+iPhoneで写真を撮り、ウェブサイトにアップロードしようとすると、思いがけず「このファイル形式には対応していません」と表示されます。iPhoneでは普通に見られるのに、そのサイトはHEICを受け付けてくれません。
+
+HEICは、画質を保ちながら保存容量を節約できる優れた画像形式です。ただ、対応していないサイトやアプリ、端末もあります。家族の写真や身分証を撮った写真の形式を変えたいだけなのに、見知らぬサーバーに送るのは気が進まないものです。
+
+そこで作ったのがHEIC to JPGです。iPhoneではこれまでどおりHEICで写真を撮り、より多くの環境で使える形式が必要なときだけ変換できます。処理はすべてブラウザー内で完結します。
+
+形式を変えるだけなら、写真を端末の外に送る必要はありません。
+
 ###### JPG への変換で変わる内容
 
 読み込んだ静止画を 1 枚の JPEG として保存します。透明部分は白になり、元の写真のメタデータはコピーされません。メタデータや連続画像のほかのコマが必要なときは、元の HEIC・HEIF を保管してください。
@@ -11306,6 +11354,18 @@ Selecciona 1:1 para un recorte cuadrado o 16:9 para uno panorámico. Mueve el re
 - Limitaciones: Requiere soporte de Worker en el navegador y memoria suficiente. El resultado es una imagen fija, no una secuencia, y no copia EXIF, GPS, XMP ni IPTC originales. Algunas codificaciones HEIF pueden no decodificarse.
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+**ONE TOOL, ONE STORY**
+
+###### Por qué creamos esta herramienta
+
+Haces una foto con tu iPhone, abres una web para subirla y te encuentras con un mensaje inesperado: «Formato de archivo no compatible». En el móvil la foto se ve perfectamente, pero la web no acepta HEIC.
+
+HEIC es un buen formato de imagen. Ahorra espacio sin sacrificar la buena calidad de las fotos. El problema es que algunos sitios web, aplicaciones y dispositivos aún no lo admiten. Y si solo quieres convertir una foto familiar o la imagen de un documento personal, parece innecesario subirla a un servidor desconocido.
+
+Por eso creamos HEIC to JPG. Puedes seguir haciendo fotos en HEIC con tu iPhone y convertirlas cuando necesites un formato compatible con más sitios y dispositivos. Todo se hace en tu navegador.
+
+Tus fotos no deberían tener que salir de tu dispositivo solo para cambiar de formato.
 
 ###### Qué cambia al exportar en JPG
 
