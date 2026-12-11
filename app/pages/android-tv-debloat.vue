@@ -2,6 +2,7 @@
 import ReviewPackages from '~/components/android-tv-debloat/ReviewPackages.vue'
 import ScriptExport from '~/components/android-tv-debloat/ScriptExport.vue'
 import SetupGuide from '~/components/android-tv-debloat/SetupGuide.vue'
+import ToolStory from '~/components/tools/ToolStory.vue'
 import { fill } from '~/i18n/translate'
 import type { AdbSettings } from '~/processing/android-tv-debloat/adb'
 import { maxPackageCount, maxPackageListLength, parsePackageList, type ParsedPackageList } from '~/processing/android-tv-debloat/package-list'
@@ -186,6 +187,7 @@ watch(paste, () => {
       </section>
     </div>
 
+    <ToolStory :story="tool.story" />
     <ToolsFacts :id="id" :omit="['how']" />
     <section class="tv-guide" aria-labelledby="tv-guide-title">
       <h2 id="tv-guide-title">{{ content.guideTitle }}</h2>

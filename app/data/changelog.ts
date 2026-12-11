@@ -13,6 +13,16 @@ export interface ChangelogEntry {
 
 export const changelogEntries: readonly ChangelogEntry[] = [
   {
+    id: 'android-tv-debloat-story',
+    date: '2026-12-12',
+    title: 'Added the story behind Android TV Debloat',
+    titleKey: 'changelog.androidTvDebloatStory',
+    description: 'How helping a relative fix their TV inspired a tool designed to make Android TV debloating easier to understand, with recovery in mind.',
+    descriptionKey: 'changelog.androidTvDebloatStoryDescription',
+    url: '/android-tv-debloat',
+    type: 'improved',
+  },
+  {
     id: 'slimdeer-rename-story',
     date: '2026-12-12',
     title: 'Renamed pngdeer to slimdeer and added its Tool Story',

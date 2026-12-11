@@ -2,6 +2,8 @@ import type { Locale } from '../config/locales'
 import type { DeepString } from './translate'
 
 const en = {
+  androidTvDebloatStory: 'Added the story behind Android TV Debloat',
+  androidTvDebloatStoryDescription: 'How helping a relative fix their TV inspired a tool designed to make Android TV debloating easier to understand, with recovery in mind.',
   slimdeerRename: 'Renamed pngdeer to slimdeer and added its Tool Story',
   slimdeerRenameDescription: "Following the upstream project's rename, we've updated the tool's name, URL, and discovery information. We've also added the story behind our integration of the open-source compression engine.",
   localLlmHardwareStory: 'Added the story behind Local LLM Hardware Calculator',
@@ -45,6 +47,8 @@ const en = {
 export const changelogCopy = {
   en,
   'zh-cn': {
+    androidTvDebloatStory: '新增 Android TV Debloat 背后的故事',
+    androidTvDebloatStoryDescription: '帮亲戚修电视时，我有了做这个工具的想法。我希望让人更容易看懂 Android TV 上的预装应用，在决定禁用之前先知道怎么恢复。',
     slimdeerRename: 'pngdeer 更名为 slimdeer，并新增工具故事',
     slimdeerRenameDescription: '随着上游项目更名，我们更新了工具名称、网址和工具目录，也记录了 Webify 为什么选择集成这款开源图片压缩引擎。',
     localLlmHardwareStory: '新增 Local LLM Hardware Calculator 背后的故事',
@@ -85,6 +89,8 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改进', fixed: '修复' },
   },
   'zh-tw': {
+    androidTvDebloatStory: '新增 Android TV Debloat 背後的故事',
+    androidTvDebloatStoryDescription: '一次幫親戚修電視的經驗，讓我想做個工具，幫大家看懂 Android TV 上的預載應用程式，並在停用前先準備好重新啟用的方法。',
     slimdeerRename: 'pngdeer 更名為 slimdeer，並新增工具故事',
     slimdeerRenameDescription: '配合上游專案更名，我們更新了工具名稱、網址與工具目錄，也記錄了 Webify 選擇整合這款開源圖片壓縮引擎的原因。',
     localLlmHardwareStory: '新增 Local LLM Hardware Calculator 背後的故事',
@@ -125,6 +131,8 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改進', fixed: '修正' },
   },
   ja: {
+    androidTvDebloatStory: 'Android TV Debloat の開発ストーリーを公開',
+    androidTvDebloatStoryDescription: '親戚のテレビの修理を手伝ったことがきっかけでした。Android TV のアプリを整理する手順を分かりやすくし、無効にする前に戻し方を確認できるようにした理由を紹介します。',
     slimdeerRename: 'pngdeer を slimdeer に改名し、ツールの開発ストーリーを公開',
     slimdeerRenameDescription: '元のプロジェクトの改名に合わせて、ツール名、URL、ツール一覧の情報を更新しました。Webify がこのオープンソースの圧縮エンジンを採用した経緯も紹介しています。',
     localLlmHardwareStory: 'Local LLM Hardware Calculator の開発ストーリーを公開',
@@ -165,6 +173,8 @@ export const changelogCopy = {
     types: { new: '新規', improved: '改善', fixed: '修正' },
   },
   es: {
+    androidTvDebloatStory: 'La historia detrás de Android TV Debloat',
+    androidTvDebloatStoryDescription: 'Ayudar a un familiar a arreglar su televisor me dio la idea de crear una herramienta para entender qué implica desactivar apps en Android TV y tener a mano una forma de reactivarlas si algo falla.',
     slimdeerRename: 'Cambiamos el nombre de pngdeer a slimdeer y contamos su historia',
     slimdeerRenameDescription: 'Tras el cambio de nombre del proyecto original, actualizamos el nombre de la herramienta, su URL y los directorios donde aparece. También contamos por qué integramos este motor de compresión de código abierto en Webify.',
     localLlmHardwareStory: 'La historia detrás de Local LLM Hardware Calculator',

@@ -14,6 +14,13 @@ export interface TokenRecord {
 
 export const tokenRecords: readonly TokenRecord[] = [
   {
+    id: 'codex-android-tv-debloat-story-20261212',
+    entryIds: ['android-tv-debloat-story'],
+    agent: 'Codex',
+    source: 'Codex task telemetry at verification checkpoint',
+    tokens: { input: 5260017, output: 21434, cached: 5138304 },
+  },
+  {
     id: 'codex-slimdeer-rename-story-20261212',
     entryIds: ['slimdeer-rename-story'],
     agent: 'Codex',
