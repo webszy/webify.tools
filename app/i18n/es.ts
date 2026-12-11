@@ -385,6 +385,16 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       seoDescription: 'Consulta los metadatos EXIF, GPS y de cámara de imágenes JPG, PNG y WebP en tu navegador. Los archivos no se suben nunca.',
     },
     'video-frame-extractor': {
+      story: {
+        author: 'Walter Sun — fundador de Webify',
+        paragraphs: [
+          'Estaba desarrollando una app para intercambiar caras en vídeos con IA. Al crear la API de la lista de reproducción, necesitaba una imagen de portada para mostrar cada vídeo en la página.',
+          'Quería elegir yo mismo el fotograma que serviría de portada para cada vídeo. Al fin y al cabo, el primer fotograma no siempre es el que mejor representa su contenido.',
+          'Solo necesitaba una herramienta sencilla para repasar un vídeo, elegir el momento adecuado y guardarlo como imagen. Por eso creé Video Frame Extractor.',
+          'Por desgracia, acabaron retirando la app. La pequeña herramienta que hice para ella sigue en Webify.',
+          'La app original ya no está, pero la herramienta sigue siendo útil.',
+        ],
+      },
       facts: {
         input: 'Vídeos que su navegador pueda decodificar; la compatibilidad depende del contenedor y del códec.',
         output: 'Fotogramas JPEG con la resolución original, descargables por separado o juntos en un ZIP.',

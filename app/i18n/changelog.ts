@@ -2,6 +2,8 @@ import type { Locale } from '../config/locales'
 import type { DeepString } from './translate'
 
 const en = {
+  videoFrameExtractorStory: 'Added the story behind Video Frame Extractor',
+  videoFrameExtractorStoryDescription: 'How a small tool originally built to create video playlist covers found a new purpose in Webify after the original app was taken down.',
   faviconGeneratorStory: 'Added the story behind Favicon Generator',
   faviconGeneratorStoryDescription: 'Why generating favicon assets becomes a repetitive task when building websites, and why we built a simple tool to make launching them a little easier.',
   androidTvDebloatStory: 'Added the story behind Android TV Debloat',
@@ -49,6 +51,8 @@ const en = {
 export const changelogCopy = {
   en,
   'zh-cn': {
+    videoFrameExtractorStory: '新增 Video Frame Extractor 背后的故事',
+    videoFrameExtractorStoryDescription: '为了给视频播放列表挑选封面，我做了一个小工具。原来的 App 下架后，它在 Webify 中有了新的用处。',
     faviconGeneratorStory: '新增 Favicon Generator 背后的故事',
     faviconGeneratorStoryDescription: '每做一个网站，都要为一个 Logo 准备多种尺寸的图标。这篇故事讲述了我们为什么开发这个小工具，让网站上线前少一项重复工作。',
     androidTvDebloatStory: '新增 Android TV Debloat 背后的故事',
@@ -93,6 +97,8 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改进', fixed: '修复' },
   },
   'zh-tw': {
+    videoFrameExtractorStory: '新增 Video Frame Extractor 背後的故事',
+    videoFrameExtractorStoryDescription: '為了替影片播放清單挑封面，我做了一個小工具。原來的 App 下架後，它在 Webify 裡有了新的用處。',
     faviconGeneratorStory: '新增 Favicon 產生器背後的故事',
     faviconGeneratorStoryDescription: '每做一個網站，都得為一個 Logo 準備多種尺寸的圖示。這篇故事記錄了我們開發這個小工具的原因，希望讓網站上線前少一項重複工作。',
     androidTvDebloatStory: '新增 Android TV Debloat 背後的故事',
@@ -137,6 +143,8 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改進', fixed: '修正' },
   },
   ja: {
+    videoFrameExtractorStory: 'Video Frame Extractor の開発ストーリーを公開',
+    videoFrameExtractorStoryDescription: '動画のプレイリストに使うカバー画像を選ぶために作った小さなツール。元のアプリが配信停止になった後、そのツールが Webify に残った経緯を紹介します。',
     faviconGeneratorStory: 'ファビコン作成ツールの開発ストーリーを公開',
     faviconGeneratorStoryDescription: 'サイトを作るたびに繰り返す、ロゴからのアイコンの書き出し。公開前のこのひと手間を減らすために、小さなツールを作った経緯を紹介します。',
     androidTvDebloatStory: 'Android TV Debloat の開発ストーリーを公開',
@@ -181,6 +189,8 @@ export const changelogCopy = {
     types: { new: '新規', improved: '改善', fixed: '修正' },
   },
   es: {
+    videoFrameExtractorStory: 'La historia detrás del extractor de fotogramas de vídeo',
+    videoFrameExtractorStoryDescription: 'Creé una pequeña herramienta para elegir las portadas de una lista de reproducción. Cuando retiraron la app original, la herramienta encontró un nuevo uso en Webify.',
     faviconGeneratorStory: 'La historia detrás del generador de favicons',
     faviconGeneratorStoryDescription: 'Contamos por qué preparar los mismos iconos se vuelve repetitivo al crear varios sitios y cómo nació una herramienta sencilla para facilitar su publicación.',
     androidTvDebloatStory: 'La historia detrás de Android TV Debloat',

@@ -393,6 +393,16 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       seoDescription: 'View EXIF, GPS, and camera metadata in JPG, PNG, and WebP images right in your browser. Files are never uploaded.',
     },
     'video-frame-extractor': {
+      story: {
+        author: 'Walter Sun — Founder of Webify',
+        paragraphs: [
+          'I was working on an AI video face-swapping app and building an API for its video playlist. Each video needed a cover image to display on the page.',
+          "I wanted to choose a specific frame from each video rather than simply use the first frame. After all, the first frame isn't necessarily the one that best represents the video.",
+          'All I really needed was a simple tool that would let me browse through a video, pick the right moment, and save it as an image. So I built Video Frame Extractor.',
+          'Unfortunately, the app was eventually taken down. But the little tool I built for it lives on in Webify.',
+          'The original app is gone, but the tool still has a purpose.',
+        ],
+      },
       facts: {
         input: 'Video files that your browser can decode; support depends on the container and codec.',
         output: 'Full-resolution JPEG frames, downloadable individually or together as a ZIP.',

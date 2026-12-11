@@ -14,6 +14,13 @@ export interface TokenRecord {
 
 export const tokenRecords: readonly TokenRecord[] = [
   {
+    id: 'codex-video-frame-extractor-story-20261212',
+    entryIds: ['video-frame-extractor-story'],
+    agent: 'Codex',
+    source: 'Codex task telemetry at verification checkpoint',
+    tokens: { input: 4766094, output: 28124, cached: 4487296 },
+  },
+  {
     id: 'codex-favicon-generator-story-20261212',
     entryIds: ['favicon-generator-story'],
     agent: 'Codex',

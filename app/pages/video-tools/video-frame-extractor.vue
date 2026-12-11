@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PreviewImage } from '~/components/image/types'
+import ToolStory from '~/components/tools/ToolStory.vue'
 import { ProcessingError } from '~/processing/errors'
 import type { ProcessingProgress } from '~/processing/types'
 import { VideoFrameExtractorProcessor } from '~/processing/video-frame-extractor/processor'
@@ -336,6 +337,7 @@ onBeforeUnmount(reset)
         </a>
       </template>
     </ImagePreviewer>
+    <ToolStory :story="tool.story" />
     <ToolsFacts id="video-frame-extractor" />
     <ToolsGuide id="video-frame-extractor" />
   </div>

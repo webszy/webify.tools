@@ -2086,6 +2086,22 @@ H.264 MP4 and VP8/VP9 WebM are checked using their contents and actual browser d
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
+**ONE TOOL, ONE STORY**
+
+###### Why we built this tool
+
+I was working on an AI video face-swapping app and building an API for its video playlist. Each video needed a cover image to display on the page.
+
+I wanted to choose a specific frame from each video rather than simply use the first frame. After all, the first frame isn't necessarily the one that best represents the video.
+
+All I really needed was a simple tool that would let me browse through a video, pick the right moment, and save it as an image. So I built Video Frame Extractor.
+
+Unfortunately, the app was eventually taken down. But the little tool I built for it lives on in Webify.
+
+The original app is gone, but the tool still has a purpose.
+
+Walter Sun — Founder of Webify
+
 ###### Choose a time interval or a target count
 
 - Use the interval when you need an image at a regular time step, such as one every two seconds. Sampling starts at the beginning. Increase the interval if the planned count exceeds 100.
@@ -4739,6 +4755,22 @@ TXT：默认按 UTF-8 读取，带 BOM 时也识别 UTF-16LE 或 UTF-16BE；Wind
 - 限制: 每次最多提取 100 帧。不支持的编解码器无法解码。大视频和多帧结果受设备内存限制；定位不保证精确到单帧。
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+**ONE TOOL, ONE STORY**
+
+###### 为什么我们开发了这个工具
+
+之前我开发过一款 AI 视频换脸 App。当时正在开发一个视频播放列表的 API，需要为每个视频准备一张封面图片，展示在页面上。
+
+我希望能够从视频中挑选某一帧作为封面，而不是直接使用视频的第一帧。毕竟，第一帧并不一定是最能代表视频内容的画面。
+
+我真正需要的只是一个简单的小工具，可以浏览视频、找到合适的画面，然后将这一帧保存为图片。于是，我开发了 Video Frame Extractor。
+
+可惜的是，那款 App 后来被下架了，但当初为了它开发的这个小工具，却在 Webify 中保留了下来。
+
+原来的 App 已经不在了，但这个工具依然有它的用处。
+
+Walter Sun — Webify 创始人
 
 ###### 按时间间隔或目标张数提取
 
@@ -7394,6 +7426,22 @@ TXT：預設以 UTF-8 讀取，遇到 BOM 時可辨識 UTF-16LE 或 UTF-16BE。W
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
+**ONE TOOL, ONE STORY**
+
+###### 我們為什麼開發這個工具
+
+之前我在開發一款 AI 影片換臉 App。寫影片播放清單的 API 時，我需要替每支影片準備一張封面圖，放在清單頁面上。
+
+我想自己從每支影片裡挑一張畫面當封面。畢竟，影片的第一個影格不一定最能代表它的內容。
+
+我需要的只是一個簡單的小工具，可以翻看影片裡的畫面，挑出合適的一格，再存成圖片。於是我做了 Video Frame Extractor。
+
+可惜那款 App 後來下架了，當初為它做的小工具卻留在了 Webify。
+
+原來的 App 已經不在了，這個工具還是有它的用處。
+
+Walter Sun — Webify 創辦人
+
 ###### 依時間間隔或指定張數擷取
 
 - 需要定時截取畫面時，選擇時間間隔，例如每兩秒擷取一張。取樣從影片開頭開始。若預計超過 100 張，請拉長間隔。
@@ -10048,6 +10096,22 @@ H.264のMP4とVP8/VP9のWebMに対応し、音声なしも扱えます。ファ�
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
+**ONE TOOL, ONE STORY**
+
+###### このツールを作った理由
+
+以前、AI で動画の顔を入れ替えるアプリを開発していました。動画のプレイリスト用の API を作っていたとき、一覧ページに載せるカバー画像が動画ごとに必要になりました。
+
+カバーに使う一枚は、それぞれの動画を見て自分で選びたいと思いました。最初のフレームが、その動画の内容をいちばんよく伝えるとは限らないからです。
+
+欲しかったのは、動画の場面を見比べて、気に入った一コマを画像として保存できるシンプルな道具でした。それで Video Frame Extractor を作りました。
+
+残念ながら、そのアプリは後に配信停止になりました。当時アプリのために作った小さなツールは、今も Webify に残っています。
+
+元のアプリはもうありませんが、このツールには今も使い道があります。
+
+Walter Sun — Webify 創業者
+
 ###### 時間間隔または枚数を指定する
 
 - 2 秒ごとなど一定の間隔で画像が必要なときは、時間間隔を指定します。先頭から抽出するので、予定枚数が 100 枚を超える場合は間隔を長くしてください。
@@ -12701,6 +12765,22 @@ MP4 con H.264 y WebM con VP8/VP9, incluidos videos sin audio. Se comprueban el c
 - Limitaciones: Hasta 100 fotogramas por extracción. Los códecs no compatibles no se pueden decodificar. Los vídeos grandes y muchos fotogramas dependen de la memoria del dispositivo; no se garantiza una búsqueda exacta por fotograma.
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+**ONE TOOL, ONE STORY**
+
+###### Por qué creamos esta herramienta
+
+Estaba desarrollando una app para intercambiar caras en vídeos con IA. Al crear la API de la lista de reproducción, necesitaba una imagen de portada para mostrar cada vídeo en la página.
+
+Quería elegir yo mismo el fotograma que serviría de portada para cada vídeo. Al fin y al cabo, el primer fotograma no siempre es el que mejor representa su contenido.
+
+Solo necesitaba una herramienta sencilla para repasar un vídeo, elegir el momento adecuado y guardarlo como imagen. Por eso creé Video Frame Extractor.
+
+Por desgracia, acabaron retirando la app. La pequeña herramienta que hice para ella sigue en Webify.
+
+La app original ya no está, pero la herramienta sigue siendo útil.
+
+Walter Sun — fundador de Webify
 
 ###### Elige un intervalo o una cantidad de imágenes
 

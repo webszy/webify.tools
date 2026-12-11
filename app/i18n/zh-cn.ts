@@ -387,6 +387,16 @@ export const messages = {
       seoDescription: '在浏览器中查看 JPG、PNG、WebP 图片的 EXIF、GPS 和相机信息，文件不会上传。',
     },
     'video-frame-extractor': {
+      story: {
+        author: 'Walter Sun — Webify 创始人',
+        paragraphs: [
+          '之前我开发过一款 AI 视频换脸 App。当时正在开发一个视频播放列表的 API，需要为每个视频准备一张封面图片，展示在页面上。',
+          '我希望能够从视频中挑选某一帧作为封面，而不是直接使用视频的第一帧。毕竟，第一帧并不一定是最能代表视频内容的画面。',
+          '我真正需要的只是一个简单的小工具，可以浏览视频、找到合适的画面，然后将这一帧保存为图片。于是，我开发了 Video Frame Extractor。',
+          '可惜的是，那款 App 后来被下架了，但当初为了它开发的这个小工具，却在 Webify 中保留了下来。',
+          '原来的 App 已经不在了，但这个工具依然有它的用处。',
+        ],
+      },
       facts: {
         input: '浏览器可以解码的视频文件；支持情况取决于容器和编解码器。',
         output: '原始分辨率的 JPEG 视频帧，可逐张下载或打包为 ZIP 下载。',

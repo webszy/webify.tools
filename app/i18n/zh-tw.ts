@@ -387,6 +387,16 @@ export const messages = {
       seoDescription: '在瀏覽器中查看 JPG、PNG、WebP 圖片的 EXIF、GPS 與相機資訊，檔案不會上傳。',
     },
     'video-frame-extractor': {
+      story: {
+        author: 'Walter Sun — Webify 創辦人',
+        paragraphs: [
+          '之前我在開發一款 AI 影片換臉 App。寫影片播放清單的 API 時，我需要替每支影片準備一張封面圖，放在清單頁面上。',
+          '我想自己從每支影片裡挑一張畫面當封面。畢竟，影片的第一個影格不一定最能代表它的內容。',
+          '我需要的只是一個簡單的小工具，可以翻看影片裡的畫面，挑出合適的一格，再存成圖片。於是我做了 Video Frame Extractor。',
+          '可惜那款 App 後來下架了，當初為它做的小工具卻留在了 Webify。',
+          '原來的 App 已經不在了，這個工具還是有它的用處。',
+        ],
+      },
       facts: {
         input: '瀏覽器可以解碼的影片檔案；支援情況取決於容器和編解碼器。',
         output: '原始解析度的 JPEG 影格，可逐張下載或打包為 ZIP 下載。',

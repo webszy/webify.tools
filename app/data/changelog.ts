@@ -13,6 +13,16 @@ export interface ChangelogEntry {
 
 export const changelogEntries: readonly ChangelogEntry[] = [
   {
+    id: 'video-frame-extractor-story',
+    date: '2026-12-12',
+    title: 'Added the story behind Video Frame Extractor',
+    titleKey: 'changelog.videoFrameExtractorStory',
+    description: 'How a small tool originally built to create video playlist covers found a new purpose in Webify after the original app was taken down.',
+    descriptionKey: 'changelog.videoFrameExtractorStoryDescription',
+    url: '/video-tools/video-frame-extractor',
+    type: 'improved',
+  },
+  {
     id: 'favicon-generator-story',
     date: '2026-12-12',
     title: 'Added the story behind Favicon Generator',
