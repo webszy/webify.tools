@@ -121,6 +121,10 @@ test('UTF-8 Markdown output is deterministic, complete and synchronized with che
   assert.throws(() => validateDocuments(duplicate, inventory), /every URL exactly once/)
   const stale = { ...documents, 'llms.txt': documents['llms.txt'] + '\n[Stale](https://webify.tools/en/missing)\n' }
   assert.throws(() => validateDocuments(stale, inventory), /nonpublic or stale link/)
+  const upstream = 'https://github.com/heydeer/slimdeer'
+  assert.equal(documents['llms-full.txt'].split(`](${upstream})`).length - 1, sources.locales.length)
+  const wrongSource = { ...documents, 'llms-full.txt': documents['llms-full.txt'].replace(upstream, `${upstream}-other`) }
+  assert.throws(() => validateDocuments(wrongSource, inventory), /Unexpected URL origin/)
 })
 
 test('the complete CLI works with network, DNS and socket APIs disabled and no Nuxt server', () => {

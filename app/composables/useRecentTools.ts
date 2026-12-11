@@ -1,4 +1,5 @@
 import { tools } from '~/data/tools'
+import { migrateLegacyPublicPath } from '~/utils/legacy-document-redirects'
 import { stripLocalePath } from '~/utils/locale'
 
 const storageKey = 'webify:recent-tools'
@@ -11,9 +12,10 @@ export function useRecentTools() {
     try {
       const saved: unknown = JSON.parse(localStorage.getItem(storageKey) || '[]')
       if (Array.isArray(saved)) {
-        recentToolUrls.value = [...new Set(saved.filter((url): url is string =>
-          typeof url === 'string' && tools.some(tool => tool.url === url),
-        ))].slice(0, limit)
+        const urls = saved.filter((url): url is string => typeof url === 'string')
+          .map(migrateLegacyPublicPath)
+          .filter(url => tools.some(tool => tool.url === url))
+        recentToolUrls.value = [...new Set(urls)].slice(0, limit)
       }
     }
     catch { /* Storage may be unavailable; the Dock still works in memory. */ }

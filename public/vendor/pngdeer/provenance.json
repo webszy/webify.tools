@@ -1,5 +1,6 @@
 {
-  "upstream": "https://github.com/heydeer/pngdeer",
+  "upstream": "https://github.com/heydeer/slimdeer",
+  "version": "0.2.1",
   "commit": "e7446d6e67d899fba2a0626338a9140ee33a436f",
   "threading": "single",
   "wasmBindgen": "0.2.129",

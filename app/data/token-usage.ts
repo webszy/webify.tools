@@ -14,6 +14,13 @@ export interface TokenRecord {
 
 export const tokenRecords: readonly TokenRecord[] = [
   {
+    id: 'codex-slimdeer-rename-story-20261212',
+    entryIds: ['slimdeer-rename-story'],
+    agent: 'Codex',
+    source: 'Codex task telemetry at verification checkpoint',
+    tokens: { input: 11955882, output: 42549, cached: 11779328 },
+  },
+  {
     id: 'codex-local-llm-hardware-calculator-story-20261212',
     entryIds: ['local-llm-hardware-calculator-story'],
     agent: 'Codex',

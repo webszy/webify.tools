@@ -45,7 +45,7 @@ Technical behavior is shared across locales. Each inventory entry below uses the
 - [Sprite Normal Map Generator](https://webify.tools/en/image-tools/sprite-normal-map-generator): Turn a PNG sprite or sprite sheet into a normal map. Tune the surface relief, move a light across the sprite, and export at the original pixel size.
 - [Crop Image](https://webify.tools/en/image-tools/crop-image): Crop images to a free area or a fixed aspect ratio in your browser.
 - [HEIC to JPG](https://webify.tools/en/image-tools/heic-to-jpg): Convert HEIC images to JPG directly in your browser.
-- [Compress Images with pngdeer](https://webify.tools/en/image-tools/compress-image-with-pngdeer): Compress PNG, animated APNG and JPEG images with automatic perceptual quality optimization, entirely in your browser.
+- [Compress Images with slimdeer](https://webify.tools/en/image-tools/compress-images-with-slimdeer): Automatically compress images with the open-source slimdeer engine, directly in your browser.
 - [PNG Optimizer](https://webify.tools/en/image-tools/png-optimizer): Optimize PNG images without losing image quality.
 - [App Icon Alpha Remover](https://webify.tools/en/image-tools/app-icon-alpha-remover): Remove alpha channels from PNG app icons. Create opaque RGB PNG files directly in your browser.
 - [Favicon Generator](https://webify.tools/en/favicon-generator): Turn one image into website favicons, an Apple Touch Icon, and PWA icons. Preview them and download a ready-to-use ZIP.
@@ -589,7 +589,7 @@ Savings depend on the image detail and how the original was encoded. An optimize
 
 **Can I compress animated images?**
 
-Compress Image accepts static images. Animated PNG (APNG) and animated WebP are rejected. The pngdeer tool below supports APNG.
+Compress Image accepts static images. Animated PNG (APNG) and animated WebP are rejected. The slimdeer tool below supports APNG.
 
 **Is my image uploaded?**
 
@@ -606,7 +606,7 @@ If the file cannot be read, choose a valid, static image. If compression fails a
 ###### Related tools
 
 - [PNG Optimizer](https://webify.tools/en/image-tools/png-optimizer): A dedicated lossless tool for static PNGs when decoded pixels and transparency must be preserved.
-- [Compress Images with pngdeer](https://webify.tools/en/image-tools/compress-image-with-pngdeer): Automatically balances visual quality and file size for PNG, animated APNG, and JPEG. Use it if some visual change is acceptable.
+- [Compress Images with slimdeer](https://webify.tools/en/image-tools/compress-images-with-slimdeer): Automatically balances visual quality and file size for PNG, animated APNG, and JPEG. Use it if some visual change is acceptable.
 - [Resize Image](https://webify.tools/en/image-tools/resize-image): Change width and height in pixels to fit a specific size or layout.
 - [Favicon Generator](https://webify.tools/en/favicon-generator): Turn your logo into browser favicons, Apple Touch Icons, and PWA icons.
 - [Palette Extractor](https://webify.tools/en/image-tools/palette-extractor): Extract the main colors from a photo or graphic.
@@ -696,7 +696,7 @@ Re-encoding a JPEG, WebP, or resized image drops source metadata. If the origina
 - [Resize Image](https://webify.tools/en/image-tools/resize-image): Set an exact width and height in pixels when the destination asks for dimensions rather than a file size.
 - [Image Converter](https://webify.tools/en/image-tools/convert-image): Change JPEG, PNG, and WebP when the limit is about format rather than bytes.
 - [PNG Optimizer](https://webify.tools/en/image-tools/png-optimizer): Optimize a static PNG losslessly when the pixels and transparency must stay the same.
-- [Compress Images with pngdeer](https://webify.tools/en/image-tools/compress-image-with-pngdeer): Balance visual quality and file size for PNG, animated APNG, and JPEG when some visual change is acceptable.
+- [Compress Images with slimdeer](https://webify.tools/en/image-tools/compress-images-with-slimdeer): Balance visual quality and file size for PNG, animated APNG, and JPEG when some visual change is acceptable.
 
 ##### Resize Image
 
@@ -1114,25 +1114,43 @@ Try the original file again in a browser with Worker support. If the encoding st
 - [Image Converter](https://webify.tools/en/image-tools/convert-image): Convert a JPG, PNG or WebP after the HEIC source has been decoded.
 - [Compress Image](https://webify.tools/en/image-tools/compress-image): Reduce the converted JPEG for a site with a file-size limit.
 
-##### Compress Images with pngdeer
+##### Compress Images with slimdeer
 
-- Canonical URL: [https://webify.tools/en/image-tools/compress-image-with-pngdeer](https://webify.tools/en/image-tools/compress-image-with-pngdeer)
-- Title: Compress Images with pngdeer Online | Webify
-- Description: Compress PNG, APNG and JPEG images locally with pngdeer. Automatic quality, original-format downloads and no image uploads.
+- Canonical URL: [https://webify.tools/en/image-tools/compress-images-with-slimdeer](https://webify.tools/en/image-tools/compress-images-with-slimdeer)
+- Title: Compress Images with slimdeer — Free Online Compression | Webify
+- Description: Compress images with slimdeer, formerly pngdeer. Automatically balance file size and visual quality directly in your browser. No uploads required.
 
 - Status: Available
 - Category: Image Tools
-- Purpose: Compress PNG, animated APNG and JPEG images with automatic perceptual quality optimization, entirely in your browser.
-- Input formats: PNG, APNG or JPEG. One file at a time.
+- Purpose: Automatically compress images with the open-source slimdeer engine, directly in your browser.
+- Input formats: One PNG, animated APNG or 8-bit RGB or grayscale JPEG at a time.
 - Output: Compressed PNG/APNG or JPEG in the original format; original bytes when no smaller.
 - How to use: Choose an image, compress with automatic quality, preview the result, and download.
 - Limitations: Up to 10 MiB, 8192 pixels per side and 4 million pixels (canvas pixels × frame count for APNG). Lossy compression may change colors or transparency. CMYK JPEG is not supported. Requires WebAssembly, Workers and sufficient memory. WebP is an upstream output option, not a supported input here.
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
-###### Powered by pngdeer
+**ONE TOOL, ONE STORY**
 
-pngdeer is an open-source PNG compression engine written in Rust. It uses perceptual quality metrics to find a balance between image quality and file size.
+###### Why we built this tool
+
+While building Webify, we're always looking for better ways to solve everyday problems. Sometimes, the best solution already exists in the open-source community.
+
+One project that caught our attention was pngdeer, an open-source image compression engine developed by heydeer. What interested us was its approach to compression: instead of asking users to guess the right quality settings, it automatically searches for a balance between file size and visual quality.
+
+We decided to bring this engine into Webify, making it available alongside our other image tools. No command line, no installation, and no need to upload your images.
+
+The original project has since been renamed to slimdeer, and we've updated our tool to reflect its new name.
+
+Not every tool needs to be built from scratch. Sometimes, building something useful means bringing existing work to more people and giving credit to the developers who made it possible.
+
+Powered by Open Source · slimdeer (formerly pngdeer) · Developed by heydeer · MIT License
+
+[View slimdeer on GitHub](https://github.com/heydeer/slimdeer)
+
+Compress Images with slimdeer is a browser-based image compression tool on Webify powered by the open-source slimdeer project, formerly known as pngdeer. It automatically searches for a balance between image size and visual quality while processing supported images locally on the user's device.
+
+The underlying compression engine is developed by heydeer and distributed under the MIT License.
 
 ###### Frequently asked questions
 
@@ -1140,11 +1158,11 @@ pngdeer is an open-source PNG compression engine written in Rust. It uses percep
 
 If the compressed file takes up as much space or more, the preview and download use the original bytes. A file that was already optimized can reach this outcome.
 
-**How does pngdeer compress PNG images?**
+**How does slimdeer compress PNG images?**
 
 It searches color palettes and dithering options, scores candidates using perceptual quality metrics, and selects a small result that meets its automatically chosen quality target.
 
-**Is pngdeer compression lossy?**
+**Is slimdeer compression lossy?**
 
 Yes. Color quantization may change colors and transparency. Preview the result before using it, and keep your original when exact pixels matter.
 
@@ -1152,13 +1170,19 @@ Yes. Color quantization may change colors and transparency. Preview the result b
 
 No. Your PNG is processed in a local browser Worker. The page and engine assets load from the site; image contents, filenames and metadata are not uploaded or saved.
 
-**What is the difference between pngdeer and lossless PNG optimization?**
+**What is the difference between slimdeer and lossless PNG optimization?**
 
-pngdeer can change pixel values to reduce file size. Lossless PNG optimization preserves decoded pixels by optimizing the encoding. Use PNG Optimizer when exact pixels are required.
+slimdeer can change pixel values to reduce file size. Lossless PNG optimization preserves decoded pixels by optimizing the encoding. Use PNG Optimizer when exact pixels are required.
 
 **Which input formats are supported?**
 
-pngdeer supports PNG, animated APNG and JPEG input. This tool keeps the source format and preserves APNG animation.
+slimdeer supports PNG, animated APNG and JPEG input. This tool keeps the source format and preserves APNG animation.
+
+**Is slimdeer the same project as pngdeer?**
+
+Yes. The original open-source project developed by heydeer was called pngdeer before version 0.3.0. It has since been renamed to slimdeer. Webify has updated the tool's name to reflect this change.
+
+This naming update does not necessarily mean that Webify has upgraded to the latest version of the compression engine. Webify still uses version 0.2.1.
 
 ##### PNG Optimizer
 
@@ -1188,7 +1212,7 @@ The optimizer can keep embedded metadata, and falling back to the original keeps
 
 ###### Related tools
 
-- [Compress Images with pngdeer](https://webify.tools/en/image-tools/compress-image-with-pngdeer): Try the APNG-compatible option when a visual change is acceptable.
+- [Compress Images with slimdeer](https://webify.tools/en/image-tools/compress-images-with-slimdeer): Try the APNG-compatible option when a visual change is acceptable.
 - [Remove Metadata](https://webify.tools/en/privacy-tools/remove-metadata): Strip nonessential metadata from a static image before sharing it.
 - [Compress Image to Target Size](https://webify.tools/en/image-tools/compress-image-to-target-size): When lossless optimization is not small enough, set a target size and try another format or smaller dimensions.
 
@@ -3187,7 +3211,7 @@ Token 总量反映与各提交日期关联的开发用量。
 
 **可以压缩动图吗？**
 
-本工具处理静态图片，会拒绝动态 PNG（APNG）和动态 WebP。如果要处理 APNG，可以使用下方的 pngdeer 工具。
+本工具处理静态图片，会拒绝动态 PNG（APNG）和动态 WebP。如果要处理 APNG，可以使用下方的 slimdeer 工具。
 
 **我的图片会被上传吗？**
 
@@ -3204,7 +3228,7 @@ JPEG 和 WebP 会重新编码，原图中的 EXIF 等元数据可能丢失。PNG
 ###### 相关工具
 
 - [PNG 优化](https://webify.tools/zh-cn/image-tools/png-optimizer): 专门无损优化静态 PNG，适合必须保留解码像素和透明度的素材。
-- [使用 pngdeer 压缩图片](https://webify.tools/zh-cn/image-tools/compress-image-with-pngdeer): 为 PNG、动态 APNG 和 JPEG 自动平衡视觉质量与文件大小，适合能接受一定视觉变化的素材。
+- [使用 slimdeer 压缩图片](https://webify.tools/zh-cn/image-tools/compress-images-with-slimdeer): 为 PNG、动态 APNG 和 JPEG 自动平衡视觉质量与文件大小，适合能接受一定视觉变化的素材。
 - [调整图片尺寸](https://webify.tools/zh-cn/image-tools/resize-image): 调整图片的像素宽高，使它符合指定尺寸或排版要求。
 - [Favicon 生成器](https://webify.tools/zh-cn/favicon-generator): 用标志制作浏览器图标、Apple 主屏幕图标和 PWA 图标。
 - [图片配色提取](https://webify.tools/zh-cn/image-tools/palette-extractor): 从照片或图形中提取主要颜色。
@@ -3294,7 +3318,7 @@ JPEG 和 WebP 会重新编码，原图中的 EXIF 等元数据可能丢失。PNG
 - [调整图片尺寸](https://webify.tools/zh-cn/image-tools/resize-image): 当对方要求的是像素宽高而不是文件大小时，设置精确尺寸。
 - [图片转换](https://webify.tools/zh-cn/image-tools/convert-image): 限制来自格式而不是字节数时，在 JPEG、PNG 和 WebP 之间转换。
 - [PNG 优化](https://webify.tools/zh-cn/image-tools/png-optimizer): 需要像素和透明度保持不变时，对静态 PNG 做无损优化。
-- [使用 pngdeer 压缩图片](https://webify.tools/zh-cn/image-tools/compress-image-with-pngdeer): 可以接受一定画面变化时，为 PNG、动态 APNG 和 JPEG 平衡画质与体积。
+- [使用 slimdeer 压缩图片](https://webify.tools/zh-cn/image-tools/compress-images-with-slimdeer): 可以接受一定画面变化时，为 PNG、动态 APNG 和 JPEG 平衡画质与体积。
 
 ##### 调整图片尺寸
 
@@ -3712,25 +3736,43 @@ PNG 是 1024 × 1024 像素的图片，适合分享或插入文档。SVG 是矢�
 - [图片转换](https://webify.tools/zh-cn/image-tools/convert-image): 将解码后得到的 JPG 转成 PNG 或 WebP 等格式。
 - [压缩图片](https://webify.tools/zh-cn/image-tools/compress-image): 平台限制文件大小时，进一步压缩转换后的 JPEG。
 
-##### 使用 pngdeer 压缩图片
+##### 使用 slimdeer 压缩图片
 
-- Canonical URL: [https://webify.tools/zh-cn/image-tools/compress-image-with-pngdeer](https://webify.tools/zh-cn/image-tools/compress-image-with-pngdeer)
-- Title: pngdeer 在线图片压缩：PNG、APNG、JPEG | Webify
-- Description: 使用 pngdeer 在本地压缩 PNG、APNG 动画和 JPEG。自动选择画质，保留原格式下载，无需上传图片。
+- Canonical URL: [https://webify.tools/zh-cn/image-tools/compress-images-with-slimdeer](https://webify.tools/zh-cn/image-tools/compress-images-with-slimdeer)
+- Title: 使用 slimdeer 免费在线压缩图片 | Webify
+- Description: 使用 slimdeer（原名 pngdeer）压缩图片。直接在浏览器中自动平衡文件大小与画质，无需上传。
 
 - Status: Available
 - Category: 图片工具
-- Purpose: 使用 pngdeer 自动优化感知画质，压缩 PNG、APNG 动画和 JPEG 图片，全程在浏览器本地完成。
-- 输入格式: PNG、APNG 或 JPEG，一次一个文件。
+- Purpose: 使用开源 slimdeer 引擎，在浏览器中自动压缩图片。
+- 输入格式: 一次可选择一张 PNG、APNG 动画或 8 位 RGB／灰度 JPEG 图片。
 - 输出结果: 保留原格式的 PNG/APNG 或 JPEG；结果未变小时保留原始文件。
 - 使用方法: 选择图片，使用自动画质压缩，预览结果后下载。
 - 限制: 最大 10 MiB、单边 8192 像素、总计 400 万像素（APNG 按画布像素 × 帧数计算）。有损压缩可能改变颜色和透明度。不支持 CMYK JPEG。需要 WebAssembly、Worker 和足够内存。WebP 是上游输出选项，不是此工具支持的输入格式。
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
-###### 由 pngdeer 驱动
+**ONE TOOL, ONE STORY**
 
-pngdeer 是使用 Rust 编写的开源 PNG 压缩引擎，通过感知画质指标平衡图片质量与文件大小。
+###### 为什么我们开发了这个工具
+
+在开发 Webify 的过程中，我们一直在寻找解决日常问题的更好方式。有时候，优秀的解决方案早已存在于开源社区中。
+
+pngdeer 就是其中一个吸引我们注意的项目。这是由 heydeer 开发的开源图片压缩引擎。它的压缩思路很有意思：不需要用户反复猜测应该设置怎样的压缩质量，而是自动寻找文件大小与视觉质量之间的平衡。
+
+于是，我们决定将这个压缩引擎集成到 Webify 中，让用户可以像使用其他图片工具一样直接使用它。不需要命令行，不需要安装软件，也不需要上传图片。
+
+后来，原始项目正式更名为 slimdeer，我们也将 Webify 中的工具更新为新的名称。
+
+并不是每一个工具都需要从头开发。有时候，让已有的优秀技术被更多人使用，并向创造这些技术的开发者致谢，本身就是一件有价值的事情。
+
+开源项目支持 · slimdeer（原名 pngdeer）· 由 heydeer 开发 · MIT 许可证
+
+[在 GitHub 上查看 slimdeer](https://github.com/heydeer/slimdeer)
+
+「使用 slimdeer 压缩图片」是 Webify 集成开源项目 slimdeer（原名 pngdeer）提供的浏览器工具。它在用户设备上处理支持的图片格式，自动寻找文件大小与画质之间的平衡。
+
+底层压缩引擎由 heydeer 开发，采用 MIT 许可证。
 
 ###### 常见问题
 
@@ -3738,11 +3780,11 @@ pngdeer 是使用 Rust 编写的开源 PNG 压缩引擎，通过感知画质指�
 
 如果压缩结果等于或大于原文件，预览和下载都使用原文件数据。已优化过的图片可能出现这种情况。
 
-**pngdeer 如何压缩 PNG？**
+**slimdeer 如何压缩 PNG？**
 
 它搜索不同调色板和抖动方案，通过感知画质指标评估候选结果，选择满足自动画质目标的较小文件。
 
-**pngdeer 是有损压缩吗？**
+**slimdeer 是有损压缩吗？**
 
 是。颜色量化可能改变颜色和透明度。使用前请预览结果；需要像素完全一致时，请保留原图。
 
@@ -3750,13 +3792,19 @@ pngdeer 是使用 Rust 编写的开源 PNG 压缩引擎，通过感知画质指�
 
 不会。PNG 在浏览器本地 Worker 中处理。网页和引擎资源会从网站加载，但图片内容、文件名和元数据不会上传或保存。
 
-**pngdeer 与 PNG 无损优化有什么区别？**
+**slimdeer 与 PNG 无损优化有什么区别？**
 
-pngdeer 可以通过改变像素值缩小文件，无损优化则通过改进编码保留解码后的像素。需要像素完全一致时，请使用 PNG Optimizer。
+slimdeer 可以通过改变像素值缩小文件，无损优化则通过改进编码保留解码后的像素。需要像素完全一致时，请使用 PNG Optimizer。
 
 **支持哪些输入格式？**
 
-pngdeer 支持 PNG、APNG 动画和 JPEG 输入。本工具保留原格式，并保留 APNG 动画。
+slimdeer 支持 PNG、APNG 动画和 JPEG 输入。本工具保留原格式，并保留 APNG 动画。
+
+**slimdeer 和 pngdeer 是同一个项目吗？**
+
+是的。由 heydeer 开发的原始开源项目在 v0.3.0 之前名为 pngdeer，之后正式更名为 slimdeer。Webify 同步更新了工具名称。
+
+此次名称更新并不意味着 Webify 已经升级至压缩引擎的最新版本。目前使用的仍是 0.2.1 版。
 
 ##### PNG 优化
 
@@ -3786,7 +3834,7 @@ pngdeer 支持 PNG、APNG 动画和 JPEG 输入。本工具保留原格式，并
 
 ###### 相关工具
 
-- [使用 pngdeer 压缩图片](https://webify.tools/zh-cn/image-tools/compress-image-with-pngdeer): 需要处理 APNG 且能接受画面变化时，使用支持动图的压缩工具。
+- [使用 slimdeer 压缩图片](https://webify.tools/zh-cn/image-tools/compress-images-with-slimdeer): 需要处理 APNG 且能接受画面变化时，使用支持动图的压缩工具。
 - [移除元数据](https://webify.tools/zh-cn/privacy-tools/remove-metadata): 分享静态图片前，移除不必要的元数据。
 - [压缩图片到指定大小](https://webify.tools/zh-cn/image-tools/compress-image-to-target-size): 无损优化后仍然太大时，设定目标大小，或改用其他格式、缩小尺寸。
 
@@ -5785,7 +5833,7 @@ Token 總量反映與各提交日期相關的開發用量。
 
 **可以壓縮動畫圖片嗎？**
 
-本工具處理靜態圖片，會拒絕動態 PNG（APNG）和動態 WebP。APNG 可使用下方的 pngdeer 工具。
+本工具處理靜態圖片，會拒絕動態 PNG（APNG）和動態 WebP。APNG 可使用下方的 slimdeer 工具。
 
 **我的圖片會上傳嗎？**
 
@@ -5802,7 +5850,7 @@ JPEG 和 WebP 會重新編碼，原圖中的 EXIF 等中繼資料可能遺失。
 ###### 相關工具
 
 - [PNG 最佳化](https://webify.tools/zh-tw/image-tools/png-optimizer): 專門無損最佳化靜態 PNG，適合必須保留解碼像素和透明度的素材。
-- [使用 pngdeer 壓縮圖片](https://webify.tools/zh-tw/image-tools/compress-image-with-pngdeer): 自動平衡 PNG、動態 APNG 和 JPEG 的視覺品質與檔案大小，適合能接受些許視覺變化的素材。
+- [使用 slimdeer 壓縮圖片](https://webify.tools/zh-tw/image-tools/compress-images-with-slimdeer): 自動平衡 PNG、動態 APNG 和 JPEG 的視覺品質與檔案大小，適合能接受些許視覺變化的素材。
 - [調整圖片尺寸](https://webify.tools/zh-tw/image-tools/resize-image): 調整圖片的像素寬高，以符合指定尺寸或版面要求。
 - [Favicon 產生器](https://webify.tools/zh-tw/favicon-generator): 用標誌製作瀏覽器圖示、Apple 主畫面圖示和 PWA 圖示。
 - [圖片配色擷取](https://webify.tools/zh-tw/image-tools/palette-extractor): 從照片或圖形擷取主要顏色。
@@ -5892,7 +5940,7 @@ JPEG 和 WebP 會重新編碼，原圖中的 EXIF 等中繼資料可能遺失。
 - [調整圖片尺寸](https://webify.tools/zh-tw/image-tools/resize-image): 當對方要求的是像素寬高而不是檔案大小時，設定精確尺寸。
 - [圖片轉換](https://webify.tools/zh-tw/image-tools/convert-image): 限制來自格式而不是位元組數時，在 JPEG、PNG 和 WebP 之間轉換。
 - [PNG 最佳化](https://webify.tools/zh-tw/image-tools/png-optimizer): 需要像素和透明度保持不變時，對靜態 PNG 做無損最佳化。
-- [使用 pngdeer 壓縮圖片](https://webify.tools/zh-tw/image-tools/compress-image-with-pngdeer): 可以接受一定畫面變化時，為 PNG、動態 APNG 和 JPEG 平衡畫質與體積。
+- [使用 slimdeer 壓縮圖片](https://webify.tools/zh-tw/image-tools/compress-images-with-slimdeer): 可以接受一定畫面變化時，為 PNG、動態 APNG 和 JPEG 平衡畫質與體積。
 
 ##### 調整圖片尺寸
 
@@ -6310,25 +6358,43 @@ PNG 是 1024 × 1024 像素的圖片，適合分享或插入文件。SVG 是向�
 - [圖片轉換](https://webify.tools/zh-tw/image-tools/convert-image): 將解碼後的 JPG 轉成 PNG 或 WebP 等格式。
 - [壓縮圖片](https://webify.tools/zh-tw/image-tools/compress-image): 目的地有檔案大小限制時，進一步壓縮轉出的 JPEG。
 
-##### 使用 pngdeer 壓縮圖片
+##### 使用 slimdeer 壓縮圖片
 
-- Canonical URL: [https://webify.tools/zh-tw/image-tools/compress-image-with-pngdeer](https://webify.tools/zh-tw/image-tools/compress-image-with-pngdeer)
-- Title: pngdeer 線上圖片壓縮：PNG、APNG、JPEG | Webify
-- Description: 使用 pngdeer 在本機壓縮 PNG、APNG 動畫與 JPEG。自動選擇畫質，保留原格式下載，無須上傳圖片。
+- Canonical URL: [https://webify.tools/zh-tw/image-tools/compress-images-with-slimdeer](https://webify.tools/zh-tw/image-tools/compress-images-with-slimdeer)
+- Title: 使用 slimdeer 免費線上壓縮圖片 | Webify
+- Description: 使用 slimdeer（原名 pngdeer）壓縮圖片。直接在瀏覽器中自動權衡檔案大小與畫質，無須上傳。
 
 - Status: Available
 - Category: 圖片工具
-- Purpose: 使用 pngdeer 自動最佳化感知畫質，壓縮 PNG、APNG 動畫與 JPEG 圖片，全程在瀏覽器本機完成。
-- 輸入格式: PNG、APNG 或 JPEG，一次一個檔案。
+- Purpose: 使用開放原始碼的 slimdeer 引擎，直接在瀏覽器中自動壓縮圖片。
+- 輸入格式: 一次可選一張 PNG、APNG 動畫或 8 位元 RGB／灰階 JPEG 圖片。
 - 輸出結果: 保留原格式的 PNG/APNG 或 JPEG；結果未變小時保留原始檔案。
 - 使用方法: 選擇圖片，以自動畫質壓縮，預覽結果後下載。
 - 限制: 最大 10 MiB、單邊 8192 像素、合計 400 萬像素（APNG 以畫布像素 × 影格數計算）。有損壓縮可能改變色彩與透明度。不支援 CMYK JPEG。需要 WebAssembly、Worker 及足夠記憶體。WebP 是上游輸出選項，不是此工具支援的輸入格式。
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
-###### 由 pngdeer 驅動
+**ONE TOOL, ONE STORY**
 
-pngdeer 是以 Rust 編寫的開放原始碼 PNG 壓縮引擎，透過感知畫質指標平衡圖片品質與檔案大小。
+###### 我們為什麼開發這個工具
+
+開發 Webify 時，我們一直在找更好的方法來解決日常問題。有時候，開源社群裡已經有人找到了好方法。
+
+pngdeer 就是其中一個吸引我們注意的專案。這是 heydeer 開發的開源圖片壓縮引擎。我們欣賞它選擇畫質的方式：使用者不必反覆猜測該選哪個設定，引擎會自動找出兼顧檔案大小與畫質的選項。
+
+於是，我們決定將這個引擎整合進 Webify，讓大家能像使用站上的其他圖片工具一樣，直接在瀏覽器裡壓縮圖片。無須使用指令列、安裝軟體或上傳圖片。
+
+後來，原專案更名為 slimdeer，我們也同步更新了 Webify 上的工具名稱。
+
+並非每一款工具都得從頭開發。有時候，讓更多人用得上既有的好技術，並且清楚標示誰開發了它，本身就很有價值。
+
+開源專案致謝 · slimdeer（原名 pngdeer）· 由 heydeer 開發 · MIT 授權條款
+
+[在 GitHub 上查看 slimdeer](https://github.com/heydeer/slimdeer)
+
+「使用 slimdeer 壓縮圖片」是 Webify 整合開放原始碼專案 slimdeer（原名 pngdeer）提供的瀏覽器工具。它會在使用者的裝置上處理支援的圖片格式，自動找出兼顧檔案大小與畫質的壓縮設定。
+
+底層壓縮引擎由 heydeer 開發，採用 MIT 授權條款。
 
 ###### 常見問題
 
@@ -6336,11 +6402,11 @@ pngdeer 是以 Rust 編寫的開放原始碼 PNG 壓縮引擎，透過感知畫�
 
 若壓縮後檔案大小等於或大於原檔，預覽和下載都會使用原檔的位元組。先前已最佳化的圖片可能出現這種情況。
 
-**pngdeer 如何壓縮 PNG？**
+**slimdeer 如何壓縮 PNG？**
 
 它搜尋不同調色盤與抖色方案，以感知畫質指標評估候選結果，選擇符合自動畫質目標的較小檔案。
 
-**pngdeer 是有損壓縮嗎？**
+**slimdeer 是有損壓縮嗎？**
 
 是。色彩量化可能改變色彩與透明度。使用前請預覽結果；需要像素完全相同時，請保留原圖。
 
@@ -6348,13 +6414,19 @@ pngdeer 是以 Rust 編寫的開放原始碼 PNG 壓縮引擎，透過感知畫�
 
 不會。PNG 在瀏覽器本機 Worker 中處理。網頁與引擎資源會從網站載入，但圖片內容、檔名及中繼資料不會上傳或儲存。
 
-**pngdeer 與 PNG 無損最佳化有什麼差別？**
+**slimdeer 與 PNG 無損最佳化有什麼差別？**
 
-pngdeer 可以透過改變像素值縮小檔案，無損最佳化則透過改善編碼保留解碼後的像素。需要像素完全相同時，請使用 PNG Optimizer。
+slimdeer 可以透過改變像素值縮小檔案，無損最佳化則透過改善編碼保留解碼後的像素。需要像素完全相同時，請使用 PNG Optimizer。
 
 **支援哪些輸入格式？**
 
-pngdeer 支援 PNG、APNG 動畫與 JPEG 輸入。本工具保留原格式，並保留 APNG 動畫。
+slimdeer 支援 PNG、APNG 動畫與 JPEG 輸入。本工具保留原格式，並保留 APNG 動畫。
+
+**slimdeer 和 pngdeer 是同一個專案嗎？**
+
+是的。heydeer 開發的這個開源專案在 v0.3.0 之前叫做 pngdeer，從該版本起更名為 slimdeer。Webify 也同步更新了工具名稱。
+
+Webify 仍使用 0.2.1 版壓縮引擎。
 
 ##### PNG 最佳化
 
@@ -6384,7 +6456,7 @@ pngdeer 支援 PNG、APNG 動畫與 JPEG 輸入。本工具保留原格式，並
 
 ###### 相關工具
 
-- [使用 pngdeer 壓縮圖片](https://webify.tools/zh-tw/image-tools/compress-image-with-pngdeer): 要壓縮 APNG 且能接受畫面變化時，選擇支援動畫的工具。
+- [使用 slimdeer 壓縮圖片](https://webify.tools/zh-tw/image-tools/compress-images-with-slimdeer): 要壓縮 APNG 且能接受畫面變化時，選擇支援動畫的工具。
 - [移除中繼資料](https://webify.tools/zh-tw/privacy-tools/remove-metadata): 分享靜態圖片前，移除不必要的中繼資料。
 - [壓縮圖片到指定大小](https://webify.tools/zh-tw/image-tools/compress-image-to-target-size): 無損最佳化後仍然太大時，設定目標大小，或改用其他格式、縮小尺寸。
 
@@ -8383,7 +8455,7 @@ Webify は、ブラウザ内で安定してローカル処理できる形式を�
 
 **アニメーション画像を圧縮できますか？**
 
-このツールは静止画像に対応しています。アニメーションPNG（APNG）とアニメーションWebPは読み込めません。APNGには下のpngdeerツールを使えます。
+このツールは静止画像に対応しています。アニメーションPNG（APNG）とアニメーションWebPは読み込めません。APNGには下のslimdeerツールを使えます。
 
 **画像はアップロードされますか？**
 
@@ -8400,7 +8472,7 @@ JPEGとWebPは再エンコードされるため、EXIFなどのメタデータ�
 ###### 関連ツール
 
 - [PNG 最適化](https://webify.tools/ja/image-tools/png-optimizer): 静止PNG専用の可逆最適化ツール。デコード後のピクセルと透明度を維持したいときに使えます。
-- [pngdeer で画像を圧縮](https://webify.tools/ja/image-tools/compress-image-with-pngdeer): PNG、アニメーションAPNG、JPEGの見た目とファイルサイズのバランスを自動調整します。多少の見た目の変化を許容できる場合に適しています。
+- [slimdeer で画像を圧縮](https://webify.tools/ja/image-tools/compress-images-with-slimdeer): PNG、アニメーションAPNG、JPEGの見た目とファイルサイズのバランスを自動調整します。多少の見た目の変化を許容できる場合に適しています。
 - [画像をリサイズ](https://webify.tools/ja/image-tools/resize-image): 指定サイズやレイアウトに合わせて、画像の幅と高さをピクセル単位で変更できます。
 - [ファビコン作成ツール](https://webify.tools/ja/favicon-generator): ロゴからファビコン、Appleのホーム画面アイコン、PWAアイコンを作成できます。
 - [画像の配色抽出](https://webify.tools/ja/image-tools/palette-extractor): 写真やイラストの主な色を抽出します。
@@ -8490,7 +8562,7 @@ JPEG、WebP、縮小した画像を再エンコードすると、元のメタデ
 - [画像をリサイズ](https://webify.tools/ja/image-tools/resize-image): 必要なのがファイルサイズではなく幅と高さのときは、ピクセル寸法を指定します。
 - [画像変換](https://webify.tools/ja/image-tools/convert-image): 制限が容量ではなく形式のときは、JPEG、PNG、WebP を変換します。
 - [PNG 最適化](https://webify.tools/ja/image-tools/png-optimizer): ピクセルと透明を維持したまま、静止 PNG を可逆最適化します。
-- [pngdeer で画像を圧縮](https://webify.tools/ja/image-tools/compress-image-with-pngdeer): 見た目の変化を許容できるとき、PNG、アニメーション APNG、JPEG の画質と容量を調整します。
+- [slimdeer で画像を圧縮](https://webify.tools/ja/image-tools/compress-images-with-slimdeer): 見た目の変化を許容できるとき、PNG、アニメーション APNG、JPEG の画質と容量を調整します。
 
 ##### 画像をリサイズ
 
@@ -8908,25 +8980,43 @@ Worker 対応のブラウザーで元ファイルを開き直してください�
 - [画像変換](https://webify.tools/ja/image-tools/convert-image): 変換済みの JPG を PNG や WebP に書き出します。
 - [画像を圧縮](https://webify.tools/ja/image-tools/compress-image): 提出先の容量制限に合わせて変換後の JPEG を圧縮します。
 
-##### pngdeer で画像を圧縮
+##### slimdeer で画像を圧縮
 
-- Canonical URL: [https://webify.tools/ja/image-tools/compress-image-with-pngdeer](https://webify.tools/ja/image-tools/compress-image-with-pngdeer)
-- Title: pngdeer で画像圧縮：PNG・APNG・JPEG | Webify
-- Description: pngdeer で PNG、APNG、JPEG をローカル圧縮。画質を自動調整し、元の形式でダウンロード。画像のアップロードは不要です。
+- Canonical URL: [https://webify.tools/ja/image-tools/compress-images-with-slimdeer](https://webify.tools/ja/image-tools/compress-images-with-slimdeer)
+- Title: slimdeer で画像を無料オンライン圧縮 | Webify
+- Description: slimdeer（旧称 pngdeer）で画像を圧縮。ファイルサイズと画質のバランスをブラウザー内で自動調整します。画像のアップロードは不要です。
 
 - Status: Available
 - Category: 画像ツール
-- Purpose: PNG、アニメーション APNG、JPEG を自動の知覚画質最適化で圧縮。すべてブラウザー内で処理します。
-- 入力形式: PNG、APNG または JPEG を 1 ファイルずつ。
+- Purpose: オープンソースの slimdeer を使い、ブラウザー上で画像を自動圧縮します。
+- 入力形式: PNG、アニメーション APNG、8 ビットの RGB またはグレースケールの JPEG を 1 ファイルずつ。
 - 出力: 元の形式の PNG/APNG または JPEG。小さくならない場合は元ファイル。
 - 使い方: 画像を選び、自動画質で圧縮し、結果をプレビューしてダウンロードします。
 - 制限: 最大 10 MiB、各辺 8192 ピクセル、合計 400 万画素（APNG はキャンバス画素数 × フレーム数）。色や透明度が変わる場合があります。CMYK JPEG は非対応です。WebAssembly、Worker と十分なメモリが必要です。WebP は上流の出力形式であり、このツールの入力形式ではありません。
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
-###### pngdeer を使用
+**ONE TOOL, ONE STORY**
 
-pngdeer は Rust で書かれたオープンソースの PNG 圧縮エンジンです。知覚的な画質指標を用いて、画質とファイルサイズのバランスを調整します。
+###### このツールを作った理由
+
+Webify を作りながら、私たちは日々のちょっとした困りごとを解決する方法を探しています。オープンソースのコミュニティに、すでに良い答えがあることもあります。
+
+その一つが、heydeer が開発したオープンソースの画像圧縮エンジン、pngdeer でした。特にひかれたのは画質の決め方です。利用者が設定を何度も試す手間を省き、エンジンがファイルサイズと見た目のバランスを自動で探ってくれます。
+
+そこで、このエンジンを Webify に組み込み、ほかの画像ツールと同じようにブラウザーから使えるようにしました。コマンドを打ったり、ソフトをインストールしたり、画像をアップロードしたりする必要はありません。
+
+その後、元のプロジェクトが slimdeer に改名したのに合わせて、Webify のツール名も変更しました。
+
+すべてのツールを一から作る必要はありません。すでにある技術をより多くの人に届け、その開発者の仕事をきちんと紹介する。それも私たちにできることです。
+
+オープンソースへの謝辞 · slimdeer（旧称 pngdeer）· 開発者 heydeer · MIT ライセンス
+
+[GitHub で slimdeer を見る](https://github.com/heydeer/slimdeer)
+
+「slimdeer で画像を圧縮」は、Webify がオープンソースの slimdeer（旧称 pngdeer）を組み込んだブラウザー用ツールです。対応する画像を端末内で処理し、ファイルサイズと画質のバランスを自動で探ります。
+
+圧縮エンジンの開発者は heydeer で、MIT ライセンスで配布されています。
 
 ###### よくある質問
 
@@ -8934,11 +9024,11 @@ pngdeer は Rust で書かれたオープンソースの PNG 圧縮エンジン�
 
 圧縮しても小さくならない場合は、元のファイルをプレビューとダウンロードに使います。すでに最適化済みの画像では、この結果になることがあります。
 
-**pngdeer はどのように PNG を圧縮しますか？**
+**slimdeer はどのように PNG を圧縮しますか？**
 
 パレットとディザリングの候補を探索し、知覚的な画質指標で評価して、自動設定した画質目標を満たす小さなファイルを選びます。
 
-**pngdeer は非可逆圧縮ですか？**
+**slimdeer は非可逆圧縮ですか？**
 
 はい。色の量子化により、色や透明度が変わる場合があります。使用前にプレビューを確認し、厳密な画素保持が必要な場合は元画像を残してください。
 
@@ -8948,11 +9038,17 @@ pngdeer は Rust で書かれたオープンソースの PNG 圧縮エンジン�
 
 **可逆 PNG 最適化との違いは？**
 
-pngdeer は画素値を変えてファイルサイズを削減できます。可逆最適化は符号化を改善し、復号後の画素を保持します。画素の完全な保持には PNG Optimizer を使用してください。
+slimdeer は画素値を変えてファイルサイズを削減できます。可逆最適化は符号化を改善し、復号後の画素を保持します。画素の完全な保持には PNG Optimizer を使用してください。
 
 **対応する入力形式は？**
 
-pngdeer は PNG、APNG アニメーション、JPEG の入力に対応します。このツールでは元の形式と APNG のアニメーションを保持します。
+slimdeer は PNG、APNG アニメーション、JPEG の入力に対応します。このツールでは元の形式と APNG のアニメーションを保持します。
+
+**slimdeer と pngdeer は同じプロジェクトですか？**
+
+はい。heydeer が開発したこのオープンソースプロジェクトは、v0.3.0 より前は pngdeer という名前でした。slimdeer への改名に合わせて、Webify のツール名も変更しました。
+
+Webify が使用している圧縮エンジンのバージョンは引き続き 0.2.1 です。
 
 ##### PNG 最適化
 
@@ -8982,7 +9078,7 @@ pngdeer は PNG、APNG アニメーション、JPEG の入力に対応します�
 
 ###### 関連ツール
 
-- [pngdeer で画像を圧縮](https://webify.tools/ja/image-tools/compress-image-with-pngdeer): 画質の変化を許容できる APNG の圧縮に使えます。
+- [slimdeer で画像を圧縮](https://webify.tools/ja/image-tools/compress-images-with-slimdeer): 画質の変化を許容できる APNG の圧縮に使えます。
 - [メタデータを削除](https://webify.tools/ja/privacy-tools/remove-metadata): 共有する静止画から不要なメタデータを取り除きます。
 - [指定サイズへ画像を圧縮](https://webify.tools/ja/image-tools/compress-image-to-target-size): 可逆圧縮では足りないとき、目標サイズを指定し、別の形式や小さい寸法を試せます。
 
@@ -10981,7 +11077,7 @@ El ahorro depende del detalle de la imagen y de cómo se codificó el original. 
 
 **¿Puedo comprimir imágenes animadas?**
 
-Esta herramienta admite imágenes estáticas. Rechaza los PNG animados (APNG) y los WebP animados. Para APNG, puedes usar la herramienta pngdeer de abajo.
+Esta herramienta admite imágenes estáticas. Rechaza los PNG animados (APNG) y los WebP animados. Para APNG, puedes usar la herramienta slimdeer de abajo.
 
 **¿Se sube mi imagen a un servidor?**
 
@@ -10998,7 +11094,7 @@ Si el archivo no se puede leer, elige una imagen estática válida. Si falla la 
 ###### Herramientas relacionadas
 
 - [Optimizador de PNG](https://webify.tools/es/image-tools/png-optimizer): Optimización sin pérdida para PNG estáticos cuando necesitas conservar los píxeles decodificados y la transparencia.
-- [Comprimir imágenes con pngdeer](https://webify.tools/es/image-tools/compress-image-with-pngdeer): Equilibra automáticamente calidad visual y tamaño en PNG, APNG animados y JPEG. Úsala si puedes aceptar algunos cambios visuales.
+- [Comprimir imágenes con slimdeer](https://webify.tools/es/image-tools/compress-images-with-slimdeer): Equilibra automáticamente calidad visual y tamaño en PNG, APNG animados y JPEG. Úsala si puedes aceptar algunos cambios visuales.
 - [Cambiar tamaño de imagen](https://webify.tools/es/image-tools/resize-image): Cambia el ancho y el alto en píxeles para ajustarlos a un tamaño o diseño concreto.
 - [Generador de favicons](https://webify.tools/es/favicon-generator): Convierte tu logotipo en favicons, iconos Apple Touch e iconos PWA.
 - [Extractor de paletas](https://webify.tools/es/image-tools/palette-extractor): Extrae los colores principales de una foto o un gráfico.
@@ -11088,7 +11184,7 @@ Volver a codificar un JPEG, un WebP o una imagen redimensionada elimina los meta
 - [Cambiar tamaño de imagen](https://webify.tools/es/image-tools/resize-image): Indica un ancho y un alto exactos en píxeles cuando el destino pide dimensiones y no un peso.
 - [Convertidor de imágenes](https://webify.tools/es/image-tools/convert-image): Cambia entre JPEG, PNG y WebP cuando el límite es de formato y no de bytes.
 - [Optimizador de PNG](https://webify.tools/es/image-tools/png-optimizer): Optimiza un PNG estático sin pérdida cuando los píxeles y la transparencia deben permanecer.
-- [Comprimir imágenes con pngdeer](https://webify.tools/es/image-tools/compress-image-with-pngdeer): Equilibra calidad visual y tamaño en PNG, APNG animado y JPEG cuando puedes aceptar cambios visuales.
+- [Comprimir imágenes con slimdeer](https://webify.tools/es/image-tools/compress-images-with-slimdeer): Equilibra calidad visual y tamaño en PNG, APNG animado y JPEG cuando puedes aceptar cambios visuales.
 
 ##### Cambiar tamaño de imagen
 
@@ -11506,25 +11602,43 @@ Vuelve a seleccionar el original en un navegador que admita Workers. Si sigue fa
 - [Convertidor de imágenes](https://webify.tools/es/image-tools/convert-image): Convierte el JPG obtenido a PNG o WebP.
 - [Comprimir imagen](https://webify.tools/es/image-tools/compress-image): Reduce el peso del JPEG convertido si el destino limita el tamaño del archivo.
 
-##### Comprimir imágenes con pngdeer
+##### Comprimir imágenes con slimdeer
 
-- Canonical URL: [https://webify.tools/es/image-tools/compress-image-with-pngdeer](https://webify.tools/es/image-tools/compress-image-with-pngdeer)
-- Title: Comprimir imágenes con pngdeer: PNG, APNG y JPEG | Webify
-- Description: Comprime PNG, APNG y JPEG localmente con pngdeer. Calidad automática, descarga en el formato original y sin subir imágenes.
+- Canonical URL: [https://webify.tools/es/image-tools/compress-images-with-slimdeer](https://webify.tools/es/image-tools/compress-images-with-slimdeer)
+- Title: Comprimir imágenes con slimdeer gratis en línea | Webify
+- Description: Comprime imágenes con slimdeer, antes llamado pngdeer. El motor equilibra automáticamente el tamaño y la calidad visual en tu navegador, sin subir archivos.
 
 - Status: Available
 - Category: Herramientas de imagen
-- Purpose: Comprime PNG, APNG animados y JPEG con optimización automática de calidad perceptual, directamente en tu navegador.
-- Formatos de entrada: Un archivo PNG, APNG o JPEG a la vez.
+- Purpose: Comprime imágenes automáticamente en tu navegador con el motor de código abierto slimdeer.
+- Formatos de entrada: Un PNG, APNG animado o JPEG de 8 bits en RGB o en escala de grises por vez.
 - Resultado: PNG/APNG o JPEG en el formato original; se conserva el original si no se reduce.
 - Cómo usar: Elige una imagen, comprímela con calidad automática, revisa la vista previa y descárgala.
 - Limitaciones: Hasta 10 MiB, 8192 píxeles por lado y 4 millones de píxeles totales (lienzo × fotogramas en APNG). Puede cambiar colores y transparencia. No se admite JPEG CMYK. Requiere WebAssembly, Workers y memoria suficiente. WebP es una opción de salida del motor, no una entrada admitida aquí.
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
 
-###### Con tecnología de pngdeer
+**ONE TOOL, ONE STORY**
 
-pngdeer es un motor de compresión PNG de código abierto escrito en Rust. Utiliza métricas de calidad perceptual para equilibrar la calidad de imagen y el tamaño del archivo.
+###### Por qué creamos esta herramienta
+
+Al crear Webify, siempre buscamos mejores formas de resolver los problemas de cada día. A veces, la comunidad de código abierto ya ha dado con una buena solución.
+
+Uno de los proyectos que nos llamó la atención fue pngdeer, un motor de compresión de imágenes de código abierto desarrollado por heydeer. Nos gustó cómo elegía la calidad: en vez de pedirte que probaras distintos ajustes, el propio motor buscaba un equilibrio entre el tamaño del archivo y la calidad visual.
+
+Decidimos integrar este motor en Webify para que pudieras usarlo junto con nuestras otras herramientas de imagen. No hace falta usar la línea de comandos, instalar programas ni subir tus imágenes.
+
+Más adelante, el proyecto pasó a llamarse slimdeer y actualizamos el nombre de nuestra herramienta para reflejar el cambio.
+
+No siempre hace falta crear una herramienta desde cero. A veces, lo más útil que podemos hacer es acercar un proyecto existente a más personas y dar crédito a quienes lo hicieron posible.
+
+Con tecnología de código abierto · slimdeer (antes pngdeer) · Desarrollado por heydeer · Licencia MIT
+
+[Ver slimdeer en GitHub](https://github.com/heydeer/slimdeer)
+
+Comprimir imágenes con slimdeer es una herramienta de Webify que integra el proyecto de código abierto slimdeer, antes llamado pngdeer. Procesa las imágenes compatibles en el dispositivo del usuario y busca automáticamente un equilibrio entre el tamaño del archivo y la calidad visual.
+
+El motor de compresión fue desarrollado por heydeer y se distribuye bajo la licencia MIT.
 
 ###### Preguntas frecuentes
 
@@ -11532,11 +11646,11 @@ pngdeer es un motor de compresión PNG de código abierto escrito en Rust. Utili
 
 Si el archivo comprimido ocupa lo mismo o más, la vista previa y la descarga usan el original. Puede ocurrir con imágenes que ya estaban optimizadas.
 
-**¿Cómo comprime pngdeer las imágenes PNG?**
+**¿Cómo comprime slimdeer las imágenes PNG?**
 
 Explora paletas y opciones de tramado, evalúa los resultados con métricas perceptuales y selecciona un archivo pequeño que alcance el objetivo de calidad elegido automáticamente.
 
-**¿La compresión de pngdeer tiene pérdida?**
+**¿La compresión de slimdeer tiene pérdida?**
 
 Sí. La cuantización puede cambiar colores y transparencia. Revisa la vista previa y conserva el original cuando necesites píxeles exactos.
 
@@ -11546,11 +11660,17 @@ No. El PNG se procesa en un Worker local del navegador. La página y el motor se
 
 **¿En qué se diferencia de la optimización PNG sin pérdida?**
 
-pngdeer puede cambiar los píxeles para reducir el tamaño. La optimización sin pérdida mejora la codificación y conserva los píxeles decodificados. Usa PNG Optimizer si necesitas píxeles exactos.
+slimdeer puede cambiar los píxeles para reducir el tamaño. La optimización sin pérdida mejora la codificación y conserva los píxeles decodificados. Usa PNG Optimizer si necesitas píxeles exactos.
 
 **¿Qué formatos de entrada se admiten?**
 
-pngdeer admite PNG, APNG animado y JPEG como entrada. Esta herramienta conserva el formato y la animación APNG.
+slimdeer admite PNG, APNG animado y JPEG como entrada. Esta herramienta conserva el formato y la animación APNG.
+
+**¿Son slimdeer y pngdeer el mismo proyecto?**
+
+Sí. El proyecto de código abierto desarrollado por heydeer se llamaba pngdeer antes de la versión 0.3.0. Desde esa versión se llama slimdeer, y Webify ha actualizado el nombre de la herramienta.
+
+Webify sigue utilizando la versión 0.2.1 del motor de compresión.
 
 ##### Optimizador de PNG
 
@@ -11580,7 +11700,7 @@ La optimización puede conservar los metadatos incrustados. Si devuelve el origi
 
 ###### Herramientas relacionadas
 
-- [Comprimir imágenes con pngdeer](https://webify.tools/es/image-tools/compress-image-with-pngdeer): Comprime APNG si puedes aceptar cambios en la imagen.
+- [Comprimir imágenes con slimdeer](https://webify.tools/es/image-tools/compress-images-with-slimdeer): Comprime APNG si puedes aceptar cambios en la imagen.
 - [Quitar metadatos](https://webify.tools/es/privacy-tools/remove-metadata): Quita los metadatos prescindibles de una imagen fija antes de compartirla.
 - [Comprimir imagen a un tamaño](https://webify.tools/es/image-tools/compress-image-to-target-size): Si la optimización sin pérdida no basta, fija un tamaño y prueba otro formato o dimensiones menores.
 
@@ -13112,6 +13232,8 @@ No eligible sitemap pages are omitted. The following known paths are outside the
 - `/refund-policy`: Unpublished policy; noindex.
 - `/video-tools/extract-video-frames`: Legacy redirect to its registered canonical tool.
 - `/metadata-tools/remove-metadata`: Legacy redirect to its registered canonical tool.
+- `/image-tools/compress-image-with-pngdeer`: Legacy redirect to its registered canonical tool.
+- `/compress-image-with-pngdeer`: Legacy redirect to its registered canonical tool.
 
 The short URLs `/save-your-paper` and `/chinese-homework-printer` serve their English pages directly. Their canonical URLs use `/en/`. Legacy /pdf-tools routes redirect to Document Tools, and the old /en/ homepage redirects to /. APIs, assets, account/billing endpoints, invalid locales and unknown paths are not public indexable pages.
 

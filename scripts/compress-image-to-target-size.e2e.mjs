@@ -623,7 +623,7 @@ try {
     '/en/image-tools/resize-image',
     '/en/image-tools/convert-image',
     '/en/image-tools/png-optimizer',
-    '/en/image-tools/compress-image-with-pngdeer',
+    '/en/image-tools/compress-images-with-slimdeer',
   ]) {
     const response = await page.goto(`${origin}${path}`, { waitUntil: 'domcontentloaded' })
     assert.equal(response?.status(), 200, path)

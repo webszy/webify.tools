@@ -2,6 +2,8 @@ import type { Locale } from '../config/locales'
 import type { DeepString } from './translate'
 
 const en = {
+  slimdeerRename: 'Renamed pngdeer to slimdeer and added its Tool Story',
+  slimdeerRenameDescription: "Following the upstream project's rename, we've updated the tool's name, URL, and discovery information. We've also added the story behind our integration of the open-source compression engine.",
   localLlmHardwareStory: 'Added the story behind Local LLM Hardware Calculator',
   localLlmHardwareStoryDescription: 'Why we designed a two-way calculator to help people understand model memory requirements and discover what their existing hardware might be able to run.',
   sensitiveFileRedactorStory: 'Added the story behind Sensitive File Redactor',
@@ -43,6 +45,8 @@ const en = {
 export const changelogCopy = {
   en,
   'zh-cn': {
+    slimdeerRename: 'pngdeer 更名为 slimdeer，并新增工具故事',
+    slimdeerRenameDescription: '随着上游项目更名，我们更新了工具名称、网址和工具目录，也记录了 Webify 为什么选择集成这款开源图片压缩引擎。',
     localLlmHardwareStory: '新增 Local LLM Hardware Calculator 背后的故事',
     localLlmHardwareStoryDescription: '为什么把计算器设计成两个方向？因为有人想知道一个模型需要多少内存，也有人想知道手上的电脑可以尝试哪些模型。',
     sensitiveFileRedactorStory: '新增 Sensitive File Redactor 背后的故事',
@@ -81,6 +85,8 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改进', fixed: '修复' },
   },
   'zh-tw': {
+    slimdeerRename: 'pngdeer 更名為 slimdeer，並新增工具故事',
+    slimdeerRenameDescription: '配合上游專案更名，我們更新了工具名稱、網址與工具目錄，也記錄了 Webify 選擇整合這款開源圖片壓縮引擎的原因。',
     localLlmHardwareStory: '新增 Local LLM Hardware Calculator 背後的故事',
     localLlmHardwareStoryDescription: '為什麼讓計算器支援兩個方向？因為有人想知道一個模型需要多少記憶體，也有人想知道手邊的電腦可以試試哪些模型。',
     sensitiveFileRedactorStory: '新增 Sensitive File Redactor 背後的故事',
@@ -119,6 +125,8 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改進', fixed: '修正' },
   },
   ja: {
+    slimdeerRename: 'pngdeer を slimdeer に改名し、ツールの開発ストーリーを公開',
+    slimdeerRenameDescription: '元のプロジェクトの改名に合わせて、ツール名、URL、ツール一覧の情報を更新しました。Webify がこのオープンソースの圧縮エンジンを採用した経緯も紹介しています。',
     localLlmHardwareStory: 'Local LLM Hardware Calculator の開発ストーリーを公開',
     localLlmHardwareStoryDescription: 'モデルに必要なメモリを知りたい人と、手元のパソコンで試せそうなモデルを探したい人。その両方に応える計算機を作った理由を紹介します。',
     sensitiveFileRedactorStory: 'Sensitive File Redactor の開発ストーリーを公開',
@@ -157,6 +165,8 @@ export const changelogCopy = {
     types: { new: '新規', improved: '改善', fixed: '修正' },
   },
   es: {
+    slimdeerRename: 'Cambiamos el nombre de pngdeer a slimdeer y contamos su historia',
+    slimdeerRenameDescription: 'Tras el cambio de nombre del proyecto original, actualizamos el nombre de la herramienta, su URL y los directorios donde aparece. También contamos por qué integramos este motor de compresión de código abierto en Webify.',
     localLlmHardwareStory: 'La historia detrás de Local LLM Hardware Calculator',
     localLlmHardwareStoryDescription: 'Por qué diseñamos una calculadora que permite estimar cuánta memoria necesita un modelo y descubrir qué modelos podrías probar con el equipo que ya tienes.',
     sensitiveFileRedactorStory: 'La historia detrás de Sensitive File Redactor',

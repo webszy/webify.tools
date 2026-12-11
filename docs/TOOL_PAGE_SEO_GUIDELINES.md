@@ -392,7 +392,7 @@ Description 交代支持格式和浏览器内处理方式。
 #### Related Tools
 
 - **PNG Optimizer**：专门无损优化静态 PNG。
-- **Compress Images with pngdeer**：支持 PNG、APNG 和 JPEG，采用感知质量优化，适合可接受视觉变化的场景。
+- **Compress Images with slimdeer**：支持 PNG、APNG 和 JPEG，采用感知质量优化，适合可接受视觉变化的场景。
 - **Resize Image**：改变图像像素宽高，而不是单纯优化编码体积。
 
 #### 样板页适用原则

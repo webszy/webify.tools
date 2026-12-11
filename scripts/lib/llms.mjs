@@ -11,6 +11,7 @@ import { documentViewerCopy } from '../../app/data/document-viewer-content.ts'
 import { fileTextCountCopy } from '../../app/data/file-text-count-content.ts'
 import { wordCounterCopy } from '../../app/data/word-counter-content.ts'
 import { en } from '../../app/i18n/en.ts'
+import { slimdeerRepository } from '../../app/i18n/pngdeer.ts'
 import { toolGuideCopy, toolGuideLabels, toolGuideLinks } from '../../app/i18n/tool-guides/index.ts'
 import { absoluteLocaleUrl } from '../../app/utils/locale-seo.ts'
 import { normalizePublicPath } from '../../app/utils/locale.ts'
@@ -43,8 +44,7 @@ function link(label, url) {
   return `[${inline(label)}](${validateUrl(url)})`
 }
 
-// Legal copy has structured inline links. Keep internal links canonical; retain
-// external references as text so these documents link only to Webify itself.
+// Keep legal links canonical and retain external policy references as text.
 function prose(value, locale) {
   return String(value).split('\n').map(line => parseLegalText(line).map(segment => segment.type === 'internal'
     ? link(segment.text, absoluteLocaleUrl(siteOrigin, locale, segment.href))
@@ -211,6 +211,9 @@ function pageContent(page, copy) {
       lines.push(`**${toolStoryBrand}**`, '', `###### ${inline(story.title)}`, '',
         ...story.paragraphs.flatMap(paragraph => [inline(paragraph), '']))
       if (story.author || story.publishedAt) lines.push([story.author, story.publishedAt].filter(Boolean).map(inline).join(' · '), '')
+      if (story.source?.attribution) {
+        lines.push(inline(story.source.attribution), '', `[${inline(story.source.label)}](${story.source.href})`, '')
+      }
     }
     if (tool.id === 'document-viewer') {
       const content = documentViewerCopy(locale)
@@ -336,7 +339,7 @@ function pageContent(page, copy) {
       lines.push(`###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
     }
     if (tool.id === 'compress-image-with-pngdeer' && authored) {
-      lines.push(`###### ${inline(authored.engineTitle)}`, '', prose(authored.engineBody, locale), '',
+      lines.push(prose(authored.geoDescription, locale), '',
         `###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
     }
     if ((tool.id === 'increase-video-volume' || tool.id === 'decrease-video-volume') && authored) {
@@ -435,12 +438,15 @@ export function validateDocuments(documents, inventory) {
   const assetUrls = new Set(outputNames.map(name => `${siteOrigin}/${name}`).concat(`${siteOrigin}/sitemap.xml`))
   for (const name of outputNames) {
     const source = documents[name]
+    const upstreamSources = name === 'llms-full.txt' ? [slimdeerRepository] : []
     assert.ok(source.startsWith('# Webify.tools') && source.endsWith('\n'), `${name}: missing Markdown heading or final newline`)
     assert.equal(new TextDecoder('utf-8', { fatal: true }).decode(Buffer.from(source)), source, `${name}: invalid UTF-8`)
     assert.ok(![...source].some(character => character.charCodeAt(0) < 32 && character !== '\n' && character !== '\t'), `${name}: control character`)
     const placeholder = source.match(/\uFFFD|\b(?:TODO|TBD|PLACEHOLDER|undefined)\b|lorem ipsum|\{(?:name|count|date|page|total)\}/)
     assert.ok(!placeholder, `${name}: unresolved content: ${placeholder?.[0]}`)
-    for (const [url] of source.matchAll(/\b[a-z][a-z\d+.-]*:\/\/[^\s<>"()]+/gi)) validateUrl(url)
+    for (const [url] of source.matchAll(/\b[a-z][a-z\d+.-]*:\/\/[^\s<>"()]+/gi)) {
+      if (!upstreamSources.includes(url)) validateUrl(url)
+    }
     const tokens = markdown.parse(source, {})
     const links = []
     const visit = (items) => {
@@ -453,6 +459,7 @@ export function validateDocuments(documents, inventory) {
     visit(tokens)
     assert.ok(links.length, `${name}: no Markdown links`)
     for (const href of links) {
+      if (upstreamSources.includes(href)) continue
       validateUrl(href)
       assert.ok(eligibleUrls.has(href) || assetUrls.has(href), `${name}: nonpublic or stale link: ${href}`)
     }

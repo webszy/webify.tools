@@ -104,6 +104,10 @@ those catalogs to update the page and the generated text together. The existing
 adapters in `pageContent` and `longToolContent` cover tools with specialized
 content structures.
 
+The slimdeer Tool Story credits its upstream project in each language. The full
+document includes the verified GitHub source link alongside the attribution.
+The sitemap comparison still covers only Webify's canonical page entries.
+
 No sitemap entries are excluded. Outside the inventory are planned/noindex
 tools, unpublished `/refund-policy`, legacy `/pdf-tools/**` and tool aliases,
 unprefixed redirect variants, the short English print URLs `/save-your-paper` and

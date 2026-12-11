@@ -11,7 +11,7 @@ import { pngdeerCopy } from '../app/i18n/pngdeer.ts'
 import { supportedLocales } from '../app/config/locales.ts'
 
 const origin = process.argv[2] ?? 'http://localhost:3001'
-const evidence = process.argv[3] ?? 'docs/audits/pngdeer-2026-10-30'
+const evidence = process.argv[3] ?? mkdtempSync(join(tmpdir(), 'webify-slimdeer-audit-'))
 const directory = mkdtempSync(join(tmpdir(), 'webify-pngdeer-'))
 mkdirSync(evidence, { recursive: true })
 const report = { requestCount: 0, privateRequests: [], abortedRequests: 0, httpErrors: [], origin, browser: 'Google Chrome', cases: [], downloads: [], responsive: [], errors: [], consoleErrors: [], failedRequests: [], requests: [], externalRequests: [], screenshots: [], fixtures: directory }
@@ -117,7 +117,7 @@ await page.addInitScript(() => {
   }
   window.__pngdeer = { urls, workers }
 })
-const toolPath = '/image-tools/compress-image-with-pngdeer'
+const toolPath = '/image-tools/compress-images-with-slimdeer'
 const passCase = name => { report.cases.push(name); console.log(`PASS ${name}`) }
 const primary = () => page.locator('form .tool-page-button-primary')
 const output = () => page.locator('.transform-panel').nth(1)
@@ -169,6 +169,34 @@ async function layout(code, state, width) {
   assert.equal(data.leakedKeys, false)
   report.responsive.push({ code, state, ...data })
 }
+
+async function checkStory(code, width) {
+  const story = page.locator('main .tool-story')
+  const { paragraphs, source } = pngdeerCopy[code].tool.story
+  assert.deepEqual(await story.locator('.tool-story-body p').allTextContents(), paragraphs)
+  assert.equal(await story.getByRole('link', { name: source.label }).getAttribute('href'), source.href)
+  const colors = []
+  for (const colorScheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme })
+    const metrics = await story.evaluate(element => ({
+      background: getComputedStyle(element).backgroundColor,
+      text: getComputedStyle(element.querySelector('p')).color,
+      fits: element.scrollWidth <= element.clientWidth
+        && [...element.querySelectorAll('p, footer, a')].every(child => child.getBoundingClientRect().right <= innerWidth + 1),
+    }))
+    assert.ok(metrics.fits, `${code}/${width}/${colorScheme}: story and credit fit`)
+    colors.push(metrics)
+    if ((code === 'en' && width === 1440) || (code === 'zh-cn' && width === 320)) {
+      const name = `story-${code}-${width}-${colorScheme}.png`
+      await story.screenshot({ path: join(evidence, name), animations: 'disabled', style: '.tools-layout > header, .dockbar, #nuxt-devtools-container { visibility: hidden !important; }' })
+      report.screenshots.push(name)
+    }
+  }
+  assert.notEqual(colors[0].background, colors[1].background)
+  assert.notEqual(colors[0].text, colors[1].text)
+  await page.emulateMedia({ colorScheme: 'light' })
+}
+
 async function preview() {
   for (const panel of [page.locator('.transform-panel').first(), output()]) {
     const trigger = panel.locator('.tool-page-zoom')
@@ -265,7 +293,10 @@ try {
   await choose(fixtures.png); await compress(); await download('before-unmount'); await page.locator('.tool-page-breadcrumb a').click(); await page.waitForURL(`${origin}/en/image-tools`); assert.equal(await page.evaluate(() => window.__pngdeer.urls.size), 0); assert.equal(await page.evaluate(() => window.__pngdeer.workers.size), 0); passCase('unmount releases object URLs and workers')
   for (const { code } of supportedLocales) {
     await open(code)
-    for (const width of [1440,768,390,320]) await layout(code, 'idle', width)
+    for (const width of [1440,768,390,320]) {
+      await layout(code, 'idle', width)
+      await checkStory(code, width)
+    }
     await choose(fixtures.corrupt); assert.equal(await page.locator('.tool-page-error').innerText(), pngdeerCopy[code].ui.invalid)
     for (const width of [1440,768,390,320]) await layout(code, 'error', width)
     await choose(fixtures.cmyk); assert.equal(await page.locator('.tool-page-error').innerText(), pngdeerCopy[code].ui.unsupportedJpeg)
@@ -308,15 +339,21 @@ try {
     assert.equal(await page.locator('h1').innerText(), pngdeerCopy[code].tool.name)
   }
   passCase('all five header language switches preserve the tool route')
+  await page.evaluate(() => localStorage.setItem('webify:recent-tools', JSON.stringify(['/image-tools/compress-image-with-pngdeer'])))
   await page.goto(`${origin}/`, { waitUntil: 'networkidle' })
+  await page.locator(`.dockbar-shortcut[href="/en${toolPath}"]`).waitFor()
   const homeLink = page.locator(`.tools-home a[href="/en${toolPath}"]`)
   assert.ok(await homeLink.count())
   await page.locator('.home-filters button').filter({ hasText: /^Image$/ }).click()
   assert.ok(await homeLink.count())
   await homeLink.first().click(); await page.waitForURL(`${origin}/en${toolPath}`)
   await page.keyboard.press('Meta+k')
-  await page.locator('.dockbar-search input').fill('pngdeer')
-  await page.locator(`.dockbar-launcher a[href="/en${toolPath}"]`).waitFor()
+  for (const query of ['pngdeer', 'slimdeer']) {
+    await page.locator('.dockbar-search input').fill(query)
+    const match = page.locator('.dockbar-launcher a')
+    await match.getByText(pngdeerCopy.en.tool.name, { exact: true }).waitFor()
+    assert.deepEqual(await match.evaluateAll(links => links.map(link => link.getAttribute('href'))), [`/en${toolPath}`])
+  }
   await page.keyboard.press('Escape')
   await page.locator('.tool-page-breadcrumb a').click(); await page.waitForURL(`${origin}/en/image-tools`)
   await page.locator(`a[href="/en${toolPath}"]`).first().click(); await page.waitForURL(`${origin}/en${toolPath}`)

@@ -1,4 +1,4 @@
-import { legacyDocumentRedirectRules } from './app/utils/legacy-document-redirects'
+import { legacyPublicRedirectRules } from './app/utils/legacy-document-redirects'
 import { directEnglishPaths } from './app/config/locales'
 
 const serverApiEnabled = process.env.NUXT_SERVER_API_ENABLED === 'true'
@@ -43,7 +43,7 @@ export default defineNuxtConfig({
     ignore: serverApiEnabled ? [] : ['api/billing/**', 'api/webhooks/**', 'api/me.get.ts'],
   },
   routeRules: {
-    ...legacyDocumentRedirectRules(),
+    ...legacyPublicRedirectRules(),
     '/ffmpeg/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
     '/wasm/mediapipe/0.10.21/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
     '/models/face-detector/1/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },

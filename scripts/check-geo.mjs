@@ -88,6 +88,12 @@ async function check(locale, path) {
       assert.equal(visibleText(section.querySelector('.tool-story-brand')), toolStoryBrand)
       assert.equal(visibleText(section.querySelector('h2')), story.title)
       assert.deepEqual([...section.querySelectorAll('p')].map(visibleText), story.paragraphs, 'Complete localized story in SSR')
+      if (story.source?.attribution) {
+        const credit = section.querySelector('.tool-story-credit')
+        assert.ok(visibleText(credit).includes(story.source.attribution), 'Localized upstream credit in SSR')
+        assert.equal(credit.querySelector('a')?.getAttribute('href'), story.source.href)
+        assert.equal(visibleText(credit.querySelector('a')), story.source.label)
+      }
     }
     editorial = checkToolEditorial(main, tool, messages, locale.code)
     const faq = nodes.filter(node => node['@type'] === 'FAQPage')

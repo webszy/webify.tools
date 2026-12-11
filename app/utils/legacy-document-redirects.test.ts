@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { supportedLocales } from '../config/locales.ts'
-import { legacyDocumentRedirectRules, legacyToolRedirects, migrateLegacyDocumentPath, migrateLegacyPublicPath } from './legacy-document-redirects.ts'
+import { legacyPublicRedirectRules, legacyToolRedirects, migrateLegacyDocumentPath, migrateLegacyPublicPath } from './legacy-document-redirects.ts'
 import { buildLocalePath, normalizePublicPath } from './locale.ts'
 
 test('old PDF Tools paths keep locale, query, and hash on the Document Tools route', () => {
@@ -15,7 +15,7 @@ test('old PDF Tools paths keep locale, query, and hash on the Document Tools rou
 })
 
 test('old PDF Tools routes permanently redirect to Document Tools for every locale', () => {
-  const rules = legacyDocumentRedirectRules()
+  const rules = legacyPublicRedirectRules()
   const prefixes = ['', ...supportedLocales.map(locale => `/${locale.code}`)]
 
   for (const prefix of prefixes) {
@@ -35,10 +35,14 @@ test('old PDF Tools routes permanently redirect to Document Tools for every loca
 })
 
 test('saved tool aliases resolve directly to the corresponding localized tool and retain parameters', () => {
+  const rules = legacyPublicRedirectRules()
   for (const { path, target } of legacyToolRedirects) {
+    assert.deepEqual(rules[path]?.redirect, { to: `/en${target}`, statusCode: 301 })
     assert.equal(migrateLegacyPublicPath(`${path}/?mode=batch#settings`), `${target}?mode=batch#settings`)
     assert.equal(normalizePublicPath(buildLocalePath('en', migrateLegacyPublicPath(path))), `/en${target}`)
     for (const { code } of supportedLocales) {
+      assert.deepEqual(rules[`/${code}${path}`]?.redirect, { to: `/${code}${target}`, statusCode: 301 })
+      assert.equal(rules[`/${code}${target}`], undefined)
       assert.equal(migrateLegacyPublicPath(`/${code}${path}?utm_source=test#settings`), `/${code}${target}?utm_source=test#settings`)
       assert.equal(migrateLegacyPublicPath(`/${code}${target}?x=1`), `/${code}${target}?x=1`)
     }

@@ -9,7 +9,7 @@ BUILD_DIR=$(mktemp -d)
 trap 'rm -rf "$BUILD_DIR"' EXIT HUP INT TERM
 : "${LLVM_BIN:?Set LLVM_BIN to the directory containing clang and llvm-ar}"
 [ "$(wasm-bindgen --version)" = 'wasm-bindgen 0.2.129' ] || { echo 'Requires wasm-bindgen 0.2.129' >&2; exit 1; }
-git clone https://github.com/heydeer/pngdeer.git "$BUILD_DIR/source"
+git clone https://github.com/heydeer/slimdeer.git "$BUILD_DIR/source"
 cd "$BUILD_DIR/source"
 git checkout --detach "$COMMIT"
 export CC_wasm32_unknown_unknown="$LLVM_BIN/clang"

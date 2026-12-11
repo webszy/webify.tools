@@ -13,6 +13,16 @@ export interface ChangelogEntry {
 
 export const changelogEntries: readonly ChangelogEntry[] = [
   {
+    id: 'slimdeer-rename-story',
+    date: '2026-12-12',
+    title: 'Renamed pngdeer to slimdeer and added its Tool Story',
+    titleKey: 'changelog.slimdeerRename',
+    description: "Following the upstream project's rename, we've updated the tool's name, URL, and discovery information. We've also added the story behind our integration of the open-source compression engine.",
+    descriptionKey: 'changelog.slimdeerRenameDescription',
+    url: '/image-tools/compress-images-with-slimdeer',
+    type: 'improved',
+  },
+  {
     id: 'local-llm-hardware-calculator-story',
     date: '2026-12-12',
     title: 'Added the story behind Local LLM Hardware Calculator',

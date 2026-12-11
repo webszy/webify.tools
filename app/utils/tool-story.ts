@@ -5,7 +5,7 @@ export interface ToolStory {
   paragraphs: readonly string[]
   author?: string
   publishedAt?: string
-  source?: { href: string, label: string }
+  source?: { href: string, label: string, attribution?: string }
 }
 
 export const toolStoryBrand = 'ONE TOOL, ONE STORY'
@@ -21,6 +21,6 @@ export function resolveToolStory(story: ToolStory | undefined, defaultTitle: str
     paragraphs,
     author: story.author?.trim() || undefined,
     publishedAt: isCalendarDateKey(story.publishedAt) ? story.publishedAt : undefined,
-    source: href && label && /^https:\/\//i.test(href) && URL.canParse(href) ? { href, label } : undefined,
+    source: href && label && /^https:\/\//i.test(href) && URL.canParse(href) ? { ...story.source, href, label } : undefined,
   }
 }

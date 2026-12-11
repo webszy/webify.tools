@@ -1,11 +1,11 @@
-# Compress Images with pngdeer
+# Compress Images with slimdeer
 
 ## Scope and provenance
 
-- Route: `/image-tools/compress-image-with-pngdeer`, plus the existing five localized routes.
+- Canonical route: `/{locale}/image-tools/compress-images-with-slimdeer`. The previous category and root routes redirect to the matching language. The stable tool ID is `compress-image-with-pngdeer`.
 - UI baseline explicitly selected by the user: `app/pages/image-tools/png-optimizer.vue`.
 - Existing PNG Optimizer, image compression engines, global styles and Dock are unchanged.
-- Upstream: https://github.com/heydeer/pngdeer
+- Upstream: https://github.com/heydeer/slimdeer (renamed in v0.3.0).
 - Commit: `e7446d6e67d899fba2a0626338a9140ee33a436f` (package 0.2.1).
 - Browser ABI: `web/wasm/src/lib.rs`, `compress(input, undefined, undefined)`.
   JPEG uses `compress_jpeg(input, undefined)`. Both PNG optional arguments are omitted to retain upstream automatic quality and default preview search.
@@ -118,7 +118,7 @@ browser verification gap; no deployment or push was performed.
    both versioned vendor files return 200 with usable content types, and compression works there.
    Retain screenshots, console/network evidence and test logs before release. Do not deploy implicitly.
 
-## Changed files
+## Files in the original integration (2026-10-30)
 
 - `app/composables/usePngdeerOutput.ts`
 - `app/i18n/pngdeer.ts`
@@ -166,7 +166,7 @@ Expansion verification: scoped ESLint and Nuxt typecheck passed; validation/cata
 ## Chrome audit and fixes (2026-10-30)
 
 See [audit evidence](audits/pngdeer-2026-10-30/README.md) for commands, outputs, screenshots and limits.
-The canonical route now follows the existing file migration to
+At the time of this audit, the canonical route moved to
 `/{locale}/image-tools/compress-image-with-pngdeer`. Registry links and generated llms files were
 synchronized. The same pre-existing migration affected the two volume tools; only their registry
 URLs and hardcoded test routes were synchronized to permit the required sitewide audits.

@@ -6,6 +6,7 @@ import { tools } from '../app/data/tools.ts'
 import { toolCategories } from '../app/data/tool-categories.ts'
 import { en } from '../app/i18n/en.ts'
 import { lookup } from '../app/i18n/translate.ts'
+import { legacyToolRedirects as redirects } from '../app/utils/legacy-document-redirects.ts'
 import { checkToolInstructions } from './lib/tool-editorial.mjs'
 
 // Audit rendered HTML against the catalogs, including pages omitted from sitemap.xml.
@@ -40,10 +41,7 @@ const publicPages = [
   })),
 ]
 const faqSections = Object.entries(en.faq).filter(([, value]) => typeof value === 'object' && 'title' in value)
-const redirects = [
-  { path: '/video-tools/extract-video-frames', target: '/video-tools/video-frame-extractor' },
-  { path: '/metadata-tools/remove-metadata', target: '/privacy-tools/remove-metadata' },
-]
+const redirectPageFiles = ['/video-tools/extract-video-frames', '/metadata-tools/remove-metadata']
 
 async function pagePaths(directory, prefix = '') {
   const entries = await readdir(directory, { withFileTypes: true })
@@ -56,7 +54,7 @@ async function pagePaths(directory, prefix = '') {
 }
 assert.deepEqual(
   (await pagePaths(new URL('../app/pages/', import.meta.url))).sort(),
-  [...publicPages, ...redirects].map(page => page.path).sort(),
+  [...publicPages.map(page => page.path), ...redirectPageFiles].sort(),
   'Every page must be included in the SEO audit; add new routes to check-seo.mjs',
 )
 

@@ -25,6 +25,7 @@ const dateLabel = computed(() => {
     <footer v-if="content.author || content.publishedAt || content.source" class="tool-story-credit">
       <span v-if="content.author">{{ content.author }}</span>
       <time v-if="content.publishedAt" :datetime="content.publishedAt">{{ dateLabel }}</time>
+      <span v-if="content.source?.attribution">{{ content.source.attribution }}</span>
       <a v-if="content.source" :href="content.source.href" target="_blank" rel="noopener noreferrer">
         {{ content.source.label }} <span aria-hidden="true">↗</span>
       </a>
@@ -69,7 +70,7 @@ const dateLabel = computed(() => {
   gap: var(--spacing-space-md);
   max-inline-size: 72ch;
 }
-.tool-story-body p {
+.tool-story .tool-story-body p {
   margin: 0;
   font-size: var(--text-body-lg);
   line-height: 1.7;
