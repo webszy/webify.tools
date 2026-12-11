@@ -14,6 +14,13 @@ export interface TokenRecord {
 
 export const tokenRecords: readonly TokenRecord[] = [
   {
+    id: 'codex-local-llm-hardware-calculator-story-20261212',
+    entryIds: ['local-llm-hardware-calculator-story'],
+    agent: 'Codex',
+    source: 'Codex task telemetry at verification checkpoint',
+    tokens: { input: 5529472, output: 25868, cached: 5390336 },
+  },
+  {
     id: 'codex-sensitive-file-redactor-story-20261211',
     entryIds: ['sensitive-file-redactor-story'],
     agent: 'Codex',

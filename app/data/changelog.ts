@@ -13,6 +13,16 @@ export interface ChangelogEntry {
 
 export const changelogEntries: readonly ChangelogEntry[] = [
   {
+    id: 'local-llm-hardware-calculator-story',
+    date: '2026-12-12',
+    title: 'Added the story behind Local LLM Hardware Calculator',
+    titleKey: 'changelog.localLlmHardwareStory',
+    description: 'Why we designed a two-way calculator to help people understand model memory requirements and discover what their existing hardware might be able to run.',
+    descriptionKey: 'changelog.localLlmHardwareStoryDescription',
+    url: '/local-llm-hardware-calculator',
+    type: 'improved',
+  },
+  {
     id: 'sensitive-file-redactor-story',
     date: '2026-12-11',
     title: 'Added the story behind Sensitive File Redactor',

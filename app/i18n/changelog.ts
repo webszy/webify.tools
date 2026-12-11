@@ -2,6 +2,8 @@ import type { Locale } from '../config/locales'
 import type { DeepString } from './translate'
 
 const en = {
+  localLlmHardwareStory: 'Added the story behind Local LLM Hardware Calculator',
+  localLlmHardwareStoryDescription: 'Why we designed a two-way calculator to help people understand model memory requirements and discover what their existing hardware might be able to run.',
   sensitiveFileRedactorStory: 'Added the story behind Sensitive File Redactor',
   sensitiveFileRedactorStoryDescription: 'Why shared files often contain more information than intended, and why we built a browser-based tool to redact sensitive information before sharing.',
   sensitiveTextRedactorStory: 'Added the story behind Sensitive Text Redactor',
@@ -41,6 +43,8 @@ const en = {
 export const changelogCopy = {
   en,
   'zh-cn': {
+    localLlmHardwareStory: '新增 Local LLM Hardware Calculator 背后的故事',
+    localLlmHardwareStoryDescription: '为什么把计算器设计成两个方向？因为有人想知道一个模型需要多少内存，也有人想知道手上的电脑可以尝试哪些模型。',
     sensitiveFileRedactorStory: '新增 Sensitive File Redactor 背后的故事',
     sensitiveFileRedactorStoryDescription: '为什么共享文件里常有超出预期的信息？这段故事讲述了我们为何开发一款浏览器工具，帮助你在分享前遮盖敏感内容。',
     sensitiveTextRedactorStory: '新增 Sensitive Text Redactor 背后的故事',
@@ -77,6 +81,8 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改进', fixed: '修复' },
   },
   'zh-tw': {
+    localLlmHardwareStory: '新增 Local LLM Hardware Calculator 背後的故事',
+    localLlmHardwareStoryDescription: '為什麼讓計算器支援兩個方向？因為有人想知道一個模型需要多少記憶體，也有人想知道手邊的電腦可以試試哪些模型。',
     sensitiveFileRedactorStory: '新增 Sensitive File Redactor 背後的故事',
     sensitiveFileRedactorStoryDescription: '為什麼分享的檔案常常包含比預期更多的資訊？這段故事說明了我們為何開發瀏覽器工具，讓你在分享前先遮蔽敏感內容。',
     sensitiveTextRedactorStory: '新增 Sensitive Text Redactor 背後的故事',
@@ -113,6 +119,8 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改進', fixed: '修正' },
   },
   ja: {
+    localLlmHardwareStory: 'Local LLM Hardware Calculator の開発ストーリーを公開',
+    localLlmHardwareStoryDescription: 'モデルに必要なメモリを知りたい人と、手元のパソコンで試せそうなモデルを探したい人。その両方に応える計算機を作った理由を紹介します。',
     sensitiveFileRedactorStory: 'Sensitive File Redactor の開発ストーリーを公開',
     sensitiveFileRedactorStoryDescription: '共有するファイルに意図しない情報まで含まれてしまう理由と、送信前にブラウザー内で機密情報を伏せられるツールを作った背景を紹介します。',
     sensitiveTextRedactorStory: 'Sensitive Text Redactor の開発ストーリーを公開',
@@ -149,6 +157,8 @@ export const changelogCopy = {
     types: { new: '新規', improved: '改善', fixed: '修正' },
   },
   es: {
+    localLlmHardwareStory: 'La historia detrás de Local LLM Hardware Calculator',
+    localLlmHardwareStoryDescription: 'Por qué diseñamos una calculadora que permite estimar cuánta memoria necesita un modelo y descubrir qué modelos podrías probar con el equipo que ya tienes.',
     sensitiveFileRedactorStory: 'La historia detrás de Sensitive File Redactor',
     sensitiveFileRedactorStoryDescription: 'Por qué los archivos que compartimos suelen contener más información de la prevista y qué nos llevó a crear una herramienta para ocultar datos sensibles en el navegador antes de enviarlos.',
     sensitiveTextRedactorStory: 'La historia detrás de Sensitive Text Redactor',

@@ -15,7 +15,7 @@ const privateMarker = 'WEBIFY_LLM_PRIVATE_CANARY'
 const routePath = code => `/${code}/${slug}`
 const llamaName = 'Llama 3.1 8B Instruct'
 const llamaId = 'llama-3.1-8b-Q4_K_M'
-const report = { origin, browser: '', ssr: [], layouts: [], screenshots: [], passed: [], requests: [], errors: [] }
+const report = { origin, browser: '', ssr: [], layouts: [], storyLayouts: [], screenshots: [], passed: [], requests: [], errors: [] }
 
 await mkdir(evidence, { recursive: true })
 const browser = await chromium.launch({ channel: 'chrome', timeout: 30_000 })
@@ -114,6 +114,18 @@ async function verifySsr({ code, htmlLang, ogLocale }) {
     for (const value of [...displayedFacts, ...Object.values(copy.content.sections).flatMap(item => [item.title, item.body])]) {
       assert.ok(document.querySelector('main').textContent.includes(value), `${code} SSR content`)
     }
+    const story = document.querySelector('main .tool-story')
+    assert.ok(story, `${code} story in the initial HTML`)
+    assert.equal(document.querySelectorAll('main .tool-story').length, 1)
+    assert.equal(story.querySelector('.tool-story-brand').textContent.trim(), 'ONE TOOL, ONE STORY')
+    const heading = story.querySelector('h2')
+    assert.equal(document.getElementById(story.getAttribute('aria-labelledby')), heading)
+    if (code === 'en') assert.equal(heading.textContent, 'Why we built this tool')
+    assert.deepEqual([...story.querySelectorAll('.tool-story-body p')].map(p => p.textContent), copy.story.paragraphs)
+    assert.equal(story.querySelector('footer'), null)
+    const following = dom.window.Node.DOCUMENT_POSITION_FOLLOWING
+    assert.ok(document.querySelector('.llm-workbench').compareDocumentPosition(story) & following)
+    assert.ok(story.compareDocumentPosition(document.getElementById('llm-guide-title')) & following)
     assert.equal(document.querySelector('[data-model-row]'), null, 'calculations start in the browser')
     report.ssr.push({ code, canonical: canonical.href, faq: faq.mainEntity.length })
   }
@@ -126,6 +138,38 @@ async function screenshot(name) {
   const path = join(evidence, `${name}.png`)
   await page.screenshot({ path, animations: 'disabled' })
   report.screenshots.push(path)
+}
+
+async function checkStoryLayout(code, width) {
+  const story = page.locator('main .tool-story')
+  const colors = []
+  for (const colorScheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme })
+    const layout = await story.evaluate((element) => {
+      const rect = element.getBoundingClientRect()
+      const readable = [...element.querySelectorAll('.tool-story-brand, h2, p')].every((part) => {
+        part.scrollIntoView({ block: 'center', behavior: 'instant' })
+        const box = part.getBoundingClientRect()
+        return part.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2))
+      })
+      return {
+        left: rect.left, right: rect.right, storyWidth: rect.width,
+        overflow: element.scrollWidth - element.clientWidth, readable,
+        background: getComputedStyle(element).backgroundColor,
+        text: getComputedStyle(element.querySelector('p')).color,
+      }
+    })
+    assert.ok(layout.left >= -1 && layout.right <= width + 1 && layout.overflow <= 1, `${code}/${width}/${colorScheme} story bounds`)
+    assert.ok(layout.readable, `${code}/${width}/${colorScheme} story can be read past the fixed navigation`)
+    colors.push(layout)
+    report.storyLayouts.push({ code, width, colorScheme, ...layout })
+    const path = join(evidence, `${code}-${width}-story-${colorScheme}.png`)
+    await story.screenshot({ path, animations: 'disabled', style: '.tools-layout > header, .dockbar, #nuxt-devtools-container { visibility: hidden !important; }' })
+    report.screenshots.push(path)
+  }
+  assert.notEqual(colors[0].background, colors[1].background, 'Story surface follows the color scheme')
+  assert.notEqual(colors[0].text, colors[1].text, 'Story paragraphs follow the color scheme')
+  await page.emulateMedia({ colorScheme: 'light' })
 }
 
 async function checkLayout(code, width, mode) {
@@ -335,6 +379,7 @@ try {
       await checkLayout(locale.code, width, 'model')
       await page.evaluate(() => window.scrollTo(0, 0))
       await screenshot(`${locale.code}-${width}-model`)
+      await checkStoryLayout(locale.code, width)
       await tab(ui.hardwareMode).click()
     }
     const languageButton = page.locator('header').getByRole('button', { name: new RegExp(locale.name) })
@@ -343,6 +388,7 @@ try {
     await page.getByRole('menuitem', { name: next.name, exact: true }).click()
     await page.waitForURL(new URL(routePath(next.code), origin).href)
     await page.getByRole('heading', { name: localLlmHardwareCopy[next.code].name, exact: true }).waitFor()
+    assert.deepEqual(await page.locator('.tool-story-body p').allTextContents(), localLlmHardwareCopy[next.code].story.paragraphs)
   }
   report.passed.push('Five locales, language switching, SSR and hydration, and four responsive widths')
 
@@ -365,7 +411,7 @@ try {
 
   assert.deepEqual(report.errors, [], 'Chrome errors, console errors or hydration/i18n warnings')
   assert.deepEqual(report.requests, [], 'Unexpected tool requests or leaked input')
-  console.log(`${report.browser}: ${report.passed.length} scenarios, ${report.layouts.length} layout checks, ${report.ssr.length} SSR locales`)
+  console.log(`${report.browser}: ${report.passed.length} scenarios, ${report.layouts.length} calculator layouts, ${report.storyLayouts.length} story layouts, ${report.ssr.length} SSR locales`)
 }
 catch (error) {
   report.failure = error.stack
