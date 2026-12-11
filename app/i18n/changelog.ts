@@ -2,6 +2,10 @@ import type { Locale } from '../config/locales'
 import type { DeepString } from './translate'
 
 const en = {
+  sensitiveFileRedactorStory: 'Added the story behind Sensitive File Redactor',
+  sensitiveFileRedactorStoryDescription: 'Why shared files often contain more information than intended, and why we built a browser-based tool to redact sensitive information before sharing.',
+  sensitiveTextRedactorStory: 'Added the story behind Sensitive Text Redactor',
+  sensitiveTextRedactorStoryDescription: 'Why sharing logs and configuration files with AI tools can expose sensitive information, and why we built a local-first text redaction tool.',
   appIconAlphaRemoverStory: 'Added the story behind App Icon Alpha Remover',
   appIconAlphaRemoverStoryDescription: 'Learn why a perfectly opaque app icon can still cause an alpha channel error, and why we built a dedicated tool to fix it.',
   title: 'Changelog',
@@ -37,6 +41,10 @@ const en = {
 export const changelogCopy = {
   en,
   'zh-cn': {
+    sensitiveFileRedactorStory: '新增 Sensitive File Redactor 背后的故事',
+    sensitiveFileRedactorStoryDescription: '为什么共享文件里常有超出预期的信息？这段故事讲述了我们为何开发一款浏览器工具，帮助你在分享前遮盖敏感内容。',
+    sensitiveTextRedactorStory: '新增 Sensitive Text Redactor 背后的故事',
+    sensitiveTextRedactorStoryDescription: '向 AI 工具分享日志和配置文件时，哪些敏感信息可能被一并发出？这也是我们开发本地文本脱敏工具的原因。',
     appIconAlphaRemoverStory: '新增 App Icon Alpha Remover 背后的故事',
     appIconAlphaRemoverStoryDescription: '为什么完全不透明的应用图标仍会触发 Alpha 通道错误？这段故事讲述了我们为这个问题专门做一个工具的原因。',
     targetSizeStory: '按指定大小压缩图片工具背后的故事',
@@ -69,6 +77,10 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改进', fixed: '修复' },
   },
   'zh-tw': {
+    sensitiveFileRedactorStory: '新增 Sensitive File Redactor 背後的故事',
+    sensitiveFileRedactorStoryDescription: '為什麼分享的檔案常常包含比預期更多的資訊？這段故事說明了我們為何開發瀏覽器工具，讓你在分享前先遮蔽敏感內容。',
+    sensitiveTextRedactorStory: '新增 Sensitive Text Redactor 背後的故事',
+    sensitiveTextRedactorStoryDescription: '把執行紀錄和設定檔分享給 AI 工具時，哪些敏感資訊可能跟著傳出去？這也是我們開發本機文字遮蔽工具的原因。',
     appIconAlphaRemoverStory: '新增 App Icon Alpha Remover 背後的故事',
     appIconAlphaRemoverStoryDescription: '明明 App 圖示完全不透明，為什麼還會出現 Alpha 通道錯誤？這段故事說明了我們為什麼專程做了一個工具來解決這個問題。',
     targetSizeStory: '按指定大小壓縮圖片工具背後的故事',
@@ -101,6 +113,10 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改進', fixed: '修正' },
   },
   ja: {
+    sensitiveFileRedactorStory: 'Sensitive File Redactor の開発ストーリーを公開',
+    sensitiveFileRedactorStoryDescription: '共有するファイルに意図しない情報まで含まれてしまう理由と、送信前にブラウザー内で機密情報を伏せられるツールを作った背景を紹介します。',
+    sensitiveTextRedactorStory: 'Sensitive Text Redactor の開発ストーリーを公開',
+    sensitiveTextRedactorStoryDescription: 'ログや設定ファイルを AI ツールに共有する際、機密情報まで送ってしまう理由と、ブラウザー内でその情報を伏せられるツールを作った背景を紹介します。',
     appIconAlphaRemoverStory: 'App Icon Alpha Remover の開発エピソードを公開',
     appIconAlphaRemoverStoryDescription: '完全に不透明なアプリアイコンでも、アルファチャンネルのエラーが出るのはなぜか。この問題に特化したツールを作った理由を紹介します。',
     targetSizeStory: '画像を指定サイズに圧縮するツールを作った理由',
@@ -133,6 +149,10 @@ export const changelogCopy = {
     types: { new: '新規', improved: '改善', fixed: '修正' },
   },
   es: {
+    sensitiveFileRedactorStory: 'La historia detrás de Sensitive File Redactor',
+    sensitiveFileRedactorStoryDescription: 'Por qué los archivos que compartimos suelen contener más información de la prevista y qué nos llevó a crear una herramienta para ocultar datos sensibles en el navegador antes de enviarlos.',
+    sensitiveTextRedactorStory: 'La historia detrás de Sensitive Text Redactor',
+    sensitiveTextRedactorStoryDescription: 'Por qué compartir registros y archivos de configuración con herramientas de IA puede exponer datos sensibles y qué nos llevó a crear una herramienta que los oculta en el navegador.',
     appIconAlphaRemoverStory: 'Ya puedes leer la historia de App Icon Alpha Remover',
     appIconAlphaRemoverStoryDescription: 'Descubre por qué un icono de app completamente opaco puede dar un error de canal alfa y por qué creamos una herramienta para resolverlo.',
     targetSizeStory: 'Por qué creamos una herramienta para comprimir imágenes a un tamaño concreto',

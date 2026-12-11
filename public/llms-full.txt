@@ -2269,6 +2269,20 @@ The first H.264 video stream in MP4 or VP8/VP9 stream in WebM is copied. Only th
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
+**ONE TOOL, ONE STORY**
+
+###### Why we built this tool
+
+AI has become part of our everyday development workflow. When something breaks, one of the quickest ways to get help is to copy an error message, a configuration file, or a few lines of logs into an AI chat.
+
+But when you're focused on fixing a bug, it's easy to overlook what's inside that text. An API key, an access token, an email address, or other sensitive information can end up being shared along with the problem you're trying to solve.
+
+Manually searching through hundreds of lines of text is tedious. And uploading sensitive text to another online service just to redact it doesn't make much sense either.
+
+That's why we built Sensitive Text Redactor. It helps you identify and redact sensitive information directly in your browser, so you can review the text before sharing it with AI tools, technical communities, or anyone else.
+
+Share the problem, not your secrets.
+
 ###### What Is Sensitive Text Redaction?
 
 Text redaction removes or masks private details before sharing a message, support ticket, log, or document. This tool detects candidates in your browser and keeps detection separate from the decisions you review.
@@ -2325,6 +2339,20 @@ Use Prepare offline use while online to cache the application resources for thes
 - Limitations: 10 MiB input; 2 million UTF-16 code units; 500,000 per structured segment; 10,000 matches; 100,000 cells and 64 sheets. ZIP: 64 MiB expanded, 12 MiB per entry, ratio 200. Tasks time out after 30 seconds. Office layout and unsupported objects may be lost; images are not OCR-scanned.
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+**ONE TOOL, ONE STORY**
+
+###### Why we built this tool
+
+Sometimes, solving a problem means sharing an entire file. It could be a server log sent to technical support, a configuration file shared with another developer, or exported data needed by a colleague.
+
+But these files often contain more information than the recipient actually needs. Email addresses, API keys, access tokens, and other sensitive details can be buried among hundreds or thousands of lines. Manually reviewing every line takes time, and it's easy to miss something.
+
+We wanted a way to prepare files for sharing without sending their original contents to another server. After all, uploading a sensitive file just to remove sensitive information seems counterintuitive.
+
+That's why we built Sensitive File Redactor. It helps you identify and redact sensitive information locally in your browser, giving you the opportunity to review the processed file before sharing it.
+
+Share what matters. Keep the rest private.
 
 ###### What Is Sensitive File Redaction?
 
@@ -4821,6 +4849,20 @@ LUFS 用于衡量一段时间内感知到的响度。−16 LUFS 比 −24 LUFS �
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
+**ONE TOOL, ONE STORY**
+
+###### 为什么我们开发了这个工具
+
+AI 已经成为我们日常开发工作的一部分。当程序出现问题时，最快的求助方式之一，就是将报错信息、配置文件或者几行运行日志复制到 AI 对话中。
+
+但当你专注于解决 Bug 时，很容易忽略这些文本中究竟包含了什么。API Key、Access Token、邮箱地址或其他敏感信息，可能会随着你要解决的问题一起被发送出去。
+
+手动检查几百行文本是一件繁琐的事情。而为了给敏感文本脱敏，先把它上传到另一个在线服务，似乎也不太合理。
+
+这就是我们开发 Sensitive Text Redactor 的原因。它帮助你直接在浏览器中识别和遮盖敏感信息，让你在将文本分享给 AI 工具、技术社区或其他人之前，有机会重新检查这些内容。
+
+分享你的问题，而不是你的秘密。
+
 ###### 什么是敏感文本脱敏？
 
 文本脱敏是在分享消息、工单、日志或文档前，移除或遮蔽隐私信息。本工具在浏览器中检测候选项，将检测与人工决定分开处理。
@@ -4877,6 +4919,20 @@ LUFS 用于衡量一段时间内感知到的响度。−16 LUFS 比 −24 LUFS �
 - 限制: 输入最大 10 MiB；200 万 UTF-16 码元，结构化片段最多 50 万；1 万命中、10 万单元格、64 张工作表。ZIP 解压后总计 64 MiB、单项 12 MiB、压缩比 200。任务 30 秒超时。Office 排版和不支持的对象可能丢失，不识别图片内文字。
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+**ONE TOOL, ONE STORY**
+
+###### 为什么我们开发了这个工具
+
+有时候，为了解决一个问题，我们需要分享整个文件。可能是发送给技术支持的服务器日志、与其他开发者共享的配置文件，也可能是同事需要的一份导出数据。
+
+但这些文件往往包含了比接收者实际需要更多的信息。邮箱地址、API Key、Access Token 和其他敏感信息，可能隐藏在成百上千行内容中。逐行检查不仅耗费时间，也很容易出现遗漏。
+
+我们希望有一种方式，可以在不将原始文件发送到其他服务器的情况下，完成文件共享前的脱敏处理。毕竟，为了移除敏感信息而先上传敏感文件，本身就有些不合理。
+
+这就是我们开发 Sensitive File Redactor 的原因。它帮助你直接在浏览器本地识别和遮盖敏感信息，让你在分享文件之前，有机会检查处理后的内容。
+
+分享必要的信息，保护其余的隐私。
 
 ###### 什么是敏感文件脱敏？
 
@@ -7373,6 +7429,20 @@ LUFS 用於衡量一段時間內感知到的響度。−16 LUFS 比 −24 LUFS �
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
+**ONE TOOL, ONE STORY**
+
+###### 我們為什麼開發這個工具
+
+AI 已經成為我們日常開發工作的一部分。程式出問題時，把錯誤訊息、設定檔或幾行執行紀錄貼進 AI 對話裡，是很快就能得到協助的方式之一。
+
+但當你一心想修好程式，很容易忽略貼上的文字裡還有什麼。API 金鑰、存取權杖、電子郵件地址或其他敏感資訊，都可能跟著問題描述一起傳出去。
+
+逐行檢查幾百行文字相當費力。為了遮蔽敏感資訊，卻得先把原文上傳到另一個線上服務，也說不太通。
+
+這就是我們開發 Sensitive Text Redactor 的原因。它可以直接在瀏覽器中幫你找出並遮蔽敏感資訊，讓你在把文字分享給 AI 工具、技術社群或其他人之前，先檢查一遍。
+
+分享你的問題，把秘密留給自己。
+
 ###### 什麼是敏感文字遮蔽？
 
 文字遮蔽是在分享訊息、客服單、記錄檔或文件前，移除或遮蔽私人資訊。本工具在瀏覽器內偵測候選項目，將偵測與人工決定分開處理。
@@ -7429,6 +7499,20 @@ LUFS 用於衡量一段時間內感知到的響度。−16 LUFS 比 −24 LUFS �
 - 限制: 輸入最大 10 MiB；200 萬 UTF-16 碼元，結構化片段最多 50 萬；1 萬命中、10 萬儲存格、64 張工作表。ZIP 展開後總計 64 MiB、單項 12 MiB、壓縮比 200。工作 30 秒逾時。Office 版面配置與非支援物件可能遺失，不辨識圖片內文字。
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+**ONE TOOL, ONE STORY**
+
+###### 我們為什麼開發這個工具
+
+有時候，為了解決問題，得把整份檔案交給別人。可能是技術支援人員需要的伺服器紀錄、要和另一位開發者一起查看的設定檔，或是同事工作上需要的一份匯出資料。
+
+這些檔案裡的資訊往往比對方需要的多。電子郵件地址、API 金鑰、存取權杖或其他敏感資訊，可能散落在數百甚至數千行資料中。逐行檢查很花時間，也容易看漏。
+
+我們希望在分享前就把檔案準備好，整個過程都能讓原始內容留在自己的裝置上。畢竟，為了遮蔽敏感資訊，卻得先把檔案上傳到另一台伺服器，總覺得不太合理。
+
+這就是我們開發 Sensitive File Redactor 的原因。它能直接在瀏覽器中幫你找出並遮蔽敏感資訊，讓你在分享檔案之前，先檢查處理後的內容。
+
+分享必要的資訊，其餘的留給自己。
 
 ###### 什麼是敏感檔案遮蔽？
 
@@ -9925,6 +10009,20 @@ MP4 の最初の H.264 映像、または WebM の最初の VP8/VP9 映像をコ
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
+**ONE TOOL, ONE STORY**
+
+###### このツールを作った理由
+
+AI は私たちの日々の開発にすっかり溶け込んでいます。プログラムがうまく動かないとき、エラーメッセージや設定ファイル、数行のログを AI チャットに貼り付ければ、すぐに相談できます。
+
+ただ、バグの修正に夢中になると、貼り付けたテキストの中身まで気が回らないものです。API キーやアクセストークン、メールアドレスなどの機密情報まで、困っていることと一緒に送ってしまうかもしれません。
+
+何百行ものテキストを一行ずつ確認するのは骨が折れます。かといって、機密情報を伏せるために、元のテキストを別のオンラインサービスにアップロードするのも妙な話です。
+
+そこで Sensitive Text Redactor を作りました。ブラウザー上で機密情報を見つけて伏せることができるので、AI ツールに入力したり、技術コミュニティや誰かに相談したりする前に、送る内容を自分で確認できます。
+
+困りごとは共有しても、秘密は手元に。
+
 ###### 機密テキストのマスキングとは？
 
 メッセージ、問い合わせ、ログ、文書を共有する前に個人情報を削除したり隠したりすることです。このツールはブラウザー内で候補を検出し、検出と人による判断を分けて処理します。
@@ -9981,6 +10079,20 @@ MP4 の最初の H.264 映像、または WebM の最初の VP8/VP9 映像をコ
 - 制限: 入力 10 MiB、UTF-16 コード単位で 200 万、構造化セグメントごとに 50 万、一致 1 万、セル 10 万、シート 64 枚。ZIP 展開合計 64 MiB、各項目 12 MiB、圧縮比 200。処理は 30 秒でタイムアウトします。非対応オブジェクトやレイアウトは失われる場合があり、画像 OCR は行いません。
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+**ONE TOOL, ONE STORY**
+
+###### このツールを作った理由
+
+問題を解決するために、ファイルを丸ごと共有することがあります。テクニカルサポートに送るサーバーログ、ほかの開発者と一緒に確認する設定ファイル、同僚に頼まれてエクスポートした業務データなどです。
+
+ところが、こうしたファイルには、相手が必要とする以上の情報が含まれがちです。数百行、時には数千行の中に、メールアドレスや API キー、アクセストークンなどの機密情報が紛れ込んでいることもあります。一行ずつ確認するには時間がかかり、見落としも起こります。
+
+元のファイルを別のサーバーに送らずに、共有の準備を済ませたいと考えました。機密情報を取り除くために、その情報が入ったファイルを先にアップロードするのは、どこか本末転倒です。
+
+そこで Sensitive File Redactor を作りました。ブラウザー内で機密情報を見つけて伏せる作業を手助けします。処理したファイルの内容は、相手に渡す前に自分で確認できます。
+
+共有するのは必要な情報だけ。あとは手元に。
 
 ###### 機密ファイルのマスキングとは？
 
@@ -12477,6 +12589,20 @@ Se copia el primer vídeo H.264 de un MP4 o VP8/VP9 de un WebM. Solo el audio pr
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
 
+**ONE TOOL, ONE STORY**
+
+###### Por qué creamos esta herramienta
+
+La IA forma parte de nuestro trabajo diario como desarrolladores. Cuando algo falla, una de las formas más rápidas de pedir ayuda es pegar un mensaje de error, un archivo de configuración o unas líneas de registro en un chat de IA.
+
+Cuando te concentras en corregir un fallo, es fácil pasar por alto lo que contiene ese texto. Junto con la descripción del problema puedes acabar compartiendo una clave de API, un token de acceso, una dirección de correo electrónico u otros datos sensibles.
+
+Revisar cientos de líneas a mano resulta tedioso. Y subir un texto con datos sensibles a otro servicio en línea solo para ocultarlos tampoco tiene mucho sentido.
+
+Por eso creamos Sensitive Text Redactor. Te ayuda a identificar y ocultar datos sensibles directamente en el navegador. Así puedes revisar el texto antes de compartirlo con una herramienta de IA, una comunidad técnica o cualquier otra persona.
+
+Comparte el problema, no tus secretos.
+
 ###### ¿Qué es la ocultación de datos sensibles en texto?
 
 Consiste en eliminar o enmascarar detalles privados antes de compartir mensajes, solicitudes de soporte, registros o documentos. El navegador detecta candidatos y mantiene separadas la detección y tus decisiones de revisión.
@@ -12533,6 +12659,20 @@ Pulsa Preparar uso sin conexión mientras tengas red para guardar los recursos y
 - Limitaciones: Entrada de 10 MiB; 2 millones de unidades UTF-16; 500.000 por segmento estructurado; 10.000 coincidencias; 100.000 celdas y 64 hojas. ZIP: 64 MiB expandidos, 12 MiB por entrada y relación 200. Límite de 30 segundos por tarea. Puede perderse diseño y objetos no admitidos. No hay OCR de imágenes.
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+**ONE TOOL, ONE STORY**
+
+###### Por qué creamos esta herramienta
+
+A veces, para resolver un problema hay que compartir un archivo entero. Puede ser un registro del servidor que pide el equipo de soporte, un archivo de configuración para revisar con otro desarrollador o datos exportados que necesita una compañera de trabajo.
+
+Estos archivos suelen contener más información de la que necesita quien los recibe. Entre cientos o miles de líneas pueden pasar inadvertidos direcciones de correo electrónico, claves de API, tokens de acceso y otros datos sensibles. Revisar cada línea lleva tiempo y es fácil que algo se escape.
+
+Queríamos poder preparar un archivo para compartirlo sin enviar su contenido original a otro servidor. Al fin y al cabo, subir un archivo con datos sensibles solo para ocultarlos tiene poco sentido.
+
+Por eso creamos Sensitive File Redactor. Te ayuda a identificar y ocultar datos sensibles en el propio navegador, para que puedas revisar el archivo procesado antes de compartirlo.
+
+Comparte lo necesario. Mantén el resto en privado.
 
 ###### ¿Qué es la ocultación de datos sensibles en archivos?
 

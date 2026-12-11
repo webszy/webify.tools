@@ -14,6 +14,20 @@ export interface TokenRecord {
 
 export const tokenRecords: readonly TokenRecord[] = [
   {
+    id: 'codex-sensitive-file-redactor-story-20261211',
+    entryIds: ['sensitive-file-redactor-story'],
+    agent: 'Codex',
+    source: 'Codex task telemetry at verification checkpoint',
+    tokens: { input: 3584771, output: 6215, cached: 3567360 },
+  },
+  {
+    id: 'codex-sensitive-text-redactor-story-20261211',
+    entryIds: ['sensitive-text-redactor-story'],
+    agent: 'Codex',
+    source: 'Codex task telemetry at verification checkpoint',
+    tokens: { input: 3301826, output: 8343, cached: 3179008 },
+  },
+  {
     id: 'codex-app-icon-alpha-remover-story-20261209',
     entryIds: ['app-icon-alpha-remover-story'],
     agent: 'Codex',

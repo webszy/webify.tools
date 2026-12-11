@@ -13,6 +13,26 @@ export interface ChangelogEntry {
 
 export const changelogEntries: readonly ChangelogEntry[] = [
   {
+    id: 'sensitive-file-redactor-story',
+    date: '2026-12-11',
+    title: 'Added the story behind Sensitive File Redactor',
+    titleKey: 'changelog.sensitiveFileRedactorStory',
+    description: 'Why shared files often contain more information than intended, and why we built a browser-based tool to redact sensitive information before sharing.',
+    descriptionKey: 'changelog.sensitiveFileRedactorStoryDescription',
+    url: '/privacy-tools/sensitive-file-redactor',
+    type: 'improved',
+  },
+  {
+    id: 'sensitive-text-redactor-story',
+    date: '2026-12-11',
+    title: 'Added the story behind Sensitive Text Redactor',
+    titleKey: 'changelog.sensitiveTextRedactorStory',
+    description: 'Why sharing logs and configuration files with AI tools can expose sensitive information, and why we built a local-first text redaction tool.',
+    descriptionKey: 'changelog.sensitiveTextRedactorStoryDescription',
+    url: '/privacy-tools/sensitive-text-redactor',
+    type: 'improved',
+  },
+  {
     id: 'app-icon-alpha-remover-story',
     date: '2026-12-09',
     title: 'Added the story behind App Icon Alpha Remover',
