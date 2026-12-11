@@ -13,6 +13,16 @@ export interface ChangelogEntry {
 
 export const changelogEntries: readonly ChangelogEntry[] = [
   {
+    id: 'favicon-generator-story',
+    date: '2026-12-12',
+    title: 'Added the story behind Favicon Generator',
+    titleKey: 'changelog.faviconGeneratorStory',
+    description: 'Why generating favicon assets becomes a repetitive task when building websites, and why we built a simple tool to make launching them a little easier.',
+    descriptionKey: 'changelog.faviconGeneratorStoryDescription',
+    url: '/favicon-generator',
+    type: 'improved',
+  },
+  {
     id: 'android-tv-debloat-story',
     date: '2026-12-12',
     title: 'Added the story behind Android TV Debloat',

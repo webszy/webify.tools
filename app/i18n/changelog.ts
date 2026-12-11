@@ -2,6 +2,8 @@ import type { Locale } from '../config/locales'
 import type { DeepString } from './translate'
 
 const en = {
+  faviconGeneratorStory: 'Added the story behind Favicon Generator',
+  faviconGeneratorStoryDescription: 'Why generating favicon assets becomes a repetitive task when building websites, and why we built a simple tool to make launching them a little easier.',
   androidTvDebloatStory: 'Added the story behind Android TV Debloat',
   androidTvDebloatStoryDescription: 'How helping a relative fix their TV inspired a tool designed to make Android TV debloating easier to understand, with recovery in mind.',
   slimdeerRename: 'Renamed pngdeer to slimdeer and added its Tool Story',
@@ -47,6 +49,8 @@ const en = {
 export const changelogCopy = {
   en,
   'zh-cn': {
+    faviconGeneratorStory: '新增 Favicon Generator 背后的故事',
+    faviconGeneratorStoryDescription: '每做一个网站，都要为一个 Logo 准备多种尺寸的图标。这篇故事讲述了我们为什么开发这个小工具，让网站上线前少一项重复工作。',
     androidTvDebloatStory: '新增 Android TV Debloat 背后的故事',
     androidTvDebloatStoryDescription: '帮亲戚修电视时，我有了做这个工具的想法。我希望让人更容易看懂 Android TV 上的预装应用，在决定禁用之前先知道怎么恢复。',
     slimdeerRename: 'pngdeer 更名为 slimdeer，并新增工具故事',
@@ -89,6 +93,8 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改进', fixed: '修复' },
   },
   'zh-tw': {
+    faviconGeneratorStory: '新增 Favicon 產生器背後的故事',
+    faviconGeneratorStoryDescription: '每做一個網站，都得為一個 Logo 準備多種尺寸的圖示。這篇故事記錄了我們開發這個小工具的原因，希望讓網站上線前少一項重複工作。',
     androidTvDebloatStory: '新增 Android TV Debloat 背後的故事',
     androidTvDebloatStoryDescription: '一次幫親戚修電視的經驗，讓我想做個工具，幫大家看懂 Android TV 上的預載應用程式，並在停用前先準備好重新啟用的方法。',
     slimdeerRename: 'pngdeer 更名為 slimdeer，並新增工具故事',
@@ -131,6 +137,8 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改進', fixed: '修正' },
   },
   ja: {
+    faviconGeneratorStory: 'ファビコン作成ツールの開発ストーリーを公開',
+    faviconGeneratorStoryDescription: 'サイトを作るたびに繰り返す、ロゴからのアイコンの書き出し。公開前のこのひと手間を減らすために、小さなツールを作った経緯を紹介します。',
     androidTvDebloatStory: 'Android TV Debloat の開発ストーリーを公開',
     androidTvDebloatStoryDescription: '親戚のテレビの修理を手伝ったことがきっかけでした。Android TV のアプリを整理する手順を分かりやすくし、無効にする前に戻し方を確認できるようにした理由を紹介します。',
     slimdeerRename: 'pngdeer を slimdeer に改名し、ツールの開発ストーリーを公開',
@@ -173,6 +181,8 @@ export const changelogCopy = {
     types: { new: '新規', improved: '改善', fixed: '修正' },
   },
   es: {
+    faviconGeneratorStory: 'La historia detrás del generador de favicons',
+    faviconGeneratorStoryDescription: 'Contamos por qué preparar los mismos iconos se vuelve repetitivo al crear varios sitios y cómo nació una herramienta sencilla para facilitar su publicación.',
     androidTvDebloatStory: 'La historia detrás de Android TV Debloat',
     androidTvDebloatStoryDescription: 'Ayudar a un familiar a arreglar su televisor me dio la idea de crear una herramienta para entender qué implica desactivar apps en Android TV y tener a mano una forma de reactivarlas si algo falla.',
     slimdeerRename: 'Cambiamos el nombre de pngdeer a slimdeer y contamos su historia',
