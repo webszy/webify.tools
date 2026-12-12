@@ -3,7 +3,7 @@ import { tools } from '../data/tools'
 import { legacyToolRedirects } from './legacy-document-redirects'
 import { stripLocalePath } from './locale'
 
-const indexableContentPaths = ['/', '/privacy', '/terms', '/about', '/faq', '/changelog']
+const indexableContentPaths = ['/', '/privacy', '/terms', '/about', '/faq', '/changelog', '/mcp']
 
 /** Shared eligibility for sitemap entries and language alternates. */
 export function getIndexablePublicPaths(

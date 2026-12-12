@@ -27,6 +27,16 @@ const plural = (text: string) => ({ one: text, other: text })
 export const messages = {
   toolStory: { defaultTitle: '为什么我们开发了这个工具' },
   changelog: changelogCopy['zh-cn'],
+  mcp: {
+    seoTitle: 'Webify MCP — 让 AI 智能体在本地浏览器中使用工具',
+    seoDescription: '了解 Webify MCP 的设计。AI 智能体可通过远程查询找到工具，按照结构化步骤操作获授权的本地浏览器，在设备上处理文件。',
+    title: '面向 AI 智能体的 Webify',
+    tagline: '远程发现工具，本地执行操作。',
+    lead: '通过模型上下文协议（MCP），让 AI 智能体使用 Webify 的浏览器工具。智能体找到合适的工具后，按照结构化的操作步骤，在本地浏览器中处理文件。',
+    status: '开发中',
+    how: '了解工作流程',
+    explore: '浏览 Webify 工具',
+  },
   common: {
     home: '首页',
     breadcrumb: '面包屑',

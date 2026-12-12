@@ -113,9 +113,9 @@ The homepage also lists these ideas without an available tool registration or wo
 
 ## Public page inventory
 
-290 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
+295 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
 
-### English (en) — 58 pages
+### English (en) — 59 pages
 
 #### General Information
 
@@ -491,6 +491,115 @@ Send me an email and tell me what you would like Webify to build next. Describe 
 See what we've been building.
 
 Token totals reflect development work associated with each commit date.
+
+##### Webify for Agents.
+
+- Canonical URL: [https://webify.tools/en/mcp](https://webify.tools/en/mcp)
+- Title: Webify MCP — Local-first Browser Tools for AI Agents
+- Description: Discover Webify's MCP architecture for AI agents. Structured browser workflows, local file processing, and privacy-aware tool execution.
+
+**Webify MCP · In development**
+
+Connect AI agents to Webify's browser-based tools through the Model Context Protocol. Discover the right tool, follow structured execution recipes, and process files in a local browser environment.
+
+###### One Toolkit. Two Ways to Use It.
+
+- Human Interface: Open Webify in your browser, select a tool, and process your files directly.
+- Agent Interface: Discover tools through MCP and follow structured workflows using authorized browser automation.
+
+###### How It Works
+
+Webify MCP is in development. In the planned workflow, the remote server would provide tool details and instructions. Your agent would use the same Webify pages and processing logic you use today.
+
+1. **Discover** — Find the right Webify tool through MCP.
+2. **Understand** — Receive supported parameters and a structured execution recipe.
+3. **Execute** — Use an authorized browser automation environment to interact with the tool.
+4. **Complete** — Process files in the local browser and save the results locally.
+
+###### Designed for Token-efficient Workflows.
+
+Traditional browser automation often requires agents to repeatedly inspect pages, locate controls, and infer interaction steps. Webify MCP is designed to provide structured execution recipes that reduce unnecessary exploration and reasoning.
+
+###### Your Files. Your Browser. Your Control.
+
+Webify MCP is designed to provide tool discovery and execution instructions without receiving your files. For supported local-processing workflows, file processing takes place in your local browser rather than on Webify's servers.
+
+- Local Browser Processing
+- No File Uploads to Webify
+- User-controlled Permissions
+- Inspectable Execution Recipes
+
+###### Security & Trust
+
+- Webify MCP does not require direct access to your local filesystem.
+- Your agent’s permissions and execution environment determine which files and browsers it can access.
+- Recipes describe browser interactions. They don’t require you to run standalone remote scripts with system-level permissions.
+- The agent should keep originals by default and save results as separate files.
+- Webify does not bypass browser security controls or agent approval requirements.
+- A remote or cloud-hosted browser runs on another machine. Files opened there may leave your device.
+- Third-party agents and browser automation providers may have their own data handling and telemetry policies.
+
+[Privacy Policy](https://webify.tools/en/privacy)
+
+###### Example Workflow
+
+“Compress the images in my assets folder.”
+
+Illustration only. This page runs no automation. Compress Image currently processes one image at a time.
+
+1. Discover Compress Image through MCP.
+2. Retrieve the execution recipe.
+3. Open the Webify tool page.
+4. Select each authorized local image in turn.
+5. Set the quality for JPEG or WebP. PNG uses lossless optimization.
+6. Process the image in the browser.
+7. Save the compressed copy locally and keep the original.
+
+###### Browser Automation Compatibility
+
+These are candidates for testing. Other environments that let an agent control a browser with your permission could also work.
+
+- Playwright MCP — Pending validation
+- Playwright CLI / SDK — Pending validation
+- Chrome DevTools MCP — Pending validation
+
+###### Frequently Asked Questions
+
+**What is Webify MCP?**
+
+It’s a planned way for AI agents to find and use Webify’s browser tools through the Model Context Protocol (MCP). People and agents would use the same pages and processing logic.
+
+**How does Webify MCP work?**
+
+An agent would ask the MCP server for a tool, its parameters and a recipe. The recipe describes which controls to use and in what order. The agent would follow it in a browser you authorize.
+
+**Does Webify MCP upload my files?**
+
+The design keeps files out of MCP requests. Supported tools process them in your local browser. Loading Webify pages and resources still involves network requests.
+
+**Can Webify MCP access my local files?**
+
+The MCP server would have no direct access to your filesystem. Your agent or its browser may have access to files you authorize. Check those permissions before you start.
+
+**Do I need to install a Webify package?**
+
+There is no Webify MCP package to install. The design reuses your agent’s browser automation environment, which may require its own setup.
+
+**Which agents and browsers will be supported?**
+
+The plan is to work with agents that can use MCP and control an authorized browser. No agent and browser combination has been verified yet.
+
+**How can Webify MCP reduce token consumption?**
+
+A recipe could tell an agent where to set image quality or how to save the result, so it may need fewer page inspections. Actual token use will depend on the agent and task.
+
+**What happens if my agent uses a cloud browser?**
+
+Processing happens where the browser runs. A cloud provider may receive your files and results. Check its storage, logging and deletion policies before sharing files.
+
+**Is Webify MCP available now?**
+
+No. Webify MCP is in development. There is no public server to connect to yet. You can use the existing Webify tools directly in your browser.
 
 #### Category Pages
 
@@ -2785,7 +2894,7 @@ No. Webify prepares commands and scripts. You run them in your own terminal.
 
 No. The package list and connection fields are processed in this browser tab.
 
-### 简体中文 (zh-cn) — 58 pages
+### 简体中文 (zh-cn) — 59 pages
 
 #### General Information
 
@@ -3161,6 +3270,115 @@ Webify 优先支持能够在浏览器中可靠、本地处理的格式。某些�
 看看我们最近做了什么。
 
 Token 总量反映与各提交日期关联的开发用量。
+
+##### 面向 AI 智能体的 Webify
+
+- Canonical URL: [https://webify.tools/zh-cn/mcp](https://webify.tools/zh-cn/mcp)
+- Title: Webify MCP — 让 AI 智能体在本地浏览器中使用工具
+- Description: 了解 Webify MCP 的设计。AI 智能体可通过远程查询找到工具，按照结构化步骤操作获授权的本地浏览器，在设备上处理文件。
+
+**Webify MCP · 开发中**
+
+通过模型上下文协议（MCP），让 AI 智能体使用 Webify 的浏览器工具。智能体找到合适的工具后，按照结构化的操作步骤，在本地浏览器中处理文件。
+
+###### 一套工具，两种使用方式
+
+- 手动操作: 在浏览器里打开 Webify，选择工具，直接处理文件。
+- 智能体操作: 智能体通过 MCP 查找工具，再借助已获授权的浏览器自动化环境，按照结构化步骤操作。
+
+###### 工作流程
+
+Webify MCP 仍在开发中。按照计划，远程服务器提供工具信息和操作步骤，智能体复用现有的 Webify 工具页和处理逻辑。
+
+1. **查找工具** — 智能体通过 MCP 找到合适的 Webify 工具。
+2. **了解用法** — 获取工具支持的参数和按顺序编排的操作步骤。
+3. **执行操作** — 通过已获授权的浏览器自动化环境操作工具页。
+4. **保存结果** — 在本地浏览器中处理文件，将结果保存在本机。
+
+###### 让智能体少花 Token 摸索页面
+
+传统浏览器自动化往往需要智能体反复查看页面、查找控件，再推断下一步操作。Webify MCP 计划直接提供结构化的操作步骤，减少不必要的探索和推理。
+
+###### 你的文件和浏览器，由你掌控。
+
+按照设计，Webify MCP 提供工具查询和操作说明，无需接收文件。对于支持本地处理的流程，文件由本地浏览器处理，无需传到 Webify 服务器。
+
+- 本地浏览器处理
+- 文件无需上传至 Webify
+- 由用户控制权限
+- 操作步骤可供检查
+
+###### 安全与信任
+
+- Webify MCP 无需直接访问你的本地文件系统。
+- 智能体可以访问哪些浏览器和文件，取决于你授予的权限和它的运行环境。
+- 操作说明描述的是浏览器内的交互，无需以系统级权限运行独立的远程脚本。
+- 智能体默认应保留原文件，将结果另存为新文件。
+- Webify 不会绕过浏览器的安全限制或智能体的审批要求。
+- 远程或云端浏览器运行在其他设备上。在那里打开文件，文件可能会离开你的设备。
+- 第三方智能体和浏览器自动化服务商可能有各自的数据处理与遥测政策。
+
+[隐私政策](https://webify.tools/zh-cn/privacy)
+
+###### 流程示例
+
+“帮我压缩 assets 文件夹里的图片。”
+
+本页仅演示操作思路，不会执行自动化任务。现有图片压缩工具一次处理一张图片。
+
+1. 通过 MCP 找到图片压缩工具。
+2. 获取操作步骤。
+3. 打开对应的 Webify 工具页。
+4. 逐张选择已获授权的本地图片。
+5. 为 JPEG 或 WebP 设置画质。PNG 采用无损优化。
+6. 在浏览器中处理图片。
+7. 将压缩后的副本保存在本地，保留原图。
+
+###### 浏览器自动化兼容性
+
+以下环境计划纳入测试。其他能让智能体在授权范围内操作浏览器的环境也可能适用。
+
+- Playwright MCP — 待验证
+- Playwright CLI / SDK — 待验证
+- Chrome DevTools MCP — 待验证
+
+###### 常见问题
+
+**什么是 Webify MCP？**
+
+Webify MCP 计划让 AI 智能体通过模型上下文协议（MCP）查找并使用 Webify 的浏览器工具。手动操作和智能体操作共用同一套页面与处理逻辑。
+
+**Webify MCP 如何工作？**
+
+智能体向 MCP 服务器查询工具、参数和操作步骤，了解要按什么顺序使用哪些控件，再在你授权的浏览器里执行。
+
+**Webify MCP 会上传我的文件吗？**
+
+按设计，MCP 请求不包含文件内容。支持本地处理的工具在本地浏览器中处理文件。加载页面和资源仍会产生网络请求。
+
+**Webify MCP 能访问我的本地文件吗？**
+
+MCP 服务器不会直接访问你的文件系统。智能体或浏览器可能有权读取你授权的文件。开始前请核对权限范围。
+
+**我需要安装 Webify 软件包吗？**
+
+目前没有可安装的 Webify MCP 软件包。计划复用智能体已有的浏览器自动化环境，该环境本身可能需要配置。
+
+**将支持哪些智能体和浏览器？**
+
+计划支持能使用 MCP 并操作已授权浏览器的智能体。尚未验证任何具体的智能体与浏览器组合。
+
+**Webify MCP 如何减少 Token 消耗？**
+
+操作步骤可以直接说明在哪里调整画质、如何保存结果，让智能体少做几次页面检查。实际用量取决于智能体和具体任务。
+
+**如果我的智能体使用云端浏览器，会发生什么？**
+
+文件在浏览器所在的设备上处理。云服务商可能会接收文件和结果，使用前请查看其存储、日志和删除政策。
+
+**现在可以使用 Webify MCP 吗？**
+
+暂时还不行。Webify MCP 仍在开发中，目前没有可连接的公开服务器。你可以直接在浏览器中使用已有的 Webify 工具。
 
 #### Category Pages
 
@@ -5455,7 +5673,7 @@ ADB 可以更改电视的运行状态。请确认目标设备，核对软件包�
 
 不会。软件包列表和连接信息都在当前浏览器标签页中处理。
 
-### 繁體中文 (zh-tw) — 58 pages
+### 繁體中文 (zh-tw) — 59 pages
 
 #### General Information
 
@@ -5831,6 +6049,115 @@ Webify 優先支援能夠在瀏覽器中可靠、本機處理的格式。某些�
 看看我們最近做了什麼。
 
 Token 總量反映與各提交日期相關的開發用量。
+
+##### 為 AI 代理程式打造的 Webify
+
+- Canonical URL: [https://webify.tools/zh-tw/mcp](https://webify.tools/zh-tw/mcp)
+- Title: Webify MCP — 讓 AI 代理程式在本機瀏覽器使用工具
+- Description: 認識 Webify MCP 的設計。AI 代理程式可透過遠端查詢找到工具，依照結構化步驟操作獲授權的本機瀏覽器，在裝置上處理檔案。
+
+**Webify MCP · 開發中**
+
+透過模型上下文協定（MCP），讓 AI 代理程式使用 Webify 的瀏覽器工具。代理程式找到合適的工具後，依照結構化的操作步驟，在本機瀏覽器中處理檔案。
+
+###### 一套工具，兩種使用方式
+
+- 手動操作: 在瀏覽器開啟 Webify，選擇工具，直接處理檔案。
+- 由代理程式操作: 代理程式透過 MCP 尋找工具，再利用已獲授權的瀏覽器自動化環境，依照結構化步驟操作。
+
+###### 運作方式
+
+Webify MCP 仍在開發中。依照規劃，遠端伺服器提供工具資訊與操作步驟，代理程式沿用現有的 Webify 工具頁面和處理邏輯。
+
+1. **尋找工具** — 代理程式透過 MCP 找到合適的 Webify 工具。
+2. **瞭解用法** — 取得工具支援的參數與按順序編排的操作步驟。
+3. **執行操作** — 透過已獲授權的瀏覽器自動化環境操作工具頁面。
+4. **儲存結果** — 在本機瀏覽器處理檔案，將結果儲存在本機。
+
+###### 讓代理程式少花 Token 摸索頁面
+
+傳統的瀏覽器自動化往往需要代理程式反覆檢視頁面、尋找控制項，再推斷下一步。Webify MCP 規劃直接提供結構化的操作步驟，減少不必要的探索與推理。
+
+###### 你的檔案和瀏覽器，由你掌握。
+
+依照設計，Webify MCP 提供工具查詢和操作說明，無須接收檔案。支援本機處理的流程會在本機瀏覽器處理檔案，無須將檔案傳到 Webify 伺服器。
+
+- 在本機瀏覽器處理
+- 檔案無須上傳至 Webify
+- 由使用者掌控權限
+- 可檢視操作步驟
+
+###### 安全與信任
+
+- Webify MCP 無須直接存取你的本機檔案系統。
+- 代理程式可以存取哪些檔案和瀏覽器，取決於你授予的權限與執行環境。
+- 操作說明描述瀏覽器中的互動，無須以系統層級權限執行獨立的遠端指令碼。
+- 代理程式預設應保留原始檔案，將結果另存新檔。
+- Webify 不會略過瀏覽器的安全機制或代理程式的核准程序。
+- 遠端或雲端瀏覽器在其他裝置上執行。在那裡開啟檔案，檔案可能會離開你的裝置。
+- 第三方代理程式和瀏覽器自動化服務供應商可能有各自的資料處理與遙測政策。
+
+[隱私權政策](https://webify.tools/zh-tw/privacy)
+
+###### 流程範例
+
+「幫我壓縮 assets 資料夾裡的圖片。」
+
+本頁僅說明操作流程，不會執行自動化作業。目前的圖片壓縮工具一次處理一張圖片。
+
+1. 透過 MCP 找到圖片壓縮工具。
+2. 取得操作步驟。
+3. 開啟對應的 Webify 工具頁面。
+4. 逐一選取已獲授權的本機圖片。
+5. 設定 JPEG 或 WebP 的畫質。PNG 採用無損最佳化。
+6. 在瀏覽器中處理圖片。
+7. 將壓縮後的副本儲存在本機，保留原圖。
+
+###### 瀏覽器自動化相容性
+
+以下環境預計納入測試。其他可讓代理程式在授權範圍內操作瀏覽器的環境也可能適用。
+
+- Playwright MCP — 待驗證
+- Playwright CLI / SDK — 待驗證
+- Chrome DevTools MCP — 待驗證
+
+###### 常見問題
+
+**什麼是 Webify MCP？**
+
+Webify MCP 規劃讓 AI 代理程式透過模型上下文協定（MCP）尋找並使用 Webify 的瀏覽器工具。手動操作和代理程式操作共用相同的頁面與處理邏輯。
+
+**Webify MCP 如何運作？**
+
+代理程式向 MCP 伺服器查詢工具、參數與操作步驟，瞭解要依什麼順序使用哪些控制項，再到你授權的瀏覽器中執行。
+
+**Webify MCP 會上傳我的檔案嗎？**
+
+依照設計，MCP 請求不含檔案內容。支援本機處理的工具會在本機瀏覽器中處理檔案。載入網頁和資源仍會發出網路請求。
+
+**Webify MCP 能存取我的本機檔案嗎？**
+
+MCP 伺服器不會直接存取你的檔案系統。代理程式或瀏覽器可能有權讀取你授權的檔案。開始前請確認權限範圍。
+
+**需要安裝 Webify 套件嗎？**
+
+目前沒有可安裝的 Webify MCP 套件。規劃中的做法是沿用代理程式的瀏覽器自動化環境，該環境本身可能需要設定。
+
+**將支援哪些代理程式與瀏覽器？**
+
+預計支援可以使用 MCP 並操作已授權瀏覽器的代理程式。目前尚未驗證任何特定的代理程式與瀏覽器組合。
+
+**Webify MCP 如何減少 Token 用量？**
+
+操作步驟可以直接指出在哪裡調整畫質、如何儲存結果，讓代理程式減少檢視頁面的次數。實際用量取決於代理程式與工作內容。
+
+**如果代理程式使用雲端瀏覽器，會發生什麼事？**
+
+檔案會在瀏覽器所在的裝置上處理。雲端服務供應商可能收到檔案與結果，使用前請先查看其儲存、記錄與刪除政策。
+
+**現在可以使用 Webify MCP 嗎？**
+
+目前還不行。Webify MCP 仍在開發中，尚未提供可連線的公開伺服器。你可以直接在瀏覽器中使用現有的 Webify 工具。
 
 #### Category Pages
 
@@ -8125,7 +8452,7 @@ ADB 可以改變電視的運作方式。請確認目標裝置，核對套件風�
 
 不會。套件清單與連線欄位都在目前的瀏覽器分頁內處理。
 
-### 日本語 (ja) — 58 pages
+### 日本語 (ja) — 59 pages
 
 #### General Information
 
@@ -8501,6 +8828,115 @@ Webify は、ブラウザ内で安定してローカル処理できる形式を�
 最近追加したツールをご紹介します。
 
 トークンの合計は、各コミット日に関連する開発作業の使用量です。
+
+##### AI エージェント向け Webify
+
+- Canonical URL: [https://webify.tools/ja/mcp](https://webify.tools/ja/mcp)
+- Title: Webify MCP — AI エージェントがローカルで使えるブラウザーツール
+- Description: Webify MCP の設計を紹介します。AI エージェントがリモートでツールを探し、決められた手順に沿って許可された端末のブラウザーでファイルを処理する仕組みを解説します。
+
+**Webify MCP · 開発中**
+
+Model Context Protocol（MCP）で AI エージェントと Webify をつなぎます。エージェントがツールを選び、構造化された手順に沿って手元のブラウザーでファイルを処理します。
+
+###### ひとつのツールを、ふたつの方法で。
+
+- 自分で操作: ブラウザーで Webify を開き、ツールを選んでファイルを処理します。
+- エージェントが操作: MCP でツールを探し、許可されたブラウザー自動化環境で、指定の手順に沿って操作します。
+
+###### 仕組み
+
+Webify MCP は現在開発中です。リモートサーバーがツールの情報と手順を提供し、エージェントが現在の Webify と同じページと処理ロジックを使う予定です。
+
+1. **探す** — エージェントが MCP を通じて目的に合う Webify ツールを探します。
+2. **手順を確認** — 利用できるパラメーターと、順序立てて書かれた操作手順を受け取ります。
+3. **実行** — 許可されたブラウザー自動化環境でツールを操作します。
+4. **完了** — 手元のブラウザーでファイルを処理し、結果を端末に保存します。
+
+###### トークンを効率よく使う設計
+
+従来のブラウザー自動化では、エージェントが何度もページを調べ、ボタンや入力欄を探して次の操作を推測します。Webify MCP では、構造化した操作手順を渡すことで、余分な探索や推論を減らすことを目指します。
+
+###### ファイルもブラウザーも、あなたが管理。
+
+Webify MCP はファイルを受け取らず、ツールの検索結果と操作手順を提供する設計です。ローカル処理に対応した作業は手元のブラウザーで完結し、Webify のサーバーにファイルを送る必要はありません。
+
+- 手元のブラウザーで処理
+- Webify へのアップロード不要
+- 権限はユーザーが管理
+- 操作手順を確認可能
+
+###### セキュリティと信頼性
+
+- Webify MCP が端末のファイルシステムに直接アクセスする必要はありません。
+- アクセスできるブラウザーとファイルの範囲は、エージェントの権限と実行環境によって決まります。
+- 手順にはブラウザーでの操作を記載します。外部のスクリプトをシステム権限で別途実行する必要はありません。
+- 原則として元のファイルを残し、結果は別のファイルに保存する想定です。
+- Webify がブラウザーのセキュリティ制御やエージェントの承認手続きを迂回することはありません。
+- リモートやクラウドのブラウザーは別のマシンで動作します。そこで開いたファイルは端末の外に送られる可能性があります。
+- 外部のエージェントやブラウザー自動化サービスには、独自のデータ処理やテレメトリーの方針が適用される場合があります。
+
+[プライバシーポリシー](https://webify.tools/ja/privacy)
+
+###### 操作の例
+
+「assets フォルダーの画像を圧縮して」
+
+ここでは仕組みを説明するだけで、自動操作は実行しません。現在の画像圧縮ツールは画像を 1 枚ずつ処理します。
+
+1. MCP で画像圧縮ツールを探します。
+2. 操作手順を取得します。
+3. 該当する Webify のツールページを開きます。
+4. 許可された端末上の画像を 1 枚ずつ選びます。
+5. JPEG または WebP の画質を設定します。PNG には可逆圧縮を使います。
+6. ブラウザーで画像を処理します。
+7. 元の画像を残し、圧縮したコピーを端末に保存します。
+
+###### ブラウザー自動化環境との互換性
+
+以下の環境で検証を予定しています。ユーザーの許可を得てエージェントがブラウザーを操作できる他の環境も候補です。
+
+- Playwright MCP — 検証予定
+- Playwright CLI / SDK — 検証予定
+- Chrome DevTools MCP — 検証予定
+
+###### よくある質問
+
+**Webify MCP とは何ですか？**
+
+AI エージェントが Model Context Protocol（MCP）を使って Webify のブラウザーツールを探し、利用できるようにする構想です。人もエージェントも同じページと処理ロジックを使います。
+
+**Webify MCP はどのように動作しますか？**
+
+エージェントが MCP サーバーにツール、パラメーター、操作手順を問い合わせます。どのボタンや入力欄をどの順序で使うかを確認し、許可されたブラウザーで操作する想定です。
+
+**Webify MCP はファイルをアップロードしますか？**
+
+MCP のリクエストにファイルを含めない設計です。対応ツールは手元のブラウザーで処理します。ページやリソースの読み込みには通信が発生します。
+
+**Webify MCP は端末上のファイルにアクセスできますか？**
+
+MCP サーバーがファイルシステムに直接アクセスすることはありません。エージェントやブラウザーは許可されたファイルを読み取れる場合があります。事前に権限を確認してください。
+
+**Webify のパッケージをインストールする必要はありますか？**
+
+現在、インストールできる Webify MCP パッケージはありません。エージェントのブラウザー自動化環境を活用する計画で、その環境には個別の設定が必要な場合があります。
+
+**どのエージェントやブラウザーに対応しますか？**
+
+MCP を利用でき、許可されたブラウザーを操作できるエージェントを想定しています。具体的な組み合わせはまだ検証していません。
+
+**どうすればトークンの消費を抑えられますか？**
+
+画質を調整する場所や保存方法が手順に書かれていれば、ページを調べる回数を減らせる可能性があります。実際の消費量はエージェントと作業内容によって変わります。
+
+**エージェントがクラウドブラウザーを使うとどうなりますか？**
+
+処理はブラウザーが動いている環境で行われます。クラウド事業者にファイルや結果が渡る可能性があるため、保存やログの記録、削除に関する方針を事前に確認してください。
+
+**Webify MCP は今すぐ使えますか？**
+
+まだ使えません。Webify MCP は開発中で、接続できる公開サーバーはありません。既存の Webify ツールはブラウザーで直接利用できます。
 
 #### Category Pages
 
@@ -10795,7 +11231,7 @@ ADB に再接続し、対応する復元スクリプトを実行すると選択�
 
 アップロードされません。パッケージ一覧と接続情報は、このブラウザーのタブ内で処理します。
 
-### Español (es) — 58 pages
+### Español (es) — 59 pages
 
 #### General Information
 
@@ -11171,6 +11607,115 @@ Envíame un correo y dime qué te gustaría que Webify creara a continuación. D
 Descubre en qué hemos estado trabajando.
 
 Los totales de tokens corresponden al trabajo de desarrollo asociado a cada fecha de commit.
+
+##### Webify para agentes.
+
+- Canonical URL: [https://webify.tools/es/mcp](https://webify.tools/es/mcp)
+- Title: Webify MCP — Herramientas de navegador con ejecución local para agentes de IA
+- Description: Conoce el diseño de Webify MCP para agentes de IA y cómo las instrucciones estructuradas permiten procesar archivos en tu navegador con los permisos que tú decides.
+
+**Webify MCP · En desarrollo**
+
+El protocolo de contexto de modelos (MCP) conecta a los agentes de IA con Webify. El agente elige la herramienta y sigue instrucciones estructuradas para procesar archivos en tu navegador local.
+
+###### Las mismas herramientas, dos formas de usarlas
+
+- Uso manual: Abre Webify en tu navegador, elige una herramienta y procesa los archivos directamente.
+- Uso mediante un agente: El agente busca herramientas a través de MCP y sigue los pasos indicados con la automatización del navegador que hayas autorizado.
+
+###### Cómo funciona
+
+Webify MCP sigue en desarrollo. Según el plan, el servidor remoto proporcionaría información e instrucciones. Tu agente usaría las mismas páginas y la misma lógica de procesamiento que usas hoy en Webify.
+
+1. **Buscar** — El agente busca la herramienta de Webify adecuada a través de MCP.
+2. **Entender** — Recibe los parámetros admitidos y una secuencia de instrucciones estructuradas.
+3. **Ejecutar** — Usa un entorno autorizado de automatización del navegador para manejar la herramienta.
+4. **Terminar** — Procesa los archivos en el navegador local y guarda los resultados en tu dispositivo.
+
+###### Un diseño para usar los tokens de forma eficiente
+
+La automatización tradicional suele obligar al agente a inspeccionar la página varias veces, localizar los controles y deducir qué hacer. Webify MCP busca reducir ese trabajo con instrucciones estructuradas para cada herramienta.
+
+###### Tus archivos. Tu navegador. Tú decides.
+
+Webify MCP está diseñado para ofrecer un buscador de herramientas e instrucciones de uso sin recibir tus archivos. En los flujos compatibles, el navegador de tu dispositivo procesa los archivos sin enviarlos a los servidores de Webify.
+
+- Procesamiento en tu navegador local
+- Sin subir archivos a Webify
+- Tú controlas los permisos
+- Instrucciones que puedes revisar
+
+###### Seguridad y confianza
+
+- Webify MCP no necesita acceso directo a tu sistema de archivos local.
+- Los permisos del agente y su entorno de ejecución determinan a qué archivos y navegadores puede acceder.
+- Las instrucciones describen acciones en el navegador. No hace falta ejecutar scripts remotos independientes con permisos de sistema.
+- Por defecto, el agente debería conservar los originales y guardar los resultados en archivos aparte.
+- Webify respeta los controles de seguridad del navegador y los requisitos de aprobación del agente.
+- Un navegador remoto o en la nube se ejecuta en otra máquina. Los archivos que abras allí pueden salir de tu dispositivo.
+- Los agentes y proveedores de automatización externos pueden aplicar sus propias políticas de tratamiento de datos y telemetría.
+
+[Política de privacidad](https://webify.tools/es/privacy)
+
+###### Ejemplo de flujo de trabajo
+
+«Comprime las imágenes de mi carpeta assets».
+
+Este ejemplo es ilustrativo. La página no ejecuta ninguna automatización. La herramienta actual procesa una imagen a la vez.
+
+1. Buscar la herramienta de compresión de imágenes a través de MCP.
+2. Obtener las instrucciones de uso.
+3. Abrir la página de la herramienta en Webify.
+4. Seleccionar las imágenes locales autorizadas de una en una.
+5. Ajustar la calidad para JPEG o WebP. Los archivos PNG se optimizan sin pérdida.
+6. Procesar la imagen en el navegador.
+7. Guardar la copia comprimida en el dispositivo y conservar el original.
+
+###### Compatibilidad con la automatización del navegador
+
+Tenemos previsto probar estos entornos. También podrían funcionar otros que permitan al agente controlar el navegador con tu autorización.
+
+- Playwright MCP — Por verificar
+- Playwright CLI / SDK — Por verificar
+- Chrome DevTools MCP — Por verificar
+
+###### Preguntas frecuentes
+
+**¿Qué es Webify MCP?**
+
+Es un proyecto para que los agentes de IA encuentren y usen las herramientas de Webify mediante el protocolo de contexto de modelos (MCP). Las personas y los agentes compartirían las mismas páginas y la misma lógica de procesamiento.
+
+**¿Cómo funciona Webify MCP?**
+
+El agente solicitaría al servidor MCP una herramienta, sus parámetros y las instrucciones de uso. Estas indican qué controles usar y en qué orden. El agente las seguiría en un navegador que tú autorices.
+
+**¿Webify MCP sube mis archivos?**
+
+El diseño excluye los archivos de las solicitudes MCP. Las herramientas compatibles los procesan en el navegador local. Cargar las páginas y sus recursos sigue requiriendo solicitudes de red.
+
+**¿Puede Webify MCP acceder a mis archivos locales?**
+
+El servidor MCP no tendría acceso directo a tu sistema de archivos. El agente o el navegador podrían leer los archivos que autorices. Revisa los permisos antes de empezar.
+
+**¿Tengo que instalar un paquete de Webify?**
+
+No hay ningún paquete de Webify MCP que instalar. El diseño aprovecha el entorno de automatización del navegador de tu agente, que puede requerir su propia configuración.
+
+**¿Qué agentes y navegadores serán compatibles?**
+
+El objetivo es admitir agentes que puedan usar MCP y controlar un navegador autorizado. Aún no se ha verificado ninguna combinación de agente y navegador.
+
+**¿Cómo puede Webify MCP reducir el consumo de tokens?**
+
+Las instrucciones podrían indicar dónde ajustar la calidad de una imagen o cómo guardar el resultado. Así, el agente podría inspeccionar la página menos veces. El consumo real dependerá del agente y de la tarea.
+
+**¿Qué ocurre si mi agente usa un navegador en la nube?**
+
+El procesamiento se realiza donde se ejecuta el navegador. El proveedor de la nube podría recibir tus archivos y resultados. Consulta sus políticas de almacenamiento, registro y eliminación antes de compartir archivos.
+
+**¿Ya está disponible Webify MCP?**
+
+No. Webify MCP sigue en desarrollo y aún no hay un servidor público al que conectarse. Puedes usar las herramientas actuales de Webify directamente en tu navegador.
 
 #### Category Pages
 
@@ -13475,7 +14020,7 @@ No eligible sitemap pages are omitted. The following known paths are outside the
 - `/image-tools/compress-image-with-pngdeer`: Legacy redirect to its registered canonical tool.
 - `/compress-image-with-pngdeer`: Legacy redirect to its registered canonical tool.
 
-The short URLs `/save-your-paper` and `/chinese-homework-printer` serve their English pages directly. Their canonical URLs use `/en/`. Legacy /pdf-tools routes redirect to Document Tools, and the old /en/ homepage redirects to /. APIs, assets, account/billing endpoints, invalid locales and unknown paths are not public indexable pages.
+The short URLs `/save-your-paper`, `/chinese-homework-printer` and `/mcp` serve their English pages directly. Their canonical URLs use `/en/`. Legacy /pdf-tools routes redirect to Document Tools, and the old /en/ homepage redirects to /. APIs, assets, account/billing endpoints, invalid locales and unknown paths are not public indexable pages.
 
 - [Sitemap](https://webify.tools/sitemap.xml)
 - [Concise index](https://webify.tools/llms.txt)

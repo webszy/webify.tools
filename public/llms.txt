@@ -90,6 +90,7 @@ Use available tools without signing in or creating an account.
 - [Changelog](https://webify.tools/en/changelog)
 - [Privacy Policy](https://webify.tools/en/privacy)
 - [Terms of Use](https://webify.tools/en/terms)
+- [Webify MCP](https://webify.tools/en/mcp) — In development. Discover Webify's MCP architecture for AI agents. Structured browser workflows, local file processing, and privacy-aware tool execution.
 - [Comprehensive documentation](https://webify.tools/llms-full.txt)
 - [Complete URL inventory (sitemap)](https://webify.tools/sitemap.xml)
 

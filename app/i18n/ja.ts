@@ -27,6 +27,16 @@ const plural = (text: string) => ({ one: text, other: text })
 export const messages = {
   toolStory: { defaultTitle: 'このツールを作った理由' },
   changelog: changelogCopy.ja,
+  mcp: {
+    seoTitle: 'Webify MCP — AI エージェントがローカルで使えるブラウザーツール',
+    seoDescription: 'Webify MCP の設計を紹介します。AI エージェントがリモートでツールを探し、決められた手順に沿って許可された端末のブラウザーでファイルを処理する仕組みを解説します。',
+    title: 'AI エージェント向け Webify',
+    tagline: 'リモートで探して、手元で実行。',
+    lead: 'Model Context Protocol（MCP）で AI エージェントと Webify をつなぎます。エージェントがツールを選び、構造化された手順に沿って手元のブラウザーでファイルを処理します。',
+    status: '開発中',
+    how: '仕組みを見る',
+    explore: 'Webify のツールを見る',
+  },
   common: {
     home: 'ホーム',
     breadcrumb: 'パンくずリスト',

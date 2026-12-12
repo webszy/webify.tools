@@ -11,6 +11,7 @@ import { documentViewerCopy } from '../../app/data/document-viewer-content.ts'
 import { fileTextCountCopy } from '../../app/data/file-text-count-content.ts'
 import { wordCounterCopy } from '../../app/data/word-counter-content.ts'
 import { en } from '../../app/i18n/en.ts'
+import { mcpCopy, mcpEnvironments } from '../../app/i18n/mcp.ts'
 import { slimdeerRepository } from '../../app/i18n/pngdeer.ts'
 import { toolGuideCopy, toolGuideLabels, toolGuideLinks } from '../../app/i18n/tool-guides/index.ts'
 import { absoluteLocaleUrl } from '../../app/utils/locale-seo.ts'
@@ -353,6 +354,27 @@ function pageContent(page, copy) {
   if (path === '/') return [prose(copy.home.subtitle, locale), '', prose(copy.home.privacyBody, locale), '', prose(copy.home.noAccountBody, locale), '']
   if (path === '/faq') return [prose(copy.faq.lead, locale), '', ...faqContent(copy.faq, locale)]
   if (path === '/changelog') return [prose(copy.changelog.lead, locale), '', prose(copy.changelog.releaseNote, locale), '']
+  if (path === '/mcp') {
+    const { interfaces, workflow, efficiency, privacy, security, example, compatibility, faqTitle, faq } = mcpCopy[locale]
+    return [
+      `**Webify MCP · ${inline(copy.mcp.status)}**`, '', prose(copy.mcp.lead, locale), '',
+      `###### ${inline(interfaces.title)}`, '',
+      `- ${inline(interfaces.human)}: ${inline(interfaces.humanBody)}`,
+      `- ${inline(interfaces.agent)}: ${inline(interfaces.agentBody)}`, '',
+      `###### ${inline(workflow.title)}`, '', prose(workflow.plan, locale), '',
+      ...workflow.steps.map((step, index) => `${index + 1}. **${inline(step.title)}** — ${inline(step.body)}`), '',
+      `###### ${inline(efficiency.title)}`, '', prose(efficiency.body, locale), '',
+      `###### ${inline(privacy.title)}`, '', prose(privacy.body, locale), '',
+      ...privacy.principles.map(item => `- ${inline(item)}`), '',
+      `###### ${inline(security.title)}`, '', ...security.boundaries.map(item => `- ${inline(item)}`), '',
+      link(copy.nav.privacyPolicy, absoluteLocaleUrl(siteOrigin, locale, '/privacy')), '',
+      `###### ${inline(example.title)}`, '', inline(example.prompt), '', prose(example.note, locale), '',
+      ...example.steps.map((step, index) => `${index + 1}. ${inline(step)}`), '',
+      `###### ${inline(compatibility.title)}`, '', prose(compatibility.body, locale), '',
+      ...mcpEnvironments.map(project => `- ${inline(project.name)} — ${inline(compatibility.pending)}`), '',
+      `###### ${inline(faqTitle)}`, '', ...faq.flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']),
+    ]
+  }
   if (path === '/about') return ['lead', 'intro', 'idea', 'local', 'whyBody', 'independentGoal'].flatMap(key => [prose(copy.about[key], locale), ''])
   if (['/privacy', '/terms'].includes(path)) {
     const kind = path.slice(1)
@@ -385,6 +407,7 @@ export function renderDocuments(sources, inventory = createInventory(sources)) {
       const page = inventory.find(item => item.locale === defaultLocale && item.path === path)
       return `- ${link(page.name, page.url)}`
     }),
+    `- ${link('Webify MCP', canonical('/mcp'))} — ${inline(english.mcp.status)}. ${inline(english.mcp.seoDescription)}`,
     `- ${link('Comprehensive documentation', `${siteOrigin}/llms-full.txt`)}`,
     `- ${link('Complete URL inventory (sitemap)', `${siteOrigin}/sitemap.xml`)}`, '', '## Languages', '',
     ...locales.map(locale => `- ${link(locale.name, absoluteLocaleUrl(siteOrigin, locale.code, '/'))}`), '')
@@ -427,7 +450,7 @@ export function renderDocuments(sources, inventory = createInventory(sources)) {
   full.push('## Inventory exclusions', '',
     'No eligible sitemap pages are omitted. The following known paths are outside the sitemap and are not canonical inventory entries:', '',
     ...knownPublicPaths.filter(path => !isIndexablePublicPath(path)).map(path => `- \`${path}\`: ${registeredTools.some(tool => tool.url === path && tool.status === 'coming') ? 'Coming Soon; noindex.' : path === '/refund-policy' ? 'Unpublished policy; noindex.' : 'Legacy redirect to its registered canonical tool.'}`), '',
-    'The short URLs `/save-your-paper` and `/chinese-homework-printer` serve their English pages directly. Their canonical URLs use `/en/`. Legacy /pdf-tools routes redirect to Document Tools, and the old /en/ homepage redirects to /. APIs, assets, account/billing endpoints, invalid locales and unknown paths are not public indexable pages.', '',
+    'The short URLs `/save-your-paper`, `/chinese-homework-printer` and `/mcp` serve their English pages directly. Their canonical URLs use `/en/`. Legacy /pdf-tools routes redirect to Document Tools, and the old /en/ homepage redirects to /. APIs, assets, account/billing endpoints, invalid locales and unknown paths are not public indexable pages.', '',
     `- ${link('Sitemap', `${siteOrigin}/sitemap.xml`)}`,
     `- ${link('Concise index', `${siteOrigin}/llms.txt`)}`, '')
   return { 'llms.txt': index.join('\n'), 'llms-full.txt': full.join('\n') }

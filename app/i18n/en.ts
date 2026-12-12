@@ -31,6 +31,16 @@ const plural = (one: string, other: string) => ({ one, other })
 export const en = {
   toolStory: { defaultTitle: 'Why we built this tool' },
   changelog: changelogCopy.en,
+  mcp: {
+    seoTitle: 'Webify MCP — Local-first Browser Tools for AI Agents',
+    seoDescription: 'Discover Webify\'s MCP architecture for AI agents. Structured browser workflows, local file processing, and privacy-aware tool execution.',
+    title: 'Webify for Agents.',
+    tagline: 'Discover remotely. Execute locally.',
+    lead: 'Connect AI agents to Webify\'s browser-based tools through the Model Context Protocol. Discover the right tool, follow structured execution recipes, and process files in a local browser environment.',
+    status: 'In development',
+    how: 'How it works',
+    explore: 'Explore Webify Tools',
+  },
   common: {
     home: 'Home',
     breadcrumb: 'Breadcrumb',

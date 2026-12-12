@@ -10,7 +10,7 @@ export type Locale = typeof supportedLocales[number]['code']
 export const defaultLocale: Locale = 'en'
 
 // These entry points also serve English directly at the short URL.
-export const directEnglishPaths = ['/', '/save-your-paper', '/chinese-homework-printer']
+export const directEnglishPaths = ['/', '/save-your-paper', '/chinese-homework-printer', '/mcp']
 
 export function isSupportedLocale(value: unknown): value is Locale {
   return supportedLocales.some(locale => locale.code === value)

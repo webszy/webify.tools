@@ -21,7 +21,7 @@ test('sitemap includes categories and only completed tool pages', () => {
     ['en'],
   )
 
-  assert.deepEqual(paths, ['/', '/en/privacy', '/en/terms', '/en/about', '/en/faq', '/en/changelog', '/en/image-tools', '/en/popular-tools', '/en/image-tools/resize-image'])
+  assert.deepEqual(paths, ['/', '/en/privacy', '/en/terms', '/en/about', '/en/faq', '/en/changelog', '/en/mcp', '/en/image-tools', '/en/popular-tools', '/en/image-tools/resize-image'])
 })
 
 test('page language alternates and sitemap use the same indexability eligibility', () => {
@@ -80,7 +80,8 @@ test('sitemap lists Document Tools and does not keep PDF Tools as canonical', ()
 test('sitemap covers all live public pages in every language and excludes noindex pages and redirects', () => {
   const paths = getSitemapPaths(toolCategories, tools, supportedLocales.map(locale => locale.code))
   const publicTools = tools.filter(tool => tool.status === 'ready' && tool.indexable)
-  assert.equal(paths.length, (6 + toolCategories.length + publicTools.length) * supportedLocales.length)
+  assert.equal(paths.length, (7 + toolCategories.length + publicTools.length) * supportedLocales.length)
+  assert.ok(!paths.includes('/mcp'))
   assert.equal(new Set(paths).size, paths.length)
   for (const { code } of supportedLocales) {
     assert.equal(paths.includes(`/${code}/pricing`), false)
@@ -91,7 +92,7 @@ test('sitemap covers all live public pages in every language and excludes noinde
     for (const tool of tools) {
       assert.equal(paths.includes(`/${code}${tool.url}`), tool.status === 'ready', `${code} ${tool.url}`)
     }
-    for (const path of ['/privacy', '/terms', '/about', '/faq', '/changelog']) {
+    for (const path of ['/privacy', '/terms', '/about', '/faq', '/changelog', '/mcp']) {
       assert.equal(paths.includes(`/${code}${path}`), true, `${code} ${path}`)
     }
     for (const path of ['/refund-policy', '/video-tools/extract-video-frames', '/metadata-tools/remove-metadata']) {

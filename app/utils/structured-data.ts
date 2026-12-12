@@ -39,10 +39,11 @@ export function pageStructuredData(options: {
       isPartOf: { '@id': websiteId },
     }
   }
-  if (publicPath === '/about') {
+  if (publicPath === '/about' || publicPath === '/mcp') {
+    const page = publicPath === '/mcp' ? messages.mcp : messages.about
     return {
       '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#webpage`,
-      name: messages.about.title, description: messages.about.seoDescription, url, inLanguage,
+      name: page.title, description: page.seoDescription, url, inLanguage,
       isPartOf: { '@id': websiteId },
     }
   }

@@ -40,6 +40,7 @@ use `pnpm check:geo` for the combined workflow.
 | Change a tool's name, purpose, SEO, accepted/output formats, instructions or limitations | `app/i18n/*.ts`: `tools[id]`, including `facts.input`, `facts.output`, `facts.how`, `facts.limitations` |
 | Change a shared guide's explanation, FAQ or suggested next tool | `app/i18n/tool-guides/`. The pages and the llms generator use the same localized copy and ready, indexable tool links. |
 | Change general page titles/descriptions or FAQ | `app/i18n/*.ts`: `home`, `about`, `faq`, `legal`, `categories` |
+| Change the Webify MCP introduction | `app/i18n/*.ts` for `mcp` metadata and hero copy, `app/i18n/mcp.ts` for the proposed workflow, limitations, compatibility and FAQ |
 | Change sensitive redactor rules, formats, export policy or limits | `app/i18n/sensitive-redactor.ts`, `app/i18n/redaction-runtime.ts`; verify against `app/processing/redaction/` |
 | Change detailed word-counter/file-counter instructions or FAQ | `app/data/word-counter-content.ts`, `app/data/file-text-count-content.ts` |
 | Change Document Viewer instructions or security measures | `app/data/document-viewer-content.ts`; verify against `app/processing/document-viewer/` |
@@ -110,8 +111,8 @@ The sitemap comparison still covers only Webify's canonical page entries.
 
 No sitemap entries are excluded. Outside the inventory are planned/noindex
 tools, unpublished `/refund-policy`, legacy `/pdf-tools/**` and tool aliases,
-unprefixed redirect variants, the short English print URLs `/save-your-paper` and
-`/chinese-homework-printer` (their `/en/` URLs are canonical), `/en/`, APIs, account/billing endpoints, assets,
+unprefixed redirect variants, the short English URLs `/save-your-paper`,
+`/chinese-homework-printer` and `/mcp` (their `/en/` URLs are canonical), `/en/`, APIs, account/billing endpoints, assets,
 invalid locales and unknown routes. These follow existing eligibility/routing;
 they are not additional sitemap exclusions. Planned paths may appear as plain
 code in the exclusions explanation, never as working canonical links.

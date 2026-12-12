@@ -25,6 +25,7 @@ const publicPages = [
   { path: '/about', title: 'about.seoTitle', description: 'about.seoDescription', branded: true, h1: 'about.title', bodyCopy: 'about.lead' },
   { path: '/faq', title: 'faq.seoTitle', description: 'faq.seoDescription', branded: true, h1: 'faq.title', bodyCopy: 'faq.lead' },
   { path: '/changelog', title: 'changelog.seoTitle', description: 'changelog.seoDescription', branded: true, h1: 'changelog.title', bodyCopy: 'changelog.lead' },
+  { path: '/mcp', title: 'mcp.seoTitle', description: 'mcp.seoDescription', branded: true, h1: 'mcp.title', bodyCopy: 'mcp.lead' },
   { path: '/refund-policy', title: 'legal.refundTitle', description: 'legal.refundDescription', robots: 'noindex', h1: 'legal.refundHeading' },
   ...toolCategories.map(({ slug }) => ({
     path: `/${slug}`, title: `categories.${slug}.name`, description: `categories.${slug}.description`, bodyCopy: `categories.${slug}.description`,

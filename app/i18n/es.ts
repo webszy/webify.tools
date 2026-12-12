@@ -25,6 +25,16 @@ import type { Messages } from './en'
 export const messages = {
   toolStory: { defaultTitle: 'Por qué creamos esta herramienta' },
   changelog: changelogCopy.es,
+  mcp: {
+    seoTitle: 'Webify MCP — Herramientas de navegador con ejecución local para agentes de IA',
+    seoDescription: 'Conoce el diseño de Webify MCP para agentes de IA y cómo las instrucciones estructuradas permiten procesar archivos en tu navegador con los permisos que tú decides.',
+    title: 'Webify para agentes.',
+    tagline: 'Búsqueda remota. Ejecución local.',
+    lead: 'El protocolo de contexto de modelos (MCP) conecta a los agentes de IA con Webify. El agente elige la herramienta y sigue instrucciones estructuradas para procesar archivos en tu navegador local.',
+    status: 'En desarrollo',
+    how: 'Cómo funciona',
+    explore: 'Ver herramientas de Webify',
+  },
   common: {
     home: 'Inicio',
     breadcrumb: 'Ruta de navegación',
