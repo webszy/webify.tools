@@ -3,11 +3,13 @@ import { link, lstat, mkdir, mkdtemp, readFile, realpath, unlink, writeFile } fr
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { chromium } from 'playwright-core'
+import { tools } from '../../app/data/tools.ts'
 
 const port = process.env.WEBIFY_TEST_PORT ?? '43138'
 assert.match(port, /^[1-9]\d{0,4}$/)
 export const origin = `http://127.0.0.1:${port}`
-export const toolPath = '/en/image-tools/compress-image'
+const compression = tools.find(tool => tool.id === 'compress-image')
+export const toolPath = `/en${compression.url}`
 const marker = 'MCP_SYNTH_'
 const maxBytes = 2 * 1024 * 1024
 const maxPixels = 1024 * 1024
@@ -130,7 +132,7 @@ export async function createLab() {
         }
         const localized = url.pathname.match(/^\/(en|zh-cn|zh-tw|ja|es)(\/.+)$/)
         const allowed = request.isNavigationRequest()
-          ? localized?.[2] === (tool?.url ?? '/image-tools/compress-image') && !url.search
+          ? localized?.[2] === (tool ?? compression).url && !url.search
           : /^\/(?:_nuxt\/|_nuxt_icon\/|__nuxt_devtools__\/|favicon\.webp$|site\.webmanifest$|pwa-\d+x\d+\.png$|fonts\/)/.test(url.pathname)
             || (tool && /^\/(?:ffmpeg|models\/face-detector|wasm\/(?:mediapipe|sprite-normals)|vendor\/pngdeer|pdfjs)\//.test(url.pathname))
             || (tool?.id === 'face-blur' && url.pathname === '/face-blur-worker.js')
@@ -225,14 +227,19 @@ export async function createLab() {
       }
     }
 
-    async function save(trial, download, file, outcome) {
+    async function save(trial, download, file, outcome, timeoutMs, checkCurrent) {
       trial.checkSession()
       const result = await receipt(file, 'failed', 'download_failed', outcome)
       assert.ok(result.processingCompleted && result.originalPreserved)
       assert.ok(download.url().startsWith(`blob:${origin}/`))
       assert.equal(trial.downloads.at(-1), download)
       result.downloadRequested = true
-      if (await download.failure() !== null) return { result }
+      let timer
+      try {
+        const expired = new Promise(resolve => { timer = setTimeout(resolve, timeoutMs, 'timeout') })
+        if (await Promise.race([download.failure(), expired]) !== null) return { result }
+      }
+      finally { clearTimeout(timer) }
       result.downloadCompleted = true
       const expected = outcome === 'unchanged' ? file.name : file.compressed
       assert.equal(download.suggestedFilename(), expected)
@@ -250,6 +257,7 @@ export async function createLab() {
         catch {
           return { result: { ...result, status: 'unverified', reason: 'verification_failed', originalPreserved: await preserved(file) } }
         }
+        await checkCurrent()
         trial.checkSession()
         try { await link(stage, target) }
         catch (error) {

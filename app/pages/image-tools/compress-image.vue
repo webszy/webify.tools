@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import { agentContractVersion, type AgentErrorCode, type AgentToolState } from '~/agent/contract'
+import type { CompressImageOutcome } from '~/agent/tools/compress-image'
 import TransformToolLayout, { type TransformStatus } from '~/components/tools/TransformToolLayout.vue'
 import type { PreviewImage } from '~/components/image/types'
 import { ProcessingError } from '~/processing/errors'
+import { compressionMimeTypes, compressionQuality } from '~/processing/image-compression/constraints'
 import { calculateSizeSavings, compressedImageFilename, formatImageBytes, imageCompressionError, readCompressionImageMetadata } from '~/processing/image-compression/image'
 import { ImageCompressionProcessor } from '~/processing/image-compression/processor'
 import type { CompressionImageMetadata, ImageCompressionResult } from '~/processing/image-compression/types'
@@ -9,7 +12,8 @@ import type { ProcessingProgress } from '~/processing/types'
 
 definePageMeta({ layout: 'default' })
 const { t, htmlLang, localePath } = useI18n()
-const tool = useLocalizedTool('compress-image')
+const toolId = 'compress-image'
+const tool = useLocalizedTool(toolId)
 const category = useCategoryCopy('image-tools')
 usePageSeo({
   title: () => tool.value.seoTitle,
@@ -26,20 +30,25 @@ const userMessage = useUserMessage()
 const processor = new ImageCompressionProcessor()
 const file = shallowRef<File | null>(null)
 const metadata = shallowRef<CompressionImageMetadata | null>(null)
-type CompressionOutput = Pick<ImageCompressionResult, 'blob' | 'mimeType' | 'width' | 'height'> & {
-  source: File
+type CompressionExecution = {
+  id: number
+  inputRevision: number
   quality: number | undefined
 }
+type CompressionOutput = Pick<ImageCompressionResult, 'blob' | 'mimeType' | 'width' | 'height'> & CompressionExecution & { source: File }
+const mounted = ref(false)
+const inputRevision = ref(0)
+const execution = shallowRef<CompressionExecution>()
 const result = shallowRef<CompressionOutput | null>(null)
 const outputUrl = ref('')
 const previewOpen = ref(false)
 const originalUrl = ref('')
 const originalPreviewOpen = ref(false)
-const quality = ref(82)
+const quality = ref<number>(compressionQuality.default)
 const qualityInput = ref(String(quality.value))
 const state = ref<'idle' | 'selected' | 'processing' | 'success' | 'error'>('idle')
 const reading = ref(false)
-const error = ref('')
+const error = shallowRef<{ code: AgentErrorCode, message: string } | null>(null)
 const notice = ref<'' | 'cancelled' | 'settingsChanged'>('')
 const progress = shallowRef<ProcessingProgress>({ value: 0 })
 const showProcessing = ref(false)
@@ -59,6 +68,37 @@ const transformStatus = computed<TransformStatus>(() => processing.value ? 'proc
 const formatLabel = computed(() => ({ 'image/jpeg': 'JPEG', 'image/webp': 'WebP', 'image/png': 'PNG' })[metadata.value?.mimeType ?? 'image/jpeg'])
 const qualityLabel = computed(() => quality.value < 60 ? t('pages.compress.smaller') : quality.value < 85 ? t('pages.compress.balanced') : t('pages.compress.higher'))
 const savings = computed(() => result.value ? calculateSizeSavings(result.value.source.size, result.value.blob.size) : null)
+const agentState = computed<AgentToolState>(() => {
+  if (!mounted.value) return 'mounting'
+  if (reading.value) return 'reading'
+  if (error.value) return 'error'
+  if (processing.value) return 'processing'
+  if (isResultValid.value) return 'completed'
+  if (result.value) return 'stale'
+  if (notice.value === 'cancelled' || notice.value === 'settingsChanged') return 'cancelled'
+  return metadata.value ? 'ready' : 'idle'
+})
+const outcome = computed<CompressImageOutcome | undefined>(() => {
+  if (agentState.value !== 'completed') return
+  return savings.value?.isSmaller ? 'compressed' : 'unchanged'
+})
+function appliedParameters(task: CompressionExecution) {
+  return {
+    'data-agent-applied-mode': task.quality === undefined ? 'lossless' : 'quality',
+    'data-agent-applied-quality': task.quality,
+  }
+}
+const applied = computed(() => execution.value?.inputRevision === inputRevision.value ? appliedParameters(execution.value) : {})
+const resultBinding = computed(() => {
+  const output = result.value
+  if (!output || !outcome.value) return {}
+  return {
+    'data-agent-input-revision': output.inputRevision,
+    'data-agent-execution-id': output.id,
+    'data-agent-outcome': outcome.value,
+    ...appliedParameters(output),
+  }
+})
 const savingsLabel = computed(() => {
   const ratio = savings.value?.savedRatio ?? 0
   if (ratio < 0.001) return t('pages.compress.underTenth')
@@ -110,7 +150,7 @@ watch(quality, value => {
   if (!metadata.value || isPng.value || (!result.value && !processing.value)) return
   if (processing.value) cancel()
   releaseDownload()
-  error.value = ''
+  error.value = null
   state.value = 'selected'
   notice.value = 'settingsChanged'
 }, { flush: 'sync' })
@@ -120,13 +160,13 @@ function updateQualityInput(event: Event) {
   if (!(input instanceof HTMLInputElement)) return
   qualityInput.value = input.value
   const value = input.valueAsNumber
-  if (Number.isInteger(value) && value >= 40 && value <= 100) quality.value = value
+  if (Number.isInteger(value) && value >= compressionQuality.min && value <= compressionQuality.max) quality.value = value
 }
 
 function commitQualityInput() {
   const value = Number(qualityInput.value)
   if (qualityInput.value.trim() && Number.isFinite(value)) {
-    quality.value = Math.min(100, Math.max(40, Math.round(value)))
+    quality.value = Math.min(compressionQuality.max, Math.max(compressionQuality.min, Math.round(value)))
   }
   qualityInput.value = String(quality.value)
 }
@@ -166,6 +206,7 @@ function clearResult() {
 
 function reset() {
   generation++
+  inputRevision.value++
   controller?.abort()
   controller = undefined
   processor.dispose()
@@ -174,10 +215,10 @@ function reset() {
   clearResult()
   file.value = null
   metadata.value = null
-  quality.value = 82
+  quality.value = compressionQuality.default
   qualityInput.value = String(quality.value)
   reading.value = false
-  error.value = ''
+  error.value = null
   notice.value = ''
   progress.value = { value: 0 }
   state.value = 'idle'
@@ -187,6 +228,12 @@ async function replaceImage() {
   reset()
   await nextTick()
   pickerArea.value?.querySelector('button')?.focus({ preventScroll: true })
+}
+
+function compressionFailure(failure: ProcessingError, fallback: 'input_read_failed' | 'processing_failed') {
+  const code: AgentErrorCode = failure.code === 'unsupported-format' ? 'unsupported_format'
+    : failure.code === 'invalid-input' ? 'invalid_input' : fallback
+  return { code, message: failure.message }
 }
 
 async function selectImage(files: File[]) {
@@ -207,7 +254,8 @@ async function selectImage(files: File[]) {
   }
   catch (cause) {
     if (token !== generation || current.signal.aborted) return
-    error.value = imageCompressionError(cause, 'Unable to read this image.').message
+    const failure = imageCompressionError(cause, 'Unable to read this image.')
+    error.value = compressionFailure(failure, 'input_read_failed')
     file.value = null
     metadata.value = null
     state.value = 'error'
@@ -222,20 +270,24 @@ async function selectImage(files: File[]) {
 
 function invalidSelection(selection: { code: 'type' | 'size' | 'count' }) {
   reset()
-  error.value = selection.code === 'count' ? 'Choose one image at a time.' : 'Unsupported image format. Choose a JPEG, WebP, or static PNG.'
+  error.value = {
+    code: selection.code === 'type' ? 'unsupported_format' : 'invalid_input',
+    message: selection.code === 'count' ? 'Choose one image at a time.' : 'Unsupported image format. Choose a JPEG, WebP, or static PNG.',
+  }
   state.value = 'error'
 }
 
 async function compress() {
   const original = file.value
   if (!original || !metadata.value || reading.value || processing.value) return
-  const selectedQuality = effectiveQuality.value
+  const task = { id: (execution.value?.id ?? 0) + 1, inputRevision: inputRevision.value, quality: effectiveQuality.value }
+  execution.value = task
   controller?.abort()
   const token = ++generation
   const current = new AbortController()
   controller = current
   clearResult()
-  error.value = ''
+  error.value = null
   notice.value = ''
   progress.value = { value: 0, stage: 'preparing', message: isPng.value ? 'Preparing PNG optimizer…' : 'Preparing image…' }
   showProcessing.value = false
@@ -243,15 +295,15 @@ async function compress() {
   // Fast encodes complete immediately; no minimum loading duration is imposed.
   statusTimer = setTimeout(() => { if (token === generation) showProcessing.value = true }, 180)
   try {
-    const compressed = await processor.process({ file: original, quality: selectedQuality }, {
+    const compressed = await processor.process({ file: original, quality: task.quality }, {
       signal: current.signal,
       onProgress: value => { if (token === generation && !current.signal.aborted) progress.value = value },
     })
-    if (token !== generation || current.signal.aborted || original !== file.value || selectedQuality !== effectiveQuality.value) return
+    if (token !== generation || current.signal.aborted || original !== file.value || task.quality !== effectiveQuality.value) return
     const blob = compressed.blob.size < original.size ? compressed.blob : original
     const { width, height, mimeType } = compressed
     outputUrl.value = URL.createObjectURL(blob)
-    result.value = { source: original, quality: selectedQuality, blob, width, height, mimeType }
+    result.value = { ...task, source: original, blob, width, height, mimeType }
     state.value = 'success'
   }
   catch (cause) {
@@ -261,7 +313,8 @@ async function compress() {
       notice.value = 'cancelled'
     }
     else {
-      error.value = imageCompressionError(cause, isPng.value ? 'Unable to compress this PNG.' : 'Unable to compress this image.').message
+      const failure = imageCompressionError(cause, isPng.value ? 'Unable to compress this PNG.' : 'Unable to compress this image.')
+      error.value = compressionFailure(failure, 'processing_failed')
       state.value = 'error'
     }
   }
@@ -307,14 +360,16 @@ function downloadImage() {
     document.body.append(link)
     try { link.click() }
     finally { link.remove() }
+    error.value = null
     downloadTimer = setTimeout(releaseDownload, 60_000)
   }
   catch {
     releaseDownload()
-    error.value = 'Unable to download this image. Try again.'
+    error.value = { code: 'download_start_failed', message: 'Unable to download this image. Try again.' }
   }
 }
 
+onMounted(() => { mounted.value = true })
 onBeforeUnmount(reset)
 </script>
 
@@ -331,6 +386,19 @@ onBeforeUnmount(reset)
     </header>
 
     <TransformToolLayout
+      agent-regions
+      :data-agent-tool="toolId"
+      :data-agent-version="agentContractVersion"
+      :data-agent-state="agentState"
+      :data-agent-error="error?.code"
+      :data-agent-input-revision="inputRevision"
+      :data-agent-input-type="metadata?.mimeType"
+      :data-agent-execution-id="execution?.id ?? 0"
+      :data-agent-execution-revision="execution?.inputRevision"
+      :data-agent-effective-mode="metadata ? (isPng ? 'lossless' : 'quality') : undefined"
+      :data-agent-effective-quality="metadata ? effectiveQuality : undefined"
+      :data-agent-outcome="outcome"
+      v-bind="applied"
       :input-label="t('pages.compress.original')"
       :output-label="result && !savings?.isSmaller ? t('pages.compress.original') : t('pages.compress.compressed')"
       :status="transformStatus"
@@ -341,7 +409,8 @@ onBeforeUnmount(reset)
       <template #input>
         <div v-if="!file" ref="pickerArea" class="compression-picker">
           <FilePicker
-            accept="image/jpeg,image/png,image/webp"
+            :accept="compressionMimeTypes.join(',')"
+            :agent-ids="{ input: 'source-file', trigger: 'choose-file' }"
             :primary-text="t('pages.compress.drop')"
             :multiple="false"
             :local-only="true"
@@ -351,7 +420,7 @@ onBeforeUnmount(reset)
           />
         </div>
         <div v-else class="compression-preview-content" :aria-busy="reading">
-          <button v-if="originalUrl" type="button" class="compression-preview" :aria-label="t('pages.compress.previewOriginal', { name: file.name })" @click="openOriginalPreview">
+          <button v-if="originalUrl" data-agent-id="preview-source" type="button" class="compression-preview" :aria-label="t('pages.compress.previewOriginal', { name: file.name })" @click="openOriginalPreview">
             <ImageLoader :src="originalUrl" :alt="t('pages.compress.altOriginal', { name: file.name })" fit="contain" />
           </button>
           <div v-else class="compression-placeholder"><p>{{ t('pages.compress.reading') }}</p></div>
@@ -361,7 +430,7 @@ onBeforeUnmount(reset)
         <template v-if="file">
           <div class="compression-file-row">
             <h3 :title="file.name">{{ file.name }}</h3>
-            <button type="button" class="compression-button compression-button-quiet compression-file-action" @click="replaceImage">
+            <button type="button" data-agent-id="replace" class="compression-button compression-button-quiet compression-file-action" @click="replaceImage">
               <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />{{ t('common.replaceImage') }}
             </button>
           </div>
@@ -371,7 +440,7 @@ onBeforeUnmount(reset)
       </template>
       <template #output>
         <div class="compression-preview-content" :aria-busy="processing">
-          <button v-if="outputUrl" type="button" class="compression-preview" :aria-label="t(savings?.isSmaller ? 'pages.compress.previewCompressed' : 'pages.compress.previewOriginal', { name: file?.name ?? '' })" @click="openPreview">
+          <button v-if="outputUrl" type="button" data-agent-id="preview" class="compression-preview" :aria-label="t(savings?.isSmaller ? 'pages.compress.previewCompressed' : 'pages.compress.previewOriginal', { name: file?.name ?? '' })" @click="openPreview">
             <ImageLoader :src="outputUrl" :alt="outputAlt" fit="contain" />
           </button>
           <div v-else class="compression-placeholder">
@@ -382,9 +451,17 @@ onBeforeUnmount(reset)
       </template>
       <template #output-meta>
         <template v-if="result && savings">
-          <div class="compression-file-row">
+          <div class="compression-file-row" :data-agent-id="outcome ? 'result' : undefined" v-bind="resultBinding">
             <h3 :title="outputFilename">{{ outputFilename }}</h3>
-            <button type="button" class="compression-button compression-button-quiet compression-file-action" :disabled="!isResultValid" :aria-label="downloadLabel" @click.stop="downloadImage">
+            <button
+              type="button"
+              class="compression-button compression-button-quiet compression-file-action"
+              :data-agent-id="outcome ? 'download' : undefined"
+              v-bind="resultBinding"
+              :disabled="!isResultValid"
+              :aria-label="downloadLabel"
+              @click.stop="downloadImage"
+            >
               <UIcon name="i-lucide-download" aria-hidden="true" />{{ downloadLabel }}
             </button>
           </div>
@@ -404,7 +481,7 @@ onBeforeUnmount(reset)
             <fieldset :disabled="!metadata || reading || processing" class="compression-settings">
               <legend class="sr-only">{{ t('pages.compress.settings') }}</legend>
               <p id="compression-metadata-note" class="compression-metadata-note">{{ t('pages.compress.metadataNote') }}</p>
-              <div v-if="isPng" class="compression-lossless">
+              <div v-if="isPng" class="compression-lossless" data-agent-id="lossless">
                 <strong>{{ t('pages.compress.lossless') }}</strong>
                 <p>{{ t('pages.compress.pixelPerfect') }}</p>
               </div>
@@ -413,25 +490,27 @@ onBeforeUnmount(reset)
                 <input
                   id="compression-quality"
                   v-model.number="quality"
+                  data-agent-id="quality-slider"
                   class="compression-quality-slider"
                   type="range"
-                  min="40"
-                  max="100"
-                  step="1"
+                  :min="compressionQuality.min"
+                  :max="compressionQuality.max"
+                  :step="compressionQuality.step"
                   aria-labelledby="compression-quality-label"
                   aria-describedby="compression-metadata-note"
                   :aria-valuetext="t('pages.compress.qualityValue', { quality, label: qualityLabel })"
-                  :style="{ '--quality-fill': (quality - 40) / 60 * 100 + '%' }"
+                  :style="{ '--quality-fill': (quality - compressionQuality.min) / (compressionQuality.max - compressionQuality.min) * 100 + '%' }"
                 >
                 <input
                   id="compression-quality-value"
+                  data-agent-id="quality"
                   :value="qualityInput"
                   class="compression-quality-value"
                   type="number"
                   inputmode="numeric"
-                  min="40"
-                  max="100"
-                  step="1"
+                  :min="compressionQuality.min"
+                  :max="compressionQuality.max"
+                  :step="compressionQuality.step"
                   aria-describedby="compression-metadata-note"
                   @input="updateQualityInput"
                   @blur="commitQualityInput"
@@ -441,10 +520,10 @@ onBeforeUnmount(reset)
               </div>
             </fieldset>
             <div class="compression-actions">
-              <button type="submit" class="compression-button compression-button-primary" :disabled="!metadata || reading || processing">
+              <button type="submit" data-agent-id="submit" class="compression-button compression-button-primary" :disabled="!metadata || reading || processing">
                 <UIcon name="i-lucide-minimize-2" aria-hidden="true" />{{ actionLabel }}
               </button>
-              <button v-if="processing" type="button" class="compression-button compression-button-quiet" @click="cancel">{{ t('common.cancel') }}</button>
+              <button v-if="processing" type="button" data-agent-id="cancel" class="compression-button compression-button-quiet" @click="cancel">{{ t('common.cancel') }}</button>
             </div>
           </div>
         </form>
@@ -452,14 +531,25 @@ onBeforeUnmount(reset)
           <UIcon v-if="processing && showProcessing" name="i-lucide-loader-circle" class="compression-status-spinner" aria-hidden="true" />
           {{ statusMessage }}
         </p>
-        <p v-if="error" class="compression-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ userMessage(error) }}</p>
+        <p v-if="error" class="compression-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ userMessage(error.message) }}</p>
       </template>
     </TransformToolLayout>
 
     <ImagePreviewer v-model:open="originalPreviewOpen" :items="originalPreviewItems" />
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems">
       <template #actions>
-        <button v-if="result" type="button" :disabled="!isResultValid" :aria-label="downloadLabel" :title="isResultValid ? downloadLabel : statusMessage" @click.stop="downloadImage"><UIcon name="i-lucide-download" aria-hidden="true" /></button>
+        <button
+          v-if="result"
+          type="button"
+          :data-agent-id="outcome ? 'preview-download' : undefined"
+          v-bind="resultBinding"
+          :disabled="!isResultValid"
+          :aria-label="downloadLabel"
+          :title="isResultValid ? downloadLabel : statusMessage"
+          @click.stop="downloadImage"
+        >
+          <UIcon name="i-lucide-download" aria-hidden="true" />
+        </button>
       </template>
     </ImagePreviewer>
     <ToolsCompressImageContent />

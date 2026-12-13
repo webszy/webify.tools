@@ -93,6 +93,16 @@ export const changelogEntries: readonly ChangelogEntry[] = [
     type: 'improved',
   },
   {
+    id: 'save-your-paper-story',
+    date: '2026-12-07',
+    title: 'Added the story behind Save Your Paper',
+    titleKey: 'changelog.saveYourPaperStory',
+    description: 'Discover how printing homework for my son inspired Save Your Paper, and how one everyday frustration turned into three printing tools.',
+    descriptionKey: 'changelog.saveYourPaperStoryDescription',
+    url: '/save-your-paper',
+    type: 'improved',
+  },
+  {
     id: 'target-size-one-tool-one-story',
     date: '2026-12-06',
     title: 'Read the story behind Compress Image to Target Size',

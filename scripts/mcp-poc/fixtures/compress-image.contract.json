@@ -1,0 +1,25 @@
+{
+  "fixtureOnly": true,
+  "version": "0.2.0-poc",
+  "contractVersion": "1",
+  "toolId": "compress-image",
+  "executionMode": "local-browser",
+  "scope": "[data-agent-tool='compress-image']",
+  "requires": ["isolatedLocalBrowser", "restrictedNetwork", "authorizedFileSelection", "domAttributes", "formControls", "downloadEvents", "exclusiveLocalSave", "fileReadBack", "imageDecode"],
+  "steps": [
+    { "action": "check_permissions", "input": "$files", "count": 1, "syntheticOnly": true, "output": "$outputDirectory", "separate": true, "writable": true },
+    { "action": "navigate", "origin": "$localDevOrigin", "path": "$registryLocalePath", "redirects": false, "timeoutMs": 45000 },
+    { "action": "wait_for", "state": "idle", "require": ["uniqueRoot", "knownVersion", "noResult"], "remember": ["inputRevision", "executionId"], "timeoutMs": 30000 },
+    { "action": "select_files", "target": "source-file", "value": "$files" },
+    { "action": "wait_for", "state": "ready", "require": ["nextInputRevision", "sameExecutionId", "matchingMime", "noResult"], "timeoutMs": 40000 },
+    { "action": "set_parameter", "whenMime": ["image/jpeg", "image/webp"], "target": "quality", "value": "$quality", "ifOmitted": "verifyDefault", "commit": "blur", "readBack": ["quality", "quality-slider", "effectiveQuality"] },
+    { "action": "verify", "whenMime": ["image/png"], "effectiveMode": "lossless", "absent": ["quality", "quality-slider", "effectiveQuality", "appliedQuality"] },
+    { "action": "click", "target": "submit", "count": 1, "require": ["sameInputRevision", "sameExecutionId", "confirmedParameters"] },
+    { "action": "wait_for", "state": "completed", "require": ["sameInputRevision", "nextExecutionId", "matchingExecutionRevision", "confirmedParameters", "matchingAppliedParameters"], "timeoutMs": 90000 },
+    { "action": "verify", "targets": ["result", "download"], "matchRoot": ["inputRevision", "executionId", "appliedMode", "appliedQuality", "outcome"], "outcomes": ["compressed", "unchanged"] },
+    { "action": "download", "target": "download", "recheckCurrentResult": true, "listenBeforeClick": true, "count": 1, "timeoutMs": 30000 },
+    { "action": "verify_file", "destination": "$outputDirectory", "overwrite": false, "require": ["downloadCompleted", "sameFormat", "decodedDimensions", "pngPixelsIfApplicable", "smallerOrByteIdenticalFallback", "exclusiveSave", "diskReadBack", "sourceIntact"] }
+  ],
+  "stopOn": ["permissionDenied", "unexpectedRequest", "navigationChanged", "unknownVersion", "ambiguousTarget", "error", "cancelled", "stale", "inputChanged", "executionChanged", "parameterMismatch", "timeout", "collision", "downloadFailed", "verificationFailed"],
+  "onStop": { "closeIsolatedContext": true, "retry": false, "deliver": false }
+}

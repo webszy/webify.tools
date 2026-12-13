@@ -8,6 +8,7 @@
 - 优先复用现有组件；页面布局通过页面容器和局部样式实现。
 - 修改已有页面的组件样式时，同样阅读并遵循上述规范。
 - 新建、修改和审查工具时遵循 [Result Validity & Output Consistency](docs/TOOL_PAGE_COMPONENT_SPEC.md#result-validity--output-consistency)。输出相关变化须立即使旧结果失效，交付前再次校验，并测试失效与重新生成。
+- 新工具可按需接入 [Agent Contract](docs/mcp/AGENT_CONTRACT_SPEC.md)。修改已接入工具或相关公共组件时，须保持契约兼容并复跑对应的契约测试。
 
 ## 页面 SEO
 
@@ -55,7 +56,7 @@
 ### 提交与登记
 
 - 将新工具条目与实现一并提交到 Git，直接写入 `app/data/changelog.ts`，同时在 `app/data/token-usage.ts` 中通过 `entryIds` 关联用量记录。无需暂存到待发布清单或等待部署。
-- 日期取首次包含完整工具实现的 Git 提交的 committer 时间，转换为 UTC 后按 `YYYY-MM-DD` 填写。提交后核对日期，尤其注意 UTC 午夜。后续合并、推送、部署及补录均沿用该日期。
+- 公开 Changelog 按北京时间（`Asia/Shanghai`）归日。新工具取首次完整实现的 Git 提交时间，已发布功能按首次正式上线时间登记；先将时间戳转换为北京时间，再按 `YYYY-MM-DD` 填写。后续补录沿用原事件的北京时间日期。
 - 历史补录以 Git 中可核实的工具实现提交为准。已登记的真实用量仅在有可靠纠错证据时修正。
 
 ### 使用量口径
@@ -67,14 +68,14 @@
 
 ### 完成报告
 
-交付时附上下列字段。按实现提交记录 UTC 日期。不可获取的 Token 字段填 `Unavailable`，Input 和 Output 均可靠时才报告 Total。
+交付时附上下列字段。日期使用公开 Changelog 中的北京时间日期。不可获取的 Token 字段填 `Unavailable`，Input 和 Output 均可靠时才报告 Total。
 
 ```text
 Changelog
 - Update:
 - Related tools:
 - Development completed:
-- Commit date (UTC):
+- Changelog date (Asia/Shanghai):
 - Changelog recorded:
 
 Token Usage

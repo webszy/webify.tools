@@ -780,7 +780,7 @@ export const messages = {
     targetInvalid: '请输入大于 0 的目标大小。',
     targetTooSmall: '目标大小至少为 1 KB。',
     targetTooLarge: '目标大小不能超过 20 MB。',
-    pngUnsupported: '此浏览器不支持 PNG 压缩。',
+    compressionUnsupported: '此浏览器不支持 {format} 压缩。',
     animatedImages: '暂不支持动态图片。',
     animatedPng: '暂不支持动态 PNG。',
     animatedWebp: '暂不支持动态 WebP。',

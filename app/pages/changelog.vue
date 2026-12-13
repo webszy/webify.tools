@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { changelogEntries } from '~/data/changelog'
 import { tokenRecords } from '~/data/token-usage'
-import { calendarDate, calendarDateKey, calendarDays, calendarTimeZone, resolveCalendarSelection, shiftCalendarMonth } from '~/utils/calendar'
+import { calendarDate, calendarDays, calendarTimeZone, changelogDateKey, resolveCalendarSelection, shiftCalendarMonth } from '~/utils/calendar'
 import { formatCompactTokens, summarizeChangelog } from '~/utils/changelog'
 
 const route = useRoute()
 const { t, tp, htmlLang, localePath } = useI18n()
-const today = useState('changelog-today', () => calendarDateKey(new Date()))
-onMounted(() => { today.value = calendarDateKey(new Date()) })
+const today = useState('changelog-today', () => changelogDateKey(new Date()))
+onMounted(() => { today.value = changelogDateKey(new Date()) })
 
 const summary = summarizeChangelog(changelogEntries, tokenRecords)
 const releaseDates = [...summary.days.keys()].sort()

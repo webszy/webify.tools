@@ -70,6 +70,13 @@ export const tokenRecords: readonly TokenRecord[] = [
     tokens: { input: 3138305, output: 13510, cached: 3034880 },
   },
   {
+    id: 'codex-save-your-paper-story-20261206',
+    entryIds: ['save-your-paper-story'],
+    agent: 'Codex',
+    source: 'Codex task telemetry at verification checkpoint',
+    tokens: { input: 5374600, output: 15771, cached: 5310976 },
+  },
+  {
     id: 'codex-target-size-tool-story-20261206',
     entryIds: ['target-size-one-tool-one-story'],
     agent: 'Codex',

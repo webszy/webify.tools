@@ -780,7 +780,7 @@ export const messages = {
     targetInvalid: '0より大きい目標サイズを入力してください。',
     targetTooSmall: '目標サイズは 1 KB 以上にしてください。',
     targetTooLarge: '目標サイズは 20 MB 以下にしてください。',
-    pngUnsupported: 'このブラウザは PNG の圧縮に対応していません。',
+    compressionUnsupported: 'このブラウザは {format} の圧縮に対応していません。',
     animatedImages: 'アニメーション画像にはまだ対応していません。',
     animatedPng: 'アニメーション PNG にはまだ対応していません。',
     animatedWebp: 'アニメーション WebP にはまだ対応していません。',

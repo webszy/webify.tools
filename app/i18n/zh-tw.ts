@@ -780,7 +780,7 @@ export const messages = {
     targetInvalid: '請輸入大於 0 的目標大小。',
     targetTooSmall: '目標大小至少為 1 KB。',
     targetTooLarge: '目標大小不能超過 20 MB。',
-    pngUnsupported: '此瀏覽器不支援 PNG 壓縮。',
+    compressionUnsupported: '此瀏覽器不支援 {format} 壓縮。',
     animatedImages: '尚未支援動畫圖片。',
     animatedPng: '尚未支援動畫 PNG。',
     animatedWebp: '尚未支援動畫 WebP。',

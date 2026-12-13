@@ -1,5 +1,16 @@
 export const calendarTimeZone = 'UTC'
 
+const changelogDay = new Intl.DateTimeFormat('en', {
+  timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
+})
+
+/** Convert a real instant to the day shown on the public changelog. */
+export function changelogDateKey(instant: Date): string {
+  const parts = changelogDay.formatToParts(instant)
+  const { year, month, day } = Object.fromEntries(parts.map(({ type, value }) => [type, value]))
+  return `${year}-${month}-${day}`
+}
+
 export function calendarDate(value: string): Date {
   return new Date(`${value}T00:00:00.000Z`)
 }

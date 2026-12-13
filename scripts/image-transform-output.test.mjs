@@ -5,6 +5,7 @@ import test from 'node:test'
 import ts from 'typescript'
 import { ref, shallowRef, computed, watch, effectScope } from 'vue'
 import { parse } from 'vue/compiler-sfc'
+import { compressionQuality } from '../app/processing/image-compression/constraints.ts'
 
 const source = await readFile(new URL('../app/composables/useImageTransformOutput.ts', import.meta.url), 'utf8')
 const compiled = ts.transpileModule(source.replace(/^import .*$/gm, '').replace('export function', 'function'), {
@@ -97,8 +98,9 @@ test('changing compression quality blocks old downloads until the original is re
   const scope = effectScope()
   const original = new File(['original photo'], 'photo.jpg', { type: 'image/jpeg' })
   const jobs = [], created = [], revoked = [], downloads = []
-  const page = scope.run(() => vm.runInNewContext(script + '\n({ selectImage, quality, compress, cancel, invalidSelection, error, transformStatus, originalUrl, statusMessage, downloadImage, reset })', {
-    ref, shallowRef, computed, watch, AbortController, setTimeout, clearTimeout,
+  const page = scope.run(() => vm.runInNewContext(script + '\n({ selectImage, quality, compress, cancel, invalidSelection, error, transformStatus, originalUrl, statusMessage, downloadImage, reset, agentState, inputRevision, execution, resultBinding })', {
+    ref, shallowRef, computed, watch, AbortController, setTimeout, clearTimeout, compressionQuality,
+    onMounted: callback => callback(),
     definePageMeta() {}, usePageSeo() {}, useBreadcrumbStructuredData() {}, onBeforeUnmount() {},
     useTemplateRef: () => ref(null), useLocalizedTool() {}, useCategoryCopy() {}, useUserMessage: () => message => message,
     useI18n: () => ({ t: key => key }),
@@ -122,15 +124,23 @@ test('changing compression quality blocks old downloads until the original is re
   }))
   context.after(() => { page.reset(); scope.stop() })
   await page.selectImage([original])
+  assert.equal(page.inputRevision.value, 1)
+  assert.equal(page.execution.value, undefined)
   page.quality.value = 65
   const first = page.compress()
+  assert.equal(page.agentState.value, 'processing')
+  assert.equal(page.execution.value.id, 1)
   assert.equal(jobs[0].quality, 65)
   jobs[0].resolve(result)
   await first
+  assert.equal(page.agentState.value, 'completed')
+  assert.equal(page.resultBinding.value['data-agent-execution-id'], 1)
   page.downloadImage()
   page.quality.value = 65
   assert.equal(page.transformStatus.value, 'success')
   page.quality.value = 73
+  assert.equal(page.agentState.value, 'stale')
+  assert.equal(Object.keys(page.resultBinding.value).length, 0)
   assert.equal(page.transformStatus.value, 'ready')
   assert.equal(page.statusMessage.value, 'pages.compress.settingsChanged')
   assert.equal(page.originalUrl.value, 'blob:1')
@@ -145,6 +155,8 @@ test('changing compression quality blocks old downloads until the original is re
 
   page.quality.value = 73
   const second = page.compress()
+  assert.equal(page.execution.value.id, 2)
+  assert.equal(page.execution.value.inputRevision, 1)
   assert.ok(revoked.includes('blob:2'))
   assert.equal(jobs[1].file, original)
   assert.equal(jobs[1].quality, 73)
@@ -161,6 +173,7 @@ test('changing compression quality blocks old downloads until the original is re
   assert.equal(jobs[2].signal.aborted, true)
   jobs[2].resolve(result)
   await pending
+  assert.equal(page.agentState.value, 'cancelled')
   assert.equal(page.transformStatus.value, 'ready')
   page.downloadImage()
   assert.equal(downloads.length, 2)
@@ -168,14 +181,21 @@ test('changing compression quality blocks old downloads until the original is re
   const cancelled = page.compress()
   await page.compress()
   assert.equal(jobs.length, 4)
+  assert.equal(page.execution.value.id, 4)
   page.cancel()
+  assert.equal(page.agentState.value, 'cancelled')
+  assert.equal(page.execution.value.id, 4)
   assert.equal(jobs[3].signal.aborted, true)
   const retry = page.compress()
   jobs[4].reject(new Error('encode failed'))
   await retry
   jobs[3].resolve(result)
   await cancelled
-  assert.equal(page.error.value, 'encode failed')
+  assert.equal(page.error.value.message, 'encode failed')
+  assert.equal(page.error.value.code, 'processing_failed')
+  assert.equal(page.agentState.value, 'error')
+  assert.equal(page.execution.value.id, 5)
+  assert.equal(Object.keys(page.resultBinding.value).length, 0)
   page.downloadImage()
   assert.equal(created.length, 5)
   assert.equal(downloads.length, 2)
@@ -192,10 +212,19 @@ test('changing compression quality blocks old downloads until the original is re
   page.quality.value = 78
   jobs[5].resolve(result)
   await old
+  assert.equal(page.inputRevision.value, 2)
+  assert.equal(page.agentState.value, 'completed')
+  assert.equal(page.resultBinding.value['data-agent-execution-id'], 7)
+  assert.equal(page.resultBinding.value['data-agent-input-revision'], 2)
+  assert.equal(page.resultBinding.value['data-agent-applied-mode'], 'lossless')
   assert.equal(page.transformStatus.value, 'success')
   page.downloadImage()
   assert.equal(created.at(-1), png)
   page.invalidSelection({ code: 'type' })
+  assert.equal(page.agentState.value, 'error')
+  assert.equal(page.inputRevision.value, 3)
+  assert.equal(page.execution.value.id, 7)
+  assert.equal(Object.keys(page.resultBinding.value).length, 0)
   page.downloadImage()
   assert.equal(downloads.length, 3)
   assert.equal(page.transformStatus.value, 'idle')

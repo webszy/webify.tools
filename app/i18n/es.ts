@@ -778,7 +778,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     targetInvalid: 'Introduce un tamaño de destino mayor que cero.',
     targetTooSmall: 'El tamaño de destino debe ser de al menos 1 KB.',
     targetTooLarge: 'El tamaño de destino no puede superar los 20 MB.',
-    pngUnsupported: 'Este navegador no admite la compresión de PNG.',
+    compressionUnsupported: 'Este navegador no admite la compresión de {format}.',
     animatedImages: 'Las imágenes animadas aún no son compatibles.',
     animatedPng: 'El PNG animado aún no es compatible.',
     animatedWebp: 'El WebP animado aún no es compatible.',

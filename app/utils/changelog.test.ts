@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { changelogEntries, type ChangelogEntry } from '../data/changelog'
 import { tokenRecords, type TokenRecord } from '../data/token-usage'
-import { calendarDateKey, calendarDays, isCalendarDateKey, resolveCalendarSelection, shiftCalendarMonth } from './calendar'
+import { calendarDateKey, calendarDays, changelogDateKey, isCalendarDateKey, resolveCalendarSelection, shiftCalendarMonth } from './calendar'
 import { formatCompactTokens, summarizeChangelog, validateTokenRecord } from './changelog'
 import { isIndexablePublicPath } from './public-paths'
 
@@ -27,6 +27,12 @@ test('calendar handles weekdays, leap days, year boundaries and UTC date keys', 
   assert.equal(isCalendarDateKey('2024-2-01'), false)
   assert.equal(calendarDateKey(new Date('2024-03-01T23:30:00-08:00')), '2024-03-02')
   assert.equal(calendarDateKey(new Date('2024-03-03T01:30:00+14:00')), '2024-03-02')
+})
+
+test('the public changelog rolls over at Beijing midnight, including across years', () => {
+  assert.equal(changelogDateKey(new Date('2026-12-06T15:59:59.999Z')), '2026-12-06')
+  assert.equal(changelogDateKey(new Date('2026-12-06T16:00:00.000Z')), '2026-12-07')
+  assert.equal(changelogDateKey(new Date('2026-12-31T16:00:00.000Z')), '2027-01-01')
 })
 
 test('selection defaults to the current month and its latest release, and ignores future months', () => {
@@ -119,7 +125,7 @@ test('compact token formatting is deterministic', () => {
 test('published releases have registered links and pending IDs stay separate', () => {
   const summary = summarizeChangelog(changelogEntries, tokenRecords)
   assert.equal(summary.totalUpdates, changelogEntries.length)
-  const today = calendarDateKey(new Date())
+  const today = changelogDateKey(new Date())
   for (const entry of changelogEntries) {
     assert.ok(isIndexablePublicPath(entry.url), entry.url)
     assert.ok(entry.date <= today, entry.id)

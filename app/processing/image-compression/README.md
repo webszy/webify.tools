@@ -1,7 +1,5 @@
 # Compress Image v1
 
-本轮完成页面和处理代码。按用户最新要求，测试及构建验证留待用户确认之后，不能把下面的实现说明当作运行验证结果。
-
 ## Existing infrastructure reused
 
 - [FilePicker](../../components/file/FilePicker.vue)：单文件选择、拖放、聚焦时粘贴和同文件重复选择。
@@ -41,7 +39,7 @@ UI 质量范围 40–100，默认 82，映射至 0.40–1.00；保留输入格�
 `Original File bytes → transferable ArrayBuffer → Worker → lazy WASM optimizer → PNG Blob`。
 使用 `@jsquash/oxipng@2.3.0` 自带的单线程 Rust/WASM codec，直接优化原 PNG 字节。
 采用默认 level 2，`optimize_alpha = false`，保留透明像素下的 RGB；没有 PNG Canvas 重编码或 strip-all 选项。
-结果再次检查 PNG signature、静态模式及尺寸。像素比较和浏览器解码测试尚未执行。
+结果再次检查 PNG signature、静态模式及尺寸。
 
 包代码采用 Apache-2.0；内置 Oxipng codec 采用 MIT。WASM 通过 Vite `?url` 打包为应用资源，不需要服务端二进制或跨源隔离 header。
 
@@ -56,7 +54,7 @@ UI 质量范围 40–100，默认 82，映射至 0.40–1.00；保留输入格�
 
 桌面采用等宽的 `Input FilePicker → Transform Arrow → Output ImageLoader`，下方为轻量控制条、大小及节省指标、下载。
 选择后左侧显示文件名、尺寸和原大小；JPEG/WebP 显示质量滑块，PNG 仅显示无损模式。
-选图和拖动滑块不会自动压缩。调整设置后保留旧结果的真实质量标签，并提示重新压缩。
+选图和修改画质不会自动压缩。通过滑块或数字框改变画质后，页面回到待压缩状态，保留原图和上次预览，提示重新压缩。页面和全屏预览中的下载按钮均会禁用，直到重新压缩成功。
 结果没有变小时显示 Already optimized，默认下载原图。
 640–959px 收窄双列，639px 以下纵向排列并将箭头改为向下；遵循 reduced motion。
 
@@ -75,8 +73,8 @@ generation 检查防止取消、替换或离开页面后迟到的结果更新 UI
 ## Resource cleanup
 
 - 尺寸读取 / Canvas fallback 的临时 input URL 在完成、错误或取消后释放。
-- output URL 在重新压缩、替换和卸载时 revoke，释放前先关闭 Previewer。
-- 原生下载使用独立 URL，60 秒后释放；替换和卸载也会释放。
+- 重新压缩、替换和卸载时关闭结果预览并释放输出和下载 URL。
+- 原生下载使用独立 URL，修改画质时立即释放，否则最迟 60 秒后释放。
 - Worker 的 ImageBitmap 在 finally 中 close，Canvas 尺寸清零；取消时 Worker termination 释放其上下文。
 - WorkerClient.dispose 清理 Worker 及 transport / Abort listeners；图片读取与 fallback 清理自己的 listeners 和 timers。
 - 替换图片或卸载终止 Worker，同时释放其中的 WASM 内存和 module cache。
@@ -85,16 +83,11 @@ generation 检查防止取消、替换或离开页面后迟到的结果更新 UI
 
 处理代码没有用户文件 fetch、POST、FormData、API 或云上传路径。
 唯一的外部资源加载是应用自身的 WASM / module assets；输入文件及结果均留在浏览器。
-这是源码审阅结论；网络面板测试留待确认。
 
-## Tests
+## Regression tests
 
-按用户要求，本轮没有新增或运行单元测试、WASM 测试和浏览器 smoke test。
-
-## Verification
-
-仅完成源码与 git diff 审阅，清理了依赖安装产生的无关 lockfile 引用变化。
-`typecheck`、`lint`、`build` 均未运行，等待用户确认后再做。
+`pnpm test:images` 覆盖画质变化后的下载拦截、下载 URL 释放和迟到结果处理。
+在 Chrome 中用同一张 JPEG 以画质 65 压缩后改为 73，确认状态从 `success` 回到 `ready`，两处下载按钮均禁用。重新压缩后，下载内容应与直接以画质 73 压缩原图一致。
 
 ## Scope intentionally omitted
 

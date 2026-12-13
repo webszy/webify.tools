@@ -16,7 +16,6 @@ const exact: Record<string, string> = {
   'Enter a target size greater than zero.': 'errors.targetInvalid',
   'Enter a target size of at least 1 KB.': 'errors.targetTooSmall',
   'Enter a target size of 20 MB or less.': 'errors.targetTooLarge',
-  'PNG compression isn’t supported by this browser.': 'errors.pngUnsupported',
   'Animated images aren’t supported yet.': 'errors.animatedImages',
   'Animated PNG isn’t supported yet.': 'errors.animatedPng',
   'Animated WebP isn’t supported yet.': 'errors.animatedWebp',
@@ -110,6 +109,8 @@ export function localizeKnownMessage(message: string, translate: Translator): st
     const translated = translate(key)
     return translated || message
   }
+  const compression = /^(JPEG|WebP|PNG) compression isn’t supported by this browser\.$/.exec(message)
+  if (compression?.[1]) return translate('errors.compressionUnsupported', { format: compression[1] })
   const outside = /^Page (\d+) is outside this (\d+)-page PDF\.?$/.exec(message)
   if (outside?.[1] && outside[2]) return translate('errors.pageOutside', { page: outside[1], total: outside[2] })
   const range = /^Page range (\d+)-(\d+) is invalid\.$/.exec(message)

@@ -1,4 +1,6 @@
-export type ImageCompressionMimeType = 'image/jpeg' | 'image/webp' | 'image/png'
+import type { compressionMimeTypes } from './constraints'
+
+export type ImageCompressionMimeType = typeof compressionMimeTypes[number]
 export type LossyImageMimeType = Exclude<ImageCompressionMimeType, 'image/png'>
 
 export interface ImageCompressionInput {

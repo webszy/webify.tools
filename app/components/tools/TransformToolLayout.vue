@@ -6,6 +6,7 @@ export type TransformStatus = 'idle' | 'ready' | 'processing' | 'success'
 withDefaults(defineProps<{
   inputLabel: string
   outputLabel: string
+  agentRegions?: boolean
   status?: TransformStatus
   /** Disable the entry sweep when returning to an already-ready input. */
   animateReady?: boolean
@@ -25,7 +26,7 @@ const id = useId()
 <template>
   <div class="transform-layout">
     <div class="transform-workspace">
-      <section class="transform-panel" :aria-labelledby="`${id}-input-heading`">
+      <section class="transform-panel" :data-agent-id="agentRegions ? 'input-panel' : undefined" :aria-labelledby="`${id}-input-heading`">
         <h2 :id="`${id}-input-heading`" class="transform-panel-heading">{{ inputLabel }}</h2>
         <div class="transform-surface"><slot name="input" /></div>
         <div class="transform-pane-info"><slot name="input-meta" /></div>
@@ -43,14 +44,14 @@ const id = useId()
         </span>
       </div>
 
-      <section class="transform-panel" :aria-labelledby="`${id}-output-heading`">
+      <section class="transform-panel" :data-agent-id="agentRegions ? 'output-panel' : undefined" :aria-labelledby="`${id}-output-heading`">
         <h2 :id="`${id}-output-heading`" class="transform-panel-heading">{{ outputLabel }}</h2>
         <div class="transform-surface"><slot name="output" /></div>
         <div class="transform-pane-info"><slot name="output-meta" /></div>
       </section>
     </div>
 
-    <div v-if="$slots.controls" class="transform-controls-area"><slot name="controls" /></div>
+    <div v-if="$slots.controls" class="transform-controls-area" :data-agent-id="agentRegions ? 'controls' : undefined"><slot name="controls" /></div>
   </div>
 </template>
 

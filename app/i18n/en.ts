@@ -786,7 +786,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     targetInvalid: 'Enter a target size greater than zero.',
     targetTooSmall: 'Enter a target size of at least 1 KB.',
     targetTooLarge: 'Enter a target size of 20 MB or less.',
-    pngUnsupported: 'PNG compression isn’t supported by this browser.',
+    compressionUnsupported: '{format} compression isn’t supported by this browser.',
     animatedImages: 'Animated images aren’t supported yet.',
     animatedPng: 'Animated PNG isn’t supported yet.',
     animatedWebp: 'Animated WebP isn’t supported yet.',

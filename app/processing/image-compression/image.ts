@@ -1,4 +1,5 @@
 import { ProcessingError, throwIfProcessingAborted } from '../errors'
+import { compressionQuality } from './constraints'
 import type { CompressionImageMetadata, ImageCompressionMimeType } from './types'
 
 const PNG_SIGNATURE = [137, 80, 78, 71, 13, 10, 26, 10]
@@ -14,8 +15,8 @@ export function detectImageFormat(bytes: Uint8Array): ImageCompressionMimeType |
   if (bytes.length >= 16 && matchesText(bytes, 0, 'RIFF') && matchesText(bytes, 8, 'WEBP')) return 'image/webp'
 }
 
-export function normalizeQuality(quality = 82): number {
-  return Math.min(100, Math.max(40, Number.isFinite(quality) ? quality : 82)) / 100
+export function normalizeQuality(quality: number = compressionQuality.default): number {
+  return Math.min(compressionQuality.max, Math.max(compressionQuality.min, Number.isFinite(quality) ? quality : compressionQuality.default)) / 100
 }
 
 export function calculateSizeSavings(originalSize: number, compressedSize: number) {
