@@ -304,6 +304,22 @@ interface Processor<TInput, TOutput> {
 - 成功、错误、finally 都必须防止旧任务清理新任务状态；旧任务已创建的自有资源仍要清理。
 - 参考 EXIF Viewer、Compress Image、useImageTransformOutput；测试 A → B → same A、取消及卸载。
 
+## Result Validity & Output Consistency
+
+A generated result must correspond to the current input and effective parameters. Any change that affects the output must invalidate the previous result until a new result is successfully generated.
+
+1. 生成结果必须对应当前输入和实际生效的参数。提交时记录必要的输入身份、任务代次与规范化参数，交付时对照当前状态。不要仅凭存在结果来判断成功。
+2. 输入、顺序、选区、审核决定或有效参数变化时，立即使受影响的旧结果失效。改回原参数也须重新生成。临时编辑没有改变有效参数时保留结果。
+3. 可保留旧预览，但须明确标注其状态和已应用的参数，提示重新执行，禁止作为当前结果交付。预览和最终文件分离时，按当前参数实时生成的导出可以继续使用。
+4. 自动处理或防抖工具须在变更当下失效，覆盖定时器等待、异步处理和失败期间。实时统计、检查和复制内容必须对应最新输入。
+5. 主按钮、弹窗、快捷操作、单项及批量下载、复制与导出共享同一有效性判断。审核类工具必须尊重用户当前的选择和授权。
+6. 在实际处理函数中再次检查，异步导出完成后、创建下载 URL 或写入剪贴板前也须检查。失效时终止交付并按需提示，不能仅依赖按钮禁用。
+7. 取消、失败、重置、卸载和输入校验失败不得恢复历史结果。按第 15 节拦截迟到回调，释放旧任务拥有的 URL、计时器和处理资源。
+8. 用实际文件对象或选择代次识别输入，覆盖同文件重选及同名、同大小、同尺寸的不同内容。多文件处理还须覆盖增删、替换与重排。
+9. 原件回退是本轮有效结果，单独标明保留原件。预览、文件名、格式、大小、节省比例与实际交付的字节保持一致。
+10. 切换语言、预览缩放、展开帮助等纯展示操作应保留当前结果。仅跟踪影响输出的值，例如无损 PNG 不使用 JPEG 质量。
+11. 新工具必须有结果失效测试。验证生成、变更、拒绝旧交付、重新生成、实际下载字节或复制内容，并覆盖适用的改回、取消、失败、迟到任务、防抖间隔和纯 UI 操作。
+
 ## 16. Local-first Privacy
 
 默认流程：**User file → browser → local processing → browser**。

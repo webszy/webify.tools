@@ -50,6 +50,8 @@ export const messages = {
     preview: 'プレビュー',
     close: '閉じる',
     processing: '処理中…',
+    processAgain: '設定が変わりました。もう一度処理してからダウンロードしてください。',
+    exportAgain: '入力内容または設定が変わりました。最新のファイルをダウンロードするには、もう一度書き出してください。',
     processingImage: '画像を処理中…',
     readingImage: '画像を読み込み中…',
     readingVideo: '動画を読み込み中…',

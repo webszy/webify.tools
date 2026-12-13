@@ -35,6 +35,7 @@ const strength = ref(75)
 const format = ref<OutputFormat>('original')
 const quality = ref(92)
 const exporting = ref(false)
+const exportChanged = ref(false)
 const previewFailed = ref(false)
 type ErrorKey = keyof typeof copy.value.errors
 const error = ref<ErrorKey | null>(null)
@@ -50,6 +51,13 @@ const selectedCount = computed(() => areas.value.filter(area => area.selected).l
 const manualCount = computed(() => areas.value.filter(area => area.kind === 'manual').length)
 const outputType = computed(() => format.value === 'original' ? source.value?.mimeType : format.value)
 const settings = computed(() => ({ style: style.value, strength: strength.value }))
+watch([areas, settings, outputType, quality], () => {
+  if (!exportRequest) return
+  exportRequest.abort()
+  exportRequest = undefined
+  exporting.value = false
+  exportChanged.value = true
+}, { flush: 'sync' })
 const areaLabel = (area: FaceArea, index: number) => t(area.kind === 'face' ? 'pages.faceBlur.faceNumber' : 'pages.faceBlur.areaNumber', { count: index + 1 })
 
 function defaultSettings() {
@@ -83,6 +91,7 @@ function clear() {
   detectionCount.value = null
   previewFailed.value = false
   exporting.value = false
+  exportChanged.value = false
   detected = []
   defaultSettings()
 }
@@ -213,12 +222,14 @@ async function download() {
   const request = new AbortController()
   exportRequest = request
   exporting.value = true
+  exportChanged.value = false
   error.value = null
   const selection = areas.value
   const effect = settings.value
   const outputQuality = quality.value
   try {
     await new Promise(resolve => setTimeout(resolve, 40))
+    if (request.signal.aborted) return
     const blob = await exportFaceBlur(image, selection, effect, type, outputQuality, request.signal)
     if (exportRequest !== request) return
     const url = URL.createObjectURL(blob)
@@ -350,6 +361,7 @@ onBeforeUnmount(() => {
             <UIcon name="i-lucide-download" aria-hidden="true" /> {{ copy.download }}
           </button>
           <p v-if="exporting" role="status">{{ copy.exporting }}</p>
+          <p v-else-if="exportChanged" role="status">{{ t('common.exportAgain') }}</p>
           <p v-if="error" class="face-error" role="alert">{{ copy.errors[error] }}</p>
           <p v-else-if="!selectedCount && !stage">{{ copy.chooseArea }}</p>
         </div>

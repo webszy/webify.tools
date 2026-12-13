@@ -28,6 +28,7 @@ const LARGE_THROTTLE_THRESHOLD = 200_000
 
 const text = ref('')
 const stats = shallowRef<TextStats>(analyzeText(''))
+const updating = ref(false)
 const clipboardError = ref('')
 const copied = ref(false)
 const editor = useTemplateRef<HTMLTextAreaElement>('editor')
@@ -39,7 +40,9 @@ let copiedTimer: ReturnType<typeof setTimeout> | undefined
 // Counting is local and synchronous. Short text updates immediately; long text
 // is throttled so typing stays smooth on large documents.
 watch(text, (value) => {
-  if (value.length < THROTTLE_THRESHOLD) {
+  resetFeedback()
+  updating.value = value.length >= THROTTLE_THRESHOLD
+  if (!updating.value) {
     if (statsTimer) { clearTimeout(statsTimer); statsTimer = undefined }
     stats.value = analyzeText(value)
     return
@@ -49,16 +52,17 @@ watch(text, (value) => {
   statsTimer = setTimeout(() => {
     statsTimer = undefined
     stats.value = analyzeText(text.value)
+    updating.value = false
   }, delay)
-})
+}, { flush: 'sync' })
 
 const hasText = computed(() => text.value.length > 0)
 const numberFormat = computed(() => new Intl.NumberFormat(htmlLang.value))
 function formatNumber(value: number) {
-  return numberFormat.value.format(value)
+  return updating.value ? '—' : numberFormat.value.format(value)
 }
 
-const readingTime = computed(() => readingTimeLabel(content.value, stats.value.readingSeconds))
+const readingTime = computed(() => updating.value ? '—' : readingTimeLabel(content.value, stats.value.readingSeconds))
 const metricCards = computed(() => (Object.keys(content.value.metrics) as WordCounterMetricKey[]).map(key => ({
   key,
   ...content.value.metrics[key],
@@ -111,13 +115,15 @@ async function copyText() {
     clipboardError.value = content.value.copyFailed
     return
   }
+  const source = text.value
   try {
-    await clipboard.writeText(text.value)
+    await clipboard.writeText(source)
+    if (text.value !== source) return
     copied.value = true
     copiedTimer = setTimeout(() => { copied.value = false; copiedTimer = undefined }, 2400)
   }
   catch {
-    clipboardError.value = content.value.copyFailed
+    if (text.value === source) clipboardError.value = content.value.copyFailed
   }
 }
 
@@ -180,13 +186,13 @@ onBeforeUnmount(() => {
         <p v-else-if="copied" class="wc-copied" role="status">{{ content.copied }}</p>
       </div>
 
-      <aside class="wc-stats" :aria-labelledby="statsHeadingId">
+      <aside class="wc-stats" :aria-labelledby="statsHeadingId" :aria-busy="updating">
         <h2 :id="statsHeadingId" class="wc-stats-title">{{ content.statsTitle }}</h2>
 
         <div class="wc-primary">
           <p class="wc-primary-label">{{ content.totalLabel }}</p>
           <p class="wc-primary-value">{{ formatNumber(stats.totalWords) }}</p>
-          <p class="wc-primary-hint">{{ content.totalHint }}</p>
+          <p class="wc-primary-hint">{{ updating ? t('common.processing') : content.totalHint }}</p>
         </div>
 
         <div class="wc-highlights">

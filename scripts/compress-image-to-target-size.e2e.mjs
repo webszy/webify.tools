@@ -302,6 +302,9 @@ try {
   assert.equal(await page.locator('[data-download]').isDisabled(), true)
   pass('changing the target marks the previous result stale')
   await page.getByRole('button', { name: '500 KB', exact: true }).click()
+  assert.equal(await summary().getAttribute('data-target-status'), 'stale')
+  assert.equal(await page.locator('[data-download]').isDisabled(), true)
+  await compress()
   assert.equal(await summary().getAttribute('data-target-status'), 'achieved')
   assert.equal(await page.locator('[data-download]').isDisabled(), false)
 
@@ -582,6 +585,9 @@ try {
     await page.locator('[data-target-amount]').fill('0.2')
     assert.match(await page.locator('[role="alert"]').innerText(), new RegExp(copy.errors.targetTooSmall.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
     await setTarget(code === 'es' ? '1,5' : '1.5', 'mb')
+    assert.equal(await summary().getAttribute('data-target-status'), 'stale')
+    assert.ok(await page.locator('[data-download]').isDisabled())
+    await compress()
     assert.equal(await summary().getAttribute('data-target-status'), 'achieved')
     for (const width of [1440, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 900 })

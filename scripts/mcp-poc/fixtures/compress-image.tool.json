@@ -1,0 +1,107 @@
+{
+  "fixtureOnly": true,
+  "toolId": "compress-image",
+  "name": "Compress Image",
+  "category": "image-tools",
+  "description": "Compress JPEG, WebP, and PNG images directly in your browser.",
+  "canonicalToolUrl": "https://webify.tools/en/image-tools/compress-image",
+  "executionMode": "local-browser",
+  "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["files", "outputDirectory"],
+    "properties": {
+      "files": {
+        "type": "array", "minItems": 1, "maxItems": 1,
+        "items": {
+          "type": "object", "additionalProperties": false,
+          "required": ["handle", "mimeType", "static", "sizeBytes"],
+          "properties": {
+            "handle": { "const": "$files[0]" },
+            "mimeType": { "enum": ["image/jpeg", "image/webp", "image/png"] },
+            "static": { "const": true },
+            "sizeBytes": { "type": "integer", "minimum": 1 }
+          }
+        }
+      },
+      "quality": { "type": "integer", "minimum": 40, "maximum": 100, "multipleOf": 1, "default": 82 },
+      "outputDirectory": { "const": "$outputDirectory" }
+    },
+    "if": { "properties": { "files": { "contains": { "properties": { "mimeType": { "const": "image/png" } } } } } },
+    "then": { "not": { "required": ["quality"] } }
+  },
+  "executionRecipe": {
+    "version": "0.1.1-poc",
+    "toolId": "compress-image",
+    "executionMode": "local-browser",
+    "requires": ["isolatedLocalSession", "authorizedSyntheticFile", "authorizedSeparateOutput", "localRequestsOnly", "telemetryBlocked"],
+    "scope": ".compression-tool",
+    "steps": [
+      { "action": "navigate", "origin": "$localDevOrigin", "path": "/en/image-tools/compress-image", "redirects": false },
+      { "action": "wait_for", "document": ".dockbar-border-light", "withinScope": [".transform-arrow[data-state=idle]", ".compression-picker input[type=file]"], "require": "noOutputOrError" },
+      { "action": "select_files", "target": ".compression-picker input[type=file]", "value": "$files", "count": 1 },
+      { "action": "wait_for", "withinScope": [".transform-arrow[data-state=ready]", "form button[type=submit]:enabled"], "require": "selectedInputMatchesAndNoOutput" },
+      { "action": "set_parameter", "whenMime": ["image/jpeg", "image/webp"], "target": "#compression-quality-value", "value": "$quality", "default": 82, "commit": "blur", "readBackBoth": ["#compression-quality-value", "#compression-quality"] },
+      { "action": "wait_for", "whenMime": ["image/png"], "withinScope": [".compression-lossless"], "absent": ["#compression-quality-value", "#compression-quality"] },
+      { "action": "click", "target": "form button[type=submit]:enabled", "count": 1, "require": "noOutputOrError" },
+      { "action": "wait_for", "withinScope": [".transform-arrow[data-state=success]", ".transform-panel:last-child .compression-preview-content[aria-busy=false]", ".transform-panel:last-child .compression-file-action"], "require": "freshResultAfterSubmitWithSameInputAndSettings", "timeoutMs": 90000 },
+      { "action": "read_result", "exactlyOne": { ".compression-file-savings": "compressed", ".compression-optimized": "unchanged" }, "reject": ".compression-status:not(.compression-status-hidden)" },
+      { "action": "download", "target": ".transform-panel:last-child .compression-file-action", "listenBeforeClick": true, "count": 1, "destination": "$outputDirectory", "overwrite": false, "verify": ["downloadFinished", "exclusiveSave", "diskReadBack", "sameFormat", "decodedDimensions", "pngPixelsIfApplicable", "smallerOrByteIdenticalFallback", "sourceIntact"] }
+    ],
+    "stopOn": ["permissionDenied", "unexpectedRequest", "navigationChanged", "ambiguousTarget", ".file-picker[data-state=invalid]", ".compression-error[role=alert]", "cancelled", "inputOrSettingsChanged", "timeout", "collision", "downloadFailed", "verificationFailed"],
+    "onStop": { "cancelIfProcessing": ".compression-actions button[type=button]", "closeIsolatedContext": true, "retry": false, "deliver": false }
+  },
+  "outputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["toolId", "status", "reason", "processingOutcome", "processingCompleted", "downloadRequested", "downloadCompleted", "fileSaved", "outputVerified", "originalPreserved", "outputCount", "originalSizeBytes", "outputSizeBytes"],
+    "properties": {
+      "toolId": { "const": "compress-image" },
+      "status": { "enum": ["delivered", "stopped", "cancelled", "failed", "authorization_required", "unverified"] },
+      "reason": { "enum": [null, "stale_result", "input_replaced", "cancelled", "collision", "invalid_input", "output_denied", "download_failed", "verification_failed", "ambiguous_result", "timeout"] },
+      "processingOutcome": { "enum": ["compressed", "unchanged", "failed", "cancelled", "not_started", "unknown"] },
+      "processingCompleted": { "type": "boolean" },
+      "downloadRequested": { "type": "boolean" },
+      "downloadCompleted": { "type": "boolean" },
+      "fileSaved": { "type": "boolean" },
+      "outputVerified": { "type": "boolean" },
+      "originalPreserved": { "type": "boolean" },
+      "outputCount": { "enum": [0, 1] },
+      "originalSizeBytes": { "type": "integer", "minimum": 1 },
+      "outputSizeBytes": { "type": ["integer", "null"], "minimum": 1 }
+    },
+    "if": { "properties": { "status": { "const": "delivered" } } },
+    "then": {
+      "properties": {
+        "reason": { "const": null },
+        "processingOutcome": { "enum": ["compressed", "unchanged"] },
+        "processingCompleted": { "const": true },
+        "downloadRequested": { "const": true },
+        "downloadCompleted": { "const": true },
+        "fileSaved": { "const": true },
+        "outputVerified": { "const": true },
+        "originalPreserved": { "const": true },
+        "outputCount": { "const": 1 },
+        "outputSizeBytes": { "type": "integer" }
+      }
+    },
+    "else": { "properties": { "outputCount": { "const": 0 } } }
+  },
+  "safetyConstraints": {
+    "grantsPermissions": false,
+    "canonicalUrlIsMetadataOnly": true,
+    "onlySyntheticInputs": true,
+    "outputPolicy": "exclusive-new-file-in-private-sibling-directory",
+    "allowOverwrite": false,
+    "maxInputBytesForTest": 2097152,
+    "maxPixelsForTest": 1048576,
+    "sendResultsToRemoteMcp": false
+  },
+  "knownLimitations": [
+    "Single static image only. PNG uses lossless optimization without a quality setting.",
+    "The page declares no file-size or pixel cap. Test budgets are local policy.",
+    "Changing quality can leave the previous download active. Start empty and stop on drift.",
+    "A larger or equal candidate downloads the original bytes and name. An unchanged copy does not meet a reduction goal.",
+    "DOM selectors and the Chrome mount hint are provisional. There is no public execution ID or disk receipt."
+  ]
+}

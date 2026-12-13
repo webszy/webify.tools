@@ -12,7 +12,7 @@ const tool = computed(() => messages.value.tools[props.toolId])
 const content = computed(() => tool.value.content)
 const category = useCategoryCopy('document-tools')
 usePageSeo({ title: () => tool.value.seoTitle, description: () => tool.value.seoDescription })
-const { images, issues, reading, completed, total, mode, orientation, marginInput, gapInput, layoutState, qualityById, veryLowCount, smallMargin, maxImages, maxBytes, addFiles, invalid, remove, move, reorder, rotate, clear, cancel, canExport, exporting, exportError, downloadStarted, downloadPdf, cancelExport } = useSmartPrint()
+const { images, issues, reading, completed, total, mode, orientation, marginInput, gapInput, layoutState, qualityById, veryLowCount, smallMargin, maxImages, maxBytes, addFiles, invalid, remove, move, reorder, rotate, clear, cancel, canExport, exporting, exportChanged, exportError, downloadStarted, downloadPdf, cancelExport } = useSmartPrint()
 const previewImages = computed<Record<string, PrintPreviewImage>>(() => Object.fromEntries(images.value.map(({ id, name, previewUrl }) => [id, { name, previewUrl }])))
 const marginField = useTemplateRef<HTMLInputElement>('marginField')
 const gapField = useTemplateRef<HTMLInputElement>('gapField')
@@ -102,6 +102,7 @@ watchEffect(() => {
           <button type="button" class="tool-page-button tool-page-button-primary smart-print-download" :disabled="!canExport" data-download-pdf @click="downloadPdf"><UIcon :name="exporting ? 'i-lucide-loader-circle' : 'i-lucide-download'" :class="{ 'smart-print-spinner': exporting }" aria-hidden="true" />{{ exporting ? copy.pdfGenerating : copy.downloadPdf }}</button>
           <button v-if="exporting" type="button" class="tool-page-button tool-page-button-quiet" @click="cancelExport">{{ t('common.cancel') }}</button>
           <p v-if="exporting || downloadStarted" role="status" aria-live="polite">{{ exporting ? copy.pdfGenerating : copy.pdfDownloaded }}</p>
+          <p v-else-if="exportChanged" role="status">{{ t('common.exportAgain') }}</p>
           <p v-if="exportError" class="smart-print-setting-error" role="alert">{{ t(`pages.smartPrint.${exportError}`) }}</p>
           <p class="smart-print-export-hint">{{ copy.pdfSnapshot }}</p>
           <p class="smart-print-export-hint">{{ copy.printActualSize }}</p>

@@ -128,8 +128,8 @@ export function useFaviconGenerator() {
       clearTimeout(timer)
       request.abort()
     })
-  })
-  watch([html, manifest], cancelExport)
+  }, { flush: 'sync' })
+  watch([html, manifest], cancelExport, { flush: 'sync' })
 
   function download(blob: Blob, filename: string) {
     const url = URL.createObjectURL(blob)

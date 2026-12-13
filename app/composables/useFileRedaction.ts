@@ -25,7 +25,16 @@ export function useFileRedaction() {
     scanResult.value = null; result.value = null; matches.value = []; confirmed.value = false; errorKey.value = ''; releaseDownload()
   }
   watch(() => options.value.detectionTypes.join(','), invalidate, { flush: 'sync' })
-  watch(() => `${options.value.style}\0${options.value.replacement}`, () => { result.value = null; errorKey.value = ''; releaseDownload() }, { flush: 'sync' })
+  function clearExport() {
+    if (processing.value && stage.value === 'apply') {
+      invalidate()
+      return
+    }
+    result.value = null
+    errorKey.value = ''
+    releaseDownload()
+  }
+  watch([() => options.value.style, () => options.value.replacement, confirmed], clearExport, { flush: 'sync' })
   function select(selected: File) {
     if (!selected.size || selected.size > REDACTION_LIMITS.fileBytes) throw new RedactionError(selected.size ? 'tooLarge' : 'invalidFile')
     invalidate(); file.value = selected
@@ -47,10 +56,11 @@ export function useFileRedaction() {
     finally { if (token === generation) { processing.value = false; controller = undefined } }
   }
   function updateMatches(next: RedactionMatch[]) {
-    matches.value = next; result.value = null; errorKey.value = ''; releaseDownload()
+    matches.value = next
+    clearExport()
   }
   async function apply() {
-    if (!scanResult.value || processing.value) return
+    if (!scanResult.value || processing.value || (scanResult.value.confirmation && !confirmed.value)) return
     releaseDownload(); result.value = null; errorKey.value = ''
     const token = ++generation, current = new AbortController()
     controller = current; processing.value = true; stage.value = 'apply'
@@ -70,7 +80,7 @@ export function useFileRedaction() {
     finally { if (token === generation) { processing.value = false; controller = undefined } }
   }
   function download() {
-    if (!result.value || processing.value) return
+    if (!result.value || processing.value || (scanResult.value?.confirmation && !confirmed.value)) return
     try {
       if (!downloadUrl) downloadUrl = URL.createObjectURL(new Blob([result.value.bytes.slice().buffer as ArrayBuffer], { type: result.value.mime }))
       const link = document.createElement('a')

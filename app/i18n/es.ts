@@ -48,6 +48,8 @@ export const messages = {
     preview: 'Vista previa',
     close: 'Cerrar',
     processing: 'Procesando…',
+    processAgain: 'Los ajustes han cambiado. Vuelve a procesar el archivo antes de descargarlo.',
+    exportAgain: 'Han cambiado los datos o los ajustes. Vuelve a exportar para descargar el archivo actualizado.',
     processingImage: 'Procesando imagen…',
     readingImage: 'Leyendo imagen…',
     readingVideo: 'Leyendo vídeo…',

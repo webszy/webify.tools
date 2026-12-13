@@ -54,6 +54,7 @@ const quality = ref(DEFAULT_QUALITY)
 const error = ref('')
 const reading = ref(false)
 const exporting = ref(false)
+const exportChanged = ref(false)
 const keyboardAnnouncement = ref('')
 const stageBox = ref({ width: 0, height: 0 })
 const stageEl = useTemplateRef<HTMLElement>('stage')
@@ -105,10 +106,17 @@ let drag: {
   scaleY: number
 } | null = null
 
+watch([source, () => JSON.stringify(outputSize.value), format, () => showQuality.value ? quality.value : null], () => {
+  if (!exporting.value) return
+  exportGeneration++
+  exporting.value = false
+  exportChanged.value = true
+}, { flush: 'sync' })
+watch(source, () => { exportChanged.value = false })
 watch(ratio, (value) => {
   if (!sourceWidth.value || value === 'free') return
   crop.value = initialCrop(bounds.value, ratioValues[value])
-})
+}, { flush: 'sync' })
 
 watch(zoom, async (next, previous) => {
   const stage = stageEl.value
@@ -357,13 +365,14 @@ function onPointerUp(event: PointerEvent) {
 async function downloadCrop() {
   const opened = source.value
   const current = file.value
-  if (!opened || !current || exporting.value) return
+  if (!opened || !current || reading.value || exporting.value) return
+  const rect = outputSize.value
+  crop.value = rect
   const token = ++exportGeneration
   exporting.value = true
+  exportChanged.value = false
   error.value = ''
   try {
-    const rect = outputCrop(crop.value, bounds.value)
-    crop.value = rect
     const result = await renderCropImage(opened.image, rect, bounds.value, formatMime[format.value], quality.value)
     if (token !== exportGeneration) return
     releaseDownload()
@@ -544,6 +553,7 @@ onBeforeUnmount(() => {
           <button type="button" class="crop-button crop-button-primary" :disabled="exporting || reading" :aria-busy="exporting" @click="downloadCrop">
             <UIcon name="i-lucide-crop" aria-hidden="true" />{{ exporting ? t('pages.crop.cropping') : t('pages.crop.action') }}
           </button>
+          <p v-if="exportChanged" class="crop-note" role="status">{{ t('common.exportAgain') }}</p>
           <p v-if="error" class="crop-error" role="alert">
             <UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ userMessage(error) }}
           </p>

@@ -7,6 +7,7 @@
 - 当页面只有一个上传组件时，遵循规范中的宽度规则：容器最大宽度为 **960px**，水平居中。
 - 优先复用现有组件；页面布局通过页面容器和局部样式实现。
 - 修改已有页面的组件样式时，同样阅读并遵循上述规范。
+- 新建、修改和审查工具时遵循 [Result Validity & Output Consistency](docs/TOOL_PAGE_COMPONENT_SPEC.md#result-validity--output-consistency)。输出相关变化须立即使旧结果失效，交付前再次校验，并测试失效与重新生成。
 
 ## 页面 SEO
 

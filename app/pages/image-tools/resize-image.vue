@@ -214,7 +214,12 @@ function invalidSelection(selection: { code: 'type' | 'size' | 'count' }) {
   state.value = 'error'
 }
 
-watch([widthInput, heightInput], resetOutput)
+watch([() => positiveInteger(widthInput.value), () => positiveInteger(heightInput.value)], () => {
+  if (!result.value && !processing.value && !outputError.value) return
+  const changed = result.value || processing.value
+  resetOutput()
+  if (changed) outputNotice.value = 'Settings changed. Process again before downloading.'
+}, { flush: 'sync' })
 
 async function resizeImage() {
   if (!file.value || !metadata.value || reading.value || processing.value || dimensionError.value) return

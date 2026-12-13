@@ -86,7 +86,7 @@ const qualityFill = computed(() => `${((quality.value - 40) / 60) * 100}%`)
 const titleRemaining = computed(() => TITLE_LIMIT - titleText.value.length)
 const title = computed<ThumbnailTitle>(() => ({ enabled: titleEnabled.value, text: titleText.value, position: titlePosition.value, color: titleColor.value, size: titleSize.value }))
 const exportKey = computed(() => JSON.stringify([frameRevision.value, crop.value, title.value, exportFormat.value, exportFormat.value === 'jpg' ? quality.value : null]))
-const stale = computed(() => Boolean(result.value && result.value.key !== exportKey.value))
+const stale = useStaleResult(result, output => output.key !== exportKey.value)
 const running = computed(() => generation.value === 'processing')
 const canGenerate = computed(() => Boolean(frame.value && crop.value) && stage.value === 'ready' && !reading.value && !capturing.value && !running.value && !renderError.value)
 const canDownload = computed(() => Boolean(result.value) && !stale.value && !running.value && !capturing.value && !reading.value)
@@ -178,7 +178,7 @@ watch([frame, crop, title, previewCanvas], drawPreview, { flush: 'post' })
 watch(exportKey, () => { invalidateEncoding(); error.value = '' }, { flush: 'sync' })
 watch(aspect, () => {
   if (frame.value) crop.value = initialCrop(sourceBounds(frame.value.width, frame.value.height), aspect.value)
-})
+}, { flush: 'sync' })
 function onTimeUpdate() {
   if (videoEl.value && !scrubbing.value) scrubTime.value = videoEl.value.currentTime
 }

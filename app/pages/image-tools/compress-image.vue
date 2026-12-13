@@ -26,18 +26,21 @@ const userMessage = useUserMessage()
 const processor = new ImageCompressionProcessor()
 const file = shallowRef<File | null>(null)
 const metadata = shallowRef<CompressionImageMetadata | null>(null)
-const result = shallowRef<ImageCompressionResult | null>(null)
+type CompressionOutput = Pick<ImageCompressionResult, 'blob' | 'mimeType' | 'width' | 'height'> & {
+  source: File
+  quality: number | undefined
+}
+const result = shallowRef<CompressionOutput | null>(null)
 const outputUrl = ref('')
 const previewOpen = ref(false)
 const originalUrl = ref('')
 const originalPreviewOpen = ref(false)
 const quality = ref(82)
 const qualityInput = ref(String(quality.value))
-const resultQuality = ref<number | null>(null)
 const state = ref<'idle' | 'selected' | 'processing' | 'success' | 'error'>('idle')
 const reading = ref(false)
 const error = ref('')
-const notice = ref('')
+const notice = ref<'' | 'cancelled' | 'settingsChanged'>('')
 const progress = shallowRef<ProcessingProgress>({ value: 0 })
 const showProcessing = ref(false)
 const pickerArea = useTemplateRef<HTMLElement>('pickerArea')
@@ -48,21 +51,31 @@ let downloadTimer: ReturnType<typeof setTimeout> | undefined
 let downloadUrl = ''
 
 const processing = computed(() => state.value === 'processing')
-const transformStatus = computed<TransformStatus>(() => processing.value ? 'processing' : state.value === 'success' && result.value ? 'success' : metadata.value ? 'ready' : 'idle')
 const isPng = computed(() => (metadata.value?.mimeType ?? file.value?.type) === 'image/png')
+const effectiveQuality = computed(() => isPng.value ? undefined : quality.value)
+const isResultValid = computed(() => state.value === 'success' && !!result.value
+  && result.value.source === file.value && result.value.quality === effectiveQuality.value)
+const transformStatus = computed<TransformStatus>(() => processing.value ? 'processing' : isResultValid.value ? 'success' : metadata.value ? 'ready' : 'idle')
 const formatLabel = computed(() => ({ 'image/jpeg': 'JPEG', 'image/webp': 'WebP', 'image/png': 'PNG' })[metadata.value?.mimeType ?? 'image/jpeg'])
 const qualityLabel = computed(() => quality.value < 60 ? t('pages.compress.smaller') : quality.value < 85 ? t('pages.compress.balanced') : t('pages.compress.higher'))
-const savings = computed(() => result.value ? calculateSizeSavings(result.value.originalSize, result.value.compressedSize) : null)
+const savings = computed(() => result.value ? calculateSizeSavings(result.value.source.size, result.value.blob.size) : null)
 const savingsLabel = computed(() => {
   const ratio = savings.value?.savedRatio ?? 0
   if (ratio < 0.001) return t('pages.compress.underTenth')
   const percentage = Math.min(99.9, Math.round(ratio * 1000) / 10)
   return t('pages.compress.percentSmaller', { percent: new Intl.NumberFormat(htmlLang.value, { maximumFractionDigits: 1 }).format(percentage) })
 })
-const settingsChanged = computed(() => !!result.value && !isPng.value && resultQuality.value !== quality.value)
-const actionLabel = computed(() => processing.value ? t('pages.compress.compressing') : result.value ? t('pages.compress.recompress') : isPng.value ? t('pages.compress.compressPng') : t('pages.compress.compressImage'))
+const actionLabel = computed(() => {
+  if (processing.value) return t('pages.compress.compressing')
+  if (result.value || notice.value === 'settingsChanged') return t('pages.compress.recompress')
+  return isPng.value ? t('pages.compress.compressPng') : t('pages.compress.compressImage')
+})
 const downloadLabel = computed(() => savings.value?.isSmaller ? t('common.download') : t('pages.compress.downloadOriginal'))
-const outputMode = computed(() => result.value?.mimeType === 'image/png' ? t('pages.compress.losslessPng') : t('pages.compress.qualityMode', { value: resultQuality.value ?? '' }))
+const outputMode = computed(() => {
+  if (!savings.value?.isSmaller) return t('pages.compress.original')
+  return result.value?.quality === undefined ? t('pages.compress.losslessPng') : t('pages.compress.qualityMode', { value: result.value.quality })
+})
+const outputAlt = computed(() => t(savings.value?.isSmaller ? 'pages.compress.altCompressed' : 'pages.compress.altOriginal', { name: file.value?.name ?? '' }))
 const outputFilename = computed(() => {
   if (!result.value || !file.value) return ''
   return savings.value?.isSmaller ? compressedImageFilename(file.value.name, result.value.mimeType) : file.value.name
@@ -77,20 +90,30 @@ const originalPreviewItems = computed<PreviewImage[]>(() => originalUrl.value &&
 const previewItems = computed<PreviewImage[]>(() => result.value && outputUrl.value ? [{
   id: outputUrl.value,
   src: outputUrl.value,
-  alt: t('pages.compress.altCompressed', { name: file.value?.name ?? '' }),
-  label: file.value?.name,
-  meta: `${result.value.width} × ${result.value.height} · ${formatImageBytes(result.value.compressedSize)} · ${outputMode.value}`,
+  alt: outputAlt.value,
+  label: isResultValid.value ? file.value?.name : undefined,
+  meta: isResultValid.value
+    ? `${result.value.width} × ${result.value.height} · ${formatImageBytes(result.value.blob.size)} · ${outputMode.value}`
+    : `${t('pages.compress.recompress')} · ${outputMode.value}`,
 }] : [])
 const statusMessage = computed(() => {
   if (reading.value) return t('pages.compress.reading')
   if (processing.value) return showProcessing.value ? (progress.value.message ? userMessage(progress.value.message) : t('pages.compress.compressingImage')) : ''
-  if (notice.value) return userMessage(notice.value)
-  if (settingsChanged.value) return t('pages.compress.settingsChanged')
-  if (result.value) return savings.value?.isSmaller ? t('pages.compress.complete', { savings: savingsLabel.value }) : t('pages.compress.alreadyDownload')
+  if (notice.value === 'cancelled') return t('errors.compressionCancelledReady')
+  if (notice.value === 'settingsChanged') return t('pages.compress.settingsChanged')
+  if (isResultValid.value) return savings.value?.isSmaller ? t('pages.compress.complete', { savings: savingsLabel.value }) : t('pages.compress.alreadyDownload')
   return ''
 })
 
-watch(quality, value => { qualityInput.value = String(value) }, { flush: 'sync' })
+watch(quality, value => {
+  qualityInput.value = String(value)
+  if (!metadata.value || isPng.value || (!result.value && !processing.value)) return
+  if (processing.value) cancel()
+  releaseDownload()
+  error.value = ''
+  state.value = 'selected'
+  notice.value = 'settingsChanged'
+}, { flush: 'sync' })
 
 function updateQualityInput(event: Event) {
   const input = event.target
@@ -138,7 +161,7 @@ function clearResult() {
   if (outputUrl.value) URL.revokeObjectURL(outputUrl.value)
   outputUrl.value = ''
   result.value = null
-  resultQuality.value = null
+  releaseDownload()
 }
 
 function reset() {
@@ -149,7 +172,6 @@ function reset() {
   clearTimeout(statusTimer)
   showProcessing.value = false
   clearResult()
-  releaseDownload()
   file.value = null
   metadata.value = null
   quality.value = 82
@@ -168,9 +190,9 @@ async function replaceImage() {
 }
 
 async function selectImage(files: File[]) {
+  reset()
   const selected = files[0]
   if (!selected) return
-  reset()
   const token = generation
   const current = new AbortController()
   controller = current
@@ -199,6 +221,7 @@ async function selectImage(files: File[]) {
 }
 
 function invalidSelection(selection: { code: 'type' | 'size' | 'count' }) {
+  reset()
   error.value = selection.code === 'count' ? 'Choose one image at a time.' : 'Unsupported image format. Choose a JPEG, WebP, or static PNG.'
   state.value = 'error'
 }
@@ -206,10 +229,10 @@ function invalidSelection(selection: { code: 'type' | 'size' | 'count' }) {
 async function compress() {
   const original = file.value
   if (!original || !metadata.value || reading.value || processing.value) return
+  const selectedQuality = effectiveQuality.value
   controller?.abort()
   const token = ++generation
   const current = new AbortController()
-  const selectedQuality = quality.value
   controller = current
   clearResult()
   error.value = ''
@@ -224,23 +247,22 @@ async function compress() {
       signal: current.signal,
       onProgress: value => { if (token === generation && !current.signal.aborted) progress.value = value },
     })
-    if (token !== generation || current.signal.aborted) return
-    const url = URL.createObjectURL(compressed.blob)
-    resultQuality.value = compressed.mimeType === 'image/png' ? null : selectedQuality
-    outputUrl.value = url
-    result.value = compressed
+    if (token !== generation || current.signal.aborted || original !== file.value || selectedQuality !== effectiveQuality.value) return
+    const blob = compressed.blob.size < original.size ? compressed.blob : original
+    const { width, height, mimeType } = compressed
+    outputUrl.value = URL.createObjectURL(blob)
+    result.value = { source: original, quality: selectedQuality, blob, width, height, mimeType }
     state.value = 'success'
   }
   catch (cause) {
     if (token !== generation) return
     if (current.signal.aborted || (cause instanceof ProcessingError && cause.code === 'cancelled')) {
       state.value = 'selected'
-      notice.value = 'Compression cancelled. Your original image is ready.'
+      notice.value = 'cancelled'
     }
     else {
       error.value = imageCompressionError(cause, isPng.value ? 'Unable to compress this PNG.' : 'Unable to compress this image.').message
       state.value = 'error'
-      if (import.meta.dev) console.error('Image compression failed', cause)
     }
   }
   finally {
@@ -261,7 +283,7 @@ function cancel() {
   showProcessing.value = false
   progress.value = { value: 0 }
   state.value = 'selected'
-  notice.value = 'Compression cancelled. Your original image is ready.'
+  notice.value = 'cancelled'
 }
 
 function openPreview(event: MouseEvent) {
@@ -272,16 +294,16 @@ function openPreview(event: MouseEvent) {
 }
 
 function downloadImage() {
-  if (!result.value || !file.value) return
-  const smaller = savings.value?.isSmaller
-  const blob = smaller ? result.value.blob : file.value
-  const filename = smaller ? compressedImageFilename(file.value.name, result.value.mimeType) : file.value.name
+  if (!isResultValid.value || !result.value) {
+    if (result.value) notice.value = 'settingsChanged'
+    return
+  }
   try {
     releaseDownload()
-    downloadUrl = URL.createObjectURL(blob)
+    downloadUrl = URL.createObjectURL(result.value.blob)
     const link = document.createElement('a')
     link.href = downloadUrl
-    link.download = filename
+    link.download = outputFilename.value
     document.body.append(link)
     try { link.click() }
     finally { link.remove() }
@@ -310,7 +332,7 @@ onBeforeUnmount(reset)
 
     <TransformToolLayout
       :input-label="t('pages.compress.original')"
-      :output-label="t('pages.compress.compressed')"
+      :output-label="result && !savings?.isSmaller ? t('pages.compress.original') : t('pages.compress.compressed')"
       :status="transformStatus"
       :animate-ready="state === 'selected' && !notice && !error"
       role="region"
@@ -349,8 +371,8 @@ onBeforeUnmount(reset)
       </template>
       <template #output>
         <div class="compression-preview-content" :aria-busy="processing">
-          <button v-if="outputUrl" type="button" class="compression-preview" :aria-label="t('pages.compress.previewCompressed', { name: file?.name ?? '' })" @click="openPreview">
-            <ImageLoader :src="outputUrl" :alt="t('pages.compress.altCompressed', { name: file?.name ?? '' })" fit="contain" />
+          <button v-if="outputUrl" type="button" class="compression-preview" :aria-label="t(savings?.isSmaller ? 'pages.compress.previewCompressed' : 'pages.compress.previewOriginal', { name: file?.name ?? '' })" @click="openPreview">
+            <ImageLoader :src="outputUrl" :alt="outputAlt" fit="contain" />
           </button>
           <div v-else class="compression-placeholder">
             <UIcon name="i-lucide-image" class="compression-placeholder-icon" aria-hidden="true" />
@@ -362,12 +384,13 @@ onBeforeUnmount(reset)
         <template v-if="result && savings">
           <div class="compression-file-row">
             <h3 :title="outputFilename">{{ outputFilename }}</h3>
-            <button type="button" class="compression-button compression-button-quiet compression-file-action" :aria-label="downloadLabel" @click.stop="downloadImage">
+            <button type="button" class="compression-button compression-button-quiet compression-file-action" :disabled="!isResultValid" :aria-label="downloadLabel" @click.stop="downloadImage">
               <UIcon name="i-lucide-download" aria-hidden="true" />{{ downloadLabel }}
             </button>
           </div>
-          <p class="compression-file-meta">{{ formatLabel }} <span aria-hidden="true">·</span> {{ result.width }} × {{ result.height }} <span aria-hidden="true">·</span> {{ formatImageBytes(result.compressedSize) }}</p>
-          <p v-if="savings.isSmaller" class="compression-file-savings">{{ savingsLabel }} <span aria-hidden="true">·</span> {{ t('pages.compress.saved', { bytes: formatImageBytes(savings.savedBytes) }) }}</p>
+          <p class="compression-file-meta">{{ formatLabel }} <span aria-hidden="true">·</span> {{ result.width }} × {{ result.height }} <span aria-hidden="true">·</span> {{ formatImageBytes(result.blob.size) }}</p>
+          <p v-if="!isResultValid" class="compression-file-meta">{{ outputMode }} · {{ t('pages.compress.recompress') }}</p>
+          <p v-else-if="savings.isSmaller" class="compression-file-savings">{{ savingsLabel }} <span aria-hidden="true">·</span> {{ t('pages.compress.saved', { bytes: formatImageBytes(savings.savedBytes) }) }}</p>
           <div v-else class="compression-optimized">
             <strong>{{ t('pages.compress.alreadyTitle') }}</strong>
             <p>{{ t('pages.compress.alreadyBody') }}</p>
@@ -425,7 +448,7 @@ onBeforeUnmount(reset)
             </div>
           </div>
         </form>
-        <p class="compression-status" :class="{ 'compression-status-hidden': !statusMessage || (!!result && !settingsChanged && !notice) }" role="status" aria-live="polite" aria-atomic="true">
+        <p class="compression-status" :class="{ 'compression-status-hidden': !statusMessage || isResultValid }" role="status" aria-live="polite" aria-atomic="true">
           <UIcon v-if="processing && showProcessing" name="i-lucide-loader-circle" class="compression-status-spinner" aria-hidden="true" />
           {{ statusMessage }}
         </p>
@@ -436,7 +459,7 @@ onBeforeUnmount(reset)
     <ImagePreviewer v-model:open="originalPreviewOpen" :items="originalPreviewItems" />
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems">
       <template #actions>
-        <button v-if="result" type="button" :aria-label="downloadLabel" :title="downloadLabel" @click.stop="downloadImage"><UIcon name="i-lucide-download" aria-hidden="true" /></button>
+        <button v-if="result" type="button" :disabled="!isResultValid" :aria-label="downloadLabel" :title="isResultValid ? downloadLabel : statusMessage" @click.stop="downloadImage"><UIcon name="i-lucide-download" aria-hidden="true" /></button>
       </template>
     </ImagePreviewer>
     <ToolsCompressImageContent />
@@ -505,8 +528,8 @@ onBeforeUnmount(reset)
 .compression-button-primary { color: white; background: var(--color-primary-container); box-shadow: 0 1px 2px rgb(79 70 229 / 10%); }
 .compression-button-primary:hover:not(:disabled) { background: var(--color-primary); }
 .compression-button-quiet { color: var(--color-secondary); background: transparent; }
-.compression-button-quiet:hover { color: var(--color-on-surface); background: var(--color-surface-container-low); }
-.compression-button:disabled { opacity: .55; cursor: default; }
+.compression-button-quiet:hover:not(:disabled) { color: var(--color-on-surface); background: var(--color-surface-container-low); }
+.compression-button:disabled, .image-previewer-actions button:disabled { opacity: .55; cursor: default; }
 .compression-file-row .compression-file-action { min-height: 36px; margin-right: -8px; padding: 6px 8px; font-size: 12px; }
 .compression-tool .compression-metadata-note { margin-bottom: 6px; color: color-mix(in srgb, var(--color-secondary) 87%, var(--color-surface-container-lowest)); font-size: 10px; font-weight: 400; line-height: var(--text-label-sm--line-height); text-align: left; }
 .compression-tool .compression-status { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 20px; margin-top: 8px; font-size: 12px; text-align: center; }

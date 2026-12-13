@@ -45,6 +45,7 @@ const exact: Record<string, string> = {
   'Processing image…': 'errors.processingImage',
   'Already optimized. Download keeps the original image.': 'errors.alreadyOptimizedOriginal',
   'Done. Your download is ready.': 'errors.downloadReady',
+  'Settings changed. Process again before downloading.': 'common.processAgain',
   'Preparing image…': 'errors.preparingImage',
   'Compressing image…': 'errors.compressingImage',
   'Reading PNG…': 'errors.readingPng',

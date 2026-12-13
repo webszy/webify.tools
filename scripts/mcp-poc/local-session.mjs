@@ -1,0 +1,280 @@
+import assert from 'node:assert/strict'
+import { link, lstat, mkdir, mkdtemp, readFile, realpath, unlink, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { chromium } from 'playwright-core'
+
+const port = process.env.WEBIFY_TEST_PORT ?? '43138'
+assert.match(port, /^[1-9]\d{0,4}$/)
+export const origin = `http://127.0.0.1:${port}`
+export const toolPath = '/en/image-tools/compress-image'
+const marker = 'MCP_SYNTH_'
+const maxBytes = 2 * 1024 * 1024
+const maxPixels = 1024 * 1024
+const extensions = { 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/png': 'png' }
+
+async function generateImages(blank, directory) {
+  const files = {}
+  for (const [key, mime, width, height, quality] of [
+    ['normal', 'image/jpeg', 320, 192, 1],
+    ['optimized', 'image/jpeg', 320, 192, 0.02],
+    ['replacement', 'image/webp', 288, 176, 0.99],
+    ['lossless', 'image/png', 256, 160],
+    ['broken', 'image/jpeg', 0, 0],
+  ]) {
+    const data = key === 'broken' ? Buffer.from('Invalid synthetic JPEG') : Buffer.from(await blank.evaluate(({ mime, width, height, quality }) => {
+      const canvas = new OffscreenCanvas(width, height)
+      const drawing = canvas.getContext('2d')
+      const pixels = drawing.createImageData(width, height)
+      for (let index = 0; index < pixels.data.length; index += 4) {
+        const column = index / 4 % width
+        const row = Math.floor(index / 4 / width)
+        pixels.data[index] = (column * 23 + row * 7) % 253
+        pixels.data[index + 1] = (column * 5 + row * 31) % 251
+        pixels.data[index + 2] = (column ^ row) % 239
+        pixels.data[index + 3] = mime === 'image/png' && column < 32 ? 128 : 255
+      }
+      drawing.putImageData(pixels, 0, 0)
+      return canvas.convertToBlob({ type: mime, quality }).then(async blob => Array.from(new Uint8Array(await blob.arrayBuffer())))
+    }, { mime, width, height, quality }))
+    assert.ok(data.length > 0 && data.length <= maxBytes && width * height <= maxPixels)
+    const stem = marker + (key === 'normal' ? 'long-name-'.repeat(8) : '') + key
+    const name = `${stem}.${extensions[mime]}`
+    const path = join(directory, name)
+    await writeFile(path, data, { flag: 'wx', mode: 0o400 })
+    files[key] = { name, path, data, width, height, mime, compressed: `${stem}-compressed.${extensions[mime]}` }
+  }
+  return files
+}
+
+async function verifyBytes(blank, file, data, outcome) {
+  const signature = data.subarray(0, 12).toString('hex')
+  const mime = signature.startsWith('ffd8ff') ? 'image/jpeg'
+    : signature.startsWith('89504e470d0a1a0a') ? 'image/png'
+      : /^52494646.{8}57454250$/.test(signature) ? 'image/webp' : null
+  assert.equal(mime, file.mime)
+  assert.ok(outcome === 'unchanged' ? data.equals(file.data) : outcome === 'compressed' && data.length < file.data.length)
+  const decoded = await blank.evaluate(async ({ candidate, source, mime }) => {
+    async function decode(encoded) {
+      const bytes = Uint8Array.from(atob(encoded), character => character.charCodeAt(0))
+      const bitmap = await createImageBitmap(new Blob([bytes], { type: mime }))
+      const { width, height } = bitmap
+      try {
+        if (!source) return { width, height }
+        const drawing = new OffscreenCanvas(width, height).getContext('2d')
+        drawing.drawImage(bitmap, 0, 0)
+        return { width, height, pixels: drawing.getImageData(0, 0, width, height).data }
+      }
+      finally { bitmap.close() }
+    }
+    const { width, height, pixels } = await decode(candidate)
+    const original = source ? (await decode(source)).pixels : null
+    return { width, height, pixelsMatch: original ? pixels.every((value, index) => value === original[index]) : null }
+  }, { candidate: data.toString('base64'), source: mime === 'image/png' ? file.data.toString('base64') : null, mime })
+  assert.deepEqual(decoded, { width: file.width, height: file.height, pixelsMatch: mime === 'image/png' ? true : null })
+  return { mime, ...decoded }
+}
+
+async function preserved(file) {
+  const info = await lstat(file.path)
+  return info.isFile() && info.nlink === 1 && await realpath(file.path) === file.path && (await readFile(file.path)).equals(file.data)
+}
+
+export async function createLab() {
+  const root = await mkdtemp(join(await realpath(tmpdir()), 'webify-compression-'))
+  const inputs = join(root, 'inputs')
+  await mkdir(inputs, { mode: 0o700 })
+  const browser = await chromium.launch({
+    channel: 'chrome', chromiumSandbox: true, headless: true,
+    args: [
+      '--disable-background-networking', '--disable-extensions', '--disable-component-update', '--disable-quic',
+      '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
+      '--proxy-server=http://127.0.0.1:9', '--proxy-bypass-list=127.0.0.1',
+    ],
+  })
+  try {
+    const offline = await browser.newContext({ offline: true, serviceWorkers: 'block' })
+    const blank = await offline.newPage()
+    const files = await generateImages(blank, inputs)
+    async function session({ width = 1440, height = 960, holdWorker = false, acceptDownloads = true, tool } = {}) {
+      const output = await mkdtemp(join(root, 'output-'))
+      const context = await browser.newContext({
+        viewport: { width, height }, reducedMotion: 'reduce', acceptDownloads, serviceWorkers: 'block',
+      })
+      const network = { local: 0, pixelBlocked: 0, analyticsBlocked: 0, socketBlocked: 0, adsBlocked: 0, rejected: 0, markerHits: 0, errors: 0, workerRequests: 0, wasmRequests: 0 }
+      const workerGate = Promise.withResolvers()
+      const waiting = []
+      let available = 12
+      await context.routeWebSocket('**/*', socket => {
+        network.socketBlocked++
+        if (new URL(socket.url()).hostname !== '127.0.0.1') network.rejected++
+      })
+      await context.route('**/*', async route => {
+        const request = route.request()
+        const url = new URL(request.url())
+        const tagged = (request.url() + JSON.stringify(request.headers())).includes(marker)
+        if (tagged) network.markerHits++
+        if (request.method() !== 'GET' || request.postDataBuffer() || tagged) {
+          network.rejected++
+          return route.abort()
+        }
+        if (url.origin !== origin) {
+          if (/google-analytics|googletagmanager|cloudflareinsights/.test(url.hostname)) network.analyticsBlocked++
+          else if (/doubleclick|googlesyndication|adservice/.test(url.hostname)) network.adsBlocked++
+          else network.rejected++
+          return route.abort()
+        }
+        if (url.pathname === `/api/stats/${tool?.id ?? 'compress-image'}` || url.pathname === '/api/tool-stats') {
+          network.pixelBlocked++
+          return route.fulfill({ status: 204 })
+        }
+        const localized = url.pathname.match(/^\/(en|zh-cn|zh-tw|ja|es)(\/.+)$/)
+        const allowed = request.isNavigationRequest()
+          ? localized?.[2] === (tool?.url ?? '/image-tools/compress-image') && !url.search
+          : /^\/(?:_nuxt\/|_nuxt_icon\/|__nuxt_devtools__\/|favicon\.webp$|site\.webmanifest$|pwa-\d+x\d+\.png$|fonts\/)/.test(url.pathname)
+            || (tool && /^\/(?:ffmpeg|models\/face-detector|wasm\/(?:mediapipe|sprite-normals)|vendor\/pngdeer|pdfjs)\//.test(url.pathname))
+            || (tool?.id === 'face-blur' && url.pathname === '/face-blur-worker.js')
+        if (!allowed) {
+          network.rejected++
+          return route.abort()
+        }
+        if (url.pathname.endsWith('/image-compress.worker.ts')) {
+          network.workerRequests++
+          if (holdWorker) await workerGate.promise
+        }
+        if (url.pathname.endsWith('.wasm')) network.wasmRequests++
+        if (available > 0) available--
+        else await new Promise(resolve => waiting.push(resolve))
+        let response
+        try {
+          response = await route.fetch({ maxRedirects: 0, maxRetries: 2 })
+          if (!response.ok()) {
+            if (tool && !tagged) console.error(tool.id, response.status(), url.pathname)
+            network.errors++
+            return route.abort()
+          }
+          network.local++
+          await route.fulfill({ response })
+        }
+        catch (error) {
+          if (!page.isClosed()) {
+            network.errors++
+            network.transport = error.message.match(/ECONNRESET|ECONNREFUSED|EADDRNOTAVAIL|EPIPE|ETIMEDOUT|socket hang up|Timeout/)?.[0] ?? 'unknown'
+          }
+          await route.abort().catch(() => {})
+        }
+        finally {
+          const resume = waiting.shift()
+          if (resume) resume()
+          else available++
+          await response?.dispose().catch(() => {})
+        }
+      })
+      const page = await context.newPage()
+      page.setDefaultTimeout(15000)
+      const downloads = []
+      page.on('download', item => downloads.push(item))
+      page.on('pageerror', error => {
+        if (tool) console.error(tool.id, error.name, error.message.slice(0, 160))
+        network.errors++
+      })
+      page.on('console', message => {
+        const text = message.text()
+        if (tool?.id === 'svg-animation-presets' && text === "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission is not set.") {
+          network.sandboxBlocks = (network.sandboxBlocks ?? 0) + 1
+          return
+        }
+        if (tool?.id === 'face-blur' && text === 'INFO: Created TensorFlow Lite XNNPACK delegate for CPU.') {
+          network.cpuDelegate = true
+          return
+        }
+        if (network.socketBlocked && (text.startsWith('[vite] failed to connect to websocket.')
+          || (text.startsWith('Failed to send error to Vite server:') && text.includes('/_nuxt/@vite/client')))) {
+          network.hmrNotices = (network.hmrNotices ?? 0) + 1
+          return
+        }
+        if (message.type() === 'error' || message.text().includes(marker)) {
+          if (tool) console.error(tool.id, message.type(), message.text().slice(0, 160))
+          network.errors++
+        }
+      })
+      function checkSession() {
+        assert.equal(context.pages().length, 1)
+        assert.equal(new URL(page.url()).origin, origin)
+        assert.equal(network.rejected + network.markerHits + network.errors + network.adsBlocked + network.analyticsBlocked, 0, JSON.stringify(network))
+      }
+      async function input(file) {
+        checkSession()
+        assert.ok(Object.values(files).includes(file) && await preserved(file))
+        return file.path
+      }
+      async function close() {
+        workerGate.resolve()
+        await context.close()
+      }
+      return { page, output, input, downloads, checkSession, network, close, releaseWorker: workerGate.resolve }
+    }
+
+    async function receipt(file, status, reason, processingOutcome) {
+      assert.ok(Object.values(files).includes(file))
+      return {
+        toolId: 'compress-image', status, reason, processingOutcome,
+        processingCompleted: ['compressed', 'unchanged'].includes(processingOutcome),
+        downloadRequested: false, downloadCompleted: false, fileSaved: false, outputVerified: false,
+        originalPreserved: await preserved(file), outputCount: 0, originalSizeBytes: file.data.length, outputSizeBytes: null,
+      }
+    }
+
+    async function save(trial, download, file, outcome) {
+      trial.checkSession()
+      const result = await receipt(file, 'failed', 'download_failed', outcome)
+      assert.ok(result.processingCompleted && result.originalPreserved)
+      assert.ok(download.url().startsWith(`blob:${origin}/`))
+      assert.equal(trial.downloads.at(-1), download)
+      result.downloadRequested = true
+      if (await download.failure() !== null) return { result }
+      result.downloadCompleted = true
+      const expected = outcome === 'unchanged' ? file.name : file.compressed
+      assert.equal(download.suggestedFilename(), expected)
+      const directory = trial.output
+      assert.ok(directory.startsWith(`${root}/output-`) && await realpath(directory) === directory && (await lstat(directory)).isDirectory())
+      const target = join(directory, expected)
+      const stage = join(await mkdtemp(join(root, 'staging-')), 'download')
+      await download.saveAs(stage)
+      try {
+        const info = await lstat(stage)
+        assert.ok(info.isFile() && info.size > 0 && info.size <= maxBytes)
+        const bytes = await readFile(stage)
+        let verification
+        try { verification = await verifyBytes(blank, file, bytes, outcome) }
+        catch {
+          return { result: { ...result, status: 'unverified', reason: 'verification_failed', originalPreserved: await preserved(file) } }
+        }
+        trial.checkSession()
+        try { await link(stage, target) }
+        catch (error) {
+          if (error.code !== 'EEXIST') throw error
+          return { result: { ...result, reason: 'collision', originalPreserved: await preserved(file) } }
+        }
+        result.fileSaved = true
+        const disk = await readFile(target)
+        result.outputSizeBytes = disk.length
+        result.originalPreserved = await preserved(file)
+        result.outputVerified = result.originalPreserved && disk.equals(bytes) && await realpath(target) === target
+        trial.checkSession()
+        return {
+          result: result.outputVerified
+            ? { ...result, status: 'delivered', reason: null, outputCount: 1 }
+            : { ...result, status: 'unverified', reason: 'verification_failed' },
+          verification,
+        }
+      }
+      finally { await unlink(stage) }
+    }
+    return { browser, root, files, session, receipt, save, close: () => browser.close() }
+  }
+  catch (error) {
+    await browser.close()
+    throw error
+  }
+}

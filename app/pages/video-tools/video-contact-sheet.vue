@@ -145,14 +145,13 @@ const settings = computed<ContactSheetSettings>(() => ({
 }))
 const layoutKey = computed(() => contactSheetLayoutKey(settings.value))
 /** A sheet built from different settings may be shown, but never downloaded. */
-const stale = computed(() => {
-  const current = result.value
-  if (!current) return false
-  return current.layoutKey !== layoutKey.value
-    || current.format !== exportFormat.value
-    || (exportFormat.value === 'jpg' && current.quality !== quality.value)
-})
+const stale = useStaleResult(result, current => current.layoutKey !== layoutKey.value
+  || current.format !== exportFormat.value
+  || (exportFormat.value === 'jpg' && current.quality !== quality.value))
 const running = computed(() => generation.value === 'running')
+watch([layoutKey, exportFormat, () => exportFormat.value === 'jpg' ? quality.value : null], () => {
+  if (running.value) cancelRun()
+}, { flush: 'sync' })
 const canGenerate = computed(() => stage.value === 'ready' && !running.value && !reading.value)
 const canDownload = computed(() => Boolean(result.value) && !stale.value && !running.value)
 const completedFrames = computed(() => Math.min(frameCount.value, Math.round(progress.value * frameCount.value)))
@@ -281,13 +280,17 @@ async function generate() {
     const output = reuseCanvas
       ? await engine.reencode(format, qualityValue, { signal: current.signal, onProgress })
       : await engine.process({ file: selected, settings: snapshot, format, quality: qualityValue }, { signal: current.signal, onProgress })
-    if (token !== runToken || current.signal.aborted) return
+    if (token !== runToken) return
+    if (current.signal.aborted) {
+      generation.value = 'cancelled'
+      return
+    }
     publish(output, format, qualityValue, name, snapshot.columns)
     generation.value = 'done'
   }
   catch (cause) {
     if (token !== runToken) return
-    if (cause instanceof ProcessingError && cause.code === 'cancelled') {
+    if (current.signal.aborted || (cause instanceof ProcessingError && cause.code === 'cancelled')) {
       generation.value = 'cancelled'
       return
     }

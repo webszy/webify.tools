@@ -50,6 +50,8 @@ export const messages = {
     preview: '預覽',
     close: '關閉',
     processing: '處理中…',
+    processAgain: '設定已變更，請重新處理後再下載。',
+    exportAgain: '輸入內容或設定已變更，請重新匯出以下載更新後的檔案。',
     processingImage: '正在處理圖片…',
     readingImage: '正在讀取圖片…',
     readingVideo: '正在讀取影片…',

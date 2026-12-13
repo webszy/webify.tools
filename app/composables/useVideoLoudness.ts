@@ -19,6 +19,7 @@ export function useVideoLoudness(mode: MaybeRefOrGetter<LoudnessMode>) {
   const file = shallowRef<File | null>(null)
   const analysis = shallowRef<LoudnessAnalysis | null>(null)
   const result = shallowRef<LoudnessResult | null>(null)
+  const settingsChanged = ref(false)
   const sourceUrl = ref('')
   const target = ref<number | string>(DEFAULT_TARGET_LUFS)
   const phase = ref<LoudnessPhase | 'idle' | 'ready' | 'failed'>('idle')
@@ -48,7 +49,15 @@ export function useVideoLoudness(mode: MaybeRefOrGetter<LoudnessMode>) {
   function clearResult() {
     if (result.value) URL.revokeObjectURL(result.value.url)
     result.value = null
+    settingsChanged.value = false
   }
+  watch([numericTarget, () => toValue(mode)], () => {
+    if (!result.value && !(busy.value && analysis.value)) return
+    if (busy.value) invalidate()
+    clearResult()
+    phase.value = 'ready'
+    settingsChanged.value = true
+  }, { flush: 'sync' })
   function invalidate() {
     generation += 1
     controller?.abort()
@@ -203,7 +212,7 @@ export function useVideoLoudness(mode: MaybeRefOrGetter<LoudnessMode>) {
   onMounted(() => { byteLimit.value = videoByteLimit(readDeviceHints()) })
   onBeforeUnmount(() => { reset(); disposed = true })
   return {
-    file, analysis, result, sourceUrl, target, numericTarget, validTarget, phase, busy, error,
+    file, analysis, result, settingsChanged, sourceUrl, target, numericTarget, validTarget, phase, busy, error,
     byteLimit, offlineReady, direction, expectedChange, canProcess, select, analyze, process, cancel, reset,
   }
 }

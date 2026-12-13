@@ -54,6 +54,8 @@ export const en = {
     preview: 'Preview',
     close: 'Close',
     processing: 'Processing…',
+    processAgain: 'Settings changed. Process again before downloading.',
+    exportAgain: 'The input or settings changed. Export again to download the updated file.',
     processingImage: 'Processing image…',
     readingImage: 'Reading image…',
     readingVideo: 'Reading video…',

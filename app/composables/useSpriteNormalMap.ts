@@ -30,6 +30,8 @@ export function useSpriteNormalMap() {
     if (sheet.value && !frame.value) return 'frameGrid'
     return exceedsPixelBudget(source.value, settings.smoothing) ? 'pixelLimit' : ''
   })
+  const canDownload = computed(() => !!output.value && !generating.value && !settingsError.value
+    && (!error.value || error.value === 'downloadFailed'))
 
   function client() {
     try {
@@ -80,7 +82,6 @@ export function useSpriteNormalMap() {
       source.value = { file, ...reply.size, url: URL.createObjectURL(file) }
       frameWidth.value = String(reply.size.width)
       frameHeight.value = String(reply.size.height)
-      // The settings watcher batches the source and frame defaults into one job.
     }
     catch (cause) {
       if (token !== selection) return
@@ -151,7 +152,7 @@ export function useSpriteNormalMap() {
   watch([source, () => settings.strength, () => settings.detail, () => settings.smoothing, () => settings.volume, () => settings.directx, sheet, frame],
     ([current], [previous]) => {
       if (current) schedule(current === previous ? 250 : 0)
-    })
+    }, { flush: 'sync' })
 
   function resetSettings() {
     Object.assign(settings, normalDefaults)
@@ -163,7 +164,7 @@ export function useSpriteNormalMap() {
   }
 
   function download(kind: 'normal.png' | 'color.png' | 'frames.json') {
-    if (!source.value || !output.value) return
+    if (!canDownload.value || !source.value || !output.value) return
     const blob = { 'normal.png': output.value.png, 'color.png': output.value.color, 'frames.json': output.value.metadata }[kind]
     if (!blob) return
     if (error.value === 'downloadFailed') error.value = ''
@@ -188,5 +189,5 @@ export function useSpriteNormalMap() {
   }
 
   onBeforeUnmount(clear)
-  return { source, output, settings, sheet, frameWidth, frameHeight, reading, generating, error, settingsError, select, clear, resetSettings, schedule, download }
+  return { source, output, settings, sheet, frameWidth, frameHeight, reading, generating, error, settingsError, select, clear, resetSettings, schedule, canDownload, download }
 }

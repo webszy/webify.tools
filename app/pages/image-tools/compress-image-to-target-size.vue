@@ -74,7 +74,7 @@ const currentKey = computed(() => {
     background: background.value,
   })
 })
-const stale = computed(() => !!result.value && result.value.settingsKey !== currentKey.value)
+const stale = useStaleResult(result, output => output.settingsKey !== currentKey.value)
 const targetStatus = computed(() => {
   if (!result.value) return 'idle'
   if (stale.value) return 'stale'

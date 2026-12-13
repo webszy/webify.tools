@@ -63,7 +63,12 @@ const directionOptions = ['auto', 'right', 'below'] as const
 const resultsFocus = useTemplateRef<HTMLElement>('resultsFocus')
 const picker = useTemplateRef<HTMLElement>('picker')
 const previewJson = computed(() => json.value?.slice(0, 24_000))
-watch(drafts, clearResults, { deep: true })
+const fieldsChanged = ref(false)
+watch(drafts, () => {
+  if (results.value.length || stage.value === 'matching') fieldsChanged.value = true
+  clearResults()
+}, { deep: true, flush: 'sync' })
+watch(file, () => { fieldsChanged.value = false }, { flush: 'sync' })
 
 function location(source: SourceLocation): string {
   switch (source.kind) {
@@ -98,6 +103,7 @@ function undoSelection(event: { code: 'type' | 'size' | 'count' }) {
 }
 
 async function submit() {
+  fieldsChanged.value = false
   const fields: FieldConfig[] = drafts.value.map(draft => ({
     key: draft.key,
     label: draft.label,
@@ -138,6 +144,7 @@ async function submit() {
       </div>
 
       <p v-if="stage" role="status" data-extractor-stage>{{ ui[stage] }}</p>
+      <p v-else-if="fieldsChanged" role="status">{{ t('common.processAgain') }}</p>
       <p v-if="error" class="extractor-error" role="alert" data-extractor-error>{{ ui.error[error] }}</p>
 
       <template v-if="info">
