@@ -13,6 +13,16 @@ export interface ChangelogEntry {
 
 export const changelogEntries: readonly ChangelogEntry[] = [
   {
+    id: 'slimdeer-rename-story',
+    date: '2026-12-13',
+    title: 'Renamed pngdeer to slimdeer and added its Tool Story',
+    titleKey: 'changelog.slimdeerRename',
+    description: "Following the upstream project's rename, we've updated the tool's name, URL, and discovery information. We've also added the story behind our integration of the open-source compression engine.",
+    descriptionKey: 'changelog.slimdeerRenameDescription',
+    url: '/image-tools/compress-images-with-slimdeer',
+    type: 'improved',
+  },
+  {
     id: 'video-frame-extractor-story',
     date: '2026-12-12',
     title: 'Added the story behind Video Frame Extractor',
@@ -40,16 +50,6 @@ export const changelogEntries: readonly ChangelogEntry[] = [
     description: 'How helping a relative fix their TV inspired a tool designed to make Android TV debloating easier to understand, with recovery in mind.',
     descriptionKey: 'changelog.androidTvDebloatStoryDescription',
     url: '/android-tv-debloat',
-    type: 'improved',
-  },
-  {
-    id: 'slimdeer-rename-story',
-    date: '2026-12-12',
-    title: 'Renamed pngdeer to slimdeer and added its Tool Story',
-    titleKey: 'changelog.slimdeerRename',
-    description: "Following the upstream project's rename, we've updated the tool's name, URL, and discovery information. We've also added the story behind our integration of the open-source compression engine.",
-    descriptionKey: 'changelog.slimdeerRenameDescription',
-    url: '/image-tools/compress-images-with-slimdeer',
     type: 'improved',
   },
   {
