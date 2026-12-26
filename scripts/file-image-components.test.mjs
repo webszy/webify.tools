@@ -94,8 +94,51 @@ test('TransformToolLayout supports empty slots and unique accessible labels acro
   const labels = [...html.matchAll(/aria-labelledby="([^"]+)"/g)].map(match => match[1])
   assert.equal(new Set(headings).size, 4)
   assert.deepEqual(labels, headings)
+  assert.ok(!html.includes('data-agent-'))
   assert.ok(!html.includes('transform-controls-area'))
   assert.ok(!html.includes('<button'))
+})
+
+test('TransformToolLayout opts into region IDs without inferring business state', async (context) => {
+  const view = mount(TransformToolLayout, { inputLabel: 'In', outputLabel: 'Out', agentRegions: true, status: 'success' },
+    undefined, { controls: () => h('button') })
+  context.after(() => view.app.unmount())
+  const ids = () => view.all().map(node => node.props['data-agent-id']).filter(Boolean)
+  assert.deepEqual(ids(), ['input-panel', 'output-panel', 'controls'])
+  assert.ok(view.all().every(node => !node.props['data-agent-state']))
+  view.props.agentRegions = false
+  await flush()
+  assert.deepEqual(ids(), [])
+})
+
+test('FilePicker forwards optional IDs only to the input and the active default or custom trigger', async (context) => {
+  const agentIds = { input: 'source-file', trigger: 'choose-file' }
+  for (const custom of [false, true]) {
+    const selections = []
+    const slots = custom ? { trigger: ({ choose, agentId }) => h('button', { 'data-agent-id': agentId, onClick: choose }) } : {}
+    const view = mount(FilePicker, { multiple: true, paste: true, accept: 'image/png', onSelect: files => selections.push(files) }, undefined, slots)
+    context.after(() => view.app.unmount())
+    const input = view.find('input')
+    const button = view.find('button')
+    assert.equal(input.props['data-agent-id'], undefined)
+    assert.equal(button.props['data-agent-id'], undefined)
+    button.props.onClick()
+    assert.equal(input.clicks, 1)
+    drop(view, [file(), file()])
+    view.find('div').props.onPaste(event({ clipboardData: { files: [file()] } }))
+    assert.deepEqual(selections.map(files => files.length), [2, 1])
+    view.props.agentIds = agentIds
+    await flush()
+    assert.equal(input.props['data-agent-id'], agentIds.input)
+    assert.equal(button.props['data-agent-id'], agentIds.trigger)
+    assert.equal(view.all().filter(node => node.props['data-agent-id']).length, 2)
+    button.props.onClick()
+    assert.equal(input.clicks, 2)
+    view.props.disabled = true
+    await flush()
+    button.props.onClick()
+    assert.equal(input.clicks, 2)
+  }
 })
 
 test('FilePicker returns original files, resets input before emit, and permits repeat selection', async (t) => {

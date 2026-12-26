@@ -7,6 +7,7 @@ import { siteConfig } from '../app/config/siteConfig.ts'
 import { tools } from '../app/data/tools.ts'
 import { toolCategories } from '../app/data/tool-categories.ts'
 import { en } from '../app/i18n/en.ts'
+import { mcpCopy } from '../app/i18n/mcp.ts'
 import { checkToolEditorial, toolFaq, visibleText } from './lib/tool-editorial.mjs'
 
 // Read SSR HTML before any upload or interaction. Also run check:seo for Phase 2A regressions.
@@ -16,7 +17,7 @@ for (const { code } of supportedLocales) {
   if (code !== 'en') catalogs[code] = (await import(`../app/i18n/${code}.ts`)).messages
 }
 const pages = [
-  '/', '/about', '/privacy', '/terms', '/refund-policy', '/changelog',
+  '/', '/about', '/privacy', '/terms', '/refund-policy', '/changelog', '/mcp',
   ...toolCategories.map(category => `/${category.slug}`), ...tools.map(tool => tool.url),
 ]
 const faqIds = {
@@ -88,6 +89,12 @@ async function check(locale, path) {
       assert.equal(visibleText(section.querySelector('.tool-story-brand')), toolStoryBrand)
       assert.equal(visibleText(section.querySelector('h2')), story.title)
       assert.deepEqual([...section.querySelectorAll('p')].map(visibleText), story.paragraphs, 'Complete localized story in SSR')
+      if (story.source?.attribution) {
+        const credit = section.querySelector('.tool-story-credit')
+        assert.ok(visibleText(credit).includes(story.source.attribution), 'Localized upstream credit in SSR')
+        assert.equal(credit.querySelector('a')?.getAttribute('href'), story.source.href)
+        assert.equal(visibleText(credit.querySelector('a')), story.source.label)
+      }
     }
     editorial = checkToolEditorial(main, tool, messages, locale.code)
     const faq = nodes.filter(node => node['@type'] === 'FAQPage')
@@ -151,11 +158,27 @@ async function check(locale, path) {
     assert.doesNotMatch(html, /class="tool-facts"/, 'Placeholders have no active tool facts')
   }
   const webpage = nodes.filter(node => node['@type'] === 'WebPage')
-  assert.equal(webpage.length, path === '/about' ? 1 : 0, 'About page entity')
+  assert.equal(webpage.length, ['/about', '/mcp'].includes(path) ? 1 : 0, 'Informational page entity')
   if (webpage.length) {
-    assert.equal(webpage[0].name, messages.about.title)
+    const page = messages[path.slice(1)]
+    assert.equal(webpage[0].name, page.title)
+    assert.equal(webpage[0].description, page.seoDescription)
     assert.equal(webpage[0].inLanguage, locale.htmlLang)
     assert.equal(webpage[0].url, url)
+  }
+  if (path === '/mcp') {
+    const main = JSDOM.fragment(html).querySelector('main')
+    const copy = mcpCopy[locale.code]
+    const content = visibleText(main)
+    assert.deepEqual(nodes.map(node => node['@type']), ['WebPage'])
+    assert.ok(!main.querySelector('input[type="file"], form'), 'Introduction only')
+    for (const text of [messages.mcp.status, copy.workflow.plan, ...copy.workflow.steps.map(step => step.body),
+      ...copy.security.boundaries, copy.example.note, ...copy.example.steps, copy.compatibility.pending]) {
+      assert.ok(content.includes(text), `Missing MCP explanation in SSR: ${text}`)
+    }
+    assert.deepEqual([...main.querySelectorAll('details')].map(item => ({
+      question: visibleText(item.querySelector('summary')), answer: visibleText(item.querySelector('p')),
+    })), copy.faq, 'MCP questions and answers in SSR')
   }
   const navigation = [...html.matchAll(/<nav\b([^>]*)>([\s\S]*?)<\/nav>/g)]
     .find(([, attributes]) => attrs(attributes)['aria-label'] === messages.common.breadcrumb)

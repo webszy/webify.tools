@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ToolStory from '~/components/tools/ToolStory.vue'
 import { FAVICON_ACCEPT, FAVICON_MAX_BYTES, MASKABLE_SAFE_RADIUS } from '~/processing/favicon/model'
 
 const id = 'favicon-generator'
@@ -215,6 +216,7 @@ function zoomOriginal(event: MouseEvent) {
     </div>
 
     <ImagePreviewer v-model:open="originalOpen" :items="original" />
+    <ToolStory :story="tool.story" />
     <ToolsFacts :id="id" :omit="['how']" />
     <div class="favicon-guide">
       <section>

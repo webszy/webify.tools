@@ -110,7 +110,11 @@ function invalidSelection(selection: { code: 'type' | 'size' | 'count' }) {
   state.value = 'error'
 }
 
-watch(outputFormat, resetOutput)
+watch(outputFormat, () => {
+  const changed = result.value || processing.value
+  resetOutput()
+  if (changed) outputNotice.value = 'Settings changed. Process again before downloading.'
+}, { flush: 'sync' })
 
 async function convertImage() {
   if (!file.value || !metadata.value || reading.value || processing.value) return

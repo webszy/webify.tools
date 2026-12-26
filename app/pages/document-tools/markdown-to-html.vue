@@ -183,7 +183,7 @@ watch(markdown, (source) => {
   }
   updating.value = true
   conversionTimer = setTimeout(() => convert(source), 180)
-})
+}, { flush: 'sync' })
 
 watch(() => ui.value.example, (example, previous) => {
   if (markdown.value === previous && !filename.value && !reading.value) updateInput(example)

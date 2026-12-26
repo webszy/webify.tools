@@ -28,7 +28,7 @@ const browser = await launcher.launch({
   timeout: 45_000,
 })
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true })
-const report = { engine, version: browser.version(), origin, cases: [], layouts: [], requests: [], unexpected: [], errors: [] }
+const report = { engine, version: browser.version(), origin, cases: [], layouts: [], storySsr: [], storyLayouts: [], requests: [], unexpected: [], errors: [] }
 const internalRequest = url => url.origin === origin
 const permittedPageView = url => ['www.googletagmanager.com', 'www.google-analytics.com'].includes(url.hostname)
 await context.route('**/*', (route) => {
@@ -101,9 +101,64 @@ async function waitForHydration() {
 }
 
 async function open(code = 'en') {
-  assert.equal((await page.goto(`${origin}/${code}/favicon-generator`)).status(), 200)
+  const response = await page.goto(`${origin}/${code}/favicon-generator`)
+  assert.equal(response.status(), 200)
   await waitForHydration()
   assert.equal(await page.locator('h1').textContent(), faviconCopy[code].tool.content.heading)
+  return response
+}
+
+function checkStorySsr(html, code, title) {
+  const dom = new JSDOM(html)
+  try {
+    const { document, Node } = dom.window
+    assert.equal(document.querySelectorAll('main .tool-story').length, 1)
+    const story = document.querySelector('main .tool-story')
+    const heading = story.querySelector('h2')
+    assert.equal(heading.textContent, title)
+    assert.equal(document.getElementById(story.getAttribute('aria-labelledby')), heading)
+    assert.equal(story.querySelector('.tool-story-brand').textContent.trim(), 'ONE TOOL, ONE STORY')
+    const text = [...story.querySelectorAll('.tool-story-body p')].map(p => p.textContent)
+    assert.deepEqual(text, faviconCopy[code].tool.story.paragraphs)
+    assert.equal(story.querySelector('footer'), null)
+    assert.ok(document.querySelector('.favicon-entry').compareDocumentPosition(story) & Node.DOCUMENT_POSITION_FOLLOWING)
+    assert.ok(story.compareDocumentPosition(document.querySelector('.favicon-guide h2')) & Node.DOCUMENT_POSITION_FOLLOWING)
+    report.storySsr.push({ code, title, paragraphs: text.length })
+  }
+  finally { dom.window.close() }
+}
+
+async function checkStoryLayout(code, width) {
+  const story = page.locator('main .tool-story')
+  const colors = []
+  for (const colorScheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme })
+    const layout = await story.evaluate((section) => {
+      const readable = [...section.querySelectorAll('.tool-story-brand, h2, p')].every((part) => {
+        part.scrollIntoView({ block: 'center', behavior: 'instant' })
+        const { left, right, top, bottom } = part.getBoundingClientRect()
+        return left >= 0 && right <= innerWidth + 1 && part.scrollWidth <= part.clientWidth + 1
+          && part.contains(document.elementFromPoint((left + right) / 2, (top + bottom) / 2))
+      })
+      return { readable, background: getComputedStyle(section).backgroundColor, text: getComputedStyle(section.querySelector('p')).color }
+    })
+    assert.ok(layout.readable, `${code}/${width}/${colorScheme} story text is readable`)
+    colors.push(layout)
+    report.storyLayouts.push({ code, width, colorScheme, ...layout })
+    if ((code === 'en' && width === 1440) || (code === 'zh-cn' && width === 320)) {
+      const clip = await story.evaluate((section) => {
+        const { left, top, width, height } = section.getBoundingClientRect()
+        return { x: left + scrollX, y: top + scrollY, width, height }
+      })
+      await page.screenshot({
+        path: join(evidence, `story-${code}-${width}-${colorScheme}.png`), fullPage: true, clip, animations: 'disabled',
+        style: '.tools-layout > header, .dockbar, #nuxt-devtools-container { visibility: hidden !important; }',
+      })
+    }
+  }
+  assert.notEqual(colors[0].background, colors[1].background)
+  assert.notEqual(colors[0].text, colors[1].text)
+  await page.emulateMedia({ colorScheme: 'light' })
 }
 
 async function untilText(locator, text) {
@@ -395,9 +450,10 @@ try {
     })
 
     for (const { code, htmlLang } of supportedLocales) {
-      await open(code)
+      const response = await open(code)
       const { ui } = faviconCopy[code]
       const { messages } = code === 'en' ? { messages: (await import('../app/i18n/en.ts')).en } : await import(`../app/i18n/${code}.ts`)
+      checkStorySsr(await response.text(), code, messages.toolStory.defaultTitle)
       assert.equal(await page.locator('html').getAttribute('lang'), htmlLang)
       assert.equal(await page.locator('.favicon-guide h3').count(), 7)
       await page.evaluate(() => {
@@ -433,6 +489,8 @@ try {
         await page.getByText(ui.cover, { exact: true }).click()
         await untilText(status, ui.ready)
         await assertViewport(code, width, 'page')
+        assert.ok(await page.locator('.favicon-workspace ~ .tool-story').isVisible())
+        await checkStoryLayout(code, width)
         const fit = await page.locator('.favicon-workspace').evaluate((element) => {
           const [previews, settings] = element.children
           return { preview: previews.getBoundingClientRect().toJSON(), settings: settings.getBoundingClientRect().toJSON() }
@@ -460,6 +518,7 @@ try {
       await page.getByRole('menuitem', { name: '繁體中文', exact: true }).click()
       await page.waitForURL('**/zh-tw/favicon-generator')
       await untilText(page.locator('h1'), faviconCopy['zh-tw'].tool.content.heading)
+      assert.deepEqual(await page.locator('.tool-story-body p').allTextContents(), faviconCopy['zh-tw'].tool.story.paragraphs)
       await page.route(`${origin}/api/tool-stats`, route => route.fulfill({ json: {} }))
       report.homeStatsFixture = true
       await page.goto(`${origin}/`)
@@ -492,5 +551,5 @@ finally {
   report.requests = [...new Set(report.requests)].sort()
   await writeFile(join(evidence, `${engine}-report.json`), `${JSON.stringify(report, null, 2)}\n`)
   await browser.close()
-  console.log(`Favicon ${engine} ${report.version}: ${report.cases.length} suites and ${report.layouts.length} locale/layout checks. Evidence: ${evidence}`)
+  console.log(`Favicon ${engine} ${report.version}: ${report.cases.length} suites, ${report.layouts.length} workspace layouts, ${report.storyLayouts.length} story layouts and ${report.storySsr.length} SSR locales. Evidence: ${evidence}`)
 }

@@ -6,7 +6,7 @@ import { chromium } from 'playwright-core'
 import { supportedLocales } from '../app/config/locales.ts'
 import { changelogEntries } from '../app/data/changelog.ts'
 import { changelogCopy } from '../app/i18n/changelog.ts'
-import { calendarDateKey, calendarDays, resolveCalendarSelection, shiftCalendarMonth } from '../app/utils/calendar.ts'
+import { calendarDays, changelogDateKey, resolveCalendarSelection, shiftCalendarMonth } from '../app/utils/calendar.ts'
 import { buildLocalePath } from '../app/utils/locale.ts'
 
 const origin = new URL(process.argv[2] ?? 'http://localhost:3001').origin
@@ -18,7 +18,7 @@ const releaseDate = releaseDates.at(-1)
 assert.ok(releaseDate, 'At least one verified release is required')
 const emptyDate = calendarDays(releaseDate.slice(0, 7)).find(date => date && !releaseDates.includes(date))
 assert.ok(emptyDate, 'An empty date is needed for the interaction check')
-const today = calendarDateKey(new Date())
+const today = changelogDateKey(new Date())
 const defaultSelection = resolveCalendarSelection(today, undefined, undefined, releaseDates)
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' })
 const report = { chrome: browser.version(), origin, ssr: [], layouts: [], timezones: [], passed: [], errors: [] }

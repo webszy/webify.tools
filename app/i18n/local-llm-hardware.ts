@@ -9,6 +9,17 @@ const en = {
   badge: '',
   seoTitle: 'What LLMs Can I Run? Local LLM VRAM Calculator | Webify',
   seoDescription: 'Enter your GPU VRAM, Apple unified memory, or system RAM to find local LLMs that may fit. Compare GGUF quantizations and see how context length changes memory needs.',
+  story: {
+    paragraphs: [
+      'Whenever a new open-weight language model comes out, there\'s one question that many people immediately want to answer: can I run it on my computer?',
+      'Model announcements tell us about parameter counts, benchmarks, and capabilities. But figuring out how much memory a model actually needs isn\'t always straightforward. Quantization, context length, and runtime overhead all affect the answer.',
+      'While designing this tool, we realized that there were actually two different questions worth answering.',
+      'The first is how much memory you need to run a particular model. The second is which models you can run with the hardware you already have.',
+      'Not everyone wants to buy a new GPU just to experiment with local AI. Sometimes, you simply want to know what your existing computer is capable of.',
+      'That\'s why we built Local LLM Hardware Calculator with both directions in mind. You can estimate the memory requirements of a model or explore which models might fit within your available memory.',
+      'Start with the hardware you already own.',
+    ],
+  },
   facts: {
     input: 'Available GPU VRAM and system RAM, total and reserved unified memory, or available CPU RAM, plus context length, quantization and KV cache precision.',
     output: 'Estimated weights, KV cache, runtime overhead, total memory and fit status, with a filterable catalog and a per-model quantization comparison.',
@@ -167,6 +178,17 @@ export const localLlmHardwareCopy = {
     badge: '',
     seoTitle: '我的显卡能跑什么大模型？本地 LLM 显存计算器 | Webify',
     seoDescription: '输入显存、Apple 统一内存或系统内存，筛选可能适合本地运行的大模型。比较 GGUF 量化格式，了解上下文长度如何影响内存需求。',
+    story: {
+      paragraphs: [
+        '每当一个新的开放权重大语言模型发布时，很多人首先想知道的就是：我的电脑能运行这个模型吗？',
+        '模型发布时通常会介绍参数规模、基准测试成绩和各种能力，但想弄清楚一个模型实际需要多少内存或显存，并没有那么简单。量化方式、上下文长度以及运行时的额外开销，都会影响最终结果。',
+        '在设计这个工具时，我们意识到，其实有两个不同的问题值得回答。',
+        '第一个是，运行某个模型需要多少内存或显存。第二个是，利用自己已经拥有的硬件，可以运行哪些模型。',
+        '并不是每个人都愿意为了体验本地 AI 而购买一张新的显卡。有时候，我们只是想知道自己手上的电脑究竟能够做到什么。',
+        '这就是为什么我们在开发 Local LLM Hardware Calculator 时，同时设计了两个方向的计算。你既可以估算指定模型的内存需求，也可以根据现有硬件探索可能适合运行的模型。',
+        '从你已经拥有的硬件开始。',
+      ],
+    },
     facts: {
       input: '可用显存与系统内存、统一内存总量与预留量，或 CPU 可用内存，以及上下文长度、量化格式和 KV 缓存精度。',
       output: '权重、KV 缓存、运行时开销、总内存与适配状态的估算值，以及可筛选的模型目录和单模型量化对比。',
@@ -251,6 +273,17 @@ export const localLlmHardwareCopy = {
     badge: '',
     seoTitle: '我的顯示卡能跑哪些模型？本機 LLM 顯示記憶體計算器 | Webify',
     seoDescription: '輸入顯示記憶體、Apple 統一記憶體或系統記憶體，篩選可能適合在本機執行的模型。比較 GGUF 量化格式，查看上下文長度對記憶體需求的影響。',
+    story: {
+      paragraphs: [
+        '每當有新的開放權重大型語言模型推出，很多人第一個想問的就是「我的電腦跑得動這個模型嗎？」',
+        '模型發表時，通常會介紹參數量、評測成績，以及模型能做些什麼。要從這些資訊看出實際需要多少記憶體或顯示記憶體，卻沒那麼容易。量化方式、上下文長度，以及執行時的額外開銷，都會影響答案。',
+        '設計這個工具時，我們發現有兩個問題值得回答。',
+        '一個是，執行某個模型需要多少記憶體或顯示記憶體？另一個是，手邊這台電腦可以試試哪些模型？',
+        '只是想在自己的電腦上試試 AI，不見得就想添購一張新顯示卡。有時候，我們只是好奇手邊的電腦能做到什麼。',
+        '因此，我們在設計 Local LLM Hardware Calculator 時，讓兩個方向都能成為起點。你可以先選模型，估算需要多少記憶體，也可以從手邊可用的記憶體，找出可能容納得下的模型。',
+        '就從你手邊的硬體開始。',
+      ],
+    },
     facts: {
       input: '可用顯示記憶體與系統記憶體、統一記憶體總量與預留量，或 CPU 可用記憶體，以及上下文長度、量化格式和 KV 快取精度。',
       output: '權重、KV 快取、執行階段額外用量、記憶體總量與相容狀態的估算值，以及可篩選的模型目錄和單一模型的量化比較。',
@@ -335,6 +368,17 @@ export const localLlmHardwareCopy = {
     badge: '',
     seoTitle: '手持ちの GPU で動く LLM は？ローカル LLM の VRAM 計算機 | Webify',
     seoDescription: 'GPU の VRAM、Apple のユニファイドメモリ、システム RAM からローカルで実行できそうな LLM を探せます。GGUF の量子化形式やコンテキスト長ごとのメモリ使用量を比較できます。',
+    story: {
+      paragraphs: [
+        '新しい言語モデルの重みが公開されると、まず「自分のパソコンでも動かせるだろうか」と気になる人は多いはずです。',
+        'モデルの発表では、パラメータ数やベンチマークの結果、何ができるかが紹介されます。そこから実際に必要なメモリを読み取るのは簡単ではありません。量子化の方式やコンテキスト長、実行時に追加で使うメモリによって、必要な容量は変わります。',
+        'このツールを設計するうちに、答えたい問いが二つあることに気づきました。',
+        '一つは、気になるモデルを動かすのにどれだけメモリが要るのか。もう一つは、手元のパソコンでどんなモデルを試せそうか、という問いです。',
+        'ローカルで AI を試すために、新しい GPU まで買いたい人ばかりではありません。今使っているパソコンでどこまでできるのか、知りたいだけのこともあります。',
+        'そこで、Local LLM Hardware Calculator はどちらからでも使えるようにしました。モデルを選んで必要なメモリを見積もることも、手元の空きメモリに収まりそうなモデルを探すこともできます。',
+        'まずは、手元のハードウェアから始めてみてください。',
+      ],
+    },
     facts: {
       input: '空き VRAM とシステム RAM、ユニファイドメモリの総量と予約分、または CPU が使える RAM に加え、コンテキスト長、量子化形式、KV キャッシュ精度。',
       output: '重み、KV キャッシュ、実行時の追加分、合計メモリと適合判定の見積もり。モデルの絞り込みやモデルごとの量子化比較もできます。',
@@ -419,6 +463,17 @@ export const localLlmHardwareCopy = {
     badge: '',
     seoTitle: '¿Qué LLM puedo ejecutar? Calculadora de VRAM para LLM locales | Webify',
     seoDescription: 'Introduce la VRAM, la memoria unificada de Apple o la RAM disponible y busca modelos que puedan ejecutarse en local. Compara formatos GGUF y el efecto de la longitud del contexto.',
+    story: {
+      paragraphs: [
+        'Cada vez que se publica un nuevo modelo de lenguaje de pesos abiertos, mucha gente se pregunta si podrá ejecutarlo en su propio ordenador.',
+        'Al presentar un modelo se suele hablar de cuántos parámetros tiene, de sus resultados en las pruebas y de lo que sabe hacer. Aun así, cuesta saber cuánta memoria hará falta en la práctica. La cuantización, la longitud del contexto y la memoria adicional que usa el entorno de ejecución influyen en la respuesta.',
+        'Al diseñar esta herramienta, nos dimos cuenta de que había dos preguntas que merecían una respuesta.',
+        'La primera es cuánta memoria necesitas para ejecutar un modelo concreto. La segunda es qué modelos podrías probar con el equipo que ya tienes.',
+        'No todo el mundo quiere comprar una tarjeta gráfica nueva solo para probar la IA en local. A veces, lo único que quieres saber es hasta dónde llega tu ordenador.',
+        'Por eso diseñamos Local LLM Hardware Calculator para que pudieras empezar por cualquiera de los dos lados. Puedes estimar cuánta memoria necesita un modelo o buscar modelos que podrían caber en la memoria disponible de tu equipo.',
+        'Empieza por el equipo que ya tienes.',
+      ],
+    },
     facts: {
       input: 'VRAM y RAM del sistema disponibles, memoria unificada total y reservada, o RAM disponible para la CPU, junto con la longitud del contexto, la cuantización y la precisión de la caché KV.',
       output: 'Estimaciones de pesos, caché KV, memoria adicional y memoria total, con el estado de compatibilidad, un catálogo filtrable y una comparación de cuantizaciones por modelo.',

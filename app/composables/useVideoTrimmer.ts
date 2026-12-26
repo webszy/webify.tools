@@ -28,7 +28,7 @@ export function useVideoTrimmer() {
   const segments = computed(() => retainedSegments(range.value, duration.value, action.value))
   const expectedDuration = computed(() => segmentsDuration(segments.value))
   const exportKey = computed(() => JSON.stringify([range.value, action.value, mode.value]))
-  const stale = computed(() => Boolean(result.value && result.value.key !== exportKey.value))
+  const stale = useStaleResult(result, output => output.key !== exportKey.value)
   const canTrim = computed(() => Boolean(file.value && source.value && expectedDuration.value > 0 && !busy.value
     && (mode.value !== 'precise' || capabilities.value?.precise) && (action.value !== 'remove' || mode.value === 'precise')))
 

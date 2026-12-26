@@ -27,6 +27,16 @@ const plural = (text: string) => ({ one: text, other: text })
 export const messages = {
   toolStory: { defaultTitle: '我們為什麼開發這個工具' },
   changelog: changelogCopy['zh-tw'],
+  mcp: {
+    seoTitle: 'Webify MCP — 讓 AI 代理程式在本機瀏覽器使用工具',
+    seoDescription: '認識 Webify MCP 的設計。AI 代理程式可透過遠端查詢找到工具，依照結構化步驟操作獲授權的本機瀏覽器，在裝置上處理檔案。',
+    title: '為 AI 代理程式打造的 Webify',
+    tagline: '遠端尋找工具，在本機執行。',
+    lead: '透過模型上下文協定（MCP），讓 AI 代理程式使用 Webify 的瀏覽器工具。代理程式找到合適的工具後，依照結構化的操作步驟，在本機瀏覽器中處理檔案。',
+    status: '開發中',
+    how: '瞭解運作方式',
+    explore: '瀏覽 Webify 工具',
+  },
   common: {
     home: '首頁',
     breadcrumb: '麵包屑',
@@ -40,6 +50,8 @@ export const messages = {
     preview: '預覽',
     close: '關閉',
     processing: '處理中…',
+    processAgain: '設定已變更，請重新處理後再下載。',
+    exportAgain: '輸入內容或設定已變更，請重新匯出以下載更新後的檔案。',
     processingImage: '正在處理圖片…',
     readingImage: '正在讀取圖片…',
     readingVideo: '正在讀取影片…',
@@ -387,6 +399,16 @@ export const messages = {
       seoDescription: '在瀏覽器中查看 JPG、PNG、WebP 圖片的 EXIF、GPS 與相機資訊，檔案不會上傳。',
     },
     'video-frame-extractor': {
+      story: {
+        author: 'Walter Sun — Webify 創辦人',
+        paragraphs: [
+          '之前我在開發一款 AI 影片換臉 App。寫影片播放清單的 API 時，我需要替每支影片準備一張封面圖，放在清單頁面上。',
+          '我想自己從每支影片裡挑一張畫面當封面。畢竟，影片的第一個影格不一定最能代表它的內容。',
+          '我需要的只是一個簡單的小工具，可以翻看影片裡的畫面，挑出合適的一格，再存成圖片。於是我做了 Video Frame Extractor。',
+          '可惜那款 App 後來下架了，當初為它做的小工具卻留在了 Webify。',
+          '原來的 App 已經不在了，這個工具還是有它的用處。',
+        ],
+      },
       facts: {
         input: '瀏覽器可以解碼的影片檔案；支援情況取決於容器和編解碼器。',
         output: '原始解析度的 JPEG 影格，可逐張下載或打包為 ZIP 下載。',
@@ -766,7 +788,7 @@ export const messages = {
     targetInvalid: '請輸入大於 0 的目標大小。',
     targetTooSmall: '目標大小至少為 1 KB。',
     targetTooLarge: '目標大小不能超過 20 MB。',
-    pngUnsupported: '此瀏覽器不支援 PNG 壓縮。',
+    compressionUnsupported: '此瀏覽器不支援 {format} 壓縮。',
     animatedImages: '尚未支援動畫圖片。',
     animatedPng: '尚未支援動畫 PNG。',
     animatedWebp: '尚未支援動畫 WebP。',

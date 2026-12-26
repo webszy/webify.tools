@@ -14,6 +14,55 @@ export interface TokenRecord {
 
 export const tokenRecords: readonly TokenRecord[] = [
   {
+    id: 'codex-video-frame-extractor-story-20261212',
+    entryIds: ['video-frame-extractor-story'],
+    agent: 'Codex',
+    source: 'Codex task telemetry at verification checkpoint',
+    tokens: { input: 4766094, output: 28124, cached: 4487296 },
+  },
+  {
+    id: 'codex-favicon-generator-story-20261212',
+    entryIds: ['favicon-generator-story'],
+    agent: 'Codex',
+    source: 'Codex task telemetry at verification checkpoint',
+    tokens: { input: 4677327, output: 20381, cached: 4416640 },
+  },
+  {
+    id: 'codex-android-tv-debloat-story-20261212',
+    entryIds: ['android-tv-debloat-story'],
+    agent: 'Codex',
+    source: 'Codex task telemetry at verification checkpoint',
+    tokens: { input: 5260017, output: 21434, cached: 5138304 },
+  },
+  {
+    id: 'codex-slimdeer-rename-story-20261212',
+    entryIds: ['slimdeer-rename-story'],
+    agent: 'Codex',
+    source: 'Codex task telemetry at verification checkpoint',
+    tokens: { input: 11955882, output: 42549, cached: 11779328 },
+  },
+  {
+    id: 'codex-local-llm-hardware-calculator-story-20261212',
+    entryIds: ['local-llm-hardware-calculator-story'],
+    agent: 'Codex',
+    source: 'Codex task telemetry at verification checkpoint',
+    tokens: { input: 5529472, output: 25868, cached: 5390336 },
+  },
+  {
+    id: 'codex-sensitive-file-redactor-story-20261211',
+    entryIds: ['sensitive-file-redactor-story'],
+    agent: 'Codex',
+    source: 'Codex task telemetry at verification checkpoint',
+    tokens: { input: 3584771, output: 6215, cached: 3567360 },
+  },
+  {
+    id: 'codex-sensitive-text-redactor-story-20261211',
+    entryIds: ['sensitive-text-redactor-story'],
+    agent: 'Codex',
+    source: 'Codex task telemetry at verification checkpoint',
+    tokens: { input: 3301826, output: 8343, cached: 3179008 },
+  },
+  {
     id: 'codex-heic-to-jpg-story-20261210',
     entryIds: ['heic-to-jpg-story'],
     agent: 'Codex',
@@ -26,6 +75,13 @@ export const tokenRecords: readonly TokenRecord[] = [
     agent: 'Codex',
     source: 'Codex task telemetry at verification checkpoint',
     tokens: { input: 3138305, output: 13510, cached: 3034880 },
+  },
+  {
+    id: 'codex-save-your-paper-story-20261206',
+    entryIds: ['save-your-paper-story'],
+    agent: 'Codex',
+    source: 'Codex task telemetry at verification checkpoint',
+    tokens: { input: 5374600, output: 15771, cached: 5310976 },
   },
   {
     id: 'codex-target-size-tool-story-20261206',

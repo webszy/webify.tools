@@ -1,5 +1,6 @@
-import { legacyDocumentRedirectRules } from './app/utils/legacy-document-redirects'
+import { legacyPublicRedirectRules } from './app/utils/legacy-document-redirects'
 import { directEnglishPaths } from './app/config/locales'
+import { tools } from './app/data/tools'
 
 const serverApiEnabled = process.env.NUXT_SERVER_API_ENABLED === 'true'
 const clerkConfigured = serverApiEnabled && Boolean(process.env.NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY?.trim() && process.env.NUXT_CLERK_SECRET_KEY?.trim())
@@ -10,6 +11,8 @@ export default defineNuxtConfig({
       // Reuse each public page component with a dynamic locale parameter.
       const publicPages = [...pages]
       for (const page of publicPages) {
+        const tool = tools.find(item => item.status === 'ready' && item.url === page.path)
+        if (tool && !page.meta?.key) page.meta = { ...page.meta, key: tool.id }
         pages.push({
           ...page,
           name: `locale-${page.name}`,
@@ -43,7 +46,7 @@ export default defineNuxtConfig({
     ignore: serverApiEnabled ? [] : ['api/billing/**', 'api/webhooks/**', 'api/me.get.ts'],
   },
   routeRules: {
-    ...legacyDocumentRedirectRules(),
+    ...legacyPublicRedirectRules(),
     '/ffmpeg/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
     '/wasm/mediapipe/0.10.21/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
     '/models/face-detector/1/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },

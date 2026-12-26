@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import vm from 'node:vm'
 import test from 'node:test'
 import ts from 'typescript'
-import { ref, shallowRef, computed } from 'vue'
+import { ref, shallowRef, computed, watch } from 'vue'
 import { calculatePrintLayout } from '../app/utils/print-layout/index.ts'
 import { ProcessingError } from '../app/processing/errors.ts'
 import { movePrintImage, nextPrintRotation } from '../app/utils/smart-print-display.ts'
@@ -18,7 +18,7 @@ function session(t, read = async () => ({ width: 1920, height: 1080 }), inspect 
   const created = [], revoked = [], cleanups = [], reads = [], layouts = [], exports = [], links = [], timers = new Map()
   let nextTimer = 0
   const state = vm.runInNewContext(compiled + '\nuseSmartPrint()', {
-    ref, shallowRef, computed, AbortController, ProcessingError, movePrintImage, nextPrintRotation, getPrintImageQuality,
+    ref, shallowRef, computed, watch, AbortController, ProcessingError, movePrintImage, nextPrintRotation, getPrintImageQuality,
     async generatePrintPdf(input, context) { exports.push({ input, context }); return options.generate ? options.generate(input, context) : new Blob(['PDF'], { type: 'application/pdf' }) },
     setTimeout(callback) { const id = ++nextTimer; timers.set(id, callback); return id },
     clearTimeout(id) { timers.delete(id) },
@@ -232,7 +232,7 @@ test('pending appends retain edits to earlier images instead of restoring old or
   assert.equal(view.state.images.value[1].rotation, 90)
 })
 
-test('export is user-triggered, uses a fixed snapshot, prevents concurrency and cleans download links/URLs', async t => {
+test('export rejects stale snapshots, prevents concurrency and cleans download links/URLs', async t => {
   let finish
   const view = session(t, undefined, undefined, { generate: () => new Promise(resolve => { finish = resolve }) })
   assert.equal(view.state.canExport.value, false)
@@ -255,6 +255,15 @@ test('export is user-triggered, uses a fixed snapshot, prevents concurrency and 
   finish(new Blob(['PDF'], { type: 'application/pdf' }))
   await exportTask
   assert.equal(view.state.exporting.value, false)
+  assert.equal(view.exports[0].context.signal.aborted, true)
+  assert.equal(view.state.downloadStarted.value, false)
+  assert.equal(view.state.exportChanged.value, true)
+  assert.equal(view.links.length, 0)
+  const fresh = view.state.downloadPdf()
+  assert.equal(view.exports[1].input.images.length, 1)
+  assert.equal(view.exports[1].input.images[0].file.name, 'two.png')
+  finish(new Blob(['PDF'], { type: 'application/pdf' }))
+  await fresh
   assert.equal(view.state.downloadStarted.value, true)
   assert.equal(view.links[0].download, 'smart-print-a4.pdf')
   assert.equal(view.links[0].clicked, true)

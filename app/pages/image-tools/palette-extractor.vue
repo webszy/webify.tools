@@ -113,6 +113,7 @@ watch([source, count, ignoreWhite], async ([image, size, excludeWhite], _previou
 function code(color: PaletteColor) { return formatColor(color, format.value) }
 
 async function copyCodes(colors: readonly PaletteColor[]) {
+  if (!colors.length || colors.some(color => !palette.value.includes(color))) return
   try {
     if (!navigator.clipboard?.writeText) throw new Error('Clipboard is unavailable')
     await navigator.clipboard.writeText(colors.map(code).join('\n'))

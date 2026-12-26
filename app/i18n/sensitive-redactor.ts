@@ -4,6 +4,15 @@ import type { DeepString } from './translate'
 
 const english = {
 text: {
+  "story": {
+    "paragraphs": [
+      "AI has become part of our everyday development workflow. When something breaks, one of the quickest ways to get help is to copy an error message, a configuration file, or a few lines of logs into an AI chat.",
+      "But when you're focused on fixing a bug, it's easy to overlook what's inside that text. An API key, an access token, an email address, or other sensitive information can end up being shared along with the problem you're trying to solve.",
+      "Manually searching through hundreds of lines of text is tedious. And uploading sensitive text to another online service just to redact it doesn't make much sense either.",
+      "That's why we built Sensitive Text Redactor. It helps you identify and redact sensitive information directly in your browser, so you can review the text before sharing it with AI tools, technical communities, or anyone else.",
+      "Share the problem, not your secrets."
+    ]
+  },
   "name": "Sensitive Text Redactor",
   "description": "Detect and redact sensitive information locally before sharing text. Review matches, keep false positives, and add your own redaction ranges.",
   "seoTitle": "Redact Sensitive Text Locally in Your Browser | Webify",
@@ -52,6 +61,15 @@ text: {
   }
 },
 file: {
+  "story": {
+    "paragraphs": [
+      "Sometimes, solving a problem means sharing an entire file. It could be a server log sent to technical support, a configuration file shared with another developer, or exported data needed by a colleague.",
+      "But these files often contain more information than the recipient actually needs. Email addresses, API keys, access tokens, and other sensitive details can be buried among hundreds or thousands of lines. Manually reviewing every line takes time, and it's easy to miss something.",
+      "We wanted a way to prepare files for sharing without sending their original contents to another server. After all, uploading a sensitive file just to remove sensitive information seems counterintuitive.",
+      "That's why we built Sensitive File Redactor. It helps you identify and redact sensitive information locally in your browser, giving you the opportunity to review the processed file before sharing it.",
+      "Share what matters. Keep the rest private."
+    ]
+  },
   "name": "Sensitive File Redactor",
   "description": "Redact sensitive information in text, data, Word and Excel files locally. Review real matches and download a validated output; Office rebuilds require your confirmation.",
   "seoTitle": "Redact Sensitive Data in Files Locally | Webify",
@@ -171,6 +189,15 @@ export const sensitiveRedactorCopy: Record<Locale, DeepString<typeof english>> =
 en: english,
 "zh-cn": {
 text: {
+  "story": {
+    "paragraphs": [
+      "AI 已经成为我们日常开发工作的一部分。当程序出现问题时，最快的求助方式之一，就是将报错信息、配置文件或者几行运行日志复制到 AI 对话中。",
+      "但当你专注于解决 Bug 时，很容易忽略这些文本中究竟包含了什么。API Key、Access Token、邮箱地址或其他敏感信息，可能会随着你要解决的问题一起被发送出去。",
+      "手动检查几百行文本是一件繁琐的事情。而为了给敏感文本脱敏，先把它上传到另一个在线服务，似乎也不太合理。",
+      "这就是我们开发 Sensitive Text Redactor 的原因。它帮助你直接在浏览器中识别和遮盖敏感信息，让你在将文本分享给 AI 工具、技术社区或其他人之前，有机会重新检查这些内容。",
+      "分享你的问题，而不是你的秘密。"
+    ]
+  },
   "name": "敏感文本脱敏",
   "description": "在本地检测并脱敏文本中的敏感信息，分享前可审阅命中、保留误报并手动添加脱敏范围。",
   "seoTitle": "敏感文本脱敏：浏览器本地处理 | Webify",
@@ -219,6 +246,15 @@ text: {
   }
 },
 file: {
+  "story": {
+    "paragraphs": [
+      "有时候，为了解决一个问题，我们需要分享整个文件。可能是发送给技术支持的服务器日志、与其他开发者共享的配置文件，也可能是同事需要的一份导出数据。",
+      "但这些文件往往包含了比接收者实际需要更多的信息。邮箱地址、API Key、Access Token 和其他敏感信息，可能隐藏在成百上千行内容中。逐行检查不仅耗费时间，也很容易出现遗漏。",
+      "我们希望有一种方式，可以在不将原始文件发送到其他服务器的情况下，完成文件共享前的脱敏处理。毕竟，为了移除敏感信息而先上传敏感文件，本身就有些不合理。",
+      "这就是我们开发 Sensitive File Redactor 的原因。它帮助你直接在浏览器本地识别和遮盖敏感信息，让你在分享文件之前，有机会检查处理后的内容。",
+      "分享必要的信息，保护其余的隐私。"
+    ]
+  },
   "name": "敏感文件脱敏",
   "description": "在本地脱敏文本、数据、Word 和 Excel 文件。审阅真实命中后下载经过验证的输出；Office 重建需要明确确认。",
   "seoTitle": "敏感文件脱敏：本地扫描与验证导出 | Webify",
@@ -335,6 +371,15 @@ ui: { ...redactionRuntime["zh-cn"], ...{
 },
 "zh-tw": {
 text: {
+  "story": {
+    "paragraphs": [
+      "AI 已經成為我們日常開發工作的一部分。程式出問題時，把錯誤訊息、設定檔或幾行執行紀錄貼進 AI 對話裡，是很快就能得到協助的方式之一。",
+      "但當你一心想修好程式，很容易忽略貼上的文字裡還有什麼。API 金鑰、存取權杖、電子郵件地址或其他敏感資訊，都可能跟著問題描述一起傳出去。",
+      "逐行檢查幾百行文字相當費力。為了遮蔽敏感資訊，卻得先把原文上傳到另一個線上服務，也說不太通。",
+      "這就是我們開發 Sensitive Text Redactor 的原因。它可以直接在瀏覽器中幫你找出並遮蔽敏感資訊，讓你在把文字分享給 AI 工具、技術社群或其他人之前，先檢查一遍。",
+      "分享你的問題，把秘密留給自己。"
+    ]
+  },
   "name": "敏感文字遮蔽",
   "description": "在本機偵測並遮蔽文字中的敏感資訊，分享前可檢閱命中、保留誤判並手動加入遮蔽範圍。",
   "seoTitle": "敏感文字遮蔽：瀏覽器本機處理 | Webify",
@@ -383,6 +428,15 @@ text: {
   }
 },
 file: {
+  "story": {
+    "paragraphs": [
+      "有時候，為了解決問題，得把整份檔案交給別人。可能是技術支援人員需要的伺服器紀錄、要和另一位開發者一起查看的設定檔，或是同事工作上需要的一份匯出資料。",
+      "這些檔案裡的資訊往往比對方需要的多。電子郵件地址、API 金鑰、存取權杖或其他敏感資訊，可能散落在數百甚至數千行資料中。逐行檢查很花時間，也容易看漏。",
+      "我們希望在分享前就把檔案準備好，整個過程都能讓原始內容留在自己的裝置上。畢竟，為了遮蔽敏感資訊，卻得先把檔案上傳到另一台伺服器，總覺得不太合理。",
+      "這就是我們開發 Sensitive File Redactor 的原因。它能直接在瀏覽器中幫你找出並遮蔽敏感資訊，讓你在分享檔案之前，先檢查處理後的內容。",
+      "分享必要的資訊，其餘的留給自己。"
+    ]
+  },
   "name": "敏感檔案遮蔽",
   "description": "在本機遮蔽文字、資料、Word 與 Excel 檔案。檢閱實際命中後下載通過驗證的輸出；Office 重建須明確確認。",
   "seoTitle": "敏感檔案遮蔽：本機掃描與驗證匯出 | Webify",
@@ -499,6 +553,15 @@ ui: { ...redactionRuntime["zh-tw"], ...{
 },
 "ja": {
 text: {
+  "story": {
+    "paragraphs": [
+      "AI は私たちの日々の開発にすっかり溶け込んでいます。プログラムがうまく動かないとき、エラーメッセージや設定ファイル、数行のログを AI チャットに貼り付ければ、すぐに相談できます。",
+      "ただ、バグの修正に夢中になると、貼り付けたテキストの中身まで気が回らないものです。API キーやアクセストークン、メールアドレスなどの機密情報まで、困っていることと一緒に送ってしまうかもしれません。",
+      "何百行ものテキストを一行ずつ確認するのは骨が折れます。かといって、機密情報を伏せるために、元のテキストを別のオンラインサービスにアップロードするのも妙な話です。",
+      "そこで Sensitive Text Redactor を作りました。ブラウザー上で機密情報を見つけて伏せることができるので、AI ツールに入力したり、技術コミュニティや誰かに相談したりする前に、送る内容を自分で確認できます。",
+      "困りごとは共有しても、秘密は手元に。"
+    ]
+  },
   "name": "機密テキストのマスキング",
   "description": "テキスト内の機密情報をブラウザー内で検出してマスキングします。一致項目を確認し、誤検出を保持したり手動で範囲を追加したりできます。",
   "seoTitle": "機密テキストをブラウザー内でマスキング | Webify",
@@ -547,6 +610,15 @@ text: {
   }
 },
 file: {
+  "story": {
+    "paragraphs": [
+      "問題を解決するために、ファイルを丸ごと共有することがあります。テクニカルサポートに送るサーバーログ、ほかの開発者と一緒に確認する設定ファイル、同僚に頼まれてエクスポートした業務データなどです。",
+      "ところが、こうしたファイルには、相手が必要とする以上の情報が含まれがちです。数百行、時には数千行の中に、メールアドレスや API キー、アクセストークンなどの機密情報が紛れ込んでいることもあります。一行ずつ確認するには時間がかかり、見落としも起こります。",
+      "元のファイルを別のサーバーに送らずに、共有の準備を済ませたいと考えました。機密情報を取り除くために、その情報が入ったファイルを先にアップロードするのは、どこか本末転倒です。",
+      "そこで Sensitive File Redactor を作りました。ブラウザー内で機密情報を見つけて伏せる作業を手助けします。処理したファイルの内容は、相手に渡す前に自分で確認できます。",
+      "共有するのは必要な情報だけ。あとは手元に。"
+    ]
+  },
   "name": "機密ファイルのマスキング",
   "description": "テキスト、データ、Word、Excel の機密情報をローカルでマスキングします。実際の一致項目を確認し、検証済みの出力を保存できます。Office の再構築には同意が必要です。",
   "seoTitle": "ファイルの機密情報をローカルでマスキング | Webify",
@@ -663,6 +735,15 @@ ui: { ...redactionRuntime["ja"], ...{
 },
 "es": {
 text: {
+  "story": {
+    "paragraphs": [
+      "La IA forma parte de nuestro trabajo diario como desarrolladores. Cuando algo falla, una de las formas más rápidas de pedir ayuda es pegar un mensaje de error, un archivo de configuración o unas líneas de registro en un chat de IA.",
+      "Cuando te concentras en corregir un fallo, es fácil pasar por alto lo que contiene ese texto. Junto con la descripción del problema puedes acabar compartiendo una clave de API, un token de acceso, una dirección de correo electrónico u otros datos sensibles.",
+      "Revisar cientos de líneas a mano resulta tedioso. Y subir un texto con datos sensibles a otro servicio en línea solo para ocultarlos tampoco tiene mucho sentido.",
+      "Por eso creamos Sensitive Text Redactor. Te ayuda a identificar y ocultar datos sensibles directamente en el navegador. Así puedes revisar el texto antes de compartirlo con una herramienta de IA, una comunidad técnica o cualquier otra persona.",
+      "Comparte el problema, no tus secretos."
+    ]
+  },
   "name": "Ocultar datos sensibles en texto",
   "description": "Detecta y oculta información sensible localmente antes de compartir texto. Revisa coincidencias, conserva falsos positivos y añade tus propios rangos.",
   "seoTitle": "Ocultar datos sensibles en texto de forma local | Webify",
@@ -711,6 +792,15 @@ text: {
   }
 },
 file: {
+  "story": {
+    "paragraphs": [
+      "A veces, para resolver un problema hay que compartir un archivo entero. Puede ser un registro del servidor que pide el equipo de soporte, un archivo de configuración para revisar con otro desarrollador o datos exportados que necesita una compañera de trabajo.",
+      "Estos archivos suelen contener más información de la que necesita quien los recibe. Entre cientos o miles de líneas pueden pasar inadvertidos direcciones de correo electrónico, claves de API, tokens de acceso y otros datos sensibles. Revisar cada línea lleva tiempo y es fácil que algo se escape.",
+      "Queríamos poder preparar un archivo para compartirlo sin enviar su contenido original a otro servidor. Al fin y al cabo, subir un archivo con datos sensibles solo para ocultarlos tiene poco sentido.",
+      "Por eso creamos Sensitive File Redactor. Te ayuda a identificar y ocultar datos sensibles en el propio navegador, para que puedas revisar el archivo procesado antes de compartirlo.",
+      "Comparte lo necesario. Mantén el resto en privado."
+    ]
+  },
   "name": "Ocultar datos sensibles en archivos",
   "description": "Oculta información sensible en archivos de texto, datos, Word y Excel de forma local. Revisa coincidencias reales y descarga una salida validada; la reconstrucción de Office requiere confirmación.",
   "seoTitle": "Ocultar datos sensibles en archivos de forma local | Webify",

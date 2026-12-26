@@ -25,7 +25,7 @@ const packages = [
   invalid, `package:${high}`, `package:${privatePackage}`, `package:${longPackage}`, `package:${caution}`,
 ].join('\n')
 const en = androidTvDebloatCopy.en.ui
-const report = { origin, browser: '', ssr: [], matrix: [], passed: [], requests: [], staticAssetRequests: [], errors: [], screenshots: [] }
+const report = { origin, browser: '', ssr: [], matrix: [], storyLayouts: [], passed: [], requests: [], staticAssetRequests: [], errors: [], screenshots: [] }
 
 await mkdir(evidence, { recursive: true })
 const browser = await chromium.launch({ channel: 'chrome', timeout: 30_000 })
@@ -121,6 +121,44 @@ async function layout(code, width, key, mode = 'light') {
   return result
 }
 
+async function checkStoryLayout(code, width) {
+  const story = page.locator('main .tool-story')
+  const colors = []
+  for (const colorScheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme })
+    const metrics = await story.evaluate((element) => {
+      const parts = [...element.querySelectorAll('.tool-story-brand, h2, p, footer span')]
+      const readable = parts.every((part) => {
+        part.scrollIntoView({ block: 'center', behavior: 'instant' })
+        const { left, right, top, height } = part.getBoundingClientRect()
+        const middle = document.elementFromPoint((left + right) / 2, top + height / 2)
+        return left >= 0 && right <= innerWidth + 1 && part.contains(middle)
+      })
+      return {
+        readable,
+        overflow: element.scrollWidth - element.clientWidth,
+        background: getComputedStyle(element).backgroundColor,
+        text: getComputedStyle(element.querySelector('p')).color,
+        credit: getComputedStyle(element.querySelector('footer')).color,
+      }
+    })
+    assert.ok(metrics.readable && metrics.overflow <= 1, `${code}/${width}/${colorScheme} story and byline are readable`)
+    colors.push([metrics.background, metrics.text, metrics.credit])
+    report.storyLayouts.push({ code, width, colorScheme, ...metrics })
+    if ((code === 'en' && width === 1440) || (code === 'zh-cn' && width === 320)) {
+      const path = join(evidence, `story-${code}-${width}-${colorScheme}.png`)
+      const clip = await story.evaluate((element) => {
+        const { left, top, width, height } = element.getBoundingClientRect()
+        return { x: left + scrollX, y: top + scrollY, width, height }
+      })
+      await page.screenshot({ path, clip, fullPage: true, animations: 'disabled', style: '.tools-layout > header, .dockbar, #nuxt-devtools-container { visibility: hidden !important; }' })
+      report.screenshots.push(path)
+    }
+  }
+  assert.ok(colors[0].every((color, i) => color !== colors[1][i]), `${code}/${width} story colors follow the theme`)
+  await page.emulateMedia({ colorScheme: 'light' })
+}
+
 async function verifySsr({ code, htmlLang, ogLocale }) {
   const copy = androidTvDebloatCopy[code]
   const path = `/${code}${slug}`
@@ -154,7 +192,20 @@ async function verifySsr({ code, htmlLang, ogLocale }) {
     for (const value of [...displayedFacts, ...Object.values(copy.content.sections).flatMap(item => [item.title, item.body])]) {
       assert.ok(document.querySelector('main').textContent.includes(value), `${code} SSR copy`)
     }
-    report.ssr.push({ code, canonical: canonical.href, faq: faq.mainEntity.length })
+    const story = document.querySelector('.tv-workspace + .tool-story')
+    assert.ok(story, `${code} story follows the workspace in the initial HTML`)
+    assert.ok(story.compareDocumentPosition(document.getElementById('tv-guide-title')) & dom.window.Node.DOCUMENT_POSITION_FOLLOWING)
+    assert.equal(document.querySelectorAll('main .tool-story').length, 1)
+    assert.equal(story.querySelector('.tool-story-brand').textContent.trim(), 'ONE TOOL, ONE STORY')
+    const heading = story.querySelector('h2')
+    assert.equal(document.getElementById(story.getAttribute('aria-labelledby')), heading)
+    if (code === 'en') assert.equal(heading.textContent, 'Why we built this tool')
+    const paragraphs = [...story.querySelectorAll('.tool-story-body p')].map(p => p.textContent)
+    assert.equal(paragraphs.length, 6)
+    assert.deepEqual(paragraphs, copy.story.paragraphs)
+    assert.equal(story.querySelector('footer').textContent.trim(), copy.story.author)
+    assert.equal(story.querySelector('a'), null)
+    report.ssr.push({ code, canonical: canonical.href, faq: faq.mainEntity.length, heading: heading.textContent, paragraphs: paragraphs.length, author: copy.story.author })
   }
   finally {
     dom.window.close()
@@ -324,6 +375,7 @@ try {
       assert.ok(await stage('setup').getByText(copy.guide.install, { exact: true }).isVisible())
       await layout(locale.code, width, 'setup')
       if (locale.code === 'en') await screenshot(`en-${width}-setup`)
+      await checkStoryLayout(locale.code, width)
       await button(copy.next, stage('setup')).click()
       await button(copy.next, stage('setup')).click()
       await field(copy.guide.address, stage('setup')).fill('999.1.1.1')
@@ -378,6 +430,8 @@ try {
   await page.getByRole('menuitem', { name: '日本語', exact: true }).click()
   await page.waitForURL(`**/ja${slug}`)
   assert.equal(await page.locator('main h1').textContent(), androidTvDebloatCopy.ja.name)
+  assert.deepEqual(await page.locator('.tool-story-body p').allTextContents(), androidTvDebloatCopy.ja.story.paragraphs)
+  assert.equal(await page.locator('.tool-story-credit').textContent(), androidTvDebloatCopy.ja.story.author)
   assert.deepEqual(report.requests, [], 'tool makes no processing API, telemetry or third-party requests and never transmits input')
   report.passed.push('five SSR languages, locale switching, four Chrome widths per language, dark mode and local-only traffic')
 
@@ -408,5 +462,5 @@ finally {
   await browser.close()
 }
 
-console.log(`${report.browser}: ${report.passed.length} checks, ${report.matrix.length} layout checks, ${report.ssr.length} SSR locales`)
+console.log(`${report.browser}: ${report.passed.length} checks, ${report.matrix.length} workflow layouts, ${report.storyLayouts.length} story layouts, ${report.ssr.length} SSR locales`)
 console.log(`Evidence: ${evidence}`)

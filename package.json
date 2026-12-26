@@ -40,6 +40,7 @@
     "test:png": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/png/*.test.ts",
     "test:png:browser": "node --test scripts/png-composite.browser.test.mjs",
     "test:components": "node --test scripts/file-image-components.test.mjs scripts/image-preview-components.test.mjs",
+    "test:agent-contract": "node --experimental-transform-types --import ./scripts/alias-register.mjs scripts/mcp-poc/compress-image.e2e.mjs --matrix",
     "test:svg": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/svg/*.test.ts",
     "test:metadata": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/exif-viewer/*.test.ts scripts/exif-viewer.test.mjs",
     "test:document-metadata": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/document-metadata/*.test.ts",

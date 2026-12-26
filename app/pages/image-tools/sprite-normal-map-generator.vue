@@ -13,7 +13,7 @@ const copy = computed(() => messages.value.pages.spriteNormals)
 usePageSeo({ title: () => tool.value.seoTitle, description: () => tool.value.seoDescription })
 
 const { source, output, settings, sheet, frameWidth, frameHeight, reading, generating, error, settingsError,
-  select, clear, resetSettings, schedule, download } = useSpriteNormalMap()
+  select, clear, resetSettings, schedule, canDownload, download } = useSpriteNormalMap()
 
 const accept = 'image/png,.png'
 const picker = useTemplateRef<HTMLElement>('picker')
@@ -187,13 +187,13 @@ async function removeImage() {
             {{ t('common.tryAgain') }}
           </button>
           <button type="button" class="tool-page-button tool-page-button-quiet" @click="resetSettings">{{ copy.reset }}</button>
-          <button type="button" class="tool-page-button tool-page-button-primary" :disabled="!output || generating" @click="download('normal.png')">
+          <button type="button" class="tool-page-button tool-page-button-primary" :disabled="!canDownload" @click="download('normal.png')">
             <UIcon name="i-lucide-download" aria-hidden="true" />
             {{ output?.color ? copy.downloadAtlas : copy.downloadNormal }}
           </button>
           <template v-if="output?.color">
-            <button type="button" class="tool-page-button tool-page-button-quiet" :disabled="generating" @click="download('color.png')">{{ copy.downloadColor }}</button>
-            <button type="button" class="tool-page-button tool-page-button-quiet" :disabled="generating" @click="download('frames.json')">{{ copy.downloadFrames }}</button>
+            <button type="button" class="tool-page-button tool-page-button-quiet" :disabled="!canDownload" @click="download('color.png')">{{ copy.downloadColor }}</button>
+            <button type="button" class="tool-page-button tool-page-button-quiet" :disabled="!canDownload" @click="download('frames.json')">{{ copy.downloadFrames }}</button>
           </template>
           <p class="sprite-local">{{ copy.local }}</p>
         </section>

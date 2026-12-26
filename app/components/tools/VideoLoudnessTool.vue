@@ -6,7 +6,7 @@ import type { LoudnessMode } from '~/processing/video-loudness/types'
 const props = defineProps<{ mode: LoudnessMode }>()
 const { t, htmlLang } = useI18n()
 const {
-  file, analysis, result, sourceUrl, target, numericTarget, validTarget, phase, busy, error,
+  file, analysis, result, settingsChanged, sourceUrl, target, numericTarget, validTarget, phase, busy, error,
   byteLimit, offlineReady, direction, expectedChange, canProcess, select, analyze, process, cancel, reset,
 } = useVideoLoudness(() => props.mode)
 const preset = ref('-16')
@@ -133,6 +133,7 @@ onBeforeUnmount(pauseBoth)
       <button type="button" class="tool-page-button tool-page-button-quiet" data-action="cancel" @click="cancel">{{ t('common.cancel') }}</button>
     </div>
     <p v-if="errorText" class="loudness-error" :data-loudness-error="error" role="alert">{{ errorText }}</p>
+    <p v-else-if="settingsChanged" class="loudness-hint" role="status">{{ t('common.processAgain') }}</p>
 
     <section v-if="result" class="loudness-result" aria-labelledby="loudness-result-heading">
       <h2 id="loudness-result-heading">{{ copy('resultTitle') }}</h2>

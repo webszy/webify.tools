@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import TransformToolPage from '~/components/tools/TransformToolPage.vue'
+import ToolStory from '~/components/tools/ToolStory.vue'
 import PrivacyRedactionLimits from '~/components/privacy/RedactionLimits.vue'
 import { redactionAccept, redactionExtensions, redactionFormats } from '~/components/privacy/redaction'
 import { REDACTION_LIMITS, publicRedactionError } from '~/processing/redaction/validation'
@@ -88,6 +89,7 @@ async function removeFile(all = false) {
       </section>
     </form>
     <PrivacyRedactionOffline />
+    <ToolStory :story="tool.story" />
     <ToolsFacts id="sensitive-file-redactor" :omit="['how']" />
     <PrivacyRedactionContent kind="file" />
   </TransformToolPage>

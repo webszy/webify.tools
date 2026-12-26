@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ToolStory from '~/components/tools/ToolStory.vue'
 import { readLlmNumber } from '~/composables/useLocalLlmHardwareCalculator'
 import { fitBadge } from '~/composables/useLocalLlmMemoryFormat'
 import { localLlmModels } from '~/data/local-llm-models'
@@ -324,6 +325,7 @@ async function copyResults() {
       </template>
     </UTabs>
 
+    <ToolStory :story="tool.story" class="llm-story" />
     <ToolsFacts :id="id" :omit="['how']" />
     <section class="llm-guide" aria-labelledby="llm-guide-title">
       <h2 id="llm-guide-title">{{ content.guideTitle }}</h2>
@@ -388,6 +390,7 @@ async function copyResults() {
 .llm-empty strong { color: var(--color-on-surface); }
 .llm-empty ul { margin-top: 6px; padding-inline-start: 17px; list-style: disc; }
 .llm-copy-status[role="alert"] { color: var(--color-error); }
+.llm-story { max-width: 960px; margin-inline: auto; }
 .llm-guide { display: grid; gap: 12px; max-width: 960px; margin: 26px auto 0; padding-top: 19px; border-top: 1px solid var(--color-outline-variant); overflow-wrap: anywhere; }
 .llm-guide h3, .llm-guide dt { margin: 0 0 3px; font-size: 14px; font-weight: 650; }
 .llm-guide p, .llm-guide li, .llm-guide dd { color: var(--color-secondary); font-size: 13px; line-height: 1.6; }

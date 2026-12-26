@@ -40,6 +40,7 @@ function fillCopy(template: string, vars: Record<string, string | number>) {
 }
 
 const props = withDefaults(defineProps<{
+  agentIds?: { input: string, trigger: string }
   accept?: string
   multiple?: boolean
   disabled?: boolean
@@ -57,14 +58,14 @@ const props = withDefaults(defineProps<{
   detailText?: string
   /** Replaces the local-only trust line when this tool needs its own wording. */
   trustText?: string
-}>(), { accept: '', multiple: false, disabled: false, maxFiles: undefined, maxFileSize: undefined, localOnly: true, paste: false, primaryText: undefined, secondaryText: undefined, detailText: undefined, trustText: undefined })
+}>(), { agentIds: undefined, accept: '', multiple: false, disabled: false, maxFiles: undefined, maxFileSize: undefined, localOnly: true, paste: false, primaryText: undefined, secondaryText: undefined, detailText: undefined, trustText: undefined })
 
 const emit = defineEmits<{
   select: [files: File[]]
   invalid: [error: { code: 'type' | 'size' | 'count', message: string, files: File[] }]
 }>()
 defineSlots<{
-  trigger?: (props: { choose: () => void }) => unknown
+  trigger?: (props: { choose: () => void, agentId?: string }) => unknown
 }>()
 
 const injectedCopy = inject<ComputedRef<{ filePicker?: Partial<PickerCopy> }> | null>('webify-copy', null)
@@ -171,12 +172,13 @@ onBeforeUnmount(() => clearTimeout(acceptedTimer))
     @drop.prevent.stop="onDrop"
     @paste="onPaste"
   >
-    <input ref="input" class="file-picker-input" type="file" tabindex="-1" aria-hidden="true" :accept="accept" :multiple="multiple" :disabled="disabled" @change="onChange">
-    <slot v-if="$slots.trigger" name="trigger" :choose="choose" />
+    <input ref="input" class="file-picker-input" type="file" tabindex="-1" aria-hidden="true" :data-agent-id="agentIds?.input" :accept="accept" :multiple="multiple" :disabled="disabled" @change="onChange">
+    <slot v-if="$slots.trigger" name="trigger" :choose="choose" :agent-id="agentIds?.trigger" />
     <button
       v-else
       type="button"
       class="file-picker-well"
+      :data-agent-id="agentIds?.trigger"
       :disabled="disabled"
       :aria-label="multiple ? copy.chooseFiles : copy.chooseFile"
       :aria-describedby="[localOnly ? `${id}-trust` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined"

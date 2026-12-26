@@ -1,27 +1,4 @@
 {
-  "entries": [
-    {
-      "id": "save-your-paper-story",
-      "date": null,
-      "title": "Added the story behind Save Your Paper",
-      "description": "Discover how printing homework for my son inspired Save Your Paper, and how one everyday frustration turned into three printing tools.",
-      "url": "/save-your-paper",
-      "type": "improved"
-    }
-  ],
-  "tokenRecords": [
-    {
-      "id": "codex-save-your-paper-story-20261206",
-      "entryIds": [
-        "save-your-paper-story"
-      ],
-      "agent": "Codex",
-      "source": "Codex task telemetry at verification checkpoint",
-      "tokens": {
-        "input": 5374600,
-        "output": 15771,
-        "cached": 5310976
-      }
-    }
-  ]
+  "entries": [],
+  "tokenRecords": []
 }

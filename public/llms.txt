@@ -24,7 +24,7 @@ Use available tools without signing in or creating an account.
 - [Sprite Normal Map Generator](https://webify.tools/en/image-tools/sprite-normal-map-generator): Turn a PNG sprite or sprite sheet into a normal map. Tune the surface relief, move a light across the sprite, and export at the original pixel size.
 - [Crop Image](https://webify.tools/en/image-tools/crop-image): Crop images to a free area or a fixed aspect ratio in your browser.
 - [HEIC to JPG](https://webify.tools/en/image-tools/heic-to-jpg): Convert HEIC images to JPG directly in your browser.
-- [Compress Images with pngdeer](https://webify.tools/en/image-tools/compress-image-with-pngdeer): Compress PNG, animated APNG and JPEG images with automatic perceptual quality optimization, entirely in your browser.
+- [Compress Images with slimdeer](https://webify.tools/en/image-tools/compress-images-with-slimdeer): Automatically compress images with the open-source slimdeer engine, directly in your browser.
 - [PNG Optimizer](https://webify.tools/en/image-tools/png-optimizer): Optimize PNG images without losing image quality.
 - [App Icon Alpha Remover](https://webify.tools/en/image-tools/app-icon-alpha-remover): Remove alpha channels from PNG app icons. Create opaque RGB PNG files directly in your browser.
 - [Favicon Generator](https://webify.tools/en/favicon-generator): Turn one image into website favicons, an Apple Touch Icon, and PWA icons. Preview them and download a ready-to-use ZIP.
@@ -90,6 +90,7 @@ Use available tools without signing in or creating an account.
 - [Changelog](https://webify.tools/en/changelog)
 - [Privacy Policy](https://webify.tools/en/privacy)
 - [Terms of Use](https://webify.tools/en/terms)
+- [Webify MCP](https://webify.tools/en/mcp) — In development. Discover Webify's MCP architecture for AI agents. Structured browser workflows, local file processing, and privacy-aware tool execution.
 - [Comprehensive documentation](https://webify.tools/llms-full.txt)
 - [Complete URL inventory (sitemap)](https://webify.tools/sitemap.xml)
 

@@ -31,6 +31,16 @@ const plural = (one: string, other: string) => ({ one, other })
 export const en = {
   toolStory: { defaultTitle: 'Why we built this tool' },
   changelog: changelogCopy.en,
+  mcp: {
+    seoTitle: 'Webify MCP — Local-first Browser Tools for AI Agents',
+    seoDescription: 'Discover Webify\'s MCP architecture for AI agents. Structured browser workflows, local file processing, and privacy-aware tool execution.',
+    title: 'Webify for Agents.',
+    tagline: 'Discover remotely. Execute locally.',
+    lead: 'Connect AI agents to Webify\'s browser-based tools through the Model Context Protocol. Discover the right tool, follow structured execution recipes, and process files in a local browser environment.',
+    status: 'In development',
+    how: 'How it works',
+    explore: 'Explore Webify Tools',
+  },
   common: {
     home: 'Home',
     breadcrumb: 'Breadcrumb',
@@ -44,6 +54,8 @@ export const en = {
     preview: 'Preview',
     close: 'Close',
     processing: 'Processing…',
+    processAgain: 'Settings changed. Process again before downloading.',
+    exportAgain: 'The input or settings changed. Export again to download the updated file.',
     processingImage: 'Processing image…',
     readingImage: 'Reading image…',
     readingVideo: 'Reading video…',
@@ -393,6 +405,16 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       seoDescription: 'View EXIF, GPS, and camera metadata in JPG, PNG, and WebP images right in your browser. Files are never uploaded.',
     },
     'video-frame-extractor': {
+      story: {
+        author: 'Walter Sun — Founder of Webify',
+        paragraphs: [
+          'I was working on an AI video face-swapping app and building an API for its video playlist. Each video needed a cover image to display on the page.',
+          "I wanted to choose a specific frame from each video rather than simply use the first frame. After all, the first frame isn't necessarily the one that best represents the video.",
+          'All I really needed was a simple tool that would let me browse through a video, pick the right moment, and save it as an image. So I built Video Frame Extractor.',
+          'Unfortunately, the app was eventually taken down. But the little tool I built for it lives on in Webify.',
+          'The original app is gone, but the tool still has a purpose.',
+        ],
+      },
       facts: {
         input: 'Video files that your browser can decode; support depends on the container and codec.',
         output: 'Full-resolution JPEG frames, downloadable individually or together as a ZIP.',
@@ -772,7 +794,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     targetInvalid: 'Enter a target size greater than zero.',
     targetTooSmall: 'Enter a target size of at least 1 KB.',
     targetTooLarge: 'Enter a target size of 20 MB or less.',
-    pngUnsupported: 'PNG compression isn’t supported by this browser.',
+    compressionUnsupported: '{format} compression isn’t supported by this browser.',
     animatedImages: 'Animated images aren’t supported yet.',
     animatedPng: 'Animated PNG isn’t supported yet.',
     animatedWebp: 'Animated WebP isn’t supported yet.',

@@ -11,6 +11,8 @@ import { documentViewerCopy } from '../../app/data/document-viewer-content.ts'
 import { fileTextCountCopy } from '../../app/data/file-text-count-content.ts'
 import { wordCounterCopy } from '../../app/data/word-counter-content.ts'
 import { en } from '../../app/i18n/en.ts'
+import { mcpCopy, mcpEnvironments } from '../../app/i18n/mcp.ts'
+import { slimdeerRepository } from '../../app/i18n/pngdeer.ts'
 import { toolGuideCopy, toolGuideLabels, toolGuideLinks } from '../../app/i18n/tool-guides/index.ts'
 import { absoluteLocaleUrl } from '../../app/utils/locale-seo.ts'
 import { normalizePublicPath } from '../../app/utils/locale.ts'
@@ -43,8 +45,7 @@ function link(label, url) {
   return `[${inline(label)}](${validateUrl(url)})`
 }
 
-// Legal copy has structured inline links. Keep internal links canonical; retain
-// external references as text so these documents link only to Webify itself.
+// Keep legal links canonical and retain external policy references as text.
 function prose(value, locale) {
   return String(value).split('\n').map(line => parseLegalText(line).map(segment => segment.type === 'internal'
     ? link(segment.text, absoluteLocaleUrl(siteOrigin, locale, segment.href))
@@ -211,6 +212,9 @@ function pageContent(page, copy) {
       lines.push(`**${toolStoryBrand}**`, '', `###### ${inline(story.title)}`, '',
         ...story.paragraphs.flatMap(paragraph => [inline(paragraph), '']))
       if (story.author || story.publishedAt) lines.push([story.author, story.publishedAt].filter(Boolean).map(inline).join(' · '), '')
+      if (story.source?.attribution) {
+        lines.push(inline(story.source.attribution), '', `[${inline(story.source.label)}](${story.source.href})`, '')
+      }
     }
     if (tool.id === 'document-viewer') {
       const content = documentViewerCopy(locale)
@@ -336,7 +340,7 @@ function pageContent(page, copy) {
       lines.push(`###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
     }
     if (tool.id === 'compress-image-with-pngdeer' && authored) {
-      lines.push(`###### ${inline(authored.engineTitle)}`, '', prose(authored.engineBody, locale), '',
+      lines.push(prose(authored.geoDescription, locale), '',
         `###### ${inline(authored.faqTitle)}`, '', ...Object.values(authored.faq).flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']))
     }
     if ((tool.id === 'increase-video-volume' || tool.id === 'decrease-video-volume') && authored) {
@@ -350,6 +354,27 @@ function pageContent(page, copy) {
   if (path === '/') return [prose(copy.home.subtitle, locale), '', prose(copy.home.privacyBody, locale), '', prose(copy.home.noAccountBody, locale), '']
   if (path === '/faq') return [prose(copy.faq.lead, locale), '', ...faqContent(copy.faq, locale)]
   if (path === '/changelog') return [prose(copy.changelog.lead, locale), '', prose(copy.changelog.releaseNote, locale), '']
+  if (path === '/mcp') {
+    const { interfaces, workflow, efficiency, privacy, security, example, compatibility, faqTitle, faq } = mcpCopy[locale]
+    return [
+      `**Webify MCP · ${inline(copy.mcp.status)}**`, '', prose(copy.mcp.lead, locale), '',
+      `###### ${inline(interfaces.title)}`, '',
+      `- ${inline(interfaces.human)}: ${inline(interfaces.humanBody)}`,
+      `- ${inline(interfaces.agent)}: ${inline(interfaces.agentBody)}`, '',
+      `###### ${inline(workflow.title)}`, '', prose(workflow.plan, locale), '',
+      ...workflow.steps.map((step, index) => `${index + 1}. **${inline(step.title)}** — ${inline(step.body)}`), '',
+      `###### ${inline(efficiency.title)}`, '', prose(efficiency.body, locale), '',
+      `###### ${inline(privacy.title)}`, '', prose(privacy.body, locale), '',
+      ...privacy.principles.map(item => `- ${inline(item)}`), '',
+      `###### ${inline(security.title)}`, '', ...security.boundaries.map(item => `- ${inline(item)}`), '',
+      link(copy.nav.privacyPolicy, absoluteLocaleUrl(siteOrigin, locale, '/privacy')), '',
+      `###### ${inline(example.title)}`, '', inline(example.prompt), '', prose(example.note, locale), '',
+      ...example.steps.map((step, index) => `${index + 1}. ${inline(step)}`), '',
+      `###### ${inline(compatibility.title)}`, '', prose(compatibility.body, locale), '',
+      ...mcpEnvironments.map(project => `- ${inline(project.name)} — ${inline(compatibility.pending)}`), '',
+      `###### ${inline(faqTitle)}`, '', ...faq.flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']),
+    ]
+  }
   if (path === '/about') return ['lead', 'intro', 'idea', 'local', 'whyBody', 'independentGoal'].flatMap(key => [prose(copy.about[key], locale), ''])
   if (['/privacy', '/terms'].includes(path)) {
     const kind = path.slice(1)
@@ -382,6 +407,7 @@ export function renderDocuments(sources, inventory = createInventory(sources)) {
       const page = inventory.find(item => item.locale === defaultLocale && item.path === path)
       return `- ${link(page.name, page.url)}`
     }),
+    `- ${link('Webify MCP', canonical('/mcp'))} — ${inline(english.mcp.status)}. ${inline(english.mcp.seoDescription)}`,
     `- ${link('Comprehensive documentation', `${siteOrigin}/llms-full.txt`)}`,
     `- ${link('Complete URL inventory (sitemap)', `${siteOrigin}/sitemap.xml`)}`, '', '## Languages', '',
     ...locales.map(locale => `- ${link(locale.name, absoluteLocaleUrl(siteOrigin, locale.code, '/'))}`), '')
@@ -424,7 +450,7 @@ export function renderDocuments(sources, inventory = createInventory(sources)) {
   full.push('## Inventory exclusions', '',
     'No eligible sitemap pages are omitted. The following known paths are outside the sitemap and are not canonical inventory entries:', '',
     ...knownPublicPaths.filter(path => !isIndexablePublicPath(path)).map(path => `- \`${path}\`: ${registeredTools.some(tool => tool.url === path && tool.status === 'coming') ? 'Coming Soon; noindex.' : path === '/refund-policy' ? 'Unpublished policy; noindex.' : 'Legacy redirect to its registered canonical tool.'}`), '',
-    'The short URLs `/save-your-paper` and `/chinese-homework-printer` serve their English pages directly. Their canonical URLs use `/en/`. Legacy /pdf-tools routes redirect to Document Tools, and the old /en/ homepage redirects to /. APIs, assets, account/billing endpoints, invalid locales and unknown paths are not public indexable pages.', '',
+    'The short URLs `/save-your-paper`, `/chinese-homework-printer` and `/mcp` serve their English pages directly. Their canonical URLs use `/en/`. Legacy /pdf-tools routes redirect to Document Tools, and the old /en/ homepage redirects to /. APIs, assets, account/billing endpoints, invalid locales and unknown paths are not public indexable pages.', '',
     `- ${link('Sitemap', `${siteOrigin}/sitemap.xml`)}`,
     `- ${link('Concise index', `${siteOrigin}/llms.txt`)}`, '')
   return { 'llms.txt': index.join('\n'), 'llms-full.txt': full.join('\n') }
@@ -435,12 +461,15 @@ export function validateDocuments(documents, inventory) {
   const assetUrls = new Set(outputNames.map(name => `${siteOrigin}/${name}`).concat(`${siteOrigin}/sitemap.xml`))
   for (const name of outputNames) {
     const source = documents[name]
+    const upstreamSources = name === 'llms-full.txt' ? [slimdeerRepository] : []
     assert.ok(source.startsWith('# Webify.tools') && source.endsWith('\n'), `${name}: missing Markdown heading or final newline`)
     assert.equal(new TextDecoder('utf-8', { fatal: true }).decode(Buffer.from(source)), source, `${name}: invalid UTF-8`)
     assert.ok(![...source].some(character => character.charCodeAt(0) < 32 && character !== '\n' && character !== '\t'), `${name}: control character`)
     const placeholder = source.match(/\uFFFD|\b(?:TODO|TBD|PLACEHOLDER|undefined)\b|lorem ipsum|\{(?:name|count|date|page|total)\}/)
     assert.ok(!placeholder, `${name}: unresolved content: ${placeholder?.[0]}`)
-    for (const [url] of source.matchAll(/\b[a-z][a-z\d+.-]*:\/\/[^\s<>"()]+/gi)) validateUrl(url)
+    for (const [url] of source.matchAll(/\b[a-z][a-z\d+.-]*:\/\/[^\s<>"()]+/gi)) {
+      if (!upstreamSources.includes(url)) validateUrl(url)
+    }
     const tokens = markdown.parse(source, {})
     const links = []
     const visit = (items) => {
@@ -453,6 +482,7 @@ export function validateDocuments(documents, inventory) {
     visit(tokens)
     assert.ok(links.length, `${name}: no Markdown links`)
     for (const href of links) {
+      if (upstreamSources.includes(href)) continue
       validateUrl(href)
       assert.ok(eligibleUrls.has(href) || assetUrls.has(href), `${name}: nonpublic or stale link: ${href}`)
     }

@@ -346,9 +346,8 @@ try {
   const output = resolve('output/pdf/smart-print-review.pdf')
   mkdirSync(resolve('output/pdf'), { recursive: true }); writeFileSync(output, readFileSync(manual)); report.reviewPdf = output
 
-  const snapshot = await capture('snapshot')
   await page.evaluate(() => { window.__printPdf.paused = true })
-  const event = nextDownload(), priorDownloads = report.downloads
+  const priorDownloads = report.downloads
   await clickDownload()
   await page.waitForFunction(() => window.__printPdf.pending.length > 0)
   await page.locator('[data-download-pdf]').evaluate(button => { button.click(); button.click() })
@@ -356,10 +355,11 @@ try {
   await page.locator('.smart-print-down').first().click()
   await page.locator('.smart-print-remove').last().click()
   await page.evaluate(() => window.__printPdf.resume())
-  const file = await event, path = join(evidence, 'snapshot.pdf')
-  await file.saveAs(path); await checkPdf(path, snapshot, 'snapshot')
+  await page.waitForTimeout(300)
+  assert.equal(report.downloads, priorDownloads)
+  await download('snapshot-after-edit')
   assert.equal(report.downloads, priorDownloads + 1)
-  report.cases.push({ name: 'snapshot-during-edit-delete-no-concurrent-export', status: 'passed' })
+  report.cases.push({ name: 'snapshot-discarded-on-edit-delete-no-concurrent-export', status: 'passed' })
 
   await clear(); await add([files[4]]); await mode(1)
   const languageSnapshot = await capture('language-during-export')

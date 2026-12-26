@@ -2,6 +2,17 @@ import type { Locale } from '../config/locales'
 import type { DeepString } from './translate'
 
 const en = {
+  story: {
+    author: 'Walter Sun — Founder of Webify',
+    paragraphs: [
+      'The idea for this tool came from helping a relative fix their TV.',
+      'Cleaning up an Android TV sounds simple enough. But once you start looking at preinstalled apps, package names, and ADB commands, things quickly become more complicated than expected.',
+      'Finding a command to disable an app is relatively easy. Knowing which apps you can disable without affecting the features you actually use is a different matter. And if something stops working, you need a way to undo the changes.',
+      "That's why I built Android TV Debloat. I wanted to make the process easier to understand, from connecting your computer to the TV through ADB to reviewing the package list you paste here and preparing commands for disabling and restoring apps.",
+      "You shouldn't need to become an Android developer just to manage the apps on your own TV.",
+      'Before you disable an app, know how to bring it back.',
+    ],
+  },
   name: 'Android TV Debloat',
   description: 'Review the apps installed on your Android TV or Google TV and create matching ADB scripts to disable and re-enable the packages you select.',
   keywords: 'Android TV debloat, Google TV, ADB, package analyzer, disable bloatware, restore apps',
@@ -176,6 +187,17 @@ const en = {
 type Copy = DeepString<typeof en>
 
 const zhCn: Copy = {
+  story: {
+    author: 'Walter Sun — Webify 创始人',
+    paragraphs: [
+      '这个工具的灵感，来自一次帮亲戚修电视的经历。',
+      '清理一台 Android TV 听起来并不复杂，但当你开始接触各种预装应用、应用包名和 ADB 命令时，就会发现事情比想象中麻烦得多。',
+      '找到一条禁用应用的命令并不难，难的是判断哪些应用可以禁用，又不会影响自己平时使用的功能。如果某项功能出现问题，你还需要知道如何撤销之前的操作。',
+      '于是我开发了 Android TV Debloat。我希望让整个过程更容易理解，从在电脑上通过 ADB 连接电视，到查看粘贴到网页里的应用包清单，再到准备禁用和恢复应用的命令。',
+      '你不应该仅仅为了管理自己电视上的应用，就不得不成为一名 Android 开发者。',
+      '在禁用一个应用之前，先弄清楚如何恢复它。',
+    ],
+  },
   name: 'Android TV 预装应用精简',
   description: '查看 Android TV 或 Google TV 上已安装的应用，并为选中的软件包生成配套的 ADB 禁用和恢复脚本。',
   keywords: 'Android TV 精简, Google TV, ADB, 预装应用, 禁用应用, 恢复应用, 软件包分析',
@@ -326,6 +348,17 @@ const zhCn: Copy = {
 }
 
 const zhTw: Copy = {
+  story: {
+    author: 'Walter Sun — Webify 創辦人',
+    paragraphs: [
+      '有一次我幫親戚修電視，才有了做這個工具的念頭。',
+      '整理 Android TV 上的應用程式，聽起來很簡單。等到真的要弄懂預載的應用程式、套件名稱和 ADB 指令，才發現比想像中麻煩得多。',
+      '要找到停用應用程式的指令並不難。難的是判斷哪些可以停用，又不會影響自己平常用的功能。萬一哪個功能突然不能用了，也得知道怎麼把它恢復。',
+      '所以我做了 Android TV Debloat。我希望讓整個過程更容易理解，從在電腦上透過 ADB 連上電視，到檢視貼到網頁上的套件清單，再到準備停用和重新啟用應用程式的指令。',
+      '只是想管理自己電視上的應用程式，用不著先成為 Android 開發者。',
+      '停用一個應用程式之前，先弄清楚怎麼把它恢復。',
+    ],
+  },
   name: 'Android TV 預載應用程式精簡',
   description: '檢視 Android TV 或 Google TV 上已安裝的應用程式，為所選套件產生配對的 ADB 停用與還原指令碼。',
   keywords: 'Android TV 精簡, Google TV, ADB, 預載應用程式, 停用應用程式, 還原, 套件分析',
@@ -466,6 +499,17 @@ const zhTw: Copy = {
 }
 
 const ja: Copy = {
+  story: {
+    author: 'Walter Sun — Webify 創業者',
+    paragraphs: [
+      'このツールを思いついたきっかけは、親戚のテレビの修理を手伝ったことでした。',
+      'Android TV のアプリを整理するだけなら、簡単そうに聞こえます。ところが、最初から入っているアプリやパッケージ名、ADB コマンドを一つずつ調べ始めると、思っていたよりずっと手間がかかります。',
+      'アプリを無効にするコマンドはすぐに見つかります。難しいのは、どのアプリなら無効にしても、普段使っている機能に影響が出ないかを判断することです。何かが動かなくなったときは、元に戻す方法も知っておく必要があります。',
+      'そこで私が作ったのが Android TV Debloat です。パソコンから ADB でテレビに接続し、このページに貼り付けたパッケージ一覧を確認して、アプリを無効にするコマンドと再び有効にするコマンドを用意する。その流れを分かりやすくしたいと思いました。',
+      '自分のテレビのアプリを管理するためだけに、Android の開発者になる必要はないはずです。',
+      'アプリを無効にする前に、元に戻す方法を確かめておきましょう。',
+    ],
+  },
   name: 'Android TV プリインストールアプリの整理',
   description: 'Android TV や Google TV に入っているアプリを確認し、選んだパッケージの無効化と復元に使う ADB スクリプトを作成します。',
   keywords: 'Android TV デブロート, Google TV, ADB, プリインストールアプリ, アプリ無効化, 復元, パッケージ一覧',
@@ -605,6 +649,17 @@ const ja: Copy = {
 }
 
 const es: Copy = {
+  story: {
+    author: 'Walter Sun — fundador de Webify',
+    paragraphs: [
+      'La idea de esta herramienta surgió cuando ayudé a un familiar a arreglar su televisor.',
+      'Poner en orden las apps de un Android TV parece sencillo. Pero en cuanto empiezas a mirar las apps preinstaladas, los nombres de los paquetes y los comandos de ADB, la cosa se complica más de lo que esperabas.',
+      'Es fácil encontrar el comando para desactivar una app. Lo difícil es saber cuáles puedes desactivar sin que dejen de funcionar las cosas que usas a diario. Y si algo falla, necesitas saber cómo deshacer el cambio.',
+      'Por eso creé Android TV Debloat. Quería que fuera más fácil entender todo el proceso, desde conectar el ordenador al televisor mediante ADB hasta revisar la lista de paquetes que pegas aquí y preparar los comandos para desactivar y volver a activar las apps.',
+      'No tendrías que aprender a desarrollar para Android solo para gestionar las apps de tu propio televisor.',
+      'Antes de desactivar una app, asegúrate de saber cómo volver a activarla.',
+    ],
+  },
   name: 'Desactivar apps preinstaladas de Android TV',
   description: 'Revisa las apps instaladas en Android TV o Google TV y crea dos scripts de ADB para desactivar y volver a activar los paquetes que elijas.',
   keywords: 'limpiar Android TV, Google TV, ADB, desactivar apps preinstaladas, bloatware, restaurar apps, paquetes',

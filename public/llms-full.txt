@@ -45,7 +45,7 @@ Technical behavior is shared across locales. Each inventory entry below uses the
 - [Sprite Normal Map Generator](https://webify.tools/en/image-tools/sprite-normal-map-generator): Turn a PNG sprite or sprite sheet into a normal map. Tune the surface relief, move a light across the sprite, and export at the original pixel size.
 - [Crop Image](https://webify.tools/en/image-tools/crop-image): Crop images to a free area or a fixed aspect ratio in your browser.
 - [HEIC to JPG](https://webify.tools/en/image-tools/heic-to-jpg): Convert HEIC images to JPG directly in your browser.
-- [Compress Images with pngdeer](https://webify.tools/en/image-tools/compress-image-with-pngdeer): Compress PNG, animated APNG and JPEG images with automatic perceptual quality optimization, entirely in your browser.
+- [Compress Images with slimdeer](https://webify.tools/en/image-tools/compress-images-with-slimdeer): Automatically compress images with the open-source slimdeer engine, directly in your browser.
 - [PNG Optimizer](https://webify.tools/en/image-tools/png-optimizer): Optimize PNG images without losing image quality.
 - [App Icon Alpha Remover](https://webify.tools/en/image-tools/app-icon-alpha-remover): Remove alpha channels from PNG app icons. Create opaque RGB PNG files directly in your browser.
 - [Favicon Generator](https://webify.tools/en/favicon-generator): Turn one image into website favicons, an Apple Touch Icon, and PWA icons. Preview them and download a ready-to-use ZIP.
@@ -113,9 +113,9 @@ The homepage also lists these ideas without an available tool registration or wo
 
 ## Public page inventory
 
-290 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
+295 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
 
-### English (en) — 58 pages
+### English (en) — 59 pages
 
 #### General Information
 
@@ -492,6 +492,115 @@ See what we've been building.
 
 Token totals reflect development work associated with each commit date.
 
+##### Webify for Agents.
+
+- Canonical URL: [https://webify.tools/en/mcp](https://webify.tools/en/mcp)
+- Title: Webify MCP — Local-first Browser Tools for AI Agents
+- Description: Discover Webify's MCP architecture for AI agents. Structured browser workflows, local file processing, and privacy-aware tool execution.
+
+**Webify MCP · In development**
+
+Connect AI agents to Webify's browser-based tools through the Model Context Protocol. Discover the right tool, follow structured execution recipes, and process files in a local browser environment.
+
+###### One Toolkit. Two Ways to Use It.
+
+- Human Interface: Open Webify in your browser, select a tool, and process your files directly.
+- Agent Interface: Discover tools through MCP and follow structured workflows using authorized browser automation.
+
+###### How It Works
+
+Webify MCP is in development. In the planned workflow, the remote server would provide tool details and instructions. Your agent would use the same Webify pages and processing logic you use today.
+
+1. **Discover** — Find the right Webify tool through MCP.
+2. **Understand** — Receive supported parameters and a structured execution recipe.
+3. **Execute** — Use an authorized browser automation environment to interact with the tool.
+4. **Complete** — Process files in the local browser and save the results locally.
+
+###### Designed for Token-efficient Workflows.
+
+Traditional browser automation often requires agents to repeatedly inspect pages, locate controls, and infer interaction steps. Webify MCP is designed to provide structured execution recipes that reduce unnecessary exploration and reasoning.
+
+###### Your Files. Your Browser. Your Control.
+
+Webify MCP is designed to provide tool discovery and execution instructions without receiving your files. For supported local-processing workflows, file processing takes place in your local browser rather than on Webify's servers.
+
+- Local Browser Processing
+- No File Uploads to Webify
+- User-controlled Permissions
+- Inspectable Execution Recipes
+
+###### Security & Trust
+
+- Webify MCP does not require direct access to your local filesystem.
+- Your agent’s permissions and execution environment determine which files and browsers it can access.
+- Recipes describe browser interactions. They don’t require you to run standalone remote scripts with system-level permissions.
+- The agent should keep originals by default and save results as separate files.
+- Webify does not bypass browser security controls or agent approval requirements.
+- A remote or cloud-hosted browser runs on another machine. Files opened there may leave your device.
+- Third-party agents and browser automation providers may have their own data handling and telemetry policies.
+
+[Privacy Policy](https://webify.tools/en/privacy)
+
+###### Example Workflow
+
+“Compress the images in my assets folder.”
+
+Illustration only. This page runs no automation. Compress Image currently processes one image at a time.
+
+1. Discover Compress Image through MCP.
+2. Retrieve the execution recipe.
+3. Open the Webify tool page.
+4. Select each authorized local image in turn.
+5. Set the quality for JPEG or WebP. PNG uses lossless optimization.
+6. Process the image in the browser.
+7. Save the compressed copy locally and keep the original.
+
+###### Browser Automation Compatibility
+
+These are candidates for testing. Other environments that let an agent control a browser with your permission could also work.
+
+- Playwright MCP — Pending validation
+- Playwright CLI / SDK — Pending validation
+- Chrome DevTools MCP — Pending validation
+
+###### Frequently Asked Questions
+
+**What is Webify MCP?**
+
+It’s a planned way for AI agents to find and use Webify’s browser tools through the Model Context Protocol (MCP). People and agents would use the same pages and processing logic.
+
+**How does Webify MCP work?**
+
+An agent would ask the MCP server for a tool, its parameters and a recipe. The recipe describes which controls to use and in what order. The agent would follow it in a browser you authorize.
+
+**Does Webify MCP upload my files?**
+
+The design keeps files out of MCP requests. Supported tools process them in your local browser. Loading Webify pages and resources still involves network requests.
+
+**Can Webify MCP access my local files?**
+
+The MCP server would have no direct access to your filesystem. Your agent or its browser may have access to files you authorize. Check those permissions before you start.
+
+**Do I need to install a Webify package?**
+
+There is no Webify MCP package to install. The design reuses your agent’s browser automation environment, which may require its own setup.
+
+**Which agents and browsers will be supported?**
+
+The plan is to work with agents that can use MCP and control an authorized browser. No agent and browser combination has been verified yet.
+
+**How can Webify MCP reduce token consumption?**
+
+A recipe could tell an agent where to set image quality or how to save the result, so it may need fewer page inspections. Actual token use will depend on the agent and task.
+
+**What happens if my agent uses a cloud browser?**
+
+Processing happens where the browser runs. A cloud provider may receive your files and results. Check its storage, logging and deletion policies before sharing files.
+
+**Is Webify MCP available now?**
+
+No. Webify MCP is in development. There is no public server to connect to yet. You can use the existing Webify tools directly in your browser.
+
 #### Category Pages
 
 ##### Featured Tools
@@ -589,7 +698,7 @@ Savings depend on the image detail and how the original was encoded. An optimize
 
 **Can I compress animated images?**
 
-Compress Image accepts static images. Animated PNG (APNG) and animated WebP are rejected. The pngdeer tool below supports APNG.
+Compress Image accepts static images. Animated PNG (APNG) and animated WebP are rejected. The slimdeer tool below supports APNG.
 
 **Is my image uploaded?**
 
@@ -606,7 +715,7 @@ If the file cannot be read, choose a valid, static image. If compression fails a
 ###### Related tools
 
 - [PNG Optimizer](https://webify.tools/en/image-tools/png-optimizer): A dedicated lossless tool for static PNGs when decoded pixels and transparency must be preserved.
-- [Compress Images with pngdeer](https://webify.tools/en/image-tools/compress-image-with-pngdeer): Automatically balances visual quality and file size for PNG, animated APNG, and JPEG. Use it if some visual change is acceptable.
+- [Compress Images with slimdeer](https://webify.tools/en/image-tools/compress-images-with-slimdeer): Automatically balances visual quality and file size for PNG, animated APNG, and JPEG. Use it if some visual change is acceptable.
 - [Resize Image](https://webify.tools/en/image-tools/resize-image): Change width and height in pixels to fit a specific size or layout.
 - [Favicon Generator](https://webify.tools/en/favicon-generator): Turn your logo into browser favicons, Apple Touch Icons, and PWA icons.
 - [Palette Extractor](https://webify.tools/en/image-tools/palette-extractor): Extract the main colors from a photo or graphic.
@@ -696,7 +805,7 @@ Re-encoding a JPEG, WebP, or resized image drops source metadata. If the origina
 - [Resize Image](https://webify.tools/en/image-tools/resize-image): Set an exact width and height in pixels when the destination asks for dimensions rather than a file size.
 - [Image Converter](https://webify.tools/en/image-tools/convert-image): Change JPEG, PNG, and WebP when the limit is about format rather than bytes.
 - [PNG Optimizer](https://webify.tools/en/image-tools/png-optimizer): Optimize a static PNG losslessly when the pixels and transparency must stay the same.
-- [Compress Images with pngdeer](https://webify.tools/en/image-tools/compress-image-with-pngdeer): Balance visual quality and file size for PNG, animated APNG, and JPEG when some visual change is acceptable.
+- [Compress Images with slimdeer](https://webify.tools/en/image-tools/compress-images-with-slimdeer): Balance visual quality and file size for PNG, animated APNG, and JPEG when some visual change is acceptable.
 
 ##### Resize Image
 
@@ -1126,25 +1235,43 @@ Try the original file again in a browser with Worker support. If the encoding st
 - [Image Converter](https://webify.tools/en/image-tools/convert-image): Convert a JPG, PNG or WebP after the HEIC source has been decoded.
 - [Compress Image](https://webify.tools/en/image-tools/compress-image): Reduce the converted JPEG for a site with a file-size limit.
 
-##### Compress Images with pngdeer
+##### Compress Images with slimdeer
 
-- Canonical URL: [https://webify.tools/en/image-tools/compress-image-with-pngdeer](https://webify.tools/en/image-tools/compress-image-with-pngdeer)
-- Title: Compress Images with pngdeer Online | Webify
-- Description: Compress PNG, APNG and JPEG images locally with pngdeer. Automatic quality, original-format downloads and no image uploads.
+- Canonical URL: [https://webify.tools/en/image-tools/compress-images-with-slimdeer](https://webify.tools/en/image-tools/compress-images-with-slimdeer)
+- Title: Compress Images with slimdeer — Free Online Compression | Webify
+- Description: Compress images with slimdeer, formerly pngdeer. Automatically balance file size and visual quality directly in your browser. No uploads required.
 
 - Status: Available
 - Category: Image Tools
-- Purpose: Compress PNG, animated APNG and JPEG images with automatic perceptual quality optimization, entirely in your browser.
-- Input formats: PNG, APNG or JPEG. One file at a time.
+- Purpose: Automatically compress images with the open-source slimdeer engine, directly in your browser.
+- Input formats: One PNG, animated APNG or 8-bit RGB or grayscale JPEG at a time.
 - Output: Compressed PNG/APNG or JPEG in the original format; original bytes when no smaller.
 - How to use: Choose an image, compress with automatic quality, preview the result, and download.
 - Limitations: Up to 10 MiB, 8192 pixels per side and 4 million pixels (canvas pixels × frame count for APNG). Lossy compression may change colors or transparency. CMYK JPEG is not supported. Requires WebAssembly, Workers and sufficient memory. WebP is an upstream output option, not a supported input here.
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
-###### Powered by pngdeer
+**ONE TOOL, ONE STORY**
 
-pngdeer is an open-source PNG compression engine written in Rust. It uses perceptual quality metrics to find a balance between image quality and file size.
+###### Why we built this tool
+
+While building Webify, we're always looking for better ways to solve everyday problems. Sometimes, the best solution already exists in the open-source community.
+
+One project that caught our attention was pngdeer, an open-source image compression engine developed by heydeer. What interested us was its approach to compression: instead of asking users to guess the right quality settings, it automatically searches for a balance between file size and visual quality.
+
+We decided to bring this engine into Webify, making it available alongside our other image tools. No command line, no installation, and no need to upload your images.
+
+The original project has since been renamed to slimdeer, and we've updated our tool to reflect its new name.
+
+Not every tool needs to be built from scratch. Sometimes, building something useful means bringing existing work to more people and giving credit to the developers who made it possible.
+
+Powered by Open Source · slimdeer (formerly pngdeer) · Developed by heydeer · MIT License
+
+[View slimdeer on GitHub](https://github.com/heydeer/slimdeer)
+
+Compress Images with slimdeer is a browser-based image compression tool on Webify powered by the open-source slimdeer project, formerly known as pngdeer. It automatically searches for a balance between image size and visual quality while processing supported images locally on the user's device.
+
+The underlying compression engine is developed by heydeer and distributed under the MIT License.
 
 ###### Frequently asked questions
 
@@ -1152,11 +1279,11 @@ pngdeer is an open-source PNG compression engine written in Rust. It uses percep
 
 If the compressed file takes up as much space or more, the preview and download use the original bytes. A file that was already optimized can reach this outcome.
 
-**How does pngdeer compress PNG images?**
+**How does slimdeer compress PNG images?**
 
 It searches color palettes and dithering options, scores candidates using perceptual quality metrics, and selects a small result that meets its automatically chosen quality target.
 
-**Is pngdeer compression lossy?**
+**Is slimdeer compression lossy?**
 
 Yes. Color quantization may change colors and transparency. Preview the result before using it, and keep your original when exact pixels matter.
 
@@ -1164,13 +1291,19 @@ Yes. Color quantization may change colors and transparency. Preview the result b
 
 No. Your PNG is processed in a local browser Worker. The page and engine assets load from the site; image contents, filenames and metadata are not uploaded or saved.
 
-**What is the difference between pngdeer and lossless PNG optimization?**
+**What is the difference between slimdeer and lossless PNG optimization?**
 
-pngdeer can change pixel values to reduce file size. Lossless PNG optimization preserves decoded pixels by optimizing the encoding. Use PNG Optimizer when exact pixels are required.
+slimdeer can change pixel values to reduce file size. Lossless PNG optimization preserves decoded pixels by optimizing the encoding. Use PNG Optimizer when exact pixels are required.
 
 **Which input formats are supported?**
 
-pngdeer supports PNG, animated APNG and JPEG input. This tool keeps the source format and preserves APNG animation.
+slimdeer supports PNG, animated APNG and JPEG input. This tool keeps the source format and preserves APNG animation.
+
+**Is slimdeer the same project as pngdeer?**
+
+Yes. The original open-source project developed by heydeer was called pngdeer before version 0.3.0. It has since been renamed to slimdeer. Webify has updated the tool's name to reflect this change.
+
+This naming update does not necessarily mean that Webify has upgraded to the latest version of the compression engine. Webify still uses version 0.2.1.
 
 ##### PNG Optimizer
 
@@ -1200,7 +1333,7 @@ The optimizer can keep embedded metadata, and falling back to the original keeps
 
 ###### Related tools
 
-- [Compress Images with pngdeer](https://webify.tools/en/image-tools/compress-image-with-pngdeer): Try the APNG-compatible option when a visual change is acceptable.
+- [Compress Images with slimdeer](https://webify.tools/en/image-tools/compress-images-with-slimdeer): Try the APNG-compatible option when a visual change is acceptable.
 - [Remove Metadata](https://webify.tools/en/privacy-tools/remove-metadata): Strip nonessential metadata from a static image before sharing it.
 - [Compress Image to Target Size](https://webify.tools/en/image-tools/compress-image-to-target-size): When lossless optimization is not small enough, set a target size and try another format or smaller dimensions.
 
@@ -1260,6 +1393,20 @@ Yes. A PNG may store an alpha channel even when every visible pixel is opaque. T
 - Limitations: Static artwork only. SVG cleanup keeps common vector shapes, gradients, clips, and simple styles. Scripts, animation, external resources, embedded images, and effects such as filters and masks are removed. SVGs with DTDs or excessive complexity are rejected. Small raster images may look soft when enlarged.
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+**ONE TOOL, ONE STORY**
+
+###### Why we built this tool
+
+Launching a new website involves a surprisingly long list of small tasks. You've designed the pages, written the code, connected the domain, and set up deployment. Then there's one more thing to prepare: the favicon.
+
+You already have a logo, but you still need to turn it into icons of different sizes and formats for browsers and other platforms. It's not particularly difficult, just repetitive. And when you're building multiple websites, you find yourself doing the same thing over and over again.
+
+We built Favicon Generator to take that small task off the launch checklist. Start with an existing logo, generate the icon assets you need, and download them directly from your browser.
+
+It's a small tool for a small job, but those little time savings add up when you're building things regularly.
+
+One logo. One less thing to worry about before launch.
 
 ###### How to Create a Favicon
 
@@ -2060,6 +2207,22 @@ H.264 MP4 and VP8/VP9 WebM are checked using their contents and actual browser d
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
+**ONE TOOL, ONE STORY**
+
+###### Why we built this tool
+
+I was working on an AI video face-swapping app and building an API for its video playlist. Each video needed a cover image to display on the page.
+
+I wanted to choose a specific frame from each video rather than simply use the first frame. After all, the first frame isn't necessarily the one that best represents the video.
+
+All I really needed was a simple tool that would let me browse through a video, pick the right moment, and save it as an image. So I built Video Frame Extractor.
+
+Unfortunately, the app was eventually taken down. But the little tool I built for it lives on in Webify.
+
+The original app is gone, but the tool still has a purpose.
+
+Walter Sun — Founder of Webify
+
 ###### Choose a time interval or a target count
 
 - Use the interval when you need an image at a regular time step, such as one every two seconds. Sampling starts at the beginning. Increase the interval if the planned count exceeds 100.
@@ -2281,6 +2444,20 @@ The first H.264 video stream in MP4 or VP8/VP9 stream in WebM is copied. Only th
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
+**ONE TOOL, ONE STORY**
+
+###### Why we built this tool
+
+AI has become part of our everyday development workflow. When something breaks, one of the quickest ways to get help is to copy an error message, a configuration file, or a few lines of logs into an AI chat.
+
+But when you're focused on fixing a bug, it's easy to overlook what's inside that text. An API key, an access token, an email address, or other sensitive information can end up being shared along with the problem you're trying to solve.
+
+Manually searching through hundreds of lines of text is tedious. And uploading sensitive text to another online service just to redact it doesn't make much sense either.
+
+That's why we built Sensitive Text Redactor. It helps you identify and redact sensitive information directly in your browser, so you can review the text before sharing it with AI tools, technical communities, or anyone else.
+
+Share the problem, not your secrets.
+
 ###### What Is Sensitive Text Redaction?
 
 Text redaction removes or masks private details before sharing a message, support ticket, log, or document. This tool detects candidates in your browser and keeps detection separate from the decisions you review.
@@ -2337,6 +2514,20 @@ Use Prepare offline use while online to cache the application resources for thes
 - Limitations: 10 MiB input; 2 million UTF-16 code units; 500,000 per structured segment; 10,000 matches; 100,000 cells and 64 sheets. ZIP: 64 MiB expanded, 12 MiB per entry, ratio 200. Tasks time out after 30 seconds. Office layout and unsupported objects may be lost; images are not OCR-scanned.
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+**ONE TOOL, ONE STORY**
+
+###### Why we built this tool
+
+Sometimes, solving a problem means sharing an entire file. It could be a server log sent to technical support, a configuration file shared with another developer, or exported data needed by a colleague.
+
+But these files often contain more information than the recipient actually needs. Email addresses, API keys, access tokens, and other sensitive details can be buried among hundreds or thousands of lines. Manually reviewing every line takes time, and it's easy to miss something.
+
+We wanted a way to prepare files for sharing without sending their original contents to another server. After all, uploading a sensitive file just to remove sensitive information seems counterintuitive.
+
+That's why we built Sensitive File Redactor. It helps you identify and redact sensitive information locally in your browser, giving you the opportunity to review the processed file before sharing it.
+
+Share what matters. Keep the rest private.
 
 ###### What Is Sensitive File Redaction?
 
@@ -2555,6 +2746,24 @@ Dimensions come from the image itself. The camera may have saved no tags, or a p
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
+**ONE TOOL, ONE STORY**
+
+###### Why we built this tool
+
+Whenever a new open-weight language model comes out, there's one question that many people immediately want to answer: can I run it on my computer?
+
+Model announcements tell us about parameter counts, benchmarks, and capabilities. But figuring out how much memory a model actually needs isn't always straightforward. Quantization, context length, and runtime overhead all affect the answer.
+
+While designing this tool, we realized that there were actually two different questions worth answering.
+
+The first is how much memory you need to run a particular model. The second is which models you can run with the hardware you already have.
+
+Not everyone wants to buy a new GPU just to experiment with local AI. Sometimes, you simply want to know what your existing computer is capable of.
+
+That's why we built Local LLM Hardware Calculator with both directions in mind. You can estimate the memory requirements of a model or explore which models might fit within your available memory.
+
+Start with the hardware you already own.
+
 ###### How to use the calculator
 
 1. Choose your hardware type and enter the memory you can dedicate to inference.
@@ -2623,6 +2832,24 @@ They are estimates. Actual memory varies with backend buffers, cache layout, bat
 
 **Privacy:** Package lists, IP addresses and ports stay in this browser tab. Enter pairing codes only in your terminal. The page needs network access to load.
 
+**ONE TOOL, ONE STORY**
+
+###### Why we built this tool
+
+The idea for this tool came from helping a relative fix their TV.
+
+Cleaning up an Android TV sounds simple enough. But once you start looking at preinstalled apps, package names, and ADB commands, things quickly become more complicated than expected.
+
+Finding a command to disable an app is relatively easy. Knowing which apps you can disable without affecting the features you actually use is a different matter. And if something stops working, you need a way to undo the changes.
+
+That's why I built Android TV Debloat. I wanted to make the process easier to understand, from connecting your computer to the TV through ADB to reviewing the package list you paste here and preparing commands for disabling and restoring apps.
+
+You shouldn't need to become an Android developer just to manage the apps on your own TV.
+
+Before you disable an app, know how to bring it back.
+
+Walter Sun — Founder of Webify
+
 ###### Debloat your Android TV with ADB
 
 ###### How to connect Android TV using ADB
@@ -2679,7 +2906,7 @@ No. Webify prepares commands and scripts. You run them in your own terminal.
 
 No. The package list and connection fields are processed in this browser tab.
 
-### 简体中文 (zh-cn) — 58 pages
+### 简体中文 (zh-cn) — 59 pages
 
 #### General Information
 
@@ -3056,6 +3283,115 @@ Webify 优先支持能够在浏览器中可靠、本地处理的格式。某些�
 
 Token 总量反映与各提交日期关联的开发用量。
 
+##### 面向 AI 智能体的 Webify
+
+- Canonical URL: [https://webify.tools/zh-cn/mcp](https://webify.tools/zh-cn/mcp)
+- Title: Webify MCP — 让 AI 智能体在本地浏览器中使用工具
+- Description: 了解 Webify MCP 的设计。AI 智能体可通过远程查询找到工具，按照结构化步骤操作获授权的本地浏览器，在设备上处理文件。
+
+**Webify MCP · 开发中**
+
+通过模型上下文协议（MCP），让 AI 智能体使用 Webify 的浏览器工具。智能体找到合适的工具后，按照结构化的操作步骤，在本地浏览器中处理文件。
+
+###### 一套工具，两种使用方式
+
+- 手动操作: 在浏览器里打开 Webify，选择工具，直接处理文件。
+- 智能体操作: 智能体通过 MCP 查找工具，再借助已获授权的浏览器自动化环境，按照结构化步骤操作。
+
+###### 工作流程
+
+Webify MCP 仍在开发中。按照计划，远程服务器提供工具信息和操作步骤，智能体复用现有的 Webify 工具页和处理逻辑。
+
+1. **查找工具** — 智能体通过 MCP 找到合适的 Webify 工具。
+2. **了解用法** — 获取工具支持的参数和按顺序编排的操作步骤。
+3. **执行操作** — 通过已获授权的浏览器自动化环境操作工具页。
+4. **保存结果** — 在本地浏览器中处理文件，将结果保存在本机。
+
+###### 让智能体少花 Token 摸索页面
+
+传统浏览器自动化往往需要智能体反复查看页面、查找控件，再推断下一步操作。Webify MCP 计划直接提供结构化的操作步骤，减少不必要的探索和推理。
+
+###### 你的文件和浏览器，由你掌控。
+
+按照设计，Webify MCP 提供工具查询和操作说明，无需接收文件。对于支持本地处理的流程，文件由本地浏览器处理，无需传到 Webify 服务器。
+
+- 本地浏览器处理
+- 文件无需上传至 Webify
+- 由用户控制权限
+- 操作步骤可供检查
+
+###### 安全与信任
+
+- Webify MCP 无需直接访问你的本地文件系统。
+- 智能体可以访问哪些浏览器和文件，取决于你授予的权限和它的运行环境。
+- 操作说明描述的是浏览器内的交互，无需以系统级权限运行独立的远程脚本。
+- 智能体默认应保留原文件，将结果另存为新文件。
+- Webify 不会绕过浏览器的安全限制或智能体的审批要求。
+- 远程或云端浏览器运行在其他设备上。在那里打开文件，文件可能会离开你的设备。
+- 第三方智能体和浏览器自动化服务商可能有各自的数据处理与遥测政策。
+
+[隐私政策](https://webify.tools/zh-cn/privacy)
+
+###### 流程示例
+
+“帮我压缩 assets 文件夹里的图片。”
+
+本页仅演示操作思路，不会执行自动化任务。现有图片压缩工具一次处理一张图片。
+
+1. 通过 MCP 找到图片压缩工具。
+2. 获取操作步骤。
+3. 打开对应的 Webify 工具页。
+4. 逐张选择已获授权的本地图片。
+5. 为 JPEG 或 WebP 设置画质。PNG 采用无损优化。
+6. 在浏览器中处理图片。
+7. 将压缩后的副本保存在本地，保留原图。
+
+###### 浏览器自动化兼容性
+
+以下环境计划纳入测试。其他能让智能体在授权范围内操作浏览器的环境也可能适用。
+
+- Playwright MCP — 待验证
+- Playwright CLI / SDK — 待验证
+- Chrome DevTools MCP — 待验证
+
+###### 常见问题
+
+**什么是 Webify MCP？**
+
+Webify MCP 计划让 AI 智能体通过模型上下文协议（MCP）查找并使用 Webify 的浏览器工具。手动操作和智能体操作共用同一套页面与处理逻辑。
+
+**Webify MCP 如何工作？**
+
+智能体向 MCP 服务器查询工具、参数和操作步骤，了解要按什么顺序使用哪些控件，再在你授权的浏览器里执行。
+
+**Webify MCP 会上传我的文件吗？**
+
+按设计，MCP 请求不包含文件内容。支持本地处理的工具在本地浏览器中处理文件。加载页面和资源仍会产生网络请求。
+
+**Webify MCP 能访问我的本地文件吗？**
+
+MCP 服务器不会直接访问你的文件系统。智能体或浏览器可能有权读取你授权的文件。开始前请核对权限范围。
+
+**我需要安装 Webify 软件包吗？**
+
+目前没有可安装的 Webify MCP 软件包。计划复用智能体已有的浏览器自动化环境，该环境本身可能需要配置。
+
+**将支持哪些智能体和浏览器？**
+
+计划支持能使用 MCP 并操作已授权浏览器的智能体。尚未验证任何具体的智能体与浏览器组合。
+
+**Webify MCP 如何减少 Token 消耗？**
+
+操作步骤可以直接说明在哪里调整画质、如何保存结果，让智能体少做几次页面检查。实际用量取决于智能体和具体任务。
+
+**如果我的智能体使用云端浏览器，会发生什么？**
+
+文件在浏览器所在的设备上处理。云服务商可能会接收文件和结果，使用前请查看其存储、日志和删除政策。
+
+**现在可以使用 Webify MCP 吗？**
+
+暂时还不行。Webify MCP 仍在开发中，目前没有可连接的公开服务器。你可以直接在浏览器中使用已有的 Webify 工具。
+
 #### Category Pages
 
 ##### 精选工具
@@ -3153,7 +3489,7 @@ Token 总量反映与各提交日期关联的开发用量。
 
 **可以压缩动图吗？**
 
-本工具处理静态图片，会拒绝动态 PNG（APNG）和动态 WebP。如果要处理 APNG，可以使用下方的 pngdeer 工具。
+本工具处理静态图片，会拒绝动态 PNG（APNG）和动态 WebP。如果要处理 APNG，可以使用下方的 slimdeer 工具。
 
 **我的图片会被上传吗？**
 
@@ -3170,7 +3506,7 @@ JPEG 和 WebP 会重新编码，原图中的 EXIF 等元数据可能丢失。PNG
 ###### 相关工具
 
 - [PNG 优化](https://webify.tools/zh-cn/image-tools/png-optimizer): 专门无损优化静态 PNG，适合必须保留解码像素和透明度的素材。
-- [使用 pngdeer 压缩图片](https://webify.tools/zh-cn/image-tools/compress-image-with-pngdeer): 为 PNG、动态 APNG 和 JPEG 自动平衡视觉质量与文件大小，适合能接受一定视觉变化的素材。
+- [使用 slimdeer 压缩图片](https://webify.tools/zh-cn/image-tools/compress-images-with-slimdeer): 为 PNG、动态 APNG 和 JPEG 自动平衡视觉质量与文件大小，适合能接受一定视觉变化的素材。
 - [调整图片尺寸](https://webify.tools/zh-cn/image-tools/resize-image): 调整图片的像素宽高，使它符合指定尺寸或排版要求。
 - [Favicon 生成器](https://webify.tools/zh-cn/favicon-generator): 用标志制作浏览器图标、Apple 主屏幕图标和 PWA 图标。
 - [图片配色提取](https://webify.tools/zh-cn/image-tools/palette-extractor): 从照片或图形中提取主要颜色。
@@ -3260,7 +3596,7 @@ JPEG 和 WebP 会重新编码，原图中的 EXIF 等元数据可能丢失。PNG
 - [调整图片尺寸](https://webify.tools/zh-cn/image-tools/resize-image): 当对方要求的是像素宽高而不是文件大小时，设置精确尺寸。
 - [图片转换](https://webify.tools/zh-cn/image-tools/convert-image): 限制来自格式而不是字节数时，在 JPEG、PNG 和 WebP 之间转换。
 - [PNG 优化](https://webify.tools/zh-cn/image-tools/png-optimizer): 需要像素和透明度保持不变时，对静态 PNG 做无损优化。
-- [使用 pngdeer 压缩图片](https://webify.tools/zh-cn/image-tools/compress-image-with-pngdeer): 可以接受一定画面变化时，为 PNG、动态 APNG 和 JPEG 平衡画质与体积。
+- [使用 slimdeer 压缩图片](https://webify.tools/zh-cn/image-tools/compress-images-with-slimdeer): 可以接受一定画面变化时，为 PNG、动态 APNG 和 JPEG 平衡画质与体积。
 
 ##### 调整图片尺寸
 
@@ -3690,25 +4026,43 @@ PNG 是 1024 × 1024 像素的图片，适合分享或插入文档。SVG 是矢�
 - [图片转换](https://webify.tools/zh-cn/image-tools/convert-image): 将解码后得到的 JPG 转成 PNG 或 WebP 等格式。
 - [压缩图片](https://webify.tools/zh-cn/image-tools/compress-image): 平台限制文件大小时，进一步压缩转换后的 JPEG。
 
-##### 使用 pngdeer 压缩图片
+##### 使用 slimdeer 压缩图片
 
-- Canonical URL: [https://webify.tools/zh-cn/image-tools/compress-image-with-pngdeer](https://webify.tools/zh-cn/image-tools/compress-image-with-pngdeer)
-- Title: pngdeer 在线图片压缩：PNG、APNG、JPEG | Webify
-- Description: 使用 pngdeer 在本地压缩 PNG、APNG 动画和 JPEG。自动选择画质，保留原格式下载，无需上传图片。
+- Canonical URL: [https://webify.tools/zh-cn/image-tools/compress-images-with-slimdeer](https://webify.tools/zh-cn/image-tools/compress-images-with-slimdeer)
+- Title: 使用 slimdeer 免费在线压缩图片 | Webify
+- Description: 使用 slimdeer（原名 pngdeer）压缩图片。直接在浏览器中自动平衡文件大小与画质，无需上传。
 
 - Status: Available
 - Category: 图片工具
-- Purpose: 使用 pngdeer 自动优化感知画质，压缩 PNG、APNG 动画和 JPEG 图片，全程在浏览器本地完成。
-- 输入格式: PNG、APNG 或 JPEG，一次一个文件。
+- Purpose: 使用开源 slimdeer 引擎，在浏览器中自动压缩图片。
+- 输入格式: 一次可选择一张 PNG、APNG 动画或 8 位 RGB／灰度 JPEG 图片。
 - 输出结果: 保留原格式的 PNG/APNG 或 JPEG；结果未变小时保留原始文件。
 - 使用方法: 选择图片，使用自动画质压缩，预览结果后下载。
 - 限制: 最大 10 MiB、单边 8192 像素、总计 400 万像素（APNG 按画布像素 × 帧数计算）。有损压缩可能改变颜色和透明度。不支持 CMYK JPEG。需要 WebAssembly、Worker 和足够内存。WebP 是上游输出选项，不是此工具支持的输入格式。
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
-###### 由 pngdeer 驱动
+**ONE TOOL, ONE STORY**
 
-pngdeer 是使用 Rust 编写的开源 PNG 压缩引擎，通过感知画质指标平衡图片质量与文件大小。
+###### 为什么我们开发了这个工具
+
+在开发 Webify 的过程中，我们一直在寻找解决日常问题的更好方式。有时候，优秀的解决方案早已存在于开源社区中。
+
+pngdeer 就是其中一个吸引我们注意的项目。这是由 heydeer 开发的开源图片压缩引擎。它的压缩思路很有意思：不需要用户反复猜测应该设置怎样的压缩质量，而是自动寻找文件大小与视觉质量之间的平衡。
+
+于是，我们决定将这个压缩引擎集成到 Webify 中，让用户可以像使用其他图片工具一样直接使用它。不需要命令行，不需要安装软件，也不需要上传图片。
+
+后来，原始项目正式更名为 slimdeer，我们也将 Webify 中的工具更新为新的名称。
+
+并不是每一个工具都需要从头开发。有时候，让已有的优秀技术被更多人使用，并向创造这些技术的开发者致谢，本身就是一件有价值的事情。
+
+开源项目支持 · slimdeer（原名 pngdeer）· 由 heydeer 开发 · MIT 许可证
+
+[在 GitHub 上查看 slimdeer](https://github.com/heydeer/slimdeer)
+
+「使用 slimdeer 压缩图片」是 Webify 集成开源项目 slimdeer（原名 pngdeer）提供的浏览器工具。它在用户设备上处理支持的图片格式，自动寻找文件大小与画质之间的平衡。
+
+底层压缩引擎由 heydeer 开发，采用 MIT 许可证。
 
 ###### 常见问题
 
@@ -3716,11 +4070,11 @@ pngdeer 是使用 Rust 编写的开源 PNG 压缩引擎，通过感知画质指�
 
 如果压缩结果等于或大于原文件，预览和下载都使用原文件数据。已优化过的图片可能出现这种情况。
 
-**pngdeer 如何压缩 PNG？**
+**slimdeer 如何压缩 PNG？**
 
 它搜索不同调色板和抖动方案，通过感知画质指标评估候选结果，选择满足自动画质目标的较小文件。
 
-**pngdeer 是有损压缩吗？**
+**slimdeer 是有损压缩吗？**
 
 是。颜色量化可能改变颜色和透明度。使用前请预览结果；需要像素完全一致时，请保留原图。
 
@@ -3728,13 +4082,19 @@ pngdeer 是使用 Rust 编写的开源 PNG 压缩引擎，通过感知画质指�
 
 不会。PNG 在浏览器本地 Worker 中处理。网页和引擎资源会从网站加载，但图片内容、文件名和元数据不会上传或保存。
 
-**pngdeer 与 PNG 无损优化有什么区别？**
+**slimdeer 与 PNG 无损优化有什么区别？**
 
-pngdeer 可以通过改变像素值缩小文件，无损优化则通过改进编码保留解码后的像素。需要像素完全一致时，请使用 PNG Optimizer。
+slimdeer 可以通过改变像素值缩小文件，无损优化则通过改进编码保留解码后的像素。需要像素完全一致时，请使用 PNG Optimizer。
 
 **支持哪些输入格式？**
 
-pngdeer 支持 PNG、APNG 动画和 JPEG 输入。本工具保留原格式，并保留 APNG 动画。
+slimdeer 支持 PNG、APNG 动画和 JPEG 输入。本工具保留原格式，并保留 APNG 动画。
+
+**slimdeer 和 pngdeer 是同一个项目吗？**
+
+是的。由 heydeer 开发的原始开源项目在 v0.3.0 之前名为 pngdeer，之后正式更名为 slimdeer。Webify 同步更新了工具名称。
+
+此次名称更新并不意味着 Webify 已经升级至压缩引擎的最新版本。目前使用的仍是 0.2.1 版。
 
 ##### PNG 优化
 
@@ -3764,7 +4124,7 @@ pngdeer 支持 PNG、APNG 动画和 JPEG 输入。本工具保留原格式，并
 
 ###### 相关工具
 
-- [使用 pngdeer 压缩图片](https://webify.tools/zh-cn/image-tools/compress-image-with-pngdeer): 需要处理 APNG 且能接受画面变化时，使用支持动图的压缩工具。
+- [使用 slimdeer 压缩图片](https://webify.tools/zh-cn/image-tools/compress-images-with-slimdeer): 需要处理 APNG 且能接受画面变化时，使用支持动图的压缩工具。
 - [移除元数据](https://webify.tools/zh-cn/privacy-tools/remove-metadata): 分享静态图片前，移除不必要的元数据。
 - [压缩图片到指定大小](https://webify.tools/zh-cn/image-tools/compress-image-to-target-size): 无损优化后仍然太大时，设定目标大小，或改用其他格式、缩小尺寸。
 
@@ -3824,6 +4184,20 @@ pngdeer 支持 PNG、APNG 动画和 JPEG 输入。本工具保留原格式，并
 - 限制: 处理静态图稿。SVG 清理保留常用矢量形状、渐变、裁切和简单样式，移除脚本、动画、外部资源、嵌入图片及滤镜和蒙版等效果。含 DTD 或过于复杂的 SVG 无法处理。小尺寸位图放大后可能模糊。
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+**ONE TOOL, ONE STORY**
+
+###### 为什么我们开发了这个工具
+
+发布一个新网站，需要完成许多看似不起眼的小任务。页面设计好了，代码写完了，域名绑定了，部署也配置好了。最后，还有一件事情需要处理：准备 Favicon。
+
+你明明已经有了 Logo，却仍然需要为浏览器和其他平台生成不同尺寸、不同格式的图标。这件事并不难，只是有些重复。当你同时开发多个网站时，就会发现自己一直在重复同样的操作。
+
+于是我们开发了 Favicon Generator，希望从网站发布清单中减少这一项繁琐的小任务。使用已有的 Logo，生成所需的图标资源，然后直接从浏览器下载。
+
+这是一个解决小问题的小工具，但对于经常开发新产品的人来说，这些节省下来的时间会慢慢积累起来。
+
+一个 Logo，让网站上线前少操心一件事。
 
 ###### 如何制作网站图标
 
@@ -4624,6 +4998,22 @@ TXT：默认按 UTF-8 读取，带 BOM 时也识别 UTF-16LE 或 UTF-16BE；Wind
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
+**ONE TOOL, ONE STORY**
+
+###### 为什么我们开发了这个工具
+
+之前我开发过一款 AI 视频换脸 App。当时正在开发一个视频播放列表的 API，需要为每个视频准备一张封面图片，展示在页面上。
+
+我希望能够从视频中挑选某一帧作为封面，而不是直接使用视频的第一帧。毕竟，第一帧并不一定是最能代表视频内容的画面。
+
+我真正需要的只是一个简单的小工具，可以浏览视频、找到合适的画面，然后将这一帧保存为图片。于是，我开发了 Video Frame Extractor。
+
+可惜的是，那款 App 后来被下架了，但当初为了它开发的这个小工具，却在 Webify 中保留了下来。
+
+原来的 App 已经不在了，但这个工具依然有它的用处。
+
+Walter Sun — Webify 创始人
+
 ###### 按时间间隔或目标张数提取
 
 - 需要定时截取画面时，选择时间间隔，例如每隔两秒提取一张。从视频开头开始采样。如果预计超过 100 张，请增大间隔。
@@ -4845,6 +5235,20 @@ LUFS 用于衡量一段时间内感知到的响度。−16 LUFS 比 −24 LUFS �
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
+**ONE TOOL, ONE STORY**
+
+###### 为什么我们开发了这个工具
+
+AI 已经成为我们日常开发工作的一部分。当程序出现问题时，最快的求助方式之一，就是将报错信息、配置文件或者几行运行日志复制到 AI 对话中。
+
+但当你专注于解决 Bug 时，很容易忽略这些文本中究竟包含了什么。API Key、Access Token、邮箱地址或其他敏感信息，可能会随着你要解决的问题一起被发送出去。
+
+手动检查几百行文本是一件繁琐的事情。而为了给敏感文本脱敏，先把它上传到另一个在线服务，似乎也不太合理。
+
+这就是我们开发 Sensitive Text Redactor 的原因。它帮助你直接在浏览器中识别和遮盖敏感信息，让你在将文本分享给 AI 工具、技术社区或其他人之前，有机会重新检查这些内容。
+
+分享你的问题，而不是你的秘密。
+
 ###### 什么是敏感文本脱敏？
 
 文本脱敏是在分享消息、工单、日志或文档前，移除或遮蔽隐私信息。本工具在浏览器中检测候选项，将检测与人工决定分开处理。
@@ -4901,6 +5305,20 @@ LUFS 用于衡量一段时间内感知到的响度。−16 LUFS 比 −24 LUFS �
 - 限制: 输入最大 10 MiB；200 万 UTF-16 码元，结构化片段最多 50 万；1 万命中、10 万单元格、64 张工作表。ZIP 解压后总计 64 MiB、单项 12 MiB、压缩比 200。任务 30 秒超时。Office 排版和不支持的对象可能丢失，不识别图片内文字。
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+**ONE TOOL, ONE STORY**
+
+###### 为什么我们开发了这个工具
+
+有时候，为了解决一个问题，我们需要分享整个文件。可能是发送给技术支持的服务器日志、与其他开发者共享的配置文件，也可能是同事需要的一份导出数据。
+
+但这些文件往往包含了比接收者实际需要更多的信息。邮箱地址、API Key、Access Token 和其他敏感信息，可能隐藏在成百上千行内容中。逐行检查不仅耗费时间，也很容易出现遗漏。
+
+我们希望有一种方式，可以在不将原始文件发送到其他服务器的情况下，完成文件共享前的脱敏处理。毕竟，为了移除敏感信息而先上传敏感文件，本身就有些不合理。
+
+这就是我们开发 Sensitive File Redactor 的原因。它帮助你直接在浏览器本地识别和遮盖敏感信息，让你在分享文件之前，有机会检查处理后的内容。
+
+分享必要的信息，保护其余的隐私。
 
 ###### 什么是敏感文件脱敏？
 
@@ -5119,6 +5537,24 @@ JSON 使用 AST 偏移和字符串转义。未修改的数字、布尔值保持�
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
+**ONE TOOL, ONE STORY**
+
+###### 为什么我们开发了这个工具
+
+每当一个新的开放权重大语言模型发布时，很多人首先想知道的就是：我的电脑能运行这个模型吗？
+
+模型发布时通常会介绍参数规模、基准测试成绩和各种能力，但想弄清楚一个模型实际需要多少内存或显存，并没有那么简单。量化方式、上下文长度以及运行时的额外开销，都会影响最终结果。
+
+在设计这个工具时，我们意识到，其实有两个不同的问题值得回答。
+
+第一个是，运行某个模型需要多少内存或显存。第二个是，利用自己已经拥有的硬件，可以运行哪些模型。
+
+并不是每个人都愿意为了体验本地 AI 而购买一张新的显卡。有时候，我们只是想知道自己手上的电脑究竟能够做到什么。
+
+这就是为什么我们在开发 Local LLM Hardware Calculator 时，同时设计了两个方向的计算。你既可以估算指定模型的内存需求，也可以根据现有硬件探索可能适合运行的模型。
+
+从你已经拥有的硬件开始。
+
 ###### 如何使用计算器
 
 1. 选择硬件类型，填写可用于推理的内存容量。
@@ -5187,6 +5623,24 @@ JSON 使用 AST 偏移和字符串转义。未修改的数字、布尔值保持�
 
 **隐私:** 软件包列表、IP 地址和端口保留在当前浏览器标签页中。只在终端输入配对码。加载此页面需要网络。
 
+**ONE TOOL, ONE STORY**
+
+###### 为什么我们开发了这个工具
+
+这个工具的灵感，来自一次帮亲戚修电视的经历。
+
+清理一台 Android TV 听起来并不复杂，但当你开始接触各种预装应用、应用包名和 ADB 命令时，就会发现事情比想象中麻烦得多。
+
+找到一条禁用应用的命令并不难，难的是判断哪些应用可以禁用，又不会影响自己平时使用的功能。如果某项功能出现问题，你还需要知道如何撤销之前的操作。
+
+于是我开发了 Android TV Debloat。我希望让整个过程更容易理解，从在电脑上通过 ADB 连接电视，到查看粘贴到网页里的应用包清单，再到准备禁用和恢复应用的命令。
+
+你不应该仅仅为了管理自己电视上的应用，就不得不成为一名 Android 开发者。
+
+在禁用一个应用之前，先弄清楚如何恢复它。
+
+Walter Sun — Webify 创始人
+
 ###### 通过 ADB 精简 Android TV 应用
 
 ###### 如何使用 ADB 连接 Android TV
@@ -5243,7 +5697,7 @@ ADB 可以更改电视的运行状态。请确认目标设备，核对软件包�
 
 不会。软件包列表和连接信息都在当前浏览器标签页中处理。
 
-### 繁體中文 (zh-tw) — 58 pages
+### 繁體中文 (zh-tw) — 59 pages
 
 #### General Information
 
@@ -5620,6 +6074,115 @@ Webify 優先支援能夠在瀏覽器中可靠、本機處理的格式。某些�
 
 Token 總量反映與各提交日期相關的開發用量。
 
+##### 為 AI 代理程式打造的 Webify
+
+- Canonical URL: [https://webify.tools/zh-tw/mcp](https://webify.tools/zh-tw/mcp)
+- Title: Webify MCP — 讓 AI 代理程式在本機瀏覽器使用工具
+- Description: 認識 Webify MCP 的設計。AI 代理程式可透過遠端查詢找到工具，依照結構化步驟操作獲授權的本機瀏覽器，在裝置上處理檔案。
+
+**Webify MCP · 開發中**
+
+透過模型上下文協定（MCP），讓 AI 代理程式使用 Webify 的瀏覽器工具。代理程式找到合適的工具後，依照結構化的操作步驟，在本機瀏覽器中處理檔案。
+
+###### 一套工具，兩種使用方式
+
+- 手動操作: 在瀏覽器開啟 Webify，選擇工具，直接處理檔案。
+- 由代理程式操作: 代理程式透過 MCP 尋找工具，再利用已獲授權的瀏覽器自動化環境，依照結構化步驟操作。
+
+###### 運作方式
+
+Webify MCP 仍在開發中。依照規劃，遠端伺服器提供工具資訊與操作步驟，代理程式沿用現有的 Webify 工具頁面和處理邏輯。
+
+1. **尋找工具** — 代理程式透過 MCP 找到合適的 Webify 工具。
+2. **瞭解用法** — 取得工具支援的參數與按順序編排的操作步驟。
+3. **執行操作** — 透過已獲授權的瀏覽器自動化環境操作工具頁面。
+4. **儲存結果** — 在本機瀏覽器處理檔案，將結果儲存在本機。
+
+###### 讓代理程式少花 Token 摸索頁面
+
+傳統的瀏覽器自動化往往需要代理程式反覆檢視頁面、尋找控制項，再推斷下一步。Webify MCP 規劃直接提供結構化的操作步驟，減少不必要的探索與推理。
+
+###### 你的檔案和瀏覽器，由你掌握。
+
+依照設計，Webify MCP 提供工具查詢和操作說明，無須接收檔案。支援本機處理的流程會在本機瀏覽器處理檔案，無須將檔案傳到 Webify 伺服器。
+
+- 在本機瀏覽器處理
+- 檔案無須上傳至 Webify
+- 由使用者掌控權限
+- 可檢視操作步驟
+
+###### 安全與信任
+
+- Webify MCP 無須直接存取你的本機檔案系統。
+- 代理程式可以存取哪些檔案和瀏覽器，取決於你授予的權限與執行環境。
+- 操作說明描述瀏覽器中的互動，無須以系統層級權限執行獨立的遠端指令碼。
+- 代理程式預設應保留原始檔案，將結果另存新檔。
+- Webify 不會略過瀏覽器的安全機制或代理程式的核准程序。
+- 遠端或雲端瀏覽器在其他裝置上執行。在那裡開啟檔案，檔案可能會離開你的裝置。
+- 第三方代理程式和瀏覽器自動化服務供應商可能有各自的資料處理與遙測政策。
+
+[隱私權政策](https://webify.tools/zh-tw/privacy)
+
+###### 流程範例
+
+「幫我壓縮 assets 資料夾裡的圖片。」
+
+本頁僅說明操作流程，不會執行自動化作業。目前的圖片壓縮工具一次處理一張圖片。
+
+1. 透過 MCP 找到圖片壓縮工具。
+2. 取得操作步驟。
+3. 開啟對應的 Webify 工具頁面。
+4. 逐一選取已獲授權的本機圖片。
+5. 設定 JPEG 或 WebP 的畫質。PNG 採用無損最佳化。
+6. 在瀏覽器中處理圖片。
+7. 將壓縮後的副本儲存在本機，保留原圖。
+
+###### 瀏覽器自動化相容性
+
+以下環境預計納入測試。其他可讓代理程式在授權範圍內操作瀏覽器的環境也可能適用。
+
+- Playwright MCP — 待驗證
+- Playwright CLI / SDK — 待驗證
+- Chrome DevTools MCP — 待驗證
+
+###### 常見問題
+
+**什麼是 Webify MCP？**
+
+Webify MCP 規劃讓 AI 代理程式透過模型上下文協定（MCP）尋找並使用 Webify 的瀏覽器工具。手動操作和代理程式操作共用相同的頁面與處理邏輯。
+
+**Webify MCP 如何運作？**
+
+代理程式向 MCP 伺服器查詢工具、參數與操作步驟，瞭解要依什麼順序使用哪些控制項，再到你授權的瀏覽器中執行。
+
+**Webify MCP 會上傳我的檔案嗎？**
+
+依照設計，MCP 請求不含檔案內容。支援本機處理的工具會在本機瀏覽器中處理檔案。載入網頁和資源仍會發出網路請求。
+
+**Webify MCP 能存取我的本機檔案嗎？**
+
+MCP 伺服器不會直接存取你的檔案系統。代理程式或瀏覽器可能有權讀取你授權的檔案。開始前請確認權限範圍。
+
+**需要安裝 Webify 套件嗎？**
+
+目前沒有可安裝的 Webify MCP 套件。規劃中的做法是沿用代理程式的瀏覽器自動化環境，該環境本身可能需要設定。
+
+**將支援哪些代理程式與瀏覽器？**
+
+預計支援可以使用 MCP 並操作已授權瀏覽器的代理程式。目前尚未驗證任何特定的代理程式與瀏覽器組合。
+
+**Webify MCP 如何減少 Token 用量？**
+
+操作步驟可以直接指出在哪裡調整畫質、如何儲存結果，讓代理程式減少檢視頁面的次數。實際用量取決於代理程式與工作內容。
+
+**如果代理程式使用雲端瀏覽器，會發生什麼事？**
+
+檔案會在瀏覽器所在的裝置上處理。雲端服務供應商可能收到檔案與結果，使用前請先查看其儲存、記錄與刪除政策。
+
+**現在可以使用 Webify MCP 嗎？**
+
+目前還不行。Webify MCP 仍在開發中，尚未提供可連線的公開伺服器。你可以直接在瀏覽器中使用現有的 Webify 工具。
+
 #### Category Pages
 
 ##### 精選工具
@@ -5717,7 +6280,7 @@ Token 總量反映與各提交日期相關的開發用量。
 
 **可以壓縮動畫圖片嗎？**
 
-本工具處理靜態圖片，會拒絕動態 PNG（APNG）和動態 WebP。APNG 可使用下方的 pngdeer 工具。
+本工具處理靜態圖片，會拒絕動態 PNG（APNG）和動態 WebP。APNG 可使用下方的 slimdeer 工具。
 
 **我的圖片會上傳嗎？**
 
@@ -5734,7 +6297,7 @@ JPEG 和 WebP 會重新編碼，原圖中的 EXIF 等中繼資料可能遺失。
 ###### 相關工具
 
 - [PNG 最佳化](https://webify.tools/zh-tw/image-tools/png-optimizer): 專門無損最佳化靜態 PNG，適合必須保留解碼像素和透明度的素材。
-- [使用 pngdeer 壓縮圖片](https://webify.tools/zh-tw/image-tools/compress-image-with-pngdeer): 自動平衡 PNG、動態 APNG 和 JPEG 的視覺品質與檔案大小，適合能接受些許視覺變化的素材。
+- [使用 slimdeer 壓縮圖片](https://webify.tools/zh-tw/image-tools/compress-images-with-slimdeer): 自動平衡 PNG、動態 APNG 和 JPEG 的視覺品質與檔案大小，適合能接受些許視覺變化的素材。
 - [調整圖片尺寸](https://webify.tools/zh-tw/image-tools/resize-image): 調整圖片的像素寬高，以符合指定尺寸或版面要求。
 - [Favicon 產生器](https://webify.tools/zh-tw/favicon-generator): 用標誌製作瀏覽器圖示、Apple 主畫面圖示和 PWA 圖示。
 - [圖片配色擷取](https://webify.tools/zh-tw/image-tools/palette-extractor): 從照片或圖形擷取主要顏色。
@@ -5824,7 +6387,7 @@ JPEG 和 WebP 會重新編碼，原圖中的 EXIF 等中繼資料可能遺失。
 - [調整圖片尺寸](https://webify.tools/zh-tw/image-tools/resize-image): 當對方要求的是像素寬高而不是檔案大小時，設定精確尺寸。
 - [圖片轉換](https://webify.tools/zh-tw/image-tools/convert-image): 限制來自格式而不是位元組數時，在 JPEG、PNG 和 WebP 之間轉換。
 - [PNG 最佳化](https://webify.tools/zh-tw/image-tools/png-optimizer): 需要像素和透明度保持不變時，對靜態 PNG 做無損最佳化。
-- [使用 pngdeer 壓縮圖片](https://webify.tools/zh-tw/image-tools/compress-image-with-pngdeer): 可以接受一定畫面變化時，為 PNG、動態 APNG 和 JPEG 平衡畫質與體積。
+- [使用 slimdeer 壓縮圖片](https://webify.tools/zh-tw/image-tools/compress-images-with-slimdeer): 可以接受一定畫面變化時，為 PNG、動態 APNG 和 JPEG 平衡畫質與體積。
 
 ##### 調整圖片尺寸
 
@@ -6254,25 +6817,43 @@ PNG 是 1024 × 1024 像素的圖片，適合分享或插入文件。SVG 是向�
 - [圖片轉換](https://webify.tools/zh-tw/image-tools/convert-image): 將解碼後的 JPG 轉成 PNG 或 WebP 等格式。
 - [壓縮圖片](https://webify.tools/zh-tw/image-tools/compress-image): 目的地有檔案大小限制時，進一步壓縮轉出的 JPEG。
 
-##### 使用 pngdeer 壓縮圖片
+##### 使用 slimdeer 壓縮圖片
 
-- Canonical URL: [https://webify.tools/zh-tw/image-tools/compress-image-with-pngdeer](https://webify.tools/zh-tw/image-tools/compress-image-with-pngdeer)
-- Title: pngdeer 線上圖片壓縮：PNG、APNG、JPEG | Webify
-- Description: 使用 pngdeer 在本機壓縮 PNG、APNG 動畫與 JPEG。自動選擇畫質，保留原格式下載，無須上傳圖片。
+- Canonical URL: [https://webify.tools/zh-tw/image-tools/compress-images-with-slimdeer](https://webify.tools/zh-tw/image-tools/compress-images-with-slimdeer)
+- Title: 使用 slimdeer 免費線上壓縮圖片 | Webify
+- Description: 使用 slimdeer（原名 pngdeer）壓縮圖片。直接在瀏覽器中自動權衡檔案大小與畫質，無須上傳。
 
 - Status: Available
 - Category: 圖片工具
-- Purpose: 使用 pngdeer 自動最佳化感知畫質，壓縮 PNG、APNG 動畫與 JPEG 圖片，全程在瀏覽器本機完成。
-- 輸入格式: PNG、APNG 或 JPEG，一次一個檔案。
+- Purpose: 使用開放原始碼的 slimdeer 引擎，直接在瀏覽器中自動壓縮圖片。
+- 輸入格式: 一次可選一張 PNG、APNG 動畫或 8 位元 RGB／灰階 JPEG 圖片。
 - 輸出結果: 保留原格式的 PNG/APNG 或 JPEG；結果未變小時保留原始檔案。
 - 使用方法: 選擇圖片，以自動畫質壓縮，預覽結果後下載。
 - 限制: 最大 10 MiB、單邊 8192 像素、合計 400 萬像素（APNG 以畫布像素 × 影格數計算）。有損壓縮可能改變色彩與透明度。不支援 CMYK JPEG。需要 WebAssembly、Worker 及足夠記憶體。WebP 是上游輸出選項，不是此工具支援的輸入格式。
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
-###### 由 pngdeer 驅動
+**ONE TOOL, ONE STORY**
 
-pngdeer 是以 Rust 編寫的開放原始碼 PNG 壓縮引擎，透過感知畫質指標平衡圖片品質與檔案大小。
+###### 我們為什麼開發這個工具
+
+開發 Webify 時，我們一直在找更好的方法來解決日常問題。有時候，開源社群裡已經有人找到了好方法。
+
+pngdeer 就是其中一個吸引我們注意的專案。這是 heydeer 開發的開源圖片壓縮引擎。我們欣賞它選擇畫質的方式：使用者不必反覆猜測該選哪個設定，引擎會自動找出兼顧檔案大小與畫質的選項。
+
+於是，我們決定將這個引擎整合進 Webify，讓大家能像使用站上的其他圖片工具一樣，直接在瀏覽器裡壓縮圖片。無須使用指令列、安裝軟體或上傳圖片。
+
+後來，原專案更名為 slimdeer，我們也同步更新了 Webify 上的工具名稱。
+
+並非每一款工具都得從頭開發。有時候，讓更多人用得上既有的好技術，並且清楚標示誰開發了它，本身就很有價值。
+
+開源專案致謝 · slimdeer（原名 pngdeer）· 由 heydeer 開發 · MIT 授權條款
+
+[在 GitHub 上查看 slimdeer](https://github.com/heydeer/slimdeer)
+
+「使用 slimdeer 壓縮圖片」是 Webify 整合開放原始碼專案 slimdeer（原名 pngdeer）提供的瀏覽器工具。它會在使用者的裝置上處理支援的圖片格式，自動找出兼顧檔案大小與畫質的壓縮設定。
+
+底層壓縮引擎由 heydeer 開發，採用 MIT 授權條款。
 
 ###### 常見問題
 
@@ -6280,11 +6861,11 @@ pngdeer 是以 Rust 編寫的開放原始碼 PNG 壓縮引擎，透過感知畫�
 
 若壓縮後檔案大小等於或大於原檔，預覽和下載都會使用原檔的位元組。先前已最佳化的圖片可能出現這種情況。
 
-**pngdeer 如何壓縮 PNG？**
+**slimdeer 如何壓縮 PNG？**
 
 它搜尋不同調色盤與抖色方案，以感知畫質指標評估候選結果，選擇符合自動畫質目標的較小檔案。
 
-**pngdeer 是有損壓縮嗎？**
+**slimdeer 是有損壓縮嗎？**
 
 是。色彩量化可能改變色彩與透明度。使用前請預覽結果；需要像素完全相同時，請保留原圖。
 
@@ -6292,13 +6873,19 @@ pngdeer 是以 Rust 編寫的開放原始碼 PNG 壓縮引擎，透過感知畫�
 
 不會。PNG 在瀏覽器本機 Worker 中處理。網頁與引擎資源會從網站載入，但圖片內容、檔名及中繼資料不會上傳或儲存。
 
-**pngdeer 與 PNG 無損最佳化有什麼差別？**
+**slimdeer 與 PNG 無損最佳化有什麼差別？**
 
-pngdeer 可以透過改變像素值縮小檔案，無損最佳化則透過改善編碼保留解碼後的像素。需要像素完全相同時，請使用 PNG Optimizer。
+slimdeer 可以透過改變像素值縮小檔案，無損最佳化則透過改善編碼保留解碼後的像素。需要像素完全相同時，請使用 PNG Optimizer。
 
 **支援哪些輸入格式？**
 
-pngdeer 支援 PNG、APNG 動畫與 JPEG 輸入。本工具保留原格式，並保留 APNG 動畫。
+slimdeer 支援 PNG、APNG 動畫與 JPEG 輸入。本工具保留原格式，並保留 APNG 動畫。
+
+**slimdeer 和 pngdeer 是同一個專案嗎？**
+
+是的。heydeer 開發的這個開源專案在 v0.3.0 之前叫做 pngdeer，從該版本起更名為 slimdeer。Webify 也同步更新了工具名稱。
+
+Webify 仍使用 0.2.1 版壓縮引擎。
 
 ##### PNG 最佳化
 
@@ -6328,7 +6915,7 @@ pngdeer 支援 PNG、APNG 動畫與 JPEG 輸入。本工具保留原格式，並
 
 ###### 相關工具
 
-- [使用 pngdeer 壓縮圖片](https://webify.tools/zh-tw/image-tools/compress-image-with-pngdeer): 要壓縮 APNG 且能接受畫面變化時，選擇支援動畫的工具。
+- [使用 slimdeer 壓縮圖片](https://webify.tools/zh-tw/image-tools/compress-images-with-slimdeer): 要壓縮 APNG 且能接受畫面變化時，選擇支援動畫的工具。
 - [移除中繼資料](https://webify.tools/zh-tw/privacy-tools/remove-metadata): 分享靜態圖片前，移除不必要的中繼資料。
 - [壓縮圖片到指定大小](https://webify.tools/zh-tw/image-tools/compress-image-to-target-size): 無損最佳化後仍然太大時，設定目標大小，或改用其他格式、縮小尺寸。
 
@@ -6388,6 +6975,20 @@ pngdeer 支援 PNG、APNG 動畫與 JPEG 輸入。本工具保留原格式，並
 - 限制: 處理靜態圖稿。SVG 清理保留常用向量圖形、漸層、剪裁和簡單樣式，移除指令碼、動畫、外部資源、內嵌圖片與濾鏡和遮色片等效果。含 DTD 或過於複雜的 SVG 無法處理。較小的點陣圖放大後可能模糊。
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+**ONE TOOL, ONE STORY**
+
+###### 我們為什麼開發這個工具
+
+新網站要上線，光是瑣事就能列出一長串。頁面設計好了，程式碼寫完了，網域接上了，部署也設定好了。最後還有一件事：準備網站圖示。
+
+你手上已經有 Logo，卻還是得為瀏覽器和其他平台製作不同尺寸、不同格式的圖示。這件事不難，只是每做一個新網站，就得把同樣的步驟再做一遍。
+
+我們做了 Favicon 產生器，希望讓網站上線前的待辦清單少一項。用現有的 Logo 就能產生需要的圖示，直接從瀏覽器下載。
+
+這個小工具解決的只是一件小事，但如果你經常開發新產品，每次省下的那一點時間，就會慢慢累積起來。
+
+一個 Logo，讓網站上線前少操心一件事。
 
 ###### 如何製作網站圖示
 
@@ -7188,6 +7789,22 @@ TXT：預設以 UTF-8 讀取，遇到 BOM 時可辨識 UTF-16LE 或 UTF-16BE。W
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
+**ONE TOOL, ONE STORY**
+
+###### 我們為什麼開發這個工具
+
+之前我在開發一款 AI 影片換臉 App。寫影片播放清單的 API 時，我需要替每支影片準備一張封面圖，放在清單頁面上。
+
+我想自己從每支影片裡挑一張畫面當封面。畢竟，影片的第一個影格不一定最能代表它的內容。
+
+我需要的只是一個簡單的小工具，可以翻看影片裡的畫面，挑出合適的一格，再存成圖片。於是我做了 Video Frame Extractor。
+
+可惜那款 App 後來下架了，當初為它做的小工具卻留在了 Webify。
+
+原來的 App 已經不在了，這個工具還是有它的用處。
+
+Walter Sun — Webify 創辦人
+
 ###### 依時間間隔或指定張數擷取
 
 - 需要定時截取畫面時，選擇時間間隔，例如每兩秒擷取一張。取樣從影片開頭開始。若預計超過 100 張，請拉長間隔。
@@ -7409,6 +8026,20 @@ LUFS 用於衡量一段時間內感知到的響度。−16 LUFS 比 −24 LUFS �
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
+**ONE TOOL, ONE STORY**
+
+###### 我們為什麼開發這個工具
+
+AI 已經成為我們日常開發工作的一部分。程式出問題時，把錯誤訊息、設定檔或幾行執行紀錄貼進 AI 對話裡，是很快就能得到協助的方式之一。
+
+但當你一心想修好程式，很容易忽略貼上的文字裡還有什麼。API 金鑰、存取權杖、電子郵件地址或其他敏感資訊，都可能跟著問題描述一起傳出去。
+
+逐行檢查幾百行文字相當費力。為了遮蔽敏感資訊，卻得先把原文上傳到另一個線上服務，也說不太通。
+
+這就是我們開發 Sensitive Text Redactor 的原因。它可以直接在瀏覽器中幫你找出並遮蔽敏感資訊，讓你在把文字分享給 AI 工具、技術社群或其他人之前，先檢查一遍。
+
+分享你的問題，把秘密留給自己。
+
 ###### 什麼是敏感文字遮蔽？
 
 文字遮蔽是在分享訊息、客服單、記錄檔或文件前，移除或遮蔽私人資訊。本工具在瀏覽器內偵測候選項目，將偵測與人工決定分開處理。
@@ -7465,6 +8096,20 @@ LUFS 用於衡量一段時間內感知到的響度。−16 LUFS 比 −24 LUFS �
 - 限制: 輸入最大 10 MiB；200 萬 UTF-16 碼元，結構化片段最多 50 萬；1 萬命中、10 萬儲存格、64 張工作表。ZIP 展開後總計 64 MiB、單項 12 MiB、壓縮比 200。工作 30 秒逾時。Office 版面配置與非支援物件可能遺失，不辨識圖片內文字。
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+**ONE TOOL, ONE STORY**
+
+###### 我們為什麼開發這個工具
+
+有時候，為了解決問題，得把整份檔案交給別人。可能是技術支援人員需要的伺服器紀錄、要和另一位開發者一起查看的設定檔，或是同事工作上需要的一份匯出資料。
+
+這些檔案裡的資訊往往比對方需要的多。電子郵件地址、API 金鑰、存取權杖或其他敏感資訊，可能散落在數百甚至數千行資料中。逐行檢查很花時間，也容易看漏。
+
+我們希望在分享前就把檔案準備好，整個過程都能讓原始內容留在自己的裝置上。畢竟，為了遮蔽敏感資訊，卻得先把檔案上傳到另一台伺服器，總覺得不太合理。
+
+這就是我們開發 Sensitive File Redactor 的原因。它能直接在瀏覽器中幫你找出並遮蔽敏感資訊，讓你在分享檔案之前，先檢查處理後的內容。
+
+分享必要的資訊，其餘的留給自己。
 
 ###### 什麼是敏感檔案遮蔽？
 
@@ -7683,6 +8328,24 @@ JSON 使用 AST 位移與字串跳脫。未修改的數字、布林值保留原�
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
+**ONE TOOL, ONE STORY**
+
+###### 我們為什麼開發這個工具
+
+每當有新的開放權重大型語言模型推出，很多人第一個想問的就是「我的電腦跑得動這個模型嗎？」
+
+模型發表時，通常會介紹參數量、評測成績，以及模型能做些什麼。要從這些資訊看出實際需要多少記憶體或顯示記憶體，卻沒那麼容易。量化方式、上下文長度，以及執行時的額外開銷，都會影響答案。
+
+設計這個工具時，我們發現有兩個問題值得回答。
+
+一個是，執行某個模型需要多少記憶體或顯示記憶體？另一個是，手邊這台電腦可以試試哪些模型？
+
+只是想在自己的電腦上試試 AI，不見得就想添購一張新顯示卡。有時候，我們只是好奇手邊的電腦能做到什麼。
+
+因此，我們在設計 Local LLM Hardware Calculator 時，讓兩個方向都能成為起點。你可以先選模型，估算需要多少記憶體，也可以從手邊可用的記憶體，找出可能容納得下的模型。
+
+就從你手邊的硬體開始。
+
 ###### 計算器使用方式
 
 1. 選擇硬體類型，填寫可供推論使用的記憶體容量。
@@ -7751,6 +8414,24 @@ JSON 使用 AST 位移與字串跳脫。未修改的數字、布林值保留原�
 
 **隱私:** 套件清單、IP 位址和連接埠會留在瀏覽器分頁中。配對碼只需在終端機輸入。載入本頁需要網路。
 
+**ONE TOOL, ONE STORY**
+
+###### 我們為什麼開發這個工具
+
+有一次我幫親戚修電視，才有了做這個工具的念頭。
+
+整理 Android TV 上的應用程式，聽起來很簡單。等到真的要弄懂預載的應用程式、套件名稱和 ADB 指令，才發現比想像中麻煩得多。
+
+要找到停用應用程式的指令並不難。難的是判斷哪些可以停用，又不會影響自己平常用的功能。萬一哪個功能突然不能用了，也得知道怎麼把它恢復。
+
+所以我做了 Android TV Debloat。我希望讓整個過程更容易理解，從在電腦上透過 ADB 連上電視，到檢視貼到網頁上的套件清單，再到準備停用和重新啟用應用程式的指令。
+
+只是想管理自己電視上的應用程式，用不著先成為 Android 開發者。
+
+停用一個應用程式之前，先弄清楚怎麼把它恢復。
+
+Walter Sun — Webify 創辦人
+
 ###### 使用 ADB 精簡 Android TV 應用程式
 
 ###### 如何透過 ADB 連線至 Android TV
@@ -7807,7 +8488,7 @@ ADB 可以改變電視的運作方式。請確認目標裝置，核對套件風�
 
 不會。套件清單與連線欄位都在目前的瀏覽器分頁內處理。
 
-### 日本語 (ja) — 58 pages
+### 日本語 (ja) — 59 pages
 
 #### General Information
 
@@ -8184,6 +8865,115 @@ Webify は、ブラウザ内で安定してローカル処理できる形式を�
 
 トークンの合計は、各コミット日に関連する開発作業の使用量です。
 
+##### AI エージェント向け Webify
+
+- Canonical URL: [https://webify.tools/ja/mcp](https://webify.tools/ja/mcp)
+- Title: Webify MCP — AI エージェントがローカルで使えるブラウザーツール
+- Description: Webify MCP の設計を紹介します。AI エージェントがリモートでツールを探し、決められた手順に沿って許可された端末のブラウザーでファイルを処理する仕組みを解説します。
+
+**Webify MCP · 開発中**
+
+Model Context Protocol（MCP）で AI エージェントと Webify をつなぎます。エージェントがツールを選び、構造化された手順に沿って手元のブラウザーでファイルを処理します。
+
+###### ひとつのツールを、ふたつの方法で。
+
+- 自分で操作: ブラウザーで Webify を開き、ツールを選んでファイルを処理します。
+- エージェントが操作: MCP でツールを探し、許可されたブラウザー自動化環境で、指定の手順に沿って操作します。
+
+###### 仕組み
+
+Webify MCP は現在開発中です。リモートサーバーがツールの情報と手順を提供し、エージェントが現在の Webify と同じページと処理ロジックを使う予定です。
+
+1. **探す** — エージェントが MCP を通じて目的に合う Webify ツールを探します。
+2. **手順を確認** — 利用できるパラメーターと、順序立てて書かれた操作手順を受け取ります。
+3. **実行** — 許可されたブラウザー自動化環境でツールを操作します。
+4. **完了** — 手元のブラウザーでファイルを処理し、結果を端末に保存します。
+
+###### トークンを効率よく使う設計
+
+従来のブラウザー自動化では、エージェントが何度もページを調べ、ボタンや入力欄を探して次の操作を推測します。Webify MCP では、構造化した操作手順を渡すことで、余分な探索や推論を減らすことを目指します。
+
+###### ファイルもブラウザーも、あなたが管理。
+
+Webify MCP はファイルを受け取らず、ツールの検索結果と操作手順を提供する設計です。ローカル処理に対応した作業は手元のブラウザーで完結し、Webify のサーバーにファイルを送る必要はありません。
+
+- 手元のブラウザーで処理
+- Webify へのアップロード不要
+- 権限はユーザーが管理
+- 操作手順を確認可能
+
+###### セキュリティと信頼性
+
+- Webify MCP が端末のファイルシステムに直接アクセスする必要はありません。
+- アクセスできるブラウザーとファイルの範囲は、エージェントの権限と実行環境によって決まります。
+- 手順にはブラウザーでの操作を記載します。外部のスクリプトをシステム権限で別途実行する必要はありません。
+- 原則として元のファイルを残し、結果は別のファイルに保存する想定です。
+- Webify がブラウザーのセキュリティ制御やエージェントの承認手続きを迂回することはありません。
+- リモートやクラウドのブラウザーは別のマシンで動作します。そこで開いたファイルは端末の外に送られる可能性があります。
+- 外部のエージェントやブラウザー自動化サービスには、独自のデータ処理やテレメトリーの方針が適用される場合があります。
+
+[プライバシーポリシー](https://webify.tools/ja/privacy)
+
+###### 操作の例
+
+「assets フォルダーの画像を圧縮して」
+
+ここでは仕組みを説明するだけで、自動操作は実行しません。現在の画像圧縮ツールは画像を 1 枚ずつ処理します。
+
+1. MCP で画像圧縮ツールを探します。
+2. 操作手順を取得します。
+3. 該当する Webify のツールページを開きます。
+4. 許可された端末上の画像を 1 枚ずつ選びます。
+5. JPEG または WebP の画質を設定します。PNG には可逆圧縮を使います。
+6. ブラウザーで画像を処理します。
+7. 元の画像を残し、圧縮したコピーを端末に保存します。
+
+###### ブラウザー自動化環境との互換性
+
+以下の環境で検証を予定しています。ユーザーの許可を得てエージェントがブラウザーを操作できる他の環境も候補です。
+
+- Playwright MCP — 検証予定
+- Playwright CLI / SDK — 検証予定
+- Chrome DevTools MCP — 検証予定
+
+###### よくある質問
+
+**Webify MCP とは何ですか？**
+
+AI エージェントが Model Context Protocol（MCP）を使って Webify のブラウザーツールを探し、利用できるようにする構想です。人もエージェントも同じページと処理ロジックを使います。
+
+**Webify MCP はどのように動作しますか？**
+
+エージェントが MCP サーバーにツール、パラメーター、操作手順を問い合わせます。どのボタンや入力欄をどの順序で使うかを確認し、許可されたブラウザーで操作する想定です。
+
+**Webify MCP はファイルをアップロードしますか？**
+
+MCP のリクエストにファイルを含めない設計です。対応ツールは手元のブラウザーで処理します。ページやリソースの読み込みには通信が発生します。
+
+**Webify MCP は端末上のファイルにアクセスできますか？**
+
+MCP サーバーがファイルシステムに直接アクセスすることはありません。エージェントやブラウザーは許可されたファイルを読み取れる場合があります。事前に権限を確認してください。
+
+**Webify のパッケージをインストールする必要はありますか？**
+
+現在、インストールできる Webify MCP パッケージはありません。エージェントのブラウザー自動化環境を活用する計画で、その環境には個別の設定が必要な場合があります。
+
+**どのエージェントやブラウザーに対応しますか？**
+
+MCP を利用でき、許可されたブラウザーを操作できるエージェントを想定しています。具体的な組み合わせはまだ検証していません。
+
+**どうすればトークンの消費を抑えられますか？**
+
+画質を調整する場所や保存方法が手順に書かれていれば、ページを調べる回数を減らせる可能性があります。実際の消費量はエージェントと作業内容によって変わります。
+
+**エージェントがクラウドブラウザーを使うとどうなりますか？**
+
+処理はブラウザーが動いている環境で行われます。クラウド事業者にファイルや結果が渡る可能性があるため、保存やログの記録、削除に関する方針を事前に確認してください。
+
+**Webify MCP は今すぐ使えますか？**
+
+まだ使えません。Webify MCP は開発中で、接続できる公開サーバーはありません。既存の Webify ツールはブラウザーで直接利用できます。
+
 #### Category Pages
 
 ##### おすすめツール
@@ -8281,7 +9071,7 @@ Webify は、ブラウザ内で安定してローカル処理できる形式を�
 
 **アニメーション画像を圧縮できますか？**
 
-このツールは静止画像に対応しています。アニメーションPNG（APNG）とアニメーションWebPは読み込めません。APNGには下のpngdeerツールを使えます。
+このツールは静止画像に対応しています。アニメーションPNG（APNG）とアニメーションWebPは読み込めません。APNGには下のslimdeerツールを使えます。
 
 **画像はアップロードされますか？**
 
@@ -8298,7 +9088,7 @@ JPEGとWebPは再エンコードされるため、EXIFなどのメタデータ�
 ###### 関連ツール
 
 - [PNG 最適化](https://webify.tools/ja/image-tools/png-optimizer): 静止PNG専用の可逆最適化ツール。デコード後のピクセルと透明度を維持したいときに使えます。
-- [pngdeer で画像を圧縮](https://webify.tools/ja/image-tools/compress-image-with-pngdeer): PNG、アニメーションAPNG、JPEGの見た目とファイルサイズのバランスを自動調整します。多少の見た目の変化を許容できる場合に適しています。
+- [slimdeer で画像を圧縮](https://webify.tools/ja/image-tools/compress-images-with-slimdeer): PNG、アニメーションAPNG、JPEGの見た目とファイルサイズのバランスを自動調整します。多少の見た目の変化を許容できる場合に適しています。
 - [画像をリサイズ](https://webify.tools/ja/image-tools/resize-image): 指定サイズやレイアウトに合わせて、画像の幅と高さをピクセル単位で変更できます。
 - [ファビコン作成ツール](https://webify.tools/ja/favicon-generator): ロゴからファビコン、Appleのホーム画面アイコン、PWAアイコンを作成できます。
 - [画像の配色抽出](https://webify.tools/ja/image-tools/palette-extractor): 写真やイラストの主な色を抽出します。
@@ -8388,7 +9178,7 @@ JPEG、WebP、縮小した画像を再エンコードすると、元のメタデ
 - [画像をリサイズ](https://webify.tools/ja/image-tools/resize-image): 必要なのがファイルサイズではなく幅と高さのときは、ピクセル寸法を指定します。
 - [画像変換](https://webify.tools/ja/image-tools/convert-image): 制限が容量ではなく形式のときは、JPEG、PNG、WebP を変換します。
 - [PNG 最適化](https://webify.tools/ja/image-tools/png-optimizer): ピクセルと透明を維持したまま、静止 PNG を可逆最適化します。
-- [pngdeer で画像を圧縮](https://webify.tools/ja/image-tools/compress-image-with-pngdeer): 見た目の変化を許容できるとき、PNG、アニメーション APNG、JPEG の画質と容量を調整します。
+- [slimdeer で画像を圧縮](https://webify.tools/ja/image-tools/compress-images-with-slimdeer): 見た目の変化を許容できるとき、PNG、アニメーション APNG、JPEG の画質と容量を調整します。
 
 ##### 画像をリサイズ
 
@@ -8818,25 +9608,43 @@ Worker 対応のブラウザーで元ファイルを開き直してください�
 - [画像変換](https://webify.tools/ja/image-tools/convert-image): 変換済みの JPG を PNG や WebP に書き出します。
 - [画像を圧縮](https://webify.tools/ja/image-tools/compress-image): 提出先の容量制限に合わせて変換後の JPEG を圧縮します。
 
-##### pngdeer で画像を圧縮
+##### slimdeer で画像を圧縮
 
-- Canonical URL: [https://webify.tools/ja/image-tools/compress-image-with-pngdeer](https://webify.tools/ja/image-tools/compress-image-with-pngdeer)
-- Title: pngdeer で画像圧縮：PNG・APNG・JPEG | Webify
-- Description: pngdeer で PNG、APNG、JPEG をローカル圧縮。画質を自動調整し、元の形式でダウンロード。画像のアップロードは不要です。
+- Canonical URL: [https://webify.tools/ja/image-tools/compress-images-with-slimdeer](https://webify.tools/ja/image-tools/compress-images-with-slimdeer)
+- Title: slimdeer で画像を無料オンライン圧縮 | Webify
+- Description: slimdeer（旧称 pngdeer）で画像を圧縮。ファイルサイズと画質のバランスをブラウザー内で自動調整します。画像のアップロードは不要です。
 
 - Status: Available
 - Category: 画像ツール
-- Purpose: PNG、アニメーション APNG、JPEG を自動の知覚画質最適化で圧縮。すべてブラウザー内で処理します。
-- 入力形式: PNG、APNG または JPEG を 1 ファイルずつ。
+- Purpose: オープンソースの slimdeer を使い、ブラウザー上で画像を自動圧縮します。
+- 入力形式: PNG、アニメーション APNG、8 ビットの RGB またはグレースケールの JPEG を 1 ファイルずつ。
 - 出力: 元の形式の PNG/APNG または JPEG。小さくならない場合は元ファイル。
 - 使い方: 画像を選び、自動画質で圧縮し、結果をプレビューしてダウンロードします。
 - 制限: 最大 10 MiB、各辺 8192 ピクセル、合計 400 万画素（APNG はキャンバス画素数 × フレーム数）。色や透明度が変わる場合があります。CMYK JPEG は非対応です。WebAssembly、Worker と十分なメモリが必要です。WebP は上流の出力形式であり、このツールの入力形式ではありません。
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
-###### pngdeer を使用
+**ONE TOOL, ONE STORY**
 
-pngdeer は Rust で書かれたオープンソースの PNG 圧縮エンジンです。知覚的な画質指標を用いて、画質とファイルサイズのバランスを調整します。
+###### このツールを作った理由
+
+Webify を作りながら、私たちは日々のちょっとした困りごとを解決する方法を探しています。オープンソースのコミュニティに、すでに良い答えがあることもあります。
+
+その一つが、heydeer が開発したオープンソースの画像圧縮エンジン、pngdeer でした。特にひかれたのは画質の決め方です。利用者が設定を何度も試す手間を省き、エンジンがファイルサイズと見た目のバランスを自動で探ってくれます。
+
+そこで、このエンジンを Webify に組み込み、ほかの画像ツールと同じようにブラウザーから使えるようにしました。コマンドを打ったり、ソフトをインストールしたり、画像をアップロードしたりする必要はありません。
+
+その後、元のプロジェクトが slimdeer に改名したのに合わせて、Webify のツール名も変更しました。
+
+すべてのツールを一から作る必要はありません。すでにある技術をより多くの人に届け、その開発者の仕事をきちんと紹介する。それも私たちにできることです。
+
+オープンソースへの謝辞 · slimdeer（旧称 pngdeer）· 開発者 heydeer · MIT ライセンス
+
+[GitHub で slimdeer を見る](https://github.com/heydeer/slimdeer)
+
+「slimdeer で画像を圧縮」は、Webify がオープンソースの slimdeer（旧称 pngdeer）を組み込んだブラウザー用ツールです。対応する画像を端末内で処理し、ファイルサイズと画質のバランスを自動で探ります。
+
+圧縮エンジンの開発者は heydeer で、MIT ライセンスで配布されています。
 
 ###### よくある質問
 
@@ -8844,11 +9652,11 @@ pngdeer は Rust で書かれたオープンソースの PNG 圧縮エンジン�
 
 圧縮しても小さくならない場合は、元のファイルをプレビューとダウンロードに使います。すでに最適化済みの画像では、この結果になることがあります。
 
-**pngdeer はどのように PNG を圧縮しますか？**
+**slimdeer はどのように PNG を圧縮しますか？**
 
 パレットとディザリングの候補を探索し、知覚的な画質指標で評価して、自動設定した画質目標を満たす小さなファイルを選びます。
 
-**pngdeer は非可逆圧縮ですか？**
+**slimdeer は非可逆圧縮ですか？**
 
 はい。色の量子化により、色や透明度が変わる場合があります。使用前にプレビューを確認し、厳密な画素保持が必要な場合は元画像を残してください。
 
@@ -8858,11 +9666,17 @@ pngdeer は Rust で書かれたオープンソースの PNG 圧縮エンジン�
 
 **可逆 PNG 最適化との違いは？**
 
-pngdeer は画素値を変えてファイルサイズを削減できます。可逆最適化は符号化を改善し、復号後の画素を保持します。画素の完全な保持には PNG Optimizer を使用してください。
+slimdeer は画素値を変えてファイルサイズを削減できます。可逆最適化は符号化を改善し、復号後の画素を保持します。画素の完全な保持には PNG Optimizer を使用してください。
 
 **対応する入力形式は？**
 
-pngdeer は PNG、APNG アニメーション、JPEG の入力に対応します。このツールでは元の形式と APNG のアニメーションを保持します。
+slimdeer は PNG、APNG アニメーション、JPEG の入力に対応します。このツールでは元の形式と APNG のアニメーションを保持します。
+
+**slimdeer と pngdeer は同じプロジェクトですか？**
+
+はい。heydeer が開発したこのオープンソースプロジェクトは、v0.3.0 より前は pngdeer という名前でした。slimdeer への改名に合わせて、Webify のツール名も変更しました。
+
+Webify が使用している圧縮エンジンのバージョンは引き続き 0.2.1 です。
 
 ##### PNG 最適化
 
@@ -8892,7 +9706,7 @@ pngdeer は PNG、APNG アニメーション、JPEG の入力に対応します�
 
 ###### 関連ツール
 
-- [pngdeer で画像を圧縮](https://webify.tools/ja/image-tools/compress-image-with-pngdeer): 画質の変化を許容できる APNG の圧縮に使えます。
+- [slimdeer で画像を圧縮](https://webify.tools/ja/image-tools/compress-images-with-slimdeer): 画質の変化を許容できる APNG の圧縮に使えます。
 - [メタデータを削除](https://webify.tools/ja/privacy-tools/remove-metadata): 共有する静止画から不要なメタデータを取り除きます。
 - [指定サイズへ画像を圧縮](https://webify.tools/ja/image-tools/compress-image-to-target-size): 可逆圧縮では足りないとき、目標サイズを指定し、別の形式や小さい寸法を試せます。
 
@@ -8952,6 +9766,20 @@ pngdeer は PNG、APNG アニメーション、JPEG の入力に対応します�
 - 制限: 静止画に対応します。SVGでは一般的なベクター図形、グラデーション、クリップ、簡単なスタイルを保持し、スクリプト、アニメーション、外部リソース、埋め込み画像、フィルターやマスクなどを除去します。DTDを含むSVGや複雑すぎるSVGは使用できません。小さなラスター画像は拡大するとぼやける場合があります。
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+**ONE TOOL, ONE STORY**
+
+###### このツールを作った理由
+
+新しいサイトを公開するまでには、思いのほか細かな作業がたくさんあります。ページをデザインし、コードを書き、ドメインをつないで、デプロイの設定も済ませたところで、あと一つ、ファビコンの準備が残っています。
+
+ロゴはもうあるのに、ブラウザーやほかのプラットフォーム向けに、サイズや形式を変えてアイコンを書き出す必要があります。難しい作業ではありませんが、サイトをいくつも作っていると、そのたびに同じ手順を繰り返すことになります。
+
+公開前のチェックリストからこのひと手間を減らしたくて、私たちはファビコン作成ツールを作りました。手元のロゴから必要なアイコンを生成し、そのままブラウザーからダウンロードできます。
+
+ちょっとした作業のための小さなツールですが、ものづくりを続けていると、毎回少しずつ浮いた時間が積み重なっていきます。
+
+ロゴが一つあれば、公開前の気がかりが一つ減ります。
 
 ###### ファビコンの作り方
 
@@ -9752,6 +10580,22 @@ H.264のMP4とVP8/VP9のWebMに対応し、音声なしも扱えます。ファ�
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
+**ONE TOOL, ONE STORY**
+
+###### このツールを作った理由
+
+以前、AI で動画の顔を入れ替えるアプリを開発していました。動画のプレイリスト用の API を作っていたとき、一覧ページに載せるカバー画像が動画ごとに必要になりました。
+
+カバーに使う一枚は、それぞれの動画を見て自分で選びたいと思いました。最初のフレームが、その動画の内容をいちばんよく伝えるとは限らないからです。
+
+欲しかったのは、動画の場面を見比べて、気に入った一コマを画像として保存できるシンプルな道具でした。それで Video Frame Extractor を作りました。
+
+残念ながら、そのアプリは後に配信停止になりました。当時アプリのために作った小さなツールは、今も Webify に残っています。
+
+元のアプリはもうありませんが、このツールには今も使い道があります。
+
+Walter Sun — Webify 創業者
+
 ###### 時間間隔または枚数を指定する
 
 - 2 秒ごとなど一定の間隔で画像が必要なときは、時間間隔を指定します。先頭から抽出するので、予定枚数が 100 枚を超える場合は間隔を長くしてください。
@@ -9973,6 +10817,20 @@ MP4 の最初の H.264 映像、または WebM の最初の VP8/VP9 映像をコ
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
+**ONE TOOL, ONE STORY**
+
+###### このツールを作った理由
+
+AI は私たちの日々の開発にすっかり溶け込んでいます。プログラムがうまく動かないとき、エラーメッセージや設定ファイル、数行のログを AI チャットに貼り付ければ、すぐに相談できます。
+
+ただ、バグの修正に夢中になると、貼り付けたテキストの中身まで気が回らないものです。API キーやアクセストークン、メールアドレスなどの機密情報まで、困っていることと一緒に送ってしまうかもしれません。
+
+何百行ものテキストを一行ずつ確認するのは骨が折れます。かといって、機密情報を伏せるために、元のテキストを別のオンラインサービスにアップロードするのも妙な話です。
+
+そこで Sensitive Text Redactor を作りました。ブラウザー上で機密情報を見つけて伏せることができるので、AI ツールに入力したり、技術コミュニティや誰かに相談したりする前に、送る内容を自分で確認できます。
+
+困りごとは共有しても、秘密は手元に。
+
 ###### 機密テキストのマスキングとは？
 
 メッセージ、問い合わせ、ログ、文書を共有する前に個人情報を削除したり隠したりすることです。このツールはブラウザー内で候補を検出し、検出と人による判断を分けて処理します。
@@ -10029,6 +10887,20 @@ MP4 の最初の H.264 映像、または WebM の最初の VP8/VP9 映像をコ
 - 制限: 入力 10 MiB、UTF-16 コード単位で 200 万、構造化セグメントごとに 50 万、一致 1 万、セル 10 万、シート 64 枚。ZIP 展開合計 64 MiB、各項目 12 MiB、圧縮比 200。処理は 30 秒でタイムアウトします。非対応オブジェクトやレイアウトは失われる場合があり、画像 OCR は行いません。
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+**ONE TOOL, ONE STORY**
+
+###### このツールを作った理由
+
+問題を解決するために、ファイルを丸ごと共有することがあります。テクニカルサポートに送るサーバーログ、ほかの開発者と一緒に確認する設定ファイル、同僚に頼まれてエクスポートした業務データなどです。
+
+ところが、こうしたファイルには、相手が必要とする以上の情報が含まれがちです。数百行、時には数千行の中に、メールアドレスや API キー、アクセストークンなどの機密情報が紛れ込んでいることもあります。一行ずつ確認するには時間がかかり、見落としも起こります。
+
+元のファイルを別のサーバーに送らずに、共有の準備を済ませたいと考えました。機密情報を取り除くために、その情報が入ったファイルを先にアップロードするのは、どこか本末転倒です。
+
+そこで Sensitive File Redactor を作りました。ブラウザー内で機密情報を見つけて伏せる作業を手助けします。処理したファイルの内容は、相手に渡す前に自分で確認できます。
+
+共有するのは必要な情報だけ。あとは手元に。
 
 ###### 機密ファイルのマスキングとは？
 
@@ -10247,6 +11119,24 @@ PPTX のコアプロパティ、対応する拡張プロパティ、カスタム
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
+**ONE TOOL, ONE STORY**
+
+###### このツールを作った理由
+
+新しい言語モデルの重みが公開されると、まず「自分のパソコンでも動かせるだろうか」と気になる人は多いはずです。
+
+モデルの発表では、パラメータ数やベンチマークの結果、何ができるかが紹介されます。そこから実際に必要なメモリを読み取るのは簡単ではありません。量子化の方式やコンテキスト長、実行時に追加で使うメモリによって、必要な容量は変わります。
+
+このツールを設計するうちに、答えたい問いが二つあることに気づきました。
+
+一つは、気になるモデルを動かすのにどれだけメモリが要るのか。もう一つは、手元のパソコンでどんなモデルを試せそうか、という問いです。
+
+ローカルで AI を試すために、新しい GPU まで買いたい人ばかりではありません。今使っているパソコンでどこまでできるのか、知りたいだけのこともあります。
+
+そこで、Local LLM Hardware Calculator はどちらからでも使えるようにしました。モデルを選んで必要なメモリを見積もることも、手元の空きメモリに収まりそうなモデルを探すこともできます。
+
+まずは、手元のハードウェアから始めてみてください。
+
 ###### 計算機の使い方
 
 1. ハードウェアの種類を選択し、推論に使えるメモリを入力します。
@@ -10315,6 +11205,24 @@ Q4\_K\_M の重み、F16 キャッシュ、15% の追加分で計算すると、
 
 **プライバシー:** パッケージ一覧、IP アドレス、ポートはブラウザーのタブ内に留まります。ペア設定コードはターミナルだけに入力します。ページの読み込みにはネット接続が必要です。
 
+**ONE TOOL, ONE STORY**
+
+###### このツールを作った理由
+
+このツールを思いついたきっかけは、親戚のテレビの修理を手伝ったことでした。
+
+Android TV のアプリを整理するだけなら、簡単そうに聞こえます。ところが、最初から入っているアプリやパッケージ名、ADB コマンドを一つずつ調べ始めると、思っていたよりずっと手間がかかります。
+
+アプリを無効にするコマンドはすぐに見つかります。難しいのは、どのアプリなら無効にしても、普段使っている機能に影響が出ないかを判断することです。何かが動かなくなったときは、元に戻す方法も知っておく必要があります。
+
+そこで私が作ったのが Android TV Debloat です。パソコンから ADB でテレビに接続し、このページに貼り付けたパッケージ一覧を確認して、アプリを無効にするコマンドと再び有効にするコマンドを用意する。その流れを分かりやすくしたいと思いました。
+
+自分のテレビのアプリを管理するためだけに、Android の開発者になる必要はないはずです。
+
+アプリを無効にする前に、元に戻す方法を確かめておきましょう。
+
+Walter Sun — Webify 創業者
+
 ###### ADB で Android TV のアプリを整理する
 
 ###### ADB で Android TV に接続するには
@@ -10371,7 +11279,7 @@ ADB に再接続し、対応する復元スクリプトを実行すると選択�
 
 アップロードされません。パッケージ一覧と接続情報は、このブラウザーのタブ内で処理します。
 
-### Español (es) — 58 pages
+### Español (es) — 59 pages
 
 #### General Information
 
@@ -10748,6 +11656,115 @@ Descubre en qué hemos estado trabajando.
 
 Los totales de tokens corresponden al trabajo de desarrollo asociado a cada fecha de commit.
 
+##### Webify para agentes.
+
+- Canonical URL: [https://webify.tools/es/mcp](https://webify.tools/es/mcp)
+- Title: Webify MCP — Herramientas de navegador con ejecución local para agentes de IA
+- Description: Conoce el diseño de Webify MCP para agentes de IA y cómo las instrucciones estructuradas permiten procesar archivos en tu navegador con los permisos que tú decides.
+
+**Webify MCP · En desarrollo**
+
+El protocolo de contexto de modelos (MCP) conecta a los agentes de IA con Webify. El agente elige la herramienta y sigue instrucciones estructuradas para procesar archivos en tu navegador local.
+
+###### Las mismas herramientas, dos formas de usarlas
+
+- Uso manual: Abre Webify en tu navegador, elige una herramienta y procesa los archivos directamente.
+- Uso mediante un agente: El agente busca herramientas a través de MCP y sigue los pasos indicados con la automatización del navegador que hayas autorizado.
+
+###### Cómo funciona
+
+Webify MCP sigue en desarrollo. Según el plan, el servidor remoto proporcionaría información e instrucciones. Tu agente usaría las mismas páginas y la misma lógica de procesamiento que usas hoy en Webify.
+
+1. **Buscar** — El agente busca la herramienta de Webify adecuada a través de MCP.
+2. **Entender** — Recibe los parámetros admitidos y una secuencia de instrucciones estructuradas.
+3. **Ejecutar** — Usa un entorno autorizado de automatización del navegador para manejar la herramienta.
+4. **Terminar** — Procesa los archivos en el navegador local y guarda los resultados en tu dispositivo.
+
+###### Un diseño para usar los tokens de forma eficiente
+
+La automatización tradicional suele obligar al agente a inspeccionar la página varias veces, localizar los controles y deducir qué hacer. Webify MCP busca reducir ese trabajo con instrucciones estructuradas para cada herramienta.
+
+###### Tus archivos. Tu navegador. Tú decides.
+
+Webify MCP está diseñado para ofrecer un buscador de herramientas e instrucciones de uso sin recibir tus archivos. En los flujos compatibles, el navegador de tu dispositivo procesa los archivos sin enviarlos a los servidores de Webify.
+
+- Procesamiento en tu navegador local
+- Sin subir archivos a Webify
+- Tú controlas los permisos
+- Instrucciones que puedes revisar
+
+###### Seguridad y confianza
+
+- Webify MCP no necesita acceso directo a tu sistema de archivos local.
+- Los permisos del agente y su entorno de ejecución determinan a qué archivos y navegadores puede acceder.
+- Las instrucciones describen acciones en el navegador. No hace falta ejecutar scripts remotos independientes con permisos de sistema.
+- Por defecto, el agente debería conservar los originales y guardar los resultados en archivos aparte.
+- Webify respeta los controles de seguridad del navegador y los requisitos de aprobación del agente.
+- Un navegador remoto o en la nube se ejecuta en otra máquina. Los archivos que abras allí pueden salir de tu dispositivo.
+- Los agentes y proveedores de automatización externos pueden aplicar sus propias políticas de tratamiento de datos y telemetría.
+
+[Política de privacidad](https://webify.tools/es/privacy)
+
+###### Ejemplo de flujo de trabajo
+
+«Comprime las imágenes de mi carpeta assets».
+
+Este ejemplo es ilustrativo. La página no ejecuta ninguna automatización. La herramienta actual procesa una imagen a la vez.
+
+1. Buscar la herramienta de compresión de imágenes a través de MCP.
+2. Obtener las instrucciones de uso.
+3. Abrir la página de la herramienta en Webify.
+4. Seleccionar las imágenes locales autorizadas de una en una.
+5. Ajustar la calidad para JPEG o WebP. Los archivos PNG se optimizan sin pérdida.
+6. Procesar la imagen en el navegador.
+7. Guardar la copia comprimida en el dispositivo y conservar el original.
+
+###### Compatibilidad con la automatización del navegador
+
+Tenemos previsto probar estos entornos. También podrían funcionar otros que permitan al agente controlar el navegador con tu autorización.
+
+- Playwright MCP — Por verificar
+- Playwright CLI / SDK — Por verificar
+- Chrome DevTools MCP — Por verificar
+
+###### Preguntas frecuentes
+
+**¿Qué es Webify MCP?**
+
+Es un proyecto para que los agentes de IA encuentren y usen las herramientas de Webify mediante el protocolo de contexto de modelos (MCP). Las personas y los agentes compartirían las mismas páginas y la misma lógica de procesamiento.
+
+**¿Cómo funciona Webify MCP?**
+
+El agente solicitaría al servidor MCP una herramienta, sus parámetros y las instrucciones de uso. Estas indican qué controles usar y en qué orden. El agente las seguiría en un navegador que tú autorices.
+
+**¿Webify MCP sube mis archivos?**
+
+El diseño excluye los archivos de las solicitudes MCP. Las herramientas compatibles los procesan en el navegador local. Cargar las páginas y sus recursos sigue requiriendo solicitudes de red.
+
+**¿Puede Webify MCP acceder a mis archivos locales?**
+
+El servidor MCP no tendría acceso directo a tu sistema de archivos. El agente o el navegador podrían leer los archivos que autorices. Revisa los permisos antes de empezar.
+
+**¿Tengo que instalar un paquete de Webify?**
+
+No hay ningún paquete de Webify MCP que instalar. El diseño aprovecha el entorno de automatización del navegador de tu agente, que puede requerir su propia configuración.
+
+**¿Qué agentes y navegadores serán compatibles?**
+
+El objetivo es admitir agentes que puedan usar MCP y controlar un navegador autorizado. Aún no se ha verificado ninguna combinación de agente y navegador.
+
+**¿Cómo puede Webify MCP reducir el consumo de tokens?**
+
+Las instrucciones podrían indicar dónde ajustar la calidad de una imagen o cómo guardar el resultado. Así, el agente podría inspeccionar la página menos veces. El consumo real dependerá del agente y de la tarea.
+
+**¿Qué ocurre si mi agente usa un navegador en la nube?**
+
+El procesamiento se realiza donde se ejecuta el navegador. El proveedor de la nube podría recibir tus archivos y resultados. Consulta sus políticas de almacenamiento, registro y eliminación antes de compartir archivos.
+
+**¿Ya está disponible Webify MCP?**
+
+No. Webify MCP sigue en desarrollo y aún no hay un servidor público al que conectarse. Puedes usar las herramientas actuales de Webify directamente en tu navegador.
+
 #### Category Pages
 
 ##### Herramientas destacadas
@@ -10845,7 +11862,7 @@ El ahorro depende del detalle de la imagen y de cómo se codificó el original. 
 
 **¿Puedo comprimir imágenes animadas?**
 
-Esta herramienta admite imágenes estáticas. Rechaza los PNG animados (APNG) y los WebP animados. Para APNG, puedes usar la herramienta pngdeer de abajo.
+Esta herramienta admite imágenes estáticas. Rechaza los PNG animados (APNG) y los WebP animados. Para APNG, puedes usar la herramienta slimdeer de abajo.
 
 **¿Se sube mi imagen a un servidor?**
 
@@ -10862,7 +11879,7 @@ Si el archivo no se puede leer, elige una imagen estática válida. Si falla la 
 ###### Herramientas relacionadas
 
 - [Optimizador de PNG](https://webify.tools/es/image-tools/png-optimizer): Optimización sin pérdida para PNG estáticos cuando necesitas conservar los píxeles decodificados y la transparencia.
-- [Comprimir imágenes con pngdeer](https://webify.tools/es/image-tools/compress-image-with-pngdeer): Equilibra automáticamente calidad visual y tamaño en PNG, APNG animados y JPEG. Úsala si puedes aceptar algunos cambios visuales.
+- [Comprimir imágenes con slimdeer](https://webify.tools/es/image-tools/compress-images-with-slimdeer): Equilibra automáticamente calidad visual y tamaño en PNG, APNG animados y JPEG. Úsala si puedes aceptar algunos cambios visuales.
 - [Cambiar tamaño de imagen](https://webify.tools/es/image-tools/resize-image): Cambia el ancho y el alto en píxeles para ajustarlos a un tamaño o diseño concreto.
 - [Generador de favicons](https://webify.tools/es/favicon-generator): Convierte tu logotipo en favicons, iconos Apple Touch e iconos PWA.
 - [Extractor de paletas](https://webify.tools/es/image-tools/palette-extractor): Extrae los colores principales de una foto o un gráfico.
@@ -10952,7 +11969,7 @@ Volver a codificar un JPEG, un WebP o una imagen redimensionada elimina los meta
 - [Cambiar tamaño de imagen](https://webify.tools/es/image-tools/resize-image): Indica un ancho y un alto exactos en píxeles cuando el destino pide dimensiones y no un peso.
 - [Convertidor de imágenes](https://webify.tools/es/image-tools/convert-image): Cambia entre JPEG, PNG y WebP cuando el límite es de formato y no de bytes.
 - [Optimizador de PNG](https://webify.tools/es/image-tools/png-optimizer): Optimiza un PNG estático sin pérdida cuando los píxeles y la transparencia deben permanecer.
-- [Comprimir imágenes con pngdeer](https://webify.tools/es/image-tools/compress-image-with-pngdeer): Equilibra calidad visual y tamaño en PNG, APNG animado y JPEG cuando puedes aceptar cambios visuales.
+- [Comprimir imágenes con slimdeer](https://webify.tools/es/image-tools/compress-images-with-slimdeer): Equilibra calidad visual y tamaño en PNG, APNG animado y JPEG cuando puedes aceptar cambios visuales.
 
 ##### Cambiar tamaño de imagen
 
@@ -11382,25 +12399,43 @@ Vuelve a seleccionar el original en un navegador que admita Workers. Si sigue fa
 - [Convertidor de imágenes](https://webify.tools/es/image-tools/convert-image): Convierte el JPG obtenido a PNG o WebP.
 - [Comprimir imagen](https://webify.tools/es/image-tools/compress-image): Reduce el peso del JPEG convertido si el destino limita el tamaño del archivo.
 
-##### Comprimir imágenes con pngdeer
+##### Comprimir imágenes con slimdeer
 
-- Canonical URL: [https://webify.tools/es/image-tools/compress-image-with-pngdeer](https://webify.tools/es/image-tools/compress-image-with-pngdeer)
-- Title: Comprimir imágenes con pngdeer: PNG, APNG y JPEG | Webify
-- Description: Comprime PNG, APNG y JPEG localmente con pngdeer. Calidad automática, descarga en el formato original y sin subir imágenes.
+- Canonical URL: [https://webify.tools/es/image-tools/compress-images-with-slimdeer](https://webify.tools/es/image-tools/compress-images-with-slimdeer)
+- Title: Comprimir imágenes con slimdeer gratis en línea | Webify
+- Description: Comprime imágenes con slimdeer, antes llamado pngdeer. El motor equilibra automáticamente el tamaño y la calidad visual en tu navegador, sin subir archivos.
 
 - Status: Available
 - Category: Herramientas de imagen
-- Purpose: Comprime PNG, APNG animados y JPEG con optimización automática de calidad perceptual, directamente en tu navegador.
-- Formatos de entrada: Un archivo PNG, APNG o JPEG a la vez.
+- Purpose: Comprime imágenes automáticamente en tu navegador con el motor de código abierto slimdeer.
+- Formatos de entrada: Un PNG, APNG animado o JPEG de 8 bits en RGB o en escala de grises por vez.
 - Resultado: PNG/APNG o JPEG en el formato original; se conserva el original si no se reduce.
 - Cómo usar: Elige una imagen, comprímela con calidad automática, revisa la vista previa y descárgala.
 - Limitaciones: Hasta 10 MiB, 8192 píxeles por lado y 4 millones de píxeles totales (lienzo × fotogramas en APNG). Puede cambiar colores y transparencia. No se admite JPEG CMYK. Requiere WebAssembly, Workers y memoria suficiente. WebP es una opción de salida del motor, no una entrada admitida aquí.
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
 
-###### Con tecnología de pngdeer
+**ONE TOOL, ONE STORY**
 
-pngdeer es un motor de compresión PNG de código abierto escrito en Rust. Utiliza métricas de calidad perceptual para equilibrar la calidad de imagen y el tamaño del archivo.
+###### Por qué creamos esta herramienta
+
+Al crear Webify, siempre buscamos mejores formas de resolver los problemas de cada día. A veces, la comunidad de código abierto ya ha dado con una buena solución.
+
+Uno de los proyectos que nos llamó la atención fue pngdeer, un motor de compresión de imágenes de código abierto desarrollado por heydeer. Nos gustó cómo elegía la calidad: en vez de pedirte que probaras distintos ajustes, el propio motor buscaba un equilibrio entre el tamaño del archivo y la calidad visual.
+
+Decidimos integrar este motor en Webify para que pudieras usarlo junto con nuestras otras herramientas de imagen. No hace falta usar la línea de comandos, instalar programas ni subir tus imágenes.
+
+Más adelante, el proyecto pasó a llamarse slimdeer y actualizamos el nombre de nuestra herramienta para reflejar el cambio.
+
+No siempre hace falta crear una herramienta desde cero. A veces, lo más útil que podemos hacer es acercar un proyecto existente a más personas y dar crédito a quienes lo hicieron posible.
+
+Con tecnología de código abierto · slimdeer (antes pngdeer) · Desarrollado por heydeer · Licencia MIT
+
+[Ver slimdeer en GitHub](https://github.com/heydeer/slimdeer)
+
+Comprimir imágenes con slimdeer es una herramienta de Webify que integra el proyecto de código abierto slimdeer, antes llamado pngdeer. Procesa las imágenes compatibles en el dispositivo del usuario y busca automáticamente un equilibrio entre el tamaño del archivo y la calidad visual.
+
+El motor de compresión fue desarrollado por heydeer y se distribuye bajo la licencia MIT.
 
 ###### Preguntas frecuentes
 
@@ -11408,11 +12443,11 @@ pngdeer es un motor de compresión PNG de código abierto escrito en Rust. Utili
 
 Si el archivo comprimido ocupa lo mismo o más, la vista previa y la descarga usan el original. Puede ocurrir con imágenes que ya estaban optimizadas.
 
-**¿Cómo comprime pngdeer las imágenes PNG?**
+**¿Cómo comprime slimdeer las imágenes PNG?**
 
 Explora paletas y opciones de tramado, evalúa los resultados con métricas perceptuales y selecciona un archivo pequeño que alcance el objetivo de calidad elegido automáticamente.
 
-**¿La compresión de pngdeer tiene pérdida?**
+**¿La compresión de slimdeer tiene pérdida?**
 
 Sí. La cuantización puede cambiar colores y transparencia. Revisa la vista previa y conserva el original cuando necesites píxeles exactos.
 
@@ -11422,11 +12457,17 @@ No. El PNG se procesa en un Worker local del navegador. La página y el motor se
 
 **¿En qué se diferencia de la optimización PNG sin pérdida?**
 
-pngdeer puede cambiar los píxeles para reducir el tamaño. La optimización sin pérdida mejora la codificación y conserva los píxeles decodificados. Usa PNG Optimizer si necesitas píxeles exactos.
+slimdeer puede cambiar los píxeles para reducir el tamaño. La optimización sin pérdida mejora la codificación y conserva los píxeles decodificados. Usa PNG Optimizer si necesitas píxeles exactos.
 
 **¿Qué formatos de entrada se admiten?**
 
-pngdeer admite PNG, APNG animado y JPEG como entrada. Esta herramienta conserva el formato y la animación APNG.
+slimdeer admite PNG, APNG animado y JPEG como entrada. Esta herramienta conserva el formato y la animación APNG.
+
+**¿Son slimdeer y pngdeer el mismo proyecto?**
+
+Sí. El proyecto de código abierto desarrollado por heydeer se llamaba pngdeer antes de la versión 0.3.0. Desde esa versión se llama slimdeer, y Webify ha actualizado el nombre de la herramienta.
+
+Webify sigue utilizando la versión 0.2.1 del motor de compresión.
 
 ##### Optimizador de PNG
 
@@ -11456,7 +12497,7 @@ La optimización puede conservar los metadatos incrustados. Si devuelve el origi
 
 ###### Herramientas relacionadas
 
-- [Comprimir imágenes con pngdeer](https://webify.tools/es/image-tools/compress-image-with-pngdeer): Comprime APNG si puedes aceptar cambios en la imagen.
+- [Comprimir imágenes con slimdeer](https://webify.tools/es/image-tools/compress-images-with-slimdeer): Comprime APNG si puedes aceptar cambios en la imagen.
 - [Quitar metadatos](https://webify.tools/es/privacy-tools/remove-metadata): Quita los metadatos prescindibles de una imagen fija antes de compartirla.
 - [Comprimir imagen a un tamaño](https://webify.tools/es/image-tools/compress-image-to-target-size): Si la optimización sin pérdida no basta, fija un tamaño y prueba otro formato o dimensiones menores.
 
@@ -11516,6 +12557,20 @@ Sí. El archivo puede contener alfa aunque todos los píxeles visibles sean opac
 - Limitaciones: Admite gráficos estáticos. La limpieza de SVG conserva formas vectoriales comunes, degradados, recortes y estilos simples. Se eliminan scripts, animaciones, recursos externos, imágenes incrustadas y efectos como filtros y máscaras. Se rechazan los SVG con DTD o demasiado complejos. Las imágenes pequeñas pueden verse borrosas al ampliarse.
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+**ONE TOOL, ONE STORY**
+
+###### Por qué creamos esta herramienta
+
+Publicar un sitio web nuevo conlleva más tareas pequeñas de las que parece. Ya has diseñado las páginas, escrito el código, conectado el dominio y configurado el despliegue. Aún queda preparar el favicon.
+
+Aunque ya tienes un logo, todavía necesitas convertirlo en iconos de distintos tamaños y formatos para los navegadores y otras plataformas. Es un trabajo sencillo, pero repetitivo. Si creas varios sitios, acabas siguiendo los mismos pasos una y otra vez.
+
+Creamos el generador de favicons para quitar una tarea de la lista de pendientes antes de publicar. Con el logo que ya tienes, puedes generar los iconos que necesitas y descargarlos directamente desde el navegador.
+
+Es una herramienta pequeña para una tarea pequeña. Pero si sueles crear sitios nuevos, el tiempo que ahorras en cada uno se va sumando.
+
+Un solo logo y una cosa menos de la que preocuparte antes de publicar.
 
 ###### Cómo crear un favicon
 
@@ -12316,6 +13371,22 @@ MP4 con H.264 y WebM con VP8/VP9, incluidos videos sin audio. Se comprueban el c
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
 
+**ONE TOOL, ONE STORY**
+
+###### Por qué creamos esta herramienta
+
+Estaba desarrollando una app para intercambiar caras en vídeos con IA. Al crear la API de la lista de reproducción, necesitaba una imagen de portada para mostrar cada vídeo en la página.
+
+Quería elegir yo mismo el fotograma que serviría de portada para cada vídeo. Al fin y al cabo, el primer fotograma no siempre es el que mejor representa su contenido.
+
+Solo necesitaba una herramienta sencilla para repasar un vídeo, elegir el momento adecuado y guardarlo como imagen. Por eso creé Video Frame Extractor.
+
+Por desgracia, acabaron retirando la app. La pequeña herramienta que hice para ella sigue en Webify.
+
+La app original ya no está, pero la herramienta sigue siendo útil.
+
+Walter Sun — fundador de Webify
+
 ###### Elige un intervalo o una cantidad de imágenes
 
 - Usa un intervalo si quieres una imagen a cada paso fijo, por ejemplo, cada dos segundos. El muestreo empieza al principio del vídeo. Aumenta el intervalo si se prevén más de 100 imágenes.
@@ -12537,6 +13608,20 @@ Se copia el primer vídeo H.264 de un MP4 o VP8/VP9 de un WebM. Solo el audio pr
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
 
+**ONE TOOL, ONE STORY**
+
+###### Por qué creamos esta herramienta
+
+La IA forma parte de nuestro trabajo diario como desarrolladores. Cuando algo falla, una de las formas más rápidas de pedir ayuda es pegar un mensaje de error, un archivo de configuración o unas líneas de registro en un chat de IA.
+
+Cuando te concentras en corregir un fallo, es fácil pasar por alto lo que contiene ese texto. Junto con la descripción del problema puedes acabar compartiendo una clave de API, un token de acceso, una dirección de correo electrónico u otros datos sensibles.
+
+Revisar cientos de líneas a mano resulta tedioso. Y subir un texto con datos sensibles a otro servicio en línea solo para ocultarlos tampoco tiene mucho sentido.
+
+Por eso creamos Sensitive Text Redactor. Te ayuda a identificar y ocultar datos sensibles directamente en el navegador. Así puedes revisar el texto antes de compartirlo con una herramienta de IA, una comunidad técnica o cualquier otra persona.
+
+Comparte el problema, no tus secretos.
+
 ###### ¿Qué es la ocultación de datos sensibles en texto?
 
 Consiste en eliminar o enmascarar detalles privados antes de compartir mensajes, solicitudes de soporte, registros o documentos. El navegador detecta candidatos y mantiene separadas la detección y tus decisiones de revisión.
@@ -12593,6 +13678,20 @@ Pulsa Preparar uso sin conexión mientras tengas red para guardar los recursos y
 - Limitaciones: Entrada de 10 MiB; 2 millones de unidades UTF-16; 500.000 por segmento estructurado; 10.000 coincidencias; 100.000 celdas y 64 hojas. ZIP: 64 MiB expandidos, 12 MiB por entrada y relación 200. Límite de 30 segundos por tarea. Puede perderse diseño y objetos no admitidos. No hay OCR de imágenes.
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+**ONE TOOL, ONE STORY**
+
+###### Por qué creamos esta herramienta
+
+A veces, para resolver un problema hay que compartir un archivo entero. Puede ser un registro del servidor que pide el equipo de soporte, un archivo de configuración para revisar con otro desarrollador o datos exportados que necesita una compañera de trabajo.
+
+Estos archivos suelen contener más información de la que necesita quien los recibe. Entre cientos o miles de líneas pueden pasar inadvertidos direcciones de correo electrónico, claves de API, tokens de acceso y otros datos sensibles. Revisar cada línea lleva tiempo y es fácil que algo se escape.
+
+Queríamos poder preparar un archivo para compartirlo sin enviar su contenido original a otro servidor. Al fin y al cabo, subir un archivo con datos sensibles solo para ocultarlos tiene poco sentido.
+
+Por eso creamos Sensitive File Redactor. Te ayuda a identificar y ocultar datos sensibles en el propio navegador, para que puedas revisar el archivo procesado antes de compartirlo.
+
+Comparte lo necesario. Mantén el resto en privado.
 
 ###### ¿Qué es la ocultación de datos sensibles en archivos?
 
@@ -12811,6 +13910,24 @@ Las dimensiones se obtienen de la propia imagen. Es posible que la cámara no gu
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
 
+**ONE TOOL, ONE STORY**
+
+###### Por qué creamos esta herramienta
+
+Cada vez que se publica un nuevo modelo de lenguaje de pesos abiertos, mucha gente se pregunta si podrá ejecutarlo en su propio ordenador.
+
+Al presentar un modelo se suele hablar de cuántos parámetros tiene, de sus resultados en las pruebas y de lo que sabe hacer. Aun así, cuesta saber cuánta memoria hará falta en la práctica. La cuantización, la longitud del contexto y la memoria adicional que usa el entorno de ejecución influyen en la respuesta.
+
+Al diseñar esta herramienta, nos dimos cuenta de que había dos preguntas que merecían una respuesta.
+
+La primera es cuánta memoria necesitas para ejecutar un modelo concreto. La segunda es qué modelos podrías probar con el equipo que ya tienes.
+
+No todo el mundo quiere comprar una tarjeta gráfica nueva solo para probar la IA en local. A veces, lo único que quieres saber es hasta dónde llega tu ordenador.
+
+Por eso diseñamos Local LLM Hardware Calculator para que pudieras empezar por cualquiera de los dos lados. Puedes estimar cuánta memoria necesita un modelo o buscar modelos que podrían caber en la memoria disponible de tu equipo.
+
+Empieza por el equipo que ya tienes.
+
 ###### Cómo usar la calculadora
 
 1. Selecciona el tipo de hardware e indica cuánta memoria puedes dedicar a la inferencia.
@@ -12879,6 +13996,24 @@ Son estimaciones. La memoria real depende de los búferes del backend, la distri
 
 **Privacidad:** La lista de paquetes, la IP y los puertos se quedan en esta pestaña. Introduce el código de emparejamiento solo en la terminal. Cargar la página requiere conexión a la red.
 
+**ONE TOOL, ONE STORY**
+
+###### Por qué creamos esta herramienta
+
+La idea de esta herramienta surgió cuando ayudé a un familiar a arreglar su televisor.
+
+Poner en orden las apps de un Android TV parece sencillo. Pero en cuanto empiezas a mirar las apps preinstaladas, los nombres de los paquetes y los comandos de ADB, la cosa se complica más de lo que esperabas.
+
+Es fácil encontrar el comando para desactivar una app. Lo difícil es saber cuáles puedes desactivar sin que dejen de funcionar las cosas que usas a diario. Y si algo falla, necesitas saber cómo deshacer el cambio.
+
+Por eso creé Android TV Debloat. Quería que fuera más fácil entender todo el proceso, desde conectar el ordenador al televisor mediante ADB hasta revisar la lista de paquetes que pegas aquí y preparar los comandos para desactivar y volver a activar las apps.
+
+No tendrías que aprender a desarrollar para Android solo para gestionar las apps de tu propio televisor.
+
+Antes de desactivar una app, asegúrate de saber cómo volver a activarla.
+
+Walter Sun — fundador de Webify
+
 ###### Gestiona las apps preinstaladas de Android TV con ADB
 
 ###### Cómo conectar un Android TV mediante ADB
@@ -12942,8 +14077,10 @@ No eligible sitemap pages are omitted. The following known paths are outside the
 - `/refund-policy`: Unpublished policy; noindex.
 - `/video-tools/extract-video-frames`: Legacy redirect to its registered canonical tool.
 - `/metadata-tools/remove-metadata`: Legacy redirect to its registered canonical tool.
+- `/image-tools/compress-image-with-pngdeer`: Legacy redirect to its registered canonical tool.
+- `/compress-image-with-pngdeer`: Legacy redirect to its registered canonical tool.
 
-The short URLs `/save-your-paper` and `/chinese-homework-printer` serve their English pages directly. Their canonical URLs use `/en/`. Legacy /pdf-tools routes redirect to Document Tools, and the old /en/ homepage redirects to /. APIs, assets, account/billing endpoints, invalid locales and unknown paths are not public indexable pages.
+The short URLs `/save-your-paper`, `/chinese-homework-printer` and `/mcp` serve their English pages directly. Their canonical URLs use `/en/`. Legacy /pdf-tools routes redirect to Document Tools, and the old /en/ homepage redirects to /. APIs, assets, account/billing endpoints, invalid locales and unknown paths are not public indexable pages.
 
 - [Sitemap](https://webify.tools/sitemap.xml)
 - [Concise index](https://webify.tools/llms.txt)

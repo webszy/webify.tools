@@ -8,6 +8,15 @@ export const faviconCopy = {
       badge: '',
       seoTitle: 'Favicon Generator — Create ICO, PNG & PWA Icons | Webify',
       seoDescription: 'Make favicon.ico, PNG, Apple Touch and PWA icons from a PNG, JPG, WebP or SVG logo. Generate the icon files and download them in one ZIP.',
+      story: {
+        paragraphs: [
+          "Launching a new website involves a surprisingly long list of small tasks. You've designed the pages, written the code, connected the domain, and set up deployment. Then there's one more thing to prepare: the favicon.",
+          "You already have a logo, but you still need to turn it into icons of different sizes and formats for browsers and other platforms. It's not particularly difficult, just repetitive. And when you're building multiple websites, you find yourself doing the same thing over and over again.",
+          'We built Favicon Generator to take that small task off the launch checklist. Start with an existing logo, generate the icon assets you need, and download them directly from your browser.',
+          "It's a small tool for a small job, but those little time savings add up when you're building things regularly.",
+          'One logo. One less thing to worry about before launch.',
+        ],
+      },
       facts: {
         input: 'One static PNG, JPG, WebP, or UTF-8 SVG. Raster images can be up to 20 MiB and 16 megapixels, with a maximum of 8,192 pixels per side. SVG files can be up to 1 MiB.',
         output: 'A ZIP with a 16/32/48 px ICO, 16 and 32 px PNG favicons, an opaque 180 px Apple Touch Icon, 192 and 512 px PWA icons, a separate opaque 512 px maskable icon, a web manifest, and HTML links. A supported SVG also produces a vector favicon.',
@@ -116,6 +125,15 @@ export const faviconCopy = {
       badge: '',
       seoTitle: 'Favicon 生成器 — 制作 ICO、PNG 和 PWA 网站图标 | Webify',
       seoDescription: '将 PNG、JPG、WebP 或 SVG 标志生成 favicon.ico、PNG 网站图标、Apple 主屏幕图标和 PWA 图标。在浏览器中生成并打包下载 ZIP。',
+      story: {
+        paragraphs: [
+          '发布一个新网站，需要完成许多看似不起眼的小任务。页面设计好了，代码写完了，域名绑定了，部署也配置好了。最后，还有一件事情需要处理：准备 Favicon。',
+          '你明明已经有了 Logo，却仍然需要为浏览器和其他平台生成不同尺寸、不同格式的图标。这件事并不难，只是有些重复。当你同时开发多个网站时，就会发现自己一直在重复同样的操作。',
+          '于是我们开发了 Favicon Generator，希望从网站发布清单中减少这一项繁琐的小任务。使用已有的 Logo，生成所需的图标资源，然后直接从浏览器下载。',
+          '这是一个解决小问题的小工具，但对于经常开发新产品的人来说，这些节省下来的时间会慢慢积累起来。',
+          '一个 Logo，让网站上线前少操心一件事。',
+        ],
+      },
       facts: {
         input: '一张静态 PNG、JPG、WebP 或 UTF-8 SVG。位图上限为 20 MiB、1,600 万像素，单边不超过 8,192 像素。SVG 上限为 1 MiB。',
         output: 'ZIP 包含 16/32/48 像素 ICO、16 和 32 像素 PNG、180 像素不透明 Apple 图标、192 和 512 像素 PWA 图标、独立的 512 像素不透明可遮罩图标、Web 应用清单和 HTML 引用代码。受支持的 SVG 还可生成矢量网站图标。',
@@ -224,6 +242,15 @@ export const faviconCopy = {
       badge: '',
       seoTitle: 'Favicon 產生器 — 製作 ICO、PNG 和 PWA 網站圖示 | Webify',
       seoDescription: '使用 PNG、JPG、WebP 或 SVG 標誌產生 favicon.ico、PNG 網站圖示、Apple 主畫面圖示和 PWA 圖示。在瀏覽器內製作並下載 ZIP。',
+      story: {
+        paragraphs: [
+          '新網站要上線，光是瑣事就能列出一長串。頁面設計好了，程式碼寫完了，網域接上了，部署也設定好了。最後還有一件事：準備網站圖示。',
+          '你手上已經有 Logo，卻還是得為瀏覽器和其他平台製作不同尺寸、不同格式的圖示。這件事不難，只是每做一個新網站，就得把同樣的步驟再做一遍。',
+          '我們做了 Favicon 產生器，希望讓網站上線前的待辦清單少一項。用現有的 Logo 就能產生需要的圖示，直接從瀏覽器下載。',
+          '這個小工具解決的只是一件小事，但如果你經常開發新產品，每次省下的那一點時間，就會慢慢累積起來。',
+          '一個 Logo，讓網站上線前少操心一件事。',
+        ],
+      },
       facts: {
         input: '一張靜態 PNG、JPG、WebP 或 UTF-8 SVG。點陣圖上限為 20 MiB、1,600 萬像素，單邊不超過 8,192 像素。SVG 上限為 1 MiB。',
         output: 'ZIP 內含 16/32/48 像素 ICO、16 和 32 像素 PNG、180 像素不透明 Apple 圖示、192 和 512 像素 PWA 圖示、獨立的 512 像素不透明可遮罩圖示、Web 應用程式資訊清單與 HTML 引用程式碼。支援的 SVG 也能匯出向量網站圖示。',
@@ -332,6 +359,15 @@ export const faviconCopy = {
       badge: '',
       seoTitle: 'ファビコン作成ツール — ICO・PNG・PWAアイコンを生成 | Webify',
       seoDescription: 'PNG、JPG、WebP、SVG のロゴから favicon.ico、PNG ファビコン、Apple Touch Icon、PWA アイコンを作成。ブラウザーで生成して ZIP にまとめて保存できます。',
+      story: {
+        paragraphs: [
+          '新しいサイトを公開するまでには、思いのほか細かな作業がたくさんあります。ページをデザインし、コードを書き、ドメインをつないで、デプロイの設定も済ませたところで、あと一つ、ファビコンの準備が残っています。',
+          'ロゴはもうあるのに、ブラウザーやほかのプラットフォーム向けに、サイズや形式を変えてアイコンを書き出す必要があります。難しい作業ではありませんが、サイトをいくつも作っていると、そのたびに同じ手順を繰り返すことになります。',
+          '公開前のチェックリストからこのひと手間を減らしたくて、私たちはファビコン作成ツールを作りました。手元のロゴから必要なアイコンを生成し、そのままブラウザーからダウンロードできます。',
+          'ちょっとした作業のための小さなツールですが、ものづくりを続けていると、毎回少しずつ浮いた時間が積み重なっていきます。',
+          'ロゴが一つあれば、公開前の気がかりが一つ減ります。',
+        ],
+      },
       facts: {
         input: '静止画のPNG、JPG、WebP、またはUTF-8のSVGを1枚。ラスター画像は20 MiB、1,600万画素、各辺8,192ピクセルまで。SVGは1 MiBまで。',
         output: '16・32・48 pxのICO、16・32 pxのPNG、180 pxの不透明なAppleアイコン、192・512 pxのPWAアイコン、専用の不透明な512 pxマスカブルアイコン、Webマニフェスト、HTMLリンクをZIPに収録。対応するSVGからはベクターのファビコンも生成します。',
@@ -440,6 +476,15 @@ export const faviconCopy = {
       badge: '',
       seoTitle: 'Generador de favicons — Crea iconos ICO, PNG y PWA | Webify',
       seoDescription: 'Crea favicon.ico, favicons PNG e iconos Apple Touch y PWA desde un logotipo PNG, JPG, WebP o SVG. Genera los archivos en el navegador y descárgalos en un ZIP.',
+      story: {
+        paragraphs: [
+          'Publicar un sitio web nuevo conlleva más tareas pequeñas de las que parece. Ya has diseñado las páginas, escrito el código, conectado el dominio y configurado el despliegue. Aún queda preparar el favicon.',
+          'Aunque ya tienes un logo, todavía necesitas convertirlo en iconos de distintos tamaños y formatos para los navegadores y otras plataformas. Es un trabajo sencillo, pero repetitivo. Si creas varios sitios, acabas siguiendo los mismos pasos una y otra vez.',
+          'Creamos el generador de favicons para quitar una tarea de la lista de pendientes antes de publicar. Con el logo que ya tienes, puedes generar los iconos que necesitas y descargarlos directamente desde el navegador.',
+          'Es una herramienta pequeña para una tarea pequeña. Pero si sueles crear sitios nuevos, el tiempo que ahorras en cada uno se va sumando.',
+          'Un solo logo y una cosa menos de la que preocuparte antes de publicar.',
+        ],
+      },
       facts: {
         input: 'Una imagen estática PNG, JPG o WebP, o un SVG en UTF-8. Las imágenes rasterizadas admiten hasta 20 MiB y 16 megapíxeles, con un máximo de 8192 píxeles por lado. Límite de 1 MiB para SVG.',
         output: 'Un ZIP con un ICO de 16, 32 y 48 px, PNG de 16 y 32 px, un icono Apple opaco de 180 px, iconos PWA de 192 y 512 px, un icono adaptable opaco de 512 px, el manifiesto web y enlaces HTML. Un SVG compatible también genera un favicon vectorial.',

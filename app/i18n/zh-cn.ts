@@ -27,6 +27,16 @@ const plural = (text: string) => ({ one: text, other: text })
 export const messages = {
   toolStory: { defaultTitle: '为什么我们开发了这个工具' },
   changelog: changelogCopy['zh-cn'],
+  mcp: {
+    seoTitle: 'Webify MCP — 让 AI 智能体在本地浏览器中使用工具',
+    seoDescription: '了解 Webify MCP 的设计。AI 智能体可通过远程查询找到工具，按照结构化步骤操作获授权的本地浏览器，在设备上处理文件。',
+    title: '面向 AI 智能体的 Webify',
+    tagline: '远程发现工具，本地执行操作。',
+    lead: '通过模型上下文协议（MCP），让 AI 智能体使用 Webify 的浏览器工具。智能体找到合适的工具后，按照结构化的操作步骤，在本地浏览器中处理文件。',
+    status: '开发中',
+    how: '了解工作流程',
+    explore: '浏览 Webify 工具',
+  },
   common: {
     home: '首页',
     breadcrumb: '面包屑',
@@ -40,6 +50,8 @@ export const messages = {
     preview: '预览',
     close: '关闭',
     processing: '处理中…',
+    processAgain: '设置已更改，请重新处理后再下载。',
+    exportAgain: '输入或设置已更改，请重新导出以下载更新后的文件。',
     processingImage: '正在处理图片…',
     readingImage: '正在读取图片…',
     readingVideo: '正在读取视频…',
@@ -387,6 +399,16 @@ export const messages = {
       seoDescription: '在浏览器中查看 JPG、PNG、WebP 图片的 EXIF、GPS 和相机信息，文件不会上传。',
     },
     'video-frame-extractor': {
+      story: {
+        author: 'Walter Sun — Webify 创始人',
+        paragraphs: [
+          '之前我开发过一款 AI 视频换脸 App。当时正在开发一个视频播放列表的 API，需要为每个视频准备一张封面图片，展示在页面上。',
+          '我希望能够从视频中挑选某一帧作为封面，而不是直接使用视频的第一帧。毕竟，第一帧并不一定是最能代表视频内容的画面。',
+          '我真正需要的只是一个简单的小工具，可以浏览视频、找到合适的画面，然后将这一帧保存为图片。于是，我开发了 Video Frame Extractor。',
+          '可惜的是，那款 App 后来被下架了，但当初为了它开发的这个小工具，却在 Webify 中保留了下来。',
+          '原来的 App 已经不在了，但这个工具依然有它的用处。',
+        ],
+      },
       facts: {
         input: '浏览器可以解码的视频文件；支持情况取决于容器和编解码器。',
         output: '原始分辨率的 JPEG 视频帧，可逐张下载或打包为 ZIP 下载。',
@@ -766,7 +788,7 @@ export const messages = {
     targetInvalid: '请输入大于 0 的目标大小。',
     targetTooSmall: '目标大小至少为 1 KB。',
     targetTooLarge: '目标大小不能超过 20 MB。',
-    pngUnsupported: '此浏览器不支持 PNG 压缩。',
+    compressionUnsupported: '此浏览器不支持 {format} 压缩。',
     animatedImages: '暂不支持动态图片。',
     animatedPng: '暂不支持动态 PNG。',
     animatedWebp: '暂不支持动态 WebP。',

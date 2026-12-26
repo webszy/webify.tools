@@ -27,6 +27,16 @@ const plural = (text: string) => ({ one: text, other: text })
 export const messages = {
   toolStory: { defaultTitle: 'このツールを作った理由' },
   changelog: changelogCopy.ja,
+  mcp: {
+    seoTitle: 'Webify MCP — AI エージェントがローカルで使えるブラウザーツール',
+    seoDescription: 'Webify MCP の設計を紹介します。AI エージェントがリモートでツールを探し、決められた手順に沿って許可された端末のブラウザーでファイルを処理する仕組みを解説します。',
+    title: 'AI エージェント向け Webify',
+    tagline: 'リモートで探して、手元で実行。',
+    lead: 'Model Context Protocol（MCP）で AI エージェントと Webify をつなぎます。エージェントがツールを選び、構造化された手順に沿って手元のブラウザーでファイルを処理します。',
+    status: '開発中',
+    how: '仕組みを見る',
+    explore: 'Webify のツールを見る',
+  },
   common: {
     home: 'ホーム',
     breadcrumb: 'パンくずリスト',
@@ -40,6 +50,8 @@ export const messages = {
     preview: 'プレビュー',
     close: '閉じる',
     processing: '処理中…',
+    processAgain: '設定が変わりました。もう一度処理してからダウンロードしてください。',
+    exportAgain: '入力内容または設定が変わりました。最新のファイルをダウンロードするには、もう一度書き出してください。',
     processingImage: '画像を処理中…',
     readingImage: '画像を読み込み中…',
     readingVideo: '動画を読み込み中…',
@@ -387,6 +399,16 @@ export const messages = {
       seoDescription: 'JPG・PNG・WebP 画像の EXIF、GPS、撮影情報をブラウザで確認できます。ファイルは送信されません。',
     },
     'video-frame-extractor': {
+      story: {
+        author: 'Walter Sun — Webify 創業者',
+        paragraphs: [
+          '以前、AI で動画の顔を入れ替えるアプリを開発していました。動画のプレイリスト用の API を作っていたとき、一覧ページに載せるカバー画像が動画ごとに必要になりました。',
+          'カバーに使う一枚は、それぞれの動画を見て自分で選びたいと思いました。最初のフレームが、その動画の内容をいちばんよく伝えるとは限らないからです。',
+          '欲しかったのは、動画の場面を見比べて、気に入った一コマを画像として保存できるシンプルな道具でした。それで Video Frame Extractor を作りました。',
+          '残念ながら、そのアプリは後に配信停止になりました。当時アプリのために作った小さなツールは、今も Webify に残っています。',
+          '元のアプリはもうありませんが、このツールには今も使い道があります。',
+        ],
+      },
       facts: {
         input: 'ブラウザでデコードできる動画ファイル。対応状況はコンテナとコーデックによります。',
         output: '元の解像度の JPEG フレーム。個別に、または ZIP にまとめてダウンロードできます。',
@@ -766,7 +788,7 @@ export const messages = {
     targetInvalid: '0より大きい目標サイズを入力してください。',
     targetTooSmall: '目標サイズは 1 KB 以上にしてください。',
     targetTooLarge: '目標サイズは 20 MB 以下にしてください。',
-    pngUnsupported: 'このブラウザは PNG の圧縮に対応していません。',
+    compressionUnsupported: 'このブラウザは {format} の圧縮に対応していません。',
     animatedImages: 'アニメーション画像にはまだ対応していません。',
     animatedPng: 'アニメーション PNG にはまだ対応していません。',
     animatedWebp: 'アニメーション WebP にはまだ対応していません。',

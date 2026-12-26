@@ -14,6 +14,7 @@ const { t } = useI18n()
         <nav class="flex flex-wrap items-center justify-center gap-space-md" data-active-classes="text-primary font-medium">
           <NuxtLink class="transition-colors text-on-surface-variant font-medium" :to="localePath('/')">{{ t('common.home') }}</NuxtLink>
           <NuxtLink class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" :to="localePath('/about')">{{ t('nav.about') }}</NuxtLink>
+          <NuxtLink class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" :to="localePath('/mcp')">Webify MCP</NuxtLink>
           <NuxtLink class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" :to="localePath('/faq')">{{ t('nav.faq') }}</NuxtLink>
           <NuxtLink class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" :to="localePath('/changelog')">{{ t('changelog.title') }}</NuxtLink>
           <NuxtLink class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" :to="localePath('/privacy')">{{ t('nav.privacy') }}</NuxtLink>

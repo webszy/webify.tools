@@ -290,7 +290,7 @@ async function reoptimize() {
 
 watch([precision, multipass, removeMetadata, removeComments], () => {
   if (!suspendSettings && preparedMarkup) void reoptimize()
-})
+}, { flush: 'sync' })
 
 function onSelect(files: File[]) {
   const selected = files[0]

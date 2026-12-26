@@ -78,9 +78,10 @@ export function useDocumentFieldExtractor() {
     const current = new AbortController()
     controller = current
     stage.value = 'matching'
+    const submitted = revision
     try {
       const output = await task.match(fields, current.signal)
-      if (controller === current) results.value = output
+      if (controller === current && submitted === revision) results.value = output
     }
     catch (cause) {
       if (controller !== current) return

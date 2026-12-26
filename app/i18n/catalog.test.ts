@@ -5,6 +5,7 @@ import { toolCategories } from '../data/tool-categories'
 import { homeCategories } from '../data/home-categories'
 import { supportedLocales } from '../config/locales'
 import { en } from './en'
+import { mcpCopy } from './mcp'
 import { lookup, messageKeys } from './translate'
 import { toolGuideCopy, toolGuideLinks } from './tool-guides'
 import { resolveToolStory } from '../utils/tool-story'
@@ -50,6 +51,25 @@ test('locale catalogs match the english key set and placeholders', async () => {
       if (typeof english === 'string' && typeof translated === 'string') {
         assert.deepEqual(placeholders(translated), placeholders(english), `${code} ${key}`)
       }
+    }
+  }
+})
+
+test('MCP introduction covers the same workflow, boundaries and FAQ in every language', () => {
+  const keys = messageKeys(mcpCopy.en).sort()
+  for (const { code } of supportedLocales) {
+    const copy = mcpCopy[code]
+    assert.deepEqual(messageKeys(copy).sort(), keys, code)
+    assert.equal(copy.workflow.steps.length, 4)
+    assert.equal(copy.privacy.principles.length, 4)
+    assert.equal(copy.security.boundaries.length, 7)
+    assert.equal(copy.example.steps.length, 7)
+    assert.equal(copy.faq.length, 9)
+    for (const key of keys) {
+      const value = lookup(copy, key)
+      assert.ok(typeof value === 'string' && value.trim(), `${code} mcp.${key}`)
+      assert.deepEqual(placeholders(value), placeholders(String(lookup(mcpCopy.en, key))))
+      if (code !== 'en') assert.notEqual(value, lookup(mcpCopy.en, key), `${code} mcp.${key}`)
     }
   }
 })
@@ -117,6 +137,7 @@ test('every language has nonempty SEO copy for home, categories, tools and legal
     'about.seoTitle', 'about.seoDescription',
     'faq.seoTitle', 'faq.seoDescription',
     'changelog.seoTitle', 'changelog.seoDescription',
+    'mcp.seoTitle', 'mcp.seoDescription',
     'legal.refundTitle', 'legal.refundDescription',
     ...toolCategories.flatMap(({ slug }) => [`categories.${slug}.name`, `categories.${slug}.description`]),
     ...homeCategories.flatMap(({ id }) => [`homeCategories.${id}.name`, `homeCategories.${id}.description`]),

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PreviewImage } from '~/components/image/types.ts'
+import ToolStory from '~/components/tools/ToolStory.vue'
 import TransformToolLayout, { type TransformStatus } from '~/components/tools/TransformToolLayout.vue'
 import TransformToolPage from '~/components/tools/TransformToolPage.vue'
 import { formatImageBytes, openCompressionImage } from '~/processing/image-compression/image.ts'
@@ -7,11 +8,11 @@ import { checkPngdeerFile } from '~/processing/pngdeer/validation.ts'
 import type { CompressionImageMetadata } from '~/processing/image-compression/types.ts'
 
 definePageMeta({ layout: 'default' })
-const { t, messages, localePath } = useI18n()
-const copy = computed(() => messages.value.tools['compress-image-with-pngdeer'].content)
+const { t, localePath } = useI18n()
 const { localizedTools } = useLocalizedTools()
 const related = computed(() => localizedTools.value.filter(item => item.status === 'ready' && item.indexable && ['png-optimizer', 'compress-image', 'compress-image-to-target-size'].includes(item.id)))
 const tool = useLocalizedTool('compress-image-with-pngdeer')
+const copy = computed(() => tool.value.content)
 const category = useCategoryCopy('image-tools')
 usePageSeo({
   title: () => tool.value.seoTitle,
@@ -217,11 +218,15 @@ onBeforeUnmount(reset)
       </template>
     </TransformToolLayout>
 
+    <ToolStory :story="tool.story" />
     <div class="pngdeer-content">
-      <section><h2>{{ copy.engineTitle }}</h2><p>{{ copy.engineBody }}</p>
-        <a href="https://github.com/heydeer/pngdeer" target="_blank" rel="noopener noreferrer">{{ copy.github }}</a>
+      <section>
+        <h2>{{ copy.faqTitle }}</h2>
+        <template v-for="item in copy.faq" :key="item.question">
+          <h3>{{ item.question }}</h3>
+          <p class="faq-answer">{{ item.answer }}</p>
+        </template>
       </section>
-      <section><h2>{{ copy.faqTitle }}</h2><template v-for="item in copy.faq" :key="item.question"><h3>{{ item.question }}</h3><p>{{ item.answer }}</p></template></section>
       <section>
         <h2>{{ copy.related }}</h2>
         <ul>
@@ -251,6 +256,7 @@ onBeforeUnmount(reset)
 .pngdeer-content section { margin-top: 28px; }
 .pngdeer-content h2 { margin: 0 0 10px; color: var(--color-on-surface); font-size: 18px; line-height: 1.5; font-weight: 600; }
 .pngdeer-content h3 { margin: 18px 0 7px; color: var(--color-on-surface-variant); font-size: 14px; line-height: 1.5; font-weight: 600; }
+.faq-answer { white-space: pre-line; }
 .pngdeer-content ul { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 0; padding: 0; list-style: none; }
 .pngdeer-content a { color: var(--color-primary); font-size: 13px; line-height: 1.6; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 767px) {

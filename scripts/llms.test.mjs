@@ -8,6 +8,7 @@ import test from 'node:test'
 import { buildLocalePath } from '../app/utils/locale.ts'
 import { pageCanonicalUrl } from '../app/utils/locale-seo.ts'
 import { getIndexablePublicPaths } from '../app/utils/public-paths.ts'
+import { mcpCopy } from '../app/i18n/mcp.ts'
 import { MAX_FRAMES } from '../app/processing/video-frame-extractor/timestamps.ts'
 import { createInventory, loadSources, renderDocuments, siteOrigin, validateDocuments, validateInventory, validateUrl } from './lib/llms.mjs'
 
@@ -96,6 +97,21 @@ test('new eligible tools and status changes flow from the registry without a URL
   assert.ok(!createInventory(changed).some(page => page.tool?.id === hidden.id))
 })
 
+test('MCP is indexed as an introduction with localized development status and boundaries', () => {
+  assert.ok(documents['llms.txt'].includes(`[Webify MCP](${siteOrigin}/en/mcp) — ${sources.catalogs.en.mcp.status}`))
+  for (const { code } of sources.locales) {
+    const page = inventory.find(item => item.path === '/mcp' && item.locale === code)
+    assert.equal(page.kind, 'general')
+    const entry = documents['llms-full.txt'].split(`- Canonical URL: [${page.url}]`)[1].split('\n##### ')[0]
+    const copy = mcpCopy[code]
+    for (const text of [sources.catalogs[code].mcp.status, copy.workflow.plan, ...copy.security.boundaries,
+      copy.example.note, copy.compatibility.pending, ...copy.faq.map(item => item.answer)]) {
+      assert.ok(entry.includes(text), `${code} MCP: ${text}`)
+    }
+    assert.doesNotMatch(entry, /Status: Available|\/api\/mcp|\/mcp\/(docs|registry\.json)/)
+  }
+})
+
 test('specific implementation and privacy boundaries survive generation', () => {
   const full = documents['llms-full.txt']
   assert.ok(full.includes(`Up to ${MAX_FRAMES} frames per extraction`))
@@ -121,6 +137,10 @@ test('UTF-8 Markdown output is deterministic, complete and synchronized with che
   assert.throws(() => validateDocuments(duplicate, inventory), /every URL exactly once/)
   const stale = { ...documents, 'llms.txt': documents['llms.txt'] + '\n[Stale](https://webify.tools/en/missing)\n' }
   assert.throws(() => validateDocuments(stale, inventory), /nonpublic or stale link/)
+  const upstream = 'https://github.com/heydeer/slimdeer'
+  assert.equal(documents['llms-full.txt'].split(`](${upstream})`).length - 1, sources.locales.length)
+  const wrongSource = { ...documents, 'llms-full.txt': documents['llms-full.txt'].replace(upstream, `${upstream}-other`) }
+  assert.throws(() => validateDocuments(wrongSource, inventory), /Unexpected URL origin/)
 })
 
 test('the complete CLI works with network, DNS and socket APIs disabled and no Nuxt server', () => {

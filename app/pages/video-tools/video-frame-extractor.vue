@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PreviewImage } from '~/components/image/types'
+import ToolStory from '~/components/tools/ToolStory.vue'
 import { ProcessingError } from '~/processing/errors'
 import type { ProcessingProgress } from '~/processing/types'
 import { VideoFrameExtractorProcessor } from '~/processing/video-frame-extractor/processor'
@@ -45,7 +46,7 @@ function openPreview(index: number, event: MouseEvent) {
   previewOpen.value = true
 }
 
-const state = ref<'idle' | 'reading' | 'ready' | 'processing' | 'done' | 'cancelled' | 'error'>('idle')
+const state = ref<'idle' | 'reading' | 'ready' | 'processing' | 'done' | 'stale' | 'cancelled' | 'error'>('idle')
 const mode = ref<'interval' | 'count'>('count')
 const frameCount = ref(10)
 const intervalSeconds = ref(1)
@@ -63,6 +64,14 @@ const processing = computed(() => state.value === 'processing')
 const selection = computed<FrameSelection>(() => mode.value === 'count'
   ? { mode: 'count', frameCount: Number(frameCount.value) }
   : { mode: 'interval', intervalSeconds: Number(intervalSeconds.value) })
+watch(selection, () => {
+  if (!frames.value.length && !processing.value) return
+  generation++
+  controller?.abort()
+  controller = undefined
+  clearFrames()
+  state.value = 'stale'
+}, { flush: 'sync' })
 const plan = computed(() => {
   if (!metadata.value) return { timestamps: [], error: '' }
   try { return { timestamps: generateFrameTimestamps(metadata.value.duration, selection.value), error: '' } }
@@ -94,7 +103,7 @@ function releaseArchive() {
 }
 
 async function downloadAll() {
-  if (downloading.value || !frames.value.length) return
+  if (state.value !== 'done' || downloading.value || !frames.value.length) return
   const current = new AbortController()
   downloadController = current
   downloading.value = true
@@ -208,7 +217,13 @@ async function extract() {
   finally { if (token === generation) controller = undefined }
 }
 
-function cancel() { controller?.abort() }
+function cancel() {
+  if (!processing.value) return
+  generation++
+  controller?.abort()
+  controller = undefined
+  state.value = 'cancelled'
+}
 onBeforeUnmount(reset)
 </script>
 
@@ -298,6 +313,7 @@ onBeforeUnmount(reset)
 
     <p v-if="error" class="frame-error frame-notice" role="alert">{{ userMessage(error) }}</p>
     <p v-if="state === 'cancelled'" class="frame-notice" role="status">{{ t('pages.frames.cancelled') }}</p>
+    <p v-if="state === 'stale'" class="frame-notice" role="status">{{ t('common.processAgain') }}</p>
 
     <section v-if="frames.length" class="frame-results" aria-labelledby="frame-results-heading">
       <div class="frame-results-heading">
@@ -336,6 +352,7 @@ onBeforeUnmount(reset)
         </a>
       </template>
     </ImagePreviewer>
+    <ToolStory :story="tool.story" />
     <ToolsFacts id="video-frame-extractor" />
     <ToolsGuide id="video-frame-extractor" />
   </div>

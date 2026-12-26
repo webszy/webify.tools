@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import TransformToolPage from '~/components/tools/TransformToolPage.vue'
+import ToolStory from '~/components/tools/ToolStory.vue'
 import PrivacyRedactionLimits from '~/components/privacy/RedactionLimits.vue'
 import { REDACTION_LIMITS } from '~/processing/redaction/validation'
 
@@ -59,6 +60,7 @@ function clearInput(all = false) { clear(all); selection.value = { start: 0, end
       <PrivacyRedactionReview v-if="input" :state="errorKey ? 'error' : output !== null ? 'review' : 'scanning'" :matches="matches" :error="errorKey ? t(`pages.redaction.errors.${errorKey}`) : ''" :show-apply="false" @update:matches="updateMatches" @cancel="cancel" @retry="refresh" />
     </form>
     <PrivacyRedactionOffline />
+    <ToolStory :story="tool.story" />
     <ToolsFacts id="sensitive-text-redactor" :omit="['how']" />
     <PrivacyRedactionContent kind="text" />
   </TransformToolPage>

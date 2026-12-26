@@ -7,6 +7,8 @@
 - 当页面只有一个上传组件时，遵循规范中的宽度规则：容器最大宽度为 **960px**，水平居中。
 - 优先复用现有组件；页面布局通过页面容器和局部样式实现。
 - 修改已有页面的组件样式时，同样阅读并遵循上述规范。
+- 新建、修改和审查工具时遵循 [Result Validity & Output Consistency](docs/TOOL_PAGE_COMPONENT_SPEC.md#result-validity--output-consistency)。输出相关变化须立即使旧结果失效，交付前再次校验，并测试失效与重新生成。
+- 新工具可按需接入 [Agent Contract](docs/mcp/AGENT_CONTRACT_SPEC.md)。修改已接入工具或相关公共组件时，须保持契约兼容并复跑对应的契约测试。
 
 ## 页面 SEO
 
@@ -49,31 +51,37 @@
 
 ## Changelog & Token Usage
 
-负责开发的 Agent 仅登记新增工具。首次提交完整工具实现即视为完成，每个工具登记一次。已有工具的改进、Bug 修复及站点自身更新不登记。
+### 先在聊天中报告，按用户指示登记
 
-### 提交与登记
+- 每次完成修改后，先查询本次任务的真实 Token 用量，在聊天中展示改动摘要和下方的完成报告。新增工具、已有工具改进、Bug 修复、站点和文档更新均适用。
+- 在完成报告末尾主动问一句「这个需要记录进 Change Log 吗？」。用户已明确表示要登记或不登记时，不重复询问。未回复时不登记。
+- 只有用户明确要求把某项改动写入 Changelog 时，才登记该项。开发完成、提交、推送或部署都不触发自动登记。未获明确指示时，不写入 `app/data/changelog.ts`、`app/data/token-usage.ts` 或 `docs/changelog-pending.json`。
+- 用户事后指定某条聊天记录时，沿用原任务的改动内容、用量、来源和记录 ID。不要把后续登记或部署的消耗算入原任务。若原用量无法核实，按下方缺失值规则处理。
 
-- 将新工具条目与实现一并提交到 Git，直接写入 `app/data/changelog.ts`，同时在 `app/data/token-usage.ts` 中通过 `entryIds` 关联用量记录。无需暂存到待发布清单或等待部署。
-- 日期取首次包含完整工具实现的 Git 提交的 committer 时间，转换为 UTC 后按 `YYYY-MM-DD` 填写。提交后核对日期，尤其注意 UTC 午夜。后续合并、推送、部署及补录均沿用该日期。
-- 历史补录以 Git 中可核实的工具实现提交为准。已登记的真实用量仅在有可靠纠错证据时修正。
+### 部署与日期规则
+
+- 本次首次上线的条目统一以**本次生产部署成功时的北京时间**（`Asia/Shanghai`）为准，按 `YYYY-MM-DD` 填写公开 Changelog 的 `date`。不得用开发完成、Git 提交或推送日期代替。预览、试部署和失败的部署不计入正式上线。
+- 用户已指定登记但尚未上线的改动可暂存于 `docs/changelog-pending.json`，`date` 留为 `null`，不提前公开。
+- 对用户已指定的改动，核对实际部署的 Git 版本和生产部署记录，将条目写入 `app/data/changelog.ts`，同时在 `app/data/token-usage.ts` 中通过 `entryIds` 关联用量记录。已上线的改动可直接补录。跨北京时间午夜时以部署成功时刻归日。完成登记后仅移除对应的待发布记录。
+- 重复部署或回滚不重复登记，也不改写已上线条目的日期。历史补录用 Git 版本核对发布内容，用首次成功上线的生产部署记录确定日期。已登记的真实用量仅在有可靠纠错证据时修正。
 
 ### 使用量口径
 
-- 尝试读取执行环境提供的真实 Input、Output 和 Cached Input。`input` 包含缓存命中部分，`output` 为全部输出，`cached` 是 `input` 的子集。总量为 `input + output`，已知缓存量时，未缓存输入为 `input - cached`。如果来源单独报告非缓存输入和缓存输入，先将两者相加得到 `input`。
+- 尝试读取执行环境提供的真实 Input、Output 和 Cached Input。若当前会话只提供累计统计，核对本次任务边界，用报告前最近一次统计减去任务开始前的统计，并注明统计截止点。`input` 包含缓存命中部分，`output` 为全部输出，`cached` 是 `input` 的子集。总量为 `input + output`，已知缓存量时，未缓存输入为 `input - cached`。如果来源单独报告非缓存输入和缓存输入，先将两者相加得到 `input`。
 - 缓存量不可取得时记为 `cached: null`，仍可计算总量。Input 或 Output 不可靠、来源口径不明确、或无法确认当前任务的消耗增量时，使用 `tokens: null`。禁止用代码行数、会话长度、耗时或会话累计值估算单次任务。会话累计值只有可确认任务增量时才按任务登记。若统计准确覆盖一组任务，可用一个共享记录关联这组更新。
 - 为每份真实统计使用一个稳定、唯一且不含敏感信息的 `TokenRecord.id`，并记录实际 `agent` 和可公开的 `source`。禁止重复登记相同用量或公开私有会话数据、密钥和内部凭据。来源不可取得时填 `Unavailable`，并继续正常交付。
-- 一个任务提交多个新工具时，为每个新工具创建独立条目，使用一条共享 Token 记录关联它们。多个独立任务可关联同一更新。同一提交日期的记录按 ID 只累计一次。跨提交日期且无法拆分的记录保留原值，相关日期标记统计不完整，该记录的用量不进入日统计或可归属总量。
+- 同一任务有多条用户指定的更新时，使用一条共享 Token 记录关联它们。多个独立任务可关联同一更新。同一 Changelog 日期的记录按 ID 只累计一次。跨 Changelog 日期且无法拆分的记录保留原值，相关日期标记统计不完整，该记录的用量不进入日统计或可归属总量。
 
 ### 完成报告
 
-交付时附上下列字段。按实现提交记录 UTC 日期。不可获取的 Token 字段填 `Unavailable`，Input 和 Output 均可靠时才报告 Total。
+每次修改后在聊天中报告下列字段。`Development completed` 填开发完成时间。`Changelog recorded` 默认填 `No`，用户已指定且待上线时填 `Pending`，两份 TS 文件均已登记后填 `Yes`。`Changelog date (Asia/Shanghai)` 填首次正式部署成功的北京时间日期，待部署时填 `Pending`，未要求登记时填 `N/A`。不可获取的 Token 字段填 `Unavailable`，Input 和 Output 均可靠时才报告 Total。
 
 ```text
 Changelog
 - Update:
 - Related tools:
 - Development completed:
-- Commit date (UTC):
+- Changelog date (Asia/Shanghai):
 - Changelog recorded:
 
 Token Usage

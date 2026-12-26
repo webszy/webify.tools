@@ -1,4 +1,4 @@
-import { computed, onBeforeUnmount, ref, shallowRef } from 'vue'
+import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import { BLACK_WHITE_MAX_BYTES, inspectBlackAndWhiteFile } from '~/processing/black-and-white/image'
 import { readCompressionImageMetadata } from '~/processing/image-compression/image'
 import { ProcessingError } from '~/processing/errors'
@@ -31,6 +31,7 @@ export function useSmartPrint() {
   const exporting = ref(false)
   const exportError = ref('')
   const downloadStarted = ref(false)
+  const exportChanged = ref(false)
   let exportGeneration = 0
   let exportController: AbortController | undefined
   const downloads = new Map<string, ReturnType<typeof setTimeout>>()
@@ -38,9 +39,11 @@ export function useSmartPrint() {
   let nextId = 0
   let controller: AbortController | undefined
 
+  const margin = computed(() => marginInput.value.trim() ? Number(marginInput.value) : Number.NaN)
+  const gap = computed(() => gapInput.value.trim() ? Number(gapInput.value) : Number.NaN)
   const layoutState = computed<{ result: PrintLayoutResult | null, error: 'margin' | 'gap' | 'layout' | null }>(() => {
-    const marginMm = marginInput.value.trim() ? Number(marginInput.value) : Number.NaN
-    const gapMm = gapInput.value.trim() ? Number(gapInput.value) : Number.NaN
+    const marginMm = margin.value
+    const gapMm = gap.value
     if (!Number.isFinite(marginMm) || marginMm < 0 || marginMm >= 105) return { result: null, error: 'margin' }
     if (!Number.isFinite(gapMm) || gapMm < 0) return { result: null, error: 'gap' }
     const common = {
@@ -74,9 +77,17 @@ export function useSmartPrint() {
     exportController?.abort()
     exportController = undefined
     exporting.value = false
+    exportChanged.value = false
     downloadStarted.value = false
     exportError.value = ''
   }
+
+  function invalidateExport() {
+    const changed = exporting.value || exportChanged.value
+    cancelExport()
+    exportChanged.value = changed && images.value.length > 0
+  }
+  watch([images, mode, orientation, margin, gap], invalidateExport, { flush: 'sync' })
 
   async function downloadPdf() {
     if (!canExport.value) return
@@ -90,6 +101,7 @@ export function useSmartPrint() {
     const token = ++exportGeneration
     exportController = current
     exporting.value = true
+    exportChanged.value = false
     exportError.value = ''
     downloadStarted.value = false
     try {
@@ -170,6 +182,7 @@ export function useSmartPrint() {
       issues.value = [{ code: 'limit', name: '' }]
       return
     }
+    invalidateExport()
     const current = new AbortController()
     const token = ++generation
     controller = current
@@ -217,5 +230,5 @@ export function useSmartPrint() {
   }
 
   onBeforeUnmount(() => { clear(); releaseDownloads() })
-  return { images, issues, reading, completed, total, mode, orientation, marginInput, gapInput, layoutState, qualityById, veryLowCount, smallMargin, maxImages, maxBytes: BLACK_WHITE_MAX_BYTES, addFiles, invalid, remove, move, reorder, rotate, clear, cancel, canExport, exporting, exportError, downloadStarted, downloadPdf, cancelExport }
+  return { images, issues, reading, completed, total, mode, orientation, marginInput, gapInput, layoutState, qualityById, veryLowCount, smallMargin, maxImages, maxBytes: BLACK_WHITE_MAX_BYTES, addFiles, invalid, remove, move, reorder, rotate, clear, cancel, canExport, exporting, exportChanged, exportError, downloadStarted, downloadPdf, cancelExport }
 }
