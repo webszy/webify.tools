@@ -10,6 +10,10 @@
     "binding": "ASSETS",
     "directory": ".output/public"
   },
+  "ratelimits": [
+    { "name": "MCP_TRAFFIC", "namespace_id": "26061201", "simple": { "limit": 120, "period": 10 } },
+    { "name": "MCP_CLIENT", "namespace_id": "26061202", "simple": { "limit": 90, "period": 60 } }
+  ],
   "d1_databases": [
     {
       "binding": "DB",
@@ -33,6 +37,7 @@
   },
   "vars": {
     "APP_ENVIRONMENT": "production",
+    "NUXT_MCP_ENABLED": "false",
     "APP_URL": "https://webify.tools",
     "NUXT_PUBLIC_SITE_URL": "https://webify.tools",
     "NUXT_PUBLIC_GA_MEASUREMENT_ID": "G-01SV8MRTCG",

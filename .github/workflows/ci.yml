@@ -58,6 +58,7 @@ jobs:
       - run: pnpm check:llms
       - run: node scripts/ci.mjs test
       - run: pnpm build
+      - run: pnpm test:mcp:worker
       - run: node scripts/ci.mjs discovery
       - run: node scripts/ci.mjs core
       - name: Collect synthetic test diagnostics

@@ -19,7 +19,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
   let locale: Locale = defaultLocale
   if (to.meta.localeRoute && isSupportedLocale(routeLocale)) {
     locale = routeLocale
-    localeCookie.value = locale
+    if (!useAgentMode().isAgentMode.value) localeCookie.value = locale
   }
   else if (!to.meta.localeRoute && isSupportedLocale(localeCookie.value)) {
     locale = localeCookie.value

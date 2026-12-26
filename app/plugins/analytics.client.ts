@@ -15,6 +15,7 @@ function analyticsUrl(value: string) {
 }
 
 export default defineNuxtPlugin((nuxtApp) => {
+  if (useAgentMode().isAgentMode.value) return
   const measurementId = useRuntimeConfig().public.gaMeasurementId.trim()
   if (!/^G-[A-Z0-9]+$/i.test(measurementId)) return
   const target = window as unknown as AnalyticsWindow

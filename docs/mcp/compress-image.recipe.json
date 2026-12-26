@@ -1,0 +1,240 @@
+{
+  "schemaVersion": "1",
+  "recipeVersion": "1.0.0",
+  "toolId": "compress-image",
+  "contractVersion": "1",
+  "executionMode": "local-browser",
+  "page": {
+    "path": "/en/image-tools/compress-image",
+    "locale": "en",
+    "locales": [
+      "en",
+      "zh-cn",
+      "zh-tw",
+      "ja",
+      "es"
+    ],
+    "mode": "agent"
+  },
+  "requiredCapabilities": [
+    "isolatedLocalBrowser",
+    "restrictedNetwork",
+    "authorizedFileSelection",
+    "domAttributes",
+    "formControls",
+    "downloadEvents",
+    "exclusiveLocalSave",
+    "fileReadBack",
+    "imageDecode"
+  ],
+  "inputs": {
+    "file": {
+      "type": "authorizedLocalFile",
+      "count": 1,
+      "staticOnly": true,
+      "minBytes": 1,
+      "mimeTypes": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ]
+    }
+  },
+  "parameters": {
+    "quality": {
+      "min": 40,
+      "max": 100,
+      "step": 1,
+      "default": 82,
+      "type": "integer",
+      "whenMime": [
+        "image/jpeg",
+        "image/webp"
+      ]
+    },
+    "lossless": {
+      "whenMime": "image/png",
+      "fixed": true
+    }
+  },
+  "steps": [
+    {
+      "action": "check_permissions",
+      "input": "file",
+      "output": "separateDirectory",
+      "budgets": [
+        "bytes",
+        "pixels",
+        "time",
+        "outputBytes"
+      ]
+    },
+    {
+      "action": "navigate",
+      "redirects": false,
+      "timeoutMs": 45000
+    },
+    {
+      "action": "wait_for",
+      "state": "idle",
+      "require": [
+        "uniqueRoot",
+        "knownVersion",
+        "agentMode",
+        "noResult"
+      ],
+      "remember": [
+        "workspace",
+        "inputRevision",
+        "executionId"
+      ],
+      "timeoutMs": 30000
+    },
+    {
+      "action": "select_files",
+      "target": "source-file",
+      "input": "file"
+    },
+    {
+      "action": "wait_for",
+      "state": "ready",
+      "require": [
+        "nextInputRevision",
+        "sameExecutionId",
+        "matchingMime",
+        "noResult"
+      ],
+      "timeoutMs": 40000
+    },
+    {
+      "action": "set_parameter",
+      "whenMime": [
+        "image/jpeg",
+        "image/webp"
+      ],
+      "target": "quality",
+      "ifOmitted": "verifyDefault",
+      "commit": "blur",
+      "readBack": [
+        "quality",
+        "quality-slider",
+        "effectiveQuality"
+      ]
+    },
+    {
+      "action": "verify",
+      "whenMime": [
+        "image/png"
+      ],
+      "effectiveMode": "lossless",
+      "absent": [
+        "quality",
+        "quality-slider",
+        "effectiveQuality",
+        "appliedQuality"
+      ]
+    },
+    {
+      "action": "click",
+      "target": "submit",
+      "count": 1,
+      "require": [
+        "sameInputRevision",
+        "sameExecutionId",
+        "confirmedParameters"
+      ]
+    },
+    {
+      "action": "wait_for",
+      "state": "completed",
+      "require": [
+        "sameInputRevision",
+        "nextExecutionId",
+        "matchingExecutionRevision",
+        "confirmedParameters",
+        "matchingAppliedParameters"
+      ],
+      "timeoutMs": 90000
+    },
+    {
+      "action": "verify",
+      "targets": [
+        "result",
+        "download"
+      ],
+      "matchRoot": [
+        "inputRevision",
+        "executionId",
+        "appliedMode",
+        "appliedQuality",
+        "outcome"
+      ]
+    },
+    {
+      "action": "download",
+      "target": "download",
+      "recheckCurrentResult": true,
+      "listenBeforeClick": true,
+      "count": 1,
+      "timeoutMs": 30000
+    },
+    {
+      "action": "verify_file",
+      "require": [
+        "downloadCompleted",
+        "sameFormat",
+        "decodedDimensions",
+        "pngPixelsIfApplicable",
+        "smallerOrByteIdenticalFallback",
+        "exclusiveSave",
+        "diskReadBack",
+        "sourceIntact"
+      ]
+    }
+  ],
+  "output": {
+    "type": "file",
+    "count": 1,
+    "sameFormat": true,
+    "sameDimensions": true,
+    "outcomes": [
+      "compressed",
+      "unchanged"
+    ],
+    "overwrite": false
+  },
+  "stopOn": [
+    "permission_denied",
+    "missing_host_capability",
+    "resource_limit",
+    "invalid_recipe",
+    "unsupported_schema_version",
+    "unsupported_recipe_version",
+    "unsupported_tool",
+    "unsupported_locale",
+    "contract_version_mismatch",
+    "agent_mode_mismatch",
+    "unexpected_navigation",
+    "unexpected_network_request",
+    "ambiguous_target",
+    "invalid_input",
+    "parameter_mismatch",
+    "quality_not_applicable",
+    "input_revision_changed",
+    "execution_mismatch",
+    "stale_result",
+    "cancelled",
+    "timeout",
+    "processing_failed",
+    "download_failed",
+    "output_collision",
+    "output_verification_failed"
+  ],
+  "onStop": {
+    "cancelIfProcessing": true,
+    "releaseTemporaryFiles": true,
+    "closeIsolatedContext": true,
+    "retry": false,
+    "deliver": false
+  }
+}

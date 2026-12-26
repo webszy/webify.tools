@@ -8,7 +8,7 @@ export function usePageSeo(options: {
   description: MaybeRefOrGetter<string>
   robots?: MaybeRefOrGetter<string | undefined>
 }) {
-  usePageStructuredData()
+  if (!useAgentMode().isAgentMode.value) usePageStructuredData()
   const route = useRoute()
   const config = useRuntimeConfig()
   const { locale, currentLanguage } = useI18n()

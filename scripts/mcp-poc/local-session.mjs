@@ -13,6 +13,7 @@ export const toolPath = `/en${compression.url}`
 const marker = 'MCP_SYNTH_'
 const maxBytes = 2 * 1024 * 1024
 const maxPixels = 1024 * 1024
+export const labLimits = Object.freeze({ bytes: maxBytes, pixels: maxPixels, outputBytes: maxBytes, time: 120_000 })
 const extensions = { 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/png': 'png' }
 
 async function generateImages(blank, directory) {
@@ -56,12 +57,13 @@ async function verifyBytes(blank, file, data, outcome) {
       : /^52494646.{8}57454250$/.test(signature) ? 'image/webp' : null
   assert.equal(mime, file.mime)
   assert.ok(outcome === 'unchanged' ? data.equals(file.data) : outcome === 'compressed' && data.length < file.data.length)
-  const decoded = await blank.evaluate(async ({ candidate, source, mime }) => {
+  const decoded = await blank.evaluate(async ({ candidate, source, mime, pixelsLimit }) => {
     async function decode(encoded) {
       const bytes = Uint8Array.from(atob(encoded), character => character.charCodeAt(0))
       const bitmap = await createImageBitmap(new Blob([bytes], { type: mime }))
       const { width, height } = bitmap
       try {
+        if (width * height > pixelsLimit) throw new Error('Unexpected decoded dimensions')
         if (!source) return { width, height }
         const drawing = new OffscreenCanvas(width, height).getContext('2d')
         drawing.drawImage(bitmap, 0, 0)
@@ -72,7 +74,7 @@ async function verifyBytes(blank, file, data, outcome) {
     const { width, height, pixels } = await decode(candidate)
     const original = source ? (await decode(source)).pixels : null
     return { width, height, pixelsMatch: original ? pixels.every((value, index) => value === original[index]) : null }
-  }, { candidate: data.toString('base64'), source: mime === 'image/png' ? file.data.toString('base64') : null, mime })
+  }, { candidate: data.toString('base64'), source: mime === 'image/png' ? file.data.toString('base64') : null, mime, pixelsLimit: file.width * file.height })
   assert.deepEqual(decoded, { width: file.width, height: file.height, pixelsMatch: mime === 'image/png' ? true : null })
   return { mime, ...decoded }
 }
@@ -104,45 +106,76 @@ export async function createLab() {
     const offline = await browser.newContext({ offline: true, serviceWorkers: 'block' })
     const blank = await offline.newPage()
     const files = await generateImages(blank, inputs)
-    async function session({ width = 1440, height = 960, holdWorker = false, acceptDownloads = true, tool } = {}) {
+    async function session({ width = 1440, height = 960, holdWorker = false, acceptDownloads = true, tool, agent = false, mockAnalytics = false, expectedPage } = {}) {
+      assert.ok(!agent || (!tool && !mockAnalytics), 'Agent audit is limited to Compress Image without a mock tag')
       const output = await mkdtemp(join(root, 'output-'))
       const context = await browser.newContext({
         viewport: { width, height }, reducedMotion: 'reduce', acceptDownloads, serviceWorkers: 'block',
       })
-      const network = { local: 0, pixelBlocked: 0, analyticsBlocked: 0, socketBlocked: 0, adsBlocked: 0, rejected: 0, markerHits: 0, errors: 0, workerRequests: 0, wasmRequests: 0 }
+      const network = {
+        local: 0, pixelBlocked: 0, popularityBlocked: 0, analyticsBlocked: 0, analyticsMocked: 0, socketBlocked: 0, adsBlocked: 0,
+        rejected: 0, markerHits: 0, errors: 0, workerRequests: 0, wasmRequests: 0, uploads: 0, viteClient: false, httpAttempts: 0,
+      }
+      // Count attempts independently of the route handlers, including aborted requests.
+      context.on('request', request => {
+        if (/^https?:/.test(request.url())) network.httpAttempts++
+      })
       const workerGate = Promise.withResolvers()
       const started = Promise.withResolvers()
       const preloads = []
       let armed = Boolean(tool)
       const waiting = []
+      let navigated = false
       // Match the normal Chrome per-host HTTP/1 connection limit.
       let available = 6
       await context.routeWebSocket('**/*', socket => {
         network.socketBlocked++
-        if (new URL(socket.url()).hostname !== '127.0.0.1') network.rejected++
+        const url = new URL(socket.url())
+        if (url.hostname !== '127.0.0.1' || (agent && (!network.viteClient || !['/', '/_nuxt/'].includes(url.pathname)))) network.rejected++
+        if (socket.url().includes(marker)) network.markerHits++
       })
       await context.route('**/*', async route => {
         const request = route.request()
         const url = new URL(request.url())
+        if (expectedPage && request.isNavigationRequest()) {
+          if (navigated || url.href !== expectedPage || request.frame() !== page.mainFrame()) {
+            network.navigationBlocked = true
+            network.rejected++
+            return route.abort()
+          }
+          navigated = true
+        }
+        if (agent && /dock-center\./.test(url.pathname)) network.rejected++
         const tagged = (request.url() + JSON.stringify(request.headers())).includes(marker)
         if (tagged) network.markerHits++
-        if (request.method() !== 'GET' || request.postDataBuffer() || tagged) {
+        if (request.method() !== 'GET' || request.postDataBuffer()) {
+          network.uploads++
+          network.rejected++
+          return route.abort()
+        }
+        if (tagged) {
           network.rejected++
           return route.abort()
         }
         if (url.origin !== origin) {
+          if (mockAnalytics && url.href === 'https://www.googletagmanager.com/gtag/js?id=G-WEBIFYTEST') {
+            network.analyticsMocked++
+            return route.fulfill({ contentType: 'application/javascript', body: '' })
+          }
           if (/google-analytics|googletagmanager|cloudflareinsights/.test(url.hostname)) network.analyticsBlocked++
           else if (/doubleclick|googlesyndication|adservice/.test(url.hostname)) network.adsBlocked++
           else network.rejected++
           return route.abort()
         }
         if (url.pathname === `/api/stats/${tool?.id ?? 'compress-image'}` || url.pathname === '/api/tool-stats') {
-          network.pixelBlocked++
+          if (url.pathname === '/api/tool-stats') network.popularityBlocked++
+          else network.pixelBlocked++
           return route.fulfill({ status: 204 })
         }
+        if (url.pathname === '/_nuxt/@vite/client') network.viteClient = true
         const localized = url.pathname.match(/^\/(en|zh-cn|zh-tw|ja|es)(\/.+)$/)
         const allowed = request.isNavigationRequest()
-          ? localized?.[2] === (tool ?? compression).url && !url.search
+          ? localized?.[2] === (tool ?? compression).url && url.search === (agent ? '?mode=agent' : '')
           : /^\/(?:_nuxt\/|_nuxt_icon\/|__nuxt_devtools__\/|favicon\.webp$|site\.webmanifest$|pwa-\d+x\d+\.png$|fonts\/)/.test(url.pathname)
             || (tool && /^\/(?:ffmpeg|models\/face-detector|wasm\/(?:mediapipe|sprite-normals)|vendor\/pngdeer|pdfjs)\//.test(url.pathname))
             || (tool?.id === 'face-blur' && url.pathname === '/face-blur-worker.js')
@@ -171,6 +204,7 @@ export async function createLab() {
           })
           replied = true
           if (!response.ok()) {
+            if (expectedPage && response.status() >= 300 && response.status() < 400) network.navigationBlocked = true
             if (tool && !tagged) console.error(tool.id, response.status(), url.pathname)
             network.errors++
             return await route.abort()
@@ -198,6 +232,12 @@ export async function createLab() {
         }
       })
       const page = await context.newPage()
+      if (expectedPage) {
+        context.on('page', () => { network.navigationBlocked = true })
+        page.on('framenavigated', frame => {
+          if (frame !== page.mainFrame() || frame.url() !== expectedPage) network.navigationBlocked = true
+        })
+      }
       page.setDefaultTimeout(15000)
       const downloads = []
       page.on('download', item => downloads.push(item))
@@ -220,13 +260,15 @@ export async function createLab() {
           network.hmrNotices = (network.hmrNotices ?? 0) + 1
           return
         }
-        if (message.type() === 'error' || message.text().includes(marker)) {
+        if (message.type() === 'error' || text.includes(marker) || (agent && /hydration.*mismatch/i.test(text))) {
           if (tool) console.error(tool.id, message.type(), message.text().slice(0, 160))
           network.errors++
         }
       })
       function checkNetwork() {
+        assert.ok(!network.navigationBlocked)
         assert.equal(network.rejected + network.markerHits + network.errors + network.adsBlocked + network.analyticsBlocked, 0, JSON.stringify(network))
+        if (agent) assert.equal(network.pixelBlocked + network.popularityBlocked + network.analyticsMocked, 0, JSON.stringify(network))
       }
       function checkSession() {
         assert.equal(context.pages().length, 1)
@@ -250,7 +292,12 @@ export async function createLab() {
       async function shutdown() {
         // A held worker must be released before waiting for its route handler.
         workerGate.resolve()
-        try { await bounded(context.unrouteAll({ behavior: 'wait' }), 30_000, 'Network did not drain before shutdown') }
+        try {
+          // During early contract rejection hydration may still be issuing requests.
+          // Stop the document while its network restrictions are still in place.
+          if (expectedPage && !armed) await page.close()
+          await bounded(context.unrouteAll({ behavior: 'wait' }), 30_000, 'Network did not drain before shutdown')
+        }
         finally { await context.close() }
       }
       function close() { return closing ??= shutdown() }
@@ -258,6 +305,7 @@ export async function createLab() {
         checkSession()
         await close()
         checkNetwork()
+        if (agent) assert.equal(network.httpAttempts, network.local, JSON.stringify(network))
         return { ...network }
       }
       async function armWorker() {
@@ -270,7 +318,7 @@ export async function createLab() {
       function waitForWorker() {
         return bounded(started.promise, 15_000, 'Worker request not observed')
       }
-      return { page, output, input, downloads, checkSession, network, close, finish, armWorker, waitForWorker, releaseWorker: workerGate.resolve }
+      return { mode: agent ? 'agent' : 'normal', page, output, input, downloads, checkSession, network, close, finish, armWorker, waitForWorker, releaseWorker: workerGate.resolve }
     }
 
     async function receipt(file, status, reason, processingOutcome) {
@@ -283,7 +331,7 @@ export async function createLab() {
       }
     }
 
-    async function save(trial, download, file, outcome, timeoutMs, checkCurrent) {
+    async function save(trial, download, file, outcome, timeoutMs, checkCurrent, limits = labLimits) {
       trial.checkSession()
       const result = await receipt(file, 'failed', 'download_failed', outcome)
       assert.ok(result.processingCompleted && result.originalPreserved)
@@ -293,10 +341,13 @@ export async function createLab() {
       let timer
       try {
         const expired = new Promise(resolve => { timer = setTimeout(resolve, timeoutMs, 'timeout') })
-        if (await Promise.race([download.failure(), expired]) !== null) return { result }
+        const failure = await Promise.race([download.failure(), expired])
+        if (failure !== null) return { result: { ...result, reason: failure === 'timeout' ? 'timeout' : 'download_failed' } }
       }
       finally { clearTimeout(timer) }
       result.downloadCompleted = true
+      const size = (await lstat(await download.path())).size
+      if (size > Math.min(maxBytes, limits.outputBytes)) return { result: { ...result, reason: 'resource_limit' } }
       const expected = outcome === 'unchanged' ? file.name : file.compressed
       assert.equal(download.suggestedFilename(), expected)
       const directory = trial.output
@@ -306,7 +357,7 @@ export async function createLab() {
       await download.saveAs(stage)
       try {
         const info = await lstat(stage)
-        assert.ok(info.isFile() && info.size > 0 && info.size <= maxBytes)
+        assert.ok(info.isFile() && info.size > 0 && info.size === size)
         const bytes = await readFile(stage)
         let verification
         try { verification = await verifyBytes(blank, file, bytes, outcome) }
@@ -320,22 +371,23 @@ export async function createLab() {
           if (error.code !== 'EEXIST') throw error
           return { result: { ...result, reason: 'collision', originalPreserved: await preserved(file) } }
         }
-        result.fileSaved = true
-        const disk = await readFile(target)
-        result.outputSizeBytes = disk.length
-        result.originalPreserved = await preserved(file)
-        result.outputVerified = result.originalPreserved && disk.equals(bytes) && await realpath(target) === target
-        trial.checkSession()
-        return {
-          result: result.outputVerified
-            ? { ...result, status: 'delivered', reason: null, outputCount: 1 }
-            : { ...result, status: 'unverified', reason: 'verification_failed' },
-          verification,
+        try {
+          const disk = await readFile(target)
+          result.outputSizeBytes = disk.length
+          result.originalPreserved = await preserved(file)
+          trial.checkSession()
+          result.outputVerified = result.originalPreserved && disk.equals(bytes) && await realpath(target) === target
+          if (!result.outputVerified) return { result: { ...result, status: 'unverified', reason: 'verification_failed' } }
+          return { result: { ...result, fileSaved: true, status: 'delivered', reason: null, outputCount: 1 }, verification }
+        }
+        finally {
+          // The exclusive link above succeeded. Never remove a pre-existing collision.
+          if (!result.outputVerified) await unlink(target)
         }
       }
       finally { await unlink(stage) }
     }
-    return { browser, root, files, session, receipt, save, close: closeLab }
+    return { browser, root, files, session, receipt, save, preserved, close: closeLab }
   }
   catch (error) {
     await closeLab()

@@ -12,9 +12,19 @@
 | 工具页面 | 校验、规范化、显式提交、任务快照、取消、结果有效性、资源释放和交付保护。 |
 | 公共组件 | 只转发可选控件标识和区域标识。视觉状态仍由页面单独传入。 |
 | [契约类型](../../app/agent/contract.ts)和[单工具元数据](../../app/agent/tools/compress-image.ts) | 约定版本、状态、能力要求和验证边界。元数据只供内部使用，不从首页或注册表导入。 |
+| [Execution Recipe Schema 1](EXECUTION_RECIPE_SPEC.md) | 仅描述已批准的步骤、约束和停止策略。宿主从内部查询或只读 MCP 取得单工具定义，独立验证并绑定授权。 |
 | 已授权的本地宿主 | 控制浏览器、限制来源、绑定文件、验证能力和交付。 |
 
 页面对正常用户和本地自动化使用同一组控件、处理器和结果。契约不调用浏览器驱动、MCP SDK、模型或远程服务。页面不接受外部执行指令。
+
+### 2.1 Agent Mode 文档入口
+
+沿用同一个工具 URL。普通入口为 `/en/image-tools/compress-image`，自动化入口为 `/en/image-tools/compress-image?mode=agent`。按[注册表](../../app/data/tools.ts)和[语言列表](../../app/config/locales.ts)生成支持路径。当前仅支持该工具的 en、zh-cn、zh-tw、ja、es 五条规范路径。先核实获准的 origin 和重定向后的最终 URL。
+
+- [模式函数](../../app/agent/mode.ts)按 URL 解码后只接受唯一的 `mode=agent`，区分大小写。缺失、空、未知或重复值均按普通访问处理。其他查询键和片段不能切换模式。其他工具不会因此接入。宿主只能使用约定的入口，不向 URL 写入文件、参数快照或任务信息。
+- 服务端响应与客户端初始化插件在路由挂载前按文档 URL 作出相同判断。Agent HTML 设置 `private, no-store, no-transform`、`no-referrer` 和 `noindex, nofollow`，canonical 仍指向同语言的普通页面。没有独立的发现条目。
+- 以全新、隔离的本地浏览器上下文开始。进入和退出模式都需要新文档。Agent 页语言切换保留查询参数并新建文档。重载、历史恢复、离页、工作区替换后，宿主必须放弃旧句柄、编号、参数及输出关联。即便序号和旧值相同，也必须重新验证工作区并由宿主重新授权输入。
+- Agent 文档不初始化 GA、广告、打开像素、热度请求、最近使用记录或 Dock。浏览器宿主从导航前审计请求，包括拦截的尝试。仅允许预期的同源应用资源，本地开发服务的 HMR 单列。发现非必要出站、上传、意外导航或模式不匹配时停止。生产边缘注入仍需单独核实。
 
 ## 3. DOM Attribute Specification
 
@@ -23,6 +33,7 @@
 | 属性 | 位置与含义 |
 |---|---|
 | `tool`、`version` | 根节点必填，注册表 ID 和契约版本字符串 `1`。 |
+| `mode` | 页面模式，取 `agent` 或 `normal`。v1 的兼容扩展，与图片编码的 `effective-mode` 独立。使用 Agent Mode 的宿主必须明确读到 `agent`。 |
 | `state`、`error` | 根节点的业务状态和可选机器错误码。 |
 | `input-revision` | 根节点必填。有效结果区和下载控件使用产出快照中的代次。 |
 | `execution-id` | 根节点必填，最近一次接受的提交编号。有效结果区和下载控件取产出编号。 |
@@ -64,7 +75,7 @@
 
 ## 5. Input Revision
 
-编号只在当前页面实例内有意义，从 `0` 开始。压缩页每次 `reset()` 递增一次，选取、无效替换和同文件重选都先重置。`replace` 清空与再次选取是两个动作，各加一。取消、提交、参数编辑和纯语言切换不改变输入编号。内部 `File` 身份、`generation` 和中止信号仍负责异步安全。宿主必须在离页、重载或工作区被替换后丢弃旧关联。
+编号只在当前页面实例内有意义，从 `0` 开始。压缩页每次 `reset()` 递增一次，选取、无效替换和同文件重选都先重置。`replace` 清空与再次选取是两个动作，各加一。取消、提交、参数编辑和普通模式下的同文档语言切换不改变输入编号。Agent 模式的语言切换遵循第 2.1 节。内部 `File` 身份、`generation` 和中止信号仍负责异步安全。宿主必须在离页、重载或工作区被替换后丢弃旧关联。
 
 ## 6. Execution Identity
 
@@ -111,11 +122,15 @@ DOM 版本独立于应用、MCP、Recipe Schema 和单工具 Recipe。保留现�
 
 ## 13. Security Constraints
 
+模式参数不能证明身份或授予能力。首次操作前、任务完成及交付前均须核对唯一的工具根、版本、预期页面模式及对应状态。SSR 的 `mounting` 不可操作，初次应等待 `idle`。文件选择、下载授权、输出目录、冲突处理和独立验证都属于宿主职责。不得绕过浏览器授权、输入检查、账号权限或限流。本地处理限定于浏览器所在设备，云浏览器的文件边界需另行评估。
+
 属性是可修改的页面描述，不授予权限。仅允许公开枚举、控件名、版本、短序号及必要参数。禁止文件名、路径、内容、哈希、Blob URL、图片数据、身份、凭据和异常详情。普通页面仍可显示文件名和预览，不向外部传递整页快照。只用已授权的本地浏览器和输入输出范围。拒绝动态代码、外部命令、任意 URL 和未经批准的导航。页面不增加全局函数、指令监听或文件访问入口。
 
 ## 14. Compress Image Reference Implementation
 
-见[压缩页](../../app/pages/image-tools/compress-image.vue)、[本地 Fixture](../../scripts/mcp-poc/fixtures/compress-image.contract.json)和[实测报告](PHASE_2_AGENT_CONTRACT_REPORT.md)。`TransformToolLayout` 传 `agent-regions`，`FilePicker` 传 `:agent-ids="{ input: 'source-file', trigger: 'choose-file' }"`。自定义 `#trigger="{ choose, agentId }"` 时由调用方在实际按钮上绑定 `:data-agent-id="agentId"` 并沿用 `@click="choose"`。未配置时两组件均不输出 Agent 属性。
+正式 [Compress Image Recipe 1.0.0](compress-image.recipe.json) 使用 Schema 1 和 DOM 契约 v1。通过 [getExecutionRecipe](../../app/agent/recipe.ts) 取得支持语言的定义，使用 Agent 文档执行。按第 8 节核对任务，通过第 11 节的本地文件验证后才报告交付。普通页面仍可用原控件手动操作。历史 [0.2.0-poc](../../scripts/mcp-poc/fixtures/compress-image.contract.json) 和 [Phase 2 报告](PHASE_2_AGENT_CONTRACT_REPORT.md) 仅供追溯。
+
+[压缩页](../../app/pages/image-tools/compress-image.vue) 的 `TransformToolLayout` 传 `agent-regions`，`FilePicker` 传 `:agent-ids="{ input: 'source-file', trigger: 'choose-file' }"`。自定义 `#trigger="{ choose, agentId }"` 时由调用方在实际按钮上绑定 `:data-agent-id="agentId"` 并沿用 `@click="choose"`。未配置时两组件均不输出 Agent 属性。
 
 ## 15. Tool Adaptation Checklist
 
@@ -127,4 +142,4 @@ DOM 版本独立于应用、MCP、Recipe Schema 和单工具 Recipe。保留现�
 
 ## 16. Known Limitations
 
-目前仅验证单图、独立的本地 Playwright SDK 和 Google Chrome。未验证 Playwright MCP、Chrome DevTools MCP 或其他浏览器。Remote MCP、生产 Agent Mode、通用 Runner 和 WebMCP 均未实现。正常工具页沿用现有统计策略。测试环境的隔离措施不能视为线上保障。
+目前仅验证单图、独立的本地 Playwright SDK 和 Google Chrome。见 [Phase 3 本地及生产构建验收](PHASE_3_AGENT_MODE_REPORT.md)。[Phase 5 只读 MCP](REMOTE_MCP_SERVER_SPEC.md) 已在本地 Worker 验证查询与交付链路，生产开关关闭。未验证远程部署、生产边缘、Playwright MCP、Chrome DevTools MCP 或其他浏览器。通用 Runner 和 WebMCP 均未实现。正常工具页沿用现有统计策略。测试环境的隔离措施不能视为线上保障。

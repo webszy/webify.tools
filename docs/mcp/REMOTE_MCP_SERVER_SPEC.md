@@ -1,0 +1,73 @@
+# Webify Remote MCP Server · 0.1.0
+
+**Discover remotely. Execute locally.** 本地开发服务和本地生产构建已验证，生产配置文件默认关闭，实际启用状态按部署版本核对。端点为 `https://webify.tools/api/mcp`。`/en/mcp` 继续展示开发状态，协议客户端只使用 `/api/mcp`。
+
+## 1. 服务边界
+
+现有 `webify-tools` 的 [Worker 入口](../../server/worker.mjs) 仅在精确路径 `/api/mcp` 将原始请求流交给 MCP，其他请求及事件沿用 Nitro。开发服务使用 [Nuxt 路由](../../server/api/mcp.ts)，该路由在构建中拒绝直接调用。[HTTP 边界](../../server/services/mcp/http.ts) 处理来源、预算和输入白名单。[官方 SDK 适配](../../server/services/mcp/server.ts) 创建每次请求独立的 Server，处理 Streamable HTTP、版本协商、协议分帧和工具调度。[查询映射](../../server/services/mcp/catalog.ts) 复用 [Phase 4 查询与校验](../../app/agent/recipe.ts)。两个方法共用同一服务，只有 `tools` 能力。
+
+服务元数据为 `webify`、`Webify MCP`、`0.1.0`。协议版本、服务版本、Schema `1`、Recipe `1.0.0`、[Agent Contract `1`](AGENT_CONTRACT_SPEC.md) 和部署构建 ID 各自管理。匿名读取，不建立 MCP Session、Cookie、用户历史、任务队列或持久化资源。两次请求可到达不同实例。
+
+## 2. 协议与 HTTP
+
+使用 [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) 的 `@modelcontextprotocol/server` 2.6.0 和 `createMcpHandler`。使用 SDK 的无状态旧版兼容路径。未引入另一套 Cloudflare Handler。请求使用 `POST`、`Content-Type: application/json` 和 `Accept: application/json, text/event-stream`。每个请求一个 JSON-RPC 2.0 消息。不支持批量、独立 HTTP+SSE、订阅、后台 Tasks、Sampling、Roots 或 Elicitation。
+
+| 客户端版本 | 首次请求及后续调用 | 成功响应 |
+| --- | --- | --- |
+| [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning) | 可通过 `server/discover` 发现，后续调用不依赖握手。每个请求的 `params._meta` 携带命名空间 `io.modelcontextprotocol/` 下的 `protocolVersion`、`clientInfo`、`clientCapabilities`。`MCP-Protocol-Version` 和 `Mcp-Method` 与正文一致，`tools/call` 还须发送 `Mcp-Name`。 | HTTP 200 JSON，结果带服务信息。成功查询提供 `structuredContent`，`content` 为空数组，避免传两份 Recipe。 |
+| [2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) | `initialize` 提供 `protocolVersion`、`clientInfo`、`capabilities`。只协商到 2025-11-25。`notifications/initialized` 及后续请求携带该协议头，不发送新版版本信封。 | 初始化及查询使用 POST 上的有限 SSE 消息。通知 202 空体。成功查询另用同一对象生成一份 JSON 文本以兼容[旧版工具返回约定](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)。 |
+
+GET、DELETE、PUT 返回 405 和 `Allow: POST`。旧 SDK 建立可选 GET 流时收到 405，仍可通过 POST 完成操作。服务端没有可恢复事件流，也不分配 Session ID。允许协议 `ping`。请求和响应示例见[实测报告 E 节](PHASE_5_REMOTE_MCP_SERVER_REPORT.md#e-实际请求和响应)。
+
+## 3. 工具接口
+
+`tools/list` 只公布以下两个名称、用途、输入输出 Schema 和行为提示。两者均设置 `readOnlyHint=true`、`destructiveHint=false`、`idempotentHint=true`、`openWorldHint=false`。约束由白名单、查询实现和宿主权限检查分别落实。
+
+| 方法 | `arguments` | `structuredContent` |
+| --- | --- | --- |
+| `webify_list_tools` | 可省略或仅含 `locale` | `{tools: [...] }`，每项含 `toolId`、`name`、`description`、`category`、`executionMode`、`agentModeSupported`、`contractVersion`、`recipeVersion`、`availability`、`url`。不嵌入步骤。 |
+| `webify_get_execution_recipe` | 必填 `toolId`，可选 `locale` | `{url, recipe}`。`recipe` 等于本地查询的完整定义，`url` 由固定 HTTPS 来源、已验证路径和模式合成。 |
+
+输入是封闭对象。`locale` 默认 `en`，接受 `en`、`zh-cn`、`zh-tw`、`ja`、`es`。`toolId` 是最多 64 字符的小写字母数字段，以单个连字符分隔。只开放 `compress-image`。已知 ID 可以直接查询。不能传版本、Quality、文件、路径、URL、浏览器 ID 或输出目录。未注册远程压缩操作。
+
+`tools/list` 的输出 Schema 从有效卡片和正式定义投影 JSON 字段、版本与数组长度，不重复发送完整步骤。精确的嵌套取值、顺序、参数和停止策略以 [Execution Recipe Schema 1](EXECUTION_RECIPE_SPEC.md) 为准。服务端调用 `getExecutionRecipe`，宿主另行运行 `validateExecutionRecipe` 并核对来源、路径、语言、页面、版本和授权。完整英文示例见 [compress-image.recipe.json](compress-image.recipe.json)。`url` 位于 Recipe 外层，例如 `https://webify.tools/en/image-tools/compress-image?mode=agent`。不从请求 Host 或客户端参数选择网站。
+
+工具身份和分类来自现有注册表。只有已审查的摘要及正式 Recipe 同时存在且工具满足页面资格时才会列出。五语短摘要由单测逐项对照站点语言资源，避免将整套 SEO、FAQ 和站点语言目录引入接口。扩展工具时先完成契约、模式和版本化 Recipe，再在映射中开放该工具并补充一致性与真实交付验收。无需新增路由或远程执行方法。
+
+## 4. 输入保护与错误
+
+- 按 [Streamable HTTP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http) 检查 Origin。原生客户端可省略，浏览器允许精确的 `https://webify.tools`，本地回环另外允许与请求 URL 完全同源。拒绝 `null`、任意其他来源、查询串、编码请求体和 multipart。没有通配 CORS 或跨站授权。
+- 只接受有限的协议字段。ID 可为安全整数或最多 96 字符的简单标识。客户端名称、版本及可选标题限 128 字符。仅允许已声明的元数据及能力子集。带额外扩展字段的客户端可能被拒绝。不要在这些字段中放凭据、用户数据或文件名。
+- 请求体上限 16,384 字节，处理期限 5,000 ms。校验 Content-Length 和实际读取量，超时取消路由读取，完成后关闭 Handler。在 Nitro 2.13.4 缓冲请求体之前处理，计时包含限流及读取。Worker 只从私有绑定取得开关和可下调的预算。
+- 公开查询依赖两项 [Cloudflare Rate Limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) 绑定。每个边缘位置共享每 10 秒 120 次，每个来源每 60 秒 90 次。用平台提供的 CF-Connecting-IP 分组，缺失时合用一个桶，不写入应用日志。计数近似且各位置独立，没有全网精确配额。超限返回 429，任一绑定缺失或调用异常时返回 503，均不读取正文。
+- 未启用账号、支付或计费。查询不调用统计、GA、广告、图片处理、文件系统、外部网络或浏览器服务。错误和日志不转发请求正文、异常参数、堆栈、本地路径或配置。测试只保存非敏感指标。请求 ID 依协议关联，客户端不得用敏感值作为 ID。
+
+| 情况 | 响应 |
+| --- | --- |
+| 开关关闭 / 来源错误 | HTTP 404 `mcp_disabled` / 403 `invalid_origin` |
+| 方法 / Accept / 类型不支持 | HTTP 405 / 406 / 415 |
+| 请求过大 / 处理超时 | HTTP 413 `request_too_large` / 408 `request_timeout` |
+| JSON 解析失败 / 非法信封 / 非法参数 | HTTP 400，`-32700` / `-32600` / `-32602` |
+| 新版协议不支持 / 请求头不一致 | HTTP 400，`-32022` 和可支持版本 / `-32020`。未提供有效的旧版协商头时拒绝请求。 |
+| 未知方法 / 未知 MCP 工具 | 404 `-32601` / SDK 的 JSON-RPC `-32602` 错误，不含工具结果。 |
+| 工具输入或查询失败 | `result.isError=true`，固定码 `invalid_arguments`、`invalid_locale`、`unknown_tool`、`unsupported_tool`、`recipe_not_available`、`invalid_recipe` 或 `unsupported_recipe_version`。不提供替代结果。 |
+| 路由未预期异常 | HTTP 500 `-32603`，`internal_error`。协议错误由 SDK 处理并限制错误详情。 |
+
+## 5. 本地操作与发布条件
+
+私有 `NUXT_MCP_ENABLED` 默认关闭，独立于 `NUXT_SERVER_API_ENABLED`。开发模式优先读取本地进程环境，生产 Worker 优先读取自身绑定。可用 `NUXT_MCP_MAX_BODY_BYTES` 和 `NUXT_MCP_TIMEOUT_MS` 下调上限，缺失或非法时使用上述默认值。正式 `wrangler.jsonc` 保持默认关闭。获准发布时用 Wrangler 的 `--var NUXT_MCP_ENABLED:true` 显式启用。关闭须将同一制品以 `--var NUXT_MCP_ENABLED:false` 重新发布或切回已核实的关闭版本。
+
+```sh
+NUXT_MCP_ENABLED=true NUXT_SERVER_API_ENABLED=false pnpm dev --host 127.0.0.1
+```
+
+在本地使用官方客户端的 `StreamableHTTPClientTransport` 连接 `http://127.0.0.1:3001/api/mcp`。版本协商模式分别用 `auto` 和 `legacy`。可直接运行[参考验收](../../scripts/mcp-worker.mjs)，脚本自行启动隔离的 Wrangler Worker，无需开发服务。
+
+```sh
+pnpm test:mcp
+pnpm build
+pnpm test:mcp:worker
+pnpm test:mcp:chain
+```
+
+最后一条需要本地 Google Chrome 和 Playwright SDK，只执行一组授权的合成样本。协议测试进入常规 CI，浏览器交付检查单独执行。生产部署须在授权后沿用现有 Worker、兼容日期及 `nodejs_compat`。除两项限流绑定外，无新增存储、数据库迁移或专用 Worker。公开前逐项核实[发布清单](PHASE_5_REMOTE_MCP_SERVER_REPORT.md#m-生产发布准备)。线上验收与客户端范围以对应生产发布记录为准。

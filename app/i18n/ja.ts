@@ -953,6 +953,8 @@ export const messages = {
     pngdeer: pngdeerCopy['ja'].ui,
     loudness: videoLoudnessCopy['ja'].ui,
     compress: {
+      agentMode: 'エージェントモード',
+      normalMode: '通常モード',
       drop: '画像をここにドロップ',
       formats: 'JPEG、WebP、静止 PNG',
       placeholder: '圧縮後の画像がここに表示されます',

@@ -3,6 +3,7 @@ import { agentContractVersion, type AgentErrorCode, type AgentToolState } from '
 import type { CompressImageOutcome } from '~/agent/tools/compress-image'
 import TransformToolLayout, { type TransformStatus } from '~/components/tools/TransformToolLayout.vue'
 import type { PreviewImage } from '~/components/image/types'
+import { isSupportedLocale, supportedLocales } from '~/config/locales'
 import { ProcessingError } from '~/processing/errors'
 import { compressionMimeTypes, compressionQuality } from '~/processing/image-compression/constraints'
 import { calculateSizeSavings, compressedImageFilename, formatImageBytes, imageCompressionError, readCompressionImageMetadata } from '~/processing/image-compression/image'
@@ -11,19 +12,31 @@ import type { CompressionImageMetadata, ImageCompressionResult } from '~/process
 import type { ProcessingProgress } from '~/processing/types'
 
 definePageMeta({ layout: 'default' })
-const { t, htmlLang, localePath } = useI18n()
+const { t, htmlLang, locale, localePath, switchLanguagePath } = useI18n()
+const { isAgentMode, mode } = useAgentMode()
 const toolId = 'compress-image'
+const toolPath = '/image-tools/compress-image'
 const tool = useLocalizedTool(toolId)
 const category = useCategoryCopy('image-tools')
 usePageSeo({
   title: () => tool.value.seoTitle,
   description: () => tool.value.seoDescription,
+  robots: () => isAgentMode.value ? 'noindex, nofollow' : undefined,
 })
-useBreadcrumbStructuredData(() => [
-  { name: category.value.name, path: localePath('/image-tools') },
-  { name: tool.value.name, path: localePath('/image-tools/compress-image') },
-])
+if (!isAgentMode.value) {
+  useBreadcrumbStructuredData(() => [
+    { name: category.value.name, path: localePath('/image-tools') },
+    { name: tool.value.name, path: localePath(toolPath) },
+  ])
+}
 const userMessage = useUserMessage()
+
+function changeAgentLanguage(event: Event) {
+  const select = event.currentTarget
+  if (select instanceof HTMLSelectElement && isSupportedLocale(select.value)) {
+    window.location.assign(switchLanguagePath(select.value))
+  }
+}
 
 // Resource creation is restricted to client-side user actions, including Worker
 // and WASM initialization. Large binary data stays outside Vue's deep reactivity.
@@ -369,26 +382,61 @@ function downloadImage() {
   }
 }
 
-onMounted(() => { mounted.value = true })
-onBeforeUnmount(reset)
+// A page kept in the back/forward cache can leave without unmounting.
+function leaveAgentDocument() {
+  mounted.value = false
+  reset()
+  execution.value = undefined
+}
+
+function restoreAgentDocument(event: PageTransitionEvent) {
+  if (event.persisted) window.location.reload()
+}
+
+onMounted(() => {
+  if (isAgentMode.value) {
+    window.addEventListener('pagehide', leaveAgentDocument)
+    window.addEventListener('pageshow', restoreAgentDocument)
+  }
+  mounted.value = true
+})
+onBeforeUnmount(() => {
+  if (isAgentMode.value) {
+    window.removeEventListener('pagehide', leaveAgentDocument)
+    window.removeEventListener('pageshow', restoreAgentDocument)
+  }
+  reset()
+})
 </script>
 
 <template>
   <div class="compression-tool">
-    <nav :aria-label="t('common.breadcrumb')" class="compression-breadcrumb">
+    <nav v-if="!isAgentMode" :aria-label="t('common.breadcrumb')" class="compression-breadcrumb">
       <NuxtLink :to="localePath('/image-tools')">{{ category.name }}</NuxtLink>
       <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
       <span aria-current="page">{{ tool.name }}</span>
     </nav>
-    <header class="compression-heading">
+    <header class="compression-heading" :class="{ 'compression-agent': isAgentMode }">
       <h1>{{ tool.name }}</h1>
-      <p>{{ tool.description }}</p>
+      <template v-if="isAgentMode">
+        <strong>{{ t('pages.compress.agentMode') }}</strong>
+        <div>
+          <select :aria-label="t('nav.language')" @change="changeAgentLanguage">
+            <option v-for="language in supportedLocales" :key="language.code" :value="language.code" :lang="language.htmlLang" :selected="locale === language.code">
+              {{ language.name }}
+            </option>
+          </select>
+          <a :href="localePath(toolPath)" class="compression-button compression-button-quiet">{{ t('pages.compress.normalMode') }}</a>
+        </div>
+      </template>
+      <p v-else>{{ tool.description }}</p>
     </header>
 
     <TransformToolLayout
       agent-regions
       :data-agent-tool="toolId"
       :data-agent-version="agentContractVersion"
+      :data-agent-mode="mode"
       :data-agent-state="agentState"
       :data-agent-error="error?.code"
       :data-agent-input-revision="inputRevision"
@@ -552,7 +600,7 @@ onBeforeUnmount(reset)
         </button>
       </template>
     </ImagePreviewer>
-    <ToolsCompressImageContent />
+    <LazyToolsCompressImageContent v-if="!isAgentMode" />
   </div>
 </template>
 
@@ -569,6 +617,11 @@ onBeforeUnmount(reset)
 .compression-tool .compression-heading h1 { margin: 0 0 12px; font-size: 42px; line-height: 1.12; font-weight: 700; letter-spacing: -.035em; }
 .compression-tool p { margin: 0; color: var(--color-secondary); font-size: 13px; line-height: 1.6; }
 .compression-tool .compression-heading p { font-size: 15px; }
+.compression-agent { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 20px; }
+.compression-tool .compression-heading.compression-agent h1 { margin: 0; font-size: 28px; }
+.compression-agent strong { margin-inline-end: auto; padding: 3px 9px; border-radius: 8px; background: var(--color-primary-fixed); color: var(--color-primary); font-size: 12px; font-weight: 600; }
+.compression-agent > div { display: flex; align-items: center; gap: 4px; }
+.compression-agent select { min-height: 44px; padding-inline: 8px; border: 1px solid var(--color-outline-variant); border-radius: 10px; background: var(--color-surface-container-lowest); font-size: 13px; }
 
 .compression-picker, .compression-picker :deep(.file-picker), .compression-preview-content { height: 100%; min-width: 0; border-radius: inherit; }
 /* Cover the surface border so the picker's existing hover/drag/error borders remain visible. */

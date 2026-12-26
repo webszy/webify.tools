@@ -1,4 +1,5 @@
 export default defineNuxtPlugin((nuxtApp) => {
+  if (useAgentMode().isAgentMode.value) return
   const { restoreRecentTools, rememberTool } = useRecentTools()
   // Restore browser state after SSR hydration so the initial Dock matches the server.
   onNuxtReady(() => {

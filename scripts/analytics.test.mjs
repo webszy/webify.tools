@@ -7,7 +7,7 @@ import { runInNewContext } from 'node:vm'
 const source = stripTypeScriptTypes(readFileSync(new URL('../app/plugins/analytics.client.ts', import.meta.url), 'utf8'))
   .replace('export default ', '')
 
-function createApp({ id = 'G-01SV8MRTCG', referrer = 'https://example.com/source?private=value#secret', dataLayer = [], initialPath = '/en/faq?checkout_id=private#auth' } = {}) {
+function createApp({ id = 'G-01SV8MRTCG', referrer = 'https://example.com/source?private=value#secret', dataLayer = [], initialPath = '/en/faq?checkout_id=private#auth', agent = false } = {}) {
   const hooks = new Map()
   const scripts = []
   let ready
@@ -22,6 +22,7 @@ function createApp({ id = 'G-01SV8MRTCG', referrer = 'https://example.com/source
   runInNewContext(source, {
     window, document, URL,
     defineNuxtPlugin: setup => setup(nuxtApp),
+    useAgentMode: () => ({ isAgentMode: { value: agent } }),
     useRuntimeConfig: () => ({ public: { gaMeasurementId: id } }),
     injectHead: () => ({ render: async () => { document.title = title } }),
     nextTick: async () => {},
@@ -40,6 +41,14 @@ function createApp({ id = 'G-01SV8MRTCG', referrer = 'https://example.com/source
     },
   }
 }
+
+test('agent documents register no tag, commands or tracking hooks even with a valid ID', () => {
+  const app = createApp({ agent: true, initialPath: '/en/image-tools/compress-image?mode=agent' })
+  assert.equal(app.scripts.length, 0)
+  assert.equal(app.window.gtag, undefined)
+  assert.equal(app.commands().length, 0)
+  assert.equal(app.hooks.size, 0)
+})
 
 test('initial hydration queues one page view with the rendered title and sanitized addresses', async () => {
   const app = createApp()

@@ -951,6 +951,8 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     pngdeer: pngdeerCopy['es'].ui,
     loudness: videoLoudnessCopy['es'].ui,
     compress: {
+      agentMode: 'Modo agente',
+      normalMode: 'Modo normal',
       drop: 'Suelta tu imagen aquí',
       formats: 'JPEG, WebP y PNG estático',
       placeholder: 'La imagen comprimida aparecerá aquí',

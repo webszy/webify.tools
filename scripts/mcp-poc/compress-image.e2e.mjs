@@ -8,18 +8,21 @@ import { compressionQuality } from '../../app/processing/image-compression/const
 import { en } from '../../app/i18n/en.ts'
 import { createLab, origin } from './local-session.mjs'
 import {
-  recipe, tool, target, number, slider, output, input, submit, cancel, inspect, waitState, open, select,
+  recipe, workspaceSelector, tool, target, number, slider, output, input, submit, cancel, inspect, waitState, open, select,
   checkQuality, setQuality, reset, start, outcome, finish, encode, requestDownload as download, saveCurrent,
 } from './compress-image-contract.mjs'
 
 const fixture = JSON.parse(await readFile(new URL('./fixtures/compress-image.tool.json', import.meta.url), 'utf8'))
-const cache = fileURLToPath(new URL('../../.cache/mcp-phase2/', import.meta.url))
+const agent = process.argv.includes('--agent')
+const smoke = process.argv.includes('--smoke')
+const selected = smoke ? ['01'] : agent ? ['01', '02', '03', '04', '05', '07', '15'] : null
+const cache = fileURLToPath(new URL(selected ? '../../.cache/mcp-phase3/' : '../../.cache/mcp-phase2/', import.meta.url))
 await mkdir(cache, { recursive: true })
 const evidence = await mkdtemp(join(cache, 'sdk-'))
 console.log(evidence)
 const lab = await createLab()
 const { normal, optimized, replacement, lossless, broken } = lab.files
-const report = { browser: lab.browser.version(), recipeVersion: recipe.version, contractVersion: recipe.contractVersion, scenarios: [], matrix: [], passed: false }
+const report = { browser: lab.browser.version(), mode: agent ? 'agent' : 'normal', recipeVersion: recipe.recipeVersion, contractVersion: recipe.contractVersion, scenarios: [], matrix: [], passed: false }
 const error = '[role=alert]'
 const dirty = `${target('controls')} [role=status]`
 const disabledOutput = `${target('output-panel')} button:disabled`
@@ -64,8 +67,9 @@ function checkResult({ result }) {
 }
 
 async function scenario(id, test) {
+  if (selected && !selected.includes(id)) return
   const start = performance.now()
-  const trial = await lab.session({ holdWorker: id === '05', acceptDownloads: id !== '09' })
+  const trial = await lab.session({ holdWorker: id === '05', acceptDownloads: id !== '09', agent, mockAnalytics: smoke && !agent })
   try {
     await open(trial)
     await trial.armWorker()
@@ -76,6 +80,10 @@ async function scenario(id, test) {
     const elapsedMs = Math.round(performance.now() - start)
     report.scenarios.push({ id, ...record, revision: trial.revision, executionId: trial.executionId, downloadEvents: trial.downloads.length, network, elapsedMs })
     console.log(id, record.result.status, record.result.processingOutcome, record.result.outputSizeBytes)
+  }
+  catch (error) {
+    report.failure = { id, network: trial.network, downloadEvents: trial.downloads.length }
+    throw error
   }
   finally { await trial.close() }
 }
@@ -92,11 +100,13 @@ async function cases() {
 
   await scenario('02', async trial => {
     await encode(trial, optimized, 100)
-    const dimensions = `${optimized.width} × ${optimized.height}`
-    const metadata = panel => trial.scope.locator(target(panel)).getByRole('paragraph').filter({ hasText: dimensions }).innerText()
-    assert.equal(await metadata('input-panel'), await metadata('output-panel'))
     const preview = trial.scope.locator(target('preview'))
-    assert.equal(await preview.getAttribute('aria-label'), compress.previewOriginal.replace('{name}', optimized.name))
+    if (!agent) {
+      const dimensions = `${optimized.width} × ${optimized.height}`
+      const metadata = panel => trial.scope.locator(target(panel)).getByRole('paragraph').filter({ hasText: dimensions }).innerText()
+      assert.equal(await metadata('input-panel'), await metadata('output-panel'))
+      assert.equal(await preview.getAttribute('aria-label'), compress.previewOriginal.replace('{name}', optimized.name))
+    }
     const previewBytes = await preview.locator('img').evaluate(async image => Array.from(new Uint8Array(await (await fetch(image.src)).arrayBuffer())))
     assert.ok(Buffer.from(previewBytes).equals(optimized.data))
     const record = await deliver(trial, optimized, 100)
@@ -120,10 +130,13 @@ async function cases() {
       assert.ok(await scope.locator(output).isEnabled())
     }
     await preview.click()
+    await outcome(trial, normal, 65)
     const { controls } = await inspect(trial)
     assert.deepEqual(controls['preview-download'], { ...controls.download, id: 'preview-download' })
     const [saved] = await Promise.all([page.waitForEvent('download'), modalDownload.click()])
+    assert.equal(await saved.failure(), null)
     assert.ok((await readFile(await saved.path())).equals(reference))
+    await outcome(trial, normal, 65)
     await page.keyboard.press('Escape')
     await page.getByRole('dialog').waitFor({ state: 'hidden' })
     await setQuality(scope, 73)
@@ -131,7 +144,8 @@ async function cases() {
     assert.equal(stale.root['applied-quality'], '65')
     assert.equal(stale.root['effective-quality'], '73')
     await assert.rejects(download(trial), /No current completed result/)
-    assert.equal((await scope.locator(dirty).innerText()).trim(), compress.settingsChanged)
+    assert.ok(await scope.locator(dirty).isVisible())
+    if (!agent) assert.equal((await scope.locator(dirty).innerText()).trim(), compress.settingsChanged)
     assert.equal(await preview.locator('img').getAttribute('src'), src)
     assert.ok(await scope.locator(disabledOutput).isDisabled())
     await scope.locator(disabledOutput).dispatchEvent('click')
@@ -140,8 +154,10 @@ async function cases() {
     await dialog.waitFor()
     await waitState(trial, 'stale')
     assert.ok(await dialog.locator('button:disabled').isDisabled())
-    const messages = await dialog.getByRole('status').allInnerTexts()
-    assert.ok(messages.includes(`${compress.recompress} · ${compress.qualityMode.replace('{value}', '65')}`))
+    if (!agent) {
+      const messages = await dialog.getByRole('status').allInnerTexts()
+      assert.ok(messages.includes(`${compress.recompress} · ${compress.qualityMode.replace('{value}', '65')}`))
+    }
     await dialog.locator('button:disabled').dispatchEvent('click')
     await page.keyboard.press('Escape')
     await page.getByRole('dialog').waitFor({ state: 'hidden' })
@@ -180,15 +196,18 @@ async function cases() {
     const { root } = await waitState(trial, 'processing')
     assert.equal(root['applied-mode'], 'lossless')
     assert.equal(root['applied-quality'], undefined)
-    await trial.page.waitForFunction(selector => document.querySelector(selector)?.textContent.trim(), dirty)
     await trial.waitForWorker()
     assert.equal(trial.network.workerRequests, 1)
-    await scope.locator(submit).evaluate(button => button.form.requestSubmit())
+    assert.ok(await scope.locator(submit).isDisabled())
+    if (!agent) {
+      await trial.page.waitForFunction(selector => document.querySelector(selector)?.textContent.trim(), dirty)
+      await scope.locator(submit).evaluate(button => button.form.requestSubmit())
+    }
     await waitState(trial, 'processing')
     await scope.locator(cancel).click()
     trial.releaseWorker()
     await waitState(trial, 'cancelled')
-    assert.equal((await scope.locator(dirty).innerText()).trim(), en.errors.compressionCancelledReady)
+    if (!agent) assert.equal((await scope.locator(dirty).innerText()).trim(), en.errors.compressionCancelledReady)
     assert.equal(await scope.locator(`${output}, ${error}, ${cancel}`).count(), 0)
     assert.equal(trial.downloads.length, 0)
     const result = await lab.receipt(lossless, 'cancelled', 'cancelled', 'cancelled')
@@ -214,7 +233,8 @@ async function cases() {
   await scenario('07', async trial => {
     const { scope } = trial
     await invalid(trial, broken)
-    assert.equal((await scope.locator(error).innerText()).trim(), en.errors.unsupportedJpegWebpPng)
+    assert.ok(await scope.locator(error).isVisible())
+    if (!agent) assert.equal((await scope.locator(error).innerText()).trim(), en.errors.unsupportedJpegWebpPng)
     assert.equal(await scope.locator(output).count(), 0)
     assert.equal(trial.downloads.length, 0)
     const result = await lab.receipt(broken, 'failed', 'invalid_input', 'failed')
@@ -284,7 +304,7 @@ async function cases() {
     const value = compressionQuality.default
     await select(trial, normal)
     await start(trial, value)
-    await trial.page.locator(`${recipe.scope}[data-agent-state="completed"]`).waitFor()
+    await trial.page.locator(`${workspaceSelector}[data-agent-state="completed"]`).waitFor()
     await finish(trial, normal, value)
     await start(trial, value)
     await finish(trial, normal, value)
@@ -345,11 +365,17 @@ async function cases() {
 
   await scenario('15', async trial => {
     await encode(trial, normal, 65)
+    // Negative host checks only. Changing DOM claims cannot change the execution context.
+    await trial.scope.evaluate(root => { delete root.dataset.agentMode })
+    await assert.rejects(download(trial), /Unexpected document mode/)
+    await trial.scope.evaluate((root, mode) => { root.dataset.agentMode = mode }, agent ? 'normal' : 'agent')
+    await assert.rejects(download(trial), /Unexpected document mode/)
+    await trial.scope.evaluate((root, mode) => { root.dataset.agentMode = mode }, trial.mode)
     await trial.scope.evaluate(root => { root.dataset.agentVersion = '999' })
     await assert.rejects(download(trial), /Unsupported contract version/)
     assert.equal(trial.downloads.length, 0)
     assert.deepEqual(await readdir(trial.output), [])
-    return { result: await lab.receipt(normal, 'stopped', 'ambiguous_result', 'unknown'), unsupportedVersion: true }
+    return { result: await lab.receipt(normal, 'stopped', 'ambiguous_result', 'unknown'), unsupportedVersion: true, rejectedMissingAndWrongMode: true }
   })
 
   await scenario('16', async trial => {
@@ -488,7 +514,8 @@ async function matrix() {
 
 try {
   await cases()
-  if (process.argv.includes('--matrix')) await matrix()
+  if (selected) assert.deepEqual(report.scenarios.map(item => item.id), selected)
+  else if (process.argv.includes('--matrix')) await matrix()
   report.passed = true
 }
 finally {

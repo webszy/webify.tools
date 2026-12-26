@@ -24,8 +24,11 @@ export const compressImageMetadata = {
     localPlaywrightSdk: 'verified',
     playwrightMcp: 'not_verified',
     chromeDevToolsMcp: 'not_verified',
-    remoteMcp: 'not_implemented',
-    productionAgentMode: 'not_implemented',
+    remoteMcp: 'local_worker_only',
+    remoteMcpEvidence: 'docs/mcp/PHASE_5_REMOTE_MCP_SERVER_REPORT.md',
+    localAgentMode: 'implemented',
+    productionAgentMode: 'not_verified',
+    agentModeEvidence: 'docs/mcp/PHASE_3_AGENT_MODE_REPORT.md',
     evidence: 'docs/mcp/PHASE_2_AGENT_CONTRACT_REPORT.md',
   },
 } as const

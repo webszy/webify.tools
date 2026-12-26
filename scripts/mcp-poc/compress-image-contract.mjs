@@ -1,37 +1,24 @@
 import assert from 'node:assert/strict'
 import { constants } from 'node:fs'
-import { access, readFile } from 'node:fs/promises'
+import { access } from 'node:fs/promises'
 import { JSDOM } from 'jsdom'
 import { compressImageMetadata as metadata } from '../../app/agent/tools/compress-image.ts'
-import { supportedLocales } from '../../app/config/locales.ts'
+import { getExecutionRecipe } from '../../app/agent/recipe.ts'
 import { tools } from '../../app/data/tools.ts'
 import { buildLocalePath } from '../../app/utils/locale.ts'
 import { origin } from './local-session.mjs'
 
-export const recipe = JSON.parse(await readFile(new URL('./fixtures/compress-image.contract.json', import.meta.url), 'utf8'))
+const lookup = getExecutionRecipe(metadata.toolId, 'en')
+assert.ok(lookup.ok)
+export const recipe = lookup.recipe
 export const tool = tools.find(item => item.id === metadata.toolId)
-const [permissions, navigate, idle, source, ready, lossy, png, run, completed, result, download] = recipe.steps
-const quality = metadata.parameters.quality
-assert.ok(tool.localOnly && tool.status === 'ready' && recipe.fixtureOnly)
-assert.equal(recipe.version, '0.2.0-poc')
-assert.equal(recipe.toolId, tool.id)
-assert.equal(recipe.contractVersion, metadata.contractVersion)
-assert.equal(recipe.executionMode, metadata.executionMode)
-assert.equal(recipe.scope, `[data-agent-tool='${tool.id}']`)
-assert.deepEqual(recipe.requires, metadata.requiredHostCapabilities)
-assert.deepEqual(recipe.steps.map(step => step.action), [
-  'check_permissions', 'navigate', 'wait_for', 'select_files', 'wait_for', 'set_parameter',
-  'verify', 'click', 'wait_for', 'verify', 'download', 'verify_file',
-])
-assert.deepEqual([source.target, lossy.target, run.target, download.target], ['source-file', 'quality', 'submit', 'download'])
-assert.deepEqual(lossy.whenMime, quality.whenMime)
-assert.deepEqual(png.whenMime, [metadata.parameters.lossless.whenMime])
-assert.deepEqual(result.targets, ['result', 'download'])
-assert.deepEqual(result.outcomes, metadata.output.outcomes)
-assert.equal(permissions.count, metadata.input.count)
-assert.ok(permissions.separate && permissions.syntheticOnly && permissions.writable)
-assert.equal(recipe.steps.at(-1).overwrite, false)
-assert.doesNotMatch(JSON.stringify(recipe), /https?:|file:|javascript:|data:|[\\`]|\/Users\/|\/tmp\/|eval\(/i)
+export const workspaceSelector = `[data-agent-tool='${tool.id}']`
+const [, navigate, idle, source, ready, lossy, , run, completed, result, download] = recipe.steps
+const quality = recipe.parameters.quality
+
+export function requireContract(condition, stopCode, message = stopCode, pageError = null) {
+  if (!condition) throw Object.assign(new Error(message), { stopCode, pageError })
+}
 
 export const target = id => `[data-agent-id="${id}"]`
 export const number = target(lossy.target)
@@ -52,6 +39,7 @@ function inspectContract(root) {
 const allowed = {
   'tool': /^compress-image$/,
   'version': /^1$/,
+  'mode': /^(agent|normal)$/,
   'state': /^(mounting|idle|reading|ready|processing|completed|stale|cancelled|error)$/,
   'error': /^(invalid_input|unsupported_format|input_read_failed|processing_failed|download_start_failed)$/,
   'input-revision': /^\d+$/,
@@ -68,20 +56,22 @@ const allowed = {
 
 export async function inspect(trial) {
   trial.checkSession()
-  assert.equal(trial.page.url(), trial.address)
-  assert.equal(await trial.page.locator('[data-agent-tool]').count(), 1)
-  assert.ok(await trial.workspace.evaluate(node => node.isConnected), 'Replaced workspace')
-  const { root, nodes } = await trial.scope.evaluate(inspectContract)
-  assert.equal(root.version, recipe.contractVersion, 'Unsupported contract version')
+  requireContract(trial.page.url() === trial.address, 'unexpected_navigation')
+  requireContract(await trial.page.locator('[data-agent-tool]').count() === 1, 'ambiguous_target')
+  requireContract(await trial.workspace.evaluate(node => node.isConnected), 'unexpected_navigation', 'Replaced workspace')
+  const { root, nodes } = await trial.workspace.evaluate(inspectContract)
+  assert.equal(root.tool, recipe.toolId)
+  requireContract(root.version === recipe.contractVersion, 'contract_version_mismatch', 'Unsupported contract version')
+  requireContract(root.mode === trial.mode, 'agent_mode_mismatch', 'Unexpected document mode')
   for (const attributes of [root, ...nodes]) {
     for (const [name, value] of Object.entries(attributes)) assert.ok(Object.hasOwn(allowed, name) && allowed[name].test(value), 'Unexpected agent attribute')
   }
   const controls = Object.fromEntries(nodes.map(node => [node.id, node]))
-  assert.equal(Object.keys(controls).length, nodes.length, 'Duplicate control ID')
+  requireContract(Object.keys(controls).length === nodes.length, 'ambiguous_target', 'Duplicate control ID')
   for (const id of ['input-panel', 'output-panel', 'controls', 'submit']) assert.ok(controls[id], id)
-  assert.equal(root['input-revision'], String(trial.revision))
-  assert.equal(root['execution-id'], String(trial.executionId))
-  assert.equal(root['execution-revision'], trial.task?.revision.toString())
+  requireContract(root['input-revision'] === String(trial.revision), 'input_revision_changed')
+  requireContract(root['execution-id'] === String(trial.executionId)
+    && root['execution-revision'] === trial.task?.revision.toString(), 'execution_mismatch')
   if (root.state !== 'error') assert.equal(root.error, undefined)
   if (root.state !== 'completed') {
     assert.equal(root.outcome, undefined)
@@ -91,34 +81,51 @@ export async function inspect(trial) {
 }
 
 export async function waitState(trial, state, timeout = 15000) {
-  await trial.page.waitForFunction(({ scope, version, state }) => {
+  await trial.page.waitForFunction(({ scope, version, mode, state }) => {
     const node = document.querySelector(scope)
-    if (!node || node.dataset.agentVersion !== version) return true
+    if (!node || node.dataset.agentVersion !== version || node.dataset.agentMode !== mode) return true
     const actual = node.dataset.agentState
     return actual === state || ['error', 'cancelled', 'stale'].includes(actual)
-  }, { scope: recipe.scope, version: recipe.contractVersion, state }, { timeout })
+  }, { scope: workspaceSelector, version: recipe.contractVersion, mode: trial.mode, state }, { timeout })
   const snapshot = await inspect(trial)
-  assert.equal(snapshot.root.state, state)
+  if (snapshot.root.state !== state) {
+    const { state: actual, error } = snapshot.root
+    const failure = actual === 'cancelled' ? 'cancelled' : actual === 'stale' ? 'stale_result'
+      : error === 'download_start_failed' ? 'download_failed'
+        : ['invalid_input', 'unsupported_format', 'input_read_failed'].includes(error) ? 'invalid_input' : 'processing_failed'
+    requireContract(false, failure, failure, error)
+  }
   return snapshot
 }
 
 export async function open(trial, locale = 'en') {
-  assert.ok(supportedLocales.some(item => item.code === locale))
+  const selected = getExecutionRecipe(tool.id, locale)
+  assert.ok(selected.ok)
+  await navigateToTool(trial, selected.recipe.page, navigate.timeoutMs)
+  const { controls } = await waitState(trial, idle.state, idle.timeoutMs)
+  await checkPicker(trial, controls)
+}
+
+export async function navigateToTool(trial, page, timeout) {
   await access(trial.output, constants.W_OK)
-  const address = origin + buildLocalePath(locale, tool.url)
-  const response = await trial.page.goto(address, { waitUntil: 'domcontentloaded', timeout: navigate.timeoutMs })
+  assert.equal(page.path, buildLocalePath(page.locale, tool.url))
+  const address = origin + page.path + (trial.mode === 'agent' ? '?mode=' + page.mode : '')
+  const response = await trial.page.goto(address, { waitUntil: 'domcontentloaded', timeout })
   assert.equal(response.status(), 200)
   assert.equal(trial.page.url(), address)
   const { document } = new JSDOM(await response.text()).window
-  const root = document.querySelector(recipe.scope)
-  assert.equal(document.querySelectorAll('[data-agent-tool]').length, 1)
+  const root = document.querySelector(workspaceSelector)
+  requireContract(root && document.querySelectorAll('[data-agent-tool]').length === 1, 'ambiguous_target')
   assert.equal(root.dataset.agentState, 'mounting')
-  assert.equal(root.dataset.agentVersion, recipe.contractVersion)
+  requireContract(root.dataset.agentVersion === recipe.contractVersion, 'contract_version_mismatch')
+  requireContract(root.dataset.agentMode === trial.mode, 'agent_mode_mismatch')
   assert.equal(root.querySelector('h1'), null)
   assert.equal(root.querySelector(target(run.target)).disabled, true)
-  const scope = trial.page.locator(recipe.scope)
-  Object.assign(trial, { address, scope, workspace: await scope.elementHandle(), revision: 0, executionId: 0 })
-  const { controls } = await waitState(trial, idle.state, idle.timeoutMs)
+  const scope = trial.page.locator(workspaceSelector)
+  Object.assign(trial, { address, scope, workspace: await scope.elementHandle(), revision: 0, executionId: 0, task: undefined, file: undefined })
+}
+
+export async function checkPicker(trial, controls) {
   assert.ok(controls['choose-file'] && controls['source-file'])
   const picker = trial.scope.locator(input)
   assert.equal(await picker.getAttribute('type'), 'file')
@@ -136,10 +143,12 @@ export async function checkQuality(scope, value) {
   assert.equal(await scope.getAttribute('data-agent-effective-quality'), String(value))
 }
 
-export async function setQuality(scope, value) {
+export async function setQuality(scope, value, step = lossy) {
   assert.ok(Number.isInteger(value) && value >= quality.min && value <= quality.max)
-  await scope.locator(number).fill(String(value))
-  await scope.locator(number).blur()
+  requireContract(step.commit === 'blur', 'invalid_recipe')
+  const editor = scope.locator(target(step.target))
+  await editor.fill(String(value))
+  await editor.blur()
   await checkQuality(scope, value)
 }
 
@@ -155,14 +164,19 @@ function checkParameters(root, file, value, applied = false) {
   }
 }
 
-export async function select(trial, file, value) {
+export async function bindFile(trial, file, id = source.target) {
   const { scope } = trial
   const before = await inspect(trial)
   assert.ok(['idle', 'error'].includes(before.root.state))
   const path = await trial.input(file)
-  await scope.locator(input).setInputFiles(path)
+  await scope.locator(target(id)).setInputFiles(path)
   trial.revision++
   trial.file = file
+}
+
+export async function select(trial, file, value) {
+  const { scope } = trial
+  await bindFile(trial, file)
   const { root, controls } = await waitState(trial, ready.state, ready.timeoutMs)
   assert.equal(root['applied-mode'], undefined)
   assert.equal(root['applied-quality'], undefined)
@@ -191,33 +205,38 @@ export async function reset(trial) {
   assert.equal(await trial.scope.locator(number).inputValue(), String(quality.default))
 }
 
-export async function start(trial, value) {
+export async function start(trial, value, action) {
   const { root } = await inspect(trial)
   assert.ok(['ready', 'cancelled', 'error', 'stale', 'completed'].includes(root.state))
   const file = trial.file
   checkParameters(root, file, value)
   if (value !== undefined) await checkQuality(trial.scope, value)
-  await trial.scope.locator(submit).click()
+  const button = trial.scope.locator(action ? target(action.target) : submit)
+  if (action) {
+    requireContract(root.state === ready.state && !trial.task && action.count === 1, 'execution_mismatch')
+    requireContract(await button.count() === 1 && await button.isEnabled(), 'ambiguous_target')
+  }
+  await button.click()
   trial.executionId++
   trial.task = { file, value, revision: trial.revision, id: trial.executionId }
 }
 
-export async function outcome(trial, file, value) {
+export async function outcome(trial, file, value, rule = result) {
   const { root, controls } = await inspect(trial)
-  assert.equal(root.state, completed.state, 'No current completed result')
+  requireContract(root.state === completed.state, 'stale_result', 'No current completed result')
   assert.equal(trial.task.file, file)
   assert.equal(trial.task.value, value)
   assert.equal(trial.task.id, trial.executionId)
   assert.equal(trial.task.revision, trial.revision)
   checkParameters(root, file, value, true)
   if (value !== undefined) await checkQuality(trial.scope, value)
-  assert.ok(result.outcomes.includes(root.outcome))
+  assert.ok(recipe.output.outcomes.includes(root.outcome))
   const binding = {
     'input-revision': root['input-revision'], 'execution-id': root['execution-id'],
     'applied-mode': root['applied-mode'], 'outcome': root.outcome,
   }
   if (value !== undefined) binding['applied-quality'] = String(value)
-  for (const id of result.targets) {
+  for (const id of rule.targets) {
     assert.deepEqual(controls[id], { id, ...binding })
     assert.equal(await trial.scope.locator(target(id)).count(), 1)
   }
@@ -237,18 +256,18 @@ export async function encode(trial, file, value) {
   return finish(trial, file, value)
 }
 
-export async function requestDownload(trial) {
+export async function requestDownload(trial, step = download) {
   await access(trial.output, constants.W_OK)
   const { file, value, revision, id } = trial.task
   const classification = await outcome(trial, file, value)
   const before = trial.downloads.length
   const binding = `[data-agent-execution-id="${id}"][data-agent-input-revision="${revision}"][data-agent-outcome="${classification}"]`
-  const current = trial.page.locator(`${recipe.scope}[data-agent-version="${recipe.contractVersion}"][data-agent-state="completed"]${binding}`)
+  const current = trial.page.locator(`${workspaceSelector}[data-agent-version="${recipe.contractVersion}"][data-agent-mode="${trial.mode}"][data-agent-state="completed"]${binding}`)
   const [item] = await Promise.all([
-    trial.page.waitForEvent('download', { timeout: download.timeoutMs }),
-    current.locator(`${output}${binding}`).click(),
+    trial.page.waitForEvent('download', { timeout: step.timeoutMs }),
+    current.locator(`${target(step.target)}${binding}`).click(),
   ])
-  assert.equal(trial.downloads.length, before + 1)
+  assert.equal(trial.downloads.length, before + step.count)
   assert.equal(await outcome(trial, file, value), classification)
   return item
 }

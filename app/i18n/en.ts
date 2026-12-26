@@ -959,6 +959,8 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     pngdeer: pngdeerCopy['en'].ui,
     loudness: videoLoudnessCopy['en'].ui,
     compress: {
+      agentMode: 'Agent Mode',
+      normalMode: 'Normal mode',
       drop: 'Drop your image here',
       formats: 'JPEG, WebP, and static PNG',
       placeholder: 'Compressed image will appear here',

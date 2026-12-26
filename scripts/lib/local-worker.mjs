@@ -15,7 +15,7 @@ async function health(origin) {
   await response.json()
 }
 
-export async function withLocalWorker(run, { analytics = false } = {}) {
+export async function withLocalWorker(run, { analytics = false, mcp = false } = {}) {
   await access('.output/server/index.mjs')
   await access(cli)
   const state = await mkdtemp(join(tmpdir(), 'webify-e2e-worker-'))
@@ -37,9 +37,14 @@ export async function withLocalWorker(run, { analytics = false } = {}) {
       rules: [{ type: 'ESModule', globs: ['**/*.mjs'], fallthrough: true }],
       compatibility_date: source.compatibility_date,
       compatibility_flags: source.compatibility_flags,
+      ratelimits: source.ratelimits,
       assets: { ...source.assets, directory: resolve(source.assets.directory) },
       d1_databases: source.d1_databases.map(database => ({ ...database, migrations_dir: resolve(database.migrations_dir) })),
-      vars: { ...source.vars, NUXT_PUBLIC_GA_MEASUREMENT_ID: analytics ? 'G-WEBIFYTEST' : 'disabled' },
+      vars: {
+        ...source.vars,
+        NUXT_MCP_ENABLED: String(mcp),
+        NUXT_PUBLIC_GA_MEASUREMENT_ID: analytics ? 'G-WEBIFYTEST' : 'disabled',
+      },
     }))
     await promisify(execFile)(process.execPath, [cli, 'd1', 'migrations', 'apply', 'DB', ...local], { env, timeout: 60_000 })
     const server = spawn(process.execPath, [

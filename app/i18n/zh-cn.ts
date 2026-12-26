@@ -953,6 +953,8 @@ export const messages = {
     pngdeer: pngdeerCopy['zh-cn'].ui,
     loudness: videoLoudnessCopy['zh-cn'].ui,
     compress: {
+      agentMode: '智能体模式',
+      normalMode: '普通模式',
       drop: '将图片拖到这里',
       formats: 'JPEG、WebP 和静态 PNG',
       placeholder: '压缩后的图片会显示在这里',

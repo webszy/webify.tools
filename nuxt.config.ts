@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { legacyPublicRedirectRules } from './app/utils/legacy-document-redirects'
 import { directEnglishPaths } from './app/config/locales'
 import { tools } from './app/data/tools'
@@ -7,6 +8,12 @@ const clerkConfigured = serverApiEnabled && Boolean(process.env.NUXT_PUBLIC_CLER
 const creemPaymentEnabled = serverApiEnabled && process.env.NUXT_CREEM_PAYMENT_ENABLED === 'true'
 export default defineNuxtConfig({
   hooks: {
+    'nitro:build:before'(nitro) {
+      if (nitro.options.dev || nitro.options.preset !== 'cloudflare-module') return
+      // Intercept the MCP stream before Nitro buffers request.arrayBuffer().
+      nitro.options.alias['#webify-cloudflare'] = nitro.options.entry
+      nitro.options.entry = fileURLToPath(new URL('./server/worker.mjs', import.meta.url))
+    },
     'pages:extend'(pages) {
       // Reuse each public page component with a dynamic locale parameter.
       const publicPages = [...pages]
@@ -42,7 +49,7 @@ export default defineNuxtConfig({
   features: { inlineStyles: true },
   nitro: {
     preset: 'cloudflare-module',
-    // Only the public counters are available when business APIs are disabled.
+    // Public counters and the separately gated MCP route do not need business APIs.
     ignore: serverApiEnabled ? [] : ['api/billing/**', 'api/webhooks/**', 'api/me.get.ts'],
   },
   routeRules: {
@@ -52,6 +59,9 @@ export default defineNuxtConfig({
     '/models/face-detector/1/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
   },
   runtimeConfig: {
+    mcpEnabled: false,
+    mcpMaxBodyBytes: 16384,
+    mcpTimeoutMs: 5000,
     creemPaymentEnabled,
     wrangler: { configPath: './wrangler.jsonc', persistDir: './.wrangler/state/v3' },
     clerk: { secretKey: '' },
