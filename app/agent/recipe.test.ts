@@ -8,6 +8,7 @@ import { buildLocalePath } from '../utils/locale'
 import { agentContractVersion } from './contract'
 import { resolveAgentMode } from './mode'
 import { getExecutionRecipe, resolveQuality, validateExecutionRecipe } from './recipe'
+import { registeredTools, registration } from './registry'
 import { compressImageMetadata as metadata } from './tools/compress-image'
 
 function lookup(locale = 'en') {
@@ -35,7 +36,7 @@ test('lookup binds a single local tool to the canonical Agent Mode URL in each l
     assert.deepEqual(validateExecutionRecipe(JSON.parse(serialized)), { ok: true, recipe })
   }
   for (const id of [...tools.map(item => item.id), '', 'missing', '__proto__']) {
-    if (!['compress-image', 'resize-image', 'convert-image', 'merge-pdf', 'exif-viewer', 'video-trimmer'].includes(id)) assert.deepEqual(getExecutionRecipe(id, 'en'), { ok: false, error: 'unsupported_tool' }, id)
+    if (!registration(id)) assert.deepEqual(getExecutionRecipe(id, 'en'), { ok: false, error: 'unsupported_tool' }, id)
   }
   for (const code of ['', 'fr', 'en?mode=agent', '../en', '//example.invalid']) {
     assert.deepEqual(getExecutionRecipe(tool.id, code), { ok: false, error: 'unsupported_locale' })
@@ -162,7 +163,8 @@ test('quality uses real codec limits and never coerces or silently drops caller 
 
 test('schema 2 binds each ordered program and explicitly rejects unsupported host versions', async () => {
   assert.equal(validateExecutionRecipe(lookup(), ['1']).ok, true)
-  for (const id of ['resize-image', 'convert-image', 'merge-pdf', 'exif-viewer', 'video-trimmer']) {
+  for (const { entry: { toolId: id, schemaVersion } } of registeredTools) {
+    if (schemaVersion !== '2') continue
     const found = getExecutionRecipe(id, 'en')
     assert.ok(found.ok)
     const { recipe } = found

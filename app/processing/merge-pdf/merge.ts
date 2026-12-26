@@ -1,13 +1,14 @@
 import { ProcessingError } from '../errors'
 import { checkpoint, loadPdf, PDF_UNREADABLE_MESSAGE, type PdfTaskContext } from '../pdf/info'
 import { copyPdfPages } from '../pdf/pages'
+import { minimumMergeFiles } from './constraints'
 
 const SAVE_OPTIONS = { addDefaultPage: false, updateFieldAppearances: false, objectsPerTick: 25 }
 
 /** Copy every page of each source, in the given source order, into one PDF. */
 export async function mergePdfBytes(sources: readonly Uint8Array[], context: PdfTaskContext = {}): Promise<{ bytes: Uint8Array, pageCount: number }> {
   checkpoint(context)
-  if (sources.length < 2) throw new ProcessingError('invalid-input', 'Add at least one more PDF.')
+  if (sources.length < minimumMergeFiles) throw new ProcessingError('invalid-input', 'Add at least one more PDF.')
   context.onProgress?.({ value: 0, stage: 'reading', message: 'Reading PDFs…' })
   const documents = []
   for (const source of sources) {

@@ -2,10 +2,12 @@ import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client'
 import { getExecutionRecipe, validateExecutionRecipe } from '../app/agent/recipe.ts'
+import { registeredTools, discoverable } from '../app/agent/registry.ts'
 import { supportedLocales } from '../app/config/locales.ts'
 import { withLocalWorker } from './lib/local-worker.mjs'
 import { checkRejectedRequests } from './lib/mcp-negative.mjs'
 
+const modernProtocol = '2026-07-28'
 const execute = process.argv.includes('--execute')
 const list = 'webify_list_tools'
 const lookup = 'webify_get_execution_recipe'
@@ -19,7 +21,7 @@ const endpoint = origin => new URL('/api/mcp', origin)
 // Observe the real transport without intercepting or rewriting any protocol messages.
 async function connect(origin, mode) {
   const legacy = mode === 'legacy'
-  const protocol = legacy ? '2025-11-25' : '2026-07-28'
+  const protocol = legacy ? '2025-11-25' : modernProtocol
   const calls = []
   const client = new Client({ name: 'webify-local-test', version: '1' }, { versionNegotiation: { mode } })
   const transport = new StreamableHTTPClientTransport(endpoint(origin), {
@@ -91,7 +93,7 @@ async function connect(origin, mode) {
       assert.deepEqual(tool.annotations, { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false })
     }
     const cards = await call(list, {})
-    const ids = ['compress-image', 'resize-image', 'convert-image', 'merge-pdf', 'exif-viewer', 'video-trimmer']
+    const ids = registeredTools.filter(({ entry }) => discoverable(entry.status, true)).map(({ entry }) => entry.toolId)
     assert.deepEqual(cards.tools.map(t => t.toolId).sort(), ids.sort())
     evidence.recipes = {}
     for (const item of cards.tools) {
@@ -149,7 +151,7 @@ async function enabled(origin) {
     await connect(origin, 'legacy')
     report.negative = await checkRejectedRequests(origin)
     await checkPage(origin, '/en/mcp', /class="mcp-page"[\s\S]*Experimental Preview[\s\S]*<h1[^>]*>Webify for Agents\.<\/h1>[\s\S]*codex mcp add webify --url https:\/\/webify\.tools\/api\/mcp\s+codex mcp list/)
-    await checkPage(origin, '/en/image-tools/compress-image', /data-agent-mode="normal"/)
+    await checkPage(origin, new URL(report[modernProtocol].card.url).pathname, /data-agent-mode="normal"/)
     assert.equal((await fetch(origin + '/api/me')).status, 404)
     report.pages = ['intro', 'normal', 'business-off']
   }

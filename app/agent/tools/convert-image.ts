@@ -1,4 +1,5 @@
-import { canvasLimits, imageTransformInput, selectImageSteps, transformImageSteps } from './image-transform'
+import { canvasLimits, transformEncoderQuality } from '../../processing/image-transform/constraints'
+import { imageTransformInput, selectImageSteps, transformImageSteps } from './image-transform'
 
 // Only format is editable. Alpha handling and encoder hints are fixed by the processor.
 export const convertImageDefinition = {
@@ -7,9 +8,9 @@ export const convertImageDefinition = {
     format: {
       type: 'enum', required: true,
       options: [
-        { value: 'jpeg', target: 'format-jpeg', readBack: 'option-jpeg', mimeType: 'image/jpeg', alpha: 'whiteBackground', fixedEncoderQuality: 0.92 },
+        { value: 'jpeg', target: 'format-jpeg', readBack: 'option-jpeg', mimeType: 'image/jpeg', alpha: 'whiteBackground', fixedEncoderQuality: transformEncoderQuality },
         { value: 'png', target: 'format-png', readBack: 'option-png', mimeType: 'image/png', alpha: 'preserve' },
-        { value: 'webp', target: 'format-webp', readBack: 'option-webp', mimeType: 'image/webp', alpha: 'preserve', fixedEncoderQuality: 0.92 },
+        { value: 'webp', target: 'format-webp', readBack: 'option-webp', mimeType: 'image/webp', alpha: 'preserve', fixedEncoderQuality: transformEncoderQuality },
       ],
     },
   },

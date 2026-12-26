@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { fastArgs, preciseArgs, trimmedFilename } from './commands'
+import { assertSource, fastArgs, preciseArgs, trimmedFilename } from './commands'
+import { preciseTrimOutput, trimSourceLimits } from './constraints'
 import { inspectTrimSource, trimVideo, validTrimOutput } from './processor'
 import { fixedWindow, formatTime, MAX_TIME_MS, moveWindow, parseTime, previewPosition, retainedSegments, segmentsDuration, validRange } from './range'
 import type { TrimEngine, TrimSource } from './types'
@@ -49,6 +50,22 @@ test('preview skips removed content, including one-sided deletion, and stops at 
   assert.deepEqual(previewPosition(0, [{ start: 5000, end: 12000 }]), { seek: 5000, stop: false })
 })
 
+test('source validation enforces the shared pixel, frame-rate and per-container codec limits', () => {
+  const { maxPixels, minFps, maxFps, videoCodecs, audioCodecs } = trimSourceLimits
+  const boundary = { ...source, width: 3840, height: 2160, frameRate: maxFps }
+  assert.equal(boundary.width * boundary.height, maxPixels)
+  assertSource(boundary)
+  assertSource({ ...source, frameRate: minFps })
+  for (const container of ['mp4', 'webm'] as const) {
+    for (const codec of videoCodecs[container]) assertSource({ ...source, container, codec })
+  }
+  for (const codec of audioCodecs) assertSource({ ...source, audioCodecs: [codec] })
+  for (const invalid of [
+    { width: boundary.width + 1 }, { frameRate: minFps - 0.1 }, { frameRate: maxFps + 0.1 },
+    { codec: 'vp9' }, { container: 'webm' as const }, { audioCount: 2, audioCodecs: ['aac', 'flac'] },
+  ]) assert.throws(() => assertSource({ ...boundary, ...invalid }), /unsupported/)
+})
+
 test('precise removal resets a common clock and concatenates video/audio; silent and one-sided inputs work', () => {
   const options = { range: { start: 2000, end: 5000 }, action: 'remove' as const, mode: 'precise' as const }
   const args = preciseArgs(source, options)
@@ -84,6 +101,9 @@ test('output verification checks real duration, container, tracks, codecs and re
   const options = { range: { start: 1000, end: 4000 }, action: 'keep' as const, mode: 'precise' as const }
   const output = { ...source, duration: 3, durationMs: 3000 }
   assert.ok(validTrimOutput(source, output, options, 3000))
+  const limit = output.durationMs + preciseTrimOutput.durationToleranceMs
+  assert.ok(validTrimOutput(source, { ...output, durationMs: limit }, options, 3000))
+  assert.equal(validTrimOutput(source, { ...output, durationMs: limit + 1 }, options, 3000), false)
   for (const invalid of [{ durationMs: 4000 }, { audioCount: 0 }, { codec: 'mpeg4' }, { width: 200 }, { subtitleCount: 1 }]) assert.equal(validTrimOutput(source, { ...output, ...invalid }, options, 3000), false)
   assert.ok(validTrimOutput({ ...source, rotation: 90 }, { ...output, width: 180, height: 320, rotation: 0 }, options, 3000))
   assert.equal(validTrimOutput(source, { ...output, videoStart: 2 }, options, 3000), false, 'reject a leading timestamp gap')

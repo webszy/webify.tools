@@ -25,6 +25,12 @@
 - 新建、修改和审查工具时遵循 [Result Validity & Output Consistency](docs/TOOL_PAGE_COMPONENT_SPEC.md#result-validity--output-consistency)。输出相关变化须立即使旧结果失效，交付前再次校验，并测试失效与重新生成。
 - 新工具可按需接入 [Agent Contract](docs/mcp/AGENT_CONTRACT_SPEC.md)。修改已接入工具或相关公共组件时，须保持契约兼容并复跑对应的契约测试。
 
+## MCP 工具适配
+
+- 为已有工具新增 MCP 支持前，必须阅读[适配指南](docs/mcp/TOOL_ADAPTATION_GUIDE.md)、[Agent Contract](docs/mcp/AGENT_CONTRACT_SPEC.md) 和 [Execution Recipe](docs/mcp/EXECUTION_RECIPE_SPEC.md)。复用原页面与本地处理器，先验收，再按环境开放。
+- `app/agent/` 维护公共契约、模式和步骤，`tools/` 放单工具元数据与定义，`registry.ts` 控制资格与验证状态，`recipe.ts` 绑定、查询和校验正式 Recipe。站点路由、语言及参数沿用原注册表、语言资源和业务模块。
+- MCP 服务沿用 `server/services/mcp/` 和 `/api/mcp`，测试复用 `scripts/mcp-poc/`、`scripts/mcp-worker.mjs` 与 `pnpm test:mcp`，规范、示例和验收报告放在 `docs/mcp/`。不建平行目录。
+
 ## 页面 SEO
 
 新建工具页面时，必须同时阅读并遵循 [Tool Page SEO Guidelines](docs/TOOL_PAGE_SEO_GUIDELINES.md)，按其中规则确定唯一的搜索意图、编写独立的 Title / Meta Description / H1，并完成上线前检查清单。

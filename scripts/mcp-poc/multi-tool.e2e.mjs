@@ -5,19 +5,18 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { JSDOM } from 'jsdom'
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client'
 import { getExecutionRecipe, validateExecutionRecipe } from '../../app/agent/recipe.ts'
+import { discoverable, registeredTools } from '../../app/agent/registry.ts'
 import { tools } from '../../app/data/tools.ts'
 import { canonicalOrigin, evidenceDirectory } from '../lib/local-e2e.mjs'
 import { withLocalWorker } from '../lib/local-worker.mjs'
+import { expectAttributes, expectNoResult } from './recipe-dom.mjs'
 
 const directory = evidenceDirectory('multi-tool')
-const suites = {
-  'resize-image': 'images', 'convert-image': 'images', 'merge-pdf': 'merge',
-  'exif-viewer': 'exif', 'video-trimmer': 'video', 'compress-image': 'compression',
-}
 const candidate = process.argv.includes('--candidate')
+const available = registeredTools.filter(({ entry }) => candidate || discoverable(entry.status, true)).map(({ entry }) => entry.toolId)
 const selected = process.argv.slice(2).filter(arg => arg !== '--candidate')
-assert.ok(selected.every(id => Object.hasOwn(suites, id)), 'Unknown tool filter')
-const ids = selected.length ? selected : Object.keys(suites)
+assert.ok(selected.every(id => available.includes(id)), 'Unknown tool filter')
+const ids = selected.length ? selected : available
 const report = { candidate, trials: [] }
 
 async function recipes(origin) {
@@ -28,7 +27,7 @@ async function recipes(origin) {
   try {
     if (!candidate) {
       const list = await client.callTool({ name: 'webify_list_tools', arguments: {} })
-      assert.deepEqual(list.structuredContent.tools.map(item => item.toolId).sort(), Object.keys(suites).sort())
+      assert.deepEqual(list.structuredContent.tools.map(item => item.toolId).sort(), [...available].sort())
     }
     for (const toolId of ids) {
       const expected = getExecutionRecipe(toolId, 'en')
@@ -114,7 +113,7 @@ async function run(origin) {
       await verifyDocument(response, recipe, mode)
       const root = page.locator('[data-agent-tool]')
       const control = id => root.locator('[data-agent-id="' + id + '"]')
-      await page.locator('[data-agent-state="' + idle.state + '"]').waitFor({ timeout: idle.timeoutMs })
+      await root.and(page.locator('[data-agent-state="' + idle.state + '"]')).waitFor({ timeout: idle.timeoutMs })
       const workspace = await root.elementHandle()
       const check = () => {
         session.checkSession()
@@ -123,38 +122,40 @@ async function run(origin) {
       async function identity() {
         check()
         assert.equal(await root.count(), 1)
-        assert.ok(await root.evaluate((node, initial) => node === initial, workspace))
-        for (const [key, value] of Object.entries({ tool: id, version: recipe.contractVersion, mode })) {
-          assert.equal(await root.getAttribute('data-agent-' + key), value)
-        }
+        const controlsUnique = await root.evaluate((node, initial) => {
+          if (node !== initial) throw new Error('Workspace was replaced')
+          const ids = Array.from(node.querySelectorAll('[data-agent-id]'), item => item.dataset.agentId)
+          return ids.every(Boolean) && new Set(ids).size === ids.length
+        }, workspace)
+        assert.ok(controlsUnique, 'Expected unique, non-empty control IDs')
+        await expectAttributes(root, { tool: id, version: recipe.contractVersion, mode })
         if (!normal) assert.equal(await page.evaluate(() => localStorage.getItem('webify:recent-tools')), null)
       }
       await identity()
-      for (const key of ['input-revision', 'execution-id']) assert.equal(await root.getAttribute('data-agent-' + key), '0')
+      await expectAttributes(root, { state: idle.state, error: null, 'input-revision': 0, 'execution-id': 0 })
       assert.equal(await control('source-file').count(), 1)
-      assert.equal(await control('result').count(), 0)
+      await expectNoResult({ root, control })
+
+      // Both a download and a scoped field read must still belong to this task.
+      async function binding(button) {
+        await identity()
+        const keys = recipe.steps.find(step => step.matchRoot).matchRoot
+        const values = {}
+        for (const key of keys) {
+          const attr = key.replace(/[A-Z]/g, c => '-' + c.toLowerCase())
+          values[attr] = await root.getAttribute('data-agent-' + attr)
+          assert.ok(values[attr], attr)
+        }
+        await expectAttributes(root, { ...values, state: 'completed', error: null, 'execution-revision': values['input-revision'] })
+        await expectAttributes(control('result'), values)
+        if (button) await expectAttributes(button, values)
+        return values
+      }
       async function download(button, name, timeout = 30000) {
         assert.equal(recipe.output.type, 'local-file')
         assert.equal(basename(name), name)
         assert.match(name, /^[\w-]+\.[a-z0-9]+$/i)
-        const binding = async () => {
-          await identity()
-          assert.equal(await root.getAttribute('data-agent-state'), 'completed')
-          assert.equal(await root.getAttribute('data-agent-error'), null)
-          assert.equal(await root.getAttribute('data-agent-execution-revision'), await root.getAttribute('data-agent-input-revision'))
-          const keys = recipe.steps.find(step => step.matchRoot).matchRoot
-          const values = []
-          for (const key of keys) {
-            const attr = 'data-agent-' + key.replace(/[A-Z]/g, c => '-' + c.toLowerCase())
-            const value = await root.getAttribute(attr)
-            assert.ok(value, attr)
-            assert.equal(await button.getAttribute(attr), value)
-            assert.equal(await control('result').getAttribute(attr), value)
-            values.push(value)
-          }
-          return values
-        }
-        const confirmed = await binding()
+        const confirmed = await binding(button)
         const deadline = performance.now() + timeout
         const [item] = await Promise.all([page.waitForEvent('download', { timeout }), button.click({ timeout })])
         assert.ok(item.url().startsWith('blob:' + origin + '/'))
@@ -170,14 +171,14 @@ async function run(origin) {
         const info = await lstat(file)
         assert.ok(info.isFile() && info.size > 0 && info.size <= 16 * 1024 * 1024)
         const buffer = await readFile(file)
-        assert.deepEqual(await binding(), confirmed)
+        assert.deepEqual(await binding(button), confirmed)
         const target = join(output, name)
         await writeFile(target, buffer, { flag: 'wx', mode: 0o600 })
         assert.deepEqual(await readFile(target), buffer)
         record.downloads.push({ bytes: buffer.length })
         return buffer
       }
-      record.result = await exercise({ page, root, recipe, control, input, output, download, check, files: lab.files, blank: lab.blank })
+      record.result = await exercise({ page, root, workspace, identity, binding, recipe, control, input, output, download, check, files: lab.files, blank: lab.blank })
       await identity()
       assert.equal(session.downloads.length, record.downloads.length)
       assert.equal((await readdir(output)).length, record.downloads.length)
@@ -214,7 +215,7 @@ async function run(origin) {
     if (ids.includes('exif-viewer')) await (await import('./exif-recipe.mjs')).runExif(trial)
     if (ids.includes('video-trimmer')) await (await import('./video-recipe.mjs')).runVideo(trial)
     if (ids.includes('merge-pdf')) await (await import('./merge-recipe.mjs')).runMerge(trial)
-    if (ids.some(id => suites[id] === 'images')) await (await import('./image-recipes.mjs')).runImages(trial)
+    if (ids.includes('resize-image') || ids.includes('convert-image')) await (await import('./image-recipes.mjs')).runImages(trial)
     for (const id of ids.filter(id => id !== 'compress-image')) {
       const trials = report.trials.filter(t => t.id === id && t.passed)
       assert.ok(trials.some(t => t.mode === 'normal'))

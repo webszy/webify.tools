@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { registeredTools, discoverable } from '~~/app/agent/registry'
+import { supportedLocales } from '~~/app/config/locales'
 import { serveMcp, serveWorkerMcp } from './http'
 import { legacy, modern } from './server'
 
@@ -133,12 +135,15 @@ test('strict, localized discovery schemas only describe the two anonymous querie
   assert.deepEqual(lookup.inputSchema.required, ['toolId'])
   assert.deepEqual(lookup.outputSchema.required, ['url', 'recipe'])
   const branches = lookup.outputSchema.properties.recipe.oneOf
-  assert.equal(branches.length, 6)
-  for (const { properties } of branches) {
-    const compression = properties.toolId.const === 'compress-image'
-    assert.equal(properties.schemaVersion.const, compression ? '1' : '2')
-    assert.equal(properties.recipeVersion.const, '1.0.0')
-    if (compression) assert.equal(properties.steps.minItems, 12)
+  const published = registeredTools.filter(({ entry }) => discoverable(entry.status, true))
+  assert.equal(branches.length, published.length)
+  for (const [index, { entry }] of published.entries()) {
+    const { properties } = branches[index]
+    assert.equal(properties.toolId.const, entry.toolId)
+    assert.equal(properties.schemaVersion.const, entry.schemaVersion)
+    assert.equal(properties.recipeVersion.const, entry.recipeVersion)
+    assert.equal(properties.contractVersion.const, entry.contractVersion)
+    if (entry.schemaVersion === '1') assert.equal(properties.steps.minItems, 12)
     assert.equal(properties.steps.minItems, properties.steps.maxItems)
   }
   assert.doesNotMatch(JSON.stringify(result.tools), /check_permissions|verify_file/)
@@ -146,7 +151,7 @@ test('strict, localized discovery schemas only describe the two anonymous querie
     assert.equal(tool.inputSchema.additionalProperties, false)
     assert.equal(tool.outputSchema.additionalProperties, false)
     assert.equal(tool.inputSchema.properties.locale.default, 'en')
-    assert.deepEqual(tool.inputSchema.properties.locale.enum, ['en', 'zh-cn', 'zh-tw', 'ja', 'es'])
+    assert.deepEqual(tool.inputSchema.properties.locale.enum, supportedLocales.map(item => item.code))
     assert.deepEqual(tool.annotations, { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false })
   }
 })
@@ -241,7 +246,8 @@ test('a public Worker URL never publishes local cards, schemas or direct lookups
   const cards = (await query('webify_list_tools')).structuredContent.tools
   assert.equal(cards.length, 1)
   assert.equal(cards[0].toolId, 'compress-image')
-  for (const toolId of ['resize-image', 'convert-image', 'merge-pdf', 'exif-viewer', 'video-trimmer']) {
+  for (const { entry: { toolId } } of registeredTools) {
+    if (toolId === 'compress-image') continue
     const result = await query('webify_get_execution_recipe', { toolId })
     assert.equal(result.isError, true)
     assert.equal(result.content[0].text, 'unsupported_tool')

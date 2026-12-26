@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { lstatSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { expectAttributes, expectNoResult, waitForState } from './recipe-dom.mjs'
 
 const budgetBytes = 2 * 1024 * 1024
 const durationMs = 4000
@@ -52,34 +53,6 @@ export function verifyTrimmed(path, startMs, endMs) {
 function timecode(ms) {
   assert.ok(Number.isSafeInteger(ms) && ms >= 0 && ms <= durationMs)
   return new Date(ms).toISOString().slice(11, 23)
-}
-
-async function expectAttributes(locator, values) {
-  const observed = await locator.evaluate((element, names) => names.map(name => element.getAttribute('data-agent-' + name)), Object.keys(values))
-  assert.deepEqual(observed, Object.values(values).map(value => value === null ? null : String(value)), 'Expected ' + JSON.stringify(values))
-}
-
-async function waitState({ root, page, control, check }, step, remainingMs = step.timeoutMs) {
-  const handle = await root.elementHandle()
-  const allowed = step.state === 'ready' ? 'reading' : step.whileState
-  try {
-    const timeout = Math.min(step.timeoutMs, remainingMs)
-    assert.ok(timeout > 0, 'A zero Playwright timeout would disable the deadline')
-    await page.waitForFunction(({ element, allowed }) => !element.isConnected || element.dataset.agentState !== allowed, { element: handle, allowed }, { timeout })
-    check()
-    await expectAttributes(root, { state: step.state, error: null })
-  }
-  catch (cause) {
-    check()
-    if (await root.getAttribute('data-agent-state') === allowed) await control(step.cancelTarget).click({ timeout: 2000 })
-    throw cause
-  }
-  finally { await handle.dispose() }
-}
-
-async function assertAbsent({ root, control }) {
-  await expectAttributes(root, { outcome: null })
-  for (const id of ['result', 'download']) assert.equal(await control(id).count(), 0)
 }
 
 async function confirmRange({ control, root }) {
@@ -133,7 +106,9 @@ async function cancelAfterDispatch(session, step, wait, reason) {
         }
         queueMicrotask(() => {
           if (element.dataset.agentState === 'processing' && element.dataset.agentExecutionId === '1') {
-            element.querySelector('[data-agent-id="' + cancel + '"]').click()
+            const buttons = element.querySelectorAll('[data-agent-id="' + cancel + '"]')
+            if (buttons.length !== 1) throw new Error('Expected a single cancel control')
+            buttons[0].click()
           }
         })
       }
@@ -147,8 +122,8 @@ async function cancelAfterDispatch(session, step, wait, reason) {
     if (reason !== 'timeout') return
     await page.waitForFunction(state => state.held, gate, { timeout: 10000 })
     await expectAttributes(root, { state: 'processing', 'execution-id': 1, 'execution-revision': 1, stage: 'exporting' })
-    await assertAbsent(session)
-    await assert.rejects(waitState(session, wait, remainingMs), { name: 'TimeoutError' })
+    await expectNoResult(session)
+    await assert.rejects(waitForState(session, wait, { remainingMs }), { name: 'TimeoutError' })
   }
   try { await Promise.all([worker.waitForEvent('close', { timeout: 15000 }), submitOnce()]) }
   finally { await gate.dispose() }
@@ -178,10 +153,10 @@ async function exercise(session, cancel) {
         await control(step.target).setInputFiles(path)
         break
       case 'wait_for':
-        await waitState(session, step)
+        await waitForState(session, step)
         if (step.state === 'ready') {
           await expectAttributes(root, { 'input-revision': 1, 'execution-id': 0, 'duration-ms': durationMs, 'input-type': 'video/mp4' })
-          await assertAbsent(session)
+          await expectNoResult(session)
         }
         else await expectAttributes(root, { 'input-revision': 1, 'execution-id': 1, 'execution-revision': 1 })
         break
@@ -215,11 +190,11 @@ async function exercise(session, cancel) {
         await expectAttributes(root, { state: 'ready', 'input-revision': 1, 'execution-id': 0 })
         if (cancel) {
           const stopped = await cancelAfterDispatch(session, step, completed, cancel)
-          await assertAbsent(session)
+          await expectNoResult(session)
           await control('replace-input').setInputFiles(path)
-          await waitState(session, recipe.steps.find(item => item.state === 'ready'))
+          await waitForState(session, recipe.steps.find(item => item.state === 'ready'))
           await expectAttributes(root, { 'input-revision': 2, 'execution-id': 1, 'execution-revision': 1, 'applied-mode': null })
-          await assertAbsent(session)
+          await expectNoResult(session)
           assert.ok(readFileSync(path).equals(original))
           return { actions, ...stopped, workerClosed: true, reselected: true }
         }
@@ -245,7 +220,7 @@ async function exercise(session, cancel) {
   for (const ms of [2000, start]) {
     await control('start').fill(timecode(ms))
     await expectAttributes(root, { state: 'stale', 'input-revision': 1, 'execution-id': 1 })
-    await assertAbsent(session)
+    await expectNoResult(session)
   }
   return { actions, ...verification, startMs: start, endMs: end, staleAfterRestore: true, sourceIntact: true }
 }
@@ -257,7 +232,7 @@ export async function runVideo(trial) {
   await trial('video-trimmer', async (session) => {
     const { control, root, recipe, input, page } = session
     await control('source-file').setInputFiles(makeVideo(input, true))
-    await waitState(session, recipe.steps.find(step => step.state === 'ready'))
+    await waitForState(session, recipe.steps.find(step => step.state === 'ready'))
     await control('end').fill(timecode(0))
     assert.ok(await control('submit').isDisabled())
     await expectAttributes(root, { state: 'error', error: 'invalid_input' })

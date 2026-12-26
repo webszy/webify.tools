@@ -2,6 +2,7 @@ import { ProcessingError, throwIfProcessingAborted } from '../errors'
 import type { Processor, ProcessorContext } from '../types'
 import { WorkerClient } from '../worker-client'
 import type { MergePdfInput, MergePdfResult, MergeWorkerPayload, MergeWorkerResult } from './types'
+import { minimumMergeFiles } from './constraints'
 
 export class MergePdfProcessor implements Processor<MergePdfInput, MergePdfResult> {
   private client?: WorkerClient<MergeWorkerPayload, MergeWorkerResult>
@@ -17,7 +18,7 @@ export class MergePdfProcessor implements Processor<MergePdfInput, MergePdfResul
   async process(input: MergePdfInput, context: ProcessorContext = {}): Promise<MergePdfResult> {
     const { signal } = context
     throwIfProcessingAborted(signal)
-    if (input.files.length < 2) throw new ProcessingError('invalid-input', 'Add at least one more PDF.')
+    if (input.files.length < minimumMergeFiles) throw new ProcessingError('invalid-input', 'Add at least one more PDF.')
     // pdf-lib cannot stop inside a page copy. Terminating the Worker ends the current job.
     const onAbort = () => this.dispose()
     signal?.addEventListener('abort', onAbort, { once: true })

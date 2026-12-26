@@ -98,6 +98,7 @@ if (found.ok) {
 
 ## 7. 验证与维护
 
+- 按[工具适配指南](TOOL_ADAPTATION_GUIDE.md)选择模式。仅在步骤语义与时限完全一致时复用[有限步骤](../../app/agent/steps.ts)。`pnpm test:mcp` 同时审查可信定义、页面控件、业务常量、示例和按环境投影的 MCP 查询。静态检查不能证明控件在实际运行状态可用。
 - `pnpm test:recipe` 验证查询、版本、元数据、安全反例和完整 JSON 示例。更新 Compress Image 版本时，从 `getExecutionRecipe('compress-image', 'en')` 成功结果的 `recipe` 生成 `JSON.stringify(recipe, null, 2)` 加换行，再执行一致性测试。
 - `pnpm test:mcp:multi --candidate` 在本地对尚未开放的工具走进程内 Lookup、JSON 序列化与严格校验，然后执行浏览器步骤。候选测试不证明 MCP 已开放。经审查登记后，`pnpm test:mcp:multi` 通过本地 Worker 的 MCP 查询定义，与进程内 Lookup 对比后再校验执行。可在命令末尾传入工具 ID 限定复验范围。这些是 Playwright SDK 测试，真实 Agent 兼容性须以独立会话判定。
 - 本地先按仓库流程构建，`pnpm test:recipe:browser` 使用本地生产构建、隔离 Worker、临时 D1、Google Chrome 和 Playwright SDK。只验证合成输入。这组本地测试不覆盖生产边缘。Phase 6 另以 Codex CLI、受限宿主、Playwright MCP 和本地 Chrome 验证生产 JPEG 链路。Chrome DevTools MCP 和云浏览器未验证。

@@ -1,12 +1,11 @@
-import type { ToolId } from '~/data/tools'
 import { compressionMimeTypes, compressionQuality } from '~/processing/image-compression/constraints'
-import { agentContractVersion } from '../contract'
+import { compressionRegistration } from '../registry'
 
 export type CompressImageOutcome = 'compressed' | 'unchanged'
 
 export const compressImageMetadata = {
-  toolId: 'compress-image' satisfies ToolId,
-  contractVersion: agentContractVersion,
+  toolId: compressionRegistration.toolId,
+  contractVersion: compressionRegistration.contractVersion,
   executionMode: 'local-browser',
   input: { count: 1, staticOnly: true, minBytes: 1, mimeTypes: compressionMimeTypes },
   parameters: {
@@ -24,7 +23,7 @@ export const compressImageMetadata = {
     localPlaywrightSdk: 'verified',
     playwrightMcp: 'verified_with_restricted_host',
     chromeDevToolsMcp: 'not_verified',
-    remoteMcp: 'production_verified',
+    remoteMcp: compressionRegistration.status,
     remoteMcpEvidence: 'docs/mcp/PHASE_6_PRODUCTION_AGENT_INTEGRATION_REPORT.md',
     localAgentMode: 'implemented',
     productionAgentMode: 'verified',

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { labLimits } from './local-session.mjs'
+import { expectAttributes, expectNoResult, waitForState } from './recipe-dom.mjs'
 
 // The lab only binds the explicit synthetic requests below. No filesystem argument is read from a recipe.
 function resolveTarget({ parameters, output }, file, request) {
@@ -32,32 +33,6 @@ function resolveTarget({ parameters, output }, file, request) {
   assert.ok(Math.max(width, height) <= output.maxDimension && width * height <= output.maxPixels, 'parameter_mismatch')
   assert.ok(width * height <= labLimits.pixels, 'resource_limit')
   return { width, height, mime, lock, option }
-}
-
-async function inspect(locator, expected) {
-  const observed = await locator.evaluate((node, names) => names.map(name => node.getAttribute('data-agent-' + name)), Object.keys(expected))
-  assert.deepEqual(observed, Object.values(expected).map(value => value === null ? null : String(value)), JSON.stringify(expected))
-}
-
-async function waitForState({ page, root, control, check }, step, error = null) {
-  const element = await root.elementHandle()
-  try {
-    await page.waitForFunction(({ node, state }) => !node.isConnected || [state, 'stale', 'cancelled', 'error'].includes(node.dataset.agentState),
-      { node: element, state: step.state }, { timeout: step.timeoutMs })
-    check()
-    await inspect(root, { state: step.state, error })
-  }
-  catch (cause) {
-    check()
-    if (step.cancelTarget && await root.getAttribute('data-agent-state') === 'processing') await control(step.cancelTarget).click({ timeout: 2000 })
-    throw cause
-  }
-  finally { await element.dispose() }
-}
-
-async function noResult({ root, control }) {
-  await inspect(root, { outcome: null })
-  for (const name of ['result', 'download']) assert.equal(await control(name).count(), 0)
 }
 
 async function verifyImage(blank, file, bytes, target) {
@@ -113,7 +88,7 @@ async function exercise(session, file, path, request, name) {
   const actions = []
   let bytes, verification, targets
   async function confirmParameters() {
-    await inspect(root, { ...source, 'effective-format': mime, 'effective-width': width, 'effective-height': height })
+    await expectAttributes(root, { ...source, 'effective-format': mime, 'effective-width': width, 'effective-height': height })
     if (option) {
       assert.ok(await control(option.readBack).isChecked())
       assert.equal(await control(option.readBack).inputValue(), option.value)
@@ -127,10 +102,10 @@ async function exercise(session, file, path, request, name) {
   async function confirmResult() {
     check()
     await confirmParameters()
-    await inspect(root, { ...applied, state: 'completed', error: null, 'execution-revision': revision })
-    for (const id of targets) await inspect(control(id), applied)
+    await expectAttributes(root, { ...applied, state: 'completed', error: null, 'execution-revision': revision })
+    for (const id of targets) await expectAttributes(control(id), applied)
   }
-  await inspect(root, { state: 'idle', error: null })
+  await expectAttributes(root, { state: 'idle', error: null })
   for (const step of recipe.steps.slice(3)) {
     check()
     if (step.when === 'widthProvided' && request.width === undefined) continue
@@ -148,11 +123,11 @@ async function exercise(session, file, path, request, name) {
       case 'wait_for':
         await waitForState(session, step)
         if (step.state === 'ready') {
-          await inspect(root, { ...source, 'execution-id': previous, 'applied-format': null })
-          await noResult(session)
+          await expectAttributes(root, { ...source, 'execution-id': previous, 'applied-format': null })
+          await expectNoResult(session)
         }
         else {
-          await inspect(root, { ...applied, 'execution-revision': revision })
+          await expectAttributes(root, { ...applied, 'execution-revision': revision })
           await confirmParameters()
         }
         break
@@ -176,7 +151,7 @@ async function exercise(session, file, path, request, name) {
         }
         break
       case 'click':
-        await inspect(root, { state: 'ready', error: null, 'execution-id': previous })
+        await expectAttributes(root, { state: 'ready', error: null, 'execution-id': previous })
         await confirmParameters()
         await control(step.target).click()
         break
@@ -209,16 +184,16 @@ async function invalidate(session, change, restore) {
   try {
     for (const action of [change, restore]) {
       await action()
-      await inspect(session.root, { state: 'stale' })
-      await noResult(session)
+      await expectAttributes(session.root, { state: 'stale' })
+      await expectNoResult(session)
       // Even a retained handle must not initiate a download after invalidation.
       await previous.evaluate(button => button.click())
     }
   }
   finally { await previous.dispose() }
   await session.control('replace').click()
-  await inspect(session.root, { state: 'idle', 'input-revision': 2, 'execution-id': 1 })
-  await noResult(session)
+  await expectAttributes(session.root, { state: 'idle', 'input-revision': 2, 'execution-id': 1 })
+  await expectNoResult(session)
 }
 
 async function checkInputRecovery(session, validPath) {
@@ -233,17 +208,17 @@ async function checkInputRecovery(session, validPath) {
     [files.broken, 'unsupported_format'],
   ]) {
     await picker.setInputFiles(await fixture(session, invalid))
-    await waitForState(session, { state: 'error', timeoutMs: ready.timeoutMs }, error)
-    await inspect(root, { 'input-revision': ++revision, 'execution-id': execution, 'input-type': null, 'applied-format': null })
-    await noResult(session)
+    await waitForState(session, ready, { error })
+    await expectAttributes(root, { 'input-revision': ++revision, 'execution-id': execution, 'input-type': null, 'applied-format': null })
+    await expectNoResult(session)
     assert.ok(await control('submit').isDisabled())
     await picker.setInputFiles(validPath)
     await waitForState(session, ready)
-    await inspect(root, { 'input-revision': ++revision, 'execution-id': execution })
-    await noResult(session)
+    await expectAttributes(root, { 'input-revision': ++revision, 'execution-id': execution })
+    await expectNoResult(session)
     assert.ok(await control('submit').isEnabled())
     await control('replace').click()
-    await inspect(root, { state: 'idle', error: null, 'input-revision': ++revision, 'execution-id': execution })
+    await expectAttributes(root, { state: 'idle', error: null, 'input-revision': ++revision, 'execution-id': execution })
   }
 }
 
@@ -284,10 +259,10 @@ export async function runImages(trial) {
     await waitForState(session, recipe.steps.find(step => step.state === 'ready'))
     await control('width').fill('0')
     assert.ok(await control('submit').isDisabled())
-    await inspect(root, { state: 'error', error: 'invalid_input' })
+    await expectAttributes(root, { state: 'error', error: 'invalid_input' })
     await control('width').fill('1')
     await control('width').blur()
-    await inspect(root, { state: 'ready', 'effective-width': 1, 'effective-height': 1 })
+    await expectAttributes(root, { state: 'ready', 'effective-width': 1, 'effective-height': 1 })
     assert.ok(await control('submit').isEnabled())
     return { invalidRejected: true, linkedMinimum: true }
   }, { normal: true })

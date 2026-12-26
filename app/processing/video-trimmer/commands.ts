@@ -1,4 +1,5 @@
 import { inputVirtualName, outputVirtualName } from '../video-mute/names'
+import { preciseTrimOutput, trimSourceLimits } from './constraints'
 import { seconds, retainedSegments, validRange, type TimeRange } from './range'
 import { VideoTrimError, type TrimOptions, type TrimSource } from './types'
 
@@ -8,15 +9,18 @@ function streamIndex(index: number): number {
 }
 
 export function assertSource(source: TrimSource) {
+  const { minFps, maxFps, maxPixels, videoCodecs } = trimSourceLimits
+  const audioCodecs: readonly string[] = trimSourceLimits.audioCodecs
   if (!validRange({ start: 0, end: source.durationMs }, source.durationMs)
     || !Number.isFinite(source.videoStart) || Math.abs(source.videoStart) > 360000
     || !Number.isFinite(source.formatStart) || Math.abs(source.formatStart) > 360000
-    || !Number.isFinite(source.frameRate) || source.frameRate < 1 || source.frameRate > 120
+    || !Number.isFinite(source.frameRate) || source.frameRate < minFps || source.frameRate > maxFps
     || (source.rotation !== undefined && ![0, 90, 180, 270].includes(source.rotation))
     || !Number.isSafeInteger(source.width) || !Number.isSafeInteger(source.height)
-    || source.width < 1 || source.height < 1 || source.width * source.height > 3840 * 2160
-    || (source.container === 'mp4' ? source.codec !== 'h264' : source.container !== 'webm' || !['vp8', 'vp9'].includes(source.codec))
-    || (source.audioCount > 0 && (source.audioStreamIndex === undefined || !source.audioCodecs.every(codec => ['aac', 'opus', 'vorbis', 'mp3'].includes(codec))))) {
+    || source.width < 1 || source.height < 1 || source.width * source.height > maxPixels
+    || (source.container !== 'mp4' && source.container !== 'webm')
+    || !videoCodecs[source.container].some(codec => codec === source.codec)
+    || (source.audioCount > 0 && (source.audioStreamIndex === undefined || !source.audioCodecs.every(codec => audioCodecs.includes(codec))))) {
     throw new VideoTrimError('unsupported')
   }
   streamIndex(source.videoStreamIndex)
@@ -59,8 +63,8 @@ export function preciseArgs(source: TrimSource, options: TrimOptions): string[] 
     ...(audio ? ['-map', segments.length > 1 ? '[aout]' : '[a0]'] : ['-an']),
     '-map_metadata', '-1', '-map_chapters', '-1', '-sn', '-dn',
     '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '20', '-pix_fmt', 'yuv420p',
-    ...(audio ? ['-c:a', 'aac', '-b:a', '192k', '-ar', '48000'] : []),
-    '-movflags', '+faststart', outputVirtualName('mp4'),
+    ...(audio ? ['-c:a', preciseTrimOutput.audioCodec, '-b:a', '192k', '-ar', '48000'] : []),
+    '-movflags', '+faststart', outputVirtualName(preciseTrimOutput.container),
   ]
 }
 

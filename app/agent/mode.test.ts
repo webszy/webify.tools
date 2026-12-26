@@ -3,15 +3,15 @@ import test from 'node:test'
 import { supportedLocales } from '../config/locales'
 import { tools } from '../data/tools'
 import { resolveAgentMode } from './mode'
-import { discoverable } from './registry'
+import { discoverable, registration } from './registry'
 
 const path = '/en/image-tools/compress-image'
 const mode = (address: string) => resolveAgentMode(new URL(address, 'https://webify.tools'))
 
-test('only six registered localized tools opt in, without relying on browser state', () => {
+test('only registered localized tools opt in, without relying on browser state', () => {
   for (const { code } of supportedLocales) {
     for (const tool of tools) {
-      assert.equal(mode(`/${code}${tool.url}?mode=agent`), ['compress-image', 'resize-image', 'convert-image', 'merge-pdf', 'exif-viewer', 'video-trimmer'].includes(tool.id) ? 'agent' : 'normal')
+      assert.equal(mode(`/${code}${tool.url}?mode=agent`), registration(tool.id) ? 'agent' : 'normal')
     }
   }
   for (const invalid of ['/fr/image-tools/compress-image', '/image-tools/compress-image', path + '/child', '/en/mcp']) {

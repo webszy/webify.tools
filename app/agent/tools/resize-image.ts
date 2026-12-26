@@ -1,4 +1,5 @@
-import { canvasLimits, imageTransformInput, selectImageSteps, transformImageSteps } from './image-transform'
+import { canvasLimits } from '../../processing/image-transform/constraints'
+import { imageTransformInput, selectImageSteps, transformImageSteps } from './image-transform'
 
 const dimension = { type: 'integer', unit: 'pixels', min: 1, max: canvasLimits.maxDimension, step: 1 } as const
 

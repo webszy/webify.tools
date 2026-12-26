@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict'
 import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { expectAttributes, expectNoResult, waitForState } from './recipe-dom.mjs'
 
 const fixture = name => readFile(new URL('../../app/processing/exif-viewer/fixtures/' + name + '.jpg', import.meta.url))
 export const exifExpected = { Model: 'Inspector fixture', DateTimeOriginal: '2024-02-03 12:34:56' }
 
 export async function runExif(trial) {
   for (const normal of [false, true]) {
-    await trial('exif-viewer', async ({ page, root, control, recipe, input, check }) => {
+    await trial('exif-viewer', async (session) => {
+      const { root, control, recipe, input, check, binding } = session
       const [, , , select, wait, verify, read] = recipe.steps
       assert.equal(select.trigger, 'automatic')
       assert.equal(recipe.output.type, 'local-data')
@@ -15,23 +17,17 @@ export async function runExif(trial) {
       const fields = [...Object.keys(exifExpected), 'LensModel']
       assert.ok(fields.every(key => recipe.parameters.fields.allowed.includes(key)))
       const result = control(read.target)
-      const terminal = [wait.state, 'error', 'cancelled', 'stale'].map(state => '[data-agent-state="' + state + '"]').join(',')
+      assert.deepEqual(verify.targets, [read.target])
       async function selectImage(name, source, revision, execution, error = null) {
         const file = join(input, name + '.jpg')
         assert.ok(source.length >= recipe.inputs.file.minBytes && source.length < 8192)
         await writeFile(file, source, { flag: 'wx', mode: 0o400 })
         check()
         await control(select.target).setInputFiles(file)
-        await root.and(page.locator(terminal)).waitFor({ state: 'attached', timeout: wait.timeoutMs })
-        check()
-        assert.equal(await root.getAttribute('data-agent-state'), error ? 'error' : wait.state)
-        assert.equal(await root.getAttribute('data-agent-error'), error)
-        assert.equal(await root.getAttribute('data-agent-input-revision'), String(revision))
-        assert.equal(await root.getAttribute('data-agent-execution-revision'), String(revision))
-        assert.equal(await root.getAttribute('data-agent-execution-id'), String(execution))
+        await waitForState(session, wait, { error })
+        await expectAttributes(root, { 'input-revision': revision, 'execution-revision': revision, 'execution-id': execution })
         if (error) {
-          assert.equal(await root.getAttribute('data-agent-outcome'), null)
-          assert.equal(await result.count(), 0)
+          await expectNoResult(session)
           assert.equal(await root.locator('[data-agent-field]').count(), 0)
         }
         assert.ok((await readFile(file)).equals(source))
@@ -40,16 +36,9 @@ export async function runExif(trial) {
       async function inspect(name, revision, execution, outcome) {
         const source = await fixture(name)
         const file = await selectImage(name, source, revision, execution)
-        const expected = { inputRevision: revision, executionId: execution, outcome }
         const current = async () => {
-          check()
-          for (const key of verify.matchRoot) {
-            const attr = 'data-agent-' + key.replace(/[A-Z]/g, c => '-' + c.toLowerCase())
-            for (const node of [root, result]) assert.equal(await node.getAttribute(attr), String(expected[key]))
-          }
-          assert.equal(await root.getAttribute('data-agent-execution-revision'), String(revision))
-          assert.equal(await root.getAttribute('data-agent-input-type'), 'image/jpeg')
-          assert.equal(await root.getAttribute('data-agent-error'), null)
+          assert.deepEqual(await binding(), { 'input-revision': String(revision), 'execution-id': String(execution), outcome })
+          await expectAttributes(root, { 'input-type': 'image/jpeg' })
           assert.equal(await control('download').count(), 0)
           assert.equal(await control('submit').count(), 0)
         }

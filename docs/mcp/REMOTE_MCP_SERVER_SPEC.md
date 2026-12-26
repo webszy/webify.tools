@@ -34,7 +34,7 @@
 
 `tools/list` 的输出 Schema 从有效卡片和正式定义投影 JSON 字段、版本与数组长度，不重复发送完整步骤。精确的嵌套取值、顺序、参数和停止策略以 [Execution Recipe 规范](EXECUTION_RECIPE_SPEC.md) 为准。服务端调用 `getExecutionRecipe`，宿主另行运行 `validateExecutionRecipe` 并核对来源、路径、语言、页面、版本和授权。完整英文示例见 [compress-image.recipe.json](compress-image.recipe.json)。`url` 位于 Recipe 外层，例如 `https://webify.tools/en/image-tools/compress-image?mode=agent`。不从请求 Host 或客户端参数选择网站。
 
-工具身份和分类来自现有注册表。只有已审查的摘要及正式 Recipe 同时存在且工具满足页面资格时才会列出。五语短摘要由单测逐项对照站点语言资源，避免将整套 SEO、FAQ 和站点语言目录引入接口。扩展工具时先完成契约、模式和版本化 Recipe，再在映射中开放该工具并补充一致性与真实交付验收。无需新增路由或远程执行方法。
+工具身份和分类来自现有注册表。只有已审查的摘要及正式 Recipe 同时存在且工具满足页面资格时才会列出。[生成脚本](../../scripts/generate-mcp-cards.mjs)按适配注册表和语言列表从站点翻译提取名称与描述。`pnpm generate:mcp-cards` 更新 `cards.generated.json`，单测逐项对照语言资源。Worker 无需加载整套站点文案。生成卡片不会改变开放状态。扩展时遵循[适配指南](TOOL_ADAPTATION_GUIDE.md)。无需新增路由或远程执行方法。
 
 ### 3.1 工具资格和版本边界
 

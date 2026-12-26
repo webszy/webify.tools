@@ -4,6 +4,7 @@ import { basename, join } from 'node:path'
 import { PDFDocument } from 'pdf-lib'
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { fixturePdf } from '../../app/processing/document-metadata/fixtures.ts'
+import { expectAttributes, expectNoResult, waitForState } from './recipe-dom.mjs'
 
 const pages = { A: ['A1', 'A2'], B: ['B1'], C: ['C1', 'C2', 'C3'] }
 const maxBytes = 2 * 1024 * 1024
@@ -41,33 +42,9 @@ export async function verifyMerged(buffer, order) {
   finally { await task.destroy() }
 }
 
-async function expectAttributes(locator, values) {
-  const actual = await locator.evaluate((node, keys) => keys.map(key => node.getAttribute('data-agent-' + key)), Object.keys(values))
-  assert.deepEqual(actual, Object.values(values).map(value => value === null ? null : String(value)), JSON.stringify(values))
-}
-
-async function waitForState({ page, root, check, control }, step, expectedError = null) {
-  const pending = step.state === 'ready' ? 'reading' : step.whileState
-  const terminal = [step.state, 'error', 'cancelled', 'stale'].map(state => '[data-agent-state="' + state + '"]').join(',')
-  try {
-    await root.and(page.locator(terminal)).waitFor({ state: 'attached', timeout: step.timeoutMs })
-    check()
-    await expectAttributes(root, { state: expectedError ? 'error' : step.state, error: expectedError })
-  }
-  catch (error) {
-    check()
-    if (step.cancelTarget && await root.getAttribute('data-agent-state') === pending) await control(step.cancelTarget).click({ timeout: 2000 })
-    throw error
-  }
-}
-
-async function noResult({ root, control }) {
-  await expectAttributes(root, { outcome: null, 'applied-order': null })
-  for (const id of ['result', 'download']) assert.equal(await control(id).count(), 0)
-}
-
 async function exercise(session) {
   const { recipe, control, root, input, output, download, check } = session
+  const noResult = () => expectNoResult(session, { 'applied-order': null })
   const paths = await makePdfs(input)
   const selected = ['C', 'A', 'B']
   const originals = {}
@@ -140,7 +117,7 @@ async function exercise(session) {
         case 'wait_for':
           await waitForState(session, step)
           await confirmOrder()
-          if (step.state === 'ready') await noResult(session)
+          if (step.state === 'ready') await noResult()
           else await expectAttributes(root, { 'execution-revision': revision, 'applied-order': serials.join(',') })
           break
         case 'confirm_order': {
@@ -153,7 +130,7 @@ async function exercise(session) {
             serials = desired
             revision++
             await expectAttributes(root, { state: 'ready', 'execution-revision': revision - 1 })
-            await noResult(session)
+            await noResult()
             await confirmOrder()
           }
           assert.deepEqual(serials, desired)
@@ -162,7 +139,7 @@ async function exercise(session) {
         case 'click':
           await confirmOrder()
           await expectAttributes(root, { state: 'ready' })
-          await noResult(session)
+          await noResult()
           assert.ok(await control(step.target).isEnabled())
           await control(step.target).click()
           execution++
@@ -198,28 +175,28 @@ async function exercise(session) {
   for (const { name, buffer, error } of rejected) {
     const serial = nextSerial++
     await control('add-file').setInputFiles({ name, buffer, mimeType: rule.mimeTypes[0] })
-    await waitForState(session, ready, error)
+    await waitForState(session, ready, { error })
     await expectAttributes(root, {
       'input-revision': ++revision, 'execution-id': execution, 'execution-revision': 2,
       'file-count': 4, order: [...serials, serial].join(','), 'page-count': null,
     })
     await expectAttributes(control(confirm.rowPrefix + serial), { error, 'page-count': null })
     assert.ok(await control('submit').isDisabled())
-    await noResult(session)
+    await noResult()
     await control('remove-' + serial).click()
     revision++
     await expectAttributes(root, { state: 'ready' })
     await confirmOrder()
     assert.ok(await control('submit').isEnabled())
-    await noResult(session)
+    await noResult()
   }
   await control('remove-3').click()
   await expectAttributes(root, { state: 'ready', 'file-count': 2, order: '2,1', 'input-revision': ++revision, 'execution-id': 2, 'execution-revision': 2 })
-  await noResult(session)
+  await noResult()
   await control('add-file').setInputFiles(paths.B)
   await waitForState(session, ready)
   await expectAttributes(root, { order: '2,1,' + nextSerial, 'input-revision': ++revision, 'execution-id': 2, 'page-count': totalPages })
-  await noResult(session)
+  await noResult()
   return { actions, sources: selected.length, totalPages, outputs, sourcesIntact: true, invalidatedOnReorder: true, removedAndReselected: true, rejected: rejected.map(item => item.error) }
 }
 

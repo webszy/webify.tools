@@ -1,15 +1,15 @@
 import { isSupportedLocale, supportedLocales, type Locale } from '../config/locales'
-import { tools } from '../data/tools'
 import { buildLocalePath } from '../utils/locale'
 import { agentContractVersion, type AgentErrorCode, type AgentToolState } from './contract'
 import { resolveAgentMode } from './mode'
-import { compressionRegistration, registration } from './registry'
+import { compressionRegistration, registeredTools, registration, type AgentToolId } from './registry'
 import { compressImageMetadata as metadata, type CompressImageOutcome } from './tools/compress-image'
 import { convertImageDefinition } from './tools/convert-image'
 import { exifViewerDefinition } from './tools/exif-viewer'
 import { mergePdfDefinition } from './tools/merge-pdf'
 import { resizeImageDefinition } from './tools/resize-image'
 import { videoTrimmerDefinition } from './tools/video-trimmer'
+import { downloadCurrent, imagePermissions, openAgentPage, selectSourceFile, submitParameters } from './steps'
 
 const definitions = {
   'resize-image': resizeImageDefinition,
@@ -17,7 +17,15 @@ const definitions = {
   'merge-pdf': mergePdfDefinition,
   'exif-viewer': exifViewerDefinition,
   'video-trimmer': videoTrimmerDefinition,
-} as const
+} as const satisfies Record<Exclude<AgentToolId, typeof compressionRegistration.toolId>, object>
+
+const origin = 'https://webify.tools'
+export function agentPageUrl(path: string) {
+  const url = new URL(path + '?mode=agent', origin)
+  if (url.origin !== origin || url.pathname !== path || resolveAgentMode(url) !== 'agent') return undefined
+  return url.href
+}
+
 const { schemaVersion, recipeVersion } = compressionRegistration
 const { input, output, parameters } = metadata
 const stopOn = [
@@ -27,6 +35,8 @@ const stopOn = [
   'ambiguous_target', 'invalid_input', 'parameter_mismatch', 'quality_not_applicable', 'input_revision_changed', 'execution_mismatch',
   'stale_result', 'cancelled', 'timeout', 'processing_failed', 'download_failed', 'output_collision', 'output_verification_failed',
 ] as const
+
+const onStop = { cancelIfProcessing: true, releaseTemporaryFiles: true, closeIsolatedContext: true, retry: false, deliver: false } as const
 
 // One closed, reviewed sequence per version. Local values never enter this definition.
 function compressImageRecipe(locale: Locale, path: string) {
@@ -41,22 +51,21 @@ function compressImageRecipe(locale: Locale, path: string) {
     inputs: { file: { type: 'authorizedLocalFile', ...input } },
     parameters,
     steps: [
-      { action: 'check_permissions', input: 'file', output: 'separateDirectory', budgets: ['bytes', 'pixels', 'time', 'outputBytes'] },
-      { action: 'navigate', redirects: false, timeoutMs: 45000 },
-      { action: 'wait_for', state: 'idle' satisfies AgentToolState, require: ['uniqueRoot', 'knownVersion', 'agentMode', 'noResult'], remember: ['workspace', 'inputRevision', 'executionId'], timeoutMs: 30000 },
-      { action: 'select_files', target: 'source-file', input: 'file' },
+      imagePermissions,
+      ...openAgentPage,
+      selectSourceFile,
       { action: 'wait_for', state: 'ready' satisfies AgentToolState, require: ['nextInputRevision', 'sameExecutionId', 'matchingMime', 'noResult'], timeoutMs: 40000 },
       { action: 'set_parameter', whenMime: parameters.quality.whenMime, target: 'quality', ifOmitted: 'verifyDefault', commit: 'blur', readBack: ['quality', 'quality-slider', 'effectiveQuality'] },
       { action: 'verify', whenMime: [parameters.lossless.whenMime], effectiveMode: 'lossless', absent: ['quality', 'quality-slider', 'effectiveQuality', 'appliedQuality'] },
-      { action: 'click', target: 'submit', count: 1, require: ['sameInputRevision', 'sameExecutionId', 'confirmedParameters'] },
+      submitParameters,
       { action: 'wait_for', state: 'completed' satisfies AgentToolState, require: ['sameInputRevision', 'nextExecutionId', 'matchingExecutionRevision', 'confirmedParameters', 'matchingAppliedParameters'], timeoutMs: 90000 },
       { action: 'verify', targets: ['result', 'download'], matchRoot: ['inputRevision', 'executionId', 'appliedMode', 'appliedQuality', 'outcome'] },
-      { action: 'download', target: 'download', recheckCurrentResult: true, listenBeforeClick: true, count: 1, timeoutMs: 30000 },
+      downloadCurrent,
       { action: 'verify_file', require: ['downloadCompleted', 'sameFormat', 'decodedDimensions', 'pngPixelsIfApplicable', 'smallerOrByteIdenticalFallback', 'exclusiveSave', 'diskReadBack', 'sourceIntact'] },
     ],
     output: { ...output, overwrite: false },
     stopOn,
-    onStop: { cancelIfProcessing: true, releaseTemporaryFiles: true, closeIsolatedContext: true, retry: false, deliver: false },
+    onStop,
   } as const
 }
 
@@ -74,7 +83,7 @@ function extendedRecipe(entry: ExtendedEntry, locale: Locale, path: string) {
     page: { path, locale, locales: supportedLocales.map(item => item.code), mode: 'agent' },
     ...definitions[toolId],
     stopOn: stopOn.filter(reason => reason !== 'quality_not_applicable'),
-    onStop: { cancelIfProcessing: true, releaseTemporaryFiles: true, closeIsolatedContext: true, retry: false, deliver: false },
+    onStop,
   } as const
 }
 
@@ -112,17 +121,12 @@ export function resolveQuality(mime: string, quality?: unknown) {
 }
 
 function approved(toolId: unknown, locale: unknown): Lookup {
-  const entry = registration(toolId)
-  const tool = tools.find(item => item.id === entry?.toolId)
-  if (!entry || !tool?.localOnly || tool.status !== 'ready') {
-    return { ok: false, error: 'unsupported_tool' }
-  }
+  const registered = registeredTools.find(({ entry }) => entry.toolId === toolId)
+  if (!registered) return { ok: false, error: 'unsupported_tool' }
+  const { tool, entry } = registered
   if (!isSupportedLocale(locale)) return { ok: false, error: 'unsupported_locale' }
   const path = buildLocalePath(locale, tool.url)
-  const url = new URL(path + '?mode=agent', 'https://webify.tools')
-  if (url.origin !== 'https://webify.tools' || url.pathname !== path || resolveAgentMode(url) !== 'agent') {
-    return { ok: false, error: 'unsupported_tool' }
-  }
+  if (!agentPageUrl(path)) return { ok: false, error: 'unsupported_tool' }
   const recipe = entry.toolId === metadata.toolId
     ? compressImageRecipe(locale, path)
     : extendedRecipe(entry, locale, path)

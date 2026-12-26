@@ -1,4 +1,4 @@
-import type { ToolId } from '../data/tools'
+import { tools, type ToolId } from '../data/tools'
 import { agentContractVersion } from './contract'
 
 export type Compatibility = 'implemented' | 'locally_verified' | 'production_verified' | 'disabled'
@@ -27,8 +27,16 @@ export const agentRegistry = [
 
 export type AgentToolId = typeof agentRegistry[number]['toolId']
 
+// Preserve site ordering and check page eligibility once for both SSR and lookup.
+// Implemented adapters are testable in-process but still fail discoverable().
+export const registeredTools = tools.flatMap((tool) => {
+  if (!tool.localOnly || tool.status !== 'ready') return []
+  const entry = agentRegistry.find((item: Registration) => item.toolId === tool.id && item.agentMode && item.status !== 'disabled')
+  return entry ? [{ tool, entry }] : []
+})
+
 export function registration(id: unknown) {
-  return agentRegistry.find((item: Registration) => item.toolId === id && item.agentMode && item.status !== 'disabled')
+  return registeredTools.find(({ entry }) => entry.toolId === id)?.entry
 }
 
 export function discoverable(status: Compatibility, local: boolean) {

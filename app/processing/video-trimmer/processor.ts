@@ -7,6 +7,7 @@ import { DESKTOP_VIDEO_BYTE_LIMIT } from '../video-mute/limits'
 import { inputVirtualName, outputVirtualName, PROBE_INPUT_NAME, PROBE_OUTPUT_NAME } from '../video-mute/names'
 import { interpretProbe } from '../video-mute/probeVideo'
 import { assertSource, exportSegments, fastArgs, preciseArgs } from './commands'
+import { preciseTrimOutput } from './constraints'
 import { segmentsDuration } from './range'
 import { VideoTrimError, type TrimCapabilities, type TrimContext, type TrimEngine, type TrimOptions, type TrimOutput, type TrimSource } from './types'
 
@@ -147,18 +148,18 @@ async function precedingKeyframe(engine: TrimEngine, source: TrimSource, options
 
 export function validTrimOutput(source: TrimSource, output: TrimSource, options: TrimOptions, expectedMs: number): boolean {
   const precise = options.mode === 'precise'
-  const tolerance = precise ? 100 : 1000
+  const tolerance = precise ? preciseTrimOutput.durationToleranceMs : 1000
   const rotated = precise && (source.rotation === 90 || source.rotation === 270)
   const width = rotated ? source.height : source.width
   const height = rotated ? source.width : source.height
-  return output.container === (precise ? 'mp4' : source.container)
-    && output.codec === (precise ? 'h264' : source.codec)
+  return output.container === (precise ? preciseTrimOutput.container : source.container)
+    && output.codec === (precise ? preciseTrimOutput.videoCodec : source.codec)
     && output.width === (precise ? Math.ceil(width / 2) * 2 : width)
     && output.height === (precise ? Math.ceil(height / 2) * 2 : height)
     && (output.rotation ?? 0) === (precise ? 0 : source.rotation ?? 0)
     && output.videoCount === 1 && output.audioCount === (source.audioStreamIndex === undefined ? 0 : 1)
     && output.subtitleCount === 0 && output.dataCount === 0
-    && (!precise || !output.audioCount || output.audioCodecs[0] === 'aac')
+    && (!precise || !output.audioCount || output.audioCodecs[0] === preciseTrimOutput.audioCodec)
     && Math.abs(output.videoStart) <= Math.max(0.1, 3 / source.frameRate)
     && output.durationMs > 0 && Math.abs(output.durationMs - expectedMs) <= tolerance
 }
@@ -182,7 +183,7 @@ export async function trimVideo(file: File, source: TrimSource, options: TrimOpt
     active(context)
     if ((code !== 0 && code !== -1) || failed) throw new VideoTrimError('processing')
     context.onStage?.('verifying')
-    const container = options.mode === 'precise' ? 'mp4' : source.container
+    const container = options.mode === 'precise' ? preciseTrimOutput.container : source.container
     const output = outputVirtualName(container)
     const summary = await readTrimProbe(engine, container, true, context)
     if (!validTrimOutput(source, summary, options, segmentsDuration(actualSegments))) throw new VideoTrimError('output')

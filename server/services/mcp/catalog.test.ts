@@ -2,24 +2,37 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { resolveAgentMode } from '~~/app/agent/mode'
 import { getExecutionRecipe, validateExecutionRecipe } from '~~/app/agent/recipe'
+import { agentRegistry } from '~~/app/agent/registry'
 import { supportedLocales } from '~~/app/config/locales'
 import { tools } from '~~/app/data/tools'
-import { en } from '~~/app/i18n/en'
-import { messages as es } from '~~/app/i18n/es'
-import { messages as ja } from '~~/app/i18n/ja'
-import { messages as zhCn } from '~~/app/i18n/zh-cn'
-import { messages as zhTw } from '~~/app/i18n/zh-tw'
 import { buildLocalePath } from '~~/app/utils/locale'
+import summaries from './cards.generated.json' with { type: 'json' }
 import { listTools, lookupRecipe } from './catalog'
 
-const catalogs = { en, es, ja, 'zh-cn': zhCn, 'zh-tw': zhTw }
+async function translations(code: string) {
+  const catalog = await import(`../../../app/i18n/${code}.ts`)
+  return (catalog.messages ?? catalog.en).tools
+}
+
 const toolId = 'compress-image'
 
-test('discovery exposes only the localized card and its approved Agent Mode URL', () => {
+test('generated cards contain only the two approved localized fields for every registered adapter', async () => {
+  assert.deepEqual(Object.keys(summaries).sort(), agentRegistry.map(entry => entry.toolId).sort())
+  for (const { toolId } of agentRegistry) {
+    assert.deepEqual(Object.keys(summaries[toolId]), supportedLocales.map(item => item.code))
+    for (const { code } of supportedLocales) {
+      const { name, description } = (await translations(code))[toolId]
+      assert.ok(name.trim() && description.trim())
+      assert.deepEqual(summaries[toolId][code], { name, description }, 'Run pnpm generate:mcp-cards')
+    }
+  }
+})
+
+test('discovery exposes only the localized card and its approved Agent Mode URL', async () => {
   const tool = tools.find(item => item.id === toolId)
   assert.ok(tool && tool.localOnly && tool.status === 'ready')
   for (const { code } of supportedLocales) {
-    const { name, description } = catalogs[code].tools[toolId]
+    const { name, description } = (await translations(code))[toolId]
     const found = getExecutionRecipe(toolId, code)
     assert.ok(found.ok)
     const { recipeVersion, contractVersion, executionMode } = found.recipe
@@ -56,14 +69,19 @@ test('unsupported registered tools and unknown IDs fail without echo or fallback
   }
 })
 
-test('local discovery exposes only verified adaptations with all five catalog translations', () => {
-  const ids = ['compress-image', 'resize-image', 'convert-image', 'merge-pdf', 'exif-viewer', 'video-trimmer']
+test('local discovery exposes only verified adaptations with all catalog translations', async () => {
+  const ids: string[] = agentRegistry.filter(entry => ['locally_verified', 'production_verified'].includes(entry.status)).map(entry => entry.toolId)
   for (const { code } of supportedLocales) {
+    const copyById = await translations(code)
     const cards = listTools(code, true).tools
     assert.deepEqual(cards.map(card => card.toolId).sort(), [...ids].sort())
     for (const card of cards) {
       const id = card.toolId
-      const copy = catalogs[code].tools[id]
+      const copy = copyById[id]
+      const tool = tools.find(item => item.id === id)
+      assert.ok(tool?.localOnly && tool.status === 'ready')
+      assert.equal(card.category, tool.category)
+      assert.equal(card.url, 'https://webify.tools' + buildLocalePath(code, tool.url) + '?mode=agent')
       assert.equal(card.name, copy.name)
       assert.equal(card.description, copy.description)
       const found = lookupRecipe(id, code, true)

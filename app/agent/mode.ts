@@ -1,13 +1,11 @@
 import { supportedLocales } from '../config/locales'
-import { tools } from '../data/tools'
 import { buildLocalePath } from '../utils/locale'
-import { registration } from './registry'
+import { registeredTools } from './registry'
 
 export type AgentMode = 'normal' | 'agent'
 
-const paths = new Set(tools
-  .filter(tool => registration(tool.id) && tool.status === 'ready' && tool.localOnly)
-  .flatMap(tool => supportedLocales.map(({ code }) => buildLocalePath(code, tool.url))))
+const paths = new Set(registeredTools
+  .flatMap(({ tool }) => supportedLocales.map(({ code }) => buildLocalePath(code, tool.url))))
 
 /** Match explicitly registered, localized routes only. Never infer permissions from this value. */
 export function resolveAgentMode(url: URL): AgentMode {

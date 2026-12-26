@@ -2,6 +2,7 @@
 import { agentContractVersion, type AgentErrorCode, type AgentToolState } from '~/agent/contract'
 import { formatImageBytes } from '~/processing/image-compression/image'
 import { ProcessingError } from '~/processing/errors'
+import { minimumMergeFiles } from '~/processing/merge-pdf/constraints'
 import { MergePdfProcessor } from '~/processing/merge-pdf/processor'
 import { PDF_UNREADABLE_MESSAGE, readPdfInfo } from '~/processing/pdf/info'
 import type { ProcessingProgress } from '~/processing/types'
@@ -83,7 +84,7 @@ const needsAnother = computed(() => {
   const only = items.value.length === 1 ? items.value[0] : undefined
   return !!only && !processing.value && !only.reading && !only.error && only.pageCount != null
 })
-const canMerge = computed(() => !processing.value && items.value.length >= 2 && items.value.every(item => item.pageCount != null && !item.error && !item.reading))
+const canMerge = computed(() => !processing.value && items.value.length >= minimumMergeFiles && items.value.every(item => item.pageCount != null && !item.error && !item.reading))
 const resultMeta = computed(() => result.value ? `${tp('common.pageCount', result.value.pageCount)} · ${formatImageBytes(result.value.size)}` : '')
 const showProgress = computed(() => processing.value && progress.value.stage === 'combining' && progress.value.value > 0 && progress.value.value < 1)
 

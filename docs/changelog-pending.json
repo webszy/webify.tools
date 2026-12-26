@@ -15,6 +15,14 @@
       "description": "Open the MCP address in a browser or use curl to read the Codex setup commands, local browser and file permissions, and an example task. The guide is available in five languages.",
       "url": "/mcp",
       "type": "improved"
+    },
+    {
+      "id": "webify-mcp-adapter-standardization",
+      "date": null,
+      "title": "Standardized Webify MCP tool adapters",
+      "description": "Automated checks now compare recipes with page controls, processing limits, and output requirements. All six locally verified recipes keep their existing inputs and outputs.",
+      "url": "/mcp",
+      "type": "improved"
     }
   ],
   "tokenRecords": [
@@ -46,6 +54,21 @@
         "input": 3100569,
         "output": 10655,
         "cached": 3051034
+      }
+    },
+    {
+      "id": "codex-mcp-phase71-adapter-standardization-20261227",
+      "entryIds": [
+        "webify-mcp-adapter-standardization"
+      ],
+      "agent": "Codex",
+      "model": "gpt-6.3-astra",
+      "reasoningEffort": "ultra",
+      "source": "Codex token_usage_record (main session and 3 subagents)",
+      "tokens": {
+        "input": 12232355,
+        "output": 59369,
+        "cached": 11902386
       }
     }
   ]

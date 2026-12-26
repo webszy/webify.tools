@@ -1,3 +1,6 @@
+import { minimumMergeFiles } from '../../processing/merge-pdf/constraints'
+import { downloadCurrent, openAgentPage } from '../steps'
+
 // Serials identify selections within one workspace. The host keeps the actual list local.
 export const mergePdfDefinition = {
   requiredCapabilities: [
@@ -6,15 +9,14 @@ export const mergePdfDefinition = {
   ],
   inputs: {
     files: {
-      type: 'authorizedLocalFileList', ordered: true, minCount: 2, minBytes: 1,
+      type: 'authorizedLocalFileList', ordered: true, minCount: minimumMergeFiles, minBytes: 1,
       mimeTypes: ['application/pdf'], encrypted: false, minPages: 1, expandDirectories: false,
     },
   },
   parameters: {},
   steps: [
     { action: 'check_permissions', input: 'files', output: 'separateDirectory', budgets: ['fileCount', 'bytes', 'pages', 'time', 'outputBytes'] },
-    { action: 'navigate', redirects: false, timeoutMs: 45000 },
-    { action: 'wait_for', state: 'idle', require: ['uniqueRoot', 'knownVersion', 'agentMode', 'noResult'], remember: ['workspace', 'inputRevision', 'executionId'], timeoutMs: 30000 },
+    ...openAgentPage,
     { action: 'select_files', target: 'source-file', input: 'files', order: 'asRequested' },
     { action: 'wait_for', state: 'ready', require: ['nextInputRevision', 'sameExecutionId', 'matchingMime', 'noResult'], timeoutMs: 40000 },
     {
@@ -29,7 +31,7 @@ export const mergePdfDefinition = {
       require: ['sameInputRevision', 'nextExecutionId', 'matchingExecutionRevision', 'requestedOrder', 'matchingAppliedOrder'],
     },
     { action: 'verify', targets: ['result', 'download'], matchRoot: ['inputRevision', 'executionId', 'appliedOrder', 'pageCount', 'outcome'] },
-    { action: 'download', target: 'download', recheckCurrentResult: true, listenBeforeClick: true, count: 1, timeoutMs: 30000 },
+    downloadCurrent,
     { action: 'verify_file', require: ['downloadCompleted', 'exclusiveSave', 'diskReadBack', 'parsedPdf', 'sumOfPages', 'everyPageInRequestedOrder', 'sourcesIntact'] },
   ],
   output: { type: 'local-file', count: 1, overwrite: false, outcome: 'merged', mimeType: 'application/pdf' },

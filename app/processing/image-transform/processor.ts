@@ -4,6 +4,7 @@ import { ImageCompressionProcessor } from '../image-compression/processor'
 import type { ImageCompressionMimeType } from '../image-compression/types'
 import type { ProcessorContext } from '../types'
 import { WorkerClient } from '../worker-client'
+import { canvasLimits, transformEncoderQuality } from './constraints'
 import type { DecodedHeic } from './heic.worker'
 import { removeImageMetadata } from './metadata'
 
@@ -45,7 +46,7 @@ function encode(canvas: HTMLCanvasElement, mimeType: ImageCompressionMimeType, s
     const aborted = () => finish(null, new ProcessingError('cancelled', 'Processing cancelled'))
     const timer = setTimeout(() => finish(null, new ProcessingError('processing-failed', 'Image encoding timed out.')), 30_000)
     signal?.addEventListener('abort', aborted, { once: true })
-    try { canvas.toBlob(blob => finish(blob), mimeType, 0.92) }
+    try { canvas.toBlob(blob => finish(blob), mimeType, transformEncoderQuality) }
     catch (cause) { finish(null, cause) }
   })
 }
@@ -89,7 +90,7 @@ export class ImageTransformProcessor {
         throwIfProcessingAborted(signal)
         return { blob: removeImageMetadata(new Uint8Array(bytes), originalType), width, height, mimeType: originalType }
       }
-      if (width > 32767 || height > 32767 || width * height > 64 * 1024 * 1024) {
+      if (width > canvasLimits.maxDimension || height > canvasLimits.maxDimension || width * height > canvasLimits.maxPixels) {
         throw new ProcessingError('processing-failed', 'This image is too large for your browser to process. Choose smaller dimensions.')
       }
       canvas = document.createElement('canvas')
