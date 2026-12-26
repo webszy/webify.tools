@@ -19,12 +19,33 @@ const meta = z.strictObject({
   'io.modelcontextprotocol/clientCapabilities': capabilities.optional(),
   'progressToken': id.optional(),
 })
+// Codex CLI 0.177.3 adds correlation fields to tools/call, outside arguments.
+// Validate the closed wire shape, then forward only protocol metadata to the SDK.
+const opaqueId = z.string().regex(/^[\w.:-]{1,96}$/)
+const callMeta = meta.extend({
+  'threadId': z.uuid().optional(),
+  'sessionId': z.uuid().optional(),
+  'windowId': opaqueId.optional(),
+  'callId': opaqueId.optional(),
+  'itemId': opaqueId.optional(),
+  'x-codex-turn-metadata': z.strictObject({
+    session_id: z.uuid(), thread_id: z.uuid(), turn_id: z.uuid(),
+    reasoning_effort: opaqueId, model: opaqueId, thread_source: opaqueId, turn_trigger: opaqueId,
+    sandbox: opaqueId, sandbox_mode: opaqueId, auto_review_enabled: z.boolean(),
+    node_repl_auto_review_required: z.boolean(), node_repl_disabled: z.boolean(),
+    turn_started_at_unix_ms: z.int().nonnegative(), codex_version: opaqueId,
+  }).optional(),
+}).pipe(meta.strip())
 const message = z.strictObject({
   jsonrpc: z.literal('2.0'), id: id.optional(), method: z.string().min(1).max(96), params: z.unknown().optional(),
 })
 const base = z.strictObject({ _meta: meta.optional() })
 const initialize = base.extend({ protocolVersion: version, clientInfo, capabilities })
-const call = base.extend({ name: z.string().regex(/^[\w.-]{1,64}$/), arguments: z.record(z.string(), z.unknown()).optional() })
+const call = base.extend({
+  _meta: callMeta.optional(),
+  name: z.string().regex(/^[\w.-]{1,64}$/),
+  arguments: z.record(z.string(), z.unknown()).optional(),
+})
 
 function error(status: number, message: string, code: number = Code.InvalidRequest, requestId: string | number | null = null, data?: object) {
   return Response.json({ jsonrpc: '2.0', id: requestId, error: { code, message, data } },
@@ -142,7 +163,9 @@ async function dispatch(request: Request, maxBytes: number, signal: AbortSignal,
   signal.addEventListener('abort', close, { once: true })
   try {
     // One bounded read. The SDK owns protocol validation, negotiation and framing.
-    const response = await handler.fetch(request, { parsedBody })
+    const response = await handler.fetch(request, {
+      parsedBody: method === 'tools/call' ? { ...parsed.data, params: checked.data } : parsedBody,
+    })
     if (!response.ok) {
       const failure = await response.json() as { error?: { code?: number } }
       const code = failure.error?.code ?? Code.InternalError

@@ -115,3 +115,33 @@ test('SDK version negotiation keeps legacy and modern requests separate', async 
   assert.match(followUp.headers.get('content-type')!, /^text\/event-stream/)
   assert.match(await followUp.text(), /webify_list_tools/)
 })
+
+test('Codex correlation fields are bounded, never echoed and only accepted outside tool arguments', async () => {
+  const uuid = '01900000-0000-7000-8000-000000000001'
+  const turn = {
+    session_id: uuid, thread_id: uuid, turn_id: uuid, model: 'sample-model', reasoning_effort: 'medium',
+    thread_source: 'user', turn_trigger: 'exec', sandbox: 'test', sandbox_mode: 'read-only',
+    auto_review_enabled: false, node_repl_auto_review_required: false, node_repl_disabled: true,
+    turn_started_at_unix_ms: 1000, codex_version: '0.177.3',
+  }
+  const trace = {
+    'progressToken': 1, 'threadId': uuid, 'sessionId': uuid, 'windowId': 'test-window',
+    'callId': 'test-call', 'itemId': 'test-item', 'x-codex-turn-metadata': turn,
+  }
+  const headers = { 'mcp-protocol-version': legacy }
+  const query = (_meta: object, args: object = { locale: 'en' }) => serveMcp(post({
+    jsonrpc: '2.0', id: 9, method: 'tools/call', params: { name: 'webify_list_tools', arguments: args, _meta },
+  }, headers), config)
+  const result = await query(trace)
+  assert.equal(result.status, 200)
+  const text = await result.text()
+  assert.match(text, /compress-image/)
+  assert.doesNotMatch(text, /01900000|test-window|sample-model|test-call|test-item/)
+  for (const invalid of [
+    { ...trace, file: 'extra' }, { ...trace, itemId: '/private/data' }, { ...trace, sessionId: 'not-an-id' },
+    { ...trace, 'x-codex-turn-metadata': { ...turn, quality: 65 } },
+    { ...trace, 'x-codex-turn-metadata': { ...turn, model: 'https://example.invalid' } },
+  ]) assert.equal((await query(invalid)).status, 400)
+  assert.match(await (await query(trace, { threadId: uuid })).text(), /invalid_arguments/)
+  assert.equal((await serveMcp(post({ ...list, params: { _meta: trace } }, headers), config)).status, 400)
+})
