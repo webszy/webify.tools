@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { agentContractVersion, type AgentErrorCode, type AgentToolState } from '~/agent/contract'
+import { readableFields } from '~/agent/tools/exif-viewer'
 import type { PreviewImage } from '~/components/image/types'
 import { formatImageBytes } from '~/processing/image-compression/image'
 import { normalizeMetadata } from '~/processing/exif-viewer/presentation'
@@ -12,7 +14,8 @@ usePageSeo({
   title: () => tool.value.seoTitle,
   description: () => tool.value.seoDescription,
 })
-useBreadcrumbStructuredData(() => [
+const { mode, isAgentMode } = useAgentMode()
+if (!isAgentMode.value) useBreadcrumbStructuredData(() => [
   { name: t('common.home'), path: localePath('/') },
   { name: category.value.name, path: localePath('/metadata-tools') },
   { name: tool.value.name, path: localePath('/metadata-tools/exif-viewer') },
@@ -28,7 +31,20 @@ const showReading = ref(false)
 const error = ref('')
 const pickerArea = useTemplateRef<HTMLElement>('pickerArea')
 let controller: AbortController | undefined
-let generation = 0
+const revision = ref(0)
+const executionId = ref(0)
+const executionRevision = ref<number>()
+const inputError = ref<AgentErrorCode>()
+const mounted = ref(false)
+const agentState = computed<AgentToolState>(() => {
+  if (!mounted.value) return 'mounting'
+  if (error.value || inspection.value?.metadataError) return 'error'
+  if (reading.value) return 'reading'
+  return inspection.value ? 'completed' : 'idle'
+})
+const outcome = computed(() => agentState.value === 'completed'
+  ? (view.value?.hasMetadata ? 'metadata' : 'no_metadata')
+  : undefined)
 let readingTimer: ReturnType<typeof setTimeout> | undefined
 
 const formatLabel = computed(() => inspection.value ? ({ 'image/jpeg': 'JPEG', 'image/png': 'PNG', 'image/webp': 'WebP' })[inspection.value.mimeType] : '')
@@ -79,7 +95,9 @@ watch(file, (original, _previous, onCleanup) => {
 }, { flush: 'sync' })
 
 function reset() {
-  generation += 1
+  inputError.value = undefined
+  revision.value += 1
+  executionRevision.value = undefined
   controller?.abort()
   controller = undefined
   clearTimeout(readingTimer)
@@ -101,27 +119,30 @@ async function selectImage(files: File[]) {
   const selected = files[0]
   if (!selected) return
   reset()
-  const token = generation
+  const token = revision.value
+  executionRevision.value = token
+  executionId.value++
   const current = new AbortController()
   controller = current
   error.value = ''
   file.value = selected
   reading.value = true
-  readingTimer = setTimeout(() => { if (token === generation) showReading.value = true }, 200)
+  readingTimer = setTimeout(() => { if (token === revision.value) showReading.value = true }, 200)
   try {
     const info = await readImageMetadata(selected, current.signal)
     // A replaced image's late parse must not overwrite the current selection.
-    if (token !== generation || current.signal.aborted) return
+    if (token !== revision.value || current.signal.aborted) return
     inspection.value = info
   }
   catch {
-    if (token !== generation || current.signal.aborted) return
+    if (token !== revision.value || current.signal.aborted) return
+    inputError.value = 'input_read_failed'
     error.value = 'Unable to read this image.'
     file.value = null
     inspection.value = null
   }
   finally {
-    if (token === generation) {
+    if (token === revision.value) {
       clearTimeout(readingTimer)
       showReading.value = false
       reading.value = false
@@ -131,6 +152,8 @@ async function selectImage(files: File[]) {
 }
 
 function invalidSelection(selection: { code: 'type' | 'size' | 'count' }) {
+  reset()
+  inputError.value = selection.code === 'type' ? 'unsupported_format' : 'invalid_input'
   error.value = selection.code === 'count' ? 'Choose one image at a time.' : 'Unsupported image format. Choose a JPEG, PNG, or WebP.'
 }
 
@@ -140,12 +163,29 @@ function openPreview(event: MouseEvent) {
   previewOpen.value = true
 }
 
+onMounted(() => { mounted.value = true })
+useAgentDocument(() => {
+  mounted.value = false
+  reset()
+})
 onBeforeUnmount(reset)
 </script>
 
 <template>
-  <div class="exif-tool">
-    <nav :aria-label="t('common.breadcrumb')" class="exif-breadcrumb">
+  <div
+    class="exif-tool"
+    data-agent-tool="exif-viewer"
+    :data-agent-version="agentContractVersion"
+    :data-agent-mode="mode"
+    :data-agent-state="agentState"
+    :data-agent-input-revision="revision"
+    :data-agent-execution-id="executionId"
+    :data-agent-execution-revision="executionRevision"
+    :data-agent-input-type="inspection?.mimeType"
+    :data-agent-outcome="outcome"
+    :data-agent-error="inspection?.metadataError ? 'processing_failed' : inputError"
+  >
+    <nav v-if="!isAgentMode" :aria-label="t('common.breadcrumb')" class="exif-breadcrumb">
       <NuxtLink :to="localePath('/')">{{ t('common.home') }}</NuxtLink>
       <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
       <NuxtLink :to="localePath('/metadata-tools')">{{ category.name }}</NuxtLink>
@@ -154,11 +194,13 @@ onBeforeUnmount(reset)
     </nav>
     <header class="exif-heading">
       <h1>{{ tool.name }}</h1>
-      <p>{{ tool.description }}</p>
+      <AgentModeBar v-if="isAgentMode" />
+      <p v-else>{{ tool.description }}</p>
     </header>
 
     <div v-if="!file" ref="pickerArea" class="exif-entry">
       <FilePicker
+        :agent-ids="{ input: 'source-file', trigger: 'choose-file' }"
         accept="image/jpeg,image/png,image/webp"
         :primary-text="t('exif.drop')"
         :multiple="false"
@@ -178,7 +220,7 @@ onBeforeUnmount(reset)
         </div>
         <div class="exif-file-row">
           <h2 class="exif-filename" :title="file.name">{{ file.name }}</h2>
-          <button type="button" class="exif-replace" @click="replaceImage">
+          <button type="button" data-agent-id="replace" class="exif-replace" @click="replaceImage">
             <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />{{ t('common.replaceImage') }}
           </button>
         </div>
@@ -186,7 +228,15 @@ onBeforeUnmount(reset)
         <p v-else-if="showReading" class="exif-status" role="status">{{ t('common.readingMetadata') }}</p>
       </section>
 
-      <aside v-if="view" class="exif-inspector" :aria-label="t('exif.imageMetadata')">
+      <aside
+        v-if="view"
+        class="exif-inspector"
+        :aria-label="t('exif.imageMetadata')"
+        :data-agent-id="outcome ? 'result' : undefined"
+        :data-agent-input-revision="outcome ? revision : undefined"
+        :data-agent-execution-id="outcome ? executionId : undefined"
+        :data-agent-outcome="outcome"
+      >
         <div class="exif-inspector-header">
           <h2>{{ t('exif.imageMetadata') }}</h2>
           <p v-if="fieldCount">{{ tp('common.fieldCount', fieldCount) }}</p>
@@ -201,7 +251,7 @@ onBeforeUnmount(reset)
           <dl class="exif-fields">
             <div v-for="field in section.fields" :key="section.id + '-' + field.key" class="exif-field">
               <dt>{{ exifFieldLabel(field.key, field.label) }}</dt>
-              <dd>{{ exifFieldValue(field) }}</dd>
+              <dd :data-agent-field="outcome && readableFields.find(key => key === field.key)">{{ exifFieldValue(field) }}</dd>
             </div>
           </dl>
         </section>
@@ -225,8 +275,8 @@ onBeforeUnmount(reset)
     </div>
 
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems" />
-    <ToolsFacts id="exif-viewer" />
-    <ToolsGuide id="exif-viewer" />
+    <ToolsFacts v-if="!isAgentMode" id="exif-viewer" />
+    <ToolsGuide v-if="!isAgentMode" id="exif-viewer" />
   </div>
 </template>
 

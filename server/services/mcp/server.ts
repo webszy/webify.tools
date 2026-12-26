@@ -24,21 +24,29 @@ function input(schema: typeof listArgs | typeof recipeArgs) {
 function shape(sample: object) {
   const properties = Object.fromEntries(Object.entries(sample).map(([key, value]) => {
     if (Array.isArray(value)) return [key, { type: 'array', minItems: value.length, maxItems: value.length }]
-    return [key, { type: typeof value, ...(key.endsWith('Version') && { const: value }) }]
+    return [key, { type: typeof value, ...((key.endsWith('Version') || key === 'toolId') && { const: value }) }]
   }))
   return { type: 'object' as const, properties, required: Object.keys(sample), additionalProperties: false }
 }
 
-function definitions(): Tool[] {
-  const [card] = listTools(defaultLocale).tools
-  const found = card && lookupRecipe(card.toolId, defaultLocale)
-  if (!card || !found?.ok) throw new ProtocolError(ProtocolErrorCode.InternalError, 'recipe_not_available')
+function definitions(local: boolean): Tool[] {
+  const cards = listTools(defaultLocale, local).tools
+  const recipes = cards.map((card) => {
+    const found = lookupRecipe(card.toolId, defaultLocale, local)
+    if (!found.ok) throw new ProtocolError(ProtocolErrorCode.InternalError, 'recipe_not_available')
+    return shape(found.value.recipe)
+  })
+  if (!cards.length) throw new ProtocolError(ProtocolErrorCode.InternalError, 'recipe_not_available')
+  // Keep v1's single-schema wire format when only the published tool is visible.
+  function alternatives(options: ReturnType<typeof shape>[]) {
+    return options.length === 1 ? options[0]! : { type: 'object' as const, oneOf: options }
+  }
   return [{
     name: 'webify_list_tools',
     description: 'List Webify tools that have supported browser execution recipes. This is a read-only discovery operation.',
     inputSchema: input(listArgs),
     outputSchema: {
-      type: 'object', properties: { tools: { type: 'array', items: shape(card) } },
+      type: 'object', properties: { tools: { type: 'array', maxItems: cards.length, items: alternatives(cards.map(shape)) } },
       required: ['tools'], additionalProperties: false,
     },
     annotations,
@@ -47,7 +55,7 @@ function definitions(): Tool[] {
     description: 'Get a validated execution recipe for a supported Webify tool. The recipe guides an authorized local browser to operate the tool. This method does not execute the tool or access local files.',
     inputSchema: input(recipeArgs),
     outputSchema: {
-      type: 'object', properties: { url: { type: 'string' }, recipe: shape(found.value.recipe) },
+      type: 'object', properties: { url: { type: 'string' }, recipe: alternatives(recipes) },
       required: ['url', 'recipe'], additionalProperties: false,
     },
     annotations,
@@ -58,12 +66,12 @@ function failed(text: string) {
   return { isError: true as const, content: [{ type: 'text' as const, text }] }
 }
 
-export function createHandler(maxRequestBodySize: number) {
+export function createHandler(maxRequestBodySize: number, local = false) {
   return createMcpHandler(({ era }) => {
     const server = new Server(identity, {
       supportedProtocolVersions: [modern, legacy], capabilities: { tools: {} },
     })
-    server.setRequestHandler('tools/list', () => ({ tools: definitions() }))
+    server.setRequestHandler('tools/list', () => ({ tools: definitions(local) }))
     server.setRequestHandler('tools/call', ({ params }) => {
       function result(data: Record<string, unknown>) {
         return {
@@ -74,12 +82,12 @@ export function createHandler(maxRequestBodySize: number) {
       const args = params.arguments ?? {}
       if (params.name === 'webify_list_tools') {
         const parsed = listArgs.safeParse(args)
-        if (parsed.success) return result(listTools(parsed.data.locale))
+        if (parsed.success) return result(listTools(parsed.data.locale, local))
       }
       else if (params.name === 'webify_get_execution_recipe') {
         const parsed = recipeArgs.safeParse(args)
         if (parsed.success) {
-          const found = lookupRecipe(parsed.data.toolId, parsed.data.locale)
+          const found = lookupRecipe(parsed.data.toolId, parsed.data.locale, local)
           return found.ok ? result(found.value) : failed(found.error)
         }
       }

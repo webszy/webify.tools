@@ -29,6 +29,7 @@ function session(t, reader) {
     useRuntimeConfig: () => ({ public: { siteUrl: 'http://localhost:3001' } }),
     useLocaleRoute: () => ({ localePath: path => `/en${path}` }),
     useI18n: () => ({ t: (path) => path, tp: (_path, count) => String(count), htmlLang: { value: 'en' }, localePath: (path) => `/en${path}` }),
+    useAgentMode: () => ({ mode: ref('normal'), isAgentMode: ref(false) }), useAgentDocument() {}, onMounted: fn => fn(),
     usePageSeo() {}, useBreadcrumbStructuredData() {},
     useLocalizedTool: () => ({ value: { name: 'EXIF Viewer', description: '', seoTitle: '', seoDescription: '', detail: '', badge: '', keywords: '' } }),
     useCategoryCopy: () => ({ value: { name: 'Metadata Tools', description: '', short: 'Metadata', hint: '' } }),

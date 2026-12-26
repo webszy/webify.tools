@@ -265,7 +265,7 @@ try {
     await visit(agentPath + '&mode=agent', 'normal')
     await visit(toolPath + '?mode=other', 'normal')
     await visit(agentPath, 'agent')
-    const other = '/en/image-tools/resize-image' + query
+    const other = '/en/image-tools/face-blur' + query
     await visit(other, 'unsupported', () => navigate(other))
     await visit('/en/privacy-tools/sensitive-file-redactor' + query, 'sensitive')
   })

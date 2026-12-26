@@ -8,7 +8,8 @@ export function usePageSeo(options: {
   description: MaybeRefOrGetter<string>
   robots?: MaybeRefOrGetter<string | undefined>
 }) {
-  if (!useAgentMode().isAgentMode.value) usePageStructuredData()
+  const { isAgentMode } = useAgentMode()
+  if (!isAgentMode.value) usePageStructuredData()
   const route = useRoute()
   const config = useRuntimeConfig()
   const { locale, currentLanguage } = useI18n()
@@ -19,7 +20,7 @@ export function usePageSeo(options: {
   useSeoMeta({
     title,
     description,
-    robots: () => (options.robots ? toValue(options.robots) : undefined) ?? 'index, follow',
+    robots: () => isAgentMode.value ? 'noindex, nofollow' : (options.robots ? toValue(options.robots) : undefined) ?? 'index, follow',
     ogTitle: title,
     ogDescription: description,
     ogType: 'website',

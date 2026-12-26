@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
 import { validateExecutionRecipe } from '../../app/agent/recipe.ts'
+import { setQuality, waitState } from './compress-image-contract.mjs'
 import { createLab } from './local-session.mjs'
 import { exerciseRecipe, sdkCapabilities } from './recipe-host.mjs'
 
 // The official MCP client supplies only the recipe. Reject invalid or missing
 // data before launching Chrome, and never fall back to the local-only scenario.
-export async function verifyRemoteRecipe(value) {
+export async function verifyRemoteRecipe(value, { testStale = false } = {}) {
   const checked = validateExecutionRecipe(value)
   assert.ok(checked.ok, 'Unapproved MCP recipe')
   const remoteRecipe = checked.recipe
@@ -17,7 +18,21 @@ export async function verifyRemoteRecipe(value) {
     const file = lab.files.normal
     const quality = 65
     const grant = { browser: true, output: true, files: [file], capabilities: sdkCapabilities }
-    const { result, trace } = await exerciseRecipe(lab, { remoteRecipe, locale: 'en', file, quality, grant })
+    let stale = false
+    const { result, trace } = await exerciseRecipe(lab, { remoteRecipe, locale: 'en', file, quality, grant }, {
+      async afterStep(step, trial) {
+        if (!testStale || step.action !== 'verify_file') return
+        for (const next of [quality + 1, quality]) {
+          await setQuality(trial.scope, next)
+          const { root, controls } = await waitState(trial, 'stale')
+          assert.equal(root['execution-id'], '1')
+          assert.ok(!controls.download && !controls.result && !controls['preview-download'])
+        }
+        stale = true
+      },
+    })
+    assert.equal(stale, testStale)
+    if (testStale) trace.staleAfterRestore = stale
     assert.equal(result.status, 'delivered', result.errorCode ?? 'Delivery failed')
     assert.equal(result.recipeVersion, remoteRecipe.recipeVersion)
     assert.equal(result.outcome, 'compressed')

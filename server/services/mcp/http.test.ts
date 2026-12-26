@@ -86,8 +86,15 @@ test('strict, localized discovery schemas only describe the two anonymous querie
   assert.deepEqual(Object.keys(lookup.inputSchema.properties), ['toolId', 'locale'])
   assert.deepEqual(lookup.inputSchema.required, ['toolId'])
   assert.deepEqual(lookup.outputSchema.required, ['url', 'recipe'])
-  assert.equal(lookup.outputSchema.properties.recipe.properties.recipeVersion.const, '1.0.0')
-  assert.equal(lookup.outputSchema.properties.recipe.properties.steps.minItems, 12)
+  const branches = lookup.outputSchema.properties.recipe.oneOf
+  assert.equal(branches.length, 6)
+  for (const { properties } of branches) {
+    const compression = properties.toolId.const === 'compress-image'
+    assert.equal(properties.schemaVersion.const, compression ? '1' : '2')
+    assert.equal(properties.recipeVersion.const, '1.0.0')
+    if (compression) assert.equal(properties.steps.minItems, 12)
+    assert.equal(properties.steps.minItems, properties.steps.maxItems)
+  }
   assert.doesNotMatch(JSON.stringify(result.tools), /check_permissions|verify_file/)
   for (const tool of result.tools) {
     assert.equal(tool.inputSchema.additionalProperties, false)
@@ -167,4 +174,30 @@ test('Codex correlation fields are bounded, never echoed and only accepted outsi
   ]) assert.equal((await query(invalid)).status, 400)
   assert.match(await (await query(trace, { threadId: uuid })).text(), /invalid_arguments/)
   assert.equal((await serveMcp(post({ ...list, params: { _meta: trace } }, headers), config)).status, 400)
+})
+
+test('a public Worker URL never publishes local cards, schemas or direct lookups', async () => {
+  const allow = { async limit() { return { success: true } } }
+  const env = { NUXT_MCP_ENABLED: 'true', MCP_TRAFFIC: allow, MCP_CLIENT: allow }
+  async function query(name?: string, args = {}) {
+    const message = name ? { ...list, method: 'tools/call', params: { _meta: meta, name, arguments: args } } : list
+    const request = new Request('https://webify.tools/api/mcp', {
+      method: 'POST', body: JSON.stringify(message),
+      headers: { ...headers, ...listHeaders, ...name && { 'mcp-method': 'tools/call', 'mcp-name': name } },
+    })
+    const response = await serveWorkerMcp(request, env)
+    assert.equal(response.status, 200)
+    return (await response.json()).result
+  }
+  const schema = (await query()).tools[1].outputSchema.properties.recipe.properties
+  assert.equal(schema.schemaVersion.const, '1')
+  assert.equal(schema.steps.minItems, 12)
+  const cards = (await query('webify_list_tools')).structuredContent.tools
+  assert.equal(cards.length, 1)
+  assert.equal(cards[0].toolId, 'compress-image')
+  for (const toolId of ['resize-image', 'convert-image', 'merge-pdf', 'exif-viewer', 'video-trimmer']) {
+    const result = await query('webify_get_execution_recipe', { toolId })
+    assert.equal(result.isError, true)
+    assert.equal(result.content[0].text, 'unsupported_tool')
+  }
 })

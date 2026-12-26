@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { chromium } from 'playwright-core'
 import { chromeOptions, closeBrowser, localOrigin } from '../lib/local-e2e.mjs'
+import { registration } from '../../app/agent/registry.ts'
 import { tools } from '../../app/data/tools.ts'
 
 export const origin = localOrigin(undefined, '43138')
@@ -106,8 +107,8 @@ export async function createLab() {
     const offline = await browser.newContext({ offline: true, serviceWorkers: 'block' })
     const blank = await offline.newPage()
     const files = await generateImages(blank, inputs)
-    async function session({ width = 1440, height = 960, holdWorker = false, acceptDownloads = true, tool, agent = false, mockAnalytics = false, expectedPage } = {}) {
-      assert.ok(!agent || (!tool && !mockAnalytics), 'Agent audit is limited to Compress Image without a mock tag')
+    async function session({ width = 1440, height = 960, holdWorker = false, acceptDownloads = true, tool, agent = false, mockAnalytics = false, expectedPage, assets } = {}) {
+      assert.ok(!agent || ((!tool || registration(tool.id)) && !mockAnalytics), 'Agent audit requires a registered tool without a mock tag')
       const output = await mkdtemp(join(root, 'output-'))
       const context = await browser.newContext({
         viewport: { width, height }, reducedMotion: 'reduce', acceptDownloads, serviceWorkers: 'block',
@@ -179,7 +180,8 @@ export async function createLab() {
           : /^\/(?:_nuxt\/|_nuxt_icon\/|__nuxt_devtools__\/|favicon\.webp$|site\.webmanifest$|pwa-\d+x\d+\.png$|fonts\/)/.test(url.pathname)
             || (tool && /^\/(?:ffmpeg|models\/face-detector|wasm\/(?:mediapipe|sprite-normals)|vendor\/pngdeer|pdfjs)\//.test(url.pathname))
             || (tool?.id === 'face-blur' && url.pathname === '/face-blur-worker.js')
-        if (!allowed) {
+        // Multi-tool production-build tests also pin exact filenames, with no dynamic query.
+        if (!allowed || (assets && !request.isNavigationRequest() && (url.search || !assets.has(url.pathname)))) {
           network.rejected++
           return route.abort()
         }
@@ -387,7 +389,7 @@ export async function createLab() {
       }
       finally { await unlink(stage) }
     }
-    return { browser, root, files, session, receipt, save, preserved, close: closeLab }
+    return { browser, blank, root, files, session, receipt, save, preserved, close: closeLab }
   }
   catch (error) {
     await closeLab()

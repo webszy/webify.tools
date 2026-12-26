@@ -5,12 +5,15 @@ import { createTrimEngine, inspectTrimSource, trimCapabilities, trimFailure, tri
 import { retainedSegments, segmentsDuration, type SelectionMode, type TimeRange, type TrimAction, type TrimMode } from '~/processing/video-trimmer/range'
 import { VideoTrimError, type TrimCapabilities, type TrimEngine, type TrimErrorCode, type TrimSource, type TrimStage } from '~/processing/video-trimmer/types'
 
-interface TrimResult { file: File, url: string, name: string, summary: TrimSource, segments: TimeRange[], mode: TrimMode, key: string }
+interface TrimExecution { id: number, inputRevision: number, range: TimeRange, action: TrimAction, mode: TrimMode }
+interface TrimResult { file: File, url: string, name: string, summary: TrimSource, segments: TimeRange[], mode: TrimMode, key: string, task: TrimExecution }
 export function useVideoTrimmer() {
   const file = shallowRef<File | null>(null)
   const source = shallowRef<TrimSource | null>(null)
   const capabilities = shallowRef<TrimCapabilities | null>(null)
   const result = shallowRef<TrimResult | null>(null)
+  const inputRevision = ref(0)
+  const execution = shallowRef<TrimExecution>()
   const phase = ref<'idle' | 'loading-engine' | 'ready' | 'processing' | 'completed' | 'error' | 'cancelled'>('idle')
   const stage = ref<TrimStage>('reading')
   const error = ref<TrimErrorCode | null>(null)
@@ -28,7 +31,9 @@ export function useVideoTrimmer() {
   const segments = computed(() => retainedSegments(range.value, duration.value, action.value))
   const expectedDuration = computed(() => segmentsDuration(segments.value))
   const exportKey = computed(() => JSON.stringify([range.value, action.value, mode.value]))
-  const stale = useStaleResult(result, output => output.key !== exportKey.value)
+  const stale = useStaleResult(result, output => output.key !== exportKey.value
+    || output.task !== execution.value || output.task.inputRevision !== inputRevision.value)
+  const validResult = computed(() => !!result.value && !stale.value && phase.value === 'completed' && !busy.value && !error.value)
   const canTrim = computed(() => Boolean(file.value && source.value && expectedDuration.value > 0 && !busy.value
     && (mode.value !== 'precise' || capabilities.value?.precise) && (action.value !== 'remove' || mode.value === 'precise')))
 
@@ -49,8 +54,13 @@ export function useVideoTrimmer() {
     phase.value = 'cancelled'
     error.value = null
   }
+  // Even a transient change during an export must invalidate its pending callbacks.
+  watch(exportKey, () => {
+    if (busy.value && execution.value?.inputRevision === inputRevision.value) cancel()
+  }, { flush: 'sync' })
   function reset() {
     invalidate()
+    inputRevision.value++
     stopEngine()
     clearResult()
     file.value = null
@@ -72,13 +82,16 @@ export function useVideoTrimmer() {
       phase.value = 'loading-engine'
       await current.load(signal)
       if (id !== generation || signal.aborted) throw new VideoTrimError('cancelled')
-      capabilities.value = await trimCapabilities(current, { signal })
+      const supported = await trimCapabilities(current, { signal })
+      if (id !== generation || signal.aborted) throw new VideoTrimError('cancelled')
+      capabilities.value = supported
     }
     if (id !== generation || signal.aborted) throw new VideoTrimError('cancelled')
     return current
   }
   async function select(selected: File) {
     invalidate()
+    inputRevision.value++
     clearResult()
     file.value = selected
     source.value = null
@@ -126,6 +139,8 @@ export function useVideoTrimmer() {
     const options = { range: { ...range.value }, action: action.value, mode: mode.value }
     const key = exportKey.value
     clearResult()
+    const task = { id: (execution.value?.id ?? 0) + 1, inputRevision: inputRevision.value, ...options }
+    execution.value = task
     error.value = null
     const id = ++generation
     const currentController = new AbortController()
@@ -140,11 +155,11 @@ export function useVideoTrimmer() {
         signal: currentController.signal,
         onStage(value) { if (id === generation) { stage.value = value; phase.value = 'processing' } },
       })
-      if (id !== generation) return
+      if (id !== generation || selected !== file.value || key !== exportKey.value) return
       const container = output.summary.container
       const name = trimmedFilename(selected.name, container)
       const outputFile = new File([output.bytes as Uint8Array<ArrayBuffer>], name, { type: container === 'mp4' ? 'video/mp4' : 'video/webm' })
-      result.value = { file: outputFile, url: URL.createObjectURL(outputFile), name, summary: output.summary, segments: output.segments, mode: output.mode, key }
+      result.value = { file: outputFile, url: URL.createObjectURL(outputFile), name, summary: output.summary, segments: output.segments, mode: output.mode, key, task }
       phase.value = 'completed'
     }
     catch (cause) {
@@ -158,16 +173,16 @@ export function useVideoTrimmer() {
     }
   }
   function download() {
-    if (!result.value || stale.value || busy.value) return
+    if (!result.value || !validResult.value) return
     const anchor = document.createElement('a')
     anchor.href = result.value.url
     anchor.download = result.value.name
     document.body.append(anchor)
-    anchor.click()
-    anchor.remove()
+    try { anchor.click() }
+    finally { anchor.remove() }
   }
   function retry() { if (file.value) void select(file.value) }
   onMounted(() => { byteLimit.value = videoByteLimit(readDeviceHints()) })
   onBeforeUnmount(reset)
-  return { file, source, capabilities, result, phase, stage, error, busy, byteLimit, range, selectionMode, fixedDuration, action, mode, duration, segments, expectedDuration, stale, canTrim, select, cancel, reset, process, download, retry }
+  return { file, source, capabilities, result, phase, stage, error, busy, byteLimit, range, selectionMode, fixedDuration, action, mode, duration, segments, expectedDuration, stale, validResult, inputRevision, execution, canTrim, select, cancel, reset, process, download, retry }
 }

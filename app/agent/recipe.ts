@@ -3,10 +3,22 @@ import { tools } from '../data/tools'
 import { buildLocalePath } from '../utils/locale'
 import { agentContractVersion, type AgentErrorCode, type AgentToolState } from './contract'
 import { resolveAgentMode } from './mode'
+import { compressionRegistration, registration } from './registry'
 import { compressImageMetadata as metadata, type CompressImageOutcome } from './tools/compress-image'
+import { convertImageDefinition } from './tools/convert-image'
+import { exifViewerDefinition } from './tools/exif-viewer'
+import { mergePdfDefinition } from './tools/merge-pdf'
+import { resizeImageDefinition } from './tools/resize-image'
+import { videoTrimmerDefinition } from './tools/video-trimmer'
 
-const schemaVersion = '1'
-const recipeVersion = '1.0.0'
+const definitions = {
+  'resize-image': resizeImageDefinition,
+  'convert-image': convertImageDefinition,
+  'merge-pdf': mergePdfDefinition,
+  'exif-viewer': exifViewerDefinition,
+  'video-trimmer': videoTrimmerDefinition,
+} as const
+const { schemaVersion, recipeVersion } = compressionRegistration
 const { input, output, parameters } = metadata
 const stopOn = [
   'permission_denied', 'missing_host_capability', 'resource_limit', 'invalid_recipe',
@@ -48,7 +60,26 @@ function compressImageRecipe(locale: Locale, path: string) {
   } as const
 }
 
-export type ExecutionRecipe = ReturnType<typeof compressImageRecipe>
+type AddedId = keyof typeof definitions
+
+type ExtendedEntry = Extract<NonNullable<ReturnType<typeof registration>>, { toolId: AddedId }>
+function extendedRecipe(entry: ExtendedEntry, locale: Locale, path: string) {
+  const { toolId } = entry
+  return {
+    schemaVersion: entry.schemaVersion,
+    recipeVersion: entry.recipeVersion,
+    toolId,
+    contractVersion: entry.contractVersion,
+    executionMode: 'local-browser',
+    page: { path, locale, locales: supportedLocales.map(item => item.code), mode: 'agent' },
+    ...definitions[toolId],
+    stopOn: stopOn.filter(reason => reason !== 'quality_not_applicable'),
+    onStop: { cancelIfProcessing: true, releaseTemporaryFiles: true, closeIsolatedContext: true, retry: false, deliver: false },
+  } as const
+}
+
+type CompressionRecipe = ReturnType<typeof compressImageRecipe>
+export type ExecutionRecipe = CompressionRecipe | ReturnType<typeof extendedRecipe>
 export type RecipeStep = ExecutionRecipe['steps'][number]
 export type RecipeAction = RecipeStep['action']
 export type StopCode = typeof stopOn[number]
@@ -56,7 +87,7 @@ type LookupError = Extract<StopCode, 'unsupported_tool' | 'unsupported_locale' |
   | 'unsupported_schema_version' | 'unsupported_recipe_version' | 'contract_version_mismatch'>
 type Lookup = { ok: true, recipe: ExecutionRecipe } | { ok: false, error: LookupError }
 
-export type ExecutionResult = Pick<ExecutionRecipe, 'toolId' | 'recipeVersion'> & (
+export type ExecutionResult = Pick<CompressionRecipe, 'toolId' | 'recipeVersion'> & (
   | { status: 'delivered', outcome: CompressImageOutcome, outputCount: 1, inputSize: number, outputSize: number,
     format: typeof input.mimeTypes[number], dimensions: { width: number, height: number },
     verified: true, errorCode: null, pageError: null }
@@ -81,9 +112,9 @@ export function resolveQuality(mime: string, quality?: unknown) {
 }
 
 function approved(toolId: unknown, locale: unknown): Lookup {
-  const tool = tools.find(item => item.id === metadata.toolId)
-  if (toolId !== metadata.toolId || !tool?.localOnly || tool.status !== 'ready'
-    || metadata.compatibility.localAgentMode !== 'implemented' || metadata.compatibility.contract !== 'implemented') {
+  const entry = registration(toolId)
+  const tool = tools.find(item => item.id === entry?.toolId)
+  if (!entry || !tool?.localOnly || tool.status !== 'ready') {
     return { ok: false, error: 'unsupported_tool' }
   }
   if (!isSupportedLocale(locale)) return { ok: false, error: 'unsupported_locale' }
@@ -92,7 +123,10 @@ function approved(toolId: unknown, locale: unknown): Lookup {
   if (url.origin !== 'https://webify.tools' || url.pathname !== path || resolveAgentMode(url) !== 'agent') {
     return { ok: false, error: 'unsupported_tool' }
   }
-  return { ok: true, recipe: compressImageRecipe(locale, path) }
+  const recipe = entry.toolId === metadata.toolId
+    ? compressImageRecipe(locale, path)
+    : extendedRecipe(entry, locale, path)
+  return { ok: true, recipe }
 }
 
 function field(value: unknown, key: string) {
@@ -112,14 +146,16 @@ function matches(value: unknown, expected: unknown): boolean {
     && Object.entries(expected).every(([key, rule]) => matches(field(value, key), rule))
 }
 
-export function validateExecutionRecipe(value: unknown): Lookup {
+export function validateExecutionRecipe(value: unknown, supportedSchemas: readonly string[] = ['1', '2']): Lookup {
   const schema = field(value, 'schemaVersion')
   const version = field(value, 'recipeVersion')
   const contract = field(value, 'contractVersion')
   if (typeof schema !== 'string' || typeof version !== 'string' || typeof contract !== 'string') return { ok: false, error: 'invalid_recipe' }
-  if (schema !== schemaVersion) return { ok: false, error: 'unsupported_schema_version' }
-  if (version !== recipeVersion) return { ok: false, error: 'unsupported_recipe_version' }
-  if (contract !== agentContractVersion || contract !== '1') return { ok: false, error: 'contract_version_mismatch' }
+  const entry = registration(field(value, 'toolId'))
+  if (!entry) return { ok: false, error: 'unsupported_tool' }
+  if (schema !== entry.schemaVersion || !supportedSchemas.includes(schema)) return { ok: false, error: 'unsupported_schema_version' }
+  if (version !== entry.recipeVersion) return { ok: false, error: 'unsupported_recipe_version' }
+  if (contract !== agentContractVersion || contract !== entry.contractVersion) return { ok: false, error: 'contract_version_mismatch' }
   const template = approved(field(value, 'toolId'), field(field(value, 'page'), 'locale'))
   if (!template.ok) return template
   if (!matches(value, template.recipe)) return { ok: false, error: 'invalid_recipe' }

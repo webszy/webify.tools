@@ -43,6 +43,7 @@
     "test:recipe": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/agent/recipe.test.ts",
     "test:mcp": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test server/services/mcp/*.test.ts",
     "test:mcp:worker": "node --experimental-transform-types --import ./scripts/alias-register.mjs scripts/mcp-worker.mjs",
+    "test:mcp:multi": "node --experimental-transform-types --import ./scripts/alias-register.mjs scripts/mcp-poc/multi-tool.e2e.mjs",
     "test:mcp:chain": "node --experimental-transform-types --import ./scripts/alias-register.mjs scripts/mcp-worker.mjs --execute",
     "test:recipe:browser": "node --experimental-transform-types --import ./scripts/alias-register.mjs scripts/with-local-worker.mjs mcp-poc/execution-recipe",
     "test:agent-contract": "node --experimental-transform-types --import ./scripts/alias-register.mjs scripts/mcp-poc/compress-image.e2e.mjs --matrix",

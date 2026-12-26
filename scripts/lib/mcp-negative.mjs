@@ -98,7 +98,7 @@ export async function checkRejectedRequests(origin) {
   await reject('unknownMethod', { rpc: 'webify/unknown' }, 404)
   await reject('unknownMcpTool', { name: 'compress_image' }, 200, 'rpc')
   await reject('unknownTool', { args: { toolId: 'not-a-tool' } }, 200, 'tool', 'unknown_tool')
-  await reject('unsupportedTool', { args: { toolId: 'resize-image' } }, 200, 'tool', 'unsupported_tool')
+  await reject('unsupportedTool', { args: { toolId: 'face-blur' } }, 200, 'tool', 'unsupported_tool')
   await reject('invalidLocale', { args: { toolId, locale: 'fr' } }, 200, 'tool', 'invalid_locale')
   await reject('localeType', { args: { toolId, locale: 1 } }, 200, 'tool', 'invalid_locale')
   for (const [label, args] of Object.entries({

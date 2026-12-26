@@ -55,3 +55,26 @@ test('unsupported registered tools and unknown IDs fail without echo or fallback
     assert.deepEqual(lookupRecipe(id, 'en'), { ok: false, error: 'unknown_tool' })
   }
 })
+
+test('local discovery exposes only verified adaptations with all five catalog translations', () => {
+  const ids = ['compress-image', 'resize-image', 'convert-image', 'merge-pdf', 'exif-viewer', 'video-trimmer']
+  for (const { code } of supportedLocales) {
+    const cards = listTools(code, true).tools
+    assert.deepEqual(cards.map(card => card.toolId).sort(), [...ids].sort())
+    for (const card of cards) {
+      const id = card.toolId
+      const copy = catalogs[code].tools[id]
+      assert.equal(card.name, copy.name)
+      assert.equal(card.description, copy.description)
+      const found = lookupRecipe(id, code, true)
+      assert.ok(found.ok)
+      assert.equal(found.value.url, card.url)
+      assert.equal(found.value.recipe.schemaVersion, id === toolId ? '1' : '2')
+      assert.deepEqual(validateExecutionRecipe(found.value.recipe), getExecutionRecipe(id, code))
+      assert.equal(resolveAgentMode(new URL(card.url)), 'agent')
+    }
+  }
+  for (const { id } of tools) {
+    if (!ids.includes(id)) assert.deepEqual(lookupRecipe(id, 'en', true), { ok: false, error: 'unsupported_tool' })
+  }
+})

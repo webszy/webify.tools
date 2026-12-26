@@ -9,7 +9,8 @@ const props = defineProps<{
   categoryPath: string
 }>()
 const route = useRoute()
-useBreadcrumbStructuredData(() => [
+const { isAgentMode } = useAgentMode()
+if (!isAgentMode.value) useBreadcrumbStructuredData(() => [
   { name: props.categoryName, path: localePath(props.categoryPath) },
   { name: props.title, path: localePath(route.path) },
 ])
@@ -17,14 +18,15 @@ useBreadcrumbStructuredData(() => [
 
 <template>
   <div class="tool-page">
-    <nav :aria-label="t('common.breadcrumb')" class="tool-page-breadcrumb">
+    <nav v-if="!isAgentMode" :aria-label="t('common.breadcrumb')" class="tool-page-breadcrumb">
       <NuxtLink :to="localePath(categoryPath)">{{ categoryName }}</NuxtLink>
       <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
       <span aria-current="page">{{ title }}</span>
     </nav>
     <header class="tool-page-heading">
       <h1>{{ title }}</h1>
-      <p>{{ description }}</p>
+      <AgentModeBar v-if="isAgentMode" />
+      <p v-else>{{ description }}</p>
     </header>
     <slot />
   </div>

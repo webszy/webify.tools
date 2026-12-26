@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { agentContractVersion, type AgentErrorCode, type AgentToolState } from '~/agent/contract'
 import VideoSourcePreview from '~/components/video/VideoSourcePreview.vue'
 import VideoTrimTimeline from '~/components/video/VideoTrimTimeline.vue'
 import { formatImageBytes } from '~/processing/image-compression/image'
@@ -6,6 +7,8 @@ import { DURATION_PRESETS, fixedWindow, formatTime, moveWindow, parseTime, previ
 
 definePageMeta({ layout: 'default' })
 const { t, messages } = useI18n()
+const { mode: pageMode, isAgentMode } = useAgentMode()
+const mounted = ref(false)
 const tool = useLocalizedTool('video-trimmer')
 const category = useCategoryCopy('video-tools')
 const ui = computed(() => messages.value.pages.trimmer)
@@ -15,7 +18,7 @@ usePageSeo({ title: () => tool.value.seoTitle, description: () => tool.value.seo
 const {
   file, source, capabilities, result, phase, stage, error, busy, byteLimit,
   range, selectionMode, fixedDuration, action, mode, duration, segments, expectedDuration,
-  stale, canTrim, select, cancel, reset, process, download, retry,
+  stale, validResult, inputRevision, execution, canTrim, select, cancel, reset, process, download, retry,
 } = useVideoTrimmer()
 const ACCEPT = 'video/mp4,video/webm,.mp4,.webm'
 const sourcePlayer = useTemplateRef<InstanceType<typeof VideoSourcePreview>>('sourcePlayer')
@@ -34,6 +37,45 @@ const selectedDuration = computed(() => range.value.end - range.value.start)
 const limitLabel = computed(() => formatImageBytes(byteLimit.value))
 const outputFormat = computed(() => mode.value === 'precise' ? 'MP4' : source.value?.container.toUpperCase())
 const canExport = computed(() => canTrim.value && !inputError.value && error.value !== 'unplayable')
+const agentError = computed<AgentErrorCode | undefined>(() => {
+  if (inputError.value) return 'invalid_input'
+  switch (error.value) {
+    case null: case 'cancelled': return
+    case 'unsupported': case 'encoder': return 'unsupported_format'
+    case 'empty': case 'too-large': case 'range': case 'empty-output': return 'invalid_input'
+    default: return source.value ? 'processing_failed' : 'input_read_failed'
+  }
+})
+const agentState = computed<AgentToolState>(() => {
+  if (!mounted.value) return 'mounting'
+  if (agentError.value) return 'error'
+  if (busy.value) return source.value ? 'processing' : 'reading'
+  if (validResult.value) return 'completed'
+  if (stale.value) return 'stale'
+  if (phase.value === 'cancelled') return 'cancelled'
+  return source.value ? 'ready' : 'idle'
+})
+function appliedParameters(task: NonNullable<typeof execution.value>) {
+  return {
+    'data-agent-applied-mode': task.mode,
+    'data-agent-applied-action': task.action,
+    'data-agent-applied-start-ms': task.range.start,
+    'data-agent-applied-end-ms': task.range.end,
+  }
+}
+const applied = computed(() => execution.value?.inputRevision === inputRevision.value ? appliedParameters(execution.value) : {})
+const outcome = computed(() => agentState.value === 'completed' ? 'trimmed' : undefined)
+const resultBinding = computed(() => {
+  const output = result.value
+  if (!outcome.value || !output) return {}
+  return {
+    'data-agent-input-revision': output.task.inputRevision,
+    'data-agent-execution-id': output.task.id,
+    'data-agent-outcome': outcome.value,
+    'data-agent-output-duration-ms': output.summary.durationMs,
+    ...appliedParameters(output.task),
+  }
+})
 
 function stopPreview() {
   previewGeneration++
@@ -128,7 +170,7 @@ function replace(event: Event) {
   if (chosen) { stopPreview(); void select(chosen) }
 }
 function selectFiles(files: File[]) { if (files[0]) { stopPreview(); void select(files[0]) } }
-function invalidFile() { error.value = 'unsupported'; phase.value = 'error' }
+function invalidFile() { resetTool(); error.value = 'unsupported'; phase.value = 'error' }
 function resetTool() { stopPreview(); outputPlayer.value?.getVideoElement()?.pause(); reset(); inputError.value = null; currentTime.value = 0 }
 function startProcessing() { stopPreview(); outputPlayer.value?.getVideoElement()?.pause(); if (canExport.value) void process() }
 watch(range, () => {
@@ -139,14 +181,39 @@ watch(range, () => {
 }, { immediate: true })
 watch([action, mode], stopPreview)
 watch(file, () => { stopPreview(); inputError.value = null; currentTime.value = 0 })
+useAgentDocument(() => { mounted.value = false; resetTool() })
+onMounted(() => { mounted.value = true })
 onBeforeUnmount(() => { cancelAnimationFrame(previewFrame); previewGeneration++ })
 </script>
 
 <template>
   <ToolsTransformToolPage :title="ui.heading" :description="ui.subtitle" :category-name="category.name" category-path="/video-tools">
-    <div class="trimmer-tool" :data-phase="phase" :data-busy="busy">
+    <div
+      class="trimmer-tool"
+      :data-phase="phase"
+      :data-busy="busy"
+      data-agent-tool="video-trimmer"
+      :data-agent-version="agentContractVersion"
+      :data-agent-mode="pageMode"
+      :data-agent-state="agentState"
+      :data-agent-error="agentError"
+      :data-agent-byte-limit="byteLimit"
+      :data-agent-input-revision="inputRevision"
+      :data-agent-input-type="source ? 'video/' + source.container : undefined"
+      :data-agent-duration-ms="source?.durationMs"
+      :data-agent-execution-id="execution?.id ?? 0"
+      :data-agent-execution-revision="execution?.inputRevision"
+      :data-agent-effective-selection="source ? selectionMode : undefined"
+      :data-agent-effective-action="source ? action : undefined"
+      :data-agent-effective-mode="source ? mode : undefined"
+      :data-agent-effective-start-ms="source ? range.start : undefined"
+      :data-agent-effective-end-ms="source ? range.end : undefined"
+      :data-agent-stage="busy ? stage : undefined"
+      :data-agent-outcome="outcome"
+      v-bind="applied"
+    >
       <div v-if="!file" class="trimmer-entrance">
-        <FilePicker :accept="ACCEPT" :disabled="busy" :primary-text="ui.select" @select="selectFiles" @invalid="invalidFile" />
+        <FilePicker :accept="ACCEPT" :agent-ids="{ input: 'source-file', trigger: 'choose-file' }" :disabled="busy" :primary-text="ui.select" @select="selectFiles" @invalid="invalidFile" />
         <p class="trimmer-note">{{ t('pages.trimmer.formats', { size: limitLabel }) }}</p>
         <p class="trimmer-note">{{ ui.privacy }}</p>
       </div>
@@ -155,10 +222,10 @@ onBeforeUnmount(() => { cancelAnimationFrame(previewFrame); previewGeneration++ 
         <div class="trimmer-file-row">
           <div class="trimmer-file-title"><h2 id="trim-original-heading">{{ ui.original }}</h2><p translate="no" :title="file.name">{{ file.name }}</p></div>
           <div class="trimmer-file-actions">
-            <UButton color="neutral" variant="outline" icon="i-lucide-arrow-left-right" :disabled="busy" data-action="replace" @click="replaceInput?.click()">{{ t('common.replace') }}</UButton>
+            <UButton color="neutral" variant="outline" icon="i-lucide-arrow-left-right" :disabled="busy" data-action="replace" data-agent-id="replace" @click="replaceInput?.click()">{{ t('common.replace') }}</UButton>
             <UButton color="neutral" variant="ghost" icon="i-lucide-x" :disabled="busy" data-action="remove-file" @click="resetTool">{{ ui.removeFile }}</UButton>
           </div>
-          <input ref="replaceInput" type="file" class="sr-only" tabindex="-1" aria-hidden="true" :accept="ACCEPT" :disabled="busy" data-action="replace-input" @change="replace">
+          <input ref="replaceInput" type="file" class="sr-only" tabindex="-1" aria-hidden="true" :accept="ACCEPT" :disabled="busy" data-action="replace-input" data-agent-id="replace-input" @change="replace">
         </div>
         <div v-if="source" class="trimmer-stage">
           <VideoSourcePreview ref="sourcePlayer" :file="file" :muted="false" :label="ui.original" @timeupdate="updatePlayback" @pause="stopPreview" @ended="stopPreview" @error="stopPreview(); error = 'unplayable'" @play="outputPlayer?.getVideoElement()?.pause()" />
@@ -166,7 +233,7 @@ onBeforeUnmount(() => { cancelAnimationFrame(previewFrame); previewGeneration++ 
         <dl class="trimmer-metadata">
           <div><dt>{{ ui.fileSize }}</dt><dd>{{ formatImageBytes(file.size) }}</dd></div>
           <template v-if="source">
-            <div><dt>{{ ui.duration }}</dt><dd data-value="source-duration">{{ formatTime(duration) }}</dd></div>
+            <div><dt>{{ ui.duration }}</dt><dd data-value="source-duration" data-agent-id="duration">{{ formatTime(duration) }}</dd></div>
             <div><dt>{{ ui.resolution }}</dt><dd>{{ source.width }} × {{ source.height }}</dd></div>
             <div><dt>{{ ui.format }}</dt><dd>{{ source.container.toUpperCase() }}</dd></div>
           </template>
@@ -180,7 +247,7 @@ onBeforeUnmount(() => { cancelAnimationFrame(previewFrame); previewGeneration++ 
           <fieldset class="trimmer-options">
             <legend>{{ ui.selectionMode }}</legend>
             <div class="trimmer-choice-row">
-              <label><input type="radio" name="selection-mode" value="free" :checked="selectionMode === 'free'" data-selection="free" @change="setSelectionMode('free')">{{ ui.free }}</label>
+              <label><input type="radio" name="selection-mode" value="free" :checked="selectionMode === 'free'" data-selection="free" data-agent-id="selection-free" @change="setSelectionMode('free')">{{ ui.free }}</label>
               <label><input type="radio" name="selection-mode" value="fixed" :checked="selectionMode === 'fixed'" data-selection="fixed" @change="setSelectionMode('fixed')">{{ ui.fixed }}</label>
             </div>
             <div v-if="selectionMode === 'fixed'" class="trimmer-fixed-row">
@@ -190,8 +257,8 @@ onBeforeUnmount(() => { cancelAnimationFrame(previewFrame); previewGeneration++ 
           </fieldset>
 
           <div class="trimmer-times">
-            <label for="trim-start">{{ ui.start }}<input id="trim-start" :value="startDraft" type="text" inputmode="text" maxlength="12" autocomplete="off" spellcheck="false" :aria-invalid="inputError === 'time'" aria-describedby="trim-time-hint trim-input-error" @input="setTime('start', ($event.target as HTMLInputElement).value)"></label>
-            <label for="trim-end">{{ ui.end }}<input id="trim-end" :value="endDraft" type="text" inputmode="text" maxlength="12" autocomplete="off" spellcheck="false" :aria-invalid="inputError === 'time'" aria-describedby="trim-time-hint trim-input-error" @input="setTime('end', ($event.target as HTMLInputElement).value)"></label>
+            <label for="trim-start">{{ ui.start }}<input id="trim-start" data-agent-id="start" :value="startDraft" type="text" inputmode="text" maxlength="12" autocomplete="off" spellcheck="false" :aria-invalid="inputError === 'time'" aria-describedby="trim-time-hint trim-input-error" @input="setTime('start', ($event.target as HTMLInputElement).value)"></label>
+            <label for="trim-end">{{ ui.end }}<input id="trim-end" data-agent-id="end" :value="endDraft" type="text" inputmode="text" maxlength="12" autocomplete="off" spellcheck="false" :aria-invalid="inputError === 'time'" aria-describedby="trim-time-hint trim-input-error" @input="setTime('end', ($event.target as HTMLInputElement).value)"></label>
             <label>{{ ui.selected }}<output data-value="selected-duration">{{ formatTime(selectedDuration) }}</output></label>
           </div>
           <p id="trim-time-hint" class="trimmer-note">{{ ui.timeHint }}</p>
@@ -201,7 +268,7 @@ onBeforeUnmount(() => { cancelAnimationFrame(previewFrame); previewGeneration++ 
             <fieldset class="trimmer-options">
               <legend>{{ ui.action }}</legend>
               <div class="trimmer-choice-row">
-                <label><input type="radio" name="trim-action" :checked="action === 'keep'" value="keep" data-trim-action="keep" @change="setAction('keep')">{{ ui.keep }}</label>
+                <label><input type="radio" name="trim-action" :checked="action === 'keep'" value="keep" data-trim-action="keep" data-agent-id="action-keep" @change="setAction('keep')">{{ ui.keep }}</label>
                 <label><input type="radio" name="trim-action" :checked="action === 'remove'" value="remove" data-trim-action="remove" @change="setAction('remove')">{{ ui.remove }}</label>
               </div>
             </fieldset>
@@ -209,7 +276,7 @@ onBeforeUnmount(() => { cancelAnimationFrame(previewFrame); previewGeneration++ 
               <legend>{{ ui.mode }}</legend>
               <div class="trimmer-choice-row">
                 <label :class="{ unavailable: action === 'remove' }"><input v-model="mode" type="radio" name="trim-mode" value="fast" :disabled="action === 'remove'" aria-describedby="trim-mode-hint" data-mode="fast">{{ ui.fast }}</label>
-                <label :class="{ unavailable: !capabilities?.precise }"><input v-model="mode" type="radio" name="trim-mode" value="precise" :disabled="!capabilities?.precise" aria-describedby="trim-mode-hint" data-mode="precise">{{ ui.precise }}</label>
+                <label :class="{ unavailable: !capabilities?.precise }"><input v-model="mode" type="radio" name="trim-mode" value="precise" :disabled="!capabilities?.precise" aria-describedby="trim-mode-hint" data-mode="precise" data-agent-id="mode-precise">{{ ui.precise }}</label>
               </div>
             </fieldset>
           </div>
@@ -221,8 +288,8 @@ onBeforeUnmount(() => { cancelAnimationFrame(previewFrame); previewGeneration++ 
           <div class="trimmer-summary"><span>{{ ui.output }} <strong data-value="expected-duration">{{ formatTime(expectedDuration) }}</strong></span><span>{{ ui.outputFormat }} <strong>{{ outputFormat }}</strong></span></div>
           <p v-if="!expectedDuration" class="trimmer-error" role="alert">{{ ui.emptyOutput }}</p>
           <div class="trimmer-actions">
-            <UButton type="button" color="neutral" variant="outline" :icon="previewing ? 'i-lucide-pause' : 'i-lucide-play'" :disabled="!expectedDuration || !!inputError" data-action="preview" @click="previewTrim">{{ previewing ? ui.stopPreview : ui.preview }}</UButton>
-            <UButton type="submit" color="neutral" icon="i-lucide-scissors" :disabled="!canExport" data-action="trim">{{ ui.trim }}</UButton>
+            <UButton type="button" color="neutral" variant="outline" :icon="previewing ? 'i-lucide-pause' : 'i-lucide-play'" :disabled="!expectedDuration || !!inputError" data-action="preview" data-agent-id="preview" @click="previewTrim">{{ previewing ? ui.stopPreview : ui.preview }}</UButton>
+            <UButton type="submit" color="neutral" icon="i-lucide-scissors" :disabled="!canExport" data-action="trim" data-agent-id="submit">{{ ui.trim }}</UButton>
           </div>
           <p class="trimmer-note">{{ ui.previewHint }}</p>
         </fieldset>
@@ -231,7 +298,7 @@ onBeforeUnmount(() => { cancelAnimationFrame(previewFrame); previewGeneration++ 
       <section v-if="busy" class="trimmer-status trimmer-card" aria-live="polite" :aria-label="ui.progress">
         <p>{{ t(`pages.trimmer.${stage}`) }}</p>
         <progress :aria-label="ui.progress" />
-        <UButton color="neutral" variant="outline" data-action="cancel" @click="stopPreview(); cancel()">{{ t('common.cancel') }}</UButton>
+        <UButton color="neutral" variant="outline" data-action="cancel" data-agent-id="cancel" @click="stopPreview(); cancel()">{{ t('common.cancel') }}</UButton>
       </section>
       <div v-if="error && !busy" class="trimmer-error-block" role="alert" :data-trim-error="error">
         <p class="trimmer-error">{{ t(`pages.trimmer.errors.${error}`, { size: limitLabel }) }}</p>
@@ -241,7 +308,7 @@ onBeforeUnmount(() => { cancelAnimationFrame(previewFrame); previewGeneration++ 
       <UButton v-if="file && !source && !busy && phase === 'cancelled'" color="neutral" variant="outline" data-action="retry" @click="retry">{{ t('common.tryAgain') }}</UButton>
       <p v-else-if="phase === 'ready'" class="trimmer-note" role="status">{{ ui.ready }}</p>
 
-      <section v-if="result" class="trimmer-card trimmer-result" aria-labelledby="trim-result-heading" :data-stale="stale">
+      <section v-if="result" class="trimmer-card trimmer-result" aria-labelledby="trim-result-heading" :data-stale="stale" :data-agent-id="outcome ? 'result' : undefined" v-bind="resultBinding">
         <div class="trimmer-file-row"><div class="trimmer-file-title"><h2 id="trim-result-heading">{{ ui.result }}</h2><p translate="no" :title="result.name">{{ result.name }}</p></div><span class="trimmer-complete" role="status">{{ ui.completed }}</span></div>
         <div class="trimmer-stage"><VideoSourcePreview ref="outputPlayer" :file="result.file" :muted="false" :label="ui.result" @play="stopPreview" @error="error = 'output'" /></div>
         <p class="trimmer-note">{{ ui.resultNote }}</p>
@@ -254,18 +321,18 @@ onBeforeUnmount(() => { cancelAnimationFrame(previewFrame); previewGeneration++ 
         <div class="trimmer-source-ranges"><span>{{ ui.actualRange }}</span><span v-for="(segment, index) in result.segments" :key="index" translate="no">{{ formatTime(segment.start) }} – {{ formatTime(segment.end) }}</span></div>
         <p v-if="stale" class="trimmer-notice" role="status">{{ ui.stale }}</p>
         <p v-else-if="result.mode === 'fast'" class="trimmer-note">{{ ui.fastHint }}</p>
-        <UButton color="neutral" icon="i-lucide-download" :disabled="stale || busy" data-action="download" @click="download">{{ ui.download }}</UButton>
+        <UButton color="neutral" icon="i-lucide-download" :disabled="!validResult" data-action="download" :data-agent-id="outcome ? 'download' : undefined" v-bind="resultBinding" @click="download">{{ ui.download }}</UButton>
       </section>
-      <UButton v-if="file" class="trimmer-reset" color="neutral" variant="ghost" icon="i-lucide-rotate-ccw" data-action="reset" @click="resetTool">{{ ui.reset }}</UButton>
+      <UButton v-if="file" class="trimmer-reset" color="neutral" variant="ghost" icon="i-lucide-rotate-ccw" data-action="reset" data-agent-id="reset" @click="resetTool">{{ ui.reset }}</UButton>
     </div>
 
-    <div class="trimmer-content">
+    <div v-if="!isAgentMode" class="trimmer-content">
       <section><h2>{{ content.introTitle }}</h2><p>{{ content.introBody }}</p></section>
       <section><h2>{{ content.howTitle }}</h2><p>{{ content.howBody }}</p></section>
       <section><h2>{{ content.faqTitle }}</h2><div v-for="(item, id) in content.faq" :key="id"><h3>{{ item.question }}</h3><p>{{ item.answer }}</p></div></section>
     </div>
-    <ToolsFacts id="video-trimmer" :omit="['how']" />
-    <ToolsGuide id="video-trimmer" :related-title="ui.related" />
+    <ToolsFacts v-if="!isAgentMode" id="video-trimmer" :omit="['how']" />
+    <ToolsGuide v-if="!isAgentMode" id="video-trimmer" :related-title="ui.related" />
   </ToolsTransformToolPage>
 </template>
 

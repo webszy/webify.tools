@@ -52,9 +52,13 @@ function error(status: number, message: string, code: number = Code.InvalidReque
     { status, headers: status === 405 ? { Allow: 'POST' } : {} })
 }
 
+function loopback(url: URL) {
+  return ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
+}
+
 function allowed(origin: string | null, url: URL) {
   return origin === null || origin === 'https://webify.tools'
-    || (['localhost', '127.0.0.1', '[::1]'].includes(url.hostname) && origin === url.origin)
+    || (loopback(url) && origin === url.origin)
 }
 
 // The SDK's body reader has a byte cap but no cancellation hook. Read once
@@ -172,7 +176,7 @@ async function dispatch(request: Request, maxBytes: number, signal: AbortSignal,
   }
 
   signal.throwIfAborted()
-  const handler = createHandler(maxBytes)
+  const handler = createHandler(maxBytes, loopback(new URL(request.url)))
   const close = () => { void handler.close() }
   signal.addEventListener('abort', close, { once: true })
   try {

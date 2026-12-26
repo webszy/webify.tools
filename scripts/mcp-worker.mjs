@@ -11,7 +11,7 @@ const list = 'webify_list_tools'
 const lookup = 'webify_get_execution_recipe'
 const toolId = 'compress-image'
 const report = {}
-const dir = '.cache/mcp-phase5'
+const dir = '.cache/mcp-phase7'
 await mkdir(dir, { recursive: true })
 const bytes = value => Buffer.byteLength(JSON.stringify(value))
 const endpoint = origin => new URL('/api/mcp', origin)
@@ -59,7 +59,7 @@ async function connect(origin, mode) {
     if (legacy) assert.deepEqual(result.content, [{ type: 'text', text: JSON.stringify(data) }])
     else assert.deepEqual(result.content, [])
     if (name === lookup) {
-      const expected = getExecutionRecipe(toolId, args.locale ?? 'en')
+      const expected = getExecutionRecipe(args.toolId, args.locale ?? 'en')
       assert.ok(expected.ok)
       assert.deepEqual(validateExecutionRecipe(data.recipe), expected)
       assert.deepEqual(data, { url: 'https://webify.tools' + expected.recipe.page.path + '?mode=agent', recipe: expected.recipe })
@@ -91,8 +91,16 @@ async function connect(origin, mode) {
       assert.deepEqual(tool.annotations, { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false })
     }
     const cards = await call(list, {})
-    assert.deepEqual(cards.tools.map(t => t.toolId), [toolId])
-    const [card] = cards.tools
+    const ids = ['compress-image', 'resize-image', 'convert-image', 'merge-pdf', 'exif-viewer', 'video-trimmer']
+    assert.deepEqual(cards.tools.map(t => t.toolId).sort(), ids.sort())
+    evidence.recipes = {}
+    for (const item of cards.tools) {
+      if (item.toolId === toolId) continue
+      const data = await call(lookup, { toolId: item.toolId })
+      assert.equal(item.url, data.url)
+      evidence.recipes[item.toolId] = bytes(data.recipe)
+    }
+    const card = cards.tools.find(item => item.toolId === toolId)
     assert.equal(card.name, 'Compress Image')
     assert.equal(card.executionMode, 'local-browser')
     assert.equal(card.agentModeSupported, true)

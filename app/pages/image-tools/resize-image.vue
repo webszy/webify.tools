@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { positiveInteger, proportionalDimension } from '~/processing/image-transform/dimensions'
-import type { PreviewImage } from '~/components/image/types'
-import TransformToolLayout, { type TransformStatus } from '~/components/tools/TransformToolLayout.vue'
+import TransformToolLayout from '~/components/tools/TransformToolLayout.vue'
 import TransformToolPage from '~/components/tools/TransformToolPage.vue'
-import { formatImageBytes, imageCompressionError, readCompressionImageMetadata } from '~/processing/image-compression/image'
+import { formatImageBytes } from '~/processing/image-compression/image'
 import type { CompressionImageMetadata } from '~/processing/image-compression/types'
 
 definePageMeta({ layout: 'default' })
@@ -16,27 +15,21 @@ usePageSeo({
 })
 const userMessage = useUserMessage()
 
-const file = shallowRef<File | null>(null)
-const metadata = shallowRef<CompressionImageMetadata | null>(null)
-const previewUrl = ref('')
-const previewOpen = ref(false)
 const widthInput = ref('')
 const heightInput = ref('')
 const committedWidth = ref('')
 const committedHeight = ref('')
 const lockRatio = ref(true)
 const ratio = ref(1)
-const state = ref<'idle' | 'selected' | 'error'>('idle')
-const reading = ref(false)
-const error = ref('')
-const pickerArea = useTemplateRef<HTMLElement>('pickerArea')
-const { result, outputUrl, outputMeta, outputPreviewOpen, outputPreviewItems, processing, outputError, outputNotice, runTransform, cancelTransform, resetOutput, openOutputPreview, downloadImage } = useImageTransformOutput()
-const localizedOutputItems = computed(() => outputPreviewItems.value.map(item => ({ ...item, alt: t('common.processedImage') })))
-let controller: AbortController | undefined
-let generation = 0
-
-const transformStatus = computed<TransformStatus>(() => processing.value ? 'processing' : result.value ? 'success' : metadata.value ? 'ready' : 'idle')
-const formatLabel = computed(() => ({ 'image/jpeg': 'JPEG', 'image/png': 'PNG', 'image/webp': 'WebP' })[metadata.value?.mimeType ?? 'image/jpeg'])
+const {
+  workspaceBinding, resultBinding, isAgentMode, current, file, metadata, error, reading,
+  previewUrl, previewOpen, previewItems, openPreview, formatLabel, localizedOutputItems, transformStatus,
+  outputUrl, outputPreviewOpen, outputMeta, openOutputPreview, outputNotice, outputError, processing,
+  selectImage, invalidSelection, replaceImage, submit, cancelTransform, downloadImage,
+} = useImageTransformWorkspace(
+  () => ({ kind: 'resize', width: positiveInteger(widthInput.value), height: positiveInteger(heightInput.value) }),
+  { apply: applyDimensions, reset: resetDimensions },
+)
 const dimensionError = computed(() => {
   if (!metadata.value) return ''
   const widthOk = positiveInteger(widthInput.value) != null
@@ -46,24 +39,6 @@ const dimensionError = computed(() => {
   if (!heightOk) return 'Height must be a positive whole number.'
   return ''
 })
-const previewItems = computed<PreviewImage[]>(() => previewUrl.value && file.value && metadata.value ? [{
-  id: previewUrl.value,
-  src: previewUrl.value,
-  alt: t('common.originalPreview', { name: file.value.name }),
-  label: file.value.name,
-  meta: `${formatLabel.value} · ${metadata.value.width} × ${metadata.value.height} · ${formatImageBytes(file.value.size)}`,
-}] : [])
-
-watch(() => metadata.value ? file.value : null, (original, _previous, onCleanup) => {
-  if (!original) return
-  const url = URL.createObjectURL(original)
-  previewUrl.value = url
-  onCleanup(() => {
-    previewOpen.value = false
-    previewUrl.value = ''
-    URL.revokeObjectURL(url)
-  })
-}, { flush: 'sync' })
 
 function heightForWidth(width: number) {
   return proportionalDimension(width, 1 / ratio.value)
@@ -147,86 +122,14 @@ function applyDimensions(info: CompressionImageMetadata) {
   if (info.height > 0) ratio.value = info.width / info.height
 }
 
-function openPreview(event: MouseEvent) {
-  if (!previewUrl.value) return
-  if (event.currentTarget instanceof HTMLElement) event.currentTarget.focus({ preventScroll: true })
-  previewOpen.value = true
-}
-
-function reset() {
-  resetOutput()
-  generation++
-  controller?.abort()
-  controller = undefined
-  previewOpen.value = false
-  file.value = null
-  metadata.value = null
+function resetDimensions() {
   widthInput.value = ''
   heightInput.value = ''
   committedWidth.value = ''
   committedHeight.value = ''
   lockRatio.value = true
   ratio.value = 1
-  reading.value = false
-  error.value = ''
-  state.value = 'idle'
 }
-
-async function replaceImage() {
-  reset()
-  await nextTick()
-  pickerArea.value?.querySelector('button')?.focus({ preventScroll: true })
-}
-
-async function selectImage(files: File[]) {
-  const selected = files[0]
-  if (!selected) return
-  reset()
-  const token = generation
-  const current = new AbortController()
-  controller = current
-  file.value = selected
-  reading.value = true
-  state.value = 'selected'
-  try {
-    const info = await readCompressionImageMetadata(selected, current.signal)
-    if (token !== generation || current.signal.aborted) return
-    metadata.value = info
-    applyDimensions(info)
-  }
-  catch (cause) {
-    if (token !== generation || current.signal.aborted) return
-    error.value = imageCompressionError(cause, 'Unable to read this image.').message
-    file.value = null
-    metadata.value = null
-    state.value = 'error'
-  }
-  finally {
-    if (token === generation) {
-      reading.value = false
-      controller = undefined
-    }
-  }
-}
-
-function invalidSelection(selection: { code: 'type' | 'size' | 'count' }) {
-  error.value = selection.code === 'count' ? 'Choose one image at a time.' : 'Unsupported image format. Choose a JPEG, PNG, or WebP.'
-  state.value = 'error'
-}
-
-watch([() => positiveInteger(widthInput.value), () => positiveInteger(heightInput.value)], () => {
-  if (!result.value && !processing.value && !outputError.value) return
-  const changed = result.value || processing.value
-  resetOutput()
-  if (changed) outputNotice.value = 'Settings changed. Process again before downloading.'
-}, { flush: 'sync' })
-
-async function resizeImage() {
-  if (!file.value || !metadata.value || reading.value || processing.value || dimensionError.value) return
-  await runTransform({ kind: 'resize', file: file.value, width: positiveInteger(widthInput.value)!, height: positiveInteger(heightInput.value)! })
-}
-
-onBeforeUnmount(reset)
 </script>
 
 <template>
@@ -237,16 +140,20 @@ onBeforeUnmount(reset)
     category-path="/image-tools"
   >
     <TransformToolLayout
+      agent-regions
+      data-agent-tool="resize-image"
+      v-bind="workspaceBinding"
       :input-label="t('pages.compress.original')"
       :output-label="t('pages.resize.output')"
       :status="transformStatus"
-      :animate-ready="state === 'selected' && !error"
+      :animate-ready="Boolean(file && !error)"
       role="region"
       :aria-label="t('pages.resize.workspace')"
     >
       <template #input>
         <div v-if="!file" ref="pickerArea" class="tool-page-picker">
           <FilePicker
+            :agent-ids="{ input: 'source-file', trigger: 'choose-file' }"
             accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
             :primary-text="t('pages.resize.drop')"
             :multiple="false"
@@ -257,7 +164,7 @@ onBeforeUnmount(reset)
           />
         </div>
         <div v-else class="tool-page-stage" :aria-busy="reading">
-          <button v-if="previewUrl" type="button" class="tool-page-zoom" :aria-label="t('common.previewOriginalNamed', { name: file.name })" @click="openPreview">
+          <button v-if="previewUrl" data-agent-id="preview-source" type="button" class="tool-page-zoom" :aria-label="t('common.previewOriginalNamed', { name: file.name })" @click="openPreview">
             <ImageLoader :src="previewUrl" :alt="t('common.originalPreview', { name: file.name })" fit="contain" />
           </button>
           <div v-else class="tool-page-placeholder"><p>{{ t('common.readingImage') }}</p></div>
@@ -267,7 +174,7 @@ onBeforeUnmount(reset)
         <template v-if="file">
           <div class="tool-page-file-row">
             <h3 :title="file.name">{{ file.name }}</h3>
-            <button type="button" class="tool-page-button tool-page-button-quiet tool-page-file-action" @click="replaceImage">
+            <button type="button" class="tool-page-button tool-page-button-quiet tool-page-file-action" data-agent-id="replace" @click="replaceImage">
               <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />{{ t('common.replaceImage') }}
             </button>
           </div>
@@ -277,7 +184,7 @@ onBeforeUnmount(reset)
       </template>
       <template #output>
         <div class="tool-page-stage" :aria-busy="processing">
-          <button v-if="outputUrl" type="button" class="tool-page-zoom" :aria-label="t('common.previewProcessed')" @click="openOutputPreview">
+          <button v-if="outputUrl" data-agent-id="preview" type="button" class="tool-page-zoom" :aria-label="t('common.previewProcessed')" @click="openOutputPreview">
             <ImageLoader :src="outputUrl" :alt="t('common.processedImage')" fit="contain" />
           </button>
           <div v-else class="tool-page-placeholder">
@@ -287,10 +194,10 @@ onBeforeUnmount(reset)
         </div>
       </template>
       <template #output-meta>
-        <p class="tool-page-file-meta">{{ outputMeta ? userMessage(outputMeta) : t('pages.resize.waiting') }}</p>
+        <p class="tool-page-file-meta" :data-agent-id="current ? 'result' : undefined" v-bind="resultBinding">{{ outputMeta ? userMessage(outputMeta) : t('pages.resize.waiting') }}</p>
       </template>
       <template #controls>
-        <form :aria-label="t('pages.resize.settings')" @submit.prevent="resizeImage">
+        <form :aria-label="t('pages.resize.settings')" @submit.prevent="submit">
           <div class="tool-page-control-bar">
             <fieldset :disabled="!metadata || reading || processing" class="tool-page-settings">
               <legend class="sr-only">{{ t('pages.resize.dimensions') }}</legend>
@@ -298,6 +205,7 @@ onBeforeUnmount(reset)
                 <label class="tool-page-dimension" for="resize-width">{{ t('pages.resize.width') }}
                   <input
                     id="resize-width"
+                    data-agent-id="width"
                     :value="widthInput"
                     type="number"
                     inputmode="numeric"
@@ -313,6 +221,7 @@ onBeforeUnmount(reset)
                 <label class="tool-page-dimension" for="resize-height">{{ t('pages.resize.height') }}
                   <input
                     id="resize-height"
+                    data-agent-id="height"
                     :value="heightInput"
                     type="number"
                     inputmode="numeric"
@@ -326,18 +235,18 @@ onBeforeUnmount(reset)
                   >
                 </label>
                 <label class="tool-page-lock">
-                  <input v-model="lockRatio" type="checkbox" @change="onLockChange">
+                  <input v-model="lockRatio" data-agent-id="lock-ratio" type="checkbox" @change="onLockChange">
                   {{ t('pages.resize.lock') }}
                 </label>
               </div>
               <span id="resize-ratio-note" class="sr-only">{{ lockRatio ? t('pages.resize.locked') : t('pages.resize.unlocked') }}</span>
             </fieldset>
             <div class="tool-page-actions">
-              <button type="submit" class="tool-page-button tool-page-button-primary" :disabled="!metadata || reading || processing || Boolean(dimensionError)">
+              <button data-agent-id="submit" type="submit" class="tool-page-button tool-page-button-primary" :disabled="!metadata || reading || processing || Boolean(dimensionError)">
                 <UIcon name="i-lucide-ratio" aria-hidden="true" />{{ processing ? t('common.processing') : t('pages.resize.action') }}
               </button>
-              <button v-if="processing" type="button" class="tool-page-button tool-page-button-quiet" @click="cancelTransform">{{ t('common.cancel') }}</button>
-              <button v-if="result" type="button" class="tool-page-button tool-page-button-quiet" @click="downloadImage">
+              <button v-if="processing" data-agent-id="cancel" type="button" class="tool-page-button tool-page-button-quiet" @click="cancelTransform">{{ t('common.cancel') }}</button>
+              <button v-if="current" data-agent-id="download" v-bind="resultBinding" type="button" class="tool-page-button tool-page-button-quiet" @click="downloadImage">
                 <UIcon name="i-lucide-download" aria-hidden="true" />{{ t('common.download') }}
               </button>
             </div>
@@ -350,12 +259,12 @@ onBeforeUnmount(reset)
       </template>
     </TransformToolLayout>
 
-    <ToolsFacts id="resize-image" />
-    <ToolsGuide id="resize-image" />
+    <ToolsFacts v-if="!isAgentMode" id="resize-image" />
+    <ToolsGuide v-if="!isAgentMode" id="resize-image" />
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems" />
     <ImagePreviewer v-model:open="outputPreviewOpen" :items="localizedOutputItems">
       <template #actions>
-        <button type="button" class="tool-page-button tool-page-button-primary" @click.stop="downloadImage">{{ t('common.download') }}</button>
+        <button v-if="current" type="button" data-agent-id="preview-download" v-bind="resultBinding" class="tool-page-button tool-page-button-primary" @click.stop="downloadImage">{{ t('common.download') }}</button>
       </template>
     </ImagePreviewer>
   </TransformToolPage>

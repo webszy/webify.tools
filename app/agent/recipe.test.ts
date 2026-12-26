@@ -13,6 +13,7 @@ import { compressImageMetadata as metadata } from './tools/compress-image'
 function lookup(locale = 'en') {
   const result = getExecutionRecipe(metadata.toolId, locale)
   assert.ok(result.ok)
+  assert.equal(result.recipe.toolId, 'compress-image')
   return result.recipe
 }
 
@@ -34,7 +35,7 @@ test('lookup binds a single local tool to the canonical Agent Mode URL in each l
     assert.deepEqual(validateExecutionRecipe(JSON.parse(serialized)), { ok: true, recipe })
   }
   for (const id of [...tools.map(item => item.id), '', 'missing', '__proto__']) {
-    if (id !== tool.id) assert.deepEqual(getExecutionRecipe(id, 'en'), { ok: false, error: 'unsupported_tool' }, id)
+    if (!['compress-image', 'resize-image', 'convert-image', 'merge-pdf', 'exif-viewer', 'video-trimmer'].includes(id)) assert.deepEqual(getExecutionRecipe(id, 'en'), { ok: false, error: 'unsupported_tool' }, id)
   }
   for (const code of ['', 'fr', 'en?mode=agent', '../en', '//example.invalid']) {
     assert.deepEqual(getExecutionRecipe(tool.id, code), { ok: false, error: 'unsupported_locale' })
@@ -68,6 +69,7 @@ test('mutating returned data cannot grant capabilities or change the reviewed de
   Reflect.set(recipe.parameters.quality, 'max', compressionQuality.max + 1)
   Reflect.set(recipe.requiredCapabilities, 0, 'unknown')
   assert.deepEqual(result.recipe, original)
+  assert.equal(result.recipe.toolId, 'compress-image')
   Reflect.set(result.recipe.output.outcomes, 0, 'unknown')
   assert.deepEqual(lookup(), original)
   assert.deepEqual(metadata.parameters, original.parameters)
@@ -156,4 +158,56 @@ test('quality uses real codec limits and never coerces or silently drops caller 
     }
   }
   assert.deepEqual(resolveQuality('image/gif'), { ok: false, error: 'invalid_input' })
+})
+
+test('schema 2 binds each ordered program and explicitly rejects unsupported host versions', async () => {
+  assert.equal(validateExecutionRecipe(lookup(), ['1']).ok, true)
+  for (const id of ['resize-image', 'convert-image', 'merge-pdf', 'exif-viewer', 'video-trimmer']) {
+    const found = getExecutionRecipe(id, 'en')
+    assert.ok(found.ok)
+    const { recipe } = found
+    const example = await readFile(new URL('../../docs/mcp/' + id + '.recipe.json', import.meta.url), 'utf8')
+    assert.deepEqual(JSON.parse(example), recipe)
+    assert.equal(recipe.schemaVersion, '2')
+    assert.equal(recipe.recipeVersion, '1.0.0')
+    assert.equal(recipe.contractVersion, '1')
+    assert.deepEqual(validateExecutionRecipe(recipe, ['1']), { ok: false, error: 'unsupported_schema_version' })
+    assert.deepEqual(validateExecutionRecipe({ ...recipe, schemaVersion: '1' }), { ok: false, error: 'unsupported_schema_version' })
+    assert.deepEqual(validateExecutionRecipe(JSON.parse(JSON.stringify(recipe)), ['2']), found)
+    for (const change of [
+      { page: { ...recipe.page, path: '/en/image-tools/compress-image' } },
+      { inputs: { ...recipe.inputs, path: '/private' } },
+      { parameters: { ...recipe.parameters, command: 'unsafe' } },
+      { requiredCapabilities: recipe.requiredCapabilities.slice(1) },
+      { steps: recipe.steps.slice(1) }, { steps: [...recipe.steps].reverse() },
+      { steps: recipe.steps.map(step => step.action === 'navigate' ? { ...step, redirects: true } : step) },
+      { steps: recipe.steps.map(step => step.action === 'wait_for' ? { ...step, timeoutMs: 0 } : step) },
+      { steps: recipe.steps.map(step => step.action === 'verify' ? { action: 'evaluate' } : step) },
+      { output: { ...recipe.output, overwrite: true } }, { onStop: { ...recipe.onStop, retry: true } },
+    ]) assert.equal(validateExecutionRecipe({ ...recipe, ...change }).ok, false, id)
+  }
+})
+
+test('schema 2 rejects changes to tool-specific business and privacy constraints', () => {
+  for (const [id, from, to] of [
+    ['resize-image', '"onConflict":"stop"', '"onConflict":"ignore"'],
+    ['convert-image', '"whiteBackground"', '"preserve"'],
+    ['convert-image', '"image/webp"', '"image/gif"'],
+    ['merge-pdf', '"ordered":true', '"ordered":false'],
+    ['merge-pdf', '"encrypted":false', '"encrypted":true'],
+    ['merge-pdf', '"expandDirectories":false', '"expandDirectories":true'],
+    ['merge-pdf', '"everyPageInRequestedOrder"', '"pageCount"'],
+    ['exif-viewer', '"snapshots":false', '"snapshots":true'],
+    ['exif-viewer', '"Model"', '"GPSLatitude"'],
+    ['exif-viewer', '"read_result"', '"download"'],
+    ['video-trimmer', '"milliseconds"', '"seconds"'],
+    ['video-trimmer', '"cancelTarget":"cancel"', '"cancelTarget":"submit"'],
+    ['video-trimmer', '"frameAccurate":false', '"frameAccurate":true'],
+  ] as const) {
+    const found = getExecutionRecipe(id, 'en')
+    assert.ok(found.ok)
+    const text = JSON.stringify(found.recipe)
+    assert.ok(text.includes(from))
+    assert.deepEqual(validateExecutionRecipe(JSON.parse(text.replace(from, to))), { ok: false, error: 'invalid_recipe' })
+  }
 })

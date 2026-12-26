@@ -1,4 +1,29 @@
 {
-  "entries": [],
-  "tokenRecords": []
+  "entries": [
+    {
+      "id": "webify-mcp-multi-tool-recipes",
+      "date": null,
+      "title": "Added Webify MCP recipes for five more tools",
+      "description": "Locally verified Resize Image, Image Converter, Merge PDF, EXIF Viewer, and Video Trimmer in Agent Mode. The existing Compress Image recipe remains compatible.",
+      "url": "/mcp",
+      "type": "improved"
+    }
+  ],
+  "tokenRecords": [
+    {
+      "id": "codex-mcp-phase-7-multi-tool-20261226",
+      "entryIds": [
+        "webify-mcp-multi-tool-recipes"
+      ],
+      "agent": "Codex",
+      "model": "gpt-6.3-astra",
+      "reasoningEffort": "ultra",
+      "source": "Codex token_count + CLI turn.completed.usage",
+      "tokens": {
+        "input": 36910173,
+        "output": 111552,
+        "cached": 36236174
+      }
+    }
+  ]
 }

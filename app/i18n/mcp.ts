@@ -88,7 +88,7 @@ const en = {
     { question: 'Which setup has been tested?', answer: 'Codex CLI used Playwright MCP with local Chrome through a restricted host. The host verified the destination, file permissions, download and saved image.' },
     { question: 'Does using a recipe save tokens?', answer: 'It depends on the workflow. The agent may inspect fewer pages, but the recipe and tool responses also count toward the total.' },
     { question: 'What happens if my agent uses a cloud browser?', answer: 'Processing happens where the browser runs. A cloud provider may receive your files and results. Check its storage, logging and deletion policies before sharing files.' },
-    { question: 'Is Webify MCP available now?', answer: 'Yes. The experimental preview supports only Compress Image (compress-image), one image per request. You can also use the tool directly in your browser.' },
+    { question: 'Is Webify MCP available now?', answer: 'Yes. The public preview supports only Compress Image (compress-image), one image per request. You can also use the tool directly in your browser.' },
   ],
   closing: {
     title: 'Local-first Tools for Humans and Agents.',
@@ -176,7 +176,7 @@ export const mcpCopy = {
       { question: '验证过哪些客户端和浏览器组合？', answer: '已验证 Codex CLI 通过受限宿主配合 Playwright MCP 和本地 Chrome。宿主负责核对目标网址、文件权限、下载状态和保存后的图片。' },
       { question: '使用操作步骤能节省 Token 吗？', answer: '这取决于具体任务。智能体可能减少页面检查，但操作步骤和工具响应也会计入总用量。' },
       { question: '如果我的智能体使用云端浏览器，会发生什么？', answer: '文件在浏览器所在的设备上处理。云服务商可能会接收文件和结果，使用前请查看其存储、日志和删除政策。' },
-      { question: '现在可以使用 Webify MCP 吗？', answer: '可以。实验预览仅支持压缩图片（compress-image），一次处理一张。你也可以直接在浏览器中使用该工具。' },
+      { question: '现在可以使用 Webify MCP 吗？', answer: '可以。公开预览目前仅支持压缩图片（compress-image），一次处理一张。你也可以直接在浏览器中使用该工具。' },
     ],
     closing: {
       title: '为用户和智能体设计的本地优先工具',
@@ -261,7 +261,7 @@ export const mcpCopy = {
       { question: '已驗證哪些用戶端與瀏覽器組合？', answer: '已驗證 Codex CLI 透過受限主程式搭配 Playwright MCP 和本機 Chrome。主程式負責確認目標網址、檔案權限、下載狀態和儲存後的圖片。' },
       { question: '操作步驟可以節省 Token 嗎？', answer: '這取決於工作內容。代理程式可能減少檢視頁面的次數，但操作步驟和工具回應也會計入總用量。' },
       { question: '如果代理程式使用雲端瀏覽器，會發生什麼事？', answer: '檔案會在瀏覽器所在的裝置上處理。雲端服務供應商可能收到檔案與結果，使用前請先查看其儲存、記錄與刪除政策。' },
-      { question: '現在可以使用 Webify MCP 嗎？', answer: '可以。實驗預覽版僅支援壓縮圖片（compress-image），一次處理一張。你也可以直接在瀏覽器中使用這項工具。' },
+      { question: '現在可以使用 Webify MCP 嗎？', answer: '可以。公開預覽版目前僅支援壓縮圖片（compress-image），一次處理一張。你也可以直接在瀏覽器中使用這項工具。' },
     ],
     closing: {
       title: '為使用者和代理程式打造，以本機處理為優先',
@@ -346,7 +346,7 @@ export const mcpCopy = {
       { question: 'どの組み合わせで検証しましたか？', answer: 'Codex CLI、Playwright MCP、手元の Chrome を権限を制限したホストで検証しました。ホストが接続先とファイルの権限、ダウンロードの完了、保存した画像を確認します。' },
       { question: '操作手順を使うとトークンを節約できますか？', answer: '作業によって異なります。ページの確認回数が減る場合もありますが、手順やツールの応答も総使用量に含まれます。' },
       { question: 'エージェントがクラウドブラウザーを使うとどうなりますか？', answer: '処理はブラウザーが動いている環境で行われます。クラウド事業者にファイルや結果が渡る可能性があるため、保存やログの記録、削除に関する方針を事前に確認してください。' },
-      { question: 'Webify MCP は今すぐ使えますか？', answer: 'はい。試験公開の対象は画像圧縮（compress-image）だけで、一度に処理できるのは 1 枚です。ブラウザーから直接使うこともできます。' },
+      { question: 'Webify MCP は今すぐ使えますか？', answer: 'はい。現在、公開プレビューの対象は画像圧縮（compress-image）だけで、一度に処理できるのは 1 枚です。ブラウザーから直接使うこともできます。' },
     ],
     closing: {
       title: '人にもエージェントにも、ローカル処理を優先するツールを。',
@@ -431,7 +431,7 @@ export const mcpCopy = {
       { question: '¿Qué combinación se ha probado?', answer: 'Probamos Codex CLI con Playwright MCP y Chrome local en un entorno restringido. Este entorno verificó el destino, los permisos, la descarga y la imagen guardada.' },
       { question: '¿Las instrucciones ahorran tokens?', answer: 'Depende de la tarea. El agente puede inspeccionar menos la página, pero las instrucciones y las respuestas de las herramientas también cuentan para el total.' },
       { question: '¿Qué ocurre si mi agente usa un navegador en la nube?', answer: 'El procesamiento se realiza donde se ejecuta el navegador. El proveedor de la nube podría recibir tus archivos y resultados. Consulta sus políticas de almacenamiento, registro y eliminación antes de compartir archivos.' },
-      { question: '¿Ya está disponible Webify MCP?', answer: 'Sí. La vista previa experimental solo admite Comprimir imagen (compress-image), una imagen a la vez. También puedes usar la herramienta directamente en el navegador.' },
+      { question: '¿Ya está disponible Webify MCP?', answer: 'Sí. La vista previa pública solo admite Comprimir imagen (compress-image), una imagen a la vez. También puedes usar la herramienta directamente en el navegador.' },
     ],
     closing: {
       title: 'Herramientas que priorizan el procesamiento local, para personas y agentes',

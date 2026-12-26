@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { agentContractVersion, type AgentErrorCode, type AgentToolState } from '~/agent/contract'
 import { formatImageBytes } from '~/processing/image-compression/image'
 import { ProcessingError } from '~/processing/errors'
 import { MergePdfProcessor } from '~/processing/merge-pdf/processor'
@@ -7,34 +8,50 @@ import type { ProcessingProgress } from '~/processing/types'
 
 definePageMeta({ layout: 'default' })
 const { t, tp, localePath } = useI18n()
+const { mode, isAgentMode } = useAgentMode()
 const tool = useLocalizedTool('merge-pdf')
 const category = useCategoryCopy('document-tools')
 usePageSeo({
   title: () => tool.value.seoTitle,
   description: () => tool.value.seoDescription,
 })
-useBreadcrumbStructuredData(() => [
-  { name: t('common.home'), path: localePath('/') },
-  { name: category.value.name, path: localePath('/document-tools') },
-  { name: tool.value.name, path: localePath('/document-tools/merge-pdf') },
-])
+if (!isAgentMode.value) {
+  useBreadcrumbStructuredData(() => [
+    { name: t('common.home'), path: localePath('/') },
+    { name: category.value.name, path: localePath('/document-tools') },
+    { name: tool.value.name, path: localePath('/document-tools/merge-pdf') },
+  ])
+}
 const userMessage = useUserMessage()
 
 interface MergeItem {
-  id: string
+  id: number
   file: File
   pageCount: number | null
   error: string
+  errorCode?: AgentErrorCode
   reading: boolean
 }
 
+interface MergeExecution {
+  id: number
+  inputRevision: number
+  order: string
+}
+
 interface MergeReady {
+  task: MergeExecution
   url: string
   pageCount: number
   size: number
 }
 
 const items = shallowRef<MergeItem[]>([])
+const mounted = ref(false)
+const inputRevision = ref(0)
+const execution = shallowRef<MergeExecution>()
+const cancelled = ref(false)
+const invalidSelection = ref(false)
 const result = shallowRef<MergeReady | null>(null)
 const processing = ref(false)
 const progress = ref<ProcessingProgress>({ value: 0 })
@@ -46,7 +63,7 @@ const pickerArea = useTemplateRef<HTMLElement>('pickerArea')
 const list = useTemplateRef<HTMLElement>('list')
 const addInput = useTemplateRef<HTMLInputElement>('addInput')
 const merger = new MergePdfProcessor()
-const reads = new Map<string, AbortController>()
+const reads = new Map<number, AbortController>()
 let controller: AbortController | undefined
 let generation = 0
 let localId = 0
@@ -70,9 +87,40 @@ const canMerge = computed(() => !processing.value && items.value.length >= 2 && 
 const resultMeta = computed(() => result.value ? `${tp('common.pageCount', result.value.pageCount)} · ${formatImageBytes(result.value.size)}` : '')
 const showProgress = computed(() => processing.value && progress.value.stage === 'combining' && progress.value.value > 0 && progress.value.value < 1)
 
-function createId() {
-  localId += 1
-  return globalThis.crypto?.randomUUID?.() ?? `pdf-${localId}`
+const order = computed(() => items.value.map(item => item.id).join(','))
+const isResultValid = computed(() => !!result.value && result.value.task === execution.value
+  && result.value.task.inputRevision === inputRevision.value && result.value.task.order === order.value
+  && result.value.pageCount === pageTotal.value && canMerge.value)
+const agentError = computed<AgentErrorCode | undefined>(() => {
+  if (invalidSelection.value) return 'unsupported_format'
+  if (actionError.value) return 'processing_failed'
+  if (needsAnother.value) return 'invalid_input'
+  return items.value.find(item => item.errorCode)?.errorCode
+})
+const agentState = computed<AgentToolState>(() => {
+  if (!mounted.value) return 'mounting'
+  if (agentError.value) return 'error'
+  if (items.value.some(item => item.reading)) return 'reading'
+  if (processing.value) return 'processing'
+  if (cancelled.value) return 'cancelled'
+  if (isResultValid.value) return 'completed'
+  return canMerge.value ? 'ready' : 'idle'
+})
+const resultBinding = computed(() => {
+  const output = result.value
+  if (!output || !isResultValid.value) return {}
+  return {
+    'data-agent-input-revision': output.task.inputRevision,
+    'data-agent-execution-id': output.task.id,
+    'data-agent-applied-order': output.task.order,
+    'data-agent-page-count': output.pageCount,
+    'data-agent-outcome': 'merged',
+  }
+})
+
+function guardDownload(event: MouseEvent) {
+  const link = event.currentTarget
+  if (!isResultValid.value || !(link instanceof HTMLAnchorElement) || link.href !== result.value?.url) event.preventDefault()
 }
 
 function messageFor(cause: unknown, fallback: string) {
@@ -92,6 +140,7 @@ function clearResult() {
 
 function cancelMerge() {
   if (!processing.value && !controller) return
+  cancelled.value = true
   generation += 1
   controller?.abort()
   controller = undefined
@@ -100,22 +149,30 @@ function cancelMerge() {
 }
 
 function onListEdited() {
+  inputRevision.value++
   clearResult()
   actionError.value = ''
   cancelMerge()
+  cancelled.value = false
+  invalidSelection.value = false
 }
 
-function stopRead(id: string) {
+function rejectSelection() {
+  onListEdited()
+  invalidSelection.value = true
+}
+
+function stopRead(id: number) {
   reads.get(id)?.abort()
   reads.delete(id)
 }
 
-function patch(id: string, partial: Partial<MergeItem>) {
+function patch(id: number, partial: Partial<MergeItem>) {
   if (!items.value.some(item => item.id === id)) return
   items.value = items.value.map(item => item.id === id ? { ...item, ...partial } : item)
 }
 
-async function readItem(id: string, file: File) {
+async function readItem(id: number, file: File) {
   stopRead(id)
   const current = new AbortController()
   reads.set(id, current)
@@ -126,7 +183,9 @@ async function readItem(id: string, file: File) {
   }
   catch (cause) {
     if (reads.get(id) !== current || current.signal.aborted) return
-    patch(id, { reading: false, pageCount: null, error: messageFor(cause, PDF_UNREADABLE_MESSAGE) })
+    const code = cause instanceof ProcessingError ? cause.code : undefined
+    const errorCode = code === 'unsupported-format' ? 'unsupported_format' : code === 'invalid-input' ? 'invalid_input' : 'input_read_failed'
+    patch(id, { reading: false, pageCount: null, error: messageFor(cause, PDF_UNREADABLE_MESSAGE), errorCode })
   }
   finally {
     if (reads.get(id) === current) reads.delete(id)
@@ -136,7 +195,7 @@ async function readItem(id: string, file: File) {
 function addFiles(files: File[]) {
   if (!files.length) return
   onListEdited()
-  const added = files.map(file => ({ id: createId(), file, pageCount: null as number | null, error: '', reading: true }))
+  const added = files.map(file => ({ id: ++localId, file, pageCount: null, error: '', reading: true }))
   items.value = [...items.value, ...added]
   for (const item of added) void readItem(item.id, item.file)
 }
@@ -169,7 +228,7 @@ async function move(index: number, direction: -1 | 1) {
   ;(preferred ?? fallback)?.focus()
 }
 
-async function removeItem(id: string) {
+async function removeItem(id: number) {
   stopRead(id)
   onListEdited()
   items.value = items.value.filter(item => item.id !== id)
@@ -209,6 +268,9 @@ function onDragEnd() {
 
 async function merge() {
   if (!canMerge.value) return
+  const task = { id: (execution.value?.id ?? 0) + 1, inputRevision: inputRevision.value, order: order.value }
+  execution.value = task
+  cancelled.value = false
   const token = ++generation
   controller?.abort()
   const current = new AbortController()
@@ -224,17 +286,23 @@ async function merge() {
       onProgress: (value) => { if (token === generation && !current.signal.aborted) progress.value = value },
     })
     if (token !== generation || current.signal.aborted) return
+    if (task.inputRevision !== inputRevision.value || task.order !== order.value || output.pageCount !== pageTotal.value) {
+      throw new ProcessingError('processing-failed')
+    }
     const blob = new Blob([new Uint8Array(output.bytes)], { type: 'application/pdf' })
     const url = URL.createObjectURL(blob)
     if (token !== generation || current.signal.aborted) {
       URL.revokeObjectURL(url)
       return
     }
-    result.value = { url, pageCount: output.pageCount, size: blob.size }
+    result.value = { task, url, pageCount: output.pageCount, size: blob.size }
   }
   catch (cause) {
     if (token !== generation) return
-    if (cause instanceof ProcessingError && cause.code === 'cancelled') return
+    if (cause instanceof ProcessingError && cause.code === 'cancelled') {
+      cancelled.value = true
+      return
+    }
     actionError.value = messageFor(cause, 'Unable to merge these PDFs.')
   }
   finally {
@@ -246,20 +314,25 @@ async function merge() {
 }
 
 function releasePage() {
+  mounted.value = false
   generation += 1
   controller?.abort()
   controller = undefined
   for (const id of [...reads.keys()]) stopRead(id)
   merger.dispose()
   clearResult()
+  items.value = []
+  execution.value = undefined
 }
 
+useAgentDocument(releasePage)
 onMounted(() => {
   const media = window.matchMedia('(hover: hover) and (pointer: fine)')
   const update = () => { canDrag.value = media.matches }
   update()
   media.addEventListener('change', update)
   removeDragMedia = () => media.removeEventListener('change', update)
+  mounted.value = true
 })
 onBeforeUnmount(() => {
   removeDragMedia?.()
@@ -269,7 +342,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="merge-tool">
-    <nav :aria-label="t('common.breadcrumb')" class="merge-breadcrumb">
+    <nav v-if="!isAgentMode" :aria-label="t('common.breadcrumb')" class="merge-breadcrumb">
       <NuxtLink :to="localePath('/')">{{ t('common.home') }}</NuxtLink>
       <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
       <NuxtLink :to="localePath('/document-tools')">{{ category.name }}</NuxtLink>
@@ -278,91 +351,115 @@ onBeforeUnmount(() => {
     </nav>
     <header class="merge-heading">
       <h1>{{ tool.name }}</h1>
-      <p>{{ tool.description }}</p>
+      <AgentModeBar v-if="isAgentMode" />
+      <p v-else>{{ tool.description }}</p>
     </header>
 
-    <div v-if="!items.length" ref="pickerArea" class="merge-entry">
-      <FilePicker
-        accept="application/pdf,.pdf"
-        :primary-text="t('pages.merge.drop')"
-        multiple
-        local-only
-        @select="addFiles"
-      />
-    </div>
+    <div
+      data-agent-tool="merge-pdf"
+      :data-agent-version="agentContractVersion"
+      :data-agent-mode="mode"
+      :data-agent-state="agentState"
+      :data-agent-error="agentError"
+      :data-agent-input-revision="inputRevision"
+      :data-agent-input-type="pageTotal ? 'application/pdf' : undefined"
+      :data-agent-execution-id="execution?.id ?? 0"
+      :data-agent-execution-revision="execution?.inputRevision"
+      :data-agent-file-count="items.length"
+      :data-agent-page-count="pageTotal"
+      :data-agent-order="order || undefined"
+      :data-agent-applied-order="execution?.inputRevision === inputRevision ? execution.order : undefined"
+      :data-agent-outcome="isResultValid ? 'merged' : undefined"
+    >
+      <div v-if="!items.length" ref="pickerArea" class="merge-entry">
+        <FilePicker
+          :agent-ids="{ input: 'source-file', trigger: 'choose-file' }"
+          accept="application/pdf,.pdf"
+          :primary-text="t('pages.merge.drop')"
+          multiple
+          local-only
+          @select="addFiles"
+          @invalid="rejectSelection"
+        />
+      </div>
 
-    <section v-else class="merge-workspace" :aria-busy="processing" :aria-label="t('pages.merge.workspace')">
-      <div class="merge-surface">
-        <ul ref="list" class="merge-list">
-          <li
-            v-for="(item, index) in items"
-            :key="item.id"
-            class="merge-row"
-            :class="{ 'is-dragging': dragFrom === index, 'is-drop': dragOver === index && dragFrom !== index, 'is-error': !!item.error }"
-            :data-row="index"
-            :draggable="canDrag"
-            @dragstart="onDragStart(index, $event)"
-            @dragover="onDragOver(index, $event)"
-            @drop="onDrop(index)"
-            @dragend="onDragEnd"
-          >
-            <span class="merge-grip" :class="{ 'is-active': canDrag }" :title="t('pages.merge.reorder')" aria-hidden="true">
-              <UIcon name="i-lucide-grip-vertical" />
-            </span>
-            <span class="merge-index">{{ index + 1 }}</span>
-            <div class="merge-main">
-              <div class="merge-name-wrap">
-                <UIcon name="i-lucide-file-text" class="merge-doc" aria-hidden="true" />
-                <p class="merge-name" :title="item.file.name">{{ item.file.name }}</p>
+      <section v-else class="merge-workspace" :aria-busy="processing" :aria-label="t('pages.merge.workspace')">
+        <div class="merge-surface">
+          <ul ref="list" class="merge-list" data-agent-id="file-list">
+            <li
+              v-for="(item, index) in items"
+              :key="item.id"
+              :data-agent-id="`file-${item.id}`"
+              :data-agent-position="index + 1"
+              :data-agent-page-count="item.pageCount"
+              :data-agent-error="item.errorCode"
+              class="merge-row"
+              :class="{ 'is-dragging': dragFrom === index, 'is-drop': dragOver === index && dragFrom !== index, 'is-error': !!item.error }"
+              :data-row="index"
+              :draggable="canDrag"
+              @dragstart="onDragStart(index, $event)"
+              @dragover="onDragOver(index, $event)"
+              @drop="onDrop(index)"
+              @dragend="onDragEnd"
+            >
+              <span class="merge-grip" :class="{ 'is-active': canDrag }" :title="t('pages.merge.reorder')" aria-hidden="true">
+                <UIcon name="i-lucide-grip-vertical" />
+              </span>
+              <span class="merge-index">{{ index + 1 }}</span>
+              <div class="merge-main">
+                <div class="merge-name-wrap">
+                  <UIcon name="i-lucide-file-text" class="merge-doc" aria-hidden="true" />
+                  <p class="merge-name" :data-agent-id="`name-${item.id}`" :title="item.file.name">{{ item.file.name }}</p>
+                </div>
+                <p v-if="item.error" class="merge-meta is-error" role="alert">{{ userMessage(item.error) }}</p>
+                <p v-else class="merge-meta">{{ pagesLabel(item) }} <span aria-hidden="true">·</span> {{ formatImageBytes(item.file.size) }}</p>
               </div>
-              <p v-if="item.error" class="merge-meta is-error" role="alert">{{ userMessage(item.error) }}</p>
-              <p v-else class="merge-meta">{{ pagesLabel(item) }} <span aria-hidden="true">·</span> {{ formatImageBytes(item.file.size) }}</p>
-            </div>
-            <div class="merge-row-actions">
-              <button type="button" class="merge-icon-button" data-move="up" :disabled="index === 0" :aria-label="t('pages.merge.moveUp', { name: item.file.name })" @click="move(index, -1)">
-                <UIcon name="i-lucide-chevron-up" aria-hidden="true" />
-              </button>
-              <button type="button" class="merge-icon-button" data-move="down" :disabled="index === items.length - 1" :aria-label="t('pages.merge.moveDown', { name: item.file.name })" @click="move(index, 1)">
-                <UIcon name="i-lucide-chevron-down" aria-hidden="true" />
-              </button>
-              <button type="button" class="merge-icon-button merge-remove" data-move="remove" :aria-label="t('pages.merge.remove', { name: item.file.name })" @click="removeItem(item.id)">
-                <UIcon name="i-lucide-x" aria-hidden="true" />
-              </button>
-            </div>
-          </li>
-        </ul>
-        <input ref="addInput" class="merge-file-input" type="file" accept="application/pdf,.pdf" multiple tabindex="-1" aria-hidden="true" @change="onAddFiles">
-        <button type="button" class="merge-add" @click="addInput?.click()">
-          <UIcon name="i-lucide-plus" aria-hidden="true" />{{ t('pages.merge.add') }}
-        </button>
-      </div>
-
-      <div class="merge-bar">
-        <p class="merge-summary">{{ summary }}</p>
-        <div class="merge-bar-actions">
-          <button type="button" class="merge-primary" :disabled="!canMerge" :aria-busy="processing" :aria-describedby="needsAnother ? 'merge-hint' : undefined" @click="merge">
-            {{ processing ? t('pages.merge.merging') : t('pages.merge.merge') }}
+              <div class="merge-row-actions">
+                <button type="button" :data-agent-id="`move-up-${item.id}`" class="merge-icon-button" data-move="up" :disabled="index === 0" :aria-label="t('pages.merge.moveUp', { name: item.file.name })" @click="move(index, -1)">
+                  <UIcon name="i-lucide-chevron-up" aria-hidden="true" />
+                </button>
+                <button type="button" :data-agent-id="`move-down-${item.id}`" class="merge-icon-button" data-move="down" :disabled="index === items.length - 1" :aria-label="t('pages.merge.moveDown', { name: item.file.name })" @click="move(index, 1)">
+                  <UIcon name="i-lucide-chevron-down" aria-hidden="true" />
+                </button>
+                <button type="button" :data-agent-id="`remove-${item.id}`" class="merge-icon-button merge-remove" data-move="remove" :aria-label="t('pages.merge.remove', { name: item.file.name })" @click="removeItem(item.id)">
+                  <UIcon name="i-lucide-x" aria-hidden="true" />
+                </button>
+              </div>
+            </li>
+          </ul>
+          <input ref="addInput" data-agent-id="add-file" class="merge-file-input" type="file" accept="application/pdf,.pdf" multiple tabindex="-1" aria-hidden="true" @change="onAddFiles">
+          <button type="button" data-agent-id="choose-add" class="merge-add" @click="addInput?.click()">
+            <UIcon name="i-lucide-plus" aria-hidden="true" />{{ t('pages.merge.add') }}
           </button>
-          <button v-if="processing" type="button" class="merge-quiet" @click="cancelMerge">{{ t('common.cancel') }}</button>
         </div>
-      </div>
-      <p v-if="needsAnother" id="merge-hint" class="merge-hint">{{ t('pages.merge.needAnother') }}</p>
-      <p v-if="processing" class="merge-status" role="status">{{ progress.message ? userMessage(progress.message) : t('pages.merge.merging') }}</p>
-      <div v-if="showProgress" class="merge-progress" aria-hidden="true"><span :style="{ transform: `scaleX(${progress.value})` }" /></div>
-      <p v-if="actionError" class="merge-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ userMessage(actionError) }}</p>
 
-      <div v-if="result" class="merge-result" role="status">
-        <div class="merge-result-copy">
-          <p class="merge-result-title">{{ t('pages.merge.ready') }}</p>
-          <p class="merge-result-meta">{{ resultMeta }}</p>
+        <div class="merge-bar">
+          <p class="merge-summary">{{ summary }}</p>
+          <div class="merge-bar-actions">
+            <button type="button" data-agent-id="submit" class="merge-primary" :disabled="!canMerge" :aria-busy="processing" :aria-describedby="needsAnother ? 'merge-hint' : undefined" @click="merge">
+              {{ processing ? t('pages.merge.merging') : t('pages.merge.merge') }}
+            </button>
+            <button v-if="processing" type="button" data-agent-id="cancel" class="merge-quiet" @click="cancelMerge">{{ t('common.cancel') }}</button>
+          </div>
         </div>
-        <a class="merge-download" :href="result.url" download="merged.pdf">
-          <UIcon name="i-lucide-download" aria-hidden="true" />{{ t('pages.merge.download') }}
-        </a>
-      </div>
-    </section>
-    <ToolsFacts id="merge-pdf" />
-    <ToolsGuide id="merge-pdf" />
+        <p v-if="needsAnother" id="merge-hint" class="merge-hint">{{ t('pages.merge.needAnother') }}</p>
+        <p v-if="processing" class="merge-status" role="status">{{ progress.message ? userMessage(progress.message) : t('pages.merge.merging') }}</p>
+        <div v-if="showProgress" class="merge-progress" aria-hidden="true"><span :style="{ transform: `scaleX(${progress.value})` }" /></div>
+        <p v-if="actionError" class="merge-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ userMessage(actionError) }}</p>
+
+        <div v-if="result && isResultValid" data-agent-id="result" v-bind="resultBinding" class="merge-result" role="status">
+          <div class="merge-result-copy">
+            <p class="merge-result-title">{{ t('pages.merge.ready') }}</p>
+            <p class="merge-result-meta">{{ resultMeta }}</p>
+          </div>
+          <a class="merge-download" data-agent-id="download" v-bind="resultBinding" :href="result.url" download="merged.pdf" @click="guardDownload">
+            <UIcon name="i-lucide-download" aria-hidden="true" />{{ t('pages.merge.download') }}
+          </a>
+        </div>
+      </section>
+    </div>
+    <ToolsFacts v-if="!isAgentMode" id="merge-pdf" />
+    <ToolsGuide v-if="!isAgentMode" id="merge-pdf" />
   </div>
 </template>
 

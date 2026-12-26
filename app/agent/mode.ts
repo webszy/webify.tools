@@ -1,13 +1,15 @@
 import { supportedLocales } from '../config/locales'
 import { tools } from '../data/tools'
 import { buildLocalePath } from '../utils/locale'
+import { registration } from './registry'
 
 export type AgentMode = 'normal' | 'agent'
 
-const compression = tools.find(tool => tool.id === 'compress-image' && tool.status === 'ready' && tool.localOnly)
-const paths = new Set(compression ? supportedLocales.map(({ code }) => buildLocalePath(code, compression.url)) : [])
+const paths = new Set(tools
+  .filter(tool => registration(tool.id) && tool.status === 'ready' && tool.localOnly)
+  .flatMap(tool => supportedLocales.map(({ code }) => buildLocalePath(code, tool.url))))
 
-/** Only the canonical, localized reference tool opts in. Never infer permissions from this value. */
+/** Match explicitly registered, localized routes only. Never infer permissions from this value. */
 export function resolveAgentMode(url: URL): AgentMode {
   if (!paths.has(url.pathname)) return 'normal'
   const modes = url.searchParams.getAll('mode')

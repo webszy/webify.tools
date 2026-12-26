@@ -6,7 +6,7 @@
 
 现有 `webify-tools` 的 [Worker 入口](../../server/worker.mjs) 仅在精确路径 `/api/mcp` 将原始请求流交给 MCP，其他请求及事件沿用 Nitro。开发服务使用 [Nuxt 路由](../../server/api/mcp.ts)，该路由在构建中拒绝直接调用。[HTTP 边界](../../server/services/mcp/http.ts) 处理来源、预算和输入白名单。[官方 SDK 适配](../../server/services/mcp/server.ts) 创建每次请求独立的 Server，处理 Streamable HTTP、版本协商、协议分帧和工具调度。[查询映射](../../server/services/mcp/catalog.ts) 复用 [Phase 4 查询与校验](../../app/agent/recipe.ts)。两个方法共用同一服务，只有 `tools` 能力。
 
-服务元数据为 `webify`、`Webify MCP`、`0.1.0`。协议版本、服务版本、Schema `1`、Recipe `1.0.0`、[Agent Contract `1`](AGENT_CONTRACT_SPEC.md) 和部署构建 ID 各自管理。匿名读取，不建立 MCP Session、Cookie、用户历史、任务队列或持久化资源。两次请求可到达不同实例。
+服务元数据为 `webify`、`Webify MCP`、`0.1.0`。协议版本、服务版本、Schema `1` / `2`、Recipe `1.0.0`、[Agent Contract `1`](AGENT_CONTRACT_SPEC.md) 和部署构建 ID 各自管理。匿名读取，不建立 MCP Session、Cookie、用户历史、任务队列或持久化资源。两次请求可到达不同实例。
 
 ## 2. 协议与 HTTP
 
@@ -25,14 +25,38 @@ GET、DELETE、PUT 返回 405 和 `Allow: POST`。旧 SDK 建立可选 GET 流�
 
 | 方法 | `arguments` | `structuredContent` |
 | --- | --- | --- |
-| `webify_list_tools` | 可省略或仅含 `locale` | `{tools: [...] }`，每项含 `toolId`、`name`、`description`、`category`、`executionMode`、`agentModeSupported`、`contractVersion`、`recipeVersion`、`availability`、`url`。不嵌入步骤。 |
+| `webify_list_tools` | 可省略或仅含 `locale` | `{tools: [...] }`，每项含 `toolId`、`name`、`description`、`category`、`executionMode`、`agentModeSupported`、`contractVersion`、`recipeVersion`、`availability`、`url`。Schema 2 的摘要还包含 `schemaVersion`。不嵌入步骤。 |
 | `webify_get_execution_recipe` | 必填 `toolId`，可选 `locale` | `{url, recipe}`。`recipe` 等于本地查询的完整定义，`url` 由固定 HTTPS 来源、已验证路径和模式合成。 |
 
-输入是封闭对象。`locale` 默认 `en`，接受 `en`、`zh-cn`、`zh-tw`、`ja`、`es`。`toolId` 是最多 64 字符的小写字母数字段，以单个连字符分隔。只开放 `compress-image`。已知 ID 可以直接查询。不能传版本、Quality、文件、路径、URL、浏览器 ID 或输出目录。未注册远程压缩操作。
+输入是封闭对象。`locale` 默认 `en`，接受 `en`、`zh-cn`、`zh-tw`、`ja`、`es`。`toolId` 是最多 64 字符的小写字母数字段，以单个连字符分隔。生产只开放 `compress-image`。已知 ID 可以直接查询，使用与列表相同的资格判断。禁止传入版本、Quality、尺寸、格式、文件及其顺序、路径、EXIF 字段或值、时间范围、URL、浏览器 ID 和输出目录。不存在远程处理操作。
 
-`tools/list` 的输出 Schema 从有效卡片和正式定义投影 JSON 字段、版本与数组长度，不重复发送完整步骤。精确的嵌套取值、顺序、参数和停止策略以 [Execution Recipe Schema 1](EXECUTION_RECIPE_SPEC.md) 为准。服务端调用 `getExecutionRecipe`，宿主另行运行 `validateExecutionRecipe` 并核对来源、路径、语言、页面、版本和授权。完整英文示例见 [compress-image.recipe.json](compress-image.recipe.json)。`url` 位于 Recipe 外层，例如 `https://webify.tools/en/image-tools/compress-image?mode=agent`。不从请求 Host 或客户端参数选择网站。
+`tools/list` 的输出 Schema 从有效卡片和正式定义投影 JSON 字段、版本与数组长度，不重复发送完整步骤。精确的嵌套取值、顺序、参数和停止策略以 [Execution Recipe 规范](EXECUTION_RECIPE_SPEC.md) 为准。服务端调用 `getExecutionRecipe`，宿主另行运行 `validateExecutionRecipe` 并核对来源、路径、语言、页面、版本和授权。完整英文示例见 [compress-image.recipe.json](compress-image.recipe.json)。`url` 位于 Recipe 外层，例如 `https://webify.tools/en/image-tools/compress-image?mode=agent`。不从请求 Host 或客户端参数选择网站。
 
 工具身份和分类来自现有注册表。只有已审查的摘要及正式 Recipe 同时存在且工具满足页面资格时才会列出。五语短摘要由单测逐项对照站点语言资源，避免将整套 SEO、FAQ 和站点语言目录引入接口。扩展工具时先完成契约、模式和版本化 Recipe，再在映射中开放该工具并补充一致性与真实交付验收。无需新增路由或远程执行方法。
+
+### 3.1 工具资格和版本边界
+
+[适配注册表](../../app/agent/registry.ts)明确列出工具、模式、DOM 版本、单工具版本、Schema 和验证状态。可发现的工具还须已就绪、仅本地处理、拥有五语卡片且通过完整 Recipe 校验。列表、直接查询和 `tools/list` 的输出结构采用相同范围。文件存在、URL 参数或客户端 Origin 都不能授予资格。
+
+| 状态 | 进程内定义检查 | 回环 MCP | 生产 MCP |
+| --- | --- | --- | --- |
+| `implemented` | 可在本地验收 | 隐藏 | 隐藏 |
+| `locally_verified` | 可用 | 可用 | 隐藏 |
+| `production_verified` | 可用 | 可用 | 可用 |
+| `disabled` | 拒绝 | 隐藏 | 隐藏 |
+
+回环范围仅适用于请求 URL 主机为 `127.0.0.1`、`localhost` 或 `[::1]` 的本机服务。正式请求以生产范围处理。只保留一个 Schema 分支时直接返回对象结构，多分支使用 `oneOf`，各分支按 `toolId.const` 区分，限定版本和步骤数。宿主另行执行完整定义校验，拒绝不支持的版本，不猜测或改写步骤。
+
+| ID | Recipe Schema | 本地宿主额外要求 |
+| --- | --- | --- |
+| `compress-image` | 1 | 质量条件、同格式与尺寸、未缩小原件回退检查 |
+| `resize-image` | 2 | 读回联动的宽高并解码验证 |
+| `convert-image` | 2 | 核对枚举对应的透明度、固定编码条件及实际输出格式 |
+| `merge-pdf` | 2 | 只允许显式有序多文件选择，核对逐页顺序 |
+| `exif-viewer` | 2 | 自动解析，仅读请求字段的文本，不需要下载或写盘权限 |
+| `video-trimmer` | 2 | 校验毫秒范围，支持等待、取消、轨道和实际片段验证 |
+
+上述五项 Schema 2 仅供本机验收。所有响应都给出正式站点的规范地址。本地测试宿主核准工具、语言、版本、路径和模式后，只允许把该路径绑定到本轮指定的回环 Worker，拒绝跳转。不得将该映射用于任意主机，也不得据此声称已完成生产验证。
 
 ## 4. 输入保护与错误
 
@@ -69,6 +93,7 @@ pnpm test:mcp
 pnpm build
 pnpm test:mcp:worker
 pnpm test:mcp:chain
+pnpm test:mcp:multi
 ```
 
-最后一条需要本地 Google Chrome 和 Playwright SDK，只执行一组授权的合成样本。协议测试进入常规 CI，浏览器交付检查单独执行。生产部署须在授权后沿用现有 Worker、兼容日期及 `nodejs_compat`。除两项限流绑定外，无新增存储、数据库迁移或专用 Worker。公开前逐项核实[发布清单](PHASE_5_REMOTE_MCP_SERVER_REPORT.md#m-生产发布准备)。线上验收与客户端范围以对应生产发布记录为准。
+`test:mcp:chain` 只执行 Compress Image 样本。`test:mcp:multi` 使用本地 Google Chrome、Playwright SDK、FFmpeg 和 ffprobe，向回环端点取回六份定义并核对合成样本。FFmpeg 命令行只生成夹具和独立解码验证，裁剪由浏览器完成。构建和验收须使用相同的 `NUXT_PUBLIC_SITE_URL`。协议测试进入常规 CI，浏览器交付检查单独执行。生产部署须在授权后沿用现有 Worker、兼容日期及 `nodejs_compat`。除两项限流绑定外，无新增存储、数据库迁移或专用 Worker。公开前逐项核实[发布清单](PHASE_5_REMOTE_MCP_SERVER_REPORT.md#m-生产发布准备)。线上验收与客户端范围以对应生产发布记录为准。

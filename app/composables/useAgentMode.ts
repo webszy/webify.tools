@@ -10,3 +10,19 @@ export function useAgentMode() {
     isAgentMode: computed(() => initial === 'agent'),
   }
 }
+
+// A document entering BFCache may retain a workspace without unmounting.
+export function useAgentDocument(onLeave: () => void) {
+  if (!useAgentMode().isAgentMode.value) return
+  function restore(event: PageTransitionEvent) {
+    if (event.persisted) window.location.reload()
+  }
+  onMounted(() => {
+    window.addEventListener('pagehide', onLeave)
+    window.addEventListener('pageshow', restore)
+  })
+  onBeforeUnmount(() => {
+    window.removeEventListener('pagehide', onLeave)
+    window.removeEventListener('pageshow', restore)
+  })
+}
