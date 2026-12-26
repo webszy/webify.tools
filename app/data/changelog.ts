@@ -13,6 +13,16 @@ export interface ChangelogEntry {
 
 export const changelogEntries: readonly ChangelogEntry[] = [
   {
+    id: 'image-download-document-and-offline-fixes',
+    date: '2026-12-26',
+    title: 'Fixed image downloads, document checks and offline processing',
+    titleKey: 'changelog.toolReliabilityFixes',
+    description: 'After changing image quality, compress again before downloading from the page or preview. Document Metadata Remover now accepts ordinary XLSX files and identifies encrypted PDFs. Once offline setup is complete, you can reload the page to adjust video volume or redact files without a connection.',
+    descriptionKey: 'changelog.toolReliabilityFixesDescription',
+    url: '/image-tools/compress-image',
+    type: 'fixed',
+  },
+  {
     id: 'slimdeer-rename-story',
     date: '2026-12-13',
     title: 'Renamed pngdeer to slimdeer and added its Tool Story',

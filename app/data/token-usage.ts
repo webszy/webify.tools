@@ -14,6 +14,13 @@ export interface TokenRecord {
 
 export const tokenRecords: readonly TokenRecord[] = [
   {
+    id: 'codex-recovery-04-release-20261226',
+    entryIds: ['image-download-document-and-offline-fixes'],
+    agent: 'Codex',
+    source: 'Codex task telemetry at Recovery 04 release verification',
+    tokens: { input: 10615254, output: 33957, cached: 10459040 },
+  },
+  {
     id: 'codex-video-frame-extractor-story-20261212',
     entryIds: ['video-frame-extractor-story'],
     agent: 'Codex',

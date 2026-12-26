@@ -2,6 +2,8 @@ import type { Locale } from '../config/locales'
 import type { DeepString } from './translate'
 
 const en = {
+  toolReliabilityFixes: 'Fixed image downloads, document checks and offline processing',
+  toolReliabilityFixesDescription: 'After changing image quality, compress again before downloading from the page or preview. Document Metadata Remover now accepts ordinary XLSX files and identifies encrypted PDFs. Once offline setup is complete, you can reload the page to adjust video volume or redact files without a connection.',
   videoFrameExtractorStory: 'Added the story behind Video Frame Extractor',
   videoFrameExtractorStoryDescription: 'How a small tool originally built to create video playlist covers found a new purpose in Webify after the original app was taken down.',
   faviconGeneratorStory: 'Added the story behind Favicon Generator',
@@ -55,6 +57,8 @@ const en = {
 export const changelogCopy = {
   en,
   'zh-cn': {
+    toolReliabilityFixes: '修复图片下载、文档识别和离线处理问题',
+    toolReliabilityFixesDescription: '修改图片质量后，需重新压缩才能从页面或预览窗口下载。文档元数据移除工具现在能处理普通 XLSX 文件，并正确识别加密 PDF。完成离线准备后，即使断网并刷新页面，也能调高或调低视频音量、对文件进行脱敏。',
     videoFrameExtractorStory: '新增 Video Frame Extractor 背后的故事',
     videoFrameExtractorStoryDescription: '为了给视频播放列表挑选封面，我做了一个小工具。原来的 App 下架后，它在 Webify 中有了新的用处。',
     faviconGeneratorStory: '新增 Favicon Generator 背后的故事',
@@ -105,6 +109,8 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改进', fixed: '修复' },
   },
   'zh-tw': {
+    toolReliabilityFixes: '修正圖片下載、文件辨識與離線處理問題',
+    toolReliabilityFixesDescription: '變更圖片品質後，需重新壓縮才能從頁面或預覽視窗下載。文件中繼資料移除工具現在能處理一般 XLSX 檔案，並正確辨識加密 PDF。完成離線準備後，即使中斷網路並重新載入頁面，也能調高或調低影片音量、遮蔽檔案中的敏感資訊。',
     videoFrameExtractorStory: '新增 Video Frame Extractor 背後的故事',
     videoFrameExtractorStoryDescription: '為了替影片播放清單挑封面，我做了一個小工具。原來的 App 下架後，它在 Webify 裡有了新的用處。',
     faviconGeneratorStory: '新增 Favicon 產生器背後的故事',
@@ -155,6 +161,8 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改進', fixed: '修正' },
   },
   ja: {
+    toolReliabilityFixes: '画像のダウンロード、文書の判定、オフライン処理の不具合を修正',
+    toolReliabilityFixesDescription: '画質を変更した後は、再圧縮してからページやプレビューで画像をダウンロードできます。文書のメタデータ削除ツールで通常の XLSX ファイルを処理できるようになり、暗号化された PDF も正しく判別できます。オフラインの準備が完了すれば、接続を切ってページを再読み込みしても、動画の音量調整やファイル内の機密情報のマスキングができます。',
     videoFrameExtractorStory: 'Video Frame Extractor の開発ストーリーを公開',
     videoFrameExtractorStoryDescription: '動画のプレイリストに使うカバー画像を選ぶために作った小さなツール。元のアプリが配信停止になった後、そのツールが Webify に残った経緯を紹介します。',
     faviconGeneratorStory: 'ファビコン作成ツールの開発ストーリーを公開',
@@ -205,6 +213,8 @@ export const changelogCopy = {
     types: { new: '新規', improved: '改善', fixed: '修正' },
   },
   es: {
+    toolReliabilityFixes: 'Corregimos errores en las descargas de imágenes, la detección de documentos y el uso sin conexión',
+    toolReliabilityFixesDescription: 'Si cambias la calidad de una imagen, vuelve a comprimirla antes de descargarla desde la página o la vista previa. La herramienta para eliminar metadatos ya acepta archivos XLSX normales e identifica los PDF cifrados. Tras preparar el uso sin conexión, puedes recargar la página sin internet y ajustar el volumen de los vídeos u ocultar datos sensibles en archivos.',
     videoFrameExtractorStory: 'La historia detrás del extractor de fotogramas de vídeo',
     videoFrameExtractorStoryDescription: 'Creé una pequeña herramienta para elegir las portadas de una lista de reproducción. Cuando retiraron la app original, la herramienta encontró un nuevo uso en Webify.',
     faviconGeneratorStory: 'La historia detrás del generador de favicons',
