@@ -100,6 +100,7 @@ test('changing compression quality blocks old downloads until the original is re
   const jobs = [], created = [], revoked = [], downloads = []
   const page = scope.run(() => vm.runInNewContext(script + '\n({ selectImage, quality, compress, cancel, invalidSelection, error, transformStatus, originalUrl, statusMessage, downloadImage, reset, agentState, inputRevision, execution, resultBinding })', {
     ref, shallowRef, computed, watch, AbortController, setTimeout, clearTimeout, compressionQuality,
+    useAgentMode: () => ({ isAgentMode: ref(false), mode: ref('normal') }),
     onMounted: callback => callback(),
     definePageMeta() {}, usePageSeo() {}, useBreadcrumbStructuredData() {}, onBeforeUnmount() {},
     useTemplateRef: () => ref(null), useLocalizedTool() {}, useCategoryCopy() {}, useUserMessage: () => message => message,
