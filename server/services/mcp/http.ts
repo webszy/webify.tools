@@ -59,17 +59,17 @@ function allowed(origin: string | null, url: URL) {
 
 // The SDK's body reader has a byte cap but no cancellation hook. Read once
 // here so a stalled upload releases its reader when the route deadline expires.
-async function readBody(request: Request, maxBytes: number, signal: AbortSignal) {
+async function readBody(request: Request, maxBytes: number, signal: AbortSignal, discard = false) {
   // Returning on Content-Length alone can break the next request on a reused
   // workerd connection. Discard an oversized body up to the same byte/deadline
   // boundary as a chunked upload, without parsing or allocating for its length.
-  const oversized = Number(request.headers.get('content-length')) > maxBytes
-  if (!request.body) return oversized ? null : ''
+  const skip = discard || Number(request.headers.get('content-length')) > maxBytes
+  if (!request.body) return skip ? null : ''
   const reader = request.body.getReader()
   const cancel = () => { void reader.cancel().catch(() => { /* connection already closed */ }) }
   signal.addEventListener('abort', cancel, { once: true })
   try {
-    const bytes = oversized ? null : new Uint8Array(maxBytes)
+    const bytes = skip ? null : new Uint8Array(maxBytes)
     let offset = 0
     while (true) {
       const { value, done } = await reader.read()
@@ -97,6 +97,19 @@ interface WorkerEnv {
   MCP_CLIENT?: RateLimit
 }
 
+function rejectTransport(request: Request) {
+  const { headers } = request
+  const url = new URL(request.url)
+  if (!allowed(headers.get('origin'), url)) return error(403, 'invalid_origin')
+  if (request.method !== 'POST') return error(405, 'method_not_allowed')
+  if (url.search) return error(400, 'invalid_arguments', Code.InvalidParams)
+  if (!isJsonContentType(headers.get('content-type')) || headers.has('content-encoding')) return error(415, 'unsupported_media_type')
+  const accept = headers.get('accept')?.toLowerCase().split(',')
+    .filter(item => !/;\s*q\s*=\s*0(?:\.0*)?\s*(?:;|$)/.test(item))
+    .map(item => item.split(';')[0]!.trim())
+  if (!accept?.includes('application/json') || !accept.includes('text/event-stream')) return error(406, 'not_acceptable')
+}
+
 async function dispatch(request: Request, maxBytes: number, signal: AbortSignal, worker?: WorkerEnv) {
   const { headers } = request
   if (worker) {
@@ -112,15 +125,16 @@ async function dispatch(request: Request, maxBytes: number, signal: AbortSignal,
     catch { return error(503, 'unavailable', Code.InternalError) }
     signal.throwIfAborted()
   }
-  const url = new URL(request.url)
-  if (!allowed(headers.get('origin'), url)) return error(403, 'invalid_origin')
-  if (request.method !== 'POST') return error(405, 'method_not_allowed')
-  if (url.search) return error(400, 'invalid_arguments', Code.InvalidParams)
-  if (!isJsonContentType(headers.get('content-type')) || headers.has('content-encoding')) return error(415, 'unsupported_media_type')
-  const accept = headers.get('accept')?.toLowerCase().split(',')
-    .filter(item => !/;\s*q\s*=\s*0(?:\.0*)?\s*(?:;|$)/.test(item))
-    .map(item => item.split(';')[0]!.trim())
-  if (!accept?.includes('application/json') || !accept.includes('text/event-stream')) return error(406, 'not_acceptable')
+  const rejection = rejectTransport(request)
+  if (rejection) {
+    // An unread body can reset workerd's next keep-alive request. Once the
+    // budgets allow it, discard bounded bytes without decoding rejected data.
+    if (worker && request.body) {
+      try { await readBody(request, maxBytes, signal, true) }
+      catch { return rejection }
+    }
+    return rejection
+  }
 
   let parsedBody: unknown
   try {

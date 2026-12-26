@@ -50,6 +50,29 @@ test('Worker limits both budgets before body reads and fails closed', async () =
   assert.equal(delayed.bodyUsed, false)
 })
 
+test('Worker transport rejections discard bounded bytes without decoding or dispatching them', async () => {
+  const allow = { async limit() { return { success: true } } }
+  const worker = { NUXT_MCP_ENABLED: 'true', MCP_TRAFFIC: allow, MCP_CLIENT: allow }
+  for (const [extra, expected] of [
+    [{ origin: 'null' }, 403],
+    [{ 'content-type': 'multipart/form-data' }, 415],
+    [{ accept: 'application/json, text/event-stream;q=0' }, 406],
+  ] as const) {
+    const request = new Request(endpoint, { method: 'POST', headers: { ...headers, ...extra }, body: new Uint8Array([255]) })
+    const response = await serveWorkerMcp(request, worker)
+    assert.equal(response.status, expected)
+    assert.ok(request.bodyUsed && !request.body?.locked)
+  }
+  let cancelled = false
+  const body = new ReadableStream({
+    start(controller) { controller.enqueue(new Uint8Array(65)) },
+    cancel() { cancelled = true },
+  })
+  const request = new Request(endpoint, { method: 'POST', headers: { ...headers, accept: '*/*' }, body, duplex: 'half' } as RequestInit)
+  assert.equal((await serveWorkerMcp(request, { ...worker, NUXT_MCP_MAX_BODY_BYTES: 64 })).status, 406)
+  assert.ok(cancelled && !body.locked)
+})
+
 test('strict, localized discovery schemas only describe the two anonymous queries', async () => {
   const request = post(list, { ...listHeaders, origin: new URL(endpoint).origin })
   const response = await serveMcp(request, config)
