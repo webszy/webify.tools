@@ -7,6 +7,14 @@
       "description": "Locally verified Resize Image, Image Converter, Merge PDF, EXIF Viewer, and Video Trimmer in Agent Mode. The existing Compress Image recipe remains compatible.",
       "url": "/mcp",
       "type": "improved"
+    },
+    {
+      "id": "webify-mcp-get-guide",
+      "date": null,
+      "title": "Added setup instructions at the Webify MCP endpoint",
+      "description": "Open the MCP address in a browser or use curl to read the Codex setup commands, local browser and file permissions, and an example task. The guide is available in five languages.",
+      "url": "/mcp",
+      "type": "improved"
     }
   ],
   "tokenRecords": [
@@ -23,6 +31,21 @@
         "input": 36910173,
         "output": 111552,
         "cached": 36236174
+      }
+    },
+    {
+      "id": "codex-mcp-get-guide-20261226",
+      "entryIds": [
+        "webify-mcp-get-guide"
+      ],
+      "agent": "Codex",
+      "model": "gpt-6.3-astra",
+      "reasoningEffort": "ultra",
+      "source": "Codex token_count",
+      "tokens": {
+        "input": 3100569,
+        "output": 10655,
+        "cached": 3051034
       }
     }
   ]

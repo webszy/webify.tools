@@ -17,7 +17,9 @@
 | [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning) | 可通过 `server/discover` 发现，后续调用不依赖握手。每个请求的 `params._meta` 携带命名空间 `io.modelcontextprotocol/` 下的 `protocolVersion`、`clientInfo`、`clientCapabilities`。`MCP-Protocol-Version` 和 `Mcp-Method` 与正文一致，`tools/call` 还须发送 `Mcp-Name`。 | HTTP 200 JSON，结果带服务信息。成功查询提供 `structuredContent`，`content` 为空数组，避免传两份 Recipe。 |
 | [2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) | `initialize` 提供 `protocolVersion`、`clientInfo`、`capabilities`。只协商到 2025-11-25。`notifications/initialized` 及后续请求携带该协议头，不发送新版版本信封。 | 初始化及查询使用 POST 上的有限 SSE 消息。通知 202 空体。成功查询另用同一对象生成一份 JSON 文本以兼容[旧版工具返回约定](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)。 |
 
-GET、DELETE、PUT 返回 405 和 `Allow: POST`。旧 SDK 建立可选 GET 流时收到 405，仍可通过 POST 完成操作。服务端没有可恢复事件流，也不分配 Session ID。允许协议 `ping`。请求和响应示例见[实测报告 E 节](PHASE_5_REMOTE_MCP_SERVER_REPORT.md#e-实际请求和响应)。
+用浏览器直接打开或用 `curl https://webify.tools/api/mcp` 访问时，普通 GET 返回 200 和 UTF-8 纯文本说明。内容包括两项查询、Codex CLI 配置、本地浏览器和文件授权要求、示例及介绍页链接。按 `Accept-Language` 选择站点支持的五种语言，默认英文。说明不接受查询参数，不初始化会话，不执行工具。开关、限流、Origin 检查、禁止缓存和禁止索引规则同样适用。
+
+协议 GET（包括请求 SSE、JSON、携带 `MCP-*` 或 `Last-Event-ID` 的请求）、带查询参数的 GET、DELETE 和 PUT 仍返回 405 和 `Allow: POST`。旧 SDK 建立可选 GET 流时收到 405，仍可通过 POST 完成操作。服务端没有可恢复事件流，也不分配 Session ID。允许协议 `ping`。请求和响应示例见[实测报告 E 节](PHASE_5_REMOTE_MCP_SERVER_REPORT.md#e-实际请求和响应)。
 
 ## 3. 工具接口
 

@@ -19,6 +19,52 @@ function post(message: unknown, extra: Record<string, string> = {}) {
 
 const listHeaders = { 'mcp-protocol-version': modern, 'mcp-method': 'tools/list' }
 
+test('plain GET gives localized setup instructions without starting an MCP session', async () => {
+  const allow = { async limit() { return { success: true } } }
+  const worker = { NUXT_MCP_ENABLED: 'true', MCP_TRAFFIC: allow, MCP_CLIENT: allow }
+  for (const [accept, language, expected] of [
+    ['*/*', 'fr', 'en'],
+    ['text/html,application/xhtml+xml,*/*;q=0.8', 'zh-CN,zh;q=0.9', 'zh-cn'],
+    ['text/plain', 'zh-Hant-TW', 'zh-tw'],
+    ['text/plain', 'en;q=0.2,ja-JP;q=0.8', 'ja'],
+    ['text/plain', 'zh;q=0,es-MX', 'es'],
+  ] as const) {
+    const request = new Request(endpoint, { headers: { accept, 'accept-language': language } })
+    const response = await serveWorkerMcp(request, worker)
+    assert.equal(response.status, 200)
+    assert.equal(response.headers.get('content-language'), expected)
+    assert.equal(response.headers.get('content-type'), 'text/plain; charset=utf-8')
+    assert.equal(response.headers.get('cache-control'), 'private, no-store, no-transform')
+    assert.equal(response.headers.get('x-robots-tag'), 'noindex')
+    assert.ok(!response.headers.has('mcp-session-id') && !response.headers.has('set-cookie'))
+    const text = await response.text()
+    assert.ok(text.includes('codex mcp add webify --url https://webify.tools/api/mcp\ncodex mcp list'))
+    assert.match(text, /webify_list_tools.*webify_get_execution_recipe/)
+    assert.ok(text.includes(`https://webify.tools/${expected}/mcp`))
+    assert.doesNotMatch(text, /127\.0\.0\.1|<script/)
+  }
+})
+
+test('GET instructions respect access controls and never replace a protocol response', async () => {
+  const get = (headers: HeadersInit = {}) => new Request(endpoint, { headers })
+  assert.equal((await serveMcp(get(), config)).status, 200)
+  assert.equal((await serveMcp(get(), { ...config, enabled: false })).status, 404)
+  assert.equal((await serveMcp(get({ origin: 'https://example.invalid' }), config)).status, 403)
+  const deny = { async limit() { return { success: false } } }
+  assert.equal((await serveWorkerMcp(get(), { NUXT_MCP_ENABLED: true, MCP_TRAFFIC: deny, MCP_CLIENT: deny })).status, 429)
+  for (const request of [
+    get({ accept: 'text/event-stream' }), get({ accept: 'text/html, Text/Event-Stream, */*' }),
+    get({ accept: 'application/json' }), get({ accept: 'text/plain;q=0, */*' }),
+    get({ 'last-event-id': 'private-marker' }), get({ 'mcp-protocol-version': legacy }),
+    new Request(endpoint + '?file=private-marker'), new Request(endpoint, { method: 'DELETE' }),
+  ]) {
+    const response = await serveMcp(request, config)
+    assert.equal(response.status, 405)
+    assert.equal(response.headers.get('allow'), 'POST')
+    assert.deepEqual(await response.json(), { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'method_not_allowed' } })
+  }
+})
+
 test('Worker limits both budgets before body reads and fails closed', async () => {
   const enabled = { NUXT_MCP_ENABLED: 'true' }
   const keys: string[] = []

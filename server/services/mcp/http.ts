@@ -1,5 +1,6 @@
 import { isJsonContentType, ProtocolErrorCode as Code } from '@modelcontextprotocol/server'
 import { z } from 'zod'
+import { mcpGuide } from './guide'
 import { createHandler, legacy, modern } from './server'
 
 const id = z.union([z.int(), z.string().regex(/^[\w.:-]{1,96}$/)])
@@ -101,10 +102,14 @@ interface WorkerEnv {
   MCP_CLIENT?: RateLimit
 }
 
-function rejectTransport(request: Request) {
+function transportResponse(request: Request) {
   const { headers } = request
   const url = new URL(request.url)
   if (!allowed(headers.get('origin'), url)) return error(403, 'invalid_origin')
+  if (request.method === 'GET' && !url.search) {
+    const guide = mcpGuide(headers)
+    if (guide) return guide
+  }
   if (request.method !== 'POST') return error(405, 'method_not_allowed')
   if (url.search) return error(400, 'invalid_arguments', Code.InvalidParams)
   if (!isJsonContentType(headers.get('content-type')) || headers.has('content-encoding')) return error(415, 'unsupported_media_type')
@@ -129,15 +134,15 @@ async function dispatch(request: Request, maxBytes: number, signal: AbortSignal,
     catch { return error(503, 'unavailable', Code.InternalError) }
     signal.throwIfAborted()
   }
-  const rejection = rejectTransport(request)
-  if (rejection) {
+  const response = transportResponse(request)
+  if (response) {
     // An unread body can reset workerd's next keep-alive request. Once the
     // budgets allow it, discard bounded bytes without decoding rejected data.
     if (worker && request.body) {
       try { await readBody(request, maxBytes, signal, true) }
-      catch { return rejection }
+      catch { return response }
     }
-    return rejection
+    return response
   }
 
   let parsedBody: unknown
