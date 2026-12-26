@@ -5,6 +5,7 @@ import vm from 'node:vm'
 import ts from 'typescript'
 import { parse } from 'vue/compiler-sfc'
 import { computed, effectScope, nextTick, ref, shallowRef, watch } from 'vue'
+import { readableFields } from '../app/agent/tools/exif-viewer.ts'
 import { normalizeMetadata } from '../app/processing/exif-viewer/presentation.ts'
 import { formatImageBytes } from '../app/processing/image-compression/image.ts'
 
@@ -21,9 +22,9 @@ function session(t, reader) {
     static createObjectURL(file) { const url = `blob:exif-${created.length}`; created.push({ url, file }); return url }
     static revokeObjectURL(url) { revoked.push(url) }
   }
-  const page = scope.run(() => vm.runInNewContext(compiled + '\n({file,inspection,previewUrl,previewOpen,reading,showReading,error,selectImage,replaceImage,reset,view})', {
+  const page = scope.run(() => vm.runInNewContext(compiled + '\n({file,inspection,previewUrl,previewOpen,reading,showReading,error,selectImage,replaceImage,reset,view,agentField,outcome,agentState})', {
     ref, shallowRef, computed, watch, nextTick, AbortController, URL: PageURL,
-    readImageMetadata: reader, normalizeMetadata, formatImageBytes,
+    readImageMetadata: reader, normalizeMetadata, formatImageBytes, readableFields,
     setTimeout, clearTimeout,
     definePageMeta() {}, useSeoMeta() {}, useHead() {},
     useRuntimeConfig: () => ({ public: { siteUrl: 'http://localhost:3001' } }),
@@ -44,6 +45,21 @@ function session(t, reader) {
 
 const image = name => new File(['local image'], name, { type: 'image/jpeg' })
 const info = model => ({ mimeType: 'image/jpeg', width: 640, height: 480, raw: { Model: model }, metadataError: '' })
+
+test('EXIF contract exposes only present, approved tags while preserving display fallbacks', async (t) => {
+  const raw = { Model: 'Camera', Lens: 'Alternate lens tag', ApertureValue: 4, ISO: null, ISOSpeedRatings: 80, Artist: 'Owner' }
+  const { page } = session(t, async () => ({ ...info(''), raw }))
+  await page.selectImage([image('photo.jpg')])
+  assert.equal(page.outcome.value, 'metadata')
+  const rows = page.view.value.sections.flatMap(section => section.fields)
+  for (const [key, value] of [['LensModel', 'Alternate lens tag'], ['FNumber', 'f/4'], ['ISO', '80'], ['Artist', 'Owner']]) {
+    assert.equal(rows.find(row => row.key === key)?.value, value)
+    assert.equal(page.agentField(key), undefined)
+  }
+  assert.equal(page.agentField('Model'), 'Model')
+  await page.replaceImage()
+  assert.equal(page.agentField('Model'), undefined)
+})
 
 test('EXIF page ignores late A after B, and can reselect the same A', async (t) => {
   const jobs = []
@@ -97,7 +113,7 @@ test('metadata failure preserves basic inspection, while decode failure permits 
   let attempts = 0
   const { page, revoked } = session(t, async () => {
     if (++attempts === 1) throw new Error('Decoder failed')
-    return { ...info(''), raw: {}, metadataError: 'Unable to read image metadata.' }
+    return { ...info('partial'), metadataError: 'Unable to read image metadata.' }
   })
   await page.selectImage([image('broken.jpg')])
   assert.equal(page.error.value, 'Unable to read this image.')
@@ -107,5 +123,8 @@ test('metadata failure preserves basic inspection, while decode failure permits 
   assert.equal(page.error.value, '')
   assert.ok(page.previewUrl.value)
   assert.equal(page.inspection.value.metadataError, 'Unable to read image metadata.')
+  assert.equal(page.agentState.value, 'error')
+  assert.equal(page.outcome.value, undefined)
+  assert.equal(page.agentField('Model'), undefined)
   assert.equal(page.view.value.sections[0].fields.find(field => field.label === 'Dimensions').value, '640 × 480')
 })

@@ -39,10 +39,9 @@ async function run(request: WorkerRequest<MergeWorkerPayload> & { type: 'process
     if (!job.cancelled) response = { type: 'result', jobId: request.jobId, result }
   }
   catch (cause) {
-    if (import.meta.dev && !(cause instanceof ProcessingError && cause.code === 'cancelled')) console.error('Merge PDF Worker failed', cause)
     if (!job.cancelled && !(cause instanceof ProcessingError && cause.code === 'cancelled')) {
       const error = cause instanceof ProcessingError ? cause : new ProcessingError('processing-failed', 'Unable to merge these PDFs.', { cause })
-      response = { type: 'error', jobId: request.jobId, error: serializeProcessingError(error, import.meta.dev) }
+      response = { type: 'error', jobId: request.jobId, error: serializeProcessingError(error) }
     }
   }
   finally {

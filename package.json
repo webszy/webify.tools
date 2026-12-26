@@ -26,7 +26,7 @@
     "test:video": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/video-frame-extractor/*.test.ts",
     "test:video-mute": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/video-mute/*.test.ts",
     "test:video-loudness": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/video-loudness/*.test.ts",
-    "test:video-trimmer": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/video-trimmer/*.test.ts",
+    "test:video-trimmer": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/video-trimmer/*.test.ts scripts/video-trimmer-workspace.test.mjs",
     "test:video-trimmer:browser": "node scripts/video-trimmer.e2e.mjs",
     "test:images": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/image-transform/*.test.ts && node --test scripts/image-transform-output.test.mjs",
     "test:black-white": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/black-and-white/*.test.ts",

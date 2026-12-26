@@ -168,7 +168,8 @@ export function useImageTransformWorkspace(
     catch (cause) {
       if (token !== inputRevision.value || active.signal.aborted) return
       const failure = imageCompressionError(cause, 'Unable to read this image.')
-      inputError.value = failure.code === 'unsupported-format' ? 'unsupported_format' : 'input_read_failed'
+      inputError.value = failure.code === 'unsupported-format' ? 'unsupported_format'
+        : failure.code === 'invalid-input' ? 'invalid_input' : 'input_read_failed'
       error.value = failure.message
       file.value = null
       metadata.value = null

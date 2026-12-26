@@ -69,6 +69,14 @@ function exifFieldLabel(key: string, fallback: string) {
   return EXIF_FIELD_KEYS.has(key) ? t(`exif.fields.${key}`) : fallback
 }
 
+function agentField(key: string) {
+  // Display rows may use a different tag or calculate an aperture from APEX.
+  // Only expose a requested tag when the parser actually returned that key.
+  const raw = inspection.value?.raw
+  if (outcome.value !== 'metadata' || !raw || !Object.hasOwn(raw, key) || raw[key] == null) return
+  return readableFields.find(name => name === key)
+}
+
 function exifFieldValue(field: { key: string, value: string }) {
   if (field.key !== 'GPSImgDirection') return field.value
   return field.value.replace(' (true north)', t('exif.trueNorth')).replace(' (magnetic north)', t('exif.magneticNorth'))
@@ -251,7 +259,7 @@ onBeforeUnmount(reset)
           <dl class="exif-fields">
             <div v-for="field in section.fields" :key="section.id + '-' + field.key" class="exif-field">
               <dt>{{ exifFieldLabel(field.key, field.label) }}</dt>
-              <dd :data-agent-field="outcome && readableFields.find(key => key === field.key)">{{ exifFieldValue(field) }}</dd>
+              <dd :data-agent-field="agentField(field.key)">{{ exifFieldValue(field) }}</dd>
             </div>
           </dl>
         </section>

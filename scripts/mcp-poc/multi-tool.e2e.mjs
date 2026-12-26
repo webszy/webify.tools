@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { lstat, mkdtemp, readFile, realpath, readdir, writeFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
 import { JSDOM } from 'jsdom'
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client'
 import { getExecutionRecipe, validateExecutionRecipe } from '../../app/agent/recipe.ts'
@@ -52,8 +53,10 @@ async function verifyDocument(response, recipe, mode) {
   assert.equal(response.status(), 200)
   const agent = mode === 'agent'
   if (agent) {
-    assert.match(response.headers()['cache-control'], /no-store/)
+    assert.equal(response.headers()['cache-control'], 'private, no-store, no-transform')
+    assert.equal(response.headers()['referrer-policy'], 'no-referrer')
     assert.equal(response.headers()['x-robots-tag'], 'noindex, nofollow')
+    assert.equal(response.headers()['set-cookie'], undefined)
   }
   const dom = new JSDOM(await response.text())
   try {
@@ -178,8 +181,25 @@ async function run(origin) {
       await identity()
       assert.equal(session.downloads.length, record.downloads.length)
       assert.equal((await readdir(output)).length, record.downloads.length)
-      // Normal mode prefetches linked routes after hydration. Drain these while the guard is still installed.
+      // networkidle is a document milestone. A reset can reveal links and
+      // schedule another round of Nuxt prefetches after it already fired.
+      const deadline = performance.now() + 15000
       await page.waitForLoadState('networkidle', { timeout: 15000 })
+      if (normal) {
+        let attempts
+        do {
+          attempts = network.httpAttempts
+          assert.ok(performance.now() + 500 <= deadline, 'Normal page did not settle')
+          await delay(500)
+          check()
+        } while (attempts !== network.httpAttempts)
+      }
+      await identity()
+      assert.equal(session.downloads.length, record.downloads.length)
+      if (!normal) {
+        assert.deepEqual(await page.evaluate(() => caches.keys()), [])
+        assert.equal(network.socketBlocked, 0)
+      }
       if (normal) {
         assert.equal(network.pixelBlocked, 1)
         assert.equal(network.analyticsMocked, 1)
@@ -199,7 +219,11 @@ async function run(origin) {
       const trials = report.trials.filter(t => t.id === id && t.passed)
       assert.ok(trials.some(t => t.mode === 'normal'))
       assert.ok(trials.some(t => t.mode === 'agent' && (id === 'exif-viewer' ? t.result.noMetadataChecked : t.downloads.length)))
-      if (id === 'video-trimmer') assert.ok(trials.some(t => t.result.cancelled && t.result.workerClosed))
+      if (id === 'video-trimmer') {
+        for (const stop of ['cancelled', 'timedOut']) {
+          assert.ok(trials.some(t => t.mode === 'agent' && t.result[stop] && t.result.workerClosed && !t.downloads.length))
+        }
+      }
     }
     if (ids.includes('compress-image')) {
       const { verifyRemoteRecipe } = await import('./remote-recipe.mjs')

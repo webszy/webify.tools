@@ -60,6 +60,8 @@
 
 上述五项 Schema 2 仅供本机验收。所有响应都给出正式站点的规范地址。本地测试宿主核准工具、语言、版本、路径和模式后，只允许把该路径绑定到本轮指定的回环 Worker，拒绝跳转。不得将该映射用于任意主机，也不得据此声称已完成生产验证。
 
+[六项适配与验收证据](PHASE_7_MULTI_TOOL_RECIPE_REPORT.md#b-工具适配结果)分别列出 SDK、真实 Agent 和 Discovery 的结果。客户端不应把 `tools/list` 返回的两种查询方法数量当成可执行站点工具数。应检查 `webify_list_tools` 的当前响应，并对后续直查的 Recipe 独立做版本和内容验证。旧版压缩卡片可省略 `schemaVersion`，执行前仍须验证完整定义中的版本。仅支持 Schema 1 的宿主收到 Schema 2 时返回 `unsupported_schema_version`，不得导航或选择文件。
+
 ## 4. 输入保护与错误
 
 - 按 [Streamable HTTP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http) 检查 Origin。原生客户端可省略，浏览器允许精确的 `https://webify.tools`，本地回环另外允许与请求 URL 完全同源。拒绝 `null`、任意其他来源、查询串、编码请求体和 multipart。没有通配 CORS 或跨站授权。

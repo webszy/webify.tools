@@ -610,7 +610,7 @@ Processing happens where the browser runs. A cloud provider may receive your fil
 
 **Is Webify MCP available now?**
 
-Yes. The experimental preview supports only Compress Image (compress-image), one image per request. You can also use the tool directly in your browser.
+Yes. The public preview supports only Compress Image (compress-image), one image per request. You can also use the tool directly in your browser.
 
 #### Category Pages
 
@@ -3412,7 +3412,7 @@ MCP 服务器无法直接访问你的文件系统。请先核对智能体和浏�
 
 **现在可以使用 Webify MCP 吗？**
 
-可以。实验预览仅支持压缩图片（compress-image），一次处理一张。你也可以直接在浏览器中使用该工具。
+可以。公开预览目前仅支持压缩图片（compress-image），一次处理一张。你也可以直接在浏览器中使用该工具。
 
 #### Category Pages
 
@@ -6214,7 +6214,7 @@ MCP 伺服器無法直接存取你的檔案系統。請先確認代理程式和�
 
 **現在可以使用 Webify MCP 嗎？**
 
-可以。實驗預覽版僅支援壓縮圖片（compress-image），一次處理一張。你也可以直接在瀏覽器中使用這項工具。
+可以。公開預覽版目前僅支援壓縮圖片（compress-image），一次處理一張。你也可以直接在瀏覽器中使用這項工具。
 
 #### Category Pages
 
@@ -9016,7 +9016,7 @@ Codex CLI、Playwright MCP、手元の Chrome を権限を制限したホスト�
 
 **Webify MCP は今すぐ使えますか？**
 
-はい。試験公開の対象は画像圧縮（compress-image）だけで、一度に処理できるのは 1 枚です。ブラウザーから直接使うこともできます。
+はい。現在、公開プレビューの対象は画像圧縮（compress-image）だけで、一度に処理できるのは 1 枚です。ブラウザーから直接使うこともできます。
 
 #### Category Pages
 
@@ -11818,7 +11818,7 @@ El procesamiento se realiza donde se ejecuta el navegador. El proveedor de la nu
 
 **¿Ya está disponible Webify MCP?**
 
-Sí. La vista previa experimental solo admite Comprimir imagen (compress-image), una imagen a la vez. También puedes usar la herramienta directamente en el navegador.
+Sí. La vista previa pública solo admite Comprimir imagen (compress-image), una imagen a la vez. También puedes usar la herramienta directamente en el navegador.
 
 #### Category Pages
 

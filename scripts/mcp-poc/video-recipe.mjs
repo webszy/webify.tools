@@ -59,11 +59,13 @@ async function expectAttributes(locator, values) {
   assert.deepEqual(observed, Object.values(values).map(value => value === null ? null : String(value)), 'Expected ' + JSON.stringify(values))
 }
 
-async function waitState({ root, page, control, check }, step) {
+async function waitState({ root, page, control, check }, step, remainingMs = step.timeoutMs) {
   const handle = await root.elementHandle()
   const allowed = step.state === 'ready' ? 'reading' : step.whileState
   try {
-    await page.waitForFunction(({ element, allowed }) => !element.isConnected || element.dataset.agentState !== allowed, { element: handle, allowed }, { timeout: step.timeoutMs })
+    const timeout = Math.min(step.timeoutMs, remainingMs)
+    assert.ok(timeout > 0, 'A zero Playwright timeout would disable the deadline')
+    await page.waitForFunction(({ element, allowed }) => !element.isConnected || element.dataset.agentState !== allowed, { element: handle, allowed }, { timeout })
     check()
     await expectAttributes(root, { state: step.state, error: null })
   }
@@ -104,18 +106,31 @@ async function confirmResult(session, targets) {
   assert.ok(await control('download').isEnabled())
 }
 
-// Trigger the real Cancel control immediately after dispatch of the real encode.
-// This also exercises the rejected Worker promise that settles after invalidation.
-async function cancelAfterDispatch({ page, control, root }, step, wait) {
+// Keep the real encode and cancel control. For the deadline case only, withhold
+// the matching reply so the host must stop a job that is still processing.
+async function cancelAfterDispatch(session, step, wait, reason) {
+  const { page, control, root } = session
   const button = control(wait.cancelTarget)
   const [worker] = page.workers()
   assert.equal(page.workers().length, 1)
-  await root.evaluate((element, cancel) => {
+  const gate = await root.evaluateHandle((element, { cancel, reason }) => {
+    const state = { held: false }
     const post = Worker.prototype.postMessage
     Worker.prototype.postMessage = function (message, ...args) {
       const result = post.call(this, message, ...args)
       if (message.type === 'EXEC' && message.data.args.includes('-filter_complex')) {
         Worker.prototype.postMessage = post
+        if (reason === 'timeout') {
+          // Intercept the registered FFmpeg handler itself. An additional
+          // listener can run after the promise has already been resolved.
+          const receive = this.onmessage
+          this.onmessage = (event) => {
+            if (event.data.type !== 'EXEC' || event.data.id !== message.id) return receive.call(this, event)
+            this.onmessage = receive
+            state.held = true
+          }
+          return result
+        }
         queueMicrotask(() => {
           if (element.dataset.agentState === 'processing' && element.dataset.agentExecutionId === '1') {
             element.querySelector('[data-agent-id="' + cancel + '"]').click()
@@ -124,10 +139,22 @@ async function cancelAfterDispatch({ page, control, root }, step, wait) {
       }
       return result
     }
-  }, wait.cancelTarget)
-  await Promise.all([worker.waitForEvent('close', { timeout: 15000 }), control(step.target).click()])
+    return state
+  }, { cancel: wait.cancelTarget, reason })
+  const remainingMs = 100
+  async function submitOnce() {
+    await control(step.target).click()
+    if (reason !== 'timeout') return
+    await page.waitForFunction(state => state.held, gate, { timeout: 10000 })
+    await expectAttributes(root, { state: 'processing', 'execution-id': 1, 'execution-revision': 1, stage: 'exporting' })
+    await assertAbsent(session)
+    await assert.rejects(waitState(session, wait, remainingMs), { name: 'TimeoutError' })
+  }
+  try { await Promise.all([worker.waitForEvent('close', { timeout: 15000 }), submitOnce()]) }
+  finally { await gate.dispose() }
   assert.equal(await button.count(), 0)
   await expectAttributes(root, { state: 'cancelled', 'input-revision': 1, 'execution-id': 1, 'execution-revision': 1 })
+  return reason === 'timeout' ? { timedOut: true, remainingMs } : { cancelled: true }
 }
 
 async function exercise(session, cancel) {
@@ -187,14 +214,14 @@ async function exercise(session, cancel) {
         await confirmRange(session)
         await expectAttributes(root, { state: 'ready', 'input-revision': 1, 'execution-id': 0 })
         if (cancel) {
-          await cancelAfterDispatch(session, step, completed)
+          const stopped = await cancelAfterDispatch(session, step, completed, cancel)
           await assertAbsent(session)
           await control('replace-input').setInputFiles(path)
           await waitState(session, recipe.steps.find(item => item.state === 'ready'))
           await expectAttributes(root, { 'input-revision': 2, 'execution-id': 1, 'execution-revision': 1, 'applied-mode': null })
           await assertAbsent(session)
           assert.ok(readFileSync(path).equals(original))
-          return { actions, cancelled: true, workerClosed: true, reselected: true }
+          return { actions, ...stopped, workerClosed: true, reselected: true }
         }
         await control(step.target).click()
         break
@@ -225,7 +252,8 @@ async function exercise(session, cancel) {
 
 export async function runVideo(trial) {
   await trial('video-trimmer', session => exercise(session, false), { normal: false })
-  await trial('video-trimmer', session => exercise(session, true), { normal: false })
+  await trial('video-trimmer', session => exercise(session, 'cancel'), { normal: false })
+  await trial('video-trimmer', session => exercise(session, 'timeout'), { normal: false })
   await trial('video-trimmer', async (session) => {
     const { control, root, recipe, input, page } = session
     await control('source-file').setInputFiles(makeVideo(input, true))

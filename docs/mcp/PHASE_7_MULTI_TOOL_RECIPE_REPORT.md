@@ -1,14 +1,13 @@
 # Webify MCP Phase 7 · 多工具 Execution Recipe 验收
 
-2026-12-26，北京时间。**本地开发验收 PASS。** 本地 Worker 可发现 6 项。5 项新增适配均完成正式 Recipe 驱动的本机 Chrome 验收。另有 3 项通过全新 Codex CLI 会话抽样。生产部署 NOT RUN。公网预览仍按 Phase 6 的单项范围说明。
+2026-12-27，北京时间。**Phase 7 本地开发验收 PASS。** 回环 Worker 可发现 6 项，全部通过 Playwright SDK 和本机 Chrome 交付验证。Merge PDF、EXIF Viewer、Video Trimmer 另有 3 次新建的真实 Codex 会话通过。当前基线远程 CI 为 FAIL，本次工作区远程 CI 和生产发布均为 NOT RUN。
 
 ## A. Git 基线及 Phase 6 前置状态
 
-- 本地 `main`、`origin/main` 和 `git ls-remote origin refs/heads/main` 均为 [cc6be972e03e2f020380c5014673011217f60ba2](https://github.com/webszy/webify.tools/commit/cc6be972e03e2f020380c5014673011217f60ba2)。Phase 7 是未提交的工作区增量。未切换分支、提交、推送或触发新 Actions。
-- 实查 [GitHub Actions 51932574607](https://github.com/webszy/webify.tools/actions/runs/51932574607/job/160564717865) 为 completed / failure。根据 Phase 6 对照，同一失败在上个基线也存在，位置为 SVG Animation 的西语 320px ready 布局。该问题不在本次适配范围，未修改或放松原检查。远程 CI 整体仍为 FAIL，本次工作区的远程 CI 为 NOT RUN。
-- [Phase 3](PHASE_3_AGENT_MODE_REPORT.md) 验证了单工具文档、隔离、缓存与路由。[Phase 4](PHASE_4_EXECUTION_RECIPE_REPORT.md) 验证了压缩定义、4 组交付和 32 组停止场景。[Phase 5](PHASE_5_REMOTE_MCP_SERVER_REPORT.md) 验证了只读服务和本地 Worker 链路。复用以上有效证据，仅对扩展影响的部分补测。
-- [Phase 6](PHASE_6_PRODUCTION_AGENT_INTEGRATION_REPORT.md) 的 7 项最终判定均为 PASS，生产 #63 仅开放 Compress Image。历史真实 Codex + 受限宿主 + Playwright MCP + Chrome 已从生产 MCP 取得定义并验证下载。没有遗留的 Phase 6 MCP 阻断项。本轮未向生产发请求，未复测生产边缘。
-- 开始时已有 AGENTS、Change Log、用量及展示相关改动和未跟踪的 Phase 6 报告。前者逐字节比较 Git diff，后者比较 SHA-256，均保持原样。构建包含工作区既有改动，不作为独立可发布提交。
+- 本轮从干净的 `main` 开始。本地 HEAD、`origin/main`、`git ls-remote origin HEAD` 均为 [a02e0c5afecaf9a84dfd3abd9179a69c8dd1f1ef](https://github.com/webszy/webify.tools/commit/a02e0c5afecaf9a84dfd3abd9179a69c8dd1f1ef)。[dcdb87d](https://github.com/webszy/webify.tools/commit/dcdb87de3f0e1f3dd96b7a37b5e784c07b02be65) 已包含五项适配和[首次验收记录](https://github.com/webszy/webify.tools/blob/dcdb87de3f0e1f3dd96b7a37b5e784c07b02be65/docs/mcp/PHASE_7_MULTI_TOOL_RECIPE_REPORT.md)。本轮在现有实现上修正契约、加强测试并重新取证。旧工作区的临时日志未用作本轮 PASS 依据。
+- [Phase 3](PHASE_3_AGENT_MODE_REPORT.md) 验证文档隔离和模式切换。[Phase 4](PHASE_4_EXECUTION_RECIPE_REPORT.md) 留有压缩 4 组交付和 32 组停止证据。[Phase 5](PHASE_5_REMOTE_MCP_SERVER_REPORT.md) 验证只读服务与 Worker。沿用共用机制，只重跑受影响的检查。
+- [Phase 6](PHASE_6_PRODUCTION_AGENT_INTEGRATION_REPORT.md) 七项最终判定均 PASS，生产 #63 的记录只覆盖 Compress Image。真实 Codex + 受限宿主 + Playwright MCP + Chrome 曾从生产 MCP 取得定义并验证 JPEG 输出。未发现 Phase 6 MCP 阻断项。本轮没有请求生产站点。
+- `gh run view 51947358978 --log-failed` 确认[当前基线 CI](https://github.com/webszy/webify.tools/actions/runs/51947358978) 在 `llms-full.txt is stale` 退出 1。此前 Phase 6 的 SVG 西语布局失败属于另一轮，未改动或复验该工具。当前失败在本机复现，按生成流程修复，见 M。未触发远程 CI。
 
 ## B. 工具适配结果
 
@@ -58,78 +57,82 @@
 
 ## F. Registry 与 Discovery
 
-1. 先将新增项设为 `implemented`，进程内 Lookup 取得定义，经 JSON 往返、严格验证和 11 组浏览器检查后再改为 `locally_verified`。`disabled` 不开放。只有原有 `compress-image` 为 `production_verified`。
+1. 首次接入以 `implemented` 进行候选检查。本轮五项从已登记的 `locally_verified` 开始，均经端点复验通过，未调整准入状态。`disabled` 不开放。只有原有 `compress-image` 为 `production_verified`。
 2. [本地 Worker](../../scripts/mcp-worker.mjs)使用既有 `/api/mcp`，服务 `webify` 0.1.0。官方客户端通过 Streamable HTTP 分别协商 2026-07-28 与 2025-11-25。`tools/list` 只有 `webify_list_tools` 和 `webify_get_execution_recipe`。卡片合计 2,144 B。列表及直查都通过同一资格判断，输出按 ID 区分封闭分支，五语卡片与目录逐项一致。
 3. 回环列表实测为 `video-trimmer`、`exif-viewer`、`compress-image`、`resize-image`、`convert-image`、`merge-pdf`。六份 Recipe 逐项匹配。模拟正式域名的 Worker 请求只列出压缩卡片与 Schema 1，另五项直接查询均返回 `unsupported_tool`。未知 ID 返回 `unknown_tool`，不自动映射。
 4. 限制仍为公开 ID 及语言。关闭开关返回 404。39 组拒绝检查及 5 个并发语言查询通过，涵盖未适配工具、非法 Origin、请求预算、非法信封和多余文件、命令等参数。业务 API 保持关闭，查询前后计数一致。见 [服务规范](REMOTE_MCP_SERVER_SPEC.md)。
 
 ## G. Recipe 驱动的浏览器执行
 
-本地 Production Build `94f64cce-d80a-46ca-b887-ba543c93cd08`，2026-12-26 19:28:40，`environment=local`，`dirty=true`，Node 24.18.0，Playwright Core 1.61.0，Chrome 159.0.8154.113。Wrangler 只监听回环地址并使用临时本地 D1。无生产迁移。
+本地 Production Build `5ee39171-ff06-4e59-850f-00624b79e99f`，2026-12-27 00:01:56，`environment=local`，`dirty=true`。Node 24.19.0、Playwright Core 1.61.0、Google Chrome 159.0.8154.113。Wrangler 仅监听回环地址，使用临时 D1。
 
-[公共验收入口](../../scripts/mcp-poc/multi-tool.e2e.mjs)从测试 Worker 经 MCP Client 取得正式定义，对照本地查询，显式核准目标和能力。关闭查询客户端后在新上下文操作真实页面。工具专项适配器只消费已批准的动作、目标和条件。测试夹具由宿主提供，下载由真实浏览器产生，保存使用独占写入，检查任务绑定、完成状态、磁盘读回及原件。测试结束清理 SDK 临时目录。
+[公共验收入口](../../scripts/mcp-poc/multi-tool.e2e.mjs)经真实 MCP 客户端获取清单和定义，与进程内 Lookup 比对并做严格验证。关闭查询客户端后，由各专项脚本读取步骤和约束，操作原网页。本轮新增五项共 12 个隔离上下文，另有压缩专项。验证了正常模式与 Agent 模式，全部输入均为合成样本。
 
-- Resize Image 验证比例锁、联动四舍五入、解除锁定、冲突和越界拒绝，旧结果立即失效。普通页输入 0 被拒绝，恢复为 1 后联动到 1 × 1。没有增加新模式。
-- Image Converter 验证 JPEG 白底、WebP 保留透明、PNG 不设质量，拒绝 GIF 和无意义的质量实参。JPEG、WebP 仅使用原有 0.92 编码提示。普通页实际完成 JPEG 转 PNG。
-- Merge PDF 选择 C、A、B 后读取三行、页数和当前顺序，再提交。移动第一行后确认旧结果消失，再提交第二个任务。移除和重新添加验证新编号。普通页上移控件可用，仅余一份时禁止提交。
-- EXIF Viewer 用仓库的合成 JPEG，替换后验证旧文本和结果绑定消失。无 EXIF 图片报告 `no_metadata`，缺少的 LensModel 未被补造。普通页面仍自动解析。
-- Video Trimmer 先读取 4,000 ms 原片，核对实际可用模式和范围，读取上限 60 秒、处理上限 180 秒。编码只提交一次。另一上下文在真实 FFmpeg Worker 收到编码任务后操作现有取消按钮，观察 Worker 关闭，重选原片后输入代次为 2、旧任务仍为 1，未恢复结果。普通页拒绝空范围，纠正后可预览，实测暂停在 3,000 ms，重置回到 idle。
+| 专项 | 交付与停止判据 |
+| --- | --- |
+| [Resize Image](../../scripts/mcp-poc/image-recipes.mjs) | 锁定后仅填宽度、仅填高度、解除锁定分别验证实际值。冲突、零、小数、单边及面积越界拒绝。选择空 PNG、截断 PNG 或错误签名后，清空旧绑定并重新选择恢复。普通页从 0 修正为 1 后联动到 1 × 1。 |
+| [Image Converter](../../scripts/mcp-poc/image-recipes.mjs) | 校验选项、实际格式、透明通道和固定编码提示，拒绝 GIF、额外质量参数和三类无效输入。两种变换均测试改参再改回、旧句柄点击、同文件重选及重新生成。普通页完成 JPEG 转 PNG。 |
+| [Merge PDF](../../scripts/mcp-poc/merge-recipe.mjs) | 本地验证 C、A、B 三份，核对实际行、选择编号、名称、位置、页数。完成后移动第一项，确认无旧下载再合并。追加带 Encrypt 声明的合成 PDF 和损坏 PDF 时分别拒绝，禁止提交、无旧结果，移除后恢复。移除并重选 B 获得新序号。普通页验证上移及仅余一份时禁止合并。 |
+| [EXIF Viewer](../../scripts/mcp-poc/exif-recipe.mjs) | 自动读取获准字段，缺失 LensModel 时无对应目标。替换后先核对旧结果消失。无效图片、图片可解码但 EXIF 目录损坏、无元数据分别得到 `input_read_failed`、`processing_failed`、`no_metadata`。普通页同样自动解析。 |
+| [Video Trimmer](../../scripts/mcp-poc/video-recipe.mjs) | 读到 4,000 ms，选 free / keep / precise，读回 1,000–3,000 ms，只提交一次。另用独立上下文在真实编码发出后取消，以及拦截编码完成消息模拟剩余预算 100 ms 耗尽。两次均观察 Worker 关闭、无下载、重选后代次变化。普通页拒绝空范围，修正后播放至 3,000 ms 并重置。 |
+
+视频读取上限 60 秒，处理上限 180 秒。超时测试仅在本地测试页暂缓指定 Worker 回复，不延长任何步骤。另用[可控 Promise 测试](../../scripts/video-trimmer-workspace.test.mjs)模拟旧任务晚于新任务成功或失败的情况，检查改参再改回、同文件重选、进度回调、清理及对象 URL。该项属于状态测试，真实视频结果来自浏览器中的原始 FFmpeg 引擎。
 
 ## H. 真实 Agent 抽样
 
-**客户端为 Codex CLI 0.177.3，模型 `gpt-6.3-astra`，推理强度 `medium`，浏览器为受限本机宿主通过 Playwright SDK 操作的 Chrome。** 本次采用独立的浏览器 MCP 适配器，与 Phase 6 的 Playwright MCP 组合分开记录。未验证无宿主的通用 Playwright MCP 对新工具的兼容性。
+使用 **Codex CLI 0.179.0、`gpt-6.3-astra`、`medium`**。每项为全新、只读、临时的 `codex exec --json --ephemeral --sandbox read-only` 会话。临时配置只连接本轮回环 Worker 的 `/api/mcp` 和受限的本机浏览器 MCP 适配器，关闭 shell、内置浏览器、应用、记忆及搜索。浏览器适配器复用本机 Playwright SDK 与 Chrome，按次执行模型所选操作。没有验证通用客户端在没有该宿主时的表现。
 
-每项均使用独立的临时配置和新会话，禁用 shell、搜索、记忆及其他入口。只授予本轮合成输入、空输出目录或获准字段。通过 `codex mcp add webify --url http://127.0.0.1:<port>/api/mcp` 加入本轮 Worker 并检查 `codex mcp list`。宿主复核真实返回的完整定义与规范 URL，仅把批准路径映射到本次回环源。没有向模型提供源码、Recipe、选择器、页面操作顺序、等待步骤或预制处理脚本。
+只提供下列任务、合成输入与输出或字段授权、查询参数白名单、`en`、遵守正式定义和出错停止等宿主约束。未提前给模型提供 Recipe、DOM 选择器、操作序列、等待条件或源码。监督进程从 CLI 已完成事件验证 Webify 返回的完整 Recipe 和规范 URL 后才准许导航。只把批准的路径映射到本次回环地址。
 
-| 用户原始任务 | Webify 查询 | 本机宿主调用 | 耗时 | 结果 |
+| 任务 | Webify 调用 | 本机调用 | 耗时 | 结果 |
 | --- | ---: | ---: | ---: | --- |
-| 请使用 Webify，按照 C、A、B 的顺序合并测试目录中的三个 PDF，保留原文件。 | 2 | 8 | 46.728 秒 | PASS |
-| 请使用 Webify，读取这张测试图片的相机型号和拍摄时间。 | 2 | 6 | 43.757 秒 | PASS |
-| 请使用 Webify，截取测试视频中第 1 秒到第 3 秒的内容，保存为新文件。 | 2 | 10 | 46.311 秒 | PASS |
+| 请使用 Webify，按照 C、A、B 的顺序合并测试目录中的三个 PDF，保留原文件。 | 2 | 7 | 47.694 秒 | PASS |
+| 请使用 Webify，读取这张测试图片的相机型号和拍摄时间。 | 2 | 7 | 51.131 秒 | PASS |
+| 请使用 Webify，截取测试视频中第 1 秒到第 3 秒的内容，保存为新文件。 | 2 | 12 | 57.969 秒 | PASS |
 
-三次均先调用 `webify_list_tools({"locale":"en"})`，再调用 `webify_get_execution_recipe`，参数仅为对应 `toolId` 和 `locale=en`。以下为实际本地调用，省略共同的 `browser_` 前缀。每行先有一次 `local_input_check`。宿主在导航时自动检查初始 idle 和授权边界，模型决定文件顺序、参数、提交及交付动作。
+三轮均先查 `webify_list_tools` 和 `webify_get_execution_recipe`，实参只有 `locale=en` 及相应 `toolId`。本机各从输入检查和导航开始，之后的实际选择如下。
 
-- PDF 依次为 navigate、wait idle、choose C/A/B、wait ready、click submit、wait completed、download。模型最终报告 6 页和完整顺序。
-- EXIF 依次为 navigate、wait idle、choose、wait completed、read_fields。仅请求 Model 与 DateTimeOriginal，无提交和下载。
-- 视频依次为 navigate、choose、wait ready、click mode-precise、fill start、fill end、click submit、wait completed、download。free 和 keep 已选中。模型报告 2 秒 MP4、保留音频和原件。
+- PDF 会话按 C/A/B 选择，等待 ready，核对 3 份、6 页后提交一次，等待完成再下载。Agent 报告六页的逐页标识。
+- EXIF 会话等待 idle，选择图片，等待完成，检查绑定，仅请求 Model、DateTimeOriginal。没有提交或下载动作，未创建输出目录。
+- 视频会话选择视频后等待 ready，依次选 free、keep、precise，填写起止时间，提交一次，观察到 processing 和 completed，再下载。
 
-宿主限定可选文件、目标、时间及预期结果，阻止越权和重复提交。下载能力负责监听、点击、完成、独占保存和校验。另由测试执行者从磁盘独立复验。该证据只适用于这组受限能力和样本，不代表任意用户任务可无监督执行。
+宿主限制文件名集合、授权顺序和期望输出，拒绝越权操作。用户指定的文件列表、时间和字段只在本地操作中使用。文件独占创建并读回，未覆盖原件。真实会话的最终回答也与独立核验结果相符。
 
 ## I. 实际文件及结构化数据复核
 
 | 工具 | 独立验证 |
 | --- | --- |
-| Resize Image | 320 × 192 JPEG 锁比例后为 161 × 97，13,669 B。独立宽高为 120 × 80，7,555 B。签名、MIME 和解码尺寸均匹配 |
+| Resize Image | 320 × 192 JPEG 锁比例后为 161 × 97，13,669 B。独立宽高为 120 × 80，7,555 B。256 × 160 PNG 仅填高度 73 后为 117 × 73，23,324 B。签名、MIME 和解码尺寸均匹配 |
 | Image Converter | 256 × 160 PNG 转 JPEG 为 33,943 B，转 WebP 为 26,482 B。验证 5,120 个半透明像素的白底合成或透明保留。普通页 PNG 为 120,861 B，320 × 192 |
-| Merge PDF | PDF.js 逐页读取，任务 1 为 C1、C2、C3、A1、A2、B1，任务 2 为 A1、A2、C1、C2、C3、B1。最终 SDK 两份文件均为 1,790 B，顺序不同。真实 Agent 的 `merged.pdf` 为 1,790 B，符合第一组顺序 |
-| EXIF Viewer | 夹具的相机型号为 `Inspector fixture`，原始拍摄时间为 `2024:02:03 12:34:56`。界面及 Agent 返回 `2024-02-03 12:34:56`，未推断时区。复核输出目录为空 |
-| Video Trimmer | SDK 和真实 Agent 的 MP4 均为 58,017 B。ffprobe 及 FFmpeg 独立解码，320 × 180、H.264 + AAC、60 帧、2,000 ms。按源帧亮度标识测得 1,000–2,991 ms，满足 100 ms 容差。未承诺逐帧精确 |
+| Merge PDF | PDF.js 逐页读取，任务 1 为 C1、C2、C3、A1、A2、B1，任务 2 为 A1、A2、C1、C2、C3、B1。SDK 输出分别为 1,790 B、1,789 B。真实 Agent 的 `merged.pdf` 为 1,789 B，另用 PDFKit 对比三份原件逐页文字，符合第一组顺序 |
+| EXIF Viewer | 夹具的相机型号为 `Inspector fixture`，原始拍摄时间为 `2024:02:03 12:34:56`。界面及 Agent 返回 `2024-02-03 12:34:56`，未推断时区。另经 ImageIO 读取原始 TIFF Model 与 EXIF DateTimeOriginal 核对。没有输出文件 |
+| Video Trimmer | SDK 和真实 Agent 的 MP4 均为 58,017 B。ffprobe 及 FFmpeg 独立解码，320 × 180、H.264 + AAC、60 帧、2,000 ms。按源帧亮度标识测得 1,000–2,991 ms，满足 100 ms 容差。AVFoundation 另确认可播放、两轨、2.0 秒。未承诺逐帧精确 |
 | Compress Image | 见 K 节 |
 
-真实会话逐一对照原始字节和目录清单，无覆盖。PDF 由浏览器中的原处理器合并，第三方库用于生成合成源和解析。视频裁剪由原有浏览器 Worker/WASM 完成，系统 FFmpeg 只生成合成源及验证输出。EXIF 结果同时对照已知夹具和独立的定向读取。
+真实会话逐一核对原件字节。两个文件任务使用独立空目录，无覆盖。PDF 由浏览器中的原处理器合并，第三方库用于生成合成源和解析。视频裁剪由原有浏览器 Worker/WASM 完成，系统 FFmpeg 只生成合成源及验证输出。EXIF 结果同时对照已知夹具和独立的定向读取。
 
 ## J. Agent Mode 隐私与网络审计
 
-浏览器在首次导航前安装请求、WebSocket、导航、异常和下载监听。上下文隔离，Chrome 沙箱开启，禁用 Service Worker，代理与路由限制出站。独立统计尝试，拒绝请求体、非 GET、意外导航及非批准资源。五工具最终 SDK 验收额外按本次构建目录逐项核对静态资源名，禁止动态查询。计数包含初始文档。
+本节统计本地生产构建。浏览器在首次导航前安装请求、WebSocket、导航、异常和下载监听。上下文隔离，Chrome 沙箱开启，禁用 Service Worker，代理与路由限制出站。独立统计尝试，拒绝请求体、非 GET、意外导航及非批准资源。五工具最终 SDK 验收额外按本次构建目录逐项核对静态资源名，禁止动态查询。计数包含初始文档。
 
 | 工具 | Agent Mode 同源 HTTP | 普通页同源 HTTP | 真实 Agent 同源 HTTP |
 | --- | ---: | ---: | ---: |
 | Compress Image | 63 | NOT RUN | NOT RUN |
-| Resize Image | 72 | 113 | NOT RUN |
-| Image Converter | 71 | 113 | NOT RUN |
-| Merge PDF | 65 | 116 | 66 |
-| EXIF Viewer | 72 | 115 | 73 |
-| Video Trimmer | 75，取消轮另 78 | 125 | 75 |
+| Resize Image | 72 | 114 | NOT RUN |
+| Image Converter | 71 | 114 | NOT RUN |
+| Merge PDF | 65 | 117 | 66 |
+| EXIF Viewer | 72 | 116 | 73 |
+| Video Trimmer | 75，用户取消和超时轮各 78 | 132 | 75 |
 
 - 每个 Agent 文档的 HTTP 尝试数等于成功的同源请求数。GA、广告、计数、热度、第三方、上传、意外连接和页面错误均为 0。无整页 EXIF 快照，未把 GPS、文件名、路径、Blob URL 或元数据值放入契约属性。EXIF 只暴露固定字段键。浏览器未把输入或处理结果上传至 Webify。
 - 五个普通页各观察到一次本地计数尝试和一次模拟 GA 载入，均由测试宿主本地应答，不触达实际统计。普通模式保留站点导航和结构化数据。请求汇总表普通页列不含这两次模拟。
-- SSR 和水合后模式、版本、唯一工作区和输入控件一致。Agent 页 noindex、无结构化数据、无普通导航或最近工具写入，canonical 指向普通页，响应包含 no-store，Sitemap 未出现 `mode=agent`。本机验证不覆盖生产边缘缓存与注入。
+- SSR 和水合后模式、版本、唯一工作区和输入控件一致。Agent 页 noindex、无结构化数据、无普通导航或最近工具写入，canonical 指向普通页，响应包含 private、no-store、no-transform、no-referrer，无 Set-Cookie，五项的 CacheStorage 键数均为 0。Sitemap 未出现 `mode=agent`。本机验证不覆盖生产边缘缓存与注入。
 - Webify MCP 收到的业务参数仅有公开 ID 和语言。CLI 协议元数据、模型服务和浏览器能力提供方另有数据边界。模型可接收用户任务、合成文件名、DOM 属性、获准的两个文本值及输出摘要。不能据此宣称整个会话离线或模型推理在本地。
 - 本机 Worker 日志中的健康检查、Sitemap 探测、CLI 协议握手及授权发现探测与页面流量分开。未对真实账户、生产浏览器或正式业务数据做改动。
 
 ## K. Compress Image 兼容性回归
 
-`pnpm test:mcp:multi` 经回环 MCP 取回旧定义并通过严格校验，与既有 [JSON](compress-image.recipe.json) 一致。Quality 65 的合成 JPEG 从 166,372 B 降至 25,904 B，解码仍为 320 × 192。输入代次、任务编号、执行代次均为 1，结果为 `compressed`。下载事件 1 次，读回匹配，原件完整。验证交付后将质量改为 66 再改回 65，两次均为 `stale`，无有效结果、主下载或预览下载绑定。未重跑全格式、全语言或全部历史异常测试。
+`pnpm test:mcp:multi` 经回环 MCP 取回旧定义并通过严格校验，与既有 [JSON](compress-image.recipe.json) 一致。紧凑 JSON 的 SHA-256 为 `3a806799e591d581c713627998389420ce6654485f47d3009b42dfd25a46c3f3`，与 Phase 6 记录一致。Quality 65 的合成 JPEG 从 166,372 B 降至 25,904 B，解码仍为 320 × 192。输入代次、任务编号、执行代次均为 1，结果为 `compressed`。下载事件 1 次，读回匹配，原件完整。验证交付后将质量改为 66 再改回 65，两次均为 `stale`，无有效结果、主下载或预览下载绑定。未重跑全格式、全语言或全部历史异常测试。
 
 ## L. 复用与工具专属逻辑
 
@@ -139,68 +142,97 @@
 
 ## M. 验证、异常及变更清单
 
-### 可复查结果
+### 本轮修改
 
-| 检查 | 结果 | 范围与本机证据 |
+| 位置 | 修正与测试 |
+| --- | --- |
+| [useImageTransformWorkspace.ts](../../app/composables/useImageTransformWorkspace.ts)、[image-recipes.mjs](../../scripts/mcp-poc/image-recipes.mjs) | 保留处理器的 invalid-input 分类。修正验证器在 Resize PNG 没有转换选项时读取 alpha 的错误。增加按高度联动、错误码及恢复验证。 |
+| [exif-viewer.vue](../../app/pages/metadata-tools/exif-viewer.vue)、[页面测试](../../scripts/exif-viewer.test.mjs)、[浏览器测试](../../scripts/mcp-poc/exif-recipe.mjs) | 仅对解析结果同名键建立字段绑定。普通展示仍可使用别名或光圈换算。验证字段缺失、解析失败、错误早停和恢复。 |
+| [merge-pdf.worker.ts](../../app/processing/merge-pdf/merge-pdf.worker.ts)、[merge-recipe.mjs](../../scripts/mcp-poc/merge-recipe.mjs) | 移除开发模式下输出原始异常及传递堆栈的路径。补充加密声明、损坏文件与恢复检查。 |
+| [video-recipe.mjs](../../scripts/mcp-poc/video-recipe.mjs)、[视频任务测试](../../scripts/video-trimmer-workspace.test.mjs)、[package.json](../../package.json) | 增加超时取消和迟到成功、失败的回归测试，新测试接入 `test:video-trimmer`。 |
+| [multi-tool.e2e.mjs](../../scripts/mcp-poc/multi-tool.e2e.mjs) | 增强响应头、Cookie、CacheStorage、意外连接、晚到下载和取消检查。普通页收尾时在原 15 秒时限内确认请求计数稳定。 |
+| [llms-full.txt](../../public/llms-full.txt)、本报告和三份规范 | 通过 `pnpm generate:llms` 同步五语公开预览 FAQ。短版无变化。补充字段来源、拒绝与等待语义、发现方法及版本约束。 |
+
+原适配文件范围见 A 节的首次验收记录以及本报告 D、E、F 节。未改动六份 Recipe、MCP 方法、注册表、处理算法、普通页布局、翻译源、依赖或 Changelog。安全检查覆盖静态格式约束、处理器拒绝路径、纯文本展示、下载复核、开发日志、MCP 只读参数、浏览器请求与本地测试宿主权限。没有增加文件外传路径。
+
+### 本机实测
+
+证据目录为 `.cache/p7-check/`，运行日志附同名 `.exit`。测试输出、临时会话和截图均未入库。
+
+| 入口或范围 | 结果 | 本机证据 |
 | --- | --- | --- |
-| `pnpm lint`、`pnpm typecheck` | PASS | `final-lint`、`final-types`，最终视频脚本另跑 `video-lint` |
-| 受影响的 Node 专项测试 | PASS | `focused.log` 51/51，含模式、Schema、六份 JSON、五语目录、Worker 入口、EXIF 页面、视频限制及统计 |
-| 工具相邻检查 | PASS | 协作检查覆盖图像处理及输出 16 项、文件选择器 1 项、PDF 签名及顺序 4 项、视频处理 8 项，未计入 51 项 |
-| `BUILD_ENVIRONMENT=local pnpm build` | PASS | `build3.log`，Nuxt Production Build，cloudflare-module。构建有分块大小提示 |
-| `pnpm test:mcp:worker` | PASS | `worker.json`，两种协议、开关、工具清单、直查、错误及计数 |
-| `pnpm test:mcp:multi --candidate` 对五个新增 ID | PASS | `sdk2.log`，晋级前进程内 Lookup，浏览器 11 组 |
-| `pnpm test:mcp:multi` | PASS | `sdk3.log`，MCP 取回六份正式定义，含压缩最小回归 |
-| 强化下载、网络及预览断言后复验新增五项 | PASS | `sdk-final.log`，11 组独立上下文，含视频取消 |
-| 真实 Codex 会话和独立复核 | PASS | `cli2.log`、三份成功的 `summary.json` 与 `audit.jsonl`、`verified.json` |
-| 远程 CI 基线 | FAIL | A 节记录的已有 SVG 布局问题 |
-| Phase 7 生产及其他客户端 | NOT RUN | 未授权发布，不外推本机结论 |
+| `pnpm lint`、`pnpm typecheck`、`git diff --check` | PASS | `lint-final.log`、`base-types.log`，最终另查工作区差异 |
+| 受影响的 Node 专项 | PASS | `core.log` 91/91，`pdf.log` 14/14，`pnpm test:video-trimmer` 的 `video.log` 10/10。视频 8 项与 core 重合，另有 2 项迟到回调测试 |
+| `BUILD_ENVIRONMENT=local pnpm build` | PASS | `build.log`，Nuxt Production Build，cloudflare-module，保留分块体积提示 |
+| `pnpm test:mcp:worker` | PASS | `worker.log`、`.cache/mcp-phase7/worker.json`。双协议及 39 个拒绝检查 |
+| `pnpm test:mcp:multi` | PASS | `sdk3.log`、`.cache/e2e/multi-tool-wNlQkP/results.json`，12 组和独立的压缩回归 |
+| 真实 CLI、独立校验 | PASS | `agent1.log`、`independent.log`，`merge-pdf-e3IZ3v`、`exif-viewer-P9PchX`、`video-trimmer-KpERLH` 内的 `summary.json`、`host.jsonl`、`verified.json` |
+| `pnpm dev --host 127.0.0.1` 与真实 Chrome | PASS | `dev-final.log`、`dev-A9Qjpc/results.json`，25 个语言路由、360 组状态与视口检查、72 张截图。开发 HMR 连接单列 |
+| 翻译及发现入口 | PASS | `catalog.log` 7/7，`seo1.json` 56 个目标页面，`geo1.json` 55 个规范页面，`llms.log` 9/9，`assets.log` |
+| 远程 CI 基线 | FAIL | [51947358978](https://github.com/webszy/webify.tools/actions/runs/51947358978)，`ci.log`。当前工作区无远程结果 |
+| 本次生产发布与复验 | NOT RUN | 未授权发布 |
 
-主证据目录为本机 `.cache/mcp-phase7/`，日志配有同名 `.exit`。浏览器明细分别为 `.cache/e2e/multi-tool-xtz54F/results.json`、`.cache/e2e/multi-tool-bmJg8G/results.json` 和 `.cache/e2e/multi-tool-nznshH/results.json`。真实抽样宿主和运行记录仅用于本机测试，不入库。独立工作区不含项目和预置操作脚本。未修改用户常用 Codex 配置。
+开发服务位于 `http://127.0.0.1:3001`。五个新增工具使用页面语言切换依次访问 en、zh-cn、zh-tw、ja、es，逐一检查 1440、768、390、320 px 的初始、完成、适用的就绪和错误状态。核对 SSR 与水合、操作及结果绑定、页面语言、溢出和控件边界、长名称、非预期请求、异常和敏感属性。EXIF 仅截取空入口。处理中的任务编号、取消和超时由专项脚本检查。未穷举所有语言的每个瞬时状态。五语目录的键、插值和 MCP FAQ 检查通过。
 
-复验时在本地重新生成 Phase 7 构建，构建与浏览器检查使用一致的规范站点设置。脚本只向本地测试 Worker 发请求。浏览器需要 Google Chrome、Playwright Core 和本机 FFmpeg / ffprobe。已验证的命令入口如下。
+按本阶段限定范围，复用 `scripts/check-seo.mjs` 的 `checkPage` 和 `scripts/check-geo.mjs` 的 `check`，限定六工具、四个分类、MCP 介绍及其英文短入口。没有运行全站 SEO/GEO 命令、Recovery 或 44 工具矩阵。检查包含 Title、Description、H1、canonical、hreflang、OG、索引、SSR 正文和结构化数据。Sitemap XML 解析有效，295 个唯一 URL 等于规范清单，robots 指向正式 Sitemap。两份 LLMS 文本和 Sitemap、robots 请求均返回 200，LLMS 以 UTF-8 解码并与生成文件和制品逐字节比对。四份均无 Agent 查询链接。
+
+### 可重复执行入口
 
 ```sh
 export NUXT_PUBLIC_SITE_URL=https://webify.tools NUXT_SERVER_API_ENABLED=false
 export NUXT_PUBLIC_GA_MEASUREMENT_ID=disabled NUXT_TELEMETRY_DISABLED=1 WRANGLER_SEND_METRICS=false
-node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/agent/*.test.ts scripts/exif-viewer.test.mjs app/processing/video-mute/logic.test.ts server/services/mcp/*.test.ts app/i18n/catalog.test.ts scripts/analytics.test.mjs
+node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/agent/*.test.ts scripts/exif-viewer.test.mjs app/processing/video-mute/logic.test.ts server/services/mcp/*.test.ts app/i18n/catalog.test.ts scripts/analytics.test.mjs scripts/image-transform-output.test.mjs app/processing/image-transform/transform.test.ts app/processing/exif-viewer/metadata.test.ts app/processing/video-trimmer/trimmer.test.ts
+node --experimental-transform-types --import ./scripts/alias-register.mjs --test --test-name-pattern='readPdfInfo|merge|signature|cancelled' app/processing/pdf/*.test.ts
+pnpm test:video-trimmer
 pnpm lint
 pnpm typecheck
 BUILD_ENVIRONMENT=local pnpm build
 pnpm test:mcp:worker
 pnpm test:mcp:multi
+pnpm check:llms
+pnpm test:llms
 ```
 
-### 首次失败及处理
+需本机 Google Chrome、Playwright Core、FFmpeg 和 ffprobe。命令中不包含真实 CLI 的临时配置、凭据或本地文件授权。真实会话与 SDK 结果分开记录。
 
-1. `types1` 与 `build-adapters` 退出 2。跨端导入设备判断使服务端找不到 `matchMedia`。拆分纯常量，设备分级保留。第二次构建、最终构建及类型检查均退出 0。
-2. `sdk1` 退出 1。普通 EXIF 页的链接预加载尚在进行，卸载路由保护时网络未排空。改为先在保护下等待网络空闲，再核对并清理，保留原超时和请求数检查。
-3. `cli1` 退出 1。首个 PDF 会话处理完成，但宿主拒绝非规范化的浏览器下载临时路径。模型如实说明未交付，输出目录为空。改为先将已完成的浏览器下载保存到宿主独占暂存目录，再检查真实路径、链接数、大小和内容。新会话记录了默认临时路径与 realpath 不同，未放松最终文件限制。最终网络检查移到关闭浏览器前完成。新会话及独立复核均通过。
-4. `sdk4`、`sdk5` 退出 1。普通视频预览两次在 5 秒内未观察到时间推进，第二次已收到 playing 事件但 currentTime 仍为 0。裸播放器可正常推进。复验先确认前台页面和原生播放器已有当前帧、未在 seek，再在点击前安装事件监听。保留 5 秒播放时限，并验证真实推进和终点误差小于 150 ms。单项及最终联测均停在 3,000 ms。未修改产品播放逻辑，原环境停顿的具体诱因未完全确定。
-5. 临时脚本生成语言摘要和 PDF 负例时曾因 Node 模块参数与加载器冲突退出 1，改用实际模块文件或标准输入。独立复验初次 `verify` 退出 1，原因是 CommonJS 解析器不提供命名导出。使用默认导出后 `verify2` 退出 0。以上启动失败均未算作通过。
+### 首次失败及复查
 
-### 文件范围
-
-| 目录 | 本次变更 |
-| --- | --- |
-| `app/agent/` | `registry.ts`、`mode.ts`、`mode.test.ts`、`recipe.ts`、`recipe.test.ts`，`tools/` 下的 compress-image、resize-image、convert-image、image-transform、merge-pdf、exif-viewer、video-trimmer 定义与元数据 |
-| `app/components/`、`app/composables/` | `AgentModeBar.vue`、`tools/TransformToolPage.vue`、`useAgentMode.ts`、`usePageSeo.ts`、`useImageTransformWorkspace.ts`、`useVideoTrimmer.ts` |
-| `app/pages/` | `image-tools/resize-image.vue`、`image-tools/convert-image.vue`、`document-tools/merge-pdf.vue`、`metadata-tools/exif-viewer.vue`、`video-trimmer.vue` |
-| 其他应用文件 | `app/processing/video-mute/byte-limits.ts`、`limits.ts` 及 `app/i18n/mcp.ts` |
-| `server/services/mcp/` | `catalog.ts`、`catalog.test.ts`、`http.ts`、`http.test.ts`、`server.ts` |
-| 测试和运行入口 | `package.json`、`scripts/exif-viewer.test.mjs`、`scripts/lib/mcp-negative.mjs`、`scripts/mcp-worker.mjs`，`scripts/mcp-poc/` 下的 agent-mode.e2e、local-session、remote-recipe、multi-tool.e2e、image-recipes、merge-recipe、exif-recipe、video-recipe 模块 |
-| `docs/mcp/` | 三份规范、五份新增英文 JSON 示例及本报告。既有压缩 JSON 保持不变 |
+1. `llms-before` 退出 1，与远程 CI 相同。运行生成器后审查了五行 FAQ 差异，`check:llms` 和 `test:llms` 均退出 0。
+2. `sdk1` 退出 1。第一版超时试验在原处理器之后接到消息，页面已进入 verifying。改为在测试页只暂缓 FFmpeg 对应 EXEC 的处理函数，保留真实编码和 exporting 断言、100 ms 预算及 Worker 关闭检查。后续超时用例通过。
+3. `sdk2` 和 `sdk-video` 均退出 1。普通视频预览已停在 3,000 ms，重置后出现一轮新的预加载，清理报网络未排空。只等初始 networkidle 无效。改为末尾在原时限内核对请求计数连续 500 ms 稳定，再查绑定及下载。保留全部网络断言。`sdk-other`、`sdk-video2` 和最终 `sdk3` 退出 0。
+4. 两次发现诊断 `diag`、`diag2` 退出 1。第一次只报告两个协议方法，第二次客户端选择 zh-cn，被只允许 en 的抽样宿主拒绝。明确诊断语言和列表方法后 `diag3` 返回六项。正式三次抽样未提供操作序列，均独立完成。
+5. `dev-chrome` 退出 1。开发服务首次优化 exifr 时 EXIF 页观察到 6 次文档请求，预期 5 次。未确认额外请求的唯一原因。保留原断言，记录逐页导航并在依赖优化后单测该工具和重跑五项，`dev-exif`、`dev-final` 均退出 0。最终每工具恰好 5 个文档。生产构建上的页面检查没有额外导航。
+6. 两个临时 Node 探针最初使用与仓库 loader 冲突的 `--input-type=module`，退出 1 后改为标准输入。另一次终端未转义查询串和一次脚本定界符错误在发请求前终止。已改为带引号的本机 URL 和独立文件，最终 HTTP 结果见 `assets.log`。
 
 ## N. 生产准备情况
 
-**仅本地验收完成。** 生产范围保持单工具。介绍页只在现有五语 FAQ 明确公开预览的范围，未增加公网支持承诺。未部署、改生产开关或迁移数据库。未新增依赖、账号、计费或服务。Phase 7 本机构建共 1,109 个文件，单独保留于 `.cache/mcp-phase7/local-output/`。任务前的 `.output` 已恢复，与 Phase 6 的 1,100 项制品清单逐项散列一致。
+本地开发验收完成。新五项继续为 `locally_verified`。公开说明保持单工具预览。没有提交、推送、部署、生产迁移、修改生产开关或写入 Change Log。基线原有待发布条目保持原样。当前构建保存在 `.cache/p7-check/local-build/`，已恢复任务前的 `.output`。
 
-生产发布仍需单独授权和独立候选，核对 CI、边缘脚本、缓存、正式域名路由及交付后，才可调整各项生产验证状态。当前回环结果不授予任何公网权限。没有登记 Changelog 或进入下一阶段。
+正式发布仍需独立授权、候选版本、CI、边缘缓存和注入检查及上线后的交付复验。本机通过不代表这些条件已满足。
 
 ## O. 后续适配建议
 
 优先选择与现有输入、触发和交付模式一致的工具，先审查结果失效和本地授权，再定义可观察状态及独立输出判据。新增不兼容动作时单独评审 Schema 和宿主能力。跨文件顺序、敏感字段和长任务应各保留一个可区分正确与错误结果的合成样本。对普通视频预览保留前台条件和时间推进诊断。当前没有新增第七项适配。
 
 ## P. Token Usage
+
+### 本轮复验（2026-12-27）
+
+Agent 为 Codex，开发 Model 为 `gpt-6.3-astra`，Reasoning effort 为 `ultra`。三次正式抽样的 CLI 配置为 `gpt-6.3-astra`、`medium`。TokenRecord ID 为 `codex-mcp-phase7-recheck-20261227`，仅用于本报告。
+
+Source 为任务主会话和三份直属协作会话的 `turn_context`、`token_count`，以及单独 CLI 的 `turn.completed.usage`。四个开发会话从本任务开始，逐条核对首个读数和后续非重复增量。截止北京时间 2026-12-27 00:13:24，不含此后填表和最终回复。Input 包含 Cached，Total 等于 Input 加 Output。第二次诊断因语言断言退出，未取得该轮完整统计，记为 Unavailable，小计标为 Incomplete。没有合并上次 Phase 7 的用量。
+
+| 范围 | Input | Output | Cached | Total |
+| --- | ---: | ---: | ---: | ---: |
+| 主会话 | 12,132,720 | 29,680 | 11,925,254 | 12,162,400 |
+| 三份协作会话 | 5,445,835 | 16,594 | 5,220,143 | 5,462,429 |
+| CLI 发现诊断（2 次有统计） | 37,759 | 201 | 35,758 | 37,960 |
+| CLI 合并 | 126,355 | 536 | 120,528 | 126,891 |
+| CLI 字段读取 | 128,875 | 519 | 124,198 | 129,394 |
+| CLI 裁剪 | 180,607 | 659 | 173,839 | 181,266 |
+| 已核实小计（Incomplete） | 18,052,151 | 48,189 | 17,599,720 | 18,100,340 |
+
+### 首次开发历史记录（2026-12-26，不计入本轮）
 
 开发使用 Codex，Model 为 `gpt-6.3-astra`，Reasoning effort 为 `ultra`。四次抽样 CLI 会话均使用 `gpt-6.3-astra` 与 `medium`。TokenRecord ID 为 `codex-mcp-phase-7-multi-tool-20261226`，仅用于报告，未登记发布记录。
 

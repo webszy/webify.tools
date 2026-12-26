@@ -39,13 +39,13 @@ async function inspect(locator, expected) {
   assert.deepEqual(observed, Object.values(expected).map(value => value === null ? null : String(value)), JSON.stringify(expected))
 }
 
-async function waitForState({ page, root, control, check }, step) {
+async function waitForState({ page, root, control, check }, step, error = null) {
   const element = await root.elementHandle()
   try {
     await page.waitForFunction(({ node, state }) => !node.isConnected || [state, 'stale', 'cancelled', 'error'].includes(node.dataset.agentState),
       { node: element, state: step.state }, { timeout: step.timeoutMs })
     check()
-    await inspect(root, { state: step.state, error: null })
+    await inspect(root, { state: step.state, error })
   }
   catch (cause) {
     check()
@@ -68,7 +68,7 @@ async function verifyImage(blank, file, bytes, target) {
       : /^52494646.{8}57454250$/.test(signature) ? 'image/webp' : null
   assert.equal(mime, target.mime)
   // Decode without a MIME hint in the offline context. The PNG fixture has a half-transparent strip.
-  const alpha = file.mime === 'image/png' ? target.option.alpha : null
+  const alpha = file.mime === 'image/png' && target.option ? target.option.alpha : null
   const decoded = await blank.evaluate(async ({ data, source, alpha, width, height }) => {
     async function decode(encoded) {
       const bytes = Uint8Array.from(atob(encoded), character => character.charCodeAt(0))
@@ -221,6 +221,32 @@ async function invalidate(session, change, restore) {
   await noResult(session)
 }
 
+async function checkInputRecovery(session, validPath) {
+  const { root, control, files, recipe } = session
+  const ready = recipe.steps.find(step => step.state === 'ready')
+  const picker = control(recipe.steps.find(step => step.action === 'select_files').target)
+  let revision = Number(await root.getAttribute('data-agent-input-revision'))
+  const execution = Number(await root.getAttribute('data-agent-execution-id'))
+  for (const [invalid, error] of [
+    [{ name: 'MCP_SYNTH_empty.png', data: Buffer.alloc(0) }, 'invalid_input'],
+    [{ name: 'MCP_SYNTH_truncated.png', data: files.lossless.data.subarray(0, 8) }, 'invalid_input'],
+    [files.broken, 'unsupported_format'],
+  ]) {
+    await picker.setInputFiles(await fixture(session, invalid))
+    await waitForState(session, { state: 'error', timeoutMs: ready.timeoutMs }, error)
+    await inspect(root, { 'input-revision': ++revision, 'execution-id': execution, 'input-type': null, 'applied-format': null })
+    await noResult(session)
+    assert.ok(await control('submit').isDisabled())
+    await picker.setInputFiles(validPath)
+    await waitForState(session, ready)
+    await inspect(root, { 'input-revision': ++revision, 'execution-id': execution })
+    await noResult(session)
+    assert.ok(await control('submit').isEnabled())
+    await control('replace').click()
+    await inspect(root, { state: 'idle', error: null, 'input-revision': ++revision, 'execution-id': execution })
+  }
+}
+
 export async function runImages(trial) {
   await trial('resize-image', async session => {
     const { control, files: { normal: file }, recipe } = session
@@ -231,8 +257,13 @@ export async function runImages(trial) {
     const linked = await exercise(session, file, path, { width: 161 }, 'linked.jpg')
     assert.deepEqual([linked.width, linked.height], [161, 97])
     await invalidate(session, () => control('width').fill('160'), () => control('width').fill('161'))
+    await checkInputRecovery(session, path)
     const independent = await exercise(session, file, path, { width: 120, height: 80, lockRatio: false }, 'independent.jpg')
-    return { linked, independent, invalidDimensionsRejected: true, staleAfterRestore: true }
+    await control('replace').click()
+    const png = session.files.lossless
+    const heightOnly = await exercise(session, png, await fixture(session, png), { height: 73 }, 'height-only.png')
+    assert.deepEqual([heightOnly.width, heightOnly.height], [117, 73])
+    return { linked, independent, heightOnly, inputRecovery: true, invalidDimensionsRejected: true, staleAfterRestore: true }
   }, { normal: false })
 
   await trial('convert-image', async session => {
@@ -242,8 +273,9 @@ export async function runImages(trial) {
     assert.throws(() => resolveTarget(recipe, file, { format: 'png', quality: 65 }), /parameter_mismatch/)
     const jpeg = await exercise(session, file, path, { format: 'jpeg' }, 'opaque.jpg')
     await invalidate(session, () => control('format-png').click(), () => control('format-jpeg').click())
+    await checkInputRecovery(session, path)
     const webp = await exercise(session, file, path, { format: 'webp' }, 'alpha.webp')
-    return { jpeg, webp, unsupportedRejected: true, irrelevantQualityRejected: true, staleAfterRestore: true }
+    return { jpeg, webp, inputRecovery: true, unsupportedRejected: true, irrelevantQualityRejected: true, staleAfterRestore: true }
   }, { normal: false })
 
   await trial('resize-image', async session => {
