@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { chromium } from 'playwright-core'
+import { closeBrowser, evidenceDirectory, localOrigin, openTestPage } from './lib/local-e2e.mjs'
 import * as XLSX from 'xlsx'
 import { supportedLocales } from '../app/config/locales.ts'
 import { sensitiveRedactorCopy } from '../app/i18n/sensitive-redactor.ts'
@@ -10,41 +10,41 @@ import { prepareFile, scanDocument, exportDocument } from '../app/processing/red
 import { decodeText } from '../app/processing/redaction/file-adapters/encoding.ts'
 import { readOfficeZip } from '../app/processing/redaction/file-adapters/archive.ts'
 
-const origin = process.argv[2] ?? 'http://localhost:3001'
-const evidence = process.argv[3] ?? 'docs/audits/sensitive-redactors-phase2-2026-10-30'
+const origin = localOrigin(process.argv[2])
+const evidence = evidenceDirectory('sensitive-redactors', process.argv[3])
 mkdirSync(join(evidence, 'downloads'), { recursive: true })
 const fixtures = resolve('app/processing/redaction/fixtures')
 const report = { origin, browser: 'Google Chrome', cases: [], downloads: [], responsive: [], screenshots: [], requests: [], privateRequests: [], externalRequests: [], pageErrors: [], consoleErrors: [], httpErrors: [] }
-const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true })
+const { browser, page } = await openTestPage(origin, { viewport: { width: 1440, height: 1000 }, acceptDownloads: true, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] }, async context => {
+  context.on('weberror', event => report.pageErrors.push(event.error().message))
+  context.on('request', request => {
+    const url = new URL(request.url())
+    if (/^https?:$/.test(url.protocol) && url.origin !== origin) report.externalRequests.push(url.origin)
+  })
+  context.on('request', request => {
+    const item = { url: request.url(), method: request.method(), body: request.postData() }
+    if (/redactor-private|fictional@example|fictional-test-password|fictional-hidden-secret/.test(item.url + (item.body ?? ''))) report.privateRequests.push(item)
+    if (!request.url().includes('/_nuxt/')) report.requests.push(item)
+  })
+  await context.addInitScript(() => {
+    const state = { workers: new Set(), urls: new Set(), copies: 0, downloads: 0 }
+    window.__redactionAudit = state
+    const NativeWorker = Worker
+    window.Worker = class extends NativeWorker {
+      constructor(...args) { super(...args); state.workers.add(this) }
+      terminate() { state.workers.delete(this); return super.terminate() }
+    }
+    const create = URL.createObjectURL.bind(URL), revoke = URL.revokeObjectURL.bind(URL)
+    URL.createObjectURL = blob => { const url = create(blob); state.urls.add(url); return url }
+    URL.revokeObjectURL = url => { state.urls.delete(url); revoke(url) }
+    // The initial about:blank document has no Clipboard API.
+    if (!isSecureContext || !navigator.clipboard?.writeText) return
+    const write = navigator.clipboard.writeText.bind(navigator.clipboard)
+    navigator.clipboard.writeText = value => { state.copies++; return write(value) }
+  })
+})
 report.browserVersion = browser.version()
-const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] })
-await context.route('**/*', async route => {
-  const url = new URL(route.request().url())
-  if (/^https?:$/.test(url.protocol) && url.origin !== origin) { report.externalRequests.push(url.href); await route.fulfill({ status: 200, body: '' }) }
-  else await route.continue()
-})
-context.on('request', request => {
-  const item = { url: request.url(), method: request.method(), body: request.postData() }
-  if (/redactor-private|fictional@example|fictional-test-password|fictional-hidden-secret/.test(item.url + (item.body ?? ''))) report.privateRequests.push(item)
-  if (!request.url().includes('/_nuxt/')) report.requests.push(item)
-})
-await context.addInitScript(() => {
-  const state = { workers: new Set(), urls: new Set(), copies: 0, downloads: 0 }
-  window.__redactionAudit = state
-  const NativeWorker = Worker
-  window.Worker = class extends NativeWorker {
-    constructor(...args) { super(...args); state.workers.add(this) }
-    terminate() { state.workers.delete(this); return super.terminate() }
-  }
-  const create = URL.createObjectURL.bind(URL), revoke = URL.revokeObjectURL.bind(URL)
-  URL.createObjectURL = blob => { const url = create(blob); state.urls.add(url); return url }
-  URL.revokeObjectURL = url => { state.urls.delete(url); revoke(url) }
-  const write = navigator.clipboard.writeText.bind(navigator.clipboard)
-  navigator.clipboard.writeText = value => { state.copies++; return write(value) }
-})
-const page = await context.newPage()
 page.setDefaultTimeout(20000)
-page.on('pageerror', error => report.pageErrors.push(error.message))
 page.on('console', message => { if (message.type() === 'error' || /\[i18n\]|Hydration.*mismatch/.test(message.text())) report.consoleErrors.push(message.text()) })
 page.on('response', response => { if (response.status() >= 400) report.httpErrors.push({ url: response.url(), status: response.status() }) })
 const pass = name => { report.cases.push(name); console.log(`PASS ${name}`) }
@@ -57,6 +57,7 @@ async function open(code, kind) {
   const response = await page.goto(`${origin}/${code}/privacy-tools/sensitive-${kind}-redactor`, { waitUntil: 'networkidle' })
   assert.equal(response.status(), 200)
   await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__?.$nuxt?.isHydrating === false)
+  assert.ok(await page.evaluate(() => isSecureContext && !!navigator.clipboard?.writeText), 'Real Clipboard API required on the tool page')
   assert.equal(await page.locator('h1').innerText(), sensitiveRedactorCopy[code][kind].name)
   assert.equal(await page.locator('script[src*="googletagmanager"]').count(), 0)
   assert.equal(await page.locator('.tool-open-pixel').count(), 0)
@@ -325,6 +326,6 @@ catch (error) {
   throw error
 }
 finally {
-  writeFileSync(join(evidence, 'chrome-report.json'), JSON.stringify(report, null, 2) + '\n')
-  await browser.close()
+  try { await closeBrowser(browser) }
+  finally { writeFileSync(join(evidence, 'chrome-report.json'), JSON.stringify(report, null, 2) + '\n') }
 }

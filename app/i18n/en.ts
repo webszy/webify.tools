@@ -190,7 +190,7 @@ The browser remembers your language and recent-tool paths. Infrastructure logs a
         question: 'What happens to file metadata?',
         answer: `Behavior depends on the tool. EXIF Viewer reads metadata locally; Remove Metadata removes nonessential metadata and may retain a color profile or display orientation.
 
-Image conversion, resizing, HEIC to JPG, JPEG/WebP compression, and Screenshot Redactor re-encode pixels without copying the original EXIF, GPS, XMP, or IPTC. Lossless PNG optimization may retain metadata, and PDF merge/split are not metadata-removal tools.
+Image conversion, resizing, HEIC to JPG, JPEG/WebP compression, and Screenshot Redactor re-encode pixels without copying the original EXIF, GPS, XMP, or IPTC. Lossless PNG optimization may retain metadata, and PDF merge/split are not metadata-removal tools. If Compress Image cannot make the file smaller, it returns the original file with its original metadata intact.
 
 Keep the original file if metadata matters to you.`,
       },
@@ -660,7 +660,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     },
     'file-text-count': {
       facts: {
-        input: 'One PDF, DOC, DOCX, TXT or Markdown file, up to 50 MB.',
+        input: 'One PDF, DOC, DOCX, TXT or Markdown file, up to 50 MiB.',
         output: 'Text statistics using the shared counter; PDFs also report their page count.',
         how: 'Choose or drop a file, wait for text extraction and read the statistics. Choose another file or reset to start over.',
         limitations: 'No OCR: scanned or image-only PDFs have no countable text. Password-protected files are unsupported. DOC extracts body text only. The word total counts Han characters, Latin-script words and numbers, not words in every language.',
@@ -705,7 +705,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     },
     'video-mute': {
       facts: {
-        input: 'One local MP4 or WebM video. The input limit is 50 MB or 100 MB, based on browser device information. Phones, low-memory devices and browsers without usable device hints use the 50 MB limit.',
+        input: 'One local MP4 or WebM video. The input limit is 50 MiB or 100 MiB, based on browser device information. Phones, low-memory devices and browsers without usable device hints use the 50 MiB limit.',
         output: 'A video in the same container. The first video stream is copied, not re-encoded. Audio, subtitle, and data streams are removed.',
         how: 'Choose a video, wait for the audio-track check, remove the audio, then preview and download the result.',
         limitations: 'MOV, AVI, MKV, web links, and batch files are unsupported. If the video stream cannot be copied, processing stops instead of re-encoding. Extra video streams are not kept. The FFmpeg engine (GPL-2.0-or-later) loads from this site when a video is checked; the video is not uploaded.',
@@ -1648,7 +1648,7 @@ Whether a file can be processed depends on the browser, the device, and the file
 
 Metadata removal for JPEG, PNG, and WebP runs in the browser. It removes nonessential metadata and can keep a color profile and the orientation value needed to display the photo. It is not a claim that every possible hidden payload is gone.
 
-Compression of JPEG and WebP, conversion, resizing, and HEIC to JPG encode a new image from pixels. That new image does not include the original EXIF, GPS, XMP, or IPTC segments. PNG optimization is different: it uses a lossless optimizer and is not a metadata-removal tool, so a PNG can still contain metadata after optimization. If the optimizer cannot make the file smaller, the original file is left unchanged.
+Compression of JPEG and WebP, conversion, resizing, and HEIC to JPG encode a new image from pixels. That new image does not include the original EXIF, GPS, XMP, or IPTC segments. PNG optimization is different: it uses a lossless optimizer and is not a metadata-removal tool, so a PNG can still contain metadata after optimization. If the optimizer cannot make the file smaller, the original file is left unchanged. If Compress Image cannot make the file smaller, it returns the original file with its original metadata intact.
 
 Screenshot Redactor exports a new image from pixels. The export does not copy EXIF, GPS, XMP, or IPTC. You should still inspect the file before you share it. PDF merge and split copy page content locally. They are not metadata-removal tools.
 
@@ -1666,7 +1666,7 @@ What the site does receive is the information a browser sends when it loads a pa
 
 Webify's tool code does not add file contents, metadata values, or file names to those requests. The application does not write your IP address into its database as part of using a tool. The host still sees the request, as described under infrastructure.
 
-Google Analytics 4 is enabled to measure page use. The software also contains optional account and payment code. There is no sign-in page, and payments are disabled in the committed configuration. Accounts and payments are not required to use the tools. See Authentication and Analytics below.`,
+Google Analytics 4 measures use on eligible pages when configured. The software also contains optional account and payment code. There is no sign-in page, and payments are disabled in the committed configuration. Accounts and payments are not required to use the tools. See Authentication and Analytics below.`,
       useTitle: '5. How We Use Information',
       useBody: `Request information is used to:
 
@@ -1685,11 +1685,13 @@ localStorage uses the key webify:recent-tools. It remembers up to six tool paths
 
 The public site does not use sessionStorage or IndexedDB.
 
+When you request offline access in Sensitive Text or File Redactor, or load the video volume engine, a Service Worker can keep public tool pages and static resources in Cache Storage. It does not cache your inputs or results. Clear site data to remove these resources.
+
 You can delete the cookie and the saved list in your browser. The tools still run. The dock may forget recent tools, and the site may use a default language until you choose one again.
 
-Google Analytics 4 also runs on public pages and can set analytics cookies, as described below. Webify does not load an advertising script.`,
+Google Analytics 4 runs on some public pages and can set analytics cookies, as described below. Webify does not load an advertising script.`,
       analyticsTitle: '7. Analytics',
-      analyticsBody: `The application loads Google Analytics 4 (gtag.js) to measure page use. The deployed website also loads a Cloudflare measurement beacon from static.cloudflareinsights.com. Its configuration is managed outside this repository. Disabling Google Analytics does not disable those hosting-level measurements.
+      analyticsBody: `With a valid measurement ID, Webify uses Google Analytics 4 on eligible pages. Some tools, including both sensitive redactors, exclude page views and skip loading the tag on direct visits. Cloudflare may independently enable a hosting beacon (static.cloudflareinsights.com).
 
 The code sends a page view on the first visit and after navigation, including the page path, document title, page location, and referrer. Page and referrer addresses exclude query parameters and fragments. The application does not add file contents, file names, or metadata to analytics. The code does not turn on a cookieless mode. Google's script can set analytics cookies and process the visit under [Google's privacy policy](https://policies.google.com/privacy). Google Signals and advertising personalization are disabled in the application configuration.
 
@@ -1699,7 +1701,7 @@ This policy is not a consent dialog. Public pages do not provide an analytics or
       authenticationTitle: '9. Authentication and Payments',
       authenticationBody: `The tools do not require an account. Public pages do not include sign-up, sign-in, or account settings, and they do not ask for a password or an email address. Webify does not store a password for you.
 
-Optional Clerk authentication is compiled in only when a publishable key and a secret key are both present at build time. Those keys are not part of the committed site configuration, so a build from that configuration does not load Clerk on the public pages. The project's deployment check expects those keys before a production deploy. Providing them enables the Clerk module for that build even though no sign-in form is shown. If the public site is built that way, Clerk is an active provider and this section has to be read that way.
+Clerk is off by default. It is included only if the build enables the business API (NUXT_SERVER_API_ENABLED=true) and supplies both the publishable and secret keys. The public tools can be deployed without these keys.
 
 If Clerk is enabled, Clerk provides authentication and may process account data under [Clerk's privacy policy](https://clerk.com/legal/privacy). Webify does not store the password. When an authenticated API is called, Webify's server can save a local profile in its database, including an email address, name, username, avatar URL, and timestamps. The tool pages do not call those APIs, and they do not send your files to Clerk.
 
@@ -1709,13 +1711,13 @@ Optional payments use Creem. The committed configuration turns payments off, and
 
 The committed configuration also turns on Cloudflare Workers traces and samples about 1% of them for operations. Webify has not published a separate retention period for those logs or traces.
 
-A Cloudflare D1 database is bound for the optional account and billing code. Using a tool does not write the selected file, its name, or its metadata into that database.
+For tool usage statistics, Cloudflare D1 stores a tool ID, the cumulative number of opens and the last update time. The counter does not store files, names or metadata. D1 also supports optional account and billing features.
 
 Local file processing does not mean the site receives no server-side data. Page requests still exist. File contents are separate, and they are not part of those requests.
 
 The providers named in this policy are the ones the software actually uses or can optionally enable. This is not a speculative vendor list.
 
-The deployed site loads Cloudflare’s measurement beacon and can send website measurements to Cloudflare. Response headers also enable Network Error Logging for failed website requests in supporting browsers. These services concern website requests and performance, not the contents of files selected in the tools. Their exact fields, settings, and retention must be checked in the hosting configuration and [Cloudflare’s privacy policy](https://www.cloudflare.com/privacypolicy/).`,
+Hosting settings determine whether Cloudflare collects website performance measurements and network error reports. These concern site requests and performance. Check the hosting configuration and [Cloudflare’s privacy policy](https://www.cloudflare.com/privacypolicy/) for the fields and retention periods.`,
       retentionTitle: '11. Data Retention',
       retentionBody: `Files you process with the current tools are not uploaded and are not retained on Webify servers. Outputs stay on your device unless you save them. Results held only in memory are discarded when you leave the page. You can delete files you have downloaded.
 
@@ -1777,7 +1779,7 @@ Extracted video frames are newly encoded JPEG images. They are not the original 
 
 Screenshot Redactor can cover a region with a solid color, blur it, or pixelate it. For sensitive information, an opaque solid cover is generally safer than blur or pixelation. Blur and pixelation only obscure detail. They are not appropriate for every sensitive use, and the result can sometimes still be readable. The export is a new image encoded from pixels, so it does not copy EXIF, GPS, XMP, or IPTC. That does not make the picture itself safe to share. Check the exported file before you share it. Webify does not promise that a redaction is complete or sufficient for your purpose.`,
       thirdPartiesTitle: '7. Third-Party Services',
-      thirdPartiesBody: 'Hosting depends on Cloudflare. The software also contains optional integrations for Google Analytics 4, Clerk, and Creem payments. In the committed configuration, Google Analytics 4 is enabled and payments are off. Clerk is included only when its keys are supplied at build time. The [Privacy Policy](privacy) states which of these apply to the public site. When a third party is actually used, its terms and privacy policy also apply to that part of the service. Webify does not control those independent practices.',
+      thirdPartiesBody: 'Hosting depends on Cloudflare. The software also contains optional integrations for Google Analytics 4, Clerk, and Creem payments. In the committed configuration, Google Analytics 4 is enabled and payments are off. Clerk is off by default. It is included only if the build enables the business API (NUXT_SERVER_API_ENABLED=true) and supplies both the publishable and secret keys. The public tools can be deployed without these keys. The [Privacy Policy](privacy) states which of these apply to the public site. When a third party is actually used, its terms and privacy policy also apply to that part of the service. Webify does not control those independent practices.',
       intellectualPropertyTitle: '8. Intellectual Property',
       intellectualPropertyBody: `Except for the files you provide, the site, the Webify name and branding, the interface, and the software written for Webify are subject to the rights and licenses that apply to them. Using a tool does not transfer those rights to you. It also does not give you a right to copy the site, apart from rights you already have under applicable law.
 

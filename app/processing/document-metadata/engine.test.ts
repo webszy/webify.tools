@@ -176,6 +176,108 @@ test('XLSX independently opens in SheetJS with sheets, formulas, scalar values, 
   assert.notEqual((after.Custprops as Record<string, unknown> | undefined)?.Owner, fixtureSecret)
 })
 
+const typesPath = '[Content_Types].xml'
+const workbookRels = 'xl/_rels/workbook.xml.rels'
+const binaryType = 'application/vnd.ms-excel.sheet.binary.macroEnabled.main'
+
+function editXlsx(path: string, search: string, replacement: string) {
+  return changeFixture(fixtureXlsx(), (parts) => {
+    const source = text(parts[path]!)
+    assert.ok(source.includes(search), search)
+    parts[path] = encoded(source.replace(search, replacement))
+  })
+}
+
+test('XLSX accepts an unused binary default and preserves dates in an ordinary SheetJS workbook', async () => {
+  const workbook = XLSX.utils.book_new()
+  const date = new Date(2024, 5, 15)
+  XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([[date, 7, 'Text']]), 'Data')
+  workbook.Props = { Author: fixtureSecret }
+  const input = new Uint8Array(XLSX.write(workbook, { type: 'array', bookType: 'xlsx' }))
+  const original = input.slice()
+  const parts = unzipSync(input)
+  assert.ok(text(parts[typesPath]!).includes(`<Default Extension="bin" ContentType="${binaryType}"/>`))
+  assert.ok(!Object.keys(parts).some(path => /\.bin$/i.test(path)))
+  const result = await removeDocumentMetadata(input, 'xlsx')
+  assert.deepEqual(input, original)
+  assert.equal(result.verified, true)
+  const after = XLSX.read(result.bytes, { type: 'array', cellDates: true })
+  assert.deepEqual(XLSX.utils.sheet_to_json(after.Sheets.Data!, { header: 1 }), [[date, 7, 'Text']])
+  assert.notEqual(after.Props?.Author, fixtureSecret)
+})
+
+test('XLSX uses an explicit part type before a default and never drops the part', async () => {
+  const path = 'xl/printerSettings/printerSettings1.bin'
+  const input = changeFixture(fixtureXlsx(), (parts) => {
+    parts[path] = encoded('inert')
+    parts[typesPath] = encoded(text(parts[typesPath]!).replace('</Types>',
+      `<Override PartName="/${path}" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.printerSettings"/></Types>`))
+  })
+  const result = await removeDocumentMetadata(input, 'xlsx')
+  assert.equal(result.verified, true)
+  assert.deepEqual(unzipSync(result.bytes)[path], encoded('inert'))
+})
+
+test('XLSX rejects effective macro defaults, VBA data and XLM parts even without relationships', () => {
+  for (const path of ['xl/orphan.BIN', 'xl/vbaProject.bin', 'xl/vbaData.xml', 'xl/intlMacrosheets/sheet1.xml']) {
+    const input = changeFixture(fixtureXlsx(), parts => { parts[path] = encoded('<inert/>') })
+    assert.throws(() => cleanOffice(input, 'xlsx'), hasCode('macros'), path)
+  }
+  const nonBinary = changeFixture(fixtureXlsx(), (parts) => {
+    parts['xl/orphan.data'] = encoded('inert')
+    parts[typesPath] = encoded(text(parts[typesPath]!).replace('application/vnd.openxmlformats-officedocument.model+data', 'application/vnd.ms-office.vbaProject'))
+  })
+  assert.throws(() => cleanOffice(nonBinary, 'xlsx'), hasCode('macros'))
+})
+
+test('XLSX rejects macro-enabled main parts and macro overrides on ordinary filenames', () => {
+  const main = editXlsx(typesPath, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml', 'application/vnd.ms-excel.sheet.macroEnabled.main+xml')
+  assert.throws(() => cleanOffice(main, 'xlsx'), hasCode('macros'))
+  for (const type of ['application/vnd.ms-excel.macrosheet+xml', 'application/vnd.ms-office.vbaProject']) {
+    const input = editXlsx(typesPath, 'application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml', type)
+    assert.throws(() => cleanOffice(input, 'xlsx'), hasCode('macros'))
+  }
+})
+
+test('XLSX refuses macro and signature relationships independently of filenames and types', () => {
+  for (const kind of ['vbaProject', 'vbaData', 'xlMacrosheet', 'xlIntlMacrosheet', 'digital-signature/origin']) {
+    const input = editXlsx(workbookRels, '</Relationships>',
+      `<Relationship Id="extra" Type="http://schemas.microsoft.com/office/2006/relationships/${kind}" Target="styles.xml"/></Relationships>`)
+    assert.throws(() => cleanOffice(input, 'xlsx'), hasCode(kind.startsWith('digital') ? 'signed' : 'macros'), kind)
+  }
+  const signature = editXlsx(typesPath, 'application/xml', 'application/vnd.openxmlformats-package.digital-signature-xmlsignature+xml')
+  assert.throws(() => cleanOffice(signature, 'xlsx'), hasCode('signed'))
+})
+
+test('XLSX refuses malformed, unresolved and missing internal sheet relationships', () => {
+  for (const target of ['missing.xml', '../../outside.xml', '%ZZ', 'https://example.test/sheet.xml']) {
+    const input = editXlsx(workbookRels, 'worksheets/sheet1.xml', target)
+    assert.throws(() => cleanOffice(input, 'xlsx'), hasCode('unsafeOffice'), target)
+  }
+  for (const input of [
+    editXlsx(workbookRels, 'Id="rId1"', 'Id="rId2"'),
+    editXlsx(workbookRels, 'Id="rId1"', 'Id="unlinked"'),
+    editXlsx(workbookRels, 'Id="rId1"', 'Id="rId1" TargetMode="External"'),
+    changeFixture(fixtureXlsx(), parts => { delete parts['xl/_rels/workbook.xml.rels'] }),
+    changeFixture(fixtureXlsx(), parts => { delete parts['_rels/.rels'] }),
+  ]) assert.throws(() => cleanOffice(input, 'xlsx'), hasCode('unsafeOffice'))
+})
+
+test('XLSX stops on ambiguous declarations, nonexistent overrides and untyped parts', () => {
+  for (const declaration of [
+    '<Default Extension="BIN" ContentType="application/octet-stream"/>',
+    '<Default Extension="bad" ContentType=" "/>',
+    '<Default Extension="bad" ContentType="application/xml"><Override PartName="/xl/styles.xml" ContentType="application/vnd.ms-office.vbaProject"/></Default>',
+    '<Override PartName="/xl/styles.xml" ContentType="application/xml"/>',
+    '<Override PartName="/missing.bin" ContentType="application/octet-stream"/>',
+  ]) {
+    const input = editXlsx(typesPath, '</Types>', declaration + '</Types>')
+    assert.throws(() => cleanOffice(input, 'xlsx'), hasCode('unsafeOffice'), declaration)
+  }
+  const untyped = changeFixture(fixtureXlsx(), parts => { parts['xl/unknown.part'] = encoded('inert') })
+  assert.throws(() => cleanOffice(untyped, 'xlsx'), hasCode('unsafeOffice'))
+})
+
 test('PPTX independently parses presentation, slide, layout, master, image and text parts', async () => {
   const input = fixturePptx()
   const result = await removeDocumentMetadata(input, 'pptx')

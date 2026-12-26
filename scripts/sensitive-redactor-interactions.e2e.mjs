@@ -1,17 +1,15 @@
 import assert from 'node:assert/strict'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { chromium } from 'playwright-core'
+import { closeBrowser, evidenceDirectory, localOrigin, openTestPage } from './lib/local-e2e.mjs'
 import { supportedLocales } from '../app/config/locales.ts'
 import { sensitiveRedactorCopy } from '../app/i18n/sensitive-redactor.ts'
 import { decodeText } from '../app/processing/redaction/file-adapters/encoding.ts'
 
-const origin = process.argv[2] ?? 'http://localhost:3001'
-const evidence = process.argv[3] ?? 'docs/audits/sensitive-redactors-review-2026-10-31'
+const origin = localOrigin(process.argv[2])
+const evidence = evidenceDirectory('sensitive-redactor-interactions', process.argv[3])
 mkdirSync(evidence, { recursive: true })
-const browser = await chromium.launch({ channel: 'chrome', headless: true })
-const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] })
-const page = await context.newPage()
+const { browser, context, page } = await openTestPage(origin, { viewport: { width: 1440, height: 1000 }, acceptDownloads: true, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] })
 page.setDefaultTimeout(20000)
 const report = { origin, browser: browser.version(), cases: [], pageErrors: [], consoleErrors: [], privateRequests: [], externalRequests: [], screenshots: [] }
 const marker = 'redactor-interaction-fictional-private'
@@ -154,8 +152,6 @@ catch (error) {
   throw error
 }
 finally {
-  writeFileSync(join(evidence, 'interaction-chrome-report.json'), JSON.stringify(report, null, 2) + '\n')
-  await context.close()
-  await browser.close()
-  console.log('Chrome interaction audit finished')
+  try { await closeBrowser(browser) }
+  finally { writeFileSync(join(evidence, 'interaction-chrome-report.json'), JSON.stringify(report, null, 2) + '\n') }
 }

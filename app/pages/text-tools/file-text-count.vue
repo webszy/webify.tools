@@ -5,7 +5,7 @@ import {
   type FileTextMetricKey,
 } from '~/data/file-text-count-content'
 import { readingTimeLabel } from '~/data/word-counter-content'
-import { formatImageBytes } from '~/processing/image-compression/image'
+import { formatBinaryBytes } from '~/processing/image-compression/image'
 import { analyzeFileText, FILE_TEXT_MAX_BYTES, type FileTextPhase } from '~/processing/file-text/extract'
 import { FILE_TEXT_ACCEPT } from '~/processing/file-text/detect'
 import {
@@ -61,7 +61,7 @@ function formatNumber(value: number) {
 const formatLabel = computed(() => file.value ? result.value?.format.toUpperCase() ?? '' : '')
 const fileMeta = computed(() => {
   if (!file.value || !result.value) return ''
-  const parts = [formatLabel.value, formatImageBytes(file.value.size)]
+  const parts = [formatLabel.value, formatBinaryBytes(file.value.size)]
   if (result.value.pageCount != null) parts.push(`${formatNumber(result.value.pageCount)} ${content.value.pagesLabel.toLowerCase()}`)
   return parts.join(' · ')
 })
@@ -183,7 +183,7 @@ onBeforeUnmount(reset)
         <div class="ftc-file-main">
           <h2 class="ftc-filename" :title="file.name">{{ file.name }}</h2>
           <p v-if="fileMeta" class="ftc-file-meta">{{ fileMeta }}</p>
-          <p v-else class="ftc-file-meta ftc-file-meta-quiet">{{ formatImageBytes(file.size) }}</p>
+          <p v-else class="ftc-file-meta ftc-file-meta-quiet">{{ formatBinaryBytes(file.size) }}</p>
         </div>
         <div class="ftc-file-actions">
           <button type="button" class="ftc-action" @click="replaceFile">

@@ -68,12 +68,13 @@ async function scenario(id, test) {
   const trial = await lab.session({ holdWorker: id === '05', acceptDownloads: id !== '09' })
   try {
     await open(trial)
+    await trial.armWorker()
     const record = await test(trial)
     checkResult(record)
     if (record.recovery) checkResult(record.recovery)
-    trial.checkSession()
+    const network = await trial.finish()
     const elapsedMs = Math.round(performance.now() - start)
-    report.scenarios.push({ id, ...record, revision: trial.revision, executionId: trial.executionId, downloadEvents: trial.downloads.length, network: trial.network, elapsedMs })
+    report.scenarios.push({ id, ...record, revision: trial.revision, executionId: trial.executionId, downloadEvents: trial.downloads.length, network, elapsedMs })
     console.log(id, record.result.status, record.result.processingOutcome, record.result.outputSizeBytes)
   }
   finally { await trial.close() }
@@ -180,6 +181,7 @@ async function cases() {
     assert.equal(root['applied-mode'], 'lossless')
     assert.equal(root['applied-quality'], undefined)
     await trial.page.waitForFunction(selector => document.querySelector(selector)?.textContent.trim(), dirty)
+    await trial.waitForWorker()
     assert.equal(trial.network.workerRequests, 1)
     await scope.locator(submit).evaluate(button => button.form.requestSubmit())
     await waitState(trial, 'processing')
@@ -401,6 +403,7 @@ async function layout(trial) {
 
 async function localizedTrial(trial, locale, next, width, copy) {
   await open(trial, locale.code)
+  await trial.armWorker()
   const { page, scope } = trial
   const pageCopy = copy.pages.compress
   const screenshot = state => page.screenshot({ path: join(evidence, `${locale.code}-${width}-${state}.png`), animations: 'disabled' })
@@ -466,8 +469,8 @@ async function localizedTrial(trial, locale, next, width, copy) {
   await page.locator(`html[lang="${next.htmlLang}"]`).waitFor({ state: 'attached' })
   await outcome(trial, normal, 83)
   await reset(trial)
-  trial.checkSession()
-  report.matrix.push({ locale: locale.code, width, container, switchedTo: next.code, outputBytes: record.result.outputSizeBytes, network: trial.network })
+  const network = await trial.finish()
+  report.matrix.push({ locale: locale.code, width, container, switchedTo: next.code, outputBytes: record.result.outputSizeBytes, network })
   console.log(locale.code, width, container, next.code)
 }
 

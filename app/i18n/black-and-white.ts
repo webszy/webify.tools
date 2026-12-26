@@ -3,7 +3,7 @@ export const blackAndWhiteCopy = {
   en: {
     tool: {
       name: 'Make Picture Black and White',
-      description: 'Convert any picture to black and white online. Free, private, and processed entirely in your browser.',
+      description: 'Convert a still JPEG, PNG or WebP image to black and white online. Free, private, and processed entirely in your browser.',
       keywords: 'make picture black and white black and white image converter turn photo black and white convert image to grayscale grayscale image converter photo to black and white pure black and white converter',
       detail: 'Grayscale and adjustable black and white',
       badge: '',
@@ -17,7 +17,7 @@ export const blackAndWhiteCopy = {
       },
       content: {
         heading: 'Make Picture Black and White Online',
-        subtitle: 'Turn any photo into black and white in seconds. Free, private, and right in your browser.',
+        subtitle: 'Turn a still JPEG, PNG or WebP image into black and white in seconds. Free, private, and right in your browser.',
         introTitle: 'A simple black and white image converter',
         introBody: 'Turn a photo black and white with natural grayscale tones, or use the pure black and white converter for a two-tone result. This grayscale image converter uses weighted luminance to convert an image to grayscale while preserving its pixel dimensions.',
         howTitle: 'How to use',

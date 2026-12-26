@@ -1,5 +1,20 @@
 # Repository Instructions
 
+## 工程范围与目录
+
+- 先确定受影响的功能、文件、共享调用方与验收范围。沿用现有路由、产品架构、处理模块和组件，不改无关工具，不为局部问题全面重构或引入不必要的依赖。
+- 页面及文件路由放在 `app/pages/`，共用 UI 放在 `app/components/`，页面状态和生命周期用 `app/composables/`。处理、校验、Web Worker 及相邻单测放在 `app/processing/<模块>/`，可提交的合成夹具沿用其 `fixtures/`、`fixtures.ts` 或 `scripts/mcp-poc/fixtures/`。不要另建平行目录。
+- `app/data/tools.ts` 注册工具，`app/data/tool-categories.ts` 定义分类，`app/config/locales.ts` 定义语言，`app/i18n/` 和已有 `app/data/*-content.ts` 存放各语言内容。`public/` 放正式静态资源和两个离线 Service Worker。生成资源按对应脚本更新。
+- `server/api/`、`server/routes/` 负责接口和公开路由，`server/services/` 与 `server/utils/` 复用业务和公共逻辑，`drizzle/` 管理迁移。测试入口在 `scripts/`，共享测试设施在 `scripts/lib/`，工程说明、受维护的基准与验收记录在 `docs/`。
+- 运行证据用 `.cache/` 下的独立目录或系统临时目录。实际环境配置、下载件、日志、录屏和临时截图不入库。保留正式夹具与有引用的视觉证据，未知用途的资产先核实。
+
+## 本地处理、验证与权限
+
+- 文件默认由浏览器处理。不得擅自接入远程文件处理，文件、文件名、元数据和结果不得进入统计、日志、第三方请求或 Service Worker CacheStorage。离线缓存只允许约定的同源公共页面和静态资源。区分本地处理、正常站点请求、工具打开计数和可选集成，隐私说明逐项对照实际启用条件。
+- 局部修改复测受影响环节，共享模块扩大至调用方。子工具遵循下方顺序。可复用同一实现、环境和条件下未受改动影响且可追溯的证据，注明来源和覆盖范围。保留首次失败和真实退出码，不以跳过、删断言、无条件重试或吞错换取通过。
+- 重要发布按 [README](README.md) 和 [发布清单](docs/PROJECT_RECOVERY_03_REPORT.md#release-checklist) 核对候选版本、常规 CI、扩展矩阵、构建、dry run、迁移兼容性、回滚和生产复验。分别报告本地、远程 CI 和生产结果。CI 通过不代表已发布。
+- Git push、生产部署和生产数据库迁移分别需要明确授权。不得自动发布、改线上数据或更改仓库保护策略。
+
 ## 页面与组件样式
 
 新建工具页面前，必须先阅读并遵循 [Tool Page Component Spec](docs/TOOL_PAGE_COMPONENT_SPEC.md)，确定页面 Pattern 并复用现有组件与基础设施。
@@ -66,6 +81,8 @@
 - 重复部署或回滚不重复登记，也不改写已上线条目的日期。历史补录用 Git 版本核对发布内容，用首次成功上线的生产部署记录确定日期。已登记的真实用量仅在有可靠纠错证据时修正。
 
 ### 使用量口径
+
+- 报告 Input、Output、Cached、Total、Source 和 Token Record ID。缺失值标明 Unavailable，部分日期不完整时保留已知小计并标注 Incomplete。不得用 0 代替未知数。
 
 - 尝试读取执行环境提供的真实 Input、Output 和 Cached Input。若当前会话只提供累计统计，核对本次任务边界，用报告前最近一次统计减去任务开始前的统计，并注明统计截止点。`input` 包含缓存命中部分，`output` 为全部输出，`cached` 是 `input` 的子集。总量为 `input + output`，已知缓存量时，未缓存输入为 `input - cached`。如果来源单独报告非缓存输入和缓存输入，先将两者相加得到 `input`。
 - 缓存量不可取得时记为 `cached: null`，仍可计算总量。Input 或 Output 不可靠、来源口径不明确、或无法确认当前任务的消耗增量时，使用 `tokens: null`。禁止用代码行数、会话长度、耗时或会话累计值估算单次任务。会话累计值只有可确认任务增量时才按任务登记。若统计准确覆盖一组任务，可用一个共享记录关联这组更新。

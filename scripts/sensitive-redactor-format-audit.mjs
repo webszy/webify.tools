@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { evidenceDirectory } from './lib/local-e2e.mjs'
 import { createHash } from 'node:crypto'
 import * as XLSX from 'xlsx'
 import * as CFB from 'cfb/cfb.js'
@@ -7,7 +8,7 @@ import { prepareFile, scanDocument, exportDocument } from '../app/processing/red
 import { defaultRedactionOptions } from '../app/processing/redaction/types.ts'
 import { readOfficeZip } from '../app/processing/redaction/file-adapters/archive.ts'
 
-const evidence = process.argv[2] ?? 'docs/audits/sensitive-redactors-phase3-2026-10-31'
+const evidence = evidenceDirectory('redactor-format', process.argv[2])
 const directory = `${evidence}/format-outputs`
 mkdirSync(directory, { recursive: true })
 const report = { formats: [] }, options = defaultRedactionOptions()

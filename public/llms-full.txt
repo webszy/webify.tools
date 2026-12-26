@@ -16,7 +16,7 @@ The browser remembers your language and recent-tool paths. Infrastructure logs a
 
 Behavior depends on the tool. EXIF Viewer reads metadata locally; Remove Metadata removes nonessential metadata and may retain a color profile or display orientation.
 
-Image conversion, resizing, HEIC to JPG, JPEG/WebP compression, and Screenshot Redactor re-encode pixels without copying the original EXIF, GPS, XMP, or IPTC. Lossless PNG optimization may retain metadata, and PDF merge/split are not metadata-removal tools.
+Image conversion, resizing, HEIC to JPG, JPEG/WebP compression, and Screenshot Redactor re-encode pixels without copying the original EXIF, GPS, XMP, or IPTC. Lossless PNG optimization may retain metadata, and PDF merge/split are not metadata-removal tools. If Compress Image cannot make the file smaller, it returns the original file with its original metadata intact.
 
 Keep the original file if metadata matters to you.
 
@@ -41,7 +41,7 @@ Technical behavior is shared across locales. Each inventory entry below uses the
 - [QR Generator](https://webify.tools/en/qr-generator): Turn text, URLs, or UTF-8 TXT files into static black and white QR codes in your browser.
 - [Face Blur Tool](https://webify.tools/en/image-tools/face-blur): Detect faces in photos and blur, pixelate, or cover the areas you choose, right in your browser.
 - [Palette Extractor](https://webify.tools/en/image-tools/palette-extractor): Find the main colors in a photo or graphic and turn them into a palette.
-- [Make Picture Black and White](https://webify.tools/en/make-picture-black-and-white): Convert any picture to black and white online. Free, private, and processed entirely in your browser.
+- [Make Picture Black and White](https://webify.tools/en/make-picture-black-and-white): Convert a still JPEG, PNG or WebP image to black and white online. Free, private, and processed entirely in your browser.
 - [Sprite Normal Map Generator](https://webify.tools/en/image-tools/sprite-normal-map-generator): Turn a PNG sprite or sprite sheet into a normal map. Tune the surface relief, move a light across the sprite, and export at the original pixel size.
 - [Crop Image](https://webify.tools/en/image-tools/crop-image): Crop images to a free area or a fixed aspect ratio in your browser.
 - [HEIC to JPG](https://webify.tools/en/image-tools/heic-to-jpg): Convert HEIC images to JPG directly in your browser.
@@ -173,7 +173,7 @@ Some tools read metadata locally so they can show it or remove it. The EXIF view
 
 Metadata removal for JPEG, PNG, and WebP runs in the browser. It removes nonessential metadata and can keep a color profile and the orientation value needed to display the photo. It is not a claim that every possible hidden payload is gone.
 
-Compression of JPEG and WebP, conversion, resizing, and HEIC to JPG encode a new image from pixels. That new image does not include the original EXIF, GPS, XMP, or IPTC segments. PNG optimization is different: it uses a lossless optimizer and is not a metadata-removal tool, so a PNG can still contain metadata after optimization. If the optimizer cannot make the file smaller, the original file is left unchanged.
+Compression of JPEG and WebP, conversion, resizing, and HEIC to JPG encode a new image from pixels. That new image does not include the original EXIF, GPS, XMP, or IPTC segments. PNG optimization is different: it uses a lossless optimizer and is not a metadata-removal tool, so a PNG can still contain metadata after optimization. If the optimizer cannot make the file smaller, the original file is left unchanged. If Compress Image cannot make the file smaller, it returns the original file with its original metadata intact.
 
 Screenshot Redactor exports a new image from pixels. The export does not copy EXIF, GPS, XMP, or IPTC. You should still inspect the file before you share it. PDF merge and split copy page content locally. They are not metadata-removal tools.
 
@@ -193,7 +193,7 @@ What the site does receive is the information a browser sends when it loads a pa
 
 Webify's tool code does not add file contents, metadata values, or file names to those requests. The application does not write your IP address into its database as part of using a tool. The host still sees the request, as described under infrastructure.
 
-Google Analytics 4 is enabled to measure page use. The software also contains optional account and payment code. There is no sign-in page, and payments are disabled in the committed configuration. Accounts and payments are not required to use the tools. See Authentication and Analytics below.
+Google Analytics 4 measures use on eligible pages when configured. The software also contains optional account and payment code. There is no sign-in page, and payments are disabled in the committed configuration. Accounts and payments are not required to use the tools. See Authentication and Analytics below.
 
 ###### 5. How We Use Information
 
@@ -216,13 +216,15 @@ localStorage uses the key webify:recent-tools. It remembers up to six tool paths
 
 The public site does not use sessionStorage or IndexedDB.
 
+When you request offline access in Sensitive Text or File Redactor, or load the video volume engine, a Service Worker can keep public tool pages and static resources in Cache Storage. It does not cache your inputs or results. Clear site data to remove these resources.
+
 You can delete the cookie and the saved list in your browser. The tools still run. The dock may forget recent tools, and the site may use a default language until you choose one again.
 
-Google Analytics 4 also runs on public pages and can set analytics cookies, as described below. Webify does not load an advertising script.
+Google Analytics 4 runs on some public pages and can set analytics cookies, as described below. Webify does not load an advertising script.
 
 ###### 7. Analytics
 
-The application loads Google Analytics 4 (gtag.js) to measure page use. The deployed website also loads a Cloudflare measurement beacon from static.cloudflareinsights.com. Its configuration is managed outside this repository. Disabling Google Analytics does not disable those hosting-level measurements.
+With a valid measurement ID, Webify uses Google Analytics 4 on eligible pages. Some tools, including both sensitive redactors, exclude page views and skip loading the tag on direct visits. Cloudflare may independently enable a hosting beacon (static.cloudflareinsights.com).
 
 The code sends a page view on the first visit and after navigation, including the page path, document title, page location, and referrer. Page and referrer addresses exclude query parameters and fragments. The application does not add file contents, file names, or metadata to analytics. The code does not turn on a cookieless mode. Google's script can set analytics cookies and process the visit under Google's privacy policy. Google Signals and advertising personalization are disabled in the application configuration.
 
@@ -236,7 +238,7 @@ Webify.tools does not currently show third-party advertisements. It does not loa
 
 The tools do not require an account. Public pages do not include sign-up, sign-in, or account settings, and they do not ask for a password or an email address. Webify does not store a password for you.
 
-Optional Clerk authentication is compiled in only when a publishable key and a secret key are both present at build time. Those keys are not part of the committed site configuration, so a build from that configuration does not load Clerk on the public pages. The project's deployment check expects those keys before a production deploy. Providing them enables the Clerk module for that build even though no sign-in form is shown. If the public site is built that way, Clerk is an active provider and this section has to be read that way.
+Clerk is off by default. It is included only if the build enables the business API (NUXT\_SERVER\_API\_ENABLED=true) and supplies both the publishable and secret keys. The public tools can be deployed without these keys.
 
 If Clerk is enabled, Clerk provides authentication and may process account data under Clerk's privacy policy. Webify does not store the password. When an authenticated API is called, Webify's server can save a local profile in its database, including an email address, name, username, avatar URL, and timestamps. The tool pages do not call those APIs, and they do not send your files to Clerk.
 
@@ -248,13 +250,13 @@ The site is built to run on Cloudflare Workers. Cloudflare is the hosting, CDN, 
 
 The committed configuration also turns on Cloudflare Workers traces and samples about 1% of them for operations. Webify has not published a separate retention period for those logs or traces.
 
-A Cloudflare D1 database is bound for the optional account and billing code. Using a tool does not write the selected file, its name, or its metadata into that database.
+For tool usage statistics, Cloudflare D1 stores a tool ID, the cumulative number of opens and the last update time. The counter does not store files, names or metadata. D1 also supports optional account and billing features.
 
 Local file processing does not mean the site receives no server-side data. Page requests still exist. File contents are separate, and they are not part of those requests.
 
 The providers named in this policy are the ones the software actually uses or can optionally enable. This is not a speculative vendor list.
 
-The deployed site loads Cloudflare’s measurement beacon and can send website measurements to Cloudflare. Response headers also enable Network Error Logging for failed website requests in supporting browsers. These services concern website requests and performance, not the contents of files selected in the tools. Their exact fields, settings, and retention must be checked in the hosting configuration and Cloudflare’s privacy policy.
+Hosting settings determine whether Cloudflare collects website performance measurements and network error reports. These concern site requests and performance. Check the hosting configuration and Cloudflare’s privacy policy for the fields and retention periods.
 
 ###### 11. Data Retention
 
@@ -352,7 +354,7 @@ Screenshot Redactor can cover a region with a solid color, blur it, or pixelate 
 
 ###### 7. Third-Party Services
 
-Hosting depends on Cloudflare. The software also contains optional integrations for Google Analytics 4, Clerk, and Creem payments. In the committed configuration, Google Analytics 4 is enabled and payments are off. Clerk is included only when its keys are supplied at build time. The [Privacy Policy](https://webify.tools/en/privacy) states which of these apply to the public site. When a third party is actually used, its terms and privacy policy also apply to that part of the service. Webify does not control those independent practices.
+Hosting depends on Cloudflare. The software also contains optional integrations for Google Analytics 4, Clerk, and Creem payments. In the committed configuration, Google Analytics 4 is enabled and payments are off. Clerk is off by default. It is included only if the build enables the business API (NUXT\_SERVER\_API\_ENABLED=true) and supplies both the publishable and secret keys. The public tools can be deployed without these keys. The [Privacy Policy](https://webify.tools/en/privacy) states which of these apply to the public site. When a third party is actually used, its terms and privacy policy also apply to that part of the service. Webify does not control those independent practices.
 
 ###### 8. Intellectual Property
 
@@ -442,7 +444,7 @@ The browser remembers your language and recent-tool paths. Infrastructure logs a
 
 Behavior depends on the tool. EXIF Viewer reads metadata locally; Remove Metadata removes nonessential metadata and may retain a color profile or display orientation.
 
-Image conversion, resizing, HEIC to JPG, JPEG/WebP compression, and Screenshot Redactor re-encode pixels without copying the original EXIF, GPS, XMP, or IPTC. Lossless PNG optimization may retain metadata, and PDF merge/split are not metadata-removal tools.
+Image conversion, resizing, HEIC to JPG, JPEG/WebP compression, and Screenshot Redactor re-encode pixels without copying the original EXIF, GPS, XMP, or IPTC. Lossless PNG optimization may retain metadata, and PDF merge/split are not metadata-removal tools. If Compress Image cannot make the file smaller, it returns the original file with its original metadata intact.
 
 Keep the original file if metadata matters to you.
 
@@ -486,11 +488,11 @@ Send me an email and tell me what you would like Webify to build next. Describe 
 
 - Canonical URL: [https://webify.tools/en/changelog](https://webify.tools/en/changelog)
 - Title: Changelog | Webify.tools
-- Description: Browse new Webify.tools tools by the date their code was committed and see recorded development token usage.
+- Description: Browse Webify.tools releases by their first production date in Shanghai time, including new tools, improvements, fixes and recorded token usage.
 
 See what we've been building.
 
-Token totals reflect development work associated with each commit date.
+Dates show the first successful production release (Asia/Shanghai). Totals include recorded development tokens attributable to those releases.
 
 ##### Webify for Agents.
 
@@ -1051,7 +1053,7 @@ No. The image, sampled pixels and generated palette all stay in your browser.
 
 - Status: Available
 - Category: Image Tools
-- Purpose: Convert any picture to black and white online. Free, private, and processed entirely in your browser.
+- Purpose: Convert a still JPEG, PNG or WebP image to black and white online. Free, private, and processed entirely in your browser.
 - Input formats: One static JPG/JPEG, PNG or WebP image.
 - Output: PNG, JPG or WebP when supported by the browser, at the original oriented pixel dimensions. PNG and WebP retain transparency. JPG uses a white background.
 - How to use: Choose a picture for an automatic grayscale preview, optionally select pure black and white and adjust the threshold, then download in your chosen format.
@@ -1896,7 +1898,7 @@ The preview displays supported embedded raster images. Remote images and vector 
 - Input formats: Pasted or typed Markdown, or a UTF-8 .md, .markdown, or .txt file.
 - Output: A sanitized HTML fragment to copy, or an HTML5 document with built-in reading styles to download.
 - How to use: Paste or open Markdown, review the HTML code or live preview, then copy the fragment or download the HTML file.
-- Limitations: Up to 5 MB of UTF-8 text. Raw HTML is displayed as text. Preview shows embedded raster images only. Math, Mermaid rendering, and syntax highlighting are outside this version.
+- Limitations: Up to 5 MiB of UTF-8 text. Raw HTML is displayed as text. Preview shows embedded raster images only. Math, Mermaid rendering, and syntax highlighting are outside this version.
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
@@ -2069,7 +2071,7 @@ English words are estimated at 200 words per minute and Chinese characters at 30
 - Status: Available
 - Category: Text Tools
 - Purpose: Count words and characters in PDF, DOC, DOCX, TXT, and Markdown files directly in your browser. Free, private, and no upload required.
-- Input formats: One PDF, DOC, DOCX, TXT or Markdown file, up to 50 MB.
+- Input formats: One PDF, DOC, DOCX, TXT or Markdown file, up to 50 MiB.
 - Output: Text statistics using the shared counter; PDFs also report their page count.
 - How to use: Choose or drop a file, wait for text extraction and read the statistics. Choose another file or reset to start over.
 - Limitations: No OCR: scanned or image-only PDFs have no countable text. Password-protected files are unsupported. DOC extracts body text only. The word total counts Han characters, Latin-script words and numbers, not words in every language.
@@ -2310,7 +2312,7 @@ The tool fits all samples on one canvas and may reduce their size further for a 
 - Status: Available
 - Category: Video Tools
 - Purpose: Remove audio tracks from an MP4 or WebM video in your browser without re-encoding the picture.
-- Input formats: One local MP4 or WebM video. The input limit is 50 MB or 100 MB, based on browser device information. Phones, low-memory devices and browsers without usable device hints use the 50 MB limit.
+- Input formats: One local MP4 or WebM video. The input limit is 50 MiB or 100 MiB, based on browser device information. Phones, low-memory devices and browsers without usable device hints use the 50 MiB limit.
 - Output: A video in the same container. The first video stream is copied, not re-encoded. Audio, subtitle, and data streams are removed.
 - How to use: Choose a video, wait for the audio-track check, remove the audio, then preview and download the result.
 - Limitations: MOV, AVI, MKV, web links, and batch files are unsupported. If the video stream cannot be copied, processing stops instead of re-encoding. Extra video streams are not kept. The FFmpeg engine (GPL-2.0-or-later) loads from this site when a video is checked; the video is not uploaded.
@@ -2341,7 +2343,7 @@ The tool checks for audio streams before it enables removal. If the check finds 
 - Status: Available
 - Category: Video Tools
 - Purpose: Make quiet videos louder with LUFS-based volume normalization. Adjust audio locally in your browser without uploading your video.
-- Input formats: One H.264 MP4 or VP8/VP9 WebM video with a decodable audio track, up to 10 minutes. The input limit is 50 MB or 100 MB according to browser device information.
+- Input formats: One H.264 MP4 or VP8/VP9 WebM video with a decodable audio track, up to 10 minutes. The input limit is 50 MiB or 100 MiB according to browser device information.
 - Output: The same video container with copied video and a normalized primary audio track: AAC for MP4 or Opus for WebM, at 48 kHz.
 - How to use: Select a video, wait for Integrated LUFS analysis, choose a louder target between −36 and −5 LUFS, normalize, compare the measured result, and download.
 - Limitations: Only boosts audio below the selected target. Silence and missing audio cannot be boosted. The first video and primary audio track are kept; additional streams are omitted. True Peak protection and audio encoding can cause target differences. No video re-encoding, batch processing or server uploads.
@@ -2388,7 +2390,7 @@ The supported video stream is copied without re-encoding, preserving its resolut
 - Status: Available
 - Category: Video Tools
 - Purpose: Reduce loud video audio with LUFS-based normalization. Set a target loudness and process your video privately in your browser.
-- Input formats: One H.264 MP4 or VP8/VP9 WebM video with a decodable audio track, up to 10 minutes. The input limit is 50 MB or 100 MB according to browser device information.
+- Input formats: One H.264 MP4 or VP8/VP9 WebM video with a decodable audio track, up to 10 minutes. The input limit is 50 MiB or 100 MiB according to browser device information.
 - Output: The same video container with copied video and a quieter primary audio track: AAC for MP4 or Opus for WebM, at 48 kHz.
 - How to use: Select a video, wait for Integrated LUFS analysis, choose a quieter target between −36 and −5 LUFS, normalize, review the measured output and download.
 - Limitations: Only reduces audio above the selected target. Audio already at or below the target is not raised. The first video and primary audio track are kept; additional streams are omitted. True Peak protection and encoding can cause target differences. No video re-encoding, batch processing or server uploads.
@@ -2605,7 +2607,7 @@ Yes. For DOCX, the tool clears supported core properties including Creator, Last
 
 **Can I remove metadata from Excel files?**
 
-For supported XLSX files, the tool clears document properties and preserves workbook contents, formulas, sheet relationships and hidden sheets. XLS and XLSM are unsupported. Some exporters include a binary workbook declaration in an XLSX file, which triggers the macro check. If you see that warning, try saving a new copy as a standard XLSX workbook in a spreadsheet app.
+For supported XLSX files, the tool clears document properties and preserves workbook contents, formulas, sheet relationships and hidden sheets. XLS and XLSM are unsupported. The tool rejects workbooks with macro-related parts or references.
 
 **Does this tool support PowerPoint?**
 
@@ -2964,7 +2966,7 @@ Webify.tools 是一个提供浏览器工具的网站，用于处理图片、视�
 
 JPEG、PNG 和 WebP 的元数据移除在浏览器中进行。它会移除非必要元数据，并可以保留色彩配置文件，以及正确显示照片所需的方向值。这并不表示每一种可能隐藏的数据都已被清除。
 
-JPEG 和 WebP 压缩、格式转换、调整尺寸，以及 HEIC 转 JPG，会根据像素重新编码一张新图片。新图片不包含原来的 EXIF、GPS、XMP 或 IPTC 区段。PNG 优化不同：它使用无损优化器，不是元数据移除工具，因此优化后的 PNG 仍可能包含元数据。如果优化器无法把文件变小，则保留原文件不变。
+JPEG 和 WebP 压缩、格式转换、调整尺寸，以及 HEIC 转 JPG，会根据像素重新编码一张新图片。新图片不包含原来的 EXIF、GPS、XMP 或 IPTC 区段。PNG 优化不同：它使用无损优化器，不是元数据移除工具，因此优化后的 PNG 仍可能包含元数据。如果优化器无法把文件变小，则保留原文件不变。如果「压缩图片」无法减小文件体积，返回的是原文件，其中的原始元数据会保留。
 
 Screenshot Redactor 从像素导出一张新图片。导出文件不复制 EXIF、GPS、XMP 或 IPTC。分享之前仍应检查该文件。PDF 合并与拆分在本地复制页面内容，它们不是元数据移除工具。
 
@@ -2984,7 +2986,7 @@ Webify 不会有意收集元数据值、GPS 坐标或文件名。
 
 Webify 的工具代码不会把文件内容、元数据值或文件名加入这些请求。使用工具时，应用程序不会把您的 IP 地址写入自己的数据库。托管方仍然能看到该请求，见下文基础设施部分。
 
-Google Analytics 4 已启用，用于了解页面的使用情况。软件还包含可选的账户和付款代码。当前代码库的配置没有登录页面，付款已禁用。使用工具不需要账户或付款。请参阅下面的身份验证和分析部分。
+配置 Google Analytics 4 后，可统计部分页面的使用情况。软件还包含可选的账户和付款代码。当前代码库的配置没有登录页面，付款已禁用。使用工具不需要账户或付款。请参阅下面的身份验证和分析部分。
 
 ###### 5. 我们如何使用信息
 
@@ -3007,13 +3009,15 @@ localStorage 使用键 webify:recent-tools。它记住您打开过的最多六�
 
 公开网站不使用 sessionStorage 或 IndexedDB。
 
+在敏感文本或文件脱敏工具中主动准备离线使用时，以及加载视频音量处理引擎时，Service Worker 可能会将公开工具页面和静态资源存入浏览器的 Cache Storage。缓存不包含你的输入或处理结果。清除站点数据即可移除这些资源。
+
 您可以在浏览器中删除该 Cookie 和已保存的列表。工具仍然可以运行。底栏可能会忘记最近使用的工具，在您再次选择之前，网站也可能使用默认语言。
 
-公开页面还运行 Google Analytics 4，可能设置分析 Cookie，详见下文。Webify 不加载广告脚本。
+部分公开页面运行 Google Analytics 4，可能设置分析 Cookie，详见下文。Webify 不加载广告脚本。
 
 ###### 7. 分析
 
-应用加载 Google Analytics 4（gtag.js），用于了解页面的使用情况。已部署的网站还加载来自 static.cloudflareinsights.com 的 Cloudflare 统计 beacon，其配置在此代码库之外管理。关闭 Google Analytics 不会关闭托管层的这些统计。
+配置有效的衡量 ID 后，Webify 在允许的页面使用 Google Analytics 4。部分工具（如敏感文本和文件脱敏）不发送浏览事件，直接访问时不加载该标签。Cloudflare 可独立启用托管层统计信标（static.cloudflareinsights.com）。
 
 代码在首次访问和页面切换后发送页面浏览事件，包括页面路径、文档标题、页面地址及引荐地址。页面地址和引荐地址均去掉查询参数和片段。应用不会把文件内容、文件名或元数据加入分析。代码没有开启无 Cookie 模式。Google 的脚本可以设置分析 Cookie，并按照 Google 隐私政策 处理访问。应用配置关闭了 Google Signals 和广告个性化。
 
@@ -3027,7 +3031,7 @@ Webify.tools 目前不展示第三方广告。它不加载 Google AdSense 或任
 
 工具不需要账户。公开页面不包含注册、登录或账户设置，也不会向您索取密码或电子邮箱。Webify 不为您保存密码。
 
-只有在构建时同时存在可发布密钥和秘密密钥时，才会编译可选的 Clerk 身份验证。这些密钥不属于当前代码库中的站点配置，因此按该配置构建时，公开页面不会加载 Clerk。项目的部署检查要求在生产部署前提供这些密钥。提供密钥后，即使没有显示登录表单，该次构建也会启用 Clerk 模块。如果公开网站按这种方式构建，Clerk 就是实际启用的提供方，本节应按这一情况理解。
+Clerk 默认关闭。只有在构建时启用业务 API（NUXT\_SERVER\_API\_ENABLED=true）并同时提供可发布密钥和私密密钥，才会包含 Clerk。部署公开工具无需这些密钥。
 
 如果启用了 Clerk，身份验证由 Clerk 提供。Clerk 可能按照 Clerk 隐私政策 处理账户数据。Webify 不保存密码。当有人调用经过身份验证的 API 时，Webify 的服务器可以把本地资料存入数据库，包括电子邮箱、姓名、用户名、头像 URL 和时间戳。工具页面不会调用这些 API，也不会把您的文件发送给 Clerk。
 
@@ -3039,13 +3043,13 @@ Webify.tools 目前不展示第三方广告。它不加载 Google AdSense 或任
 
 当前代码库的配置还开启了 Cloudflare Workers 追踪，并为运营抽样大约 1%。Webify 没有另行公布这些日志或追踪的保留期限。
 
-Cloudflare D1 数据库绑定用于可选的账户和账单代码。使用工具不会把所选文件、文件名或元数据写入该数据库。
+为了统计工具使用情况，Cloudflare D1 保存工具 ID、累计打开次数和最后更新时间。计数记录不包含文件、文件名或元数据。D1 也可供可选的账户与账单功能使用。
 
 文件在本地处理，并不表示网站完全收不到服务器端数据。页面请求仍然存在。文件内容是另一回事，不属于这些请求。
 
 本政策点名的提供方，是软件实际使用或可以选择性启用的提供方。这不是一份推测性的供应商清单。
 
-已部署的网站加载 Cloudflare 统计 beacon，并可向 Cloudflare 发送网站统计数据。响应头还为支持该功能的浏览器启用失败的网站请求的网络错误日志。这些服务涉及网站请求与性能，不涉及工具中所选文件的内容。具体字段、设置和保留期限需要核对托管配置及 Cloudflare 隐私政策。
+Cloudflare 是否收集网站性能指标与网络错误报告取决于托管配置。这些数据涉及站点请求和性能。具体字段和保留期限请参阅托管设置及 Cloudflare 隐私政策。
 
 ###### 11. 数据保留
 
@@ -3143,7 +3147,7 @@ Screenshot Redactor 可以用纯色覆盖一个区域，也可以模糊或像素
 
 ###### 7. 第三方服务
 
-托管依赖 Cloudflare。软件还包含 Google Analytics 4、Clerk 和 Creem 付款的可选集成。在当前代码库的配置中，Google Analytics 4 已启用，付款是关闭的。只有在构建时提供密钥才会包含 Clerk。[隐私政策](https://webify.tools/zh-cn/privacy)说明其中哪些适用于公开网站。当某个第三方实际被使用时，其条款和隐私政策也适用于服务的那一部分。Webify 不控制这些独立做法。
+托管依赖 Cloudflare。软件还包含 Google Analytics 4、Clerk 和 Creem 付款的可选集成。在当前代码库的配置中，Google Analytics 4 已启用，付款是关闭的。Clerk 默认关闭。只有在构建时启用业务 API（NUXT\_SERVER\_API\_ENABLED=true）并同时提供可发布密钥和私密密钥，才会包含 Clerk。部署公开工具无需这些密钥。[隐私政策](https://webify.tools/zh-cn/privacy)说明其中哪些适用于公开网站。当某个第三方实际被使用时，其条款和隐私政策也适用于服务的那一部分。Webify 不控制这些独立做法。
 
 ###### 8. 知识产权
 
@@ -3233,7 +3237,7 @@ Webify.tools 汇集了一系列专注于图片、视频、文档、隐私、元�
 
 具体行为取决于工具。EXIF 查看器在本地读取元数据；移除元数据工具会删除非必要元数据，但可能保留色彩配置文件或显示方向信息。
 
-图片转换、调整尺寸、HEIC 转 JPG、JPEG/WebP 压缩和截图遮挡工具会重新编码像素，不复制原始 EXIF、GPS、XMP 或 IPTC。PNG 无损优化可能保留元数据，PDF 合并和拆分也不是元数据清除工具。
+图片转换、调整尺寸、HEIC 转 JPG、JPEG/WebP 压缩和截图遮挡工具会重新编码像素，不复制原始 EXIF、GPS、XMP 或 IPTC。PNG 无损优化可能保留元数据，PDF 合并和拆分也不是元数据清除工具。如果「压缩图片」无法减小文件体积，返回的是原文件，其中的原始元数据会保留。
 
 如果元数据对您很重要，请保留原始文件。
 
@@ -3277,11 +3281,11 @@ Webify 优先支持能够在浏览器中可靠、本地处理的格式。某些�
 
 - Canonical URL: [https://webify.tools/zh-cn/changelog](https://webify.tools/zh-cn/changelog)
 - Title: 更新日志 | Webify.tools
-- Description: 按代码提交日期查看 Webify.tools 的新增工具，了解已记录的开发 Token 用量。
+- Description: 按首次正式上线的北京时间查看 Webify.tools 的新增工具、改进、修复及已记录的开发 Token 用量。
 
 看看我们最近做了什么。
 
-Token 总量反映与各提交日期关联的开发用量。
+日期以首次成功上线的北京时间（Asia/Shanghai）为准。总量仅包含已记录且能归属到相应发布的开发 Token。
 
 ##### 面向 AI 智能体的 Webify
 
@@ -4687,7 +4691,7 @@ DOCX 和 Markdown 中受支持的外部链接在预览下方列出。PDF 中受�
 - 输入格式: 粘贴或输入 Markdown，或打开 UTF-8 编码的 .md、.markdown 或 .txt 文件。
 - 输出结果: 可复制、经安全清理的 HTML 片段，或带内置阅读样式的 HTML5 文档。
 - 使用方法: 粘贴或打开 Markdown，查看 HTML 源码或实时预览，再复制片段或下载 HTML 文件。
-- 限制: UTF-8 文本最多 5 MB。内嵌 HTML 会按文本显示。预览只显示内嵌的位图。不支持数学公式、Mermaid 图表和代码高亮。
+- 限制: UTF-8 文本最多 5 MiB。内嵌 HTML 会按文本显示。预览只显示内嵌的位图。不支持数学公式、Mermaid 图表和代码高亮。
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
@@ -4860,7 +4864,7 @@ DOCX 和 Markdown 中受支持的外部链接在预览下方列出。PDF 中受�
 - Status: Available
 - Category: 文本工具
 - Purpose: 直接在浏览器中统计 PDF、DOC、DOCX、TXT 和 Markdown 文件的字数与字符数。免费、私密，文件无需上传。
-- 输入格式: 单个 PDF、DOC、DOCX、TXT 或 Markdown 文件，最大 50 MB。
+- 输入格式: 单个 PDF、DOC、DOCX、TXT 或 Markdown 文件，最大 50 MiB。
 - 输出结果: 使用共享统计引擎计算文字数据，PDF 额外显示页数。
 - 使用方法: 选择或拖入文件，等待提取文字后查看统计；可重新选择文件或重置。
 - 限制: 不包含 OCR，扫描件或纯图片 PDF 没有可统计的文字层。密码文件不支持，DOC 仅提取正文。总字数按汉字、拉丁字母词和数字计算，不是所有语言的分词结果。
@@ -5101,7 +5105,7 @@ Walter Sun — Webify 创始人
 - Status: Available
 - Category: 视频工具
 - Purpose: 在浏览器中移除 MP4 或 WebM 视频的音轨，不重新编码画面。
-- 输入格式: 一段本地 MP4 或 WebM 视频。根据浏览器提供的设备信息，文件上限为 50 MB 或 100 MB；手机、低内存设备或无法提供有效设备信息的浏览器使用 50 MB 上限。
+- 输入格式: 一段本地 MP4 或 WebM 视频。根据浏览器提供的设备信息，文件上限为 50 MiB 或 100 MiB；手机、低内存设备或无法提供有效设备信息的浏览器使用 50 MiB 上限。
 - 输出结果: 同一容器的视频。第一条视频流按原编码复制，不重新编码。音轨、字幕和数据流会被移除。
 - 使用方法: 选择视频，等待音轨检测，移除音轨，然后预览并下载结果。
 - 限制: 不支持 MOV、AVI、MKV、视频链接和批量文件。视频流无法直接复制时会停止，不会改成有损转码。多余的视频流不会保留。检测视频时会从本站加载 FFmpeg 引擎（GPL-2.0-or-later）；视频本身不会上传。
@@ -5132,7 +5136,7 @@ Walter Sun — Webify 创始人
 - Status: Available
 - Category: 视频工具
 - Purpose: 通过 LUFS 响度归一化让声音较小的视频更响。在浏览器中本地调整音频，无需上传视频。
-- 输入格式: 一段带有可解码音轨的 H.264 MP4 或 VP8/VP9 WebM 视频，最长 10 分钟。根据浏览器设备信息，大小限制为 50 MB 或 100 MB。
+- 输入格式: 一段带有可解码音轨的 H.264 MP4 或 VP8/VP9 WebM 视频，最长 10 分钟。根据浏览器设备信息，大小限制为 50 MiB 或 100 MiB。
 - 输出结果: 与原文件相同的容器，视频流直接复制，主音轨归一化后以 48 kHz 输出；MP4 使用 AAC，WebM 使用 Opus。
 - 使用方法: 选择视频，等待综合 LUFS 分析，在 −36 至 −5 LUFS 之间选择比原始响度更高的目标，处理后对比实测结果并下载。
 - 限制: 仅提高低于目标的音频响度，无法放大完全静音或不存在的音轨。仅保留第一路视频流和主音轨，省略其他流。真峰值保护和音频编码可能使结果偏离目标。不重新编码视频，不支持批量处理或服务器上传。
@@ -5179,7 +5183,7 @@ LUFS 用于衡量一段时间内感知到的响度。−16 LUFS 比 −24 LUFS �
 - Status: Available
 - Category: 视频工具
 - Purpose: 使用 LUFS 归一化降低过响的视频音频。设置目标响度，在浏览器中私密处理视频。
-- 输入格式: 一段带有可解码音轨的 H.264 MP4 或 VP8/VP9 WebM 视频，最长 10 分钟。根据浏览器设备信息，大小限制为 50 MB 或 100 MB。
+- 输入格式: 一段带有可解码音轨的 H.264 MP4 或 VP8/VP9 WebM 视频，最长 10 分钟。根据浏览器设备信息，大小限制为 50 MiB 或 100 MiB。
 - 输出结果: 与原文件相同的容器，视频流直接复制，主音轨降低响度后以 48 kHz 输出；MP4 使用 AAC，WebM 使用 Opus。
 - 使用方法: 选择视频，等待综合 LUFS 分析，在 −36 至 −5 LUFS 之间选择比原始响度更低的目标，处理后核对实测输出并下载。
 - 限制: 仅降低高于目标的音频响度，不会提高已达到或低于目标的音频。仅保留第一路视频流和主音轨，省略其他流。真峰值保护和编码可能使结果偏离目标。不重新编码视频，不支持批量处理或服务器上传。
@@ -5396,7 +5400,7 @@ JSON 使用 AST 偏移和字符串转义。未修改的数字、布尔值保持�
 
 **可以清除 Excel 文件的元数据吗？**
 
-可以清除受支持的 XLSX 文件的文档属性，同时保留工作簿内容、公式、工作表关系和隐藏工作表。不支持 XLS 和 XLSM。部分导出工具会在 XLSX 文件中写入二进制工作簿声明，触发宏检查。如果遇到这条提示，可以在电子表格软件中另存为标准 XLSX 工作簿后再试。
+可以清除受支持的 XLSX 文件的文档属性，同时保留工作簿内容、公式、工作表关系和隐藏工作表。不支持 XLS 和 XLSM。如果工作簿含有与宏相关的部件或引用，工具会停止处理。
 
 **支持 PowerPoint 吗？**
 
@@ -5755,7 +5759,7 @@ Webify.tools 是提供瀏覽器工具的網站，用來處理圖片、影片、�
 
 JPEG、PNG 與 WebP 的中繼資料移除在瀏覽器中進行。它會移除非必要中繼資料，並可以保留色彩描述檔，以及正確顯示相片所需的方向值。這並不表示每一種可能隱藏的資料都已被清除。
 
-JPEG 與 WebP 壓縮、格式轉換、調整尺寸，以及 HEIC 轉 JPG，會依據像素重新編碼一張新圖片。新圖片不包含原來的 EXIF、GPS、XMP 或 IPTC 區段。PNG 最佳化不同：它使用無損最佳化器，不是中繼資料移除工具，因此最佳化後的 PNG 仍可能包含中繼資料。如果最佳化器無法把檔案變小，則保留原檔不變。
+JPEG 與 WebP 壓縮、格式轉換、調整尺寸，以及 HEIC 轉 JPG，會依據像素重新編碼一張新圖片。新圖片不包含原來的 EXIF、GPS、XMP 或 IPTC 區段。PNG 最佳化不同：它使用無損最佳化器，不是中繼資料移除工具，因此最佳化後的 PNG 仍可能包含中繼資料。如果最佳化器無法把檔案變小，則保留原檔不變。如果「壓縮圖片」無法縮小檔案，工具會傳回原始檔案，並保留其中的中繼資料。
 
 截圖遮蓋從像素匯出一張新圖片。匯出檔不複製 EXIF、GPS、XMP 或 IPTC。分享之前仍應檢查該檔案。PDF 合併與拆分在本地複製頁面內容，它們不是中繼資料移除工具。
 
@@ -5775,7 +5779,7 @@ Webify 不會有意收集中繼資料值、GPS 座標或檔案名稱。
 
 Webify 的工具程式不會把檔案內容、中繼資料值或檔案名稱加入這些請求。使用工具時，應用程式不會把您的 IP 位址寫入自己的資料庫。託管方仍然能看到該請求，見下文基礎設施一節。
 
-Google Analytics 4 已啟用，用於了解頁面的使用情況。軟體還包含可選的帳戶和付款程式。目前程式碼庫的設定沒有登入頁面，付款已停用。使用工具不需要帳戶或付款。請參閱下面的身分驗證和分析章節。
+設定 Google Analytics 4 後，可統計部分頁面的使用情形。軟體還包含可選的帳戶和付款程式。目前程式碼庫的設定沒有登入頁面，付款已停用。使用工具不需要帳戶或付款。請參閱下面的身分驗證和分析章節。
 
 ###### 5. 我們如何使用資訊
 
@@ -5798,13 +5802,15 @@ localStorage 使用鍵 webify:recent-tools。它記住您開啟過的最多六�
 
 公開網站不使用 sessionStorage 或 IndexedDB。
 
+在敏感文字或檔案遮蔽工具中選擇準備離線使用時，以及載入影片音量處理引擎時，Service Worker 可能會將公開工具頁面和靜態資源存入瀏覽器的 Cache Storage。快取不含你的輸入或處理結果。清除網站資料即可移除這些資源。
+
 您可以在瀏覽器中刪除該 Cookie 和已保存的清單。工具仍然可以執行。底部工具列可能會忘記最近使用的工具，在您再次選擇之前，網站也可能使用預設語言。
 
-公開頁面還執行 Google Analytics 4，可能設定分析 Cookie，詳見下文。Webify 不載入廣告指令碼。
+部分公開頁面會執行 Google Analytics 4，可能設定分析 Cookie，詳見下文。Webify 不載入廣告指令碼。
 
 ###### 7. 分析
 
-應用載入 Google Analytics 4（gtag.js），用於了解頁面的使用情況。已部署的網站還載入來自 static.cloudflareinsights.com 的 Cloudflare 統計 beacon，其設定在此程式碼庫之外管理。關閉 Google Analytics 不會關閉託管層的這些統計。
+設定有效的評估 ID 後，Webify 會在適用的頁面使用 Google Analytics 4。部分工具（如敏感文字和檔案遮蔽）不傳送瀏覽事件，直接造訪時不載入該標記。Cloudflare 可獨立啟用代管服務的統計信標（static.cloudflareinsights.com）。
 
 程式在首次造訪和頁面切換後傳送頁面瀏覽事件，包括頁面路徑、文件標題、頁面位址及參照位址。頁面位址和參照位址均去掉查詢參數和片段。應用不會把檔案內容、檔案名稱或中繼資料加入分析。程式沒有開啟無 Cookie 模式。Google 的指令碼可以設定分析 Cookie，並按照 Google 隱私權政策 處理造訪。應用設定關閉了 Google Signals 和廣告個人化。
 
@@ -5818,7 +5824,7 @@ Webify.tools 目前不展示第三方廣告。它不載入 Google AdSense 或任
 
 工具不需要帳戶。公開頁面不包含註冊、登入或帳戶設定，也不會向您索取密碼或電子郵件。Webify 不為您保存密碼。
 
-只有在建置時同時存在可發布金鑰和秘密金鑰時，才會編譯可選的 Clerk 身分驗證。這些金鑰不屬於目前程式碼庫中的網站設定，因此按該設定建置時，公開頁面不會載入 Clerk。專案的部署檢查要求在生產部署前提供這些金鑰。提供金鑰後，即使沒有顯示登入表單，該次建置也會啟用 Clerk 模組。如果公開網站按這種方式建置，Clerk 就是實際啟用的提供者，本節應按這一情況理解。
+Clerk 預設關閉。只有在建置時啟用業務 API（NUXT\_SERVER\_API\_ENABLED=true）並同時提供可發布金鑰和私密金鑰，才會包含 Clerk。部署公開工具無須這些金鑰。
 
 如果啟用了 Clerk，身分驗證由 Clerk 提供。Clerk 可能按照 Clerk 隱私權政策 處理帳戶資料。Webify 不保存密碼。當有人呼叫經過身分驗證的 API 時，Webify 的伺服器可以把本地資料存入資料庫，包括電子郵件、姓名、使用者名稱、頭像 URL 和時間戳記。工具頁面不會呼叫這些 API，也不會把您的檔案傳送給 Clerk。
 
@@ -5830,13 +5836,13 @@ Webify.tools 目前不展示第三方廣告。它不載入 Google AdSense 或任
 
 目前程式碼庫的設定也開啟了 Cloudflare Workers 追蹤，並為營運抽樣大約 1%。Webify 沒有另行公布這些紀錄或追蹤的保留期限。
 
-Cloudflare D1 資料庫繫結用於可選的帳戶和帳單程式。使用工具不會把所選檔案、檔案名稱或中繼資料寫入該資料庫。
+為了統計工具使用情形，Cloudflare D1 會儲存工具 ID、累計開啟次數和最後更新時間。計數紀錄不含檔案、檔名或中繼資料。D1 也可供選用的帳戶與帳單功能使用。
 
 檔案在本地處理，並不表示網站完全收不到伺服器端資料。頁面請求仍然存在。檔案內容是另一回事，不屬於這些請求。
 
 本政策點名的提供者，是軟體實際使用或可以選擇性啟用的提供者。這不是一份推測性的供應商清單。
 
-已部署的網站載入 Cloudflare 統計 beacon，並可向 Cloudflare 傳送網站統計資料。回應標頭還為支援此功能的瀏覽器啟用失敗的網站請求的網路錯誤記錄。這些服務涉及網站請求與效能，不涉及工具中所選檔案的內容。具體欄位、設定和保留期限需要核對託管設定及 Cloudflare 隱私權政策。
+Cloudflare 是否收集網站效能指標與網路錯誤報告取決於代管設定。這些資料涉及網站請求與效能。具體欄位和保留期限請參閱代管設定及 Cloudflare 隱私權政策。
 
 ###### 11. 資料保留
 
@@ -5934,7 +5940,7 @@ Webify.tools 提供以瀏覽器為基礎的工具，用來處理檔案和其他�
 
 ###### 7. 第三方服務
 
-託管依賴 Cloudflare。軟體還包含 Google Analytics 4、Clerk 和 Creem 付款的可選整合。在目前程式碼庫的設定中，Google Analytics 4 已啟用，付款是關閉的。只有在建置時提供金鑰才會包含 Clerk。[隱私政策](https://webify.tools/zh-tw/privacy)說明其中哪些適用於公開網站。當某個第三方實際被使用時，其條款和隱私權政策也適用於服務的那一部分。Webify 不控制這些獨立做法。
+託管依賴 Cloudflare。軟體還包含 Google Analytics 4、Clerk 和 Creem 付款的可選整合。在目前程式碼庫的設定中，Google Analytics 4 已啟用，付款是關閉的。Clerk 預設關閉。只有在建置時啟用業務 API（NUXT\_SERVER\_API\_ENABLED=true）並同時提供可發布金鑰和私密金鑰，才會包含 Clerk。部署公開工具無須這些金鑰。[隱私政策](https://webify.tools/zh-tw/privacy)說明其中哪些適用於公開網站。當某個第三方實際被使用時，其條款和隱私權政策也適用於服務的那一部分。Webify 不控制這些獨立做法。
 
 ###### 8. 智慧財產權
 
@@ -6024,7 +6030,7 @@ Webify.tools 匯集了一系列專注於圖片、影片、文件、隱私、中�
 
 具體行為取決於工具。EXIF 檢視器在本機讀取中繼資料；移除中繼資料工具會刪除非必要中繼資料，但可能保留色彩描述檔或顯示方向資訊。
 
-圖片轉換、調整尺寸、HEIC 轉 JPG、JPEG/WebP 壓縮和截圖遮蔽工具會重新編碼像素，不複製原始 EXIF、GPS、XMP 或 IPTC。PNG 無損最佳化可能保留中繼資料，PDF 合併和分割也不是中繼資料清除工具。
+圖片轉換、調整尺寸、HEIC 轉 JPG、JPEG/WebP 壓縮和截圖遮蔽工具會重新編碼像素，不複製原始 EXIF、GPS、XMP 或 IPTC。PNG 無損最佳化可能保留中繼資料，PDF 合併和分割也不是中繼資料清除工具。如果「壓縮圖片」無法縮小檔案，工具會傳回原始檔案，並保留其中的中繼資料。
 
 如果中繼資料對您很重要，請保留原始檔案。
 
@@ -6068,11 +6074,11 @@ Webify 優先支援能夠在瀏覽器中可靠、本機處理的格式。某些�
 
 - Canonical URL: [https://webify.tools/zh-tw/changelog](https://webify.tools/zh-tw/changelog)
 - Title: 更新日誌 | Webify.tools
-- Description: 依程式碼提交日期瀏覽 Webify.tools 的新增工具，查看已記錄的開發 Token 用量。
+- Description: 依首次正式上線的北京時間查看 Webify.tools 的新工具、改進、修正及已記錄的開發 Token 用量。
 
 看看我們最近做了什麼。
 
-Token 總量反映與各提交日期相關的開發用量。
+日期以首次成功上線的北京時間（Asia/Shanghai）為準。總量僅包含已記錄且可歸屬於該次發布的開發 Token。
 
 ##### 為 AI 代理程式打造的 Webify
 
@@ -7478,7 +7484,7 @@ DOCX 和 Markdown 中支援的外部連結會列在預覽下方。PDF 中支援�
 - 輸入格式: 貼上或輸入 Markdown，或開啟 UTF-8 編碼的 .md、.markdown 或 .txt 檔案。
 - 輸出結果: 可複製且經安全清理的 HTML 片段，或含內建閱讀樣式的 HTML5 文件。
 - 使用方法: 貼上或開啟 Markdown，檢視 HTML 原始碼或即時預覽，再複製片段或下載 HTML 檔案。
-- 限制: UTF-8 文字上限為 5 MB。內嵌 HTML 會以文字顯示。預覽只顯示內嵌的點陣圖。不支援數學公式、Mermaid 圖表和語法醒目提示。
+- 限制: UTF-8 文字上限為 5 MiB。內嵌 HTML 會以文字顯示。預覽只顯示內嵌的點陣圖。不支援數學公式、Mermaid 圖表和語法醒目提示。
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
@@ -7651,7 +7657,7 @@ DOCX 和 Markdown 中支援的外部連結會列在預覽下方。PDF 中支援�
 - Status: Available
 - Category: 文字工具
 - Purpose: 直接在瀏覽器中統計 PDF、DOC、DOCX、TXT 與 Markdown 檔案的字數與字元數。免費、私密，檔案無需上傳。
-- 輸入格式: 單個 PDF、DOC、DOCX、TXT 或 Markdown 檔案，最大 50 MB。
+- 輸入格式: 單個 PDF、DOC、DOCX、TXT 或 Markdown 檔案，最大 50 MiB。
 - 輸出結果: 以共享引擎統計文字，PDF 另顯示頁數。
 - 使用方法: 選擇或拖入檔案，等待擷取文字後查看統計；可選擇其他檔案或重設。
 - 限制: 不含 OCR，掃描或純圖片 PDF 沒有可統計的文字層。不支援密碼檔案，DOC 只擷取正文。總字數計算漢字、拉丁字母詞與數字，不是所有語言的斷詞結果。
@@ -7892,7 +7898,7 @@ Walter Sun — Webify 創辦人
 - Status: Available
 - Category: 影片工具
 - Purpose: 在瀏覽器中移除 MP4 或 WebM 影片的音軌，不重新編碼畫面。
-- 輸入格式: 一段本機 MP4 或 WebM 影片。依瀏覽器提供的裝置資訊，檔案上限為 50 MB 或 100 MB；手機、低記憶體裝置或無法提供有效裝置資訊的瀏覽器使用 50 MB 上限。
+- 輸入格式: 一段本機 MP4 或 WebM 影片。依瀏覽器提供的裝置資訊，檔案上限為 50 MiB 或 100 MiB；手機、低記憶體裝置或無法提供有效裝置資訊的瀏覽器使用 50 MiB 上限。
 - 輸出結果: 同一容器的影片。第一條視訊流依原編碼複製，不會重新編碼。音軌、字幕和資料流會被移除。
 - 使用方法: 選擇影片，等待音軌檢測，移除音軌，然後預覽並下載結果。
 - 限制: 不支援 MOV、AVI、MKV、影片連結和批次檔案。視訊流無法直接複製時會停止，不會改成有損轉碼。多餘的視訊流不會保留。檢測影片時會從本站載入 FFmpeg 引擎（GPL-2.0-or-later）；影片本身不會上傳。
@@ -7923,7 +7929,7 @@ Walter Sun — Webify 創辦人
 - Status: Available
 - Category: 影片工具
 - Purpose: 透過 LUFS 響度正規化讓聲音較小的影片更響。在瀏覽器中本機調整音訊，無需上傳影片。
-- 輸入格式: 一部含有可解碼音軌的 H.264 MP4 或 VP8/VP9 WebM 影片，最長 10 分鐘。依瀏覽器裝置資訊，檔案限制為 50 MB 或 100 MB。
+- 輸入格式: 一部含有可解碼音軌的 H.264 MP4 或 VP8/VP9 WebM 影片，最長 10 分鐘。依瀏覽器裝置資訊，檔案限制為 50 MiB 或 100 MiB。
 - 輸出結果: 與原始檔案相同的容器，視訊串流直接複製，主要音軌正規化後以 48 kHz 輸出；MP4 使用 AAC，WebM 使用 Opus。
 - 使用方法: 選擇影片，等待綜合 LUFS 分析，在 −36 至 −5 LUFS 之間選擇高於原始響度的目標，處理後比較實測結果並下載。
 - 限制: 僅提高低於目標的音訊響度，無法放大完全靜音或不存在的音軌。僅保留第一路視訊串流和主要音軌，省略其他串流。真峰值保護和音訊編碼可能使結果偏離目標。不重新編碼視訊，不支援批次處理或伺服器上傳。
@@ -7970,7 +7976,7 @@ LUFS 用於衡量一段時間內感知到的響度。−16 LUFS 比 −24 LUFS �
 - Status: Available
 - Category: 影片工具
 - Purpose: 使用 LUFS 正規化降低過響的影片音訊。設定目標響度，在瀏覽器中私密處理影片。
-- 輸入格式: 一部含有可解碼音軌的 H.264 MP4 或 VP8/VP9 WebM 影片，最長 10 分鐘。依瀏覽器裝置資訊，檔案限制為 50 MB 或 100 MB。
+- 輸入格式: 一部含有可解碼音軌的 H.264 MP4 或 VP8/VP9 WebM 影片，最長 10 分鐘。依瀏覽器裝置資訊，檔案限制為 50 MiB 或 100 MiB。
 - 輸出結果: 與原始檔案相同的容器，視訊串流直接複製，主要音軌降低響度後以 48 kHz 輸出；MP4 使用 AAC，WebM 使用 Opus。
 - 使用方法: 選擇影片，等待綜合 LUFS 分析，在 −36 至 −5 LUFS 之間選擇低於原始響度的目標，處理後核對實測輸出並下載。
 - 限制: 僅降低高於目標的音訊響度，不會提高已達到或低於目標的音訊。僅保留第一路視訊串流和主要音軌，省略其他串流。真峰值保護和編碼可能使結果偏離目標。不重新編碼視訊，不支援批次處理或伺服器上傳。
@@ -8187,7 +8193,7 @@ JSON 使用 AST 位移與字串跳脫。未修改的數字、布林值保留原�
 
 **可以清除 Excel 檔案的中繼資料嗎？**
 
-本工具可清除支援的 XLSX 檔案中的文件屬性，並保留活頁簿內容、公式、工作表關聯及隱藏工作表。不支援 XLS 和 XLSM。部分匯出工具會在 XLSX 檔案內加入二進位活頁簿宣告，觸發巨集檢查。若看到這個提示，可用試算表軟體另存為標準 XLSX 活頁簿後再試。
+本工具可清除支援的 XLSX 檔案中的文件屬性，並保留活頁簿內容、公式、工作表關聯及隱藏工作表。不支援 XLS 和 XLSM。若活頁簿含有與巨集相關的元件或參照，工具會停止處理。
 
 **支援 PowerPoint 嗎？**
 
@@ -8546,7 +8552,7 @@ Webify.tools は、画像、動画、文書、メタデータなどの日常的�
 
 JPEG、PNG、WebP のメタデータ削除はブラウザ内で行われます。不要なメタデータを除き、カラープロファイルと、写真を正しく表示するために必要な向きの値は残すことができます。隠れているあらゆるデータが消える、という意味ではありません。
 
-JPEG と WebP の圧縮、変換、サイズ変更、HEIC から JPG への変換は、画素から新しい画像を符号化します。その新しい画像には、元の EXIF、GPS、XMP、IPTC の区画は含まれません。PNG の最適化は別です。可逆の最適化であり、メタデータ削除ツールではないため、最適化後の PNG にもメタデータが残ることがあります。最適化でファイルを小さくできない場合は、元のファイルのままです。
+JPEG と WebP の圧縮、変換、サイズ変更、HEIC から JPG への変換は、画素から新しい画像を符号化します。その新しい画像には、元の EXIF、GPS、XMP、IPTC の区画は含まれません。PNG の最適化は別です。可逆の最適化であり、メタデータ削除ツールではないため、最適化後の PNG にもメタデータが残ることがあります。最適化でファイルを小さくできない場合は、元のファイルのままです。画像圧縮でサイズが小さくならない場合は、元のメタデータを含む元ファイルがそのまま返されます。
 
 スクリーンショット墨消しは、画素から新しい画像を書き出します。書き出しには EXIF、GPS、XMP、IPTC をコピーしません。共有する前に、そのファイルを自分で確認してください。PDF の結合と分割は、ページ内容を端末内でコピーします。メタデータ削除ツールではありません。
 
@@ -8566,7 +8572,7 @@ Webify は、メタデータの値、GPS 座標、ファイル名を意図して
 
 Webify のツールのコードは、ファイルの内容、メタデータの値、ファイル名をこれらのリクエストへ加えません。ツールの利用に伴って、アプリケーションがあなたの IP アドレスを自身のデータベースへ書き込むことはありません。ホスティング側はそのリクエストを見ます。インフラストラクチャの節を参照してください。
 
-ページの利用状況を把握するため、Google Analytics 4 を有効にしています。ソフトウェアには、任意のアカウントと支払いのコードも含まれます。現在のコードベースの設定にサインインページはなく、支払いは無効です。ツールの利用にアカウントや支払いは不要です。下の認証と分析の節を参照してください。
+Google Analytics 4 を設定した場合、対象ページの利用状況を測定します。ソフトウェアには、任意のアカウントと支払いのコードも含まれます。現在のコードベースの設定にサインインページはなく、支払いは無効です。ツールの利用にアカウントや支払いは不要です。下の認証と分析の節を参照してください。
 
 ###### 5. 情報の利用目的
 
@@ -8589,13 +8595,15 @@ localStorage のキーは webify:recent-tools です。開いたツールのパ�
 
 公開サイトは sessionStorage も IndexedDB も使いません。
 
+機密テキストやファイルの墨消しツールでオフライン利用を選んだときや、動画の音量処理エンジンを読み込んだときに、Service Worker が公開ツールページと静的リソースをブラウザの Cache Storage に保存することがあります。入力や処理結果はキャッシュしません。サイトデータを消去すると削除できます。
+
 Cookie と保存された一覧は、ブラウザから削除できます。ツール自体は動きます。ドックは最近のツールを忘れ、言語を選び直すまでサイトは既定の言語を使うことがあります。
 
-公開ページでは Google Analytics 4 も動作し、分析 Cookie を設定することがあります。詳細は下の節をご覧ください。Webify は広告スクリプトを読み込みません。
+一部の公開ページでは Google Analytics 4 も動作し、分析 Cookie を設定することがあります。詳細は下の節をご覧ください。Webify は広告スクリプトを読み込みません。
 
 ###### 7. 分析
 
-アプリは Google Analytics 4（gtag.js）を読み込み、ページの利用状況を計測します。公開サイトでは static.cloudflareinsights.com から Cloudflare の計測 beacon も読み込みます。その設定は、このリポジトリの外で管理されています。Google Analytics を無効にしても、ホスティング側の計測は無効になりません。
+有効な測定 ID が設定されている場合、対象ページで Google Analytics 4 を使用します。機密テキストやファイルの墨消しなど、一部のツールではページビューを送信せず、直接アクセス時にタグを読み込みません。Cloudflare が別途計測ビーコン（static.cloudflareinsights.com）を有効にする場合があります。
 
 コードは最初の訪問と画面遷移のあとにページビューを送り、ページのパス、文書タイトル、ページの URL、リファラーを含めます。ページとリファラーの URL からは、クエリとフラグメントを除きます。アプリはファイルの内容、ファイル名、メタデータを分析へ加えません。コードは Cookie なしのモードを有効にしていません。Google のスクリプトは分析 Cookie を設定でき、訪問を Google のプライバシーポリシー に従って処理します。アプリの設定では Google Signals と広告のパーソナライズを無効にしています。
 
@@ -8609,7 +8617,7 @@ Webify.tools は、現在サードパーティ広告を表示していません�
 
 ツールにアカウントは不要です。公開ページに登録、サインイン、アカウント設定はなく、パスワードやメールアドレスも求めません。Webify があなたのパスワードを保存することはありません。
 
-任意の Clerk 認証がコンパイルされるのは、ビルド時に公開可能キーとシークレットキーの両方が存在する場合だけです。それらのキーは、現在のコードベースのサイト設定には含まれていません。そのため、その設定でビルドした公開ページは Clerk を読み込みません。プロジェクトのデプロイ確認は、本番デプロイの前にそれらのキーを求めます。キーを渡すと、サインインフォームが表示されなくても、そのビルドでは Clerk モジュールが有効になります。公開サイトがその方法でビルドされている場合、Clerk は有効な提供者であり、本節はその前提で読んでください。
+Clerk は既定で無効です。ビルド時に業務 API を有効にし（NUXT\_SERVER\_API\_ENABLED=true）、公開可能キーとシークレットキーの両方を設定した場合のみ組み込まれます。公開ツールのデプロイにこれらのキーは不要です。
 
 Clerk が有効な場合、認証は Clerk が行い、Clerk は Clerk のプライバシーポリシー に従ってアカウントデータを処理することがあります。Webify はパスワードを保存しません。認証済み API が呼ばれると、Webify のサーバーは、メールアドレス、氏名、ユーザー名、アバター URL、タイムスタンプを含むローカルのプロフィールをデータベースに保存できます。ツールのページはそれらの API を呼ばず、ファイルを Clerk へ送りません。
 
@@ -8621,13 +8629,13 @@ Clerk が有効な場合、認証は Clerk が行い、Clerk は Clerk のプラ
 
 現在のコードベースの設定では Cloudflare Workers のトレースも有効で、運用のためにその約 1% を標本抽出します。Webify は、これらのログやトレースについて別の保持期間を公開していません。
 
-Cloudflare D1 データベースは、任意のアカウントと請求のコード用にバインドされています。ツールを使っても、選択したファイル、その名前、メタデータはそのデータベースへ書き込まれません。
+利用状況の集計のため、Cloudflare D1 にはツール ID、累計の起動回数、最終更新時刻が保存されます。集計にはファイル、ファイル名、メタデータは含まれません。D1 は任意のアカウントや請求機能にも利用できます。
 
 ファイルを端末内で処理することは、サイトがサーバー側のデータをまったく受け取らないという意味ではありません。ページのリクエストは存在します。ファイルの内容はそれとは別であり、それらのリクエストには含まれません。
 
 本ポリシーが名を挙げる提供者は、ソフトウェアが実際に使うか、任意で有効にできる提供者です。推測のベンダー一覧ではありません。
 
-公開サイトは Cloudflare の計測 beacon を読み込み、サイトの計測データを Cloudflare に送信する場合があります。レスポンスヘッダーは、対応するブラウザで失敗したサイトのリクエストに関する Network Error Logging も有効にしています。これらはサイトのリクエストや性能に関するもので、ツールで選択したファイルの内容は含みません。具体的な項目、設定、保存期間はホスティング設定と Cloudflare のプライバシーポリシー で確認が必要です。
+Cloudflare によるサイトのパフォーマンス測定やネットワークエラー報告の収集は、ホスティングの設定によって異なります。対象はサイトへのリクエストや性能です。項目と保存期間については、ホスティングの設定と Cloudflare のプライバシーポリシーをご確認ください。
 
 ###### 11. データの保持
 
@@ -8725,7 +8733,7 @@ Webify.tools を次の目的に使わないでください。
 
 ###### 7. 第三者のサービス
 
-ホスティングは Cloudflare に依存します。ソフトウェアには、Google Analytics 4、Clerk、Creem の支払いという任意の連携も含まれます。現在のコードベースの設定では Google Analytics 4 が有効で、支払いはオフです。Clerk が含まれるのはビルド時にキーが渡された場合だけです。[プライバシーポリシー](https://webify.tools/ja/privacy)は、公開サイトにこのうち何が当てはまるかを述べています。第三者が実際に使われるとき、その部分には相手の規約とプライバシーポリシーも適用されます。Webify は、それらの独立した取り扱いを管理しません。
+ホスティングは Cloudflare に依存します。ソフトウェアには、Google Analytics 4、Clerk、Creem の支払いという任意の連携も含まれます。現在のコードベースの設定では Google Analytics 4 が有効で、支払いはオフです。Clerk は既定で無効です。ビルド時に業務 API を有効にし（NUXT\_SERVER\_API\_ENABLED=true）、公開可能キーとシークレットキーの両方を設定した場合のみ組み込まれます。公開ツールのデプロイにこれらのキーは不要です。[プライバシーポリシー](https://webify.tools/ja/privacy)は、公開サイトにこのうち何が当てはまるかを述べています。第三者が実際に使われるとき、その部分には相手の規約とプライバシーポリシーも適用されます。Webify は、それらの独立した取り扱いを管理しません。
 
 ###### 8. 知的財産
 
@@ -8815,7 +8823,7 @@ Webify.tools は、画像、動画、文書、プライバシー、メタデー�
 
 動作はツールによって異なります。EXIF ビューアーはメタデータをローカルで読み取ります。メタデータ削除は不要なメタデータを削除しますが、カラープロファイルや表示の向きは残る場合があります。
 
-画像変換、サイズ変更、HEIC から JPG への変換、JPEG/WebP 圧縮、スクリーンショットの墨消しは、画素を再エンコードし、元の EXIF、GPS、XMP、IPTC をコピーしません。PNG の可逆最適化ではメタデータが残る場合があり、PDF の結合・分割もメタデータ削除ツールではありません。
+画像変換、サイズ変更、HEIC から JPG への変換、JPEG/WebP 圧縮、スクリーンショットの墨消しは、画素を再エンコードし、元の EXIF、GPS、XMP、IPTC をコピーしません。PNG の可逆最適化ではメタデータが残る場合があり、PDF の結合・分割もメタデータ削除ツールではありません。画像圧縮でサイズが小さくならない場合は、元のメタデータを含む元ファイルがそのまま返されます。
 
 メタデータが大切な場合は、元のファイルを保管してください。
 
@@ -8859,11 +8867,11 @@ Webify は、ブラウザ内で安定してローカル処理できる形式を�
 
 - Canonical URL: [https://webify.tools/ja/changelog](https://webify.tools/ja/changelog)
 - Title: 更新履歴 | Webify.tools
-- Description: Webify.tools の新しいツールをコードのコミット日ごとに確認し、記録された開発トークンの使用量を閲覧できます。
+- Description: Webify.tools の新しいツール、改善、不具合修正と記録済みの開発トークン使用量を、初回の本番公開日（上海時間）ごとに確認できます。
 
 最近追加したツールをご紹介します。
 
-トークンの合計は、各コミット日に関連する開発作業の使用量です。
+日付は本番環境で初めて公開に成功した日（Asia/Shanghai）です。合計には、その公開日に紐づく記録済みの開発トークンを含みます。
 
 ##### AI エージェント向け Webify
 
@@ -10269,7 +10277,7 @@ DOCX と Markdown の対応する外部リンクはプレビューの下に表�
 - 入力形式: 入力または貼り付けた Markdown、あるいは UTF-8 の .md、.markdown、.txt ファイル。
 - 出力: コピー用のサニタイズ済み HTML 断片、または閲覧用スタイルを含む HTML5 文書。
 - 使い方: Markdown を貼り付けるかファイルを開き、HTML コードやプレビューを確認して、コピーまたはダウンロードします。
-- 制限: UTF-8 テキストは 5 MB まで。埋め込まれた HTML は文字として表示されます。プレビューには埋め込みのラスター画像のみ表示されます。数式、Mermaid、シンタックスハイライトには対応していません。
+- 制限: UTF-8 テキストは 5 MiB まで。埋め込まれた HTML は文字として表示されます。プレビューには埋め込みのラスター画像のみ表示されます。数式、Mermaid、シンタックスハイライトには対応していません。
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
@@ -10442,7 +10450,7 @@ Unicode の書記素クラスタで数えるため、👨‍👩‍👧‍👦 �
 - Status: Available
 - Category: テキストツール
 - Purpose: PDF、DOC、DOCX、TXT、Markdown ファイルの単語数と文字数をブラウザ内で数えます。無料でプライベート、アップロードは不要です。
-- 入力形式: PDF、DOC、DOCX、TXT、Markdown のいずれか 1 ファイル。最大 50 MB。
+- 入力形式: PDF、DOC、DOCX、TXT、Markdown のいずれか 1 ファイル。最大 50 MiB。
 - 出力: 共通エンジンによるテキスト統計と、PDF のページ数。
 - 使い方: ファイルを選択またはドロップし、抽出後の統計を確認します。別のファイルの選択やリセットもできます。
 - 制限: OCR は行わず、スキャンや画像のみの PDF は集計できません。パスワード付きファイルは非対応で、DOC は本文のみ抽出します。合計語数は漢字・ラテン文字の単語・数値の合計で、日本語の単語分割ではありません。
@@ -10683,7 +10691,7 @@ Walter Sun — Webify 創業者
 - Status: Available
 - Category: 動画ツール
 - Purpose: MP4 または WebM の音声トラックを、映像を再エンコードせずブラウザで削除します。
-- 入力形式: 端末内のMP4またはWebM動画1本。ブラウザの端末情報に応じて上限は50 MBまたは100 MBです。スマートフォン、メモリの少ない端末、有効な端末情報を取得できないブラウザでは50 MBです。
+- 入力形式: 端末内のMP4またはWebM動画1本。ブラウザの端末情報に応じて上限は50 MiBまたは100 MiBです。スマートフォン、メモリの少ない端末、有効な端末情報を取得できないブラウザでは50 MiBです。
 - 出力: 同じコンテナの動画。最初の映像ストリームは再エンコードせずにコピーします。音声、字幕、データストリームは取り除きます。
 - 使い方: 動画を選び、音声トラックの確認を待ってから音声を削除し、結果をプレビューしてダウンロードします。
 - 制限: MOV、AVI、MKV、動画の URL、複数ファイルの一括処理には対応していません。映像をそのままコピーできない場合は、画質を落とした再エンコードには切り替えず停止します。2 本目以降の映像ストリームは残りません。確認時にこのサイトから FFmpeg（GPL-2.0-or-later）を読み込みます。動画自体はアップロードされません。
@@ -10714,7 +10722,7 @@ Walter Sun — Webify 創業者
 - Status: Available
 - Category: 動画ツール
 - Purpose: LUFS に基づくラウドネス正規化で、小さな動画音声を聞きやすくします。動画をアップロードせず、ブラウザ内で調整できます。
-- 入力形式: デコード可能な音声トラックを含む H.264 の MP4、または VP8/VP9 の WebM を 1 本。長さは 10 分以内。ブラウザの端末情報に応じて 50 MB または 100 MB まで。
+- 入力形式: デコード可能な音声トラックを含む H.264 の MP4、または VP8/VP9 の WebM を 1 本。長さは 10 分以内。ブラウザの端末情報に応じて 50 MiB または 100 MiB まで。
 - 出力: 元と同じコンテナで映像をコピーし、主音声をノーマライズします。MP4 は AAC、WebM は Opus、サンプルレートは 48 kHz。
 - 使い方: 動画を選び、Integrated LUFS の分析を待ちます。−36〜−5 LUFS の範囲で元より大きい目標を選択し、処理後の実測値を確認してダウンロードします。
 - 制限: 目標未満の音声のみを大きくします。無音や音声のない動画は調整できません。最初の映像と主音声のみを残し、追加ストリームは除外します。ピーク保護やエンコードにより目標と差が出る場合があります。映像の再エンコード、一括処理、サーバーへのアップロードは行いません。
@@ -10761,7 +10769,7 @@ LUFS は時間を通して感じられる音の大きさを表します。−16 
 - Status: Available
 - Category: 動画ツール
 - Purpose: LUFS ノーマライズで大きすぎる動画音声を抑えます。目標ラウドネスを設定し、ブラウザ内でプライバシーを保って処理できます。
-- 入力形式: デコード可能な音声トラックを含む H.264 の MP4、または VP8/VP9 の WebM を 1 本。長さは 10 分以内。ブラウザの端末情報に応じて 50 MB または 100 MB まで。
+- 入力形式: デコード可能な音声トラックを含む H.264 の MP4、または VP8/VP9 の WebM を 1 本。長さは 10 分以内。ブラウザの端末情報に応じて 50 MiB または 100 MiB まで。
 - 出力: 元と同じコンテナで映像をコピーし、主音声を小さくします。MP4 は AAC、WebM は Opus、サンプルレートは 48 kHz。
 - 使い方: 動画を選び、Integrated LUFS の分析を待ちます。−36〜−5 LUFS の範囲で元より小さい目標を選択し、処理後の実測値を確認してダウンロードします。
 - 制限: 目標より大きい音声のみを下げます。目標以下の音声を大きくしません。最初の映像と主音声のみを残し、追加ストリームは除外します。ピーク保護やエンコードにより目標と差が出る場合があります。映像の再エンコード、一括処理、サーバーへのアップロードは行いません。
@@ -10978,7 +10986,7 @@ DOCX の作成者、最終更新者、作成・更新日時などのコアプロ
 
 **Excel のメタデータを削除できますか？**
 
-対応する XLSX の文書プロパティを削除できます。ブックの内容、数式、シートの関連付け、非表示シートは保持されます。XLS と XLSM は対象外です。一部のソフトが出力する XLSX にはバイナリ形式のブックを示す宣言が含まれ、マクロの検査で拒否されることがあります。警告が表示された場合は、表計算ソフトで標準の XLSX ブックとして別名保存してからお試しください。
+対応する XLSX の文書プロパティを削除できます。ブックの内容、数式、シートの関連付け、非表示シートは保持されます。XLS と XLSM は対象外です。マクロに関連するパーツや参照がブックに含まれている場合は、処理を中止します。
 
 **PowerPoint に対応していますか？**
 
@@ -11337,7 +11345,7 @@ Algunas herramientas leen metadatos en local para mostrarlos o quitarlos. El vis
 
 La eliminación de metadatos de JPEG, PNG y WebP ocurre en el navegador. Quita metadatos no esenciales y puede conservar un perfil de color y el valor de orientación necesario para mostrar la foto. No afirma que haya desaparecido cualquier dato oculto posible.
 
-La compresión de JPEG y WebP, la conversión, el cambio de tamaño y HEIC a JPG codifican una imagen nueva a partir de los píxeles. Esa imagen nueva no incluye los segmentos originales de EXIF, GPS, XMP o IPTC. La optimización de PNG es distinta: usa un optimizador sin pérdida y no es una herramienta de eliminación de metadatos, así que un PNG puede seguir conteniendo metadatos después de optimizarse. Si el optimizador no puede reducir el archivo, se deja el original sin cambios.
+La compresión de JPEG y WebP, la conversión, el cambio de tamaño y HEIC a JPG codifican una imagen nueva a partir de los píxeles. Esa imagen nueva no incluye los segmentos originales de EXIF, GPS, XMP o IPTC. La optimización de PNG es distinta: usa un optimizador sin pérdida y no es una herramienta de eliminación de metadatos, así que un PNG puede seguir conteniendo metadatos después de optimizarse. Si el optimizador no puede reducir el archivo, se deja el original sin cambios. Si Comprimir imagen no reduce el tamaño, devuelve el archivo original con sus metadatos intactos.
 
 El redactor de capturas exporta una imagen nueva a partir de los píxeles. La exportación no copia EXIF, GPS, XMP ni IPTC. Aun así, revise el archivo antes de compartirlo. Unir y dividir PDF copia el contenido de las páginas en local. No son herramientas de eliminación de metadatos.
 
@@ -11357,7 +11365,7 @@ Lo que el sitio sí recibe es la información que un navegador envía al cargar 
 
 El código de las herramientas de Webify no añade a esas solicitudes el contenido de los archivos, los valores de metadatos ni los nombres de archivo. La aplicación no escribe su dirección IP en su base de datos por usar una herramienta. El alojamiento sí ve la solicitud, como se describe en infraestructura.
 
-Google Analytics 4 está activado para medir el uso de las páginas. El software también incluye código opcional de cuentas y pagos. No hay página de inicio de sesión y los pagos están desactivados en la configuración del código actual. Las herramientas no requieren una cuenta ni un pago. Vea autenticación y analítica más abajo.
+Si se configura Google Analytics 4, mide el uso de las páginas admitidas. El software también incluye código opcional de cuentas y pagos. No hay página de inicio de sesión y los pagos están desactivados en la configuración del código actual. Las herramientas no requieren una cuenta ni un pago. Vea autenticación y analítica más abajo.
 
 ###### 5. Cómo usamos la información
 
@@ -11380,13 +11388,15 @@ localStorage usa la clave webify:recent-tools. Recuerda hasta seis rutas de herr
 
 El sitio público no usa sessionStorage ni IndexedDB.
 
+Al solicitar el uso sin conexión en las herramientas de censura de texto o archivos sensibles, o al cargar el motor de volumen de vídeo, un Service Worker puede guardar páginas públicas y recursos estáticos en Cache Storage. No guarda tus entradas ni resultados. Puedes borrar estos recursos eliminando los datos del sitio.
+
 Puede borrar la cookie y la lista guardada en su navegador. Las herramientas siguen funcionando. El dock puede olvidar las herramientas recientes y el sitio puede usar un idioma predeterminado hasta que usted elija otro.
 
-Google Analytics 4 también funciona en las páginas públicas y puede establecer cookies de analítica, como se describe más abajo. Webify no carga un script publicitario.
+Google Analytics 4 funciona en algunas páginas públicas y puede establecer cookies de analítica, como se describe más abajo. Webify no carga un script publicitario.
 
 ###### 7. Analítica
 
-La aplicación carga Google Analytics 4 (gtag.js) para medir el uso de las páginas. El sitio desplegado también carga un beacon de medición de Cloudflare desde static.cloudflareinsights.com. Su configuración se gestiona fuera de este repositorio. Desactivar Google Analytics no desactiva esas mediciones del alojamiento.
+Con un ID de medición válido, Webify usa Google Analytics 4 en las páginas admitidas. Algunas herramientas, como las de censura de texto y archivos sensibles, no envían visitas ni cargan la etiqueta en los accesos directos. Cloudflare puede activar por separado una baliza de medición (static.cloudflareinsights.com).
 
 El código envía una página vista en la primera visita y después de navegar, con la ruta de la página, el título del documento, la ubicación de la página y el referente. Las direcciones de página y referente excluyen los parámetros de consulta y los fragmentos. La aplicación no añade el contenido de los archivos, sus nombres ni sus metadatos a la analítica. El código no activa un modo sin cookies. El script de Google puede establecer cookies de analítica y tratar la visita según la política de privacidad de Google. Google Signals y la personalización de anuncios están desactivados en la configuración de la aplicación.
 
@@ -11400,7 +11410,7 @@ Webify.tools no muestra publicidad de terceros en este momento. No carga Google 
 
 Las herramientas no exigen una cuenta. Las páginas públicas no incluyen registro, inicio de sesión ni ajustes de cuenta, y no piden una contraseña ni un correo electrónico. Webify no guarda una contraseña por usted.
 
-La autenticación opcional con Clerk solo se compila cuando una clave publicable y una clave secreta están presentes en el momento de la compilación. Esas claves no forman parte de la configuración del sitio en el código actual, así que una compilación a partir de esa configuración no carga Clerk en las páginas públicas. La comprobación de despliegue del proyecto espera esas claves antes de un despliegue de producción. Proporcionarlas activa el módulo de Clerk en esa compilación aunque no se muestre un formulario de inicio de sesión. Si el sitio público se construye así, Clerk es un proveedor activo y esta sección debe leerse de ese modo.
+Clerk está desactivado por defecto. Solo se incluye si al compilar se habilita la API de negocio (NUXT\_SERVER\_API\_ENABLED=true) y se proporcionan la clave publicable y la secreta. Las herramientas públicas se pueden desplegar sin ellas.
 
 Si Clerk está activado, Clerk presta la autenticación y puede tratar datos de cuenta según la política de privacidad de Clerk. Webify no guarda la contraseña. Cuando se llama a una API autenticada, el servidor de Webify puede guardar un perfil local en su base de datos, incluido un correo, un nombre, un nombre de usuario, la URL de un avatar y marcas de tiempo. Las páginas de herramientas no llaman a esas API y no envían sus archivos a Clerk.
 
@@ -11412,13 +11422,13 @@ El sitio está hecho para ejecutarse en Cloudflare Workers. Cloudflare es la inf
 
 La configuración del código actual también activa las trazas de Cloudflare Workers y muestrea alrededor del 1 % con fines operativos. Webify no ha publicado un plazo de conservación distinto para esos registros o trazas.
 
-Una base de datos Cloudflare D1 está vinculada al código opcional de cuentas y facturación. Usar una herramienta no escribe en esa base de datos el archivo seleccionado, su nombre ni sus metadatos.
+Para medir el uso de las herramientas, Cloudflare D1 almacena el ID de cada herramienta, el número acumulado de aperturas y la hora de la última actualización. El contador no guarda archivos, nombres ni metadatos. D1 también admite las funciones opcionales de cuentas y facturación.
 
 Que el procesamiento de archivos sea local no significa que el sitio no reciba ningún dato del lado del servidor. Las solicitudes de página siguen existiendo. El contenido de los archivos es otra cosa y no forma parte de esas solicitudes.
 
 Los proveedores nombrados en esta política son los que el software usa de verdad o puede activar de forma opcional. No es una lista especulativa de proveedores.
 
-El sitio desplegado carga el beacon de medición de Cloudflare y puede enviar mediciones del sitio a Cloudflare. Las cabeceras también activan Network Error Logging para solicitudes fallidas del sitio en navegadores compatibles. Estos servicios tratan solicitudes y rendimiento del sitio, no el contenido de los archivos seleccionados en las herramientas. Sus campos, ajustes y plazos de conservación deben comprobarse en la configuración del alojamiento y en la política de privacidad de Cloudflare.
+La configuración del alojamiento determina si Cloudflare recoge mediciones de rendimiento e informes de errores de red. Estos datos se refieren a solicitudes y rendimiento del sitio. Los campos y plazos de conservación dependen de la configuración y de la política de privacidad de Cloudflare.
 
 ###### 11. Conservación de los datos
 
@@ -11516,7 +11526,7 @@ El redactor de capturas puede cubrir una zona con un color sólido, desenfocarla
 
 ###### 7. Servicios de terceros
 
-El alojamiento depende de Cloudflare. El software también contiene integraciones opcionales de Google Analytics 4, Clerk y pagos de Creem. En la configuración del código actual, Google Analytics 4 está activado y los pagos están apagados. Clerk solo se incluye cuando sus claves se proporcionan en la compilación. La [Política de privacidad](https://webify.tools/es/privacy) indica cuáles de estos se aplican al sitio público. Cuando un tercero se usa de verdad, sus términos y su política de privacidad también se aplican a esa parte del servicio. Webify no controla esas prácticas independientes.
+El alojamiento depende de Cloudflare. El software también contiene integraciones opcionales de Google Analytics 4, Clerk y pagos de Creem. En la configuración del código actual, Google Analytics 4 está activado y los pagos están apagados. Clerk está desactivado por defecto. Solo se incluye si al compilar se habilita la API de negocio (NUXT\_SERVER\_API\_ENABLED=true) y se proporcionan la clave publicable y la secreta. Las herramientas públicas se pueden desplegar sin ellas. La [Política de privacidad](https://webify.tools/es/privacy) indica cuáles de estos se aplican al sitio público. Cuando un tercero se usa de verdad, sus términos y su política de privacidad también se aplican a esa parte del servicio. Webify no controla esas prácticas independientes.
 
 ###### 8. Propiedad intelectual
 
@@ -11606,7 +11616,7 @@ El navegador recuerda tu idioma y las rutas de las herramientas recientes. Los r
 
 El comportamiento depende de la herramienta. El visor EXIF lee los metadatos localmente; Eliminar metadatos elimina los metadatos no esenciales y puede conservar un perfil de color o la orientación de visualización.
 
-La conversión de imágenes, el cambio de tamaño, HEIC a JPG, la compresión JPEG/WebP y el censor de capturas vuelven a codificar los píxeles sin copiar los EXIF, GPS, XMP o IPTC originales. La optimización PNG sin pérdidas puede conservar metadatos, y la unión o división de PDF no son herramientas para eliminarlos.
+La conversión de imágenes, el cambio de tamaño, HEIC a JPG, la compresión JPEG/WebP y el censor de capturas vuelven a codificar los píxeles sin copiar los EXIF, GPS, XMP o IPTC originales. La optimización PNG sin pérdidas puede conservar metadatos, y la unión o división de PDF no son herramientas para eliminarlos. Si Comprimir imagen no reduce el tamaño, devuelve el archivo original con sus metadatos intactos.
 
 Conserva el archivo original si los metadatos son importantes para ti.
 
@@ -11650,11 +11660,11 @@ Envíame un correo y dime qué te gustaría que Webify creara a continuación. D
 
 - Canonical URL: [https://webify.tools/es/changelog](https://webify.tools/es/changelog)
 - Title: Registro de cambios | Webify.tools
-- Description: Consulta las nuevas herramientas de Webify.tools por fecha de commit, y revisa el uso registrado de tokens de desarrollo.
+- Description: Consulta novedades, mejoras, correcciones y uso registrado de tokens de Webify.tools por fecha de primera publicación en producción, en horario de Shanghái.
 
 Descubre en qué hemos estado trabajando.
 
-Los totales de tokens corresponden al trabajo de desarrollo asociado a cada fecha de commit.
+Las fechas corresponden a la primera publicación correcta en producción (Asia/Shanghai). Los totales incluyen los tokens de desarrollo registrados que se pueden atribuir a esas publicaciones.
 
 ##### Webify para agentes.
 
@@ -13060,7 +13070,7 @@ La vista previa muestra imágenes ráster incrustadas compatibles. Las imágenes
 - Formatos de entrada: Markdown escrito o pegado, o un archivo .md, .markdown o .txt en UTF-8.
 - Resultado: Un fragmento HTML saneado para copiar o un documento HTML5 con estilos de lectura integrados.
 - Cómo usar: Pega Markdown o abre un archivo, revisa el código HTML o la vista previa y copia el fragmento o descarga el archivo.
-- Limitaciones: Hasta 5 MB de texto en UTF-8. El HTML insertado se muestra como texto. La vista previa solo muestra imágenes ráster incrustadas. No incluye fórmulas matemáticas, diagramas Mermaid ni resaltado de sintaxis.
+- Limitaciones: Hasta 5 MiB de texto en UTF-8. El HTML insertado se muestra como texto. La vista previa solo muestra imágenes ráster incrustadas. No incluye fórmulas matemáticas, diagramas Mermaid ni resaltado de sintaxis.
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
 
@@ -13233,7 +13243,7 @@ Se estiman 200 palabras inglesas o 300 caracteres chinos por minuto y se suman a
 - Status: Available
 - Category: Herramientas de texto
 - Purpose: Cuenta palabras y caracteres en archivos PDF, DOC, DOCX, TXT y Markdown directamente en tu navegador. Gratis, privado y sin subir archivos.
-- Formatos de entrada: Un archivo PDF, DOC, DOCX, TXT o Markdown, con un máximo de 50 MB.
+- Formatos de entrada: Un archivo PDF, DOC, DOCX, TXT o Markdown, con un máximo de 50 MiB.
 - Resultado: Estadísticas del texto con el motor compartido y número de páginas en los PDF.
 - Cómo usar: Elige o arrastra el archivo, espera a la extracción y consulta las estadísticas. Puedes elegir otro archivo o restablecer.
 - Limitaciones: No incluye OCR: un PDF escaneado o solo de imágenes no tiene texto que contar. No admite contraseñas y DOC solo extrae el cuerpo. El total suma caracteres Han, palabras latinas y números, no palabras de todos los idiomas.
@@ -13474,7 +13484,7 @@ La herramienta reúne todas las muestras en una sola imagen y puede reducirlas m
 - Status: Available
 - Category: Herramientas de vídeo
 - Purpose: Quita las pistas de audio de un vídeo MP4 o WebM en el navegador, sin recodificar la imagen.
-- Formatos de entrada: Un vídeo MP4 o WebM local. El límite es de 50 MB o 100 MB según la información del dispositivo que facilita el navegador. Los móviles, los equipos con poca memoria y los navegadores sin datos del dispositivo válidos usan el límite de 50 MB.
+- Formatos de entrada: Un vídeo MP4 o WebM local. El límite es de 50 MiB o 100 MiB según la información del dispositivo que facilita el navegador. Los móviles, los equipos con poca memoria y los navegadores sin datos del dispositivo válidos usan el límite de 50 MiB.
 - Resultado: Un vídeo en el mismo contenedor. Se copia el primer flujo de vídeo, sin recodificarlo. Se eliminan el audio, los subtítulos y los flujos de datos.
 - Cómo usar: Elige un vídeo, espera la comprobación de las pistas de audio, quita el audio y luego previsualiza y descarga el resultado.
 - Limitaciones: No se admiten MOV, AVI, MKV, enlaces ni lotes. Si el vídeo no se puede copiar, el proceso se detiene y no cambia a una recodificación con pérdida. No se conservan los flujos de vídeo adicionales. Al comprobar el vídeo se carga desde este sitio el motor FFmpeg (GPL-2.0-or-later); el vídeo no se sube.
@@ -13505,7 +13515,7 @@ La herramienta busca pistas de audio antes de activar el botón. Si detecta cero
 - Status: Available
 - Category: Herramientas de vídeo
 - Purpose: Haz que los vídeos con poco volumen se oigan mejor mediante normalización LUFS. Ajusta el audio en tu navegador sin subir el vídeo.
-- Formatos de entrada: Un vídeo MP4 H.264 o WebM VP8/VP9 con audio decodificable, de hasta 10 minutos. El límite es de 50 MB o 100 MB según la información del dispositivo que facilite el navegador.
+- Formatos de entrada: Un vídeo MP4 H.264 o WebM VP8/VP9 con audio decodificable, de hasta 10 minutos. El límite es de 50 MiB o 100 MiB según la información del dispositivo que facilite el navegador.
 - Resultado: El mismo contenedor con el vídeo copiado y la pista de audio principal normalizada: AAC para MP4 u Opus para WebM, a 48 kHz.
 - Cómo usar: Selecciona un vídeo, espera el análisis de LUFS integrados, elige un objetivo más alto entre −36 y −5 LUFS, normaliza, compara la medición y descarga.
 - Limitaciones: Solo aumenta el audio que está por debajo del objetivo. No amplifica el silencio ni el audio inexistente. Se conservan el primer vídeo y el audio principal; se omiten los flujos adicionales. Los picos y la codificación pueden causar diferencias respecto al objetivo. Sin recodificación de vídeo, lotes ni subidas al servidor.
@@ -13552,7 +13562,7 @@ El flujo de vídeo compatible se copia sin recodificar y conserva la resolución
 - Status: Available
 - Category: Herramientas de vídeo
 - Purpose: Reduce el audio demasiado alto mediante normalización LUFS. Establece una sonoridad objetivo y procesa el vídeo de forma privada en tu navegador.
-- Formatos de entrada: Un vídeo MP4 H.264 o WebM VP8/VP9 con audio decodificable, de hasta 10 minutos. El límite es de 50 MB o 100 MB según la información del dispositivo que facilite el navegador.
+- Formatos de entrada: Un vídeo MP4 H.264 o WebM VP8/VP9 con audio decodificable, de hasta 10 minutos. El límite es de 50 MiB o 100 MiB según la información del dispositivo que facilite el navegador.
 - Resultado: El mismo contenedor con el vídeo copiado y un audio principal más bajo: AAC para MP4 u Opus para WebM, a 48 kHz.
 - Cómo usar: Selecciona un vídeo, espera el análisis de LUFS integrados, elige un objetivo más bajo entre −36 y −5 LUFS, normaliza, revisa la medición de salida y descarga.
 - Limitaciones: Solo reduce el audio que está por encima del objetivo. No sube el audio que ya está en el objetivo o por debajo. Se conservan el primer vídeo y el audio principal; se omiten los flujos adicionales. Los picos y la codificación pueden causar diferencias respecto al objetivo. Sin recodificación de vídeo, lotes ni subidas al servidor.
@@ -13769,7 +13779,7 @@ Sí. En DOCX se eliminan propiedades principales como el creador, el último edi
 
 **¿Puedo eliminar metadatos de Excel?**
 
-En los archivos XLSX compatibles se pueden eliminar propiedades del documento y conservar los datos del libro, las fórmulas, las relaciones entre hojas y las hojas ocultas. No se admiten XLS ni XLSM. Algunas aplicaciones incluyen una declaración de libro binario en el XLSX y activan la comprobación de macros. Si ves ese aviso, prueba a guardar una copia como libro XLSX estándar en un programa de hojas de cálculo.
+En los archivos XLSX compatibles se pueden eliminar propiedades del documento y conservar los datos del libro, las fórmulas, las relaciones entre hojas y las hojas ocultas. No se admiten XLS ni XLSM. La herramienta rechaza los libros con componentes o referencias relacionados con macros.
 
 **¿Es compatible con PowerPoint?**
 

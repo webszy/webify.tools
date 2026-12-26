@@ -6,6 +6,9 @@ import { supportedLocales } from '../app/config/locales.ts'
 import { siteConfig } from '../app/config/siteConfig.ts'
 import { tools } from '../app/data/tools.ts'
 import { toolCategories } from '../app/data/tool-categories.ts'
+import { buildLocalePath as localizedPath } from '../app/utils/locale.ts'
+import { getIndexablePublicPaths } from '../app/utils/public-paths.ts'
+import { checkSiteFaq } from './lib/site-faq.mjs'
 import { en } from '../app/i18n/en.ts'
 import { mcpCopy } from '../app/i18n/mcp.ts'
 import { checkToolEditorial, toolFaq, visibleText } from './lib/tool-editorial.mjs'
@@ -16,10 +19,9 @@ const catalogs = { en }
 for (const { code } of supportedLocales) {
   if (code !== 'en') catalogs[code] = (await import(`../app/i18n/${code}.ts`)).messages
 }
-const pages = [
-  '/', '/about', '/privacy', '/terms', '/refund-policy', '/changelog', '/mcp',
-  ...toolCategories.map(category => `/${category.slug}`), ...tools.map(tool => tool.url),
-]
+const canonical = getIndexablePublicPaths(toolCategories, tools)
+const excluded = ['/refund-policy', ...tools.filter(tool => !canonical.includes(tool.url)).map(tool => tool.url)]
+const pages = [...canonical, ...excluded]
 const faqIds = {
   'document-field-extractor': 'document-field-extractor-faq',
   'document-metadata-remover': 'faq',
@@ -35,7 +37,6 @@ function decode(value) {
 }
 function textContent(html) { return decode(html.replace(/<!--[\s\S]*?-->|<[^>]*>/g, '')).replace(/\s+/g, ' ').trim() }
 function attrs(tag) { return Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map(([, key, value]) => [key, decode(value)])) }
-function localizedPath(code, path) { return path === '/' ? (code === 'en' ? '/' : `/${code}/`) : `/${code}${path}` }
 
 const results = []
 async function check(locale, path) {
@@ -47,6 +48,14 @@ async function check(locale, path) {
   assert.equal(response.status, 200, `HTTP ${response.status}`)
   const html = await response.text()
   const messages = catalogs[locale.code]
+  const document = JSDOM.fragment(html)
+  const main = document.querySelector('main')
+  assert.ok(main, 'SSR main landmark')
+  const mainText = visibleText(main)
+  const indexable = canonical.includes(path)
+  assert.equal(document.querySelector('meta[name="robots"]')?.content, indexable ? 'index, follow' : 'noindex')
+  if (indexable) assert.equal(document.querySelector('link[rel="canonical"]')?.getAttribute('href'), url)
+  if (path === '/faq') checkSiteFaq(main, messages)
   const nodes = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)]
     .filter(([, attributes]) => attrs(attributes).type === 'application/ld+json')
     .map(([, , json]) => JSON.parse(json))
@@ -77,10 +86,18 @@ async function check(locale, path) {
     assert.equal(apps[0].description, copy.description)
     assert.equal(apps[0].url, url)
     assert.equal(apps[0].inLanguage, locale.htmlLang)
-    assert.ok(textContent(html).includes(copy.name), 'Tool name in ordinary HTML')
-    assert.ok(textContent(html).includes(copy.description), 'Purpose in ordinary HTML')
-    const main = JSDOM.fragment(html).querySelector('main')
-    assert.ok(main, 'Tool renders a main landmark')
+    assert.ok(mainText.includes(copy.name), 'Tool name in ordinary HTML')
+    // These pages author a separate lead for the workspace. The registry description
+    // still has to match WebApplication above, and the lead must appear in the body.
+    const leads = {
+      'video-trimmer': messages.pages.trimmer.subtitle,
+      'make-picture-black-and-white': messages.tools['make-picture-black-and-white'].content.subtitle,
+      'crop-image': messages.pages.crop.lead,
+      'video-contact-sheet': messages.pages.contactSheet.lead,
+      'video-thumbnail': messages.pages.thumbnail.lead,
+    }
+    const purpose = Object.hasOwn(leads, tool.id) ? leads[tool.id] : copy.description
+    assert.ok(purpose && mainText.includes(purpose), 'Localized purpose in visible main content')
     const story = resolveToolStory(copy.story, messages.toolStory.defaultTitle)
     const sections = main.querySelectorAll('section.tool-story')
     assert.equal(sections.length, story ? 1 : 0, 'Only tools with a story render the section')
@@ -110,7 +127,7 @@ async function check(locale, path) {
     }
     if (['local-llm-hardware-calculator', 'android-tv-debloat'].includes(tool.id)) {
       for (const { title, body } of Object.values(copy.content.sections)) {
-        assert.ok(textContent(html).includes(title) && textContent(html).includes(body), 'Localized guide sections in HTML')
+        assert.ok(mainText.includes(title) && mainText.includes(body), 'Localized guide sections in HTML')
       }
     }
     if (tool.id === 'compress-image') {
@@ -146,13 +163,13 @@ async function check(locale, path) {
     assert.match(html, /<meta[^>]*name="robots"[^>]*content="noindex"/, 'Placeholders stay noindex')
     if (tool.uiPreview) {
       assert.equal(tool.indexable, false, 'UI previews stay outside the index')
-      assert.ok(textContent(html).includes(messages.tools[tool.id].badge), 'UI preview is explicitly labeled')
-      assert.ok(textContent(html).includes(messages.tools[tool.id].description), 'Actual preview capabilities are visible')
+      assert.ok(mainText.includes(messages.tools[tool.id].badge), 'UI preview is explicitly labeled')
+      assert.ok(mainText.includes(messages.tools[tool.id].description), 'Actual preview capabilities are visible')
     }
     else if (tool.id === 'document-metadata-remover') {
       assert.equal(tool.indexable, false, 'Document metadata tool awaits format and browser acceptance')
       assert.match(html, /data-metadata-validation/, 'Pending acceptance notice is visible')
-      assert.ok(textContent(html).includes(messages.pages.documentMetadata.validationPending), 'Pending acceptance notice is localized')
+      assert.ok(mainText.includes(messages.pages.documentMetadata.validationPending), 'Pending acceptance notice is localized')
     }
     else assert.doesNotMatch(html, /<input[^>]*type="file"/, 'Placeholders cannot accept files')
     assert.doesNotMatch(html, /class="tool-facts"/, 'Placeholders have no active tool facts')
@@ -167,7 +184,6 @@ async function check(locale, path) {
     assert.equal(webpage[0].url, url)
   }
   if (path === '/mcp') {
-    const main = JSDOM.fragment(html).querySelector('main')
     const copy = mcpCopy[locale.code]
     const content = visibleText(main)
     assert.deepEqual(nodes.map(node => node['@type']), ['WebPage'])
@@ -197,8 +213,16 @@ async function check(locale, path) {
   if (['/about', '/privacy', '/terms'].includes(path)) {
     assert.ok(html.includes(`mailto:${siteConfig.contact.email}`), 'Configured email is published')
   }
-  return { locale: locale.code, path: localized, schemas: nodes.map(node => node['@type']), editorial, status: 'passed' }
+  return { locale: locale.code, path: localized, indexable, schemas: nodes.map(node => node['@type']), editorial, status: 'passed' }
 }
+const sitemap = await fetch(new URL('/sitemap.xml', baseUrl), { redirect: 'error', signal: AbortSignal.timeout(30000) })
+assert.equal(sitemap.status, 200)
+const xml = new JSDOM(await sitemap.text(), { contentType: 'application/xml' })
+const locations = [...xml.window.document.querySelectorAll('url > loc')].map(node => node.textContent)
+xml.window.close()
+const expected = supportedLocales.flatMap(({ code }) => canonical.map(path => new URL(localizedPath(code, path), siteUrl).href))
+assert.deepEqual(locations.sort(), expected.sort(), 'GEO canonical inventory must equal the sitemap without duplicates')
+console.log('GEO inventory', expected.length, 'canonical,', excluded.length * supportedLocales.length, 'noindex')
 const cases = supportedLocales.flatMap(locale => pages.map(path => ({ locale, path })))
 for (let offset = 0; offset < cases.length; offset += 4) {
   await Promise.all(cases.slice(offset, offset + 4).map(async ({ locale, path }) => {
@@ -211,7 +235,7 @@ assert.equal(robots.status, 200)
 assert.match(await robots.text(), /User-agent: \*\s+Allow: \/\s/)
 const failed = results.filter(result => result.status === 'failed')
 console.log(`GEO audit: ${results.length - failed.length}/${cases.length} rendered page/language cases passed; ${results.filter(result => result.editorial).length} localized tool explanations verified.`)
-if (reportPath) await writeFile(reportPath, `${JSON.stringify({ baseUrl, siteUrl, results }, null, 2)}\n`)
+if (reportPath) await writeFile(reportPath, `${JSON.stringify({ baseUrl, siteUrl, canonicalCount: expected.length, noindexCount: cases.length - expected.length, results }, null, 2)}\n`)
 if (failed.length) {
   console.error(failed.map(result => `${result.path}: ${result.error}`).join('\n'))
   process.exitCode = 1

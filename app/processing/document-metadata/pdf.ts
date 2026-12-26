@@ -93,7 +93,10 @@ export async function openMetadataPdf(bytes: Uint8Array): Promise<PDFDocument> {
   }
   catch (cause) {
     if (cause instanceof MetadataError) throw cause
-    if (cause instanceof EncryptedPDFError) throw new MetadataError('encrypted')
+    // pdf-lib 1.17.1 can return a plain Error. Match its full diagnostic, never a substring.
+    if (cause instanceof EncryptedPDFError || (cause instanceof Error && cause.message === new EncryptedPDFError().message)) {
+      throw new MetadataError('encrypted')
+    }
     throw new MetadataError('invalidPdf')
   }
 }

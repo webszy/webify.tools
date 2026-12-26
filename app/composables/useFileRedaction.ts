@@ -1,4 +1,5 @@
 import { defaultRedactionOptions, type RedactionMatch } from '~/processing/redaction/types'
+import { createRedactionWorker } from '~/processing/redaction/worker'
 import { FileRedactionTask } from '~/processing/redaction/file-task'
 import type { FileExportResult, FileScanResult } from '~/processing/redaction/file-adapters/types'
 import { REDACTION_LIMITS, RedactionError, publicRedactionError } from '~/processing/redaction/validation'
@@ -13,7 +14,7 @@ export function useFileRedaction() {
   const stage = ref<'scan' | 'apply'>('scan')
   const errorKey = ref('')
   const confirmed = ref(false)
-  const task = new FileRedactionTask()
+  const task = new FileRedactionTask(createRedactionWorker)
   let generation = 0, downloadUrl = ''
   let controller: AbortController | undefined
   let downloadTimer: ReturnType<typeof setTimeout> | undefined

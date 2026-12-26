@@ -56,7 +56,7 @@ export default defineNuxtConfig({
     wrangler: { configPath: './wrangler.jsonc', persistDir: './.wrangler/state/v3' },
     clerk: { secretKey: '' },
     public: {
-      siteName: 'SaaS Starter', siteUrl: 'http://localhost:3000', siteDescription: 'A simple starting point for your next product.',
+      siteName: 'Webify', siteUrl: 'http://localhost:3000', siteDescription: 'Browser tools for images, video, documents and text.',
       clerkConfigured, creemPaymentEnabled, gaMeasurementId: 'G-01SV8MRTCG',
       clerk: { publishableKey: '', signInUrl: '/', signUpUrl: '/', signInFallbackRedirectUrl: '/', signUpFallbackRedirectUrl: '/' },
     },

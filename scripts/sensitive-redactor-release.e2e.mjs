@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { chromium } from 'playwright-core'
+import { closeBrowser, evidenceDirectory, localOrigin, openTestPage } from './lib/local-e2e.mjs'
 import * as XLSX from 'xlsx'
 import { prepareFile, scanDocument } from '../app/processing/redaction/file-adapters/index.ts'
 import { defaultRedactionOptions } from '../app/processing/redaction/types.ts'
@@ -9,12 +9,10 @@ import { readOfficeZip, writeOfficeZip } from '../app/processing/redaction/file-
 import { fixtureDocx } from '../app/processing/redaction/fixtures/builders.ts'
 import { sensitiveRedactorCopy } from '../app/i18n/sensitive-redactor.ts'
 
-const origin = process.argv[2] ?? 'http://localhost:3001'
-const evidence = process.argv[3] ?? 'docs/audits/sensitive-redactors-phase3-2026-10-31'
+const origin = localOrigin(process.argv[2])
+const evidence = evidenceDirectory('sensitive-redactor-release', process.argv[3])
 mkdirSync(join(evidence, 'release-downloads'), { recursive: true })
-const browser = await chromium.launch({ channel: 'chrome', headless: true })
-const context = await browser.newContext({ viewport: { width: 1366, height: 768 }, acceptDownloads: true, serviceWorkers: 'block' })
-const page = await context.newPage()
+const { browser, context, page } = await openTestPage(origin, { viewport: { width: 1366, height: 768 }, acceptDownloads: true, serviceWorkers: 'block' })
 page.setDefaultTimeout(45000)
 const report = { origin, browser: browser.version(), cases: [], performance: [], privateRequests: [], externalDuringSensitive: [], consoleLeaks: [], consoleErrors: [], pageErrors: [], headers: [], screenshots: [] }
 const marker = 'phase3-fictional-private'
@@ -22,24 +20,6 @@ context.on('request', request => {
   if ((request.url() + (request.postData() ?? '')).includes(marker)) report.privateRequests.push(request.url())
   const url = new URL(request.url())
   if (/^https?:$/.test(url.protocol) && url.origin !== origin && /sensitive-.*-redactor/.test(page.url())) report.externalDuringSensitive.push(url.href)
-})
-await context.route('**/*', async route => {
-  const url = new URL(route.request().url())
-  if (/^https?:$/.test(url.protocol) && url.origin !== origin) return route.fulfill({ status: 200, contentType: 'application/javascript', body: 'globalThis.__phase3ThirdPartyLoaded=true' })
-  return route.continue()
-})
-await context.addInitScript(() => {
-  const state = { workers: new Set(), urls: new Set(), gaps: [], last: performance.now(), monitoring: false }
-  globalThis.__phase3 = state
-  const NativeWorker = Worker
-  globalThis.Worker = class extends NativeWorker {
-    constructor(...args) { super(...args); state.workers.add(this) }
-    terminate() { state.workers.delete(this); return super.terminate() }
-  }
-  const create = URL.createObjectURL.bind(URL), revoke = URL.revokeObjectURL.bind(URL)
-  URL.createObjectURL = blob => { const url = create(blob); state.urls.add(url); return url }
-  URL.revokeObjectURL = url => { state.urls.delete(url); revoke(url) }
-  setInterval(() => { const now = performance.now(); if (state.monitoring) state.gaps.push(now - state.last); state.last = now }, 50)
 })
 page.on('console', message => {
   if (message.text().includes(marker)) report.consoleLeaks.push(message.type())
@@ -86,7 +66,35 @@ async function capture(name, locator) {
 }
 
 try {
-  await page.goto(`${origin}/en/about`, { waitUntil: 'networkidle' })
+  // Only the GA script is simulated. All other external requests are failures.
+  const ga = /^https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-[A-Z0-9]+$/i
+  const unexpected = []
+  context.on('request', request => {
+    const url = new URL(request.url())
+    if (/^https?:$/.test(url.protocol) && url.origin !== origin && !ga.test(url.href)) unexpected.push(url.origin)
+  })
+  await context.route(ga, route => route.fulfill({ contentType: 'application/javascript', body: 'globalThis.__phase3ThirdPartyLoaded=true' }))
+  await context.addInitScript(() => {
+    const state = { workers: new Set(), urls: new Set(), gaps: [], last: performance.now(), monitoring: false }
+    globalThis.__phase3 = state
+    const NativeWorker = Worker
+    globalThis.Worker = class extends NativeWorker {
+      constructor(...args) { super(...args); state.workers.add(this) }
+      terminate() { state.workers.delete(this); return super.terminate() }
+    }
+    const create = URL.createObjectURL.bind(URL), revoke = URL.revokeObjectURL.bind(URL)
+    URL.createObjectURL = blob => { const url = create(blob); state.urls.add(url); return url }
+    URL.revokeObjectURL = url => { state.urls.delete(url); revoke(url) }
+    setInterval(() => { const now = performance.now(); if (state.monitoring) state.gaps.push(now - state.last); state.last = now }, 50)
+  })
+  await page.goto(origin + '/en/about', { waitUntil: 'networkidle' })
+  await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__?.$nuxt?.isHydrating === false)
+  const enabled = await page.evaluate(() => /^G-[A-Z0-9]+$/i.test(document.querySelector('#__nuxt').__vue_app__.$nuxt.$config.public.gaMeasurementId.trim()))
+  report.analytics = enabled ? 'application request, simulated GA response' : 'GA disabled, explicit third-party script simulation'
+  if (!enabled) {
+    assert.equal(await page.locator('script[src*=googletagmanager]').count(), 0)
+    await page.addScriptTag({ url: 'https://www.googletagmanager.com/gtag/js?id=G-WEBIFYTEST' })
+  }
   await page.waitForFunction(() => globalThis.__phase3ThirdPartyLoaded === true)
   // A browser navigation flag exists only in this document. Entering a private
   // editor through Nuxt must replace this document and discard prior scripts.
@@ -190,6 +198,8 @@ try {
   pass('Five-language expanded limits fit 320px; Office confirmation and mobile download stay operable around Dock')
 
   assert.deepEqual(report.privateRequests, [])
+  report.unexpectedExternal = unexpected
+  assert.deepEqual(unexpected, [])
   assert.deepEqual(report.externalDuringSensitive, [])
   assert.deepEqual(report.consoleLeaks, [])
   assert.deepEqual(report.consoleErrors, [])
@@ -202,4 +212,7 @@ catch (error) {
   await capture('release-failure.png').catch(() => {})
   throw error
 }
-finally { writeFileSync(join(evidence, 'release-chrome-report.json'), JSON.stringify(report, null, 2) + '\n'); await browser.close() }
+finally {
+  try { await closeBrowser(browser) }
+  finally { writeFileSync(join(evidence, 'release-chrome-report.json'), JSON.stringify(report, null, 2) + '\n') }
+}

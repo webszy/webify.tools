@@ -1,71 +1,82 @@
-/* A narrow offline cache for the two local loudness tools. Never caches files, APIs, or analytics. */
-const CACHE = 'webify-video-loudness-v1'
-const PAGE = /^\/(en|zh-cn|zh-tw|ja|es)\/(increase|decrease)-video-volume\/?$/
-const STATIC = /^\/(?:_nuxt\/|ffmpeg\/0\.12\.10\/|favicon\.webp$)/
-const workerScripts = new Set()
-const own = value => {
-  try { const url = new URL(value); return url.origin === self.location.origin ? url : null }
+/* Only the canonical loudness pages and their public application assets. */
+const PREFIX = 'webify-video-loudness-'
+const build = new URL(self.location.href).searchParams.get('build')
+const CACHE = PREFIX + build
+const PAGE = /^\/(en|zh-cn|zh-tw|ja|es)\/video-tools\/(increase|decrease)-video-volume$/
+const WORKER = /^\/_nuxt\/worker-[\w-]+\.js$/
+const CORE = '/ffmpeg/0.12.10/ffmpeg-core.'
+const META = '/_nuxt/builds/meta/' + build + '.json'
+const asset = path => /^\/(?:_nuxt\/[\w.-]+\.(?:m?js|css|webp)|favicon\.webp)$/.test(path)
+  || path === META || path === CORE + 'js' || path === CORE + 'wasm.gz'
+
+function allowed(value) {
+  try {
+    const url = new URL(value, self.location.origin)
+    if (url.origin !== self.location.origin || url.search || url.hash || url.username || url.password) return null
+    return PAGE.test(url.pathname) || asset(url.pathname) ? url.pathname : null
+  }
   catch { return null }
 }
 
-self.addEventListener('install', () => { self.skipWaiting() })
-self.addEventListener('activate', event => { event.waitUntil(self.clients.claim()) })
+self.addEventListener('install', event => event.waitUntil(self.skipWaiting()))
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  if (!build || !/^[\w-]+$/.test(build)) return
+  await Promise.all((await caches.keys()).filter(key => key.startsWith(PREFIX) && key !== CACHE).map(key => caches.delete(key)))
+  await self.clients.claim()
+})()))
 
-async function store(url) {
-  const response = await fetch(url, { credentials: 'same-origin' })
-  if (!response.ok || response.type === 'opaque') throw new Error('cache-unavailable')
-  await (await caches.open(CACHE)).put(url, response.clone())
+async function download(path) {
+  const response = await fetch(path, { credentials: 'omit', redirect: 'error' })
+  if (response.status !== 200 || response.type !== 'basic') throw new Error('cache-unavailable')
+  const type = response.headers.get('content-type') || ''
+  if (path.endsWith('.js') && !type.includes('javascript')) throw new Error('invalid-script')
+  if (asset(path) && type.includes('text/html')) throw new Error('invalid-asset')
   return response
+}
+
+async function prepare(event) {
+  const client = await self.clients.get(event.source?.id)
+  const page = client && allowed(client.url)
+  const urls = event.data.urls
+  if (!build || !page || !PAGE.test(page) || !Array.isArray(urls) || urls.length > 2048) return false
+  const paths = new Set(urls.map(value => typeof value === 'string' && allowed(value)))
+  if (!paths.delete(page) || [...paths].some(path => !path || !asset(path))) return false
+  if (!paths.has(META) || !paths.has(CORE + 'js') || !paths.has(CORE + 'wasm.gz') || ![...paths].some(path => WORKER.test(path))) return false
+
+  const html = await download(page)
+  const source = await html.clone().text()
+  if (!source.includes('buildId:"' + build + '"')) return false
+  // Include the document's own preload links even when arriving through SPA navigation.
+  for (const match of source.matchAll(/(?:src|href)="(\/_nuxt\/[^"<>]+)"/g)) {
+    const path = allowed(match[1])
+    if (path) paths.add(path)
+  }
+  const cache = await caches.open(CACHE)
+  const queue = [...paths]
+  while (queue.length) {
+    await Promise.all(queue.splice(0, 6).map(async path => {
+      if (!await cache.match(path, { ignoreVary: true })) await cache.put(path, await download(path))
+    }))
+  }
+  const key = new Request(client.url, { headers: { 'x-webify-required': [...paths].join(' ') } })
+  await cache.put(key, html)
+  return true
 }
 
 self.addEventListener('message', event => {
   if (event.data?.type !== 'CACHE_LOUDNESS') return
-  event.waitUntil((async () => {
-    const client = await self.clients.get(event.source?.id)
-    const source = client && own(client.url)
-    if (!source || !PAGE.test(source.pathname)) { event.ports[0]?.postMessage(false); return }
-    if (!Array.isArray(event.data.urls) || event.data.urls.length > 2048) { event.ports[0]?.postMessage(false); return }
-    const urls = event.data.urls
-    const settled = await Promise.allSettled(urls.map(async value => {
-      if (typeof value !== 'string') return
-      const url = own(value)
-      if (!url || (!PAGE.test(url.pathname) && !STATIC.test(url.pathname))) return
-      // Avoid downloading the large core twice if the engine already cached it.
-      const cache = await caches.open(CACHE)
-      if (STATIC.test(url.pathname) && await cache.match(url.href, { ignoreVary: true })) return
-      await store(url.href)
-    }))
-    const cache = await caches.open(CACHE)
-    const coreReady = await cache.match('/ffmpeg/0.12.10/ffmpeg-core.js', { ignoreVary: true })
-      && await cache.match('/ffmpeg/0.12.10/ffmpeg-core.wasm.gz', { ignoreVary: true })
-    event.ports[0]?.postMessage(Boolean(coreReady) && settled.every(result => result.status === 'fulfilled'))
-  })())
+  event.waitUntil(prepare(event).catch(() => false).then(ok => event.ports[0]?.postMessage(ok)))
 })
 
 self.addEventListener('fetch', event => {
-  const url = own(event.request.url)
-  if (event.request.method !== 'GET' || !url || (!PAGE.test(url.pathname) && !STATIC.test(url.pathname))) return
+  const path = allowed(event.request.url)
+  if (event.request.method !== 'GET' || !path) return
   event.respondWith((async () => {
-    const cache = await caches.open(CACHE)
-    // Vite varies modules on Origin. These allowlisted same-origin public
-    // resources have one representation, including when warmed by fetch().
-    const cached = await cache.match(event.request, { ignoreVary: true })
-    const client = event.clientId ? await self.clients.get(event.clientId) : null
-    const clientUrl = client && own(client.url)
-    // Other tools retain their existing network behavior. Cached dependencies
-    // can also be read by the FFmpeg worker belonging to an offline loudness tab.
-    const fromTool = clientUrl && (PAGE.test(clientUrl.pathname) || workerScripts.has(clientUrl.href) || await cache.match(clientUrl.href, { ignoreVary: true }))
-    const relevant = PAGE.test(url.pathname) || url.pathname.startsWith('/ffmpeg/0.12.10/') || fromTool
-    if (!relevant && !cached) return fetch(event.request)
-    if (fromTool && event.request.destination === 'worker') workerScripts.add(url.href)
-    try {
-      const response = await fetch(event.request)
-      if (response.ok && response.type !== 'opaque') {
-        event.waitUntil(cache.put(event.request, response.clone()).catch(() => {}))
-      }
-      return response
-    }
+    try { return await fetch(event.request) }
     catch (error) {
+      const client = event.clientId && await self.clients.get(event.clientId)
+      if (client && !PAGE.test(path) && !PAGE.test(new URL(client.url).pathname) && !WORKER.test(new URL(client.url).pathname)) throw error
+      const cached = await (await caches.open(CACHE)).match(event.request, { ignoreVary: true })
       if (cached) return cached
       throw error
     }

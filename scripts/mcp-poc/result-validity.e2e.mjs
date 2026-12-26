@@ -746,6 +746,7 @@ async function run(id, locale, next) {
   try {
     const response = await page.goto(`${origin}/${locale.code}${tool.url}`, { waitUntil: 'domcontentloaded' })
     assert.equal(response.status(), 200)
+    await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__?.$nuxt?.isHydrating === false, null, { timeout: 45000 })
     await page.locator('.dockbar-border-light').waitFor({ state: 'attached', timeout: 45000 })
     assert.equal(await page.locator('html').getAttribute('lang'), locale.htmlLang)
     trial.checkSession()
@@ -766,14 +767,14 @@ async function run(id, locale, next) {
       }
       trial.record.switchedTo = next.code
     }
-    trial.checkSession()
+    trial.record.network = await trial.finish()
     report.cases.push(trial.record)
     console.log(id, locale.code, trial.record.bytes, trial.record.staleEvents)
   }
   catch (error) {
     report.failures.push({ ...trial.record, error: error.message.slice(0, 450) })
     console.error(id, locale.code, error.message.slice(0, 350), trial.network)
-    await page.screenshot({ path: join(evidence, `${id}-${locale.code}-failure.png`), animations: 'disabled' }).catch(() => {})
+    if (!page.isClosed()) await page.screenshot({ path: join(evidence, `${id}-${locale.code}-failure.png`), animations: 'disabled' }).catch(() => {})
     process.exitCode = 1
   }
   finally { await trial.close() }

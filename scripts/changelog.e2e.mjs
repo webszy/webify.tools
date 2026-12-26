@@ -5,6 +5,9 @@ import { join } from 'node:path'
 import { chromium } from 'playwright-core'
 import { supportedLocales } from '../app/config/locales.ts'
 import { changelogEntries } from '../app/data/changelog.ts'
+import { chromeOptions } from './lib/local-e2e.mjs'
+import { summarizeChangelog } from '../app/utils/changelog.ts'
+import { tokenRecords } from '../app/data/token-usage.ts'
 import { changelogCopy } from '../app/i18n/changelog.ts'
 import { calendarDays, changelogDateKey, resolveCalendarSelection, shiftCalendarMonth } from '../app/utils/calendar.ts'
 import { buildLocalePath } from '../app/utils/locale.ts'
@@ -20,7 +23,8 @@ const emptyDate = calendarDays(releaseDate.slice(0, 7)).find(date => date && !re
 assert.ok(emptyDate, 'An empty date is needed for the interaction check')
 const today = changelogDateKey(new Date())
 const defaultSelection = resolveCalendarSelection(today, undefined, undefined, releaseDates)
-const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' })
+const browser = await chromium.launch(chromeOptions())
+const { days } = summarizeChangelog(changelogEntries, tokenRecords)
 const report = { chrome: browser.version(), origin, ssr: [], layouts: [], timezones: [], passed: [], errors: [] }
 
 async function openContext(options) {
@@ -66,6 +70,10 @@ try {
         assert.ok((await page.locator('link[rel="canonical"]').getAttribute('href')).endsWith(path))
         assert.equal(await page.locator(`footer a[href="${path}"]`).textContent(), copy.title)
         assert.equal(await page.locator('#changelog-date time').getAttribute('datetime'), date)
+        assert.equal(await page.locator('meta[name="description"]').getAttribute('content'), copy.seoDescription)
+        assert.equal(await page.locator('header p.changelog-note').textContent(), copy.releaseNote)
+        assert.equal(await page.locator('header dd .changelog-note').count(), Number([...days.values()].some(day => day.incomplete)))
+        assert.deepEqual(await page.locator('[data-incomplete]').allTextContents(), days.get(date).incomplete ? [copy.incompleteNote] : [])
         const entries = changelogEntries.filter(entry => entry.date === date)
         assert.equal(await page.locator('[data-changelog-entry]').count(), entries.length)
         for (const entry of entries) {

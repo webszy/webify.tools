@@ -184,7 +184,7 @@ El navegador recuerda tu idioma y las rutas de las herramientas recientes. Los r
         question: '¿Qué ocurre con los metadatos de los archivos?',
         answer: `El comportamiento depende de la herramienta. El visor EXIF lee los metadatos localmente; Eliminar metadatos elimina los metadatos no esenciales y puede conservar un perfil de color o la orientación de visualización.
 
-La conversión de imágenes, el cambio de tamaño, HEIC a JPG, la compresión JPEG/WebP y el censor de capturas vuelven a codificar los píxeles sin copiar los EXIF, GPS, XMP o IPTC originales. La optimización PNG sin pérdidas puede conservar metadatos, y la unión o división de PDF no son herramientas para eliminarlos.
+La conversión de imágenes, el cambio de tamaño, HEIC a JPG, la compresión JPEG/WebP y el censor de capturas vuelven a codificar los píxeles sin copiar los EXIF, GPS, XMP o IPTC originales. La optimización PNG sin pérdidas puede conservar metadatos, y la unión o división de PDF no son herramientas para eliminarlos. Si Comprimir imagen no reduce el tamaño, devuelve el archivo original con sus metadatos intactos.
 
 Conserva el archivo original si los metadatos son importantes para ti.`,
       },
@@ -652,7 +652,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     },
     'file-text-count': {
       facts: {
-        input: 'Un archivo PDF, DOC, DOCX, TXT o Markdown, con un máximo de 50 MB.',
+        input: 'Un archivo PDF, DOC, DOCX, TXT o Markdown, con un máximo de 50 MiB.',
         output: 'Estadísticas del texto con el motor compartido y número de páginas en los PDF.',
         how: 'Elige o arrastra el archivo, espera a la extracción y consulta las estadísticas. Puedes elegir otro archivo o restablecer.',
         limitations: 'No incluye OCR: un PDF escaneado o solo de imágenes no tiene texto que contar. No admite contraseñas y DOC solo extrae el cuerpo. El total suma caracteres Han, palabras latinas y números, no palabras de todos los idiomas.',
@@ -697,7 +697,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     },
     'video-mute': {
       facts: {
-        input: 'Un vídeo MP4 o WebM local. El límite es de 50 MB o 100 MB según la información del dispositivo que facilita el navegador. Los móviles, los equipos con poca memoria y los navegadores sin datos del dispositivo válidos usan el límite de 50 MB.',
+        input: 'Un vídeo MP4 o WebM local. El límite es de 50 MiB o 100 MiB según la información del dispositivo que facilita el navegador. Los móviles, los equipos con poca memoria y los navegadores sin datos del dispositivo válidos usan el límite de 50 MiB.',
         output: 'Un vídeo en el mismo contenedor. Se copia el primer flujo de vídeo, sin recodificarlo. Se eliminan el audio, los subtítulos y los flujos de datos.',
         how: 'Elige un vídeo, espera la comprobación de las pistas de audio, quita el audio y luego previsualiza y descarga el resultado.',
         limitations: 'No se admiten MOV, AVI, MKV, enlaces ni lotes. Si el vídeo no se puede copiar, el proceso se detiene y no cambia a una recodificación con pérdida. No se conservan los flujos de vídeo adicionales. Al comprobar el vídeo se carga desde este sitio el motor FFmpeg (GPL-2.0-or-later); el vídeo no se sube.',
@@ -1640,7 +1640,7 @@ Que un archivo pueda procesarse depende del navegador, del dispositivo y del arc
 
 La eliminación de metadatos de JPEG, PNG y WebP ocurre en el navegador. Quita metadatos no esenciales y puede conservar un perfil de color y el valor de orientación necesario para mostrar la foto. No afirma que haya desaparecido cualquier dato oculto posible.
 
-La compresión de JPEG y WebP, la conversión, el cambio de tamaño y HEIC a JPG codifican una imagen nueva a partir de los píxeles. Esa imagen nueva no incluye los segmentos originales de EXIF, GPS, XMP o IPTC. La optimización de PNG es distinta: usa un optimizador sin pérdida y no es una herramienta de eliminación de metadatos, así que un PNG puede seguir conteniendo metadatos después de optimizarse. Si el optimizador no puede reducir el archivo, se deja el original sin cambios.
+La compresión de JPEG y WebP, la conversión, el cambio de tamaño y HEIC a JPG codifican una imagen nueva a partir de los píxeles. Esa imagen nueva no incluye los segmentos originales de EXIF, GPS, XMP o IPTC. La optimización de PNG es distinta: usa un optimizador sin pérdida y no es una herramienta de eliminación de metadatos, así que un PNG puede seguir conteniendo metadatos después de optimizarse. Si el optimizador no puede reducir el archivo, se deja el original sin cambios. Si Comprimir imagen no reduce el tamaño, devuelve el archivo original con sus metadatos intactos.
 
 El redactor de capturas exporta una imagen nueva a partir de los píxeles. La exportación no copia EXIF, GPS, XMP ni IPTC. Aun así, revise el archivo antes de compartirlo. Unir y dividir PDF copia el contenido de las páginas en local. No son herramientas de eliminación de metadatos.
 
@@ -1658,7 +1658,7 @@ Lo que el sitio sí recibe es la información que un navegador envía al cargar 
 
 El código de las herramientas de Webify no añade a esas solicitudes el contenido de los archivos, los valores de metadatos ni los nombres de archivo. La aplicación no escribe su dirección IP en su base de datos por usar una herramienta. El alojamiento sí ve la solicitud, como se describe en infraestructura.
 
-Google Analytics 4 está activado para medir el uso de las páginas. El software también incluye código opcional de cuentas y pagos. No hay página de inicio de sesión y los pagos están desactivados en la configuración del código actual. Las herramientas no requieren una cuenta ni un pago. Vea autenticación y analítica más abajo.`,
+Si se configura Google Analytics 4, mide el uso de las páginas admitidas. El software también incluye código opcional de cuentas y pagos. No hay página de inicio de sesión y los pagos están desactivados en la configuración del código actual. Las herramientas no requieren una cuenta ni un pago. Vea autenticación y analítica más abajo.`,
       useTitle: '5. Cómo usamos la información',
       useBody: `La información de las solicitudes se usa para:
 
@@ -1677,11 +1677,13 @@ localStorage usa la clave webify:recent-tools. Recuerda hasta seis rutas de herr
 
 El sitio público no usa sessionStorage ni IndexedDB.
 
+Al solicitar el uso sin conexión en las herramientas de censura de texto o archivos sensibles, o al cargar el motor de volumen de vídeo, un Service Worker puede guardar páginas públicas y recursos estáticos en Cache Storage. No guarda tus entradas ni resultados. Puedes borrar estos recursos eliminando los datos del sitio.
+
 Puede borrar la cookie y la lista guardada en su navegador. Las herramientas siguen funcionando. El dock puede olvidar las herramientas recientes y el sitio puede usar un idioma predeterminado hasta que usted elija otro.
 
-Google Analytics 4 también funciona en las páginas públicas y puede establecer cookies de analítica, como se describe más abajo. Webify no carga un script publicitario.`,
+Google Analytics 4 funciona en algunas páginas públicas y puede establecer cookies de analítica, como se describe más abajo. Webify no carga un script publicitario.`,
       analyticsTitle: '7. Analítica',
-      analyticsBody: `La aplicación carga Google Analytics 4 (gtag.js) para medir el uso de las páginas. El sitio desplegado también carga un beacon de medición de Cloudflare desde static.cloudflareinsights.com. Su configuración se gestiona fuera de este repositorio. Desactivar Google Analytics no desactiva esas mediciones del alojamiento.
+      analyticsBody: `Con un ID de medición válido, Webify usa Google Analytics 4 en las páginas admitidas. Algunas herramientas, como las de censura de texto y archivos sensibles, no envían visitas ni cargan la etiqueta en los accesos directos. Cloudflare puede activar por separado una baliza de medición (static.cloudflareinsights.com).
 
 El código envía una página vista en la primera visita y después de navegar, con la ruta de la página, el título del documento, la ubicación de la página y el referente. Las direcciones de página y referente excluyen los parámetros de consulta y los fragmentos. La aplicación no añade el contenido de los archivos, sus nombres ni sus metadatos a la analítica. El código no activa un modo sin cookies. El script de Google puede establecer cookies de analítica y tratar la visita según la [política de privacidad de Google](https://policies.google.com/privacy). Google Signals y la personalización de anuncios están desactivados en la configuración de la aplicación.
 
@@ -1691,7 +1693,7 @@ Esta política no es un diálogo de consentimiento. Las páginas públicas no of
       authenticationTitle: '9. Autenticación y pagos',
       authenticationBody: `Las herramientas no exigen una cuenta. Las páginas públicas no incluyen registro, inicio de sesión ni ajustes de cuenta, y no piden una contraseña ni un correo electrónico. Webify no guarda una contraseña por usted.
 
-La autenticación opcional con Clerk solo se compila cuando una clave publicable y una clave secreta están presentes en el momento de la compilación. Esas claves no forman parte de la configuración del sitio en el código actual, así que una compilación a partir de esa configuración no carga Clerk en las páginas públicas. La comprobación de despliegue del proyecto espera esas claves antes de un despliegue de producción. Proporcionarlas activa el módulo de Clerk en esa compilación aunque no se muestre un formulario de inicio de sesión. Si el sitio público se construye así, Clerk es un proveedor activo y esta sección debe leerse de ese modo.
+Clerk está desactivado por defecto. Solo se incluye si al compilar se habilita la API de negocio (NUXT_SERVER_API_ENABLED=true) y se proporcionan la clave publicable y la secreta. Las herramientas públicas se pueden desplegar sin ellas.
 
 Si Clerk está activado, Clerk presta la autenticación y puede tratar datos de cuenta según la [política de privacidad de Clerk](https://clerk.com/legal/privacy). Webify no guarda la contraseña. Cuando se llama a una API autenticada, el servidor de Webify puede guardar un perfil local en su base de datos, incluido un correo, un nombre, un nombre de usuario, la URL de un avatar y marcas de tiempo. Las páginas de herramientas no llaman a esas API y no envían sus archivos a Clerk.
 
@@ -1701,13 +1703,13 @@ Los pagos opcionales usan Creem. La configuración del código actual desactiva 
 
 La configuración del código actual también activa las trazas de Cloudflare Workers y muestrea alrededor del 1 % con fines operativos. Webify no ha publicado un plazo de conservación distinto para esos registros o trazas.
 
-Una base de datos Cloudflare D1 está vinculada al código opcional de cuentas y facturación. Usar una herramienta no escribe en esa base de datos el archivo seleccionado, su nombre ni sus metadatos.
+Para medir el uso de las herramientas, Cloudflare D1 almacena el ID de cada herramienta, el número acumulado de aperturas y la hora de la última actualización. El contador no guarda archivos, nombres ni metadatos. D1 también admite las funciones opcionales de cuentas y facturación.
 
 Que el procesamiento de archivos sea local no significa que el sitio no reciba ningún dato del lado del servidor. Las solicitudes de página siguen existiendo. El contenido de los archivos es otra cosa y no forma parte de esas solicitudes.
 
 Los proveedores nombrados en esta política son los que el software usa de verdad o puede activar de forma opcional. No es una lista especulativa de proveedores.
 
-El sitio desplegado carga el beacon de medición de Cloudflare y puede enviar mediciones del sitio a Cloudflare. Las cabeceras también activan Network Error Logging para solicitudes fallidas del sitio en navegadores compatibles. Estos servicios tratan solicitudes y rendimiento del sitio, no el contenido de los archivos seleccionados en las herramientas. Sus campos, ajustes y plazos de conservación deben comprobarse en la configuración del alojamiento y en la [política de privacidad de Cloudflare](https://www.cloudflare.com/privacypolicy/).`,
+La configuración del alojamiento determina si Cloudflare recoge mediciones de rendimiento e informes de errores de red. Estos datos se refieren a solicitudes y rendimiento del sitio. Los campos y plazos de conservación dependen de la configuración y de la [política de privacidad de Cloudflare](https://www.cloudflare.com/privacypolicy/).`,
       retentionTitle: '11. Conservación de los datos',
       retentionBody: `Los archivos que usted procesa con las herramientas actuales no se suben y no se conservan en los servidores de Webify. Los resultados permanecen en su dispositivo salvo que usted los guarde. Los resultados que solo están en memoria se descartan al salir de la página. Usted puede borrar los archivos que ya haya descargado.
 
@@ -1769,7 +1771,7 @@ Los fotogramas extraídos de un vídeo son imágenes JPEG recién codificadas. N
 
 El redactor de capturas puede cubrir una zona con un color sólido, desenfocarla o pixelizarla. Para información sensible, una cobertura sólida y opaca suele ser más segura que el desenfoque o la pixelación. El desenfoque y la pixelación solo ocultan el detalle. No son adecuados para todos los usos sensibles, y el resultado a veces sigue siendo legible. La exportación es una imagen nueva codificada a partir de los píxeles, así que no copia EXIF, GPS, XMP ni IPTC. Eso no hace que la imagen en sí sea segura para compartir. Revise el archivo exportado antes de compartirlo. Webify no promete que una redacción sea completa o suficiente para su finalidad.`,
       thirdPartiesTitle: '7. Servicios de terceros',
-      thirdPartiesBody: 'El alojamiento depende de Cloudflare. El software también contiene integraciones opcionales de Google Analytics 4, Clerk y pagos de Creem. En la configuración del código actual, Google Analytics 4 está activado y los pagos están apagados. Clerk solo se incluye cuando sus claves se proporcionan en la compilación. La [Política de privacidad](privacy) indica cuáles de estos se aplican al sitio público. Cuando un tercero se usa de verdad, sus términos y su política de privacidad también se aplican a esa parte del servicio. Webify no controla esas prácticas independientes.',
+      thirdPartiesBody: 'El alojamiento depende de Cloudflare. El software también contiene integraciones opcionales de Google Analytics 4, Clerk y pagos de Creem. En la configuración del código actual, Google Analytics 4 está activado y los pagos están apagados. Clerk está desactivado por defecto. Solo se incluye si al compilar se habilita la API de negocio (NUXT_SERVER_API_ENABLED=true) y se proporcionan la clave publicable y la secreta. Las herramientas públicas se pueden desplegar sin ellas. La [Política de privacidad](privacy) indica cuáles de estos se aplican al sitio público. Cuando un tercero se usa de verdad, sus términos y su política de privacidad también se aplican a esa parte del servicio. Webify no controla esas prácticas independientes.',
       intellectualPropertyTitle: '8. Propiedad intelectual',
       intellectualPropertyBody: `Salvo los archivos que usted aporta, el sitio, el nombre y la marca Webify, la interfaz y el software escrito para Webify están sujetos a los derechos y las licencias que les correspondan. Usar una herramienta no le transfiere esos derechos. Tampoco le da un derecho a copiar el sitio, aparte de los derechos que usted ya tenga por la ley aplicable.
 

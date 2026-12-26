@@ -9,6 +9,7 @@ const DC = 'http://purl.org/dc/elements/1.1/'
 const DCT = 'http://purl.org/dc/terms/'
 const CT = 'http://schemas.openxmlformats.org/package/2006/content-types'
 const REL = 'http://schemas.openxmlformats.org/package/2006/relationships'
+const macroType = /macroEnabled|vbaProject|vbaData|macrosheet/i
 const EP = ['http://schemas.openxmlformats.org/officeDocument/2006/extended-properties', 'http://purl.oclc.org/ooxml/officeDocument/extendedProperties']
 const CUSTOM = ['http://schemas.openxmlformats.org/officeDocument/2006/custom-properties', 'http://purl.oclc.org/ooxml/officeDocument/customProperties']
 const propertyTypes = {
@@ -75,29 +76,35 @@ function openOffice(bytes: Uint8Array, expected: Exclude<DocumentFormat, 'pdf'>)
   const defaults = new Map<string, string>()
   const parts: PropertyPart[] = []
   for (const node of elements(contentTypes)) {
-    if (node.namespaceURI !== CT) return unsafe()
+    if (node.namespaceURI !== CT || elements(node).length) return unsafe()
     const type = node.getAttribute('ContentType') ?? ''
-    if (!type) return unsafe()
-    if (/macroEnabled|vbaProject|vbaData|macrosheet/i.test(type)) throw new MetadataError('macros')
+    if (!/^[^\s/]+\/[^\s/]+$/.test(type)) return unsafe()
     if (/digital-signature/i.test(type)) throw new MetadataError('signed')
     if (node.localName === 'Override') {
       const name = node.getAttribute('PartName') ?? ''
-      if (!name.startsWith('/')) return unsafe()
+      if (!name.startsWith('/') || name.includes('#') || name.endsWith('/') || node.hasAttribute('Extension')) return unsafe()
       const path = resolvePart('', name)
-      if (!entries.has(path) || overrides.has(path)) return unsafe()
+      if (path === '[Content_Types].xml' || !entries.has(path) || overrides.has(path)) return unsafe()
       overrides.set(path, type)
     }
     else if (node.localName === 'Default') {
       const extension = (node.getAttribute('Extension') ?? '').toLowerCase()
-      if (!extension || defaults.has(extension)) return unsafe()
+      if (!extension || /[\s./\\]/.test(extension) || node.hasAttribute('PartName') || defaults.has(extension)) return unsafe()
       defaults.set(extension, type)
     }
     else return unsafe()
   }
-  // Resolve property content types for both Override and Default declarations.
+  // A default may be unused (e.g. binary workbooks in ordinary XLSX). Check every
+  // actual part, including unreferenced parts, with Override taking precedence.
+  const mainTypes = new Set(Object.values(formats).map(value => value.type as string))
+  const mainParts: string[] = []
   for (const [path, content] of entries) {
     if (path.endsWith('/') || path === '[Content_Types].xml') continue
-    const type = overrides.get(path) ?? defaults.get(path.split('.').pop()!.toLowerCase()) ?? ''
+    const extension = /\.([^./]+)$/.exec(path)?.[1]?.toLowerCase()
+    const type = overrides.get(path) ?? (extension && defaults.get(extension))
+    if (!type) return unsafe()
+    if (macroType.test(type)) throw new MetadataError('macros')
+    if (mainTypes.has(type)) mainParts.push(path)
     const kind = propertyTypes[type as keyof typeof propertyTypes]
     if (!kind) continue
     const document = xml.get(path) ?? parseMetadataXml(content)
@@ -105,14 +112,14 @@ function openOffice(bytes: Uint8Array, expected: Exclude<DocumentFormat, 'pdf'>)
     parts.push({ path, kind, document })
   }
   const definition = formats[expected]
-  const mainTypes = new Set(Object.values(formats).map(value => value.type as string))
-  const mainParts = [...overrides].filter(([, type]) => mainTypes.has(type))
-  if (mainParts.length !== 1 || mainParts[0]?.[1] !== definition.type) throw new MetadataError('mismatch')
+  const [mainPath] = mainParts
+  if (mainParts.length !== 1 || !mainPath || overrides.get(mainPath) !== definition.type) throw new MetadataError('mismatch')
   let relativeLinks = false
   let mainPart = ''
+  const sheetIds = new Set<string>()
   const rootPropertyParts = new Map<string, PropertyPart['kind']>()
   for (const [path, document] of xml) {
-    if (!path.endsWith('.rels')) continue
+    if (!/\.rels$/i.test(path)) continue
     const source = relationshipSource(path)
     if (source && !entries.has(source)) return unsafe()
     const root = document.documentElement
@@ -122,10 +129,10 @@ function openOffice(bytes: Uint8Array, expected: Exclude<DocumentFormat, 'pdf'>)
       const id = node.getAttribute('Id') ?? ''
       const target = node.getAttribute('Target') ?? ''
       const type = node.getAttribute('Type') ?? ''
-      if (node.localName !== 'Relationship' || node.namespaceURI !== REL || !id || ids.has(id) || !target || !type) return unsafe()
+      if (node.localName !== 'Relationship' || node.namespaceURI !== REL || elements(node).length || !id || ids.has(id) || !target || !type) return unsafe()
       ids.add(id)
       if (/digital-signature/i.test(type)) throw new MetadataError('signed')
-      if (/vbaProject|vbaData|macrosheet/i.test(type)) throw new MetadataError('macros')
+      if (macroType.test(type)) throw new MetadataError('macros')
       const propertyKind = type.endsWith('/metadata/core-properties') ? 'core'
         : /\/extended-properties$/.test(type) ? 'app'
         : /\/custom-properties$/.test(type) ? 'custom' : undefined
@@ -138,6 +145,7 @@ function openOffice(bytes: Uint8Array, expected: Exclude<DocumentFormat, 'pdf'>)
       if (mode && mode !== 'Internal') return unsafe()
       const resolved = resolvePart(source, target)
       if (!entries.has(resolved) || resolved.endsWith('/')) return unsafe()
+      if (source === mainPath && /\/(?:worksheet|chartsheet|dialogsheet)$/.test(type)) sheetIds.add(id)
       if (!source && /\/officeDocument$/.test(type)) {
         if (mainPart) return unsafe()
         mainPart = resolved
@@ -148,14 +156,20 @@ function openOffice(bytes: Uint8Array, expected: Exclude<DocumentFormat, 'pdf'>)
       }
     }
   }
-  if (!xml.has('_rels/.rels') || !mainPart || overrides.get(mainPart) !== definition.type) return unsafe()
+  if (!xml.has('_rels/.rels') || mainPart !== mainPath) return unsafe()
   const main = xml.get(mainPart)?.documentElement
   const mainNamespaces = [`http://schemas.openxmlformats.org/${definition.namespace}/2006/main`, `http://purl.oclc.org/ooxml/${definition.namespace}/main`]
   if (!main || main.localName !== definition.root || !mainNamespaces.includes(main.namespaceURI ?? '')) return unsafe()
-  for (const [path] of entries) {
-    if (path.endsWith('/') || path === '[Content_Types].xml') continue
-    if (!overrides.has(path) && !defaults.has(path.split('.').pop()!.toLowerCase())) return unsafe()
-    if (/^docProps\/(?:core|app|custom)\.xml$/.test(path) && !parts.some(part => part.path === path)) return unsafe()
+  if (expected === 'xlsx') {
+    // A missing relationship record cannot be detected by checking its target.
+    for (const sheet of Array.from(main.getElementsByTagNameNS(main.namespaceURI, 'sheet'))) {
+      const id = sheet.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id')
+        ?? sheet.getAttributeNS('http://purl.oclc.org/ooxml/officeDocument/relationships', 'id')
+      if (!id || !sheetIds.has(id)) return unsafe()
+    }
+  }
+  for (const path of ['docProps/core.xml', 'docProps/app.xml', 'docProps/custom.xml']) {
+    if (entries.has(path) && !parts.some(part => part.path === path)) return unsafe()
   }
   const kinds = new Set<string>()
   for (const part of parts) {

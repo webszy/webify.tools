@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { formatImageBytes } from '~/processing/image-compression/image'
+import { formatBinaryBytes } from '~/processing/image-compression/image'
 import { isSupportedVideoSelection } from '~/processing/video-mute/accept'
 import { muteErrorKey, muteFailureCode, VideoMuteError, type MuteFailureCode } from '~/processing/video-mute/errors'
 import type { VideoEngine } from '~/processing/video-mute/ffmpegClient'
@@ -61,7 +61,7 @@ const replaceInput = useTemplateRef<HTMLInputElement>('replaceInput')
 const tasks = createMuteTasks()
 let session: VideoEngine | undefined
 
-const fileSize = computed(() => file.value ? formatImageBytes(file.value.size) : '')
+const fileSize = computed(() => file.value ? formatBinaryBytes(file.value.size) : '')
 const durationLabel = computed(() => {
   const seconds = probe.value?.duration
   if (seconds) return formatVideoDuration(seconds) ?? t('pages.mute.unavailable')
@@ -113,7 +113,7 @@ const showVideo = computed(() => {
 
 function setError(code: MuteFailureCode) {
   errorKey.value = muteErrorKey(code)
-  errorSize.value = code === 'too-large' ? formatImageBytes(byteLimit.value) : ''
+  errorSize.value = code === 'too-large' ? formatBinaryBytes(byteLimit.value) : ''
 }
 
 function clearError() {
@@ -560,7 +560,7 @@ onBeforeUnmount(reset)
         </div>
         <div>
           <dt>{{ t('pages.mute.resultSize') }}</dt>
-          <dd>{{ formatImageBytes(result.size) }}</dd>
+          <dd>{{ formatBinaryBytes(result.size) }}</dd>
         </div>
         <div>
           <dt>{{ t('pages.mute.resultFormat') }}</dt>

@@ -20,7 +20,7 @@ scope.onmessage = async ({ data }: MessageEvent<WorkerRequest<RedactionTask>>) =
     if (payload.kind === 'text') result = processTextTask(payload)
     else if (payload.kind === 'warm') {
       if (payload.files) await Promise.all([import('./file-adapters'), import('./file-adapters/text'), import('./file-adapters/doc'), import('./file-adapters/docx'), import('./file-adapters/spreadsheet'), import('./file-adapters/csv'), import('./file-adapters/json'), import('cfb/cfb.js')])
-      result = { kind: 'warm', resources: [scope.location.href, ...performance.getEntriesByType('resource').map(entry => entry.name)] }
+      result = { kind: 'warm', resources: [import.meta.url, ...performance.getEntriesByType('resource').map(entry => entry.name)] }
     }
     else {
       const adapters = await import('./file-adapters')

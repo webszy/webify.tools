@@ -38,8 +38,15 @@ export function compressedImageFilename(name: string, mimeType: ImageCompression
 }
 
 export function formatImageBytes(bytes: number): string {
+  return formatBytes(bytes, ['KB', 'MB', 'GB'])
+}
+
+export function formatBinaryBytes(bytes: number): string {
+  return formatBytes(bytes, ['KiB', 'MiB', 'GiB'])
+}
+
+function formatBytes(bytes: number, units: string[]): string {
   if (bytes < 1024) return `${bytes} B`
-  const units = ['KB', 'MB', 'GB']
   const exponent = Math.min(3, Math.floor(Math.log(bytes) / Math.log(1024)))
   return `${new Intl.NumberFormat('en', { maximumFractionDigits: 2 }).format(bytes / 1024 ** exponent)} ${units[exponent - 1]}`
 }

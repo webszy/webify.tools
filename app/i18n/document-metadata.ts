@@ -29,7 +29,7 @@ const en = {
       faq: {
         '0': { question: 'How do I remove metadata from a PDF?', answer: 'Choose a PDF and review the detected Info dictionary and document-level XMP properties. Select Remove Metadata to remove supported fields such as author, title, subject, keywords, creation dates, creator and producer. The saved PDF is reopened and checked before download.' },
         '1': { question: 'Can I remove author information from Word documents?', answer: 'Yes. For DOCX, the tool clears supported core properties including Creator, Last Modified By, creation and modification dates, as well as supported application properties and custom document properties. Legacy DOC and macro-enabled DOCM are unsupported.' },
-        '2': { question: 'Can I remove metadata from Excel files?', answer: 'For supported XLSX files, the tool clears document properties and preserves workbook contents, formulas, sheet relationships and hidden sheets. XLS and XLSM are unsupported. Some exporters include a binary workbook declaration in an XLSX file, which triggers the macro check. If you see that warning, try saving a new copy as a standard XLSX workbook in a spreadsheet app.' },
+        '2': { question: 'Can I remove metadata from Excel files?', answer: 'For supported XLSX files, the tool clears document properties and preserves workbook contents, formulas, sheet relationships and hidden sheets. XLS and XLSM are unsupported. The tool rejects workbooks with macro-related parts or references.' },
         '3': { question: 'Does this tool support PowerPoint?', answer: 'Yes. PPTX core, supported extended and custom properties can be cleared while retaining the presentation parts, slide relationships, images, text and objects. PPT and PPTM are unsupported.' },
         '4': { question: 'Are my documents uploaded to a server?', answer: 'File contents, filenames and document metadata stay in this browser tab. Inspection, cleaning and verification run in a local worker. The website loads its normal pages and static assets through the network.' },
         '5': { question: 'Will removing metadata change my document?', answer: 'The tool creates a new file in the original format. It verifies PDF page geometry and retained objects, and compares Office content parts byte for byte. Supported document properties change and the file size can change. Encrypted, signed and identified PDF/A or PDF/X files are rejected. Review the downloaded document before sharing.' },
@@ -139,7 +139,7 @@ export const documentMetadataCopy = {
         faq: {
           '0': { question: '如何清除 PDF 元数据？', answer: '选择 PDF，查看 Info 字典及文档级 XMP 属性。点击清除元数据，可删除支持的作者、标题、主题、关键词、日期、创建工具及生成程序等属性。下载前会重新打开保存后的 PDF 进行验证。' },
           '1': { question: '可以删除 Word 文档的作者信息吗？', answer: '可以清除 DOCX 中的创建者、最后修改者、创建及修改日期，以及支持的应用程序属性和自定义文档属性。暂不支持旧版 DOC 和带宏的 DOCM。' },
-          '2': { question: '可以清除 Excel 文件的元数据吗？', answer: '可以清除受支持的 XLSX 文件的文档属性，同时保留工作簿内容、公式、工作表关系和隐藏工作表。不支持 XLS 和 XLSM。部分导出工具会在 XLSX 文件中写入二进制工作簿声明，触发宏检查。如果遇到这条提示，可以在电子表格软件中另存为标准 XLSX 工作簿后再试。' },
+          '2': { question: '可以清除 Excel 文件的元数据吗？', answer: '可以清除受支持的 XLSX 文件的文档属性，同时保留工作簿内容、公式、工作表关系和隐藏工作表。不支持 XLS 和 XLSM。如果工作簿含有与宏相关的部件或引用，工具会停止处理。' },
           '3': { question: '支持 PowerPoint 吗？', answer: '支持清除 PPTX 的核心属性、受支持的扩展属性及自定义属性，保留演示文稿部件、幻灯片关系、图片、文本及对象。暂不支持 PPT 和 PPTM。' },
           '4': { question: '文档会上传到服务器吗？', answer: '文件内容、文件名及文档元数据保留在当前浏览器标签页中，检查、清理和验证均在本地 Worker 内执行。网站正常加载页面及静态资源时仍使用网络。' },
           '5': { question: '清除元数据会改变文档内容吗？', answer: '工具以原格式生成新文件，验证 PDF 页面尺寸与保留对象，并逐字节比较 Office 内容部件。受支持的属性会改变，文件大小也可能变化。加密、签名及已识别的 PDF/A、PDF/X 文件会被拒绝。分享前请检查下载的文档。' },
@@ -212,7 +212,7 @@ export const documentMetadataCopy = {
         faq: {
           '0': { question: '如何清除 PDF 中繼資料？', answer: '選擇 PDF，查看 Info 字典及文件層級 XMP 屬性。按下清除中繼資料，可移除支援的作者、標題、主旨、關鍵字、日期、建立工具及產生程式等屬性。下載前會重新開啟儲存後的 PDF 進行驗證。' },
           '1': { question: '可以移除 Word 文件的作者資訊嗎？', answer: '可以清除 DOCX 中的建立者、上次修改者、建立及修改日期，以及支援的應用程式屬性和自訂文件屬性。暫不支援舊版 DOC 及含巨集的 DOCM。' },
-          '2': { question: '可以清除 Excel 檔案的中繼資料嗎？', answer: '本工具可清除支援的 XLSX 檔案中的文件屬性，並保留活頁簿內容、公式、工作表關聯及隱藏工作表。不支援 XLS 和 XLSM。部分匯出工具會在 XLSX 檔案內加入二進位活頁簿宣告，觸發巨集檢查。若看到這個提示，可用試算表軟體另存為標準 XLSX 活頁簿後再試。' },
+          '2': { question: '可以清除 Excel 檔案的中繼資料嗎？', answer: '本工具可清除支援的 XLSX 檔案中的文件屬性，並保留活頁簿內容、公式、工作表關聯及隱藏工作表。不支援 XLS 和 XLSM。若活頁簿含有與巨集相關的元件或參照，工具會停止處理。' },
           '3': { question: '支援 PowerPoint 嗎？', answer: '支援清除 PPTX 核心屬性、受支援的延伸屬性及自訂屬性，保留簡報組件、投影片關聯、圖片、文字及物件。暫不支援 PPT 和 PPTM。' },
           '4': { question: '文件會上傳到伺服器嗎？', answer: '檔案內容、檔名及文件中繼資料均保留在目前的瀏覽器分頁中。檢查、清理和驗證皆在本機 Worker 內執行。網站正常載入頁面及靜態資源時仍使用網路。' },
           '5': { question: '清除中繼資料會改變文件內容嗎？', answer: '工具以原格式產生新檔案，驗證 PDF 頁面尺寸與保留物件，並逐位元組比對 Office 內容組件。支援的屬性會改變，檔案大小也可能變動。加密、簽署及已識別的 PDF/A、PDF/X 檔案會被拒絕。分享前請檢查下載的文件。' },
@@ -282,7 +282,7 @@ export const documentMetadataCopy = {
         faq: {
           '0': { question: 'PDF のメタデータを削除するには？', answer: 'PDF を選び、Info 辞書と文書レベルの XMP プロパティを確認します。メタデータ削除で、対応する作成者、タイトル、件名、キーワード、日時、作成ツール、PDF 生成ソフトなどを削除します。保存した PDF を再度開き、検証してからダウンロードできます。' },
           '1': { question: 'Word 文書の作成者情報を削除できますか？', answer: 'DOCX の作成者、最終更新者、作成・更新日時などのコアプロパティと、対応するアプリケーションプロパティ、カスタムプロパティを削除できます。旧形式の DOC とマクロ付き DOCM は対象外です。' },
-          '2': { question: 'Excel のメタデータを削除できますか？', answer: '対応する XLSX の文書プロパティを削除できます。ブックの内容、数式、シートの関連付け、非表示シートは保持されます。XLS と XLSM は対象外です。一部のソフトが出力する XLSX にはバイナリ形式のブックを示す宣言が含まれ、マクロの検査で拒否されることがあります。警告が表示された場合は、表計算ソフトで標準の XLSX ブックとして別名保存してからお試しください。' },
+          '2': { question: 'Excel のメタデータを削除できますか？', answer: '対応する XLSX の文書プロパティを削除できます。ブックの内容、数式、シートの関連付け、非表示シートは保持されます。XLS と XLSM は対象外です。マクロに関連するパーツや参照がブックに含まれている場合は、処理を中止します。' },
           '3': { question: 'PowerPoint に対応していますか？', answer: 'PPTX のコアプロパティ、対応する拡張プロパティ、カスタムプロパティに対応しています。プレゼンテーションの部品、スライドの関連付け、画像、文字、オブジェクトは保持します。PPT と PPTM は対象外です。' },
           '4': { question: '文書はサーバーへアップロードされますか？', answer: 'ファイルの内容、ファイル名、メタデータはこのブラウザーのタブ内に保持されます。検査、削除、検証はローカルの Worker で実行します。ウェブサイトの通常のページや静的リソースの読み込みにはネットワークを使用します。' },
           '5': { question: 'メタデータを削除すると文書は変わりますか？', answer: '元の形式で新しいファイルを作成します。PDF のページ形状と保持するオブジェクトを検証し、Office の内容部品をバイト単位で比較します。対象プロパティとファイルサイズは変わる場合があります。暗号化、署名、識別された PDF/A・PDF/X は拒否します。共有前にダウンロードした文書を確認してください。' },
@@ -352,7 +352,7 @@ export const documentMetadataCopy = {
         faq: {
           '0': { question: '¿Cómo elimino los metadatos de un PDF?', answer: 'Elige un PDF y revisa el diccionario Info y las propiedades XMP del documento. Pulsa Eliminar metadatos para quitar campos compatibles como autor, título, asunto, palabras clave, fechas, herramienta de creación y productor. El PDF guardado se vuelve a abrir y verificar antes de la descarga.' },
           '1': { question: '¿Puedo quitar el autor de un documento Word?', answer: 'Sí. En DOCX se eliminan propiedades principales como el creador, el último editor y las fechas, además de propiedades de aplicación compatibles y propiedades personalizadas. Los formatos DOC y DOCM con macros quedan fuera del alcance.' },
-          '2': { question: '¿Puedo eliminar metadatos de Excel?', answer: 'En los archivos XLSX compatibles se pueden eliminar propiedades del documento y conservar los datos del libro, las fórmulas, las relaciones entre hojas y las hojas ocultas. No se admiten XLS ni XLSM. Algunas aplicaciones incluyen una declaración de libro binario en el XLSX y activan la comprobación de macros. Si ves ese aviso, prueba a guardar una copia como libro XLSX estándar en un programa de hojas de cálculo.' },
+          '2': { question: '¿Puedo eliminar metadatos de Excel?', answer: 'En los archivos XLSX compatibles se pueden eliminar propiedades del documento y conservar los datos del libro, las fórmulas, las relaciones entre hojas y las hojas ocultas. No se admiten XLS ni XLSM. La herramienta rechaza los libros con componentes o referencias relacionados con macros.' },
           '3': { question: '¿Es compatible con PowerPoint?', answer: 'Sí. Se eliminan propiedades principales, extendidas compatibles y personalizadas de PPTX. Se conservan las partes de la presentación, relaciones de diapositivas, imágenes, texto y objetos. PPT y PPTM quedan fuera del alcance.' },
           '4': { question: '¿Se suben mis documentos a un servidor?', answer: 'El contenido, los nombres de archivo y los metadatos permanecen en esta pestaña. La inspección, limpieza y verificación se realizan en un Worker local. El sitio utiliza la red para cargar sus páginas y recursos estáticos habituales.' },
           '5': { question: '¿Cambiará mi documento al eliminar los metadatos?', answer: 'Se crea un archivo nuevo en el formato original. Se verifican la geometría de las páginas PDF y los objetos conservados, y se comparan las partes de contenido Office byte por byte. Cambian las propiedades compatibles y puede cambiar el tamaño. Se rechazan archivos cifrados, firmados y PDF/A o PDF/X identificados. Revisa la descarga antes de compartirla.' },

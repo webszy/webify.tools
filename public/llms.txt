@@ -20,7 +20,7 @@ Use available tools without signing in or creating an account.
 - [QR Generator](https://webify.tools/en/qr-generator): Turn text, URLs, or UTF-8 TXT files into static black and white QR codes in your browser.
 - [Face Blur Tool](https://webify.tools/en/image-tools/face-blur): Detect faces in photos and blur, pixelate, or cover the areas you choose, right in your browser.
 - [Palette Extractor](https://webify.tools/en/image-tools/palette-extractor): Find the main colors in a photo or graphic and turn them into a palette.
-- [Make Picture Black and White](https://webify.tools/en/make-picture-black-and-white): Convert any picture to black and white online. Free, private, and processed entirely in your browser.
+- [Make Picture Black and White](https://webify.tools/en/make-picture-black-and-white): Convert a still JPEG, PNG or WebP image to black and white online. Free, private, and processed entirely in your browser.
 - [Sprite Normal Map Generator](https://webify.tools/en/image-tools/sprite-normal-map-generator): Turn a PNG sprite or sprite sheet into a normal map. Tune the surface relief, move a light across the sprite, and export at the original pixel size.
 - [Crop Image](https://webify.tools/en/image-tools/crop-image): Crop images to a free area or a fixed aspect ratio in your browser.
 - [HEIC to JPG](https://webify.tools/en/image-tools/heic-to-jpg): Convert HEIC images to JPG directly in your browser.

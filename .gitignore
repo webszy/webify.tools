@@ -26,6 +26,7 @@ node_modules
 
 # Logs and editor files
 *.log
+!/app/processing/redaction/fixtures/sample.log
 .DS_Store
 .idea
 .vscode
@@ -34,3 +35,15 @@ node_modules
 .codegraph
 coverage
 .workbuddy-ai
+
+# Local runtime configuration and generated test output
+.env
+.env.*
+!.env.example
+.openidea/
+.playwright-cli/
+.scratch/
+/output/
+/test-results/
+/playwright-report/
+/blob-report/

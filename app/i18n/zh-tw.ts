@@ -186,7 +186,7 @@ export const messages = {
         question: '檔案中繼資料會如何處理？',
         answer: `具體行為取決於工具。EXIF 檢視器在本機讀取中繼資料；移除中繼資料工具會刪除非必要中繼資料，但可能保留色彩描述檔或顯示方向資訊。
 
-圖片轉換、調整尺寸、HEIC 轉 JPG、JPEG/WebP 壓縮和截圖遮蔽工具會重新編碼像素，不複製原始 EXIF、GPS、XMP 或 IPTC。PNG 無損最佳化可能保留中繼資料，PDF 合併和分割也不是中繼資料清除工具。
+圖片轉換、調整尺寸、HEIC 轉 JPG、JPEG/WebP 壓縮和截圖遮蔽工具會重新編碼像素，不複製原始 EXIF、GPS、XMP 或 IPTC。PNG 無損最佳化可能保留中繼資料，PDF 合併和分割也不是中繼資料清除工具。如果「壓縮圖片」無法縮小檔案，工具會傳回原始檔案，並保留其中的中繼資料。
 
 如果中繼資料對您很重要，請保留原始檔案。`,
       },
@@ -654,7 +654,7 @@ export const messages = {
     },
     'file-text-count': {
       facts: {
-        input: '單個 PDF、DOC、DOCX、TXT 或 Markdown 檔案，最大 50 MB。',
+        input: '單個 PDF、DOC、DOCX、TXT 或 Markdown 檔案，最大 50 MiB。',
         output: '以共享引擎統計文字，PDF 另顯示頁數。',
         how: '選擇或拖入檔案，等待擷取文字後查看統計；可選擇其他檔案或重設。',
         limitations: '不含 OCR，掃描或純圖片 PDF 沒有可統計的文字層。不支援密碼檔案，DOC 只擷取正文。總字數計算漢字、拉丁字母詞與數字，不是所有語言的斷詞結果。',
@@ -699,7 +699,7 @@ export const messages = {
     },
     'video-mute': {
       facts: {
-        input: '一段本機 MP4 或 WebM 影片。依瀏覽器提供的裝置資訊，檔案上限為 50 MB 或 100 MB；手機、低記憶體裝置或無法提供有效裝置資訊的瀏覽器使用 50 MB 上限。',
+        input: '一段本機 MP4 或 WebM 影片。依瀏覽器提供的裝置資訊，檔案上限為 50 MiB 或 100 MiB；手機、低記憶體裝置或無法提供有效裝置資訊的瀏覽器使用 50 MiB 上限。',
         output: '同一容器的影片。第一條視訊流依原編碼複製，不會重新編碼。音軌、字幕和資料流會被移除。',
         how: '選擇影片，等待音軌檢測，移除音軌，然後預覽並下載結果。',
         limitations: '不支援 MOV、AVI、MKV、影片連結和批次檔案。視訊流無法直接複製時會停止，不會改成有損轉碼。多餘的視訊流不會保留。檢測影片時會從本站載入 FFmpeg 引擎（GPL-2.0-or-later）；影片本身不會上傳。',
@@ -1642,7 +1642,7 @@ export const messages = {
 
 JPEG、PNG 與 WebP 的中繼資料移除在瀏覽器中進行。它會移除非必要中繼資料，並可以保留色彩描述檔，以及正確顯示相片所需的方向值。這並不表示每一種可能隱藏的資料都已被清除。
 
-JPEG 與 WebP 壓縮、格式轉換、調整尺寸，以及 HEIC 轉 JPG，會依據像素重新編碼一張新圖片。新圖片不包含原來的 EXIF、GPS、XMP 或 IPTC 區段。PNG 最佳化不同：它使用無損最佳化器，不是中繼資料移除工具，因此最佳化後的 PNG 仍可能包含中繼資料。如果最佳化器無法把檔案變小，則保留原檔不變。
+JPEG 與 WebP 壓縮、格式轉換、調整尺寸，以及 HEIC 轉 JPG，會依據像素重新編碼一張新圖片。新圖片不包含原來的 EXIF、GPS、XMP 或 IPTC 區段。PNG 最佳化不同：它使用無損最佳化器，不是中繼資料移除工具，因此最佳化後的 PNG 仍可能包含中繼資料。如果最佳化器無法把檔案變小，則保留原檔不變。如果「壓縮圖片」無法縮小檔案，工具會傳回原始檔案，並保留其中的中繼資料。
 
 截圖遮蓋從像素匯出一張新圖片。匯出檔不複製 EXIF、GPS、XMP 或 IPTC。分享之前仍應檢查該檔案。PDF 合併與拆分在本地複製頁面內容，它們不是中繼資料移除工具。
 
@@ -1660,7 +1660,7 @@ Webify 不會有意收集中繼資料值、GPS 座標或檔案名稱。`,
 
 Webify 的工具程式不會把檔案內容、中繼資料值或檔案名稱加入這些請求。使用工具時，應用程式不會把您的 IP 位址寫入自己的資料庫。託管方仍然能看到該請求，見下文基礎設施一節。
 
-Google Analytics 4 已啟用，用於了解頁面的使用情況。軟體還包含可選的帳戶和付款程式。目前程式碼庫的設定沒有登入頁面，付款已停用。使用工具不需要帳戶或付款。請參閱下面的身分驗證和分析章節。`,
+設定 Google Analytics 4 後，可統計部分頁面的使用情形。軟體還包含可選的帳戶和付款程式。目前程式碼庫的設定沒有登入頁面，付款已停用。使用工具不需要帳戶或付款。請參閱下面的身分驗證和分析章節。`,
       useTitle: '5. 我們如何使用資訊',
       useBody: `請求資訊用於：
 
@@ -1679,11 +1679,13 @@ localStorage 使用鍵 webify:recent-tools。它記住您開啟過的最多六�
 
 公開網站不使用 sessionStorage 或 IndexedDB。
 
+在敏感文字或檔案遮蔽工具中選擇準備離線使用時，以及載入影片音量處理引擎時，Service Worker 可能會將公開工具頁面和靜態資源存入瀏覽器的 Cache Storage。快取不含你的輸入或處理結果。清除網站資料即可移除這些資源。
+
 您可以在瀏覽器中刪除該 Cookie 和已保存的清單。工具仍然可以執行。底部工具列可能會忘記最近使用的工具，在您再次選擇之前，網站也可能使用預設語言。
 
-公開頁面還執行 Google Analytics 4，可能設定分析 Cookie，詳見下文。Webify 不載入廣告指令碼。`,
+部分公開頁面會執行 Google Analytics 4，可能設定分析 Cookie，詳見下文。Webify 不載入廣告指令碼。`,
       analyticsTitle: '7. 分析',
-      analyticsBody: `應用載入 Google Analytics 4（gtag.js），用於了解頁面的使用情況。已部署的網站還載入來自 static.cloudflareinsights.com 的 Cloudflare 統計 beacon，其設定在此程式碼庫之外管理。關閉 Google Analytics 不會關閉託管層的這些統計。
+      analyticsBody: `設定有效的評估 ID 後，Webify 會在適用的頁面使用 Google Analytics 4。部分工具（如敏感文字和檔案遮蔽）不傳送瀏覽事件，直接造訪時不載入該標記。Cloudflare 可獨立啟用代管服務的統計信標（static.cloudflareinsights.com）。
 
 程式在首次造訪和頁面切換後傳送頁面瀏覽事件，包括頁面路徑、文件標題、頁面位址及參照位址。頁面位址和參照位址均去掉查詢參數和片段。應用不會把檔案內容、檔案名稱或中繼資料加入分析。程式沒有開啟無 Cookie 模式。Google 的指令碼可以設定分析 Cookie，並按照 [Google 隱私權政策](https://policies.google.com/privacy) 處理造訪。應用設定關閉了 Google Signals 和廣告個人化。
 
@@ -1693,7 +1695,7 @@ localStorage 使用鍵 webify:recent-tools。它記住您開啟過的最多六�
       authenticationTitle: '9. 身分驗證與付款',
       authenticationBody: `工具不需要帳戶。公開頁面不包含註冊、登入或帳戶設定，也不會向您索取密碼或電子郵件。Webify 不為您保存密碼。
 
-只有在建置時同時存在可發布金鑰和秘密金鑰時，才會編譯可選的 Clerk 身分驗證。這些金鑰不屬於目前程式碼庫中的網站設定，因此按該設定建置時，公開頁面不會載入 Clerk。專案的部署檢查要求在生產部署前提供這些金鑰。提供金鑰後，即使沒有顯示登入表單，該次建置也會啟用 Clerk 模組。如果公開網站按這種方式建置，Clerk 就是實際啟用的提供者，本節應按這一情況理解。
+Clerk 預設關閉。只有在建置時啟用業務 API（NUXT_SERVER_API_ENABLED=true）並同時提供可發布金鑰和私密金鑰，才會包含 Clerk。部署公開工具無須這些金鑰。
 
 如果啟用了 Clerk，身分驗證由 Clerk 提供。Clerk 可能按照 [Clerk 隱私權政策](https://clerk.com/legal/privacy) 處理帳戶資料。Webify 不保存密碼。當有人呼叫經過身分驗證的 API 時，Webify 的伺服器可以把本地資料存入資料庫，包括電子郵件、姓名、使用者名稱、頭像 URL 和時間戳記。工具頁面不會呼叫這些 API，也不會把您的檔案傳送給 Clerk。
 
@@ -1703,13 +1705,13 @@ localStorage 使用鍵 webify:recent-tools。它記住您開啟過的最多六�
 
 目前程式碼庫的設定也開啟了 Cloudflare Workers 追蹤，並為營運抽樣大約 1%。Webify 沒有另行公布這些紀錄或追蹤的保留期限。
 
-Cloudflare D1 資料庫繫結用於可選的帳戶和帳單程式。使用工具不會把所選檔案、檔案名稱或中繼資料寫入該資料庫。
+為了統計工具使用情形，Cloudflare D1 會儲存工具 ID、累計開啟次數和最後更新時間。計數紀錄不含檔案、檔名或中繼資料。D1 也可供選用的帳戶與帳單功能使用。
 
 檔案在本地處理，並不表示網站完全收不到伺服器端資料。頁面請求仍然存在。檔案內容是另一回事，不屬於這些請求。
 
 本政策點名的提供者，是軟體實際使用或可以選擇性啟用的提供者。這不是一份推測性的供應商清單。
 
-已部署的網站載入 Cloudflare 統計 beacon，並可向 Cloudflare 傳送網站統計資料。回應標頭還為支援此功能的瀏覽器啟用失敗的網站請求的網路錯誤記錄。這些服務涉及網站請求與效能，不涉及工具中所選檔案的內容。具體欄位、設定和保留期限需要核對託管設定及 [Cloudflare 隱私權政策](https://www.cloudflare.com/privacypolicy/)。`,
+Cloudflare 是否收集網站效能指標與網路錯誤報告取決於代管設定。這些資料涉及網站請求與效能。具體欄位和保留期限請參閱代管設定及 [Cloudflare 隱私權政策](https://www.cloudflare.com/privacypolicy/)。`,
       retentionTitle: '11. 資料保留',
       retentionBody: `您用目前工具處理的檔案不會被上傳，也不會保留在 Webify 的伺服器上。除非您自行儲存，輸出留在您的裝置上。只保存在記憶體中的結果會在您離開頁面時捨棄。您可以刪除已經下載的檔案。
 
@@ -1771,7 +1773,7 @@ Webify 沒有為託管紀錄、抽樣追蹤或可選的帳戶與帳單紀錄規�
 
 截圖遮蓋可以用實心色彩覆蓋一個區域，也可以模糊或加上馬賽克。對於敏感資訊，不透明的實心覆蓋通常比模糊或馬賽克更穩妥。模糊和馬賽克只是在視覺上遮住細節。它們並不適合每一種敏感用途，結果有時仍可辨認。匯出檔是根據像素重新編碼的新圖片，因此不複製 EXIF、GPS、XMP 或 IPTC。這並不使圖片本身可以安全分享。分享之前請檢查匯出的檔案。Webify 不承諾遮蓋是完整的，或足以滿足您的目的。`,
       thirdPartiesTitle: '7. 第三方服務',
-      thirdPartiesBody: '託管依賴 Cloudflare。軟體還包含 Google Analytics 4、Clerk 和 Creem 付款的可選整合。在目前程式碼庫的設定中，Google Analytics 4 已啟用，付款是關閉的。只有在建置時提供金鑰才會包含 Clerk。[隱私政策](privacy)說明其中哪些適用於公開網站。當某個第三方實際被使用時，其條款和隱私權政策也適用於服務的那一部分。Webify 不控制這些獨立做法。',
+      thirdPartiesBody: '託管依賴 Cloudflare。軟體還包含 Google Analytics 4、Clerk 和 Creem 付款的可選整合。在目前程式碼庫的設定中，Google Analytics 4 已啟用，付款是關閉的。Clerk 預設關閉。只有在建置時啟用業務 API（NUXT_SERVER_API_ENABLED=true）並同時提供可發布金鑰和私密金鑰，才會包含 Clerk。部署公開工具無須這些金鑰。[隱私政策](privacy)說明其中哪些適用於公開網站。當某個第三方實際被使用時，其條款和隱私權政策也適用於服務的那一部分。Webify 不控制這些獨立做法。',
       intellectualPropertyTitle: '8. 智慧財產權',
       intellectualPropertyBody: `除您提供的檔案外，本網站、Webify 名稱與品牌、介面，以及為 Webify 編寫的軟體，受適用於它們的權利和授權約束。使用工具並不把這些權利移轉給您，也不賦予您複製本網站的權利，但您根據適用法律已經享有的權利除外。
 

@@ -53,7 +53,7 @@ const cells = computed(() => calendarDays(selection.value.month).map((date) => {
   const updates = day ? tp('changelog.updatesCount', day.entries.length) : ''
   const tokens = day?.totals?.total
   const tokenLabel = tokens === undefined ? '' : tp('changelog.tokenCount', tokens, { value: formatCompactTokens(tokens) })
-  const label = [dateFormatter.value.format(calendarDate(date)), updates, tokenLabel]
+  const label = [dateFormatter.value.format(calendarDate(date)), updates, tokenLabel, day?.incomplete ? t('changelog.incomplete') : '']
     .filter(Boolean).join(', ')
   return { date, day, updates, tokenLabel, label }
 }))
@@ -87,7 +87,7 @@ usePageSeo({ title: () => t('changelog.seoTitle'), description: () => t('changel
         </div>
         <div>
           <dt>{{ t('changelog.recordedTokens') }}</dt>
-          <dd v-if="summary.totals">{{ formatCompactTokens(summary.totals.total) }}</dd>
+          <dd v-if="summary.totals">{{ formatCompactTokens(summary.totals.total) }} <span v-if="summary.incomplete" class="changelog-note">{{ t('changelog.incomplete') }}</span></dd>
           <dd v-else :aria-label="t('changelog.unavailable')">—</dd>
         </div>
         <div>
@@ -161,6 +161,7 @@ usePageSeo({ title: () => t('changelog.seoTitle'), description: () => t('changel
               <dd v-else :aria-label="t('changelog.unavailable')">—</dd>
             </div>
           </dl>
+          <p v-if="selectedDay.incomplete" class="changelog-note" data-incomplete>{{ t('changelog.incompleteNote') }}</p>
           <p v-if="selectedDay.unassigned" class="changelog-note">{{ t('changelog.unassignedNote') }}</p>
           <p v-if="selectedDay.hasSharedUsage" class="changelog-note">{{ t('changelog.sharedNote') }}</p>
           <ul class="changelog-entries">

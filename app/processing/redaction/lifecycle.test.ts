@@ -15,9 +15,7 @@ test('cancelled scan cleanup never terminates a newer file worker', async () => 
       this.dispatchEvent(new MessageEvent('message', { data: { type: 'result', jobId: this.request!.jobId, result: { kind: 'file-scan', matches: [] } } }))
     }
   }
-  const previous = globalThis.Worker
-  Object.assign(globalThis, { Worker: TestWorker })
-  const task = new FileRedactionTask()
+  const task = new FileRedactionTask(() => new TestWorker() as unknown as Worker)
   try {
     const file = new File(['fictional@example.com'], 'race.txt')
     const first = task.scan(file, defaultRedactionOptions())
@@ -32,5 +30,5 @@ test('cancelled scan cleanup never terminates a newer file worker', async () => 
     task.dispose()
     assert.equal(worker.terminated, true)
   }
-  finally { task.dispose(); Object.assign(globalThis, { Worker: previous }) }
+  finally { task.dispose() }
 })

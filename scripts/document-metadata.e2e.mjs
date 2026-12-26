@@ -3,12 +3,13 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { chromium } from 'playwright-core'
+import { chromeOptions, localOrigin } from './lib/local-e2e.mjs'
 import { supportedLocales } from '../app/config/locales.ts'
 import { documentMetadataCopy } from '../app/i18n/document-metadata.ts'
 import { fixtureDocx, fixturePdf, fixturePptx, fixtureSecret, fixtureXlsx, fixtureXmp } from '../app/processing/document-metadata/fixtures.ts'
 import { inspectDocument, verifyDocument } from '../app/processing/document-metadata/engine.ts'
 
-const origin = new URL(process.argv[2] ?? 'http://localhost:3001').origin
+const origin = localOrigin(process.argv[2])
 const evidence = process.argv[3] ?? join(tmpdir(), 'webify-document-metadata-evidence')
 const directory = mkdtempSync(join(tmpdir(), 'webify-document-metadata-fixtures-'))
 mkdirSync(evidence, { recursive: true })
@@ -20,7 +21,7 @@ for (const [format, bytes] of Object.entries(fixtureBytes)) {
   writeFileSync(fixtures[format], bytes)
 }
 const browser = await chromium.launch({
-  executablePath: process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  ...chromeOptions(),
   headless: !process.argv.includes('--headed'),
 })
 const context = await browser.newContext({ acceptDownloads: true, viewport: { width: 1440, height: 1000 } })

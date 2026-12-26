@@ -7,7 +7,8 @@ import { toolCategories } from '../app/data/tool-categories.ts'
 import { en } from '../app/i18n/en.ts'
 import { lookup } from '../app/i18n/translate.ts'
 import { legacyToolRedirects as redirects } from '../app/utils/legacy-document-redirects.ts'
-import { checkToolInstructions } from './lib/tool-editorial.mjs'
+import { checkSiteFaq as checkFaq } from './lib/site-faq.mjs'
+import { checkToolInstructions, normalizedText as normalizeText, visibleText as ssrText } from './lib/tool-editorial.mjs'
 
 // Audit rendered HTML against the catalogs, including pages omitted from sitemap.xml.
 const [baseUrl = 'http://localhost:3001', siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000', reportPath] = process.argv.slice(2)
@@ -41,7 +42,6 @@ const publicPages = [
     tool: status === 'ready' ? tools.find(item => item.id === id) : undefined,
   })),
 ]
-const faqSections = Object.entries(en.faq).filter(([, value]) => typeof value === 'object' && 'title' in value)
 const redirectPageFiles = ['/video-tools/extract-video-frames', '/metadata-tools/remove-metadata']
 
 async function pagePaths(directory, prefix = '') {
@@ -71,46 +71,7 @@ function tags(html, name) {
   ))
 }
 function localizedPath(code, path) { return path === '/' ? (code === 'en' ? '/' : `/${code}/`) : `/${code}${path}` }
-function normalizeText(text) { return text.replace(/\s+/g, ' ').trim() }
 const requestOptions = () => ({ redirect: 'manual', signal: AbortSignal.timeout(30000), headers: { accept: 'text/html' } })
-
-function ssrText(element) {
-  if (!element || element.closest('[hidden], [aria-hidden="true"], noscript')) return ''
-  const copy = element.cloneNode(true)
-  copy.querySelectorAll('[hidden], [aria-hidden="true"], svg, script, style, template, noscript').forEach(child => child.remove())
-  return normalizeText(copy.textContent)
-}
-
-function checkFaq(main, messages) {
-  const sections = [...main.querySelectorAll('.faq-section')]
-  assert.equal(sections.length, faqSections.length, 'All FAQ sections are rendered by SSR')
-  let questionsChecked = 0
-  for (const [index, [sectionId, entries]] of faqSections.entries()) {
-    const section = sections[index]
-    assert.equal(ssrText(section.querySelector('h2')), normalizeText(lookup(messages, `faq.${sectionId}.title`)), 'Localized FAQ section heading')
-    const headings = [...section.querySelectorAll('h3')]
-    const items = Object.keys(entries).filter(key => key !== 'title')
-    assert.equal(headings.length, items.length, `All ${sectionId} FAQ headings are rendered by SSR`)
-    for (const [itemIndex, itemId] of items.entries()) {
-      const key = `faq.${sectionId}.${itemId}`
-      const heading = headings[itemIndex]
-      const button = heading.querySelector('button')
-      const question = normalizeText(lookup(messages, `${key}.question`))
-      assert.ok(question, `${key} has a localized question`)
-      assert.equal(ssrText(heading), question, `${key} question is in the SSR heading`)
-      assert.equal(ssrText(button), question, `${key} question labels the accordion button`)
-      const answerId = button.getAttribute('aria-controls')
-      const answer = main.getRootNode().getElementById(answerId)
-      assert.equal(button.getAttribute('aria-expanded'), 'false', `${key} starts collapsed`)
-      assert.ok(answer?.hidden && section.contains(answer), `${key} has a collapsed answer panel in SSR`)
-      const paragraphs = lookup(messages, `${key}.answer`).split('\n\n').map(normalizeText)
-      assert.ok(paragraphs.every(Boolean), `${key} has a localized answer`)
-      assert.deepEqual([...answer.querySelectorAll('p')].map(paragraph => normalizeText(paragraph.textContent)), paragraphs, `${key} answer is in SSR`)
-      questionsChecked++
-    }
-  }
-  return questionsChecked
-}
 
 function sitemapEntries(xml) {
   const sitemapNamespace = 'http://www.sitemaps.org/schemas/sitemap/0.9'

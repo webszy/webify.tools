@@ -72,7 +72,7 @@ export const videoLoudnessCopy = {
       "seoTitle": "Increase Video Volume Online – Free LUFS Volume Booster | Webify",
       "seoDescription": "Make quiet videos louder with LUFS-based volume normalization. Adjust audio locally in your browser without uploading your video.",
       "facts": {
-        "input": "One H.264 MP4 or VP8/VP9 WebM video with a decodable audio track, up to 10 minutes. The input limit is 50 MB or 100 MB according to browser device information.",
+        "input": "One H.264 MP4 or VP8/VP9 WebM video with a decodable audio track, up to 10 minutes. The input limit is 50 MiB or 100 MiB according to browser device information.",
         "output": "The same video container with copied video and a normalized primary audio track: AAC for MP4 or Opus for WebM, at 48 kHz.",
         "how": "Select a video, wait for Integrated LUFS analysis, choose a louder target between −36 and −5 LUFS, normalize, compare the measured result, and download.",
         "limitations": "Only boosts audio below the selected target. Silence and missing audio cannot be boosted. The first video and primary audio track are kept; additional streams are omitted. True Peak protection and audio encoding can cause target differences. No video re-encoding, batch processing or server uploads."
@@ -102,7 +102,7 @@ export const videoLoudnessCopy = {
       "seoTitle": "Decrease Video Volume Online – Free LUFS Volume Reducer | Webify",
       "seoDescription": "Reduce loud video audio with LUFS-based normalization. Set a target loudness and process your video privately in your browser.",
       "facts": {
-        "input": "One H.264 MP4 or VP8/VP9 WebM video with a decodable audio track, up to 10 minutes. The input limit is 50 MB or 100 MB according to browser device information.",
+        "input": "One H.264 MP4 or VP8/VP9 WebM video with a decodable audio track, up to 10 minutes. The input limit is 50 MiB or 100 MiB according to browser device information.",
         "output": "The same video container with copied video and a quieter primary audio track: AAC for MP4 or Opus for WebM, at 48 kHz.",
         "how": "Select a video, wait for Integrated LUFS analysis, choose a quieter target between −36 and −5 LUFS, normalize, review the measured output and download.",
         "limitations": "Only reduces audio above the selected target. Audio already at or below the target is not raised. The first video and primary audio track are kept; additional streams are omitted. True Peak protection and encoding can cause target differences. No video re-encoding, batch processing or server uploads."
@@ -196,7 +196,7 @@ export const videoLoudnessCopy = {
       "seoTitle": "在线提高视频音量 – 免费 LUFS 视频增音工具 | Webify",
       "seoDescription": "通过 LUFS 响度归一化让声音较小的视频更响。在浏览器中本地调整音频，无需上传视频。",
       "facts": {
-        "input": "一段带有可解码音轨的 H.264 MP4 或 VP8/VP9 WebM 视频，最长 10 分钟。根据浏览器设备信息，大小限制为 50 MB 或 100 MB。",
+        "input": "一段带有可解码音轨的 H.264 MP4 或 VP8/VP9 WebM 视频，最长 10 分钟。根据浏览器设备信息，大小限制为 50 MiB 或 100 MiB。",
         "output": "与原文件相同的容器，视频流直接复制，主音轨归一化后以 48 kHz 输出；MP4 使用 AAC，WebM 使用 Opus。",
         "how": "选择视频，等待综合 LUFS 分析，在 −36 至 −5 LUFS 之间选择比原始响度更高的目标，处理后对比实测结果并下载。",
         "limitations": "仅提高低于目标的音频响度，无法放大完全静音或不存在的音轨。仅保留第一路视频流和主音轨，省略其他流。真峰值保护和音频编码可能使结果偏离目标。不重新编码视频，不支持批量处理或服务器上传。"
@@ -226,7 +226,7 @@ export const videoLoudnessCopy = {
       "seoTitle": "在线降低视频音量 – 免费 LUFS 视频降音工具 | Webify",
       "seoDescription": "使用 LUFS 归一化降低过响的视频音频。设置目标响度，在浏览器中私密处理视频。",
       "facts": {
-        "input": "一段带有可解码音轨的 H.264 MP4 或 VP8/VP9 WebM 视频，最长 10 分钟。根据浏览器设备信息，大小限制为 50 MB 或 100 MB。",
+        "input": "一段带有可解码音轨的 H.264 MP4 或 VP8/VP9 WebM 视频，最长 10 分钟。根据浏览器设备信息，大小限制为 50 MiB 或 100 MiB。",
         "output": "与原文件相同的容器，视频流直接复制，主音轨降低响度后以 48 kHz 输出；MP4 使用 AAC，WebM 使用 Opus。",
         "how": "选择视频，等待综合 LUFS 分析，在 −36 至 −5 LUFS 之间选择比原始响度更低的目标，处理后核对实测输出并下载。",
         "limitations": "仅降低高于目标的音频响度，不会提高已达到或低于目标的音频。仅保留第一路视频流和主音轨，省略其他流。真峰值保护和编码可能使结果偏离目标。不重新编码视频，不支持批量处理或服务器上传。"
@@ -320,7 +320,7 @@ export const videoLoudnessCopy = {
       "seoTitle": "線上提高影片音量 – 免費 LUFS 影片增音工具 | Webify",
       "seoDescription": "透過 LUFS 響度正規化讓聲音較小的影片更響。在瀏覽器中本機調整音訊，無需上傳影片。",
       "facts": {
-        "input": "一部含有可解碼音軌的 H.264 MP4 或 VP8/VP9 WebM 影片，最長 10 分鐘。依瀏覽器裝置資訊，檔案限制為 50 MB 或 100 MB。",
+        "input": "一部含有可解碼音軌的 H.264 MP4 或 VP8/VP9 WebM 影片，最長 10 分鐘。依瀏覽器裝置資訊，檔案限制為 50 MiB 或 100 MiB。",
         "output": "與原始檔案相同的容器，視訊串流直接複製，主要音軌正規化後以 48 kHz 輸出；MP4 使用 AAC，WebM 使用 Opus。",
         "how": "選擇影片，等待綜合 LUFS 分析，在 −36 至 −5 LUFS 之間選擇高於原始響度的目標，處理後比較實測結果並下載。",
         "limitations": "僅提高低於目標的音訊響度，無法放大完全靜音或不存在的音軌。僅保留第一路視訊串流和主要音軌，省略其他串流。真峰值保護和音訊編碼可能使結果偏離目標。不重新編碼視訊，不支援批次處理或伺服器上傳。"
@@ -350,7 +350,7 @@ export const videoLoudnessCopy = {
       "seoTitle": "線上降低影片音量 – 免費 LUFS 影片降音工具 | Webify",
       "seoDescription": "使用 LUFS 正規化降低過響的影片音訊。設定目標響度，在瀏覽器中私密處理影片。",
       "facts": {
-        "input": "一部含有可解碼音軌的 H.264 MP4 或 VP8/VP9 WebM 影片，最長 10 分鐘。依瀏覽器裝置資訊，檔案限制為 50 MB 或 100 MB。",
+        "input": "一部含有可解碼音軌的 H.264 MP4 或 VP8/VP9 WebM 影片，最長 10 分鐘。依瀏覽器裝置資訊，檔案限制為 50 MiB 或 100 MiB。",
         "output": "與原始檔案相同的容器，視訊串流直接複製，主要音軌降低響度後以 48 kHz 輸出；MP4 使用 AAC，WebM 使用 Opus。",
         "how": "選擇影片，等待綜合 LUFS 分析，在 −36 至 −5 LUFS 之間選擇低於原始響度的目標，處理後核對實測輸出並下載。",
         "limitations": "僅降低高於目標的音訊響度，不會提高已達到或低於目標的音訊。僅保留第一路視訊串流和主要音軌，省略其他串流。真峰值保護和編碼可能使結果偏離目標。不重新編碼視訊，不支援批次處理或伺服器上傳。"
@@ -444,7 +444,7 @@ export const videoLoudnessCopy = {
       "seoTitle": "動画の音量をオンラインで上げる – 無料 LUFS 音量ブースター | Webify",
       "seoDescription": "LUFS に基づくラウドネス正規化で、小さな動画音声を聞きやすくします。動画をアップロードせず、ブラウザ内で調整できます。",
       "facts": {
-        "input": "デコード可能な音声トラックを含む H.264 の MP4、または VP8/VP9 の WebM を 1 本。長さは 10 分以内。ブラウザの端末情報に応じて 50 MB または 100 MB まで。",
+        "input": "デコード可能な音声トラックを含む H.264 の MP4、または VP8/VP9 の WebM を 1 本。長さは 10 分以内。ブラウザの端末情報に応じて 50 MiB または 100 MiB まで。",
         "output": "元と同じコンテナで映像をコピーし、主音声をノーマライズします。MP4 は AAC、WebM は Opus、サンプルレートは 48 kHz。",
         "how": "動画を選び、Integrated LUFS の分析を待ちます。−36〜−5 LUFS の範囲で元より大きい目標を選択し、処理後の実測値を確認してダウンロードします。",
         "limitations": "目標未満の音声のみを大きくします。無音や音声のない動画は調整できません。最初の映像と主音声のみを残し、追加ストリームは除外します。ピーク保護やエンコードにより目標と差が出る場合があります。映像の再エンコード、一括処理、サーバーへのアップロードは行いません。"
@@ -474,7 +474,7 @@ export const videoLoudnessCopy = {
       "seoTitle": "動画の音量をオンラインで下げる – 無料 LUFS 音量低減ツール | Webify",
       "seoDescription": "LUFS ノーマライズで大きすぎる動画音声を抑えます。目標ラウドネスを設定し、ブラウザ内でプライバシーを保って処理できます。",
       "facts": {
-        "input": "デコード可能な音声トラックを含む H.264 の MP4、または VP8/VP9 の WebM を 1 本。長さは 10 分以内。ブラウザの端末情報に応じて 50 MB または 100 MB まで。",
+        "input": "デコード可能な音声トラックを含む H.264 の MP4、または VP8/VP9 の WebM を 1 本。長さは 10 分以内。ブラウザの端末情報に応じて 50 MiB または 100 MiB まで。",
         "output": "元と同じコンテナで映像をコピーし、主音声を小さくします。MP4 は AAC、WebM は Opus、サンプルレートは 48 kHz。",
         "how": "動画を選び、Integrated LUFS の分析を待ちます。−36〜−5 LUFS の範囲で元より小さい目標を選択し、処理後の実測値を確認してダウンロードします。",
         "limitations": "目標より大きい音声のみを下げます。目標以下の音声を大きくしません。最初の映像と主音声のみを残し、追加ストリームは除外します。ピーク保護やエンコードにより目標と差が出る場合があります。映像の再エンコード、一括処理、サーバーへのアップロードは行いません。"
@@ -568,7 +568,7 @@ export const videoLoudnessCopy = {
       "seoTitle": "Subir volumen de vídeo online – Amplificador LUFS gratis | Webify",
       "seoDescription": "Haz que los vídeos con poco volumen se oigan mejor mediante normalización LUFS. Ajusta el audio en tu navegador sin subir el vídeo.",
       "facts": {
-        "input": "Un vídeo MP4 H.264 o WebM VP8/VP9 con audio decodificable, de hasta 10 minutos. El límite es de 50 MB o 100 MB según la información del dispositivo que facilite el navegador.",
+        "input": "Un vídeo MP4 H.264 o WebM VP8/VP9 con audio decodificable, de hasta 10 minutos. El límite es de 50 MiB o 100 MiB según la información del dispositivo que facilite el navegador.",
         "output": "El mismo contenedor con el vídeo copiado y la pista de audio principal normalizada: AAC para MP4 u Opus para WebM, a 48 kHz.",
         "how": "Selecciona un vídeo, espera el análisis de LUFS integrados, elige un objetivo más alto entre −36 y −5 LUFS, normaliza, compara la medición y descarga.",
         "limitations": "Solo aumenta el audio que está por debajo del objetivo. No amplifica el silencio ni el audio inexistente. Se conservan el primer vídeo y el audio principal; se omiten los flujos adicionales. Los picos y la codificación pueden causar diferencias respecto al objetivo. Sin recodificación de vídeo, lotes ni subidas al servidor."
@@ -598,7 +598,7 @@ export const videoLoudnessCopy = {
       "seoTitle": "Bajar volumen de vídeo online – Reductor LUFS gratis | Webify",
       "seoDescription": "Reduce el audio demasiado alto mediante normalización LUFS. Establece una sonoridad objetivo y procesa el vídeo de forma privada en tu navegador.",
       "facts": {
-        "input": "Un vídeo MP4 H.264 o WebM VP8/VP9 con audio decodificable, de hasta 10 minutos. El límite es de 50 MB o 100 MB según la información del dispositivo que facilite el navegador.",
+        "input": "Un vídeo MP4 H.264 o WebM VP8/VP9 con audio decodificable, de hasta 10 minutos. El límite es de 50 MiB o 100 MiB según la información del dispositivo que facilite el navegador.",
         "output": "El mismo contenedor con el vídeo copiado y un audio principal más bajo: AAC para MP4 u Opus para WebM, a 48 kHz.",
         "how": "Selecciona un vídeo, espera el análisis de LUFS integrados, elige un objetivo más bajo entre −36 y −5 LUFS, normaliza, revisa la medición de salida y descarga.",
         "limitations": "Solo reduce el audio que está por encima del objetivo. No sube el audio que ya está en el objetivo o por debajo. Se conservan el primer vídeo y el audio principal; se omiten los flujos adicionales. Los picos y la codificación pueden causar diferencias respecto al objetivo. Sin recodificación de vídeo, lotes ni subidas al servidor."

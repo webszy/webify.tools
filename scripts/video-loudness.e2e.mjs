@@ -4,8 +4,9 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { chromium } from 'playwright-core'
+import { chromeOptions, localOrigin } from './lib/local-e2e.mjs'
 
-const origin = process.argv[2] ?? 'http://127.0.0.1:3001'
+const origin = localOrigin(process.argv[2])
 const evidence = process.argv[3] ?? 'docs/audits/video-loudness-2026-10-29'
 mkdirSync(evidence, { recursive: true })
 const directory = mkdtempSync(join(tmpdir(), 'webify-loudness-'))
@@ -55,9 +56,9 @@ function reading(path, audioMap = '0:a:0') {
 }
 function videoHash(path) { return run('ffmpeg', ['-v', 'error', '-i', path, '-map', '0:v:0', '-c:v', 'copy', '-f', 'hash', '-hash', 'sha256', '-']).trim() }
 
-const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true })
+const browser = await chromium.launch(chromeOptions())
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true })
-await context.route('**/*', async route => {
+if (!offlineOnly) await context.route('**/*', async route => {
   const request = route.request()
   const url = new URL(request.url())
   if (url.origin !== origin) {
@@ -140,7 +141,9 @@ async function responsive(locale, mode, state, capture = false) {
 async function verifyDownload(source, mode, name, target = -16, exact = true) {
   const [download] = await Promise.all([page.waitForEvent('download'), page.locator('[data-action="download"]').click()])
   assert.ok(download.suggestedFilename().includes(`.${mode === 'increase' ? 'increased' : 'decreased'}.`))
-  const output = join(directory, name + (source.endsWith('.webm') ? '.webm' : '.mp4'))
+  const output = offlineOnly
+    ? join(evidence, mode + '-' + name + '.mp4')
+    : join(directory, name + (source.endsWith('.webm') ? '.webm' : '.mp4'))
   await download.saveAs(output)
   const input = probe(source)
   const result = probe(output)
@@ -299,14 +302,14 @@ try {
   const failedContext = await browser.newContext()
   await failedContext.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.fulfill({ status: 200, contentType: 'application/javascript', body: '' }))
   const unavailable = route => route.fulfill({ status: 503, body: 'unavailable' })
-  await failedContext.route('**/video-loudness-sw.js', unavailable)
+  await failedContext.route('**/video-loudness-sw.js*', unavailable)
   await failedContext.route('**/ffmpeg-core.wasm.gz', unavailable)
   const failedPage = await failedContext.newPage()
   await failedPage.goto(`${origin}/en/video-tools/increase-video-volume`, { waitUntil: 'networkidle' })
   await failedPage.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__?.$nuxt?.isHydrating === false)
   await failedPage.locator('.loudness-entrance input[type=file]').setInputFiles(quiet)
   await failedPage.locator('[data-loudness-error="engine-failed"]').waitFor({ timeout: 60_000 })
-  await failedContext.unroute('**/video-loudness-sw.js', unavailable)
+  await failedContext.unroute('**/video-loudness-sw.js*', unavailable)
   await failedContext.unroute('**/ffmpeg-core.wasm.gz', unavailable)
   await failedPage.locator('[data-action="retry"]').click()
   await failedPage.waitForFunction(() => document.querySelector('.loudness-tool')?.dataset.phase === 'ready', undefined, { timeout: 120_000 })
@@ -333,23 +336,47 @@ try {
   }
   report.languageSwitching = true
   }
-  if (offlineOnly) await page.goto(`${origin}/en/video-tools/increase-video-volume`, { waitUntil: 'networkidle' })
-  console.log('Offline reload and processing')
-  await upload(quiet, false)
-  // Let SW cache.put operations finish, then verify the document and engine work offline.
+  const mode = process.argv.includes('--decrease') ? 'decrease' : 'increase'
+  const source = mode === 'increase' ? quiet : loud
+  const path = '/en/video-tools/' + mode + '-video-volume'
+  if (offlineOnly) {
+    await page.goto(origin + path, { waitUntil: 'networkidle' })
+    await page.evaluate(() => caches.open('webify-video-loudness-v1').then(() => true))
+  }
+  console.log('Offline reload and processing', mode)
+  await upload(source, false)
   await page.locator('[data-offline-ready="true"]').waitFor({ timeout: 45_000 })
-  await page.evaluate(async () => {
-    const ready = await navigator.serviceWorker.ready
-    if (!ready.active) throw new Error('service worker inactive')
+  report.cacheInventory = await page.evaluate(async () => {
+    const worker = navigator.serviceWorker.controller
+    if (worker?.state !== 'activated') throw new Error('service worker inactive')
+    const build = new URL(worker.scriptURL).searchParams.get('build')
+    if (!build || await caches.has('webify-video-loudness-v1')) throw new Error('wrong cache version')
+    return (await (await caches.open('webify-video-loudness-' + build)).keys()).map(r => r.url)
   })
-  report.cacheInventory = await page.evaluate(async () => (await (await caches.open('webify-video-loudness-v1')).keys()).map(r => r.url))
+  assert.ok(report.cacheInventory.includes(origin + path))
+  for (const required of [/\/worker-[\w-]+\.js$/, /\/ffmpeg-core\.js$/, /\/ffmpeg-core\.wasm\.gz$/]) {
+    assert.ok(report.cacheInventory.some(url => required.test(url)))
+  }
+  assert.ok(report.cacheInventory.every(url => url.startsWith(origin + '/') && !/[?#]|\/api\/|private-loudness-fixture/.test(url)))
+  report.disableHttpCache = process.argv.includes('--no-http-cache')
+  if (report.disableHttpCache) {
+    const session = await context.newCDPSession(page)
+    await session.send('Network.enable')
+    await session.send('Network.setCacheDisabled', { cacheDisabled: true })
+  }
   await context.setOffline(true)
-  await page.reload({ waitUntil: 'domcontentloaded' })
+  const navigation = await page.reload({ waitUntil: 'domcontentloaded' })
+  assert.ok(navigation.fromServiceWorker())
   await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__?.$nuxt?.isHydrating === false)
-  await upload(quiet, false)
-  assert.equal(await current(), 'ready', await page.locator('.loudness-tool').innerText())
-  await processVideo()
-  await verifyDownload(quiet, 'increase', 'offline')
+  await page.locator('[data-offline-ready="true"]').waitFor()
+  for (const [index, target] of [mode === 'increase' ? -18 : -20, -16].entries()) {
+    await upload(source, index > 0)
+    assert.equal(await current(), 'ready', await page.locator('.loudness-tool').innerText())
+    await page.locator('[data-setting="preset"]').selectOption('custom')
+    await page.locator('[data-setting="target"]').fill(String(target))
+    await processVideo()
+    await verifyDownload(source, mode, 'offline-' + index, target)
+  }
   await context.setOffline(false)
   assert.deepEqual(report.errors, [])
   report.passed = true

@@ -24,6 +24,7 @@ async function check(tool) {
   try {
     const response = await page.goto(`${origin}/en${tool.url}`, { waitUntil: 'domcontentloaded', timeout: 45000 })
     assert.equal(response.status(), 200)
+    await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__?.$nuxt?.isHydrating === false, null, { timeout: 45000 })
     await page.locator('.dockbar-border-light').waitFor({ state: 'attached', timeout: 45000 })
     const heading = page.locator('main h1').first()
     const element = await heading.elementHandle()
@@ -69,6 +70,7 @@ async function check(tool) {
       }
       trial.checkSession()
     }
+    entry.network = await trial.finish()
     console.log(tool.id, entry.retained)
   }
   catch (error) {

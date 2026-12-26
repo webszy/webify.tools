@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, truncateSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { chromium } from 'playwright-core'
+import { canonicalOrigin, closeBrowser, localOrigin, openTestPage } from './lib/local-e2e.mjs'
 
-const chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-const origin = new URL(process.argv[2] ?? 'http://localhost:3001').origin
+const origin = localOrigin(process.argv[2])
+const canonical = canonicalOrigin()
 const dir = mkdtempSync(join(tmpdir(), 'video-mute-e2e-'))
 const locales = [
   ['en', 'Remove Audio from Video', 'Remove audio tracks from an MP4 or WebM video in your browser without re-encoding the picture.'],
@@ -32,14 +32,24 @@ const silent = join(dir, 'silent.webm')
 const damaged = join(dir, 'damaged.mp4')
 const avi = join(dir, 'clip.avi')
 const oversize = join(dir, 'big.mp4')
-makeClip(withAudio, ['-f', 'lavfi', '-i', 'testsrc=size=160x120:rate=12:duration=1', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=1', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest'])
-makeClip(mpeg4, ['-f', 'lavfi', '-i', 'testsrc=size=160x120:rate=12:duration=1', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=1', '-c:v', 'mpeg4', '-c:a', 'aac', '-shortest'])
-makeClip(vp8, ['-f', 'lavfi', '-i', 'testsrc=size=160x120:rate=12:duration=1', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=1', '-c:v', 'libvpx', '-b:v', '200k', '-c:a', 'libopus', '-shortest'])
-makeClip(vp9, ['-f', 'lavfi', '-i', 'testsrc=size=160x120:rate=12:duration=1', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=1', '-c:v', 'libvpx-vp9', '-b:v', '200k', '-c:a', 'libopus', '-shortest'])
-makeClip(silent, ['-f', 'lavfi', '-i', 'testsrc=size=160x120:rate=12:duration=1', '-c:v', 'libvpx', '-b:v', '200k', '-an'])
-makeClip(avi, ['-f', 'lavfi', '-i', 'testsrc=size=64x64:rate=10:duration=0.3', '-c:v', 'mpeg4'])
-writeFileSync(damaged, readFileSync(withAudio).subarray(0, 80))
-run('mkfile', ['101m', oversize])
+async function setup() {
+  try {
+    makeClip(withAudio, ['-f', 'lavfi', '-i', 'testsrc=size=160x120:rate=12:duration=1', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=1', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest'])
+    makeClip(mpeg4, ['-f', 'lavfi', '-i', 'testsrc=size=160x120:rate=12:duration=1', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=1', '-c:v', 'mpeg4', '-c:a', 'aac', '-shortest'])
+    makeClip(vp8, ['-f', 'lavfi', '-i', 'testsrc=size=160x120:rate=12:duration=1', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=1', '-c:v', 'libvpx', '-b:v', '200k', '-c:a', 'libopus', '-shortest'])
+    makeClip(vp9, ['-f', 'lavfi', '-i', 'testsrc=size=160x120:rate=12:duration=1', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=1', '-c:v', 'libvpx-vp9', '-b:v', '200k', '-c:a', 'libopus', '-shortest'])
+    makeClip(silent, ['-f', 'lavfi', '-i', 'testsrc=size=160x120:rate=12:duration=1', '-c:v', 'libvpx', '-b:v', '200k', '-an'])
+    makeClip(avi, ['-f', 'lavfi', '-i', 'testsrc=size=64x64:rate=10:duration=0.3', '-c:v', 'mpeg4'])
+    writeFileSync(damaged, readFileSync(withAudio).subarray(0, 80))
+    writeFileSync(oversize, '')
+    truncateSync(oversize, 101 * 1024 * 1024)
+    return await openTestPage(origin, { viewport: { width: 1280, height: 800 } })
+  }
+  catch (error) {
+    rmSync(dir, { recursive: true, force: true })
+    throw error
+  }
+}
 
 function probe(path) {
   return JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', path], { encoding: 'utf8' }))
@@ -53,8 +63,7 @@ async function details(page) {
   })).catch(error => String(error))
 }
 
-const browser = await chromium.launch({ executablePath: chrome, headless: true })
-const page = await browser.newPage({ viewport: { width: 1280, height: 800 } })
+const { browser, page } = await setup()
 const ffmpegUrls = []
 const thirdPartyPosts = []
 const leakedNames = []
@@ -66,10 +75,10 @@ const fixtureName = /clip\.mp4|mpeg4\.mp4|vp8\.webm|vp9\.webm|silent\.webm|damag
 page.on('request', (request) => {
   const url = request.url()
   if (coreRequest.test(url)) ffmpegUrls.push(`${request.method()} ${url}`)
-  if (url.startsWith(origin) || request.method() === 'GET') return
   const body = request.postData() ?? ''
+  if (/^https?:/.test(url) && fixtureName.test(url + body)) leakedNames.push(new URL(url).pathname)
+  if (new URL(url).origin === origin || request.method() === 'GET') return
   thirdPartyPosts.push({ method: request.method(), url, bytes: body.length })
-  if (fixtureName.test(`${url}\n${body}`)) leakedNames.push(url.slice(0, 180))
 })
 page.on('worker', (worker) => workers.push(worker.url()))
 page.setDefaultTimeout(20_000)
@@ -90,7 +99,7 @@ try {
     assert.match(html, new RegExp(`<h1[^>]*>${name}</h1>`))
     assert.ok(html.includes(description), `${code} description`)
     assert.match(html, /name="robots" content="index, follow"/)
-    assert.match(html, new RegExp(`rel="canonical" href="http://localhost:3000/${code}/video-tools/video-mute"`))
+    assert.equal(html.match(/rel="canonical" href="([^"]+)"/)?.[1], canonical + '/' + code + '/video-tools/video-mute')
     assert.doesNotMatch(html, /ffmpeg-core|@ffmpeg\/ffmpeg/)
     assert.doesNotMatch(html, /cross-origin-embedder-policy|cross-origin-opener-policy/i)
     assert.ok(html.includes('class="tool-facts"'), `${code} facts`)
@@ -100,7 +109,7 @@ try {
   assert.doesNotMatch(await home.text(), /ffmpeg-core/)
 
   await page.goto(`${origin}/en`, { waitUntil: 'domcontentloaded' })
-  await page.waitForTimeout(400)
+  await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__?.$nuxt?.isHydrating === false)
   assert.equal(ffmpegUrls.length, 0, `homepage loaded ffmpeg: ${ffmpegUrls.join(', ')}`)
 
   await page.goto(`${origin}/en/video-tools/video-mute`, { waitUntil: 'networkidle' })
@@ -250,10 +259,10 @@ try {
     if (mobile === false) return 100
     return 50
   })
-  console.log(`DEVICE_LIMIT ${expectedLimit}MB`)
+  console.log(`DEVICE_LIMIT ${expectedLimit}MiB`)
   await page.locator('.mute-replace-input').setInputFiles(oversize)
   await page.waitForFunction(() => document.querySelector('.mute-workspace')?.dataset.oversize === 'true')
-  assert.match(await page.locator('.mute-error').innerText(), new RegExp(`larger than the ${expectedLimit} MB limit`))
+  assert.match(await page.locator('.mute-error').innerText(), new RegExp(`larger than the ${expectedLimit} MiB limit`))
   assert.equal(ffmpegUrls.length, wasmBeforeOversize)
   assert.equal(await page.locator('[data-action="download-video"]').count(), 0)
   assert.equal(await page.locator('[data-action="remove-audio"]').isDisabled(), true)
@@ -271,7 +280,7 @@ try {
 
   await page.goto(`${origin}/en/video-tools/video-frame-extractor`, { waitUntil: 'domcontentloaded' })
   const afterLeave = ffmpegUrls.length
-  await page.waitForTimeout(500)
+  await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__?.$nuxt?.isHydrating === false)
   assert.equal(ffmpegUrls.length, afterLeave, 'another tool requested ffmpeg')
   assert.deepEqual(leakedNames, [], 'a video file name was sent to a third party')
   for (const post of thirdPartyPosts) {
@@ -290,6 +299,6 @@ catch (error) {
   throw error
 }
 finally {
-  await browser.close()
-  rmSync(dir, { recursive: true, force: true })
+  try { await closeBrowser(browser) }
+  finally { rmSync(dir, { recursive: true, force: true }) }
 }

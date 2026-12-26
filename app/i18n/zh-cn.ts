@@ -186,7 +186,7 @@ export const messages = {
         question: '文件元数据会怎样处理？',
         answer: `具体行为取决于工具。EXIF 查看器在本地读取元数据；移除元数据工具会删除非必要元数据，但可能保留色彩配置文件或显示方向信息。
 
-图片转换、调整尺寸、HEIC 转 JPG、JPEG/WebP 压缩和截图遮挡工具会重新编码像素，不复制原始 EXIF、GPS、XMP 或 IPTC。PNG 无损优化可能保留元数据，PDF 合并和拆分也不是元数据清除工具。
+图片转换、调整尺寸、HEIC 转 JPG、JPEG/WebP 压缩和截图遮挡工具会重新编码像素，不复制原始 EXIF、GPS、XMP 或 IPTC。PNG 无损优化可能保留元数据，PDF 合并和拆分也不是元数据清除工具。如果「压缩图片」无法减小文件体积，返回的是原文件，其中的原始元数据会保留。
 
 如果元数据对您很重要，请保留原始文件。`,
       },
@@ -654,7 +654,7 @@ export const messages = {
     },
     'file-text-count': {
       facts: {
-        input: '单个 PDF、DOC、DOCX、TXT 或 Markdown 文件，最大 50 MB。',
+        input: '单个 PDF、DOC、DOCX、TXT 或 Markdown 文件，最大 50 MiB。',
         output: '使用共享统计引擎计算文字数据，PDF 额外显示页数。',
         how: '选择或拖入文件，等待提取文字后查看统计；可重新选择文件或重置。',
         limitations: '不包含 OCR，扫描件或纯图片 PDF 没有可统计的文字层。密码文件不支持，DOC 仅提取正文。总字数按汉字、拉丁字母词和数字计算，不是所有语言的分词结果。',
@@ -699,7 +699,7 @@ export const messages = {
     },
     'video-mute': {
       facts: {
-        input: '一段本地 MP4 或 WebM 视频。根据浏览器提供的设备信息，文件上限为 50 MB 或 100 MB；手机、低内存设备或无法提供有效设备信息的浏览器使用 50 MB 上限。',
+        input: '一段本地 MP4 或 WebM 视频。根据浏览器提供的设备信息，文件上限为 50 MiB 或 100 MiB；手机、低内存设备或无法提供有效设备信息的浏览器使用 50 MiB 上限。',
         output: '同一容器的视频。第一条视频流按原编码复制，不重新编码。音轨、字幕和数据流会被移除。',
         how: '选择视频，等待音轨检测，移除音轨，然后预览并下载结果。',
         limitations: '不支持 MOV、AVI、MKV、视频链接和批量文件。视频流无法直接复制时会停止，不会改成有损转码。多余的视频流不会保留。检测视频时会从本站加载 FFmpeg 引擎（GPL-2.0-or-later）；视频本身不会上传。',
@@ -1642,7 +1642,7 @@ export const messages = {
 
 JPEG、PNG 和 WebP 的元数据移除在浏览器中进行。它会移除非必要元数据，并可以保留色彩配置文件，以及正确显示照片所需的方向值。这并不表示每一种可能隐藏的数据都已被清除。
 
-JPEG 和 WebP 压缩、格式转换、调整尺寸，以及 HEIC 转 JPG，会根据像素重新编码一张新图片。新图片不包含原来的 EXIF、GPS、XMP 或 IPTC 区段。PNG 优化不同：它使用无损优化器，不是元数据移除工具，因此优化后的 PNG 仍可能包含元数据。如果优化器无法把文件变小，则保留原文件不变。
+JPEG 和 WebP 压缩、格式转换、调整尺寸，以及 HEIC 转 JPG，会根据像素重新编码一张新图片。新图片不包含原来的 EXIF、GPS、XMP 或 IPTC 区段。PNG 优化不同：它使用无损优化器，不是元数据移除工具，因此优化后的 PNG 仍可能包含元数据。如果优化器无法把文件变小，则保留原文件不变。如果「压缩图片」无法减小文件体积，返回的是原文件，其中的原始元数据会保留。
 
 Screenshot Redactor 从像素导出一张新图片。导出文件不复制 EXIF、GPS、XMP 或 IPTC。分享之前仍应检查该文件。PDF 合并与拆分在本地复制页面内容，它们不是元数据移除工具。
 
@@ -1660,7 +1660,7 @@ Webify 不会有意收集元数据值、GPS 坐标或文件名。`,
 
 Webify 的工具代码不会把文件内容、元数据值或文件名加入这些请求。使用工具时，应用程序不会把您的 IP 地址写入自己的数据库。托管方仍然能看到该请求，见下文基础设施部分。
 
-Google Analytics 4 已启用，用于了解页面的使用情况。软件还包含可选的账户和付款代码。当前代码库的配置没有登录页面，付款已禁用。使用工具不需要账户或付款。请参阅下面的身份验证和分析部分。`,
+配置 Google Analytics 4 后，可统计部分页面的使用情况。软件还包含可选的账户和付款代码。当前代码库的配置没有登录页面，付款已禁用。使用工具不需要账户或付款。请参阅下面的身份验证和分析部分。`,
       useTitle: '5. 我们如何使用信息',
       useBody: `请求信息用于：
 
@@ -1679,11 +1679,13 @@ localStorage 使用键 webify:recent-tools。它记住您打开过的最多六�
 
 公开网站不使用 sessionStorage 或 IndexedDB。
 
+在敏感文本或文件脱敏工具中主动准备离线使用时，以及加载视频音量处理引擎时，Service Worker 可能会将公开工具页面和静态资源存入浏览器的 Cache Storage。缓存不包含你的输入或处理结果。清除站点数据即可移除这些资源。
+
 您可以在浏览器中删除该 Cookie 和已保存的列表。工具仍然可以运行。底栏可能会忘记最近使用的工具，在您再次选择之前，网站也可能使用默认语言。
 
-公开页面还运行 Google Analytics 4，可能设置分析 Cookie，详见下文。Webify 不加载广告脚本。`,
+部分公开页面运行 Google Analytics 4，可能设置分析 Cookie，详见下文。Webify 不加载广告脚本。`,
       analyticsTitle: '7. 分析',
-      analyticsBody: `应用加载 Google Analytics 4（gtag.js），用于了解页面的使用情况。已部署的网站还加载来自 static.cloudflareinsights.com 的 Cloudflare 统计 beacon，其配置在此代码库之外管理。关闭 Google Analytics 不会关闭托管层的这些统计。
+      analyticsBody: `配置有效的衡量 ID 后，Webify 在允许的页面使用 Google Analytics 4。部分工具（如敏感文本和文件脱敏）不发送浏览事件，直接访问时不加载该标签。Cloudflare 可独立启用托管层统计信标（static.cloudflareinsights.com）。
 
 代码在首次访问和页面切换后发送页面浏览事件，包括页面路径、文档标题、页面地址及引荐地址。页面地址和引荐地址均去掉查询参数和片段。应用不会把文件内容、文件名或元数据加入分析。代码没有开启无 Cookie 模式。Google 的脚本可以设置分析 Cookie，并按照 [Google 隐私政策](https://policies.google.com/privacy) 处理访问。应用配置关闭了 Google Signals 和广告个性化。
 
@@ -1693,7 +1695,7 @@ localStorage 使用键 webify:recent-tools。它记住您打开过的最多六�
       authenticationTitle: '9. 身份验证与付款',
       authenticationBody: `工具不需要账户。公开页面不包含注册、登录或账户设置，也不会向您索取密码或电子邮箱。Webify 不为您保存密码。
 
-只有在构建时同时存在可发布密钥和秘密密钥时，才会编译可选的 Clerk 身份验证。这些密钥不属于当前代码库中的站点配置，因此按该配置构建时，公开页面不会加载 Clerk。项目的部署检查要求在生产部署前提供这些密钥。提供密钥后，即使没有显示登录表单，该次构建也会启用 Clerk 模块。如果公开网站按这种方式构建，Clerk 就是实际启用的提供方，本节应按这一情况理解。
+Clerk 默认关闭。只有在构建时启用业务 API（NUXT_SERVER_API_ENABLED=true）并同时提供可发布密钥和私密密钥，才会包含 Clerk。部署公开工具无需这些密钥。
 
 如果启用了 Clerk，身份验证由 Clerk 提供。Clerk 可能按照 [Clerk 隐私政策](https://clerk.com/legal/privacy) 处理账户数据。Webify 不保存密码。当有人调用经过身份验证的 API 时，Webify 的服务器可以把本地资料存入数据库，包括电子邮箱、姓名、用户名、头像 URL 和时间戳。工具页面不会调用这些 API，也不会把您的文件发送给 Clerk。
 
@@ -1703,13 +1705,13 @@ localStorage 使用键 webify:recent-tools。它记住您打开过的最多六�
 
 当前代码库的配置还开启了 Cloudflare Workers 追踪，并为运营抽样大约 1%。Webify 没有另行公布这些日志或追踪的保留期限。
 
-Cloudflare D1 数据库绑定用于可选的账户和账单代码。使用工具不会把所选文件、文件名或元数据写入该数据库。
+为了统计工具使用情况，Cloudflare D1 保存工具 ID、累计打开次数和最后更新时间。计数记录不包含文件、文件名或元数据。D1 也可供可选的账户与账单功能使用。
 
 文件在本地处理，并不表示网站完全收不到服务器端数据。页面请求仍然存在。文件内容是另一回事，不属于这些请求。
 
 本政策点名的提供方，是软件实际使用或可以选择性启用的提供方。这不是一份推测性的供应商清单。
 
-已部署的网站加载 Cloudflare 统计 beacon，并可向 Cloudflare 发送网站统计数据。响应头还为支持该功能的浏览器启用失败的网站请求的网络错误日志。这些服务涉及网站请求与性能，不涉及工具中所选文件的内容。具体字段、设置和保留期限需要核对托管配置及 [Cloudflare 隐私政策](https://www.cloudflare.com/privacypolicy/)。`,
+Cloudflare 是否收集网站性能指标与网络错误报告取决于托管配置。这些数据涉及站点请求和性能。具体字段和保留期限请参阅托管设置及 [Cloudflare 隐私政策](https://www.cloudflare.com/privacypolicy/)。`,
       retentionTitle: '11. 数据保留',
       retentionBody: `您用当前工具处理的文件不会被上传，也不会保留在 Webify 的服务器上。除非您自行保存，输出留在您的设备上。只保存在内存中的结果会在您离开页面时丢弃。您可以删除已经下载的文件。
 
@@ -1771,7 +1773,7 @@ Webify 没有为托管日志、抽样追踪或可选的账户与账单记录规�
 
 Screenshot Redactor 可以用纯色覆盖一个区域，也可以模糊或像素化。对于敏感信息，不透明的纯色覆盖通常比模糊或像素化更稳妥。模糊和像素化只是在视觉上遮住细节。它们并不适合每一种敏感用途，结果有时仍可辨认。导出文件是根据像素重新编码的新图片，因此不复制 EXIF、GPS、XMP 或 IPTC。这并不使图片本身可以安全分享。分享之前请检查导出的文件。Webify 不承诺遮盖是完整的，或足以满足您的目的。`,
       thirdPartiesTitle: '7. 第三方服务',
-      thirdPartiesBody: '托管依赖 Cloudflare。软件还包含 Google Analytics 4、Clerk 和 Creem 付款的可选集成。在当前代码库的配置中，Google Analytics 4 已启用，付款是关闭的。只有在构建时提供密钥才会包含 Clerk。[隐私政策](privacy)说明其中哪些适用于公开网站。当某个第三方实际被使用时，其条款和隐私政策也适用于服务的那一部分。Webify 不控制这些独立做法。',
+      thirdPartiesBody: '托管依赖 Cloudflare。软件还包含 Google Analytics 4、Clerk 和 Creem 付款的可选集成。在当前代码库的配置中，Google Analytics 4 已启用，付款是关闭的。Clerk 默认关闭。只有在构建时启用业务 API（NUXT_SERVER_API_ENABLED=true）并同时提供可发布密钥和私密密钥，才会包含 Clerk。部署公开工具无需这些密钥。[隐私政策](privacy)说明其中哪些适用于公开网站。当某个第三方实际被使用时，其条款和隐私政策也适用于服务的那一部分。Webify 不控制这些独立做法。',
       intellectualPropertyTitle: '8. 知识产权',
       intellectualPropertyBody: `除您提供的文件外，本网站、Webify 名称与品牌、界面，以及为 Webify 编写的软件，受适用于它们的权利和许可约束。使用工具并不把这些权利转移给您，也不赋予您复制本网站的权利，但您根据适用法律已经享有的权利除外。
 

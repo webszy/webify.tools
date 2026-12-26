@@ -1,12 +1,27 @@
 <script setup lang="ts">
+import { useOfflineAvailability } from '~/composables/useOfflineAvailability'
 import { prepareRedactionOffline } from '~/processing/redaction/offline'
 const { t } = useI18n()
-const config = useRuntimeConfig()
+const { buildId, ready, refresh, invalidate } = useOfflineAvailability('sensitive-redactor')
 const state = ref<'idle' | 'working' | 'ready' | 'error'>('idle')
+watch(ready, (available) => {
+  if (available) state.value = 'ready'
+  else if (state.value === 'ready') state.value = 'error'
+})
+function workerFailed() {
+  invalidate()
+  state.value = 'error'
+}
+onMounted(() => {
+  window.addEventListener('redaction-worker-error', workerFailed)
+  if (!navigator.onLine) void refresh().then(() => { if (!ready.value) state.value = 'error' })
+})
+onBeforeUnmount(() => window.removeEventListener('redaction-worker-error', workerFailed))
 async function prepare() {
   if (state.value === 'working') return
   state.value = 'working'
-  state.value = await prepareRedactionOffline(config.app.buildId) ? 'ready' : 'error'
+  if (await prepareRedactionOffline(buildId)) await refresh()
+  state.value = ready.value ? 'ready' : 'error'
 }
 </script>
 

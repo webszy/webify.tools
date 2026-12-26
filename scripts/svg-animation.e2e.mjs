@@ -4,14 +4,15 @@ import { createServer } from 'node:http'
 import { basename, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { chromium, firefox, webkit } from 'playwright-core'
+import { chromeOptions, closeBrowser, evidenceDirectory, localOrigin, openTestPage } from './lib/local-e2e.mjs'
 import { decode } from 'fast-png'
 import { supportedLocales } from '../app/config/locales.ts'
 import { svgAnimationCopy } from '../app/i18n/svg-animation.ts'
 
-const [origin = 'http://localhost:3001', artifactPath = '/tmp/webify-svg-animation', engine = 'chrome', browserPath] = process.argv.slice(2)
-const outputDir = resolve(artifactPath)
+const [address, artifactPath, engine = 'chrome', browserPath] = process.argv.slice(2)
+const origin = localOrigin(address)
+const outputDir = evidenceDirectory('svg-animation', artifactPath)
 const toolPath = '/image-tools/svg-animation-presets'
-const chromePath = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 const { en } = svgAnimationCopy
 const viewports = [1440, 768, 390, 320]
 const sentinel = 'SVG-ANIMATION-PRIVATE-TEST'
@@ -67,9 +68,8 @@ const server = createServer((request, response) => {
   if (!item) { response.writeHead(404).end(); return }
   response.writeHead(200, { 'Content-Type': item.type, 'Cache-Control': 'no-store' }).end(item.data)
 })
-await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve))
-const fixtureOrigin = `http://127.0.0.1:${server.address().port}`
-const hostile = await save('unsafe-content.svg', `<?xml-stylesheet href="${fixtureOrigin}/untrusted.css" type="text/css"?>
+function hostileFixture(fixtureOrigin) {
+  return save('unsafe-content.svg', `<?xml-stylesheet href="${fixtureOrigin}/untrusted.css" type="text/css"?>
 ${svg(`
   <script>document.documentElement.dataset.scriptRan = "yes"</script>
   <foreignObject width="50" height="50"><div xmlns="http://www.w3.org/1999/xhtml">Unsupported HTML</div></foreignObject>
@@ -85,14 +85,41 @@ ${svg(`
   <a href="javascript:void(0)"><text x="5" y="92">${sentinel} &lt;script&gt;</text></a>
   <path d="M0 0L9 9" stroke="url(${fixtureOrigin}/untrusted-paint)" />
 `)}`)
+}
 
-const browser = await (engine === 'firefox' ? firefox.launch() : engine === 'webkit' ? webkit.launch()
-  : chromium.launch(browserPath ? { executablePath: browserPath } : engine === 'edge' ? { channel: 'msedge' } : { executablePath: chromePath }))
+function launch() {
+  if (engine === 'firefox') return firefox.launch()
+  if (engine === 'webkit') return webkit.launch()
+  if (engine === 'edge' && !browserPath) return chromium.launch({ channel: 'msedge', args: chromeOptions().args })
+  return chromium.launch(chromeOptions(browserPath))
+}
+
+async function setup() {
+  await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve))
+  try {
+    const fixtureOrigin = 'http://127.0.0.1:' + server.address().port
+    const hostile = await hostileFixture(fixtureOrigin)
+    const session = await openTestPage(origin, { viewport: { width: 1440, height: 900 }, acceptDownloads: true }, async context => {
+      if (engine === 'chrome') await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin })
+      await context.route('https://www.googletagmanager.com/**', route => route.fulfill({ contentType: 'text/javascript', body: '' }))
+    }, launch)
+    return { fixtureOrigin, hostile, ...session }
+  }
+  catch (error) {
+    await shutdown()
+    throw error
+  }
+}
+
+function shutdown() {
+  return new Promise((resolve, reject) => {
+    server.close(error => error ? reject(error) : resolve())
+    server.closeAllConnections()
+  })
+}
+
+const { fixtureOrigin, hostile, browser, context, page } = await setup()
 report.version = browser.version()
-const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true })
-if (engine === 'chrome') await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin })
-await context.route('https://www.googletagmanager.com/**', route => route.fulfill({ contentType: 'text/javascript', body: '' }))
-const page = await context.newPage()
 page.setDefaultTimeout(9000)
 page.on('pageerror', error => report.errors.push(error.message))
 page.on('console', (message) => {
@@ -102,6 +129,10 @@ page.on('console', (message) => {
     report.devtoolsDiagnostics.push(text)
   }
   else report.errors.push(text)
+})
+const manifests = new Set()
+page.on('response', response => {
+  if (response.ok() && response.url().startsWith(origin + '/_nuxt/builds/meta/')) manifests.add(response.url())
 })
 const requests = []
 context.on('request', request => requests.push({ url: request.url(), method: request.method(), body: request.postData() }))
@@ -148,9 +179,7 @@ async function replace(path, copy = en) {
 }
 
 async function download(label, name) {
-  const pending = page.waitForEvent('download')
-  await button(label).click()
-  const actual = await pending
+  const [actual] = await Promise.all([page.waitForEvent('download'), button(label).click()])
   assert.match(actual.suggestedFilename(), /-animated\.(svg|css|html)$/)
   const path = resolve(outputDir, name ?? actual.suggestedFilename())
   await actual.saveAs(path)
@@ -187,26 +216,33 @@ async function verifyDownloaded(svgFile, htmlFile, cssFile) {
   assert.match(svgFile.data, /prefers-reduced-motion/)
   assert.match(htmlFile.data, /^<!doctype html>/)
   assert.ok(cssFile.data.includes('@keyframes'))
-  const standalone = await context.newPage()
+  // Only the exported documents go offline. The Nuxt page keeps its own network.
+  const offline = await browser.newContext({ offline: engine !== 'webkit', serviceWorkers: 'block' })
   const unexpected = []
+  try {
+    const disk = await offline.newPage()
+    disk.on('pageerror', error => report.errors.push(error.message))
+    offline.on('request', request => {
+      if (!request.isNavigationRequest() || !request.url().startsWith('file:')) unexpected.push(request.url())
+    })
+    await offline.route(/^https?:/, route => route.abort())
+    for (const file of [svgFile, htmlFile]) {
+      await disk.goto(pathToFileURL(file.path).href)
+      if (engine !== 'webkit') assert.equal(await disk.evaluate(() => navigator.onLine), false)
+      await disk.waitForFunction(() => document.getAnimations().some(animation => animation.playState === 'running'))
+      assert.equal(await disk.evaluate(() => document.getAnimations().some(animation => animation.playState === 'running')), true, basename(file.path) + ' runs from disk')
+    }
+    await disk.emulateMedia({ reducedMotion: 'reduce' })
+    await disk.reload()
+    assert.equal(await disk.evaluate(() => document.getAnimations().length), 0)
+    assert.deepEqual(unexpected, [])
+  }
+  finally { await offline.close() }
+  const standalone = await context.newPage()
   standalone.on('pageerror', error => report.errors.push(error.message))
   standalone.on('request', request => {
     if (!request.isNavigationRequest()) unexpected.push(request.url())
   })
-  const denyRemote = route => route.abort()
-  await standalone.route(/^https?:/, denyRemote)
-  if (engine !== 'webkit') await context.setOffline(true)
-  for (const file of [svgFile, htmlFile]) {
-    await standalone.goto(pathToFileURL(file.path).href)
-    const active = await standalone.evaluate(() => document.getAnimations().some(animation => animation.playState === 'running'))
-    assert.equal(active, true, `${basename(file.path)} runs from disk`)
-  }
-  await standalone.emulateMedia({ reducedMotion: 'reduce' })
-  await standalone.reload()
-  assert.equal(await standalone.evaluate(() => document.getAnimations().length), 0)
-  if (engine !== 'webkit') await context.setOffline(false)
-  await standalone.unroute(/^https?:/, denyRemote)
-  await standalone.emulateMedia({ reducedMotion: 'no-preference' })
   exported.set('/embedded.svg', { type: 'image/svg+xml', data: svgFile.data })
   exported.set('/embedded.html', { type: 'text/html', data: '<!doctype html><img alt="Animated SVG" src="/embedded.svg">' })
   await standalone.goto(`${fixtureOrigin}/embedded.html`)
@@ -226,25 +262,35 @@ async function verifyDownloaded(svgFile, htmlFile, cssFile) {
 try {
   const route = `/en${toolPath}`
   await open(route)
+  const build = await page.evaluate(() => document.querySelector('#__nuxt').__vue_app__.$nuxt.$config.app.buildId)
+  if (build && build !== 'dev') {
+    const manifest = origin + '/_nuxt/builds/meta/' + build + '.json'
+    await page.waitForFunction(url => performance.getEntriesByName(url).some(entry => entry.responseEnd > 0), manifest)
+    assert.ok(manifests.has(manifest), 'Expected a successful Nuxt manifest response')
+    report.manifest = manifest
+  }
   assert.equal(await page.locator('h1').innerText(), en.tool.content.heading)
   assert.equal(await page.locator('head meta[name="description"]').getAttribute('content'), en.tool.seoDescription)
   const entry = await page.locator('.svg-animation-entry').boundingBox()
   assert.ok(entry.width <= 960 && Math.abs(entry.x - (1440 - entry.width) / 2) <= 2)
   if (engine === 'chrome') await screenshot('01-entry-1440')
 
-  const choose = page.waitForEvent('filechooser')
-  await page.locator('.file-picker-well').click()
-  await (await choose).setFiles(logo)
+  const [choose] = await Promise.all([page.waitForEvent('filechooser'), page.locator('.file-picker-well').click()])
+  await choose.setFiles(logo)
   await ready()
   assert.equal(await page.locator('.svg-animation-filename').innerText(), basename(logo))
   assert.match((await animationState())[0].name, /-fade$/)
   await button(en.ui.pause).click()
-  await page.waitForTimeout(60)
+  // playState can change one frame before the pending pause commits.
+  await page.waitForFunction(() => {
+    const animation = document.querySelector('.svg-animation-stage')?.contentDocument?.getAnimations()[0]
+    return animation?.playState === 'paused' && !animation.pending
+  })
   const pausedAt = (await animationState())[0].time
   await page.waitForTimeout(100)
   assert.equal((await animationState())[0].time, pausedAt)
   await button(en.ui.play).click()
-  await page.waitForTimeout(90)
+  await page.waitForFunction(time => document.querySelector('.svg-animation-stage')?.contentDocument?.getAnimations()[0]?.currentTime > time, pausedAt)
   assert.ok((await animationState())[0].time > pausedAt)
   await button(en.ui.replay).click()
   assert.ok((await animationState())[0].time < 200)
@@ -494,6 +540,6 @@ catch (error) {
   throw error
 }
 finally {
-  await browser.close()
-  await new Promise(resolve => server.close(resolve))
+  try { await closeBrowser(browser) }
+  finally { await shutdown() }
 }

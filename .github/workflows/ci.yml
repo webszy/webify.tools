@@ -1,0 +1,125 @@
+name: Webify CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      extended:
+        description: Run all-tool, language, layout, offline and browser matrices after core
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: webify-ci-${{ github.event.pull_request.number || github.ref }}-${{ inputs.extended && 'extended' || 'core' }}
+  cancel-in-progress: true
+
+env:
+  BUILD_ENVIRONMENT: ci
+  NUXT_TELEMETRY_DISABLED: '1'
+  NUXT_PUBLIC_SITE_URL: https://webify.tools
+  NUXT_PUBLIC_GA_MEASUREMENT_ID: disabled
+  NUXT_SERVER_API_ENABLED: 'false'
+  WRANGLER_SEND_METRICS: 'false'
+  WRANGLER_HIDE_BANNER: 'true'
+
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0, version from packageManager
+        with:
+          cache: true
+          save-cache: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/ci.mjs plan
+      - name: Prepare system Chrome and media codecs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pnpm exec playwright-core install-deps chromium
+          google-chrome --version
+          ffmpeg -version
+          ffprobe -version
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm check:llms
+      - run: node scripts/ci.mjs test
+      - run: pnpm build
+      - run: node scripts/ci.mjs discovery
+      - run: node scripts/ci.mjs core
+      - name: Collect synthetic test diagnostics
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: diagnostics-${{ github.job }}-${{ github.run_attempt }}
+          retention-days: 5
+          include-hidden-files: true
+          path: |
+            .cache/ci/*.json
+            .cache/ci/*/*report.json
+            .cache/ci/*/*results.json
+            .cache/ci/*/*failure.png
+            .cache/mcp-phase15/*/results.json
+            .cache/mcp-phase15/*/*failure.png
+            .cache/mcp-phase2/*/results.json
+            .cache/mcp-phase2/*/*failure.png
+
+  extended:
+    if: github.event_name == 'workflow_dispatch' && inputs.extended
+    needs: core
+    # Existing HEIC fixtures use sips. No external design templates or user files.
+    runs-on: macos-15
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0, version from packageManager
+        with:
+          cache: true
+          save-cache: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/ci.mjs plan
+      - name: Prepare additional engines and synthetic media tools
+        run: |
+          command -v sips
+          test -x "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+          if ! command -v ffmpeg; then brew install ffmpeg; fi
+          ffmpeg -version
+          ffprobe -version
+          pnpm exec playwright-core install firefox webkit
+      - run: pnpm build
+      - run: node scripts/ci.mjs extended
+      - name: Collect synthetic test diagnostics
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: diagnostics-${{ github.job }}-${{ github.run_attempt }}
+          retention-days: 5
+          include-hidden-files: true
+          path: |
+            .cache/ci/*.json
+            .cache/ci/*/*report.json
+            .cache/ci/*/*results.json
+            .cache/ci/*/*failure.png
+            .cache/mcp-phase15/*/results.json
+            .cache/mcp-phase15/*/*failure.png
+            .cache/mcp-phase2/*/results.json
+            .cache/mcp-phase2/*/*failure.png

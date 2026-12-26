@@ -1,3 +1,4 @@
+import { useOfflineAvailability } from '~/composables/useOfflineAvailability'
 import { isSupportedVideoSelection } from '~/processing/video-mute/accept'
 import { readDeviceHints, videoByteLimit, MOBILE_VIDEO_BYTE_LIMIT } from '~/processing/video-mute/limits'
 import { VideoMuteError } from '~/processing/video-mute/errors'
@@ -26,7 +27,7 @@ export function useVideoLoudness(mode: MaybeRefOrGetter<LoudnessMode>) {
   const busy = ref(false)
   const error = ref<LoudnessErrorCode | ''>('')
   const byteLimit = ref(MOBILE_VIDEO_BYTE_LIMIT)
-  const offlineReady = ref(false)
+  const { buildId, ready: offlineReady, refresh, invalidate: invalidateOffline } = useOfflineAvailability('video-loudness')
   let generation = 0
   let controller: AbortController | undefined
   let engine: LoudnessEngine | undefined
@@ -88,7 +89,11 @@ export function useVideoLoudness(mode: MaybeRefOrGetter<LoudnessMode>) {
     phase.value = 'loading'
     const { prepareLoudnessOffline } = await import('~/processing/video-loudness/offline')
     // Only activation precedes Worker startup; cache warming never delays audio.
-    await prepareLoudnessOffline({ warm: false }).catch(() => false)
+    const available = await prepareLoudnessOffline(buildId, false)
+    if (!available && !navigator.onLine) {
+      invalidateOffline()
+      throw new VideoLoudnessError('engine-failed')
+    }
     if (!current(id)) throw new VideoLoudnessError('cancelled')
     const module = await import('~/processing/video-loudness/engine')
     if (!current(id)) throw new VideoLoudnessError('cancelled')
@@ -100,9 +105,7 @@ export function useVideoLoudness(mode: MaybeRefOrGetter<LoudnessMode>) {
       throw new VideoLoudnessError('cancelled')
     }
     // Offline support is best effort; failure never changes audio processing.
-    void import('~/processing/video-loudness/offline').then(module => module.prepareLoudnessOffline()).then((ready) => {
-      if (!disposed) offlineReady.value = ready
-    }).catch(() => {})
+    void prepareLoudnessOffline(buildId).then(() => { if (!disposed) void refresh() })
     return created
   }
   async function bytesFor(selected: File, id: number) {

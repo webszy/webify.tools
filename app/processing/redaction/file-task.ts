@@ -9,6 +9,8 @@ import { REDACTION_LIMITS, RedactionError } from './validation'
 export class FileRedactionTask {
   private client?: WorkerClient<RedactionTask, RedactionResult>
 
+  constructor(private readonly createWorker: () => Worker) {}
+
   dispose() { this.client?.dispose(); this.client = undefined }
 
   private release(client: WorkerClient<RedactionTask, RedactionResult>) {
@@ -28,7 +30,7 @@ export class FileRedactionTask {
 
   async scan(file: File, options: RedactionOptions, context: ProcessorContext = {}): Promise<FileScanResult> {
     this.dispose()
-    this.client = new WorkerClient(new Worker(new URL('./redaction.worker.ts', import.meta.url), { type: 'module' }))
+    this.client = new WorkerClient(this.createWorker())
     const result = await this.run({ kind: 'file-scan', file, options }, context)
     if (result.kind !== 'file-scan') throw new RedactionError('failed')
     return result

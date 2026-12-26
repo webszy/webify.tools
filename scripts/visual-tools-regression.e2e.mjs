@@ -1,28 +1,27 @@
-import { chromium } from 'playwright-core'
+import { closeBrowser, evidenceDirectory, localOrigin, openTestPage } from './lib/local-e2e.mjs'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import assert from 'node:assert/strict'
 import { PDFDocument } from 'pdf-lib'
-const out='/tmp/webify-visual-evidence'
-mkdirSync(out,{recursive:true})
-const browser=await chromium.launch({channel:'chrome',headless:true})
-const page=await browser.newPage({viewport:{width:1366,height:768},acceptDownloads:true})
+// Keep the original output-only invocation and support the standard origin/output pair.
+const [first, second] = process.argv.slice(2)
+const hasOrigin = /^https?:/i.test(first ?? '')
+const origin = localOrigin(hasOrigin ? first : undefined)
+const out = evidenceDirectory('visual-tools-regression', hasOrigin ? second : first)
+mkdirSync(out, { recursive: true })
+const { browser, page } = await openTestPage(origin, { viewport: { width: 1366, height: 768 }, acceptDownloads: true })
 const report={checks:[],errors:[],failedResponses:[],leaks:[],requests:[]}
 page.on('pageerror',e=>report.errors.push(String(e)))
 page.on('response',r=>{if(r.status()>=400)report.failedResponses.push({url:r.url(),status:r.status()})})
 page.on('request',r=>{ if (/^https?:/.test(r.url())) { report.requests.push({url:r.url(),method:r.method()}); if ((r.url()+(r.postData()||'')).includes('VISUAL_PRIVATE_FIXTURE')) report.leaks.push(r.url()) } })
-const open=async path=>{await page.goto('http://localhost:3001'+path);await page.waitForFunction(()=>document.querySelector('#__nuxt')?.__vue_app__?.$nuxt?.isHydrating===false)}
+const open=async path=>{await page.goto(origin + path);await page.waitForFunction(()=>document.querySelector('#__nuxt')?.__vue_app__?.$nuxt?.isHydrating===false)}
 const settled=async()=>{await page.evaluate(()=>Promise.all(document.getAnimations().filter(a=>a.effect?.getTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{}))))}
 const shot=async name=>{await settled();await page.screenshot({path:`${out}/${name}.png`})}
-const download=async selector=>{const pending=page.waitForEvent('download');await page.locator(selector).click();const d=await pending;const path=await d.path();assert.ok(readFileSync(path).length>0);return readFileSync(path)}
+const download=async selector=>{const [d]=await Promise.all([page.waitForEvent('download'),page.locator(selector).click()]);const path=await d.path();assert.ok(readFileSync(path).length>0);return readFileSync(path)}
 try {
-  // Load the local reference styles explicitly: its root-relative URLs do not resolve under file://.
-  await page.goto('file:///Volumes/Development/Templates/apps/flowcraft/targets/flowcraft/clone/index.html')
-  for(const file of ['assets/css/00-22p82llcoxbse.css','assets/css/01-35ixt6fmpia-n.css','styles.css'])await page.addStyleTag({content:readFileSync('/Volumes/Development/Templates/apps/flowcraft/targets/flowcraft/clone/'+file,'utf8')})
-  report.reference=await page.evaluate(()=>({variables:Object.fromEntries(['--background','--foreground','--primary','--muted-foreground','--border','--color-violet','--color-night'].map(k=>[k,getComputedStyle(document.documentElement).getPropertyValue(k)])),buttons:[...document.querySelectorAll('button')].slice(0,4).map(e=>({text:e.textContent,color:getComputedStyle(e).color,background:getComputedStyle(e).backgroundColor}))}))
-  report.errors=[];report.failedResponses=[];report.requests=[]
   for(const [w,h]of [[1440,900],[1366,768],[1280,720],[390,844],[360,800]]){
     await page.setViewportSize({width:w,height:h});await open('/');await shot(`home-${w}`)
+    assert.ok(await page.locator('.tool-card h3').count() >= 4)
     if(w>=1280)assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.tool-card h3')].slice(0,4).every(e=>e.getBoundingClientRect().bottom<document.querySelector('.dockbar').getBoundingClientRect().top)))
   }
   await page.locator('.home-hero-search').click();await page.locator('.dockbar-search input').fill('compress');await shot('search-mobile')
@@ -74,7 +73,7 @@ try {
   await open('/')
   report.delivery = []
   for (const path of ['/sitemap.xml','/robots.txt','/llms.txt','/llms-full.txt']) {
-    const response = await page.request.get('http://localhost:3001'+path)
+    const response = await page.request.get(origin + path)
     assert.equal(response.status(),200)
     const body = await response.text()
     if (path.startsWith('/llms')) assert.equal(body,readFileSync('public'+path,'utf8'))
@@ -85,4 +84,10 @@ try {
   report.contrast = ['#151519','#5b5b66','#72727e'].map(color=>({color,ratio:(luminance('#fafafb')+.05)/(luminance(color)+.05)}))
   assert.ok(report.contrast.every(pair=>pair.ratio>=4.5))
   assert.deepEqual(report.leaks,[])
-}finally{writeFileSync(`${out}/tools-report.json`,JSON.stringify(report,null,2));await browser.close()}
+  assert.deepEqual(report.errors, [])
+  assert.deepEqual(report.failedResponses, [])
+  assert.ok(report.requests.every(request => new URL(request.url).origin === origin))
+} finally {
+  try { await closeBrowser(browser) }
+  finally { writeFileSync(`${out}/tools-report.json`, JSON.stringify(report, null, 2)) }
+}

@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict'
-import { link, lstat, mkdir, mkdtemp, readFile, realpath, unlink, writeFile } from 'node:fs/promises'
+import { link, lstat, mkdir, mkdtemp, readFile, realpath, rm, unlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { chromium } from 'playwright-core'
+import { chromeOptions, closeBrowser, localOrigin } from '../lib/local-e2e.mjs'
 import { tools } from '../../app/data/tools.ts'
 
-const port = process.env.WEBIFY_TEST_PORT ?? '43138'
-assert.match(port, /^[1-9]\d{0,4}$/)
-export const origin = `http://127.0.0.1:${port}`
+export const origin = localOrigin(undefined, '43138')
+assert.equal(new URL(origin).hostname, '127.0.0.1', 'The isolated session requires IPv4 loopback')
 const compression = tools.find(tool => tool.id === 'compress-image')
 export const toolPath = `/en${compression.url}`
 const marker = 'MCP_SYNTH_'
@@ -85,16 +85,22 @@ async function preserved(file) {
 export async function createLab() {
   const root = await mkdtemp(join(await realpath(tmpdir()), 'webify-compression-'))
   const inputs = join(root, 'inputs')
-  await mkdir(inputs, { mode: 0o700 })
-  const browser = await chromium.launch({
-    channel: 'chrome', chromiumSandbox: true, headless: true,
-    args: [
-      '--disable-background-networking', '--disable-extensions', '--disable-component-update', '--disable-quic',
-      '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
-      '--proxy-server=http://127.0.0.1:9', '--proxy-bypass-list=127.0.0.1',
-    ],
-  })
+  let browser
+  async function closeLab() {
+    try { if (browser) await closeBrowser(browser) }
+    finally { await rm(root, { recursive: true, force: true }) }
+  }
   try {
+    await mkdir(inputs, { mode: 0o700 })
+    const options = chromeOptions()
+    browser = await chromium.launch({
+      ...options, chromiumSandbox: true,
+      args: [
+        ...options.args.filter(arg => !/^--(?:host-resolver-rules|proxy-bypass-list|proxy-server)=/.test(arg)),
+        '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
+        '--proxy-server=http://127.0.0.1:9', '--proxy-bypass-list=127.0.0.1',
+      ],
+    })
     const offline = await browser.newContext({ offline: true, serviceWorkers: 'block' })
     const blank = await offline.newPage()
     const files = await generateImages(blank, inputs)
@@ -105,8 +111,12 @@ export async function createLab() {
       })
       const network = { local: 0, pixelBlocked: 0, analyticsBlocked: 0, socketBlocked: 0, adsBlocked: 0, rejected: 0, markerHits: 0, errors: 0, workerRequests: 0, wasmRequests: 0 }
       const workerGate = Promise.withResolvers()
+      const started = Promise.withResolvers()
+      const preloads = []
+      let armed = Boolean(tool)
       const waiting = []
-      let available = 12
+      // Match the normal Chrome per-host HTTP/1 connection limit.
+      let available = 6
       await context.routeWebSocket('**/*', socket => {
         network.socketBlocked++
         if (new URL(socket.url()).hostname !== '127.0.0.1') network.rejected++
@@ -140,36 +150,51 @@ export async function createLab() {
           network.rejected++
           return route.abort()
         }
-        if (url.pathname.endsWith('/image-compress.worker.ts')) {
-          network.workerRequests++
-          if (holdWorker) await workerGate.promise
+        if (/\/image-compress\.worker(?:\.ts|-[\w-]+\.js)$/.test(url.pathname)) {
+          if (!armed) preloads.push(url.href)
+          else {
+            network.workerRequests++
+            started.resolve()
+            if (holdWorker) await workerGate.promise
+          }
         }
         if (url.pathname.endsWith('.wasm')) network.wasmRequests++
         if (available > 0) available--
         else await new Promise(resolve => waiting.push(resolve))
         let response
+        let replied = false
         try {
-          response = await route.fetch({ maxRedirects: 0, maxRetries: 2 })
+          // Do not reuse a keep-alive socket across gaps between user interactions.
+          response = await route.fetch({
+            headers: { ...request.headers(), connection: 'close' },
+            maxRedirects: 0, maxRetries: 0, timeout: 30_000,
+          })
+          replied = true
           if (!response.ok()) {
             if (tool && !tagged) console.error(tool.id, response.status(), url.pathname)
             network.errors++
-            return route.abort()
+            return await route.abort()
           }
           network.local++
           await route.fulfill({ response })
         }
         catch (error) {
-          if (!page.isClosed()) {
-            network.errors++
-            network.transport = error.message.match(/ECONNRESET|ECONNREFUSED|EADDRNOTAVAIL|EPIPE|ETIMEDOUT|socket hang up|Timeout/)?.[0] ?? 'unknown'
+          network.errors++
+          network.transport = error.message.match(/ECONNRESET|ECONNREFUSED|EADDRNOTAVAIL|EPIPE|ETIMEDOUT|socket hang up|Timeout/)?.[0] ?? 'unknown'
+          network.stage = replied ? 'deliver' : 'fetch'
+          // A failed fulfill/abort has already consumed the route. Keep the first
+          // failure visible to checkNetwork without attempting a second reply.
+          if (!replied) {
+            try { await route.abort() }
+            catch { network.errors++ }
           }
-          await route.abort().catch(() => {})
         }
         finally {
           const resume = waiting.shift()
           if (resume) resume()
           else available++
-          await response?.dispose().catch(() => {})
+          try { await response?.dispose() }
+          catch { network.errors++ }
         }
       })
       const page = await context.newPage()
@@ -200,21 +225,52 @@ export async function createLab() {
           network.errors++
         }
       })
+      function checkNetwork() {
+        assert.equal(network.rejected + network.markerHits + network.errors + network.adsBlocked + network.analyticsBlocked, 0, JSON.stringify(network))
+      }
       function checkSession() {
         assert.equal(context.pages().length, 1)
         assert.equal(new URL(page.url()).origin, origin)
-        assert.equal(network.rejected + network.markerHits + network.errors + network.adsBlocked + network.analyticsBlocked, 0, JSON.stringify(network))
+        checkNetwork()
       }
       async function input(file) {
         checkSession()
         assert.ok(Object.values(files).includes(file) && await preserved(file))
         return file.path
       }
-      async function close() {
-        workerGate.resolve()
-        await context.close()
+      let closing
+      async function bounded(promise, timeoutMs, message) {
+        let timer
+        try {
+          const timeout = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(message)), timeoutMs) })
+          await Promise.race([promise, timeout])
+        }
+        finally { clearTimeout(timer) }
       }
-      return { page, output, input, downloads, checkSession, network, close, releaseWorker: workerGate.resolve }
+      async function shutdown() {
+        // A held worker must be released before waiting for its route handler.
+        workerGate.resolve()
+        try { await bounded(context.unrouteAll({ behavior: 'wait' }), 30_000, 'Network did not drain before shutdown') }
+        finally { await context.close() }
+      }
+      function close() { return closing ??= shutdown() }
+      async function finish() {
+        checkSession()
+        await close()
+        checkNetwork()
+        return { ...network }
+      }
+      async function armWorker() {
+        // The built SSR page preloads the script before the user starts a job.
+        armed = true
+        const links = await page.locator('link[rel="modulepreload"]').evaluateAll(nodes => nodes.map(link => link.href))
+        assert.ok(preloads.length <= 1 && preloads.every(url => links.includes(url)), 'Unexpected Worker request before processing')
+        network.workerPreloads = preloads.length
+      }
+      function waitForWorker() {
+        return bounded(started.promise, 15_000, 'Worker request not observed')
+      }
+      return { page, output, input, downloads, checkSession, network, close, finish, armWorker, waitForWorker, releaseWorker: workerGate.resolve }
     }
 
     async function receipt(file, status, reason, processingOutcome) {
@@ -279,10 +335,10 @@ export async function createLab() {
       }
       finally { await unlink(stage) }
     }
-    return { browser, root, files, session, receipt, save, close: () => browser.close() }
+    return { browser, root, files, session, receipt, save, close: closeLab }
   }
   catch (error) {
-    await browser.close()
+    await closeLab()
     throw error
   }
 }

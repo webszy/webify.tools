@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { formatImageBytes } from '~/processing/image-compression/image'
+import { formatBinaryBytes } from '~/processing/image-compression/image'
 import { formatVideoDuration } from '~/processing/video-mute/inspect'
 import type { LoudnessMode } from '~/processing/video-loudness/types'
 
@@ -17,7 +17,7 @@ const sourceBroken = ref(false)
 const resultBroken = ref(false)
 const settingsId = useId()
 const copy = (key: string) => t(`pages.loudness.${key}`)
-const errorText = computed(() => error.value ? t(`pages.loudness.errors.${error.value}`, { size: formatImageBytes(byteLimit.value) }) : '')
+const errorText = computed(() => error.value ? t(`pages.loudness.errors.${error.value}`, { size: formatBinaryBytes(byteLimit.value) }) : '')
 const directionText = computed(() => direction.value === 'at-target'
   ? copy('atTarget') : direction.value ? copy(`${props.mode}Direction`) : '')
 const duration = computed(() => analysis.value?.source.duration ? formatVideoDuration(analysis.value.source.duration) : '')
@@ -59,7 +59,7 @@ onBeforeUnmount(pauseBoth)
         accept="video/mp4,video/webm,.mp4,.webm"
         :max-file-size="byteLimit"
         :primary-text="copy('select')"
-        :detail-text="t('pages.loudness.formats', { size: formatImageBytes(byteLimit) })"
+        :detail-text="t('pages.loudness.formats', { size: formatBinaryBytes(byteLimit) })"
         :trust-text="copy('privacy')"
         @select="pick"
         @invalid="invalid"
@@ -90,7 +90,7 @@ onBeforeUnmount(pauseBoth)
           <input ref="replaceInput" class="loudness-replace-input" type="file" accept="video/mp4,video/webm,.mp4,.webm" :aria-label="t('common.replaceVideo')" data-action="replace-input" @change="replace">
         </div>
         <p class="tool-page-file-meta">
-          {{ formatImageBytes(file.size) }}<template v-if="duration"> · {{ copy('duration') }}: {{ duration }}</template>
+          {{ formatBinaryBytes(file.size) }}<template v-if="duration"> · {{ copy('duration') }}: {{ duration }}</template>
           <template v-if="analysis"> · {{ analysis.source.width }} × {{ analysis.source.height }}</template>
         </p>
       </div>
@@ -156,7 +156,7 @@ onBeforeUnmount(pauseBoth)
             <p v-else class="loudness-preview-error">{{ copy('previewUnavailable') }}</p>
           </div>
           <div class="tool-page-file-row"><h3 translate="no" :title="result.name">{{ result.name }}</h3></div>
-          <p class="tool-page-file-meta">{{ formatImageBytes(result.size) }} · {{ result.summary.container === 'mp4' ? 'MP4 · AAC' : 'WebM · Opus' }} · 48 kHz</p>
+          <p class="tool-page-file-meta">{{ formatBinaryBytes(result.size) }} · {{ result.summary.container === 'mp4' ? 'MP4 · AAC' : 'WebM · Opus' }} · 48 kHz</p>
         </div>
         <div class="loudness-panel">
           <dl class="loudness-measurements">
@@ -165,7 +165,7 @@ onBeforeUnmount(pauseBoth)
             <div><dt>{{ copy('actual') }}</dt><dd data-value="actual">{{ measure(result.actual.inputI) }}</dd></div>
             <div><dt>{{ copy('change') }}</dt><dd data-value="change">{{ change(result.actual.inputI - result.original.inputI) }}</dd></div>
             <div><dt>{{ copy('truePeak') }}</dt><dd data-value="true-peak">{{ measure(result.actual.inputTP, 'dBTP') }}</dd></div>
-            <div><dt>{{ copy('outputSize') }}</dt><dd>{{ formatImageBytes(result.size) }}</dd></div>
+            <div><dt>{{ copy('outputSize') }}</dt><dd>{{ formatBinaryBytes(result.size) }}</dd></div>
           </dl>
           <p class="loudness-hint">{{ copy('resultNote') }}</p>
           <p class="loudness-hint">{{ copy(result.normalization === 'dynamic' ? 'dynamic' : 'linear') }}</p>
