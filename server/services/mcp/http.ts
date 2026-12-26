@@ -39,22 +39,25 @@ function allowed(origin: string | null, url: URL) {
 // The SDK's body reader has a byte cap but no cancellation hook. Read once
 // here so a stalled upload releases its reader when the route deadline expires.
 async function readBody(request: Request, maxBytes: number, signal: AbortSignal) {
-  if (Number(request.headers.get('content-length')) > maxBytes) return null
-  if (!request.body) return ''
+  // Returning on Content-Length alone can break the next request on a reused
+  // workerd connection. Discard an oversized body up to the same byte/deadline
+  // boundary as a chunked upload, without parsing or allocating for its length.
+  const oversized = Number(request.headers.get('content-length')) > maxBytes
+  if (!request.body) return oversized ? null : ''
   const reader = request.body.getReader()
   const cancel = () => { void reader.cancel().catch(() => { /* connection already closed */ }) }
   signal.addEventListener('abort', cancel, { once: true })
   try {
-    const bytes = new Uint8Array(maxBytes)
+    const bytes = oversized ? null : new Uint8Array(maxBytes)
     let offset = 0
     while (true) {
       const { value, done } = await reader.read()
-      if (done) return new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(0, offset))
+      if (done) return bytes ? new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(0, offset)) : null
       if (offset + value.byteLength > maxBytes) {
         cancel()
         return null
       }
-      bytes.set(value, offset)
+      bytes?.set(value, offset)
       offset += value.byteLength
     }
   }

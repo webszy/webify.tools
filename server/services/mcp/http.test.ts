@@ -85,6 +85,9 @@ test('disabled, disallowed and invalid transport requests fail before reading', 
   assert.equal((await serveMcp(foreign, config)).status, 403)
   assert.equal(foreign.bodyUsed, false)
   assert.equal((await serveMcp(post(list, listHeaders), { ...config, maxBodyBytes: 64 })).status, 413)
+  const overdeclared = post(list, { ...listHeaders, 'content-length': '16385' })
+  assert.equal((await serveMcp(overdeclared, config)).status, 413)
+  assert.ok(overdeclared.bodyUsed && !overdeclared.body?.locked)
   let cancelled = false
   const stream = new ReadableStream({ cancel() { cancelled = true } })
   const slow = new Request(endpoint, { method: 'POST', body: stream, headers, duplex: 'half' } as RequestInit)
