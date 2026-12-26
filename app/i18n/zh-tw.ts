@@ -28,13 +28,13 @@ export const messages = {
   toolStory: { defaultTitle: '我們為什麼開發這個工具' },
   changelog: changelogCopy['zh-tw'],
   mcp: {
-    seoTitle: 'Webify MCP — 讓 AI 代理程式在本機瀏覽器使用工具',
-    seoDescription: '認識 Webify MCP 的設計。AI 代理程式可透過遠端查詢找到工具，依照結構化步驟操作獲授權的本機瀏覽器，在裝置上處理檔案。',
+    seoTitle: 'Webify MCP — 用 Codex 連線至圖片壓縮工具',
+    seoDescription: '了解如何在 Codex CLI 設定 Webify MCP，取得壓縮圖片的操作步驟，並授權本機瀏覽器在裝置上處理單張圖片。',
     title: '為 AI 代理程式打造的 Webify',
     tagline: '遠端尋找工具，在本機執行。',
-    lead: '透過模型上下文協定（MCP），讓 AI 代理程式使用 Webify 的瀏覽器工具。代理程式找到合適的工具後，依照結構化的操作步驟，在本機瀏覽器中處理檔案。',
-    status: '開發中',
-    how: '瞭解運作方式',
+    lead: '實驗預覽版目前只支援壓縮圖片（Compress Image）。代理程式會向 Webify MCP 取得操作步驟，在你授權的本機瀏覽器中一次處理一張圖片。',
+    status: '實驗預覽版',
+    how: '連線至 Codex',
     explore: '瀏覽 Webify 工具',
   },
   common: {

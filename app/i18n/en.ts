@@ -32,13 +32,13 @@ export const en = {
   toolStory: { defaultTitle: 'Why we built this tool' },
   changelog: changelogCopy.en,
   mcp: {
-    seoTitle: 'Webify MCP — Local-first Browser Tools for AI Agents',
-    seoDescription: 'Discover Webify\'s MCP architecture for AI agents. Structured browser workflows, local file processing, and privacy-aware tool execution.',
+    seoTitle: 'Webify MCP — Connect Codex to Compress Image',
+    seoDescription: 'Connect Codex CLI to Webify MCP to get instructions for Compress Image. A separately authorized local browser processes the image on your device.',
     title: 'Webify for Agents.',
     tagline: 'Discover remotely. Execute locally.',
-    lead: 'Connect AI agents to Webify\'s browser-based tools through the Model Context Protocol. Discover the right tool, follow structured execution recipes, and process files in a local browser environment.',
-    status: 'In development',
-    how: 'How it works',
+    lead: 'This experimental preview supports one tool, Compress Image. Your agent gets instructions from Webify MCP and uses a local browser you authorize to compress one image at a time.',
+    status: 'Experimental Preview',
+    how: 'Connect with Codex',
     explore: 'Explore Webify Tools',
   },
   common: {

@@ -1,6 +1,6 @@
 # Webify Execution Recipe · Schema 1
 
-**Discover remotely. Execute locally.** 唯一适配的工具是 Compress Image。项目内的纯查询不需要文件、浏览器、网络、数据库或登录。[Remote MCP Server](REMOTE_MCP_SERVER_SPEC.md) 在本地 Worker 复用这项查询，生产默认关闭。
+**Discover remotely. Execute locally.** 唯一适配的工具是 Compress Image。项目内的纯查询不需要文件、浏览器、网络、数据库或登录。[Remote MCP Server](REMOTE_MCP_SERVER_SPEC.md) 在生产 Worker 复用这项查询。实验预览按部署版本显式启用，配置文件默认关闭。
 
 [完整 JSON 示例](compress-image.recipe.json) · [类型、定义和校验器](../../app/agent/recipe.ts) · [Agent Contract v1](AGENT_CONTRACT_SPEC.md) · [验收记录](PHASE_4_EXECUTION_RECIPE_REPORT.md)
 
@@ -95,7 +95,7 @@ Schema、单工具 Recipe 和 DOM 契约单独版本化，当前只接受字符�
 ## 7. 验证与维护
 
 - `pnpm test:recipe` 验证查询、版本、元数据、安全反例和完整 JSON 示例。更新版本时，从 `getExecutionRecipe('compress-image', 'en')` 成功结果的 `recipe` 生成 `JSON.stringify(recipe, null, 2)` 加换行，再执行一致性测试。
-- 本地先按仓库流程构建，`pnpm test:recipe:browser` 使用本地生产构建、隔离 Worker、临时 D1、Google Chrome 和 Playwright SDK。只验证合成输入。Playwright MCP、Chrome DevTools MCP、线上边缘和云浏览器均未验证。
+- 本地先按仓库流程构建，`pnpm test:recipe:browser` 使用本地生产构建、隔离 Worker、临时 D1、Google Chrome 和 Playwright SDK。只验证合成输入。这组本地测试不覆盖生产边缘。Phase 6 另以 Codex CLI、受限宿主、Playwright MCP 和本地 Chrome 验证生产 JPEG 链路。Chrome DevTools MCP 和云浏览器未验证。
 - 新工具先完成注册、Agent Contract、Agent Mode 和独立宿主能力审查。复用工具真实约束，新增明确版本的封闭步骤和批准分支，维护输出、错误、超时与拒绝样本。按工具验证真实交付后再开放查询。若现有动作不能表达，先评估 Schema 与宿主兼容性，不能在数据里塞入可执行代码。
 
 ## 8. 通过 MCP 取得定义

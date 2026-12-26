@@ -28,13 +28,13 @@ export const messages = {
   toolStory: { defaultTitle: '为什么我们开发了这个工具' },
   changelog: changelogCopy['zh-cn'],
   mcp: {
-    seoTitle: 'Webify MCP — 让 AI 智能体在本地浏览器中使用工具',
-    seoDescription: '了解 Webify MCP 的设计。AI 智能体可通过远程查询找到工具，按照结构化步骤操作获授权的本地浏览器，在设备上处理文件。',
+    seoTitle: 'Webify MCP — 用 Codex 连接图片压缩工具',
+    seoDescription: '了解如何在 Codex CLI 中配置 Webify MCP，获取压缩图片的操作步骤，并授权本地浏览器在设备上处理单张图片。',
     title: '面向 AI 智能体的 Webify',
     tagline: '远程发现工具，本地执行操作。',
-    lead: '通过模型上下文协议（MCP），让 AI 智能体使用 Webify 的浏览器工具。智能体找到合适的工具后，按照结构化的操作步骤，在本地浏览器中处理文件。',
-    status: '开发中',
-    how: '了解工作流程',
+    lead: '实验预览目前仅支持压缩图片（Compress Image）。智能体从 Webify MCP 获取操作步骤，在你授权的本地浏览器中一次处理一张图片。',
+    status: '实验预览',
+    how: '连接 Codex',
     explore: '浏览 Webify 工具',
   },
   common: {

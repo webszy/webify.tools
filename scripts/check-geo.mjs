@@ -10,7 +10,7 @@ import { buildLocalePath as localizedPath } from '../app/utils/locale.ts'
 import { getIndexablePublicPaths } from '../app/utils/public-paths.ts'
 import { checkSiteFaq } from './lib/site-faq.mjs'
 import { en } from '../app/i18n/en.ts'
-import { mcpCopy } from '../app/i18n/mcp.ts'
+import { codexSetup, mcpCopy, mcpEndpoint } from '../app/i18n/mcp.ts'
 import { checkToolEditorial, toolFaq, visibleText } from './lib/tool-editorial.mjs'
 
 // Read SSR HTML before any upload or interaction. Also run check:seo for Phase 2A regressions.
@@ -188,7 +188,8 @@ async function check(locale, path) {
     const content = visibleText(main)
     assert.deepEqual(nodes.map(node => node['@type']), ['WebPage'])
     assert.ok(!main.querySelector('input[type="file"], form'), 'Introduction only')
-    for (const text of [messages.mcp.status, copy.workflow.plan, ...copy.workflow.steps.map(step => step.body),
+    for (const text of [messages.mcp.status, mcpEndpoint, ...codexSetup, copy.workflow.setup, copy.compatibility.tested,
+      copy.compatibility.body, copy.privacy.body, copy.workflow.plan, ...copy.workflow.steps.map(step => step.body),
       ...copy.security.boundaries, copy.example.note, ...copy.example.steps, copy.compatibility.pending]) {
       assert.ok(content.includes(text), `Missing MCP explanation in SSR: ${text}`)
     }

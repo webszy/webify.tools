@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { mcpCopy, mcpEnvironments } from '~/i18n/mcp'
+import { codexSetup, mcpCopy, mcpEndpoint, mcpEnvironments } from '~/i18n/mcp'
 
 const { locale, localePath, messages, t } = useI18n()
 const { localizedTools } = useLocalizedTools()
@@ -83,6 +83,11 @@ usePageSeo({
       <section id="how-it-works" class="workflow" tabindex="-1">
         <h2>{{ copy.workflow.title }}</h2>
         <p>{{ copy.workflow.plan }}</p>
+        <div class="mcp-setup">
+          <p>Streamable HTTP · <code>{{ mcpEndpoint }}</code></p>
+          <pre><code>{{ codexSetup.join('\n') }}</code></pre>
+        </div>
+        <p>{{ copy.workflow.setup }}</p>
         <ol class="steps">
           <li v-for="(step, index) in copy.workflow.steps" :key="step.title">
             <span aria-hidden="true">0{{ index + 1 }}</span>
@@ -157,7 +162,7 @@ usePageSeo({
           <li v-for="project in mcpEnvironments" :key="project.url">
             <a :href="project.url" target="_blank" rel="noopener noreferrer">
               <span>{{ project.name }}<span class="sr-only"> {{ t('legal.newTab') }}</span></span>
-              <span class="pending">{{ copy.compatibility.pending }}</span>
+              <span class="pending">{{ project.testedWithHost ? copy.compatibility.tested : copy.compatibility.pending }}</span>
               <UIcon name="i-lucide-arrow-up-right" aria-hidden="true" />
             </a>
           </li>
@@ -304,6 +309,8 @@ h3 + p { margin-top: .6rem; font-size: .96rem; }
 section + section { margin-top: var(--section-gap); padding-top: var(--section-gap); border-top: var(--rule); }
 .workflow { scroll-margin-top: 1rem; }
 .workflow:focus { outline: none; }
+.mcp-setup { overflow-wrap: anywhere; max-width: 42rem; margin: 1.25rem auto; padding: 1rem 1.25rem; text-align: left; background: var(--color-surface-container-low); border-radius: 1rem; font-size: .9rem; }
+.mcp-setup pre { margin-top: .6rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .workflow > p { max-width: 42rem; margin-inline: auto; text-wrap: balance; }
 .steps { grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: left; }
 .steps span { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; color: var(--color-primary); font: 550 1rem/1.5 ui-monospace, monospace; }
@@ -330,7 +337,7 @@ blockquote { margin-block: 1.5rem 1rem; padding: 1.25rem; border-radius: 1.25rem
 .example li::before { content: counter(list-item); position: absolute; left: 0; width: 1.7rem; background: var(--color-surface-container); color: var(--color-on-surface); border-radius: 50%; text-align: center; font-size: .82rem; font-weight: 600; line-height: 1.7rem; }
 .compatibility li, details { border-bottom: var(--rule); }
 .compatibility li:first-child, details:first-child { border-top: var(--rule); }
-.compatibility a { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: .75rem; }
+.compatibility a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: center; gap: .75rem; }
 .pending { color: var(--color-secondary); font-size: .82rem; font-weight: 450; }
 .compatibility a, summary { padding-block: 1.2rem; font-weight: 550; line-height: 1.45; cursor: pointer; }
 .compatibility a:hover, summary:hover, details[open] summary { color: var(--color-primary); }
@@ -360,6 +367,7 @@ details p { padding-bottom: 1.25rem; }
   .illustration { max-width: 25rem; }
 }
 @media (max-width: 639px) {
+  .mcp-setup { padding-inline: .75rem; font-size: clamp(.75rem, 3.75vw, .9rem); }
   .mcp-page { font-size: .96rem; }
   .mcp-hero { margin-top: -1.5rem; padding-inline: 0; }
   .intro-label { margin-bottom: .8rem; }

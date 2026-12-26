@@ -140,7 +140,7 @@ async function enabled(origin) {
   else {
     await connect(origin, 'legacy')
     report.negative = await checkRejectedRequests(origin)
-    await checkPage(origin, '/en/mcp', /class="mcp-page"[\s\S]*In development[\s\S]*<h1[^>]*>Webify for Agents\.<\/h1>/)
+    await checkPage(origin, '/en/mcp', /class="mcp-page"[\s\S]*Experimental Preview[\s\S]*<h1[^>]*>Webify for Agents\.<\/h1>[\s\S]*codex mcp add webify --url https:\/\/webify\.tools\/api\/mcp\s+codex mcp list/)
     await checkPage(origin, '/en/image-tools/compress-image', /data-agent-mode="normal"/)
     assert.equal((await fetch(origin + '/api/me')).status, 404)
     report.pages = ['intro', 'normal', 'business-off']

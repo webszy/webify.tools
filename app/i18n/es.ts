@@ -26,13 +26,13 @@ export const messages = {
   toolStory: { defaultTitle: 'Por qué creamos esta herramienta' },
   changelog: changelogCopy.es,
   mcp: {
-    seoTitle: 'Webify MCP — Herramientas de navegador con ejecución local para agentes de IA',
-    seoDescription: 'Conoce el diseño de Webify MCP para agentes de IA y cómo las instrucciones estructuradas permiten procesar archivos en tu navegador con los permisos que tú decides.',
+    seoTitle: 'Webify MCP — Conecta Codex a Comprimir imagen',
+    seoDescription: 'Configura Webify MCP en Codex CLI para obtener instrucciones de compresión. Un navegador local con tu autorización procesa una imagen a la vez.',
     title: 'Webify para agentes.',
     tagline: 'Búsqueda remota. Ejecución local.',
-    lead: 'El protocolo de contexto de modelos (MCP) conecta a los agentes de IA con Webify. El agente elige la herramienta y sigue instrucciones estructuradas para procesar archivos en tu navegador local.',
-    status: 'En desarrollo',
-    how: 'Cómo funciona',
+    lead: 'La versión preliminar solo admite Comprimir imagen (Compress Image). Tu agente obtiene las instrucciones de Webify MCP y procesa una imagen a la vez en el navegador local que autorices.',
+    status: 'Vista previa experimental',
+    how: 'Conectar con Codex',
     explore: 'Ver herramientas de Webify',
   },
   common: {

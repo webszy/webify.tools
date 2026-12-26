@@ -1,6 +1,6 @@
 # Webify Remote MCP Server · 0.1.0
 
-**Discover remotely. Execute locally.** 本地开发服务和本地生产构建已验证，生产配置文件默认关闭，实际启用状态按部署版本核对。端点为 `https://webify.tools/api/mcp`。`/en/mcp` 继续展示开发状态，协议客户端只使用 `/api/mcp`。
+**Discover remotely. Execute locally.** 生产实验预览只开放 Compress Image。生产配置文件默认关闭，实际启用状态按部署版本核对。协议客户端连接 `https://webify.tools/api/mcp`，`/en/mcp` 说明连接方法和受限宿主要求。
 
 ## 1. 服务边界
 

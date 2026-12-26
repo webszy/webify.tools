@@ -97,7 +97,7 @@ test('new eligible tools and status changes flow from the registry without a URL
   assert.ok(!createInventory(changed).some(page => page.tool?.id === hidden.id))
 })
 
-test('MCP is indexed as an introduction with localized development status and boundaries', () => {
+test('MCP is indexed as an introduction with localized preview status, setup and boundaries', () => {
   assert.ok(documents['llms.txt'].includes(`[Webify MCP](${siteOrigin}/en/mcp) — ${sources.catalogs.en.mcp.status}`))
   for (const { code } of sources.locales) {
     const page = inventory.find(item => item.path === '/mcp' && item.locale === code)
@@ -105,10 +105,13 @@ test('MCP is indexed as an introduction with localized development status and bo
     const entry = documents['llms-full.txt'].split(`- Canonical URL: [${page.url}]`)[1].split('\n##### ')[0]
     const copy = mcpCopy[code]
     for (const text of [sources.catalogs[code].mcp.status, copy.workflow.plan, ...copy.security.boundaries,
+      copy.workflow.setup, copy.privacy.body, copy.compatibility.body, copy.compatibility.tested,
       copy.example.note, copy.compatibility.pending, ...copy.faq.map(item => item.answer)]) {
       assert.ok(entry.includes(text), `${code} MCP: ${text}`)
     }
-    assert.doesNotMatch(entry, /Status: Available|\/api\/mcp|\/mcp\/(docs|registry\.json)/)
+    const setup = '```sh\ncodex mcp add webify --url https://webify.tools/api/mcp\ncodex mcp list\n```'
+    assert.ok(entry.includes(setup), code)
+    assert.doesNotMatch(entry.replace(setup, ''), /Status: Available|\/api\/mcp|\/mcp\/(docs|registry\.json)/)
   }
 })
 

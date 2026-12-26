@@ -142,4 +142,4 @@ DOM 版本独立于应用、MCP、Recipe Schema 和单工具 Recipe。保留现�
 
 ## 16. Known Limitations
 
-目前仅验证单图、独立的本地 Playwright SDK 和 Google Chrome。见 [Phase 3 本地及生产构建验收](PHASE_3_AGENT_MODE_REPORT.md)。[Phase 5 只读 MCP](REMOTE_MCP_SERVER_SPEC.md) 已在本地 Worker 验证查询与交付链路，生产开关关闭。未验证远程部署、生产边缘、Playwright MCP、Chrome DevTools MCP 或其他浏览器。通用 Runner 和 WebMCP 均未实现。正常工具页沿用现有统计策略。测试环境的隔离措施不能视为线上保障。
+单图契约的本地 Playwright SDK 和 Chrome 记录见 [Phase 3 验收](PHASE_3_AGENT_MODE_REPORT.md)。[只读 MCP](REMOTE_MCP_SERVER_SPEC.md) 在生产环境提供实验预览。Phase 6 验证了 Codex CLI 经受限宿主调用 Playwright MCP 和本地 Chrome 处理一张 JPEG。宿主负责权限、最终地址、网络和下载文件复核。未单独验证裸 Playwright MCP、Chrome DevTools MCP 或其他浏览器。通用 Runner 和 WebMCP 均未实现。正常工具页沿用现有统计策略。

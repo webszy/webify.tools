@@ -28,13 +28,13 @@ export const messages = {
   toolStory: { defaultTitle: 'このツールを作った理由' },
   changelog: changelogCopy.ja,
   mcp: {
-    seoTitle: 'Webify MCP — AI エージェントがローカルで使えるブラウザーツール',
-    seoDescription: 'Webify MCP の設計を紹介します。AI エージェントがリモートでツールを探し、決められた手順に沿って許可された端末のブラウザーでファイルを処理する仕組みを解説します。',
+    seoTitle: 'Webify MCP — Codex で画像圧縮ツールに接続',
+    seoDescription: 'Codex CLI に Webify MCP を設定し、画像圧縮の手順を取得する方法を紹介します。画像は許可した端末のブラウザーで 1 枚ずつ処理します。',
     title: 'AI エージェント向け Webify',
     tagline: 'リモートで探して、手元で実行。',
-    lead: 'Model Context Protocol（MCP）で AI エージェントと Webify をつなぎます。エージェントがツールを選び、構造化された手順に沿って手元のブラウザーでファイルを処理します。',
-    status: '開発中',
-    how: '仕組みを見る',
+    lead: '試験公開の対象は画像圧縮（Compress Image）のみです。エージェントは Webify MCP から手順を取得し、許可された手元のブラウザーで画像を 1 枚ずつ処理します。',
+    status: '試験公開中',
+    how: 'Codex の接続方法',
     explore: 'Webify のツールを見る',
   },
   common: {

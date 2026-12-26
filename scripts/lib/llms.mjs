@@ -11,7 +11,7 @@ import { documentViewerCopy } from '../../app/data/document-viewer-content.ts'
 import { fileTextCountCopy } from '../../app/data/file-text-count-content.ts'
 import { wordCounterCopy } from '../../app/data/word-counter-content.ts'
 import { en } from '../../app/i18n/en.ts'
-import { mcpCopy, mcpEnvironments } from '../../app/i18n/mcp.ts'
+import { codexSetup, mcpCopy, mcpEnvironments } from '../../app/i18n/mcp.ts'
 import { slimdeerRepository } from '../../app/i18n/pngdeer.ts'
 import { toolGuideCopy, toolGuideLabels, toolGuideLinks } from '../../app/i18n/tool-guides/index.ts'
 import { absoluteLocaleUrl } from '../../app/utils/locale-seo.ts'
@@ -362,6 +362,7 @@ function pageContent(page, copy) {
       `- ${inline(interfaces.human)}: ${inline(interfaces.humanBody)}`,
       `- ${inline(interfaces.agent)}: ${inline(interfaces.agentBody)}`, '',
       `###### ${inline(workflow.title)}`, '', prose(workflow.plan, locale), '',
+      'Streamable HTTP', '', '```sh', ...codexSetup, '```', '', prose(workflow.setup, locale), '',
       ...workflow.steps.map((step, index) => `${index + 1}. **${inline(step.title)}** — ${inline(step.body)}`), '',
       `###### ${inline(efficiency.title)}`, '', prose(efficiency.body, locale), '',
       `###### ${inline(privacy.title)}`, '', prose(privacy.body, locale), '',
@@ -371,7 +372,7 @@ function pageContent(page, copy) {
       `###### ${inline(example.title)}`, '', inline(example.prompt), '', prose(example.note, locale), '',
       ...example.steps.map((step, index) => `${index + 1}. ${inline(step)}`), '',
       `###### ${inline(compatibility.title)}`, '', prose(compatibility.body, locale), '',
-      ...mcpEnvironments.map(project => `- ${inline(project.name)} — ${inline(compatibility.pending)}`), '',
+      ...mcpEnvironments.map(project => `- ${inline(project.name)} — ${inline(project.testedWithHost ? compatibility.tested : compatibility.pending)}`), '',
       `###### ${inline(faqTitle)}`, '', ...faq.flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']),
     ]
   }

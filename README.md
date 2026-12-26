@@ -70,4 +70,4 @@ node scripts/measure-build.mjs
 
 ## MCP 状态
 
-`/en/mcp` 是介绍页面。已有本机浏览器实验、Compress Image 的 v1 交互契约及测试，见 [MCP 规范](docs/mcp/AGENT_CONTRACT_SPEC.md) 与 [Phase 2 报告](docs/mcp/PHASE_2_AGENT_CONTRACT_REPORT.md)。目前没有可用的 Remote MCP Server。
+[Webify MCP 实验预览](https://webify.tools/en/mcp) 仅支持 Compress Image。只读 [Remote MCP Server](docs/mcp/REMOTE_MCP_SERVER_SPEC.md) 提供发现和 Recipe 查询。文件操作需要独立授权的本地浏览器和受限宿主。生产配置默认关闭，获准保留预览时需在 Wrangler 发布或版本上传时显式传入 `--var NUXT_MCP_ENABLED:true`。直接按默认配置部署会关闭预览。
