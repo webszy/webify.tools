@@ -2,6 +2,10 @@ import type { Locale } from '../config/locales'
 import type { DeepString } from './translate'
 
 const en = {
+  mcpPreview: 'Launched the Webify MCP experimental preview',
+  mcpPreviewDescription: 'Compress Image is the first supported tool. Codex CLI can fetch instructions from Webify MCP and use a separately authorized local browser to compress one image at a time.',
+  developmentModel: 'Development model',
+  reasoningEffort: 'Reasoning effort',
   toolReliabilityFixes: 'Fixed image downloads, document checks and offline processing',
   toolReliabilityFixesDescription: 'After changing image quality, compress again before downloading from the page or preview. Document Metadata Remover now accepts ordinary XLSX files and identifies encrypted PDFs. Once offline setup is complete, you can reload the page to adjust video volume or redact files without a connection.',
   videoFrameExtractorStory: 'Added the story behind Video Frame Extractor',
@@ -57,6 +61,10 @@ const en = {
 export const changelogCopy = {
   en,
   'zh-cn': {
+    mcpPreview: 'Webify MCP 开放实验预览',
+    mcpPreviewDescription: '首个支持的工具是「压缩图片」。Codex CLI 可从 Webify MCP 获取操作说明，通过你单独授权的本地浏览器压缩图片，每次处理一张。',
+    developmentModel: '开发模型',
+    reasoningEffort: '推理强度',
     toolReliabilityFixes: '修复图片下载、文档识别和离线处理问题',
     toolReliabilityFixesDescription: '修改图片质量后，需重新压缩才能从页面或预览窗口下载。文档元数据移除工具现在能处理普通 XLSX 文件，并正确识别加密 PDF。完成离线准备后，即使断网并刷新页面，也能调高或调低视频音量、对文件进行脱敏。',
     videoFrameExtractorStory: '新增 Video Frame Extractor 背后的故事',
@@ -109,6 +117,10 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改进', fixed: '修复' },
   },
   'zh-tw': {
+    mcpPreview: 'Webify MCP 開放實驗預覽',
+    mcpPreviewDescription: '首個支援的工具是「壓縮圖片」。Codex CLI 可從 Webify MCP 取得操作說明，透過你另外授權的本機瀏覽器壓縮圖片，每次處理一張。',
+    developmentModel: '開發模型',
+    reasoningEffort: '推理強度',
     toolReliabilityFixes: '修正圖片下載、文件辨識與離線處理問題',
     toolReliabilityFixesDescription: '變更圖片品質後，需重新壓縮才能從頁面或預覽視窗下載。文件中繼資料移除工具現在能處理一般 XLSX 檔案，並正確辨識加密 PDF。完成離線準備後，即使中斷網路並重新載入頁面，也能調高或調低影片音量、遮蔽檔案中的敏感資訊。',
     videoFrameExtractorStory: '新增 Video Frame Extractor 背後的故事',
@@ -161,6 +173,10 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改進', fixed: '修正' },
   },
   ja: {
+    mcpPreview: 'Webify MCP の試験公開を開始',
+    mcpPreviewDescription: '最初の対応ツールは「画像を圧縮」です。Codex CLI は Webify MCP から操作手順を取得し、別途アクセスを許可したローカルブラウザで画像を 1 枚ずつ圧縮できます。',
+    developmentModel: '開発に使用したモデル',
+    reasoningEffort: '推論の強度',
     toolReliabilityFixes: '画像のダウンロード、文書の判定、オフライン処理の不具合を修正',
     toolReliabilityFixesDescription: '画質を変更した後は、再圧縮してからページやプレビューで画像をダウンロードできます。文書のメタデータ削除ツールで通常の XLSX ファイルを処理できるようになり、暗号化された PDF も正しく判別できます。オフラインの準備が完了すれば、接続を切ってページを再読み込みしても、動画の音量調整やファイル内の機密情報のマスキングができます。',
     videoFrameExtractorStory: 'Video Frame Extractor の開発ストーリーを公開',
@@ -213,6 +229,10 @@ export const changelogCopy = {
     types: { new: '新規', improved: '改善', fixed: '修正' },
   },
   es: {
+    mcpPreview: 'Lanzamos la vista previa experimental de Webify MCP',
+    mcpPreviewDescription: 'Comprimir imagen es la primera herramienta compatible. Codex CLI puede consultar las instrucciones de Webify MCP y comprimir una imagen a la vez en un navegador local que autorices por separado.',
+    developmentModel: 'Modelo de desarrollo',
+    reasoningEffort: 'Esfuerzo de razonamiento',
     toolReliabilityFixes: 'Corregimos errores en las descargas de imágenes, la detección de documentos y el uso sin conexión',
     toolReliabilityFixesDescription: 'Si cambias la calidad de una imagen, vuelve a comprimirla antes de descargarla desde la página o la vista previa. La herramienta para eliminar metadatos ya acepta archivos XLSX normales e identifica los PDF cifrados. Tras preparar el uso sin conexión, puedes recargar la página sin internet y ajustar el volumen de los vídeos u ocultar datos sensibles en archivos.',
     videoFrameExtractorStory: 'La historia detrás del extractor de fotogramas de vídeo',

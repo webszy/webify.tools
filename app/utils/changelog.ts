@@ -19,6 +19,15 @@ export function validateTokenRecord(record: TokenRecord) {
   if (!record.id.trim() || !record.agent.trim() || !record.source.trim()) {
     throw new Error('Token records require a stable ID, agent and source')
   }
+  for (const field of ['model', 'reasoningEffort'] as const) {
+    const value = record[field]
+    if (value !== undefined && (typeof value !== 'string' || !value.trim())) {
+      throw new Error(`Invalid ${field} for ${record.id}`)
+    }
+  }
+  if (record.incomplete !== undefined && typeof record.incomplete !== 'boolean') {
+    throw new Error(`Invalid incomplete flag for ${record.id}`)
+  }
   if (!record.entryIds.length || new Set(record.entryIds).size !== record.entryIds.length) {
     throw new Error(`Token record ${record.id} must reference distinct updates`)
   }
@@ -62,16 +71,25 @@ export function summarizeChangelog(entries: readonly ChangelogEntry[], records: 
 
   const recordIds = new Set<string>()
   const coveredEntries = new Set<string>()
+  const modelsByEntry = new Map<string, TokenRecord[]>()
   let totals: TokenTotals | null = null
   for (const record of records) {
     validateTokenRecord(record)
     if (recordIds.has(record.id)) throw new Error(`Duplicate token record ${record.id}`)
     recordIds.add(record.id)
-    const linkedDates = new Set(record.entryIds.map((id) => {
+    const linkedDates = new Set<string>()
+    for (const id of record.entryIds) {
       const date = dateById.get(id)
       if (!date) throw new Error(`Unknown changelog update ${id} in token record ${record.id}`)
-      return date
-    }))
+      linkedDates.add(date)
+      if (record.model || record.reasoningEffort) {
+        const models = modelsByEntry.get(id) ?? []
+        if (!models.some(item => item.model === record.model && item.reasoningEffort === record.reasoningEffort)) {
+          models.push(record)
+          modelsByEntry.set(id, models)
+        }
+      }
+    }
     const unassigned = linkedDates.size > 1
     for (const date of linkedDates) {
       const day = days.get(date)!
@@ -81,6 +99,7 @@ export function summarizeChangelog(entries: readonly ChangelogEntry[], records: 
         continue
       }
       day.totals = addTokenUsage(day.totals, record.tokens)
+      day.incomplete ||= record.incomplete === true
       totals = addTokenUsage(totals, record.tokens)
       day.hasSharedUsage ||= record.entryIds.length > 1
       for (const id of record.entryIds) coveredEntries.add(id)
@@ -91,6 +110,7 @@ export function summarizeChangelog(entries: readonly ChangelogEntry[], records: 
   }
   return {
     days,
+    modelsByEntry,
     totalUpdates: entries.length,
     totals,
     incomplete: [...days.values()].some(day => day.incomplete),

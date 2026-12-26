@@ -13,6 +13,16 @@ export interface ChangelogEntry {
 
 export const changelogEntries: readonly ChangelogEntry[] = [
   {
+    id: 'webify-mcp-compress-image-preview',
+    date: '2026-12-26',
+    title: 'Launched the Webify MCP experimental preview',
+    titleKey: 'changelog.mcpPreview',
+    description: 'Compress Image is the first supported tool. Codex CLI can fetch instructions from Webify MCP and use a separately authorized local browser to compress one image at a time.',
+    descriptionKey: 'changelog.mcpPreviewDescription',
+    url: '/mcp',
+    type: 'new',
+  },
+  {
     id: 'image-download-document-and-offline-fixes',
     date: '2026-12-26',
     title: 'Fixed image downloads, document checks and offline processing',

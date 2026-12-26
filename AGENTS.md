@@ -71,7 +71,7 @@
 - 每次完成修改后，先查询本次任务的真实 Token 用量，在聊天中展示改动摘要和下方的完成报告。新增工具、已有工具改进、Bug 修复、站点和文档更新均适用。
 - 在完成报告末尾主动问一句「这个需要记录进 Change Log 吗？」。用户已明确表示要登记或不登记时，不重复询问。未回复时不登记。
 - 只有用户明确要求把某项改动写入 Changelog 时，才登记该项。开发完成、提交、推送或部署都不触发自动登记。未获明确指示时，不写入 `app/data/changelog.ts`、`app/data/token-usage.ts` 或 `docs/changelog-pending.json`。
-- 用户事后指定某条聊天记录时，沿用原任务的改动内容、用量、来源和记录 ID。不要把后续登记或部署的消耗算入原任务。若原用量无法核实，按下方缺失值规则处理。
+- 用户事后指定某条聊天记录时，沿用原任务的改动内容、开发模型、推理强度、用量、来源和记录 ID。不要把后续登记或部署的消耗算入原任务。若原用量无法核实，按下方缺失值规则处理。
 
 ### 部署与日期规则
 
@@ -82,7 +82,9 @@
 
 ### 使用量口径
 
-- 报告 Input、Output、Cached、Total、Source 和 Token Record ID。缺失值标明 Unavailable，部分日期不完整时保留已知小计并标注 Incomplete。不得用 0 代替未知数。
+- 报告 Model、Reasoning effort、Input、Output、Cached、Total、Source 和 Token Record ID。缺失值标明 Unavailable，部分日期不完整时保留已知小计并标注 Incomplete。不得用 0 代替未知数。
+- 从原开发会话的实际配置核对模型 ID 和推理强度，登记时分别写入 `TokenRecord.model` 和 `TokenRecord.reasoningEffort`，按关联更新展示。不要用验收客户端的设置、当前默认配置或 Token 数量推断。无法核实的字段省略，历史记录不猜填。
+- 如只取得部分轮次的可靠用量，保留已核实的小计并设置 `TokenRecord.incomplete: true`。模型信息和用量分别核实，缺少模型信息不影响用量统计。
 
 - 尝试读取执行环境提供的真实 Input、Output 和 Cached Input。若当前会话只提供累计统计，核对本次任务边界，用报告前最近一次统计减去任务开始前的统计，并注明统计截止点。`input` 包含缓存命中部分，`output` 为全部输出，`cached` 是 `input` 的子集。总量为 `input + output`，已知缓存量时，未缓存输入为 `input - cached`。如果来源单独报告非缓存输入和缓存输入，先将两者相加得到 `input`。
 - 缓存量不可取得时记为 `cached: null`，仍可计算总量。Input 或 Output 不可靠、来源口径不明确、或无法确认当前任务的消耗增量时，使用 `tokens: null`。禁止用代码行数、会话长度、耗时或会话累计值估算单次任务。会话累计值只有可确认任务增量时才按任务登记。若统计准确覆盖一组任务，可用一个共享记录关联这组更新。
@@ -102,6 +104,8 @@ Changelog
 - Changelog recorded:
 
 Token Usage
+- Model:
+- Reasoning effort:
 - Input:
 - Output:
 - Cached:

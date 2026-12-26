@@ -8,11 +8,24 @@ export interface TokenRecord {
   id: string
   entryIds: readonly string[]
   agent: string
+  model?: string
+  reasoningEffort?: string
   source: string
   tokens: TokenUsage | null
+  incomplete?: boolean
 }
 
 export const tokenRecords: readonly TokenRecord[] = [
+  {
+    id: 'codex-mcp-phase-6-production-agent-20261226',
+    entryIds: ['webify-mcp-compress-image-preview'],
+    agent: 'Codex',
+    model: 'gpt-6.3-astra',
+    reasoningEffort: 'ultra',
+    source: 'Codex token_count + CLI turn.completed.usage',
+    tokens: { input: 49_851_382, output: 114_678, cached: 49_124_600 },
+    incomplete: true,
+  },
   {
     id: 'codex-recovery-04-release-20261226',
     entryIds: ['image-download-document-and-offline-fixes'],

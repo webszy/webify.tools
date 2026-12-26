@@ -24,7 +24,7 @@ assert.ok(emptyDate, 'An empty date is needed for the interaction check')
 const today = changelogDateKey(new Date())
 const defaultSelection = resolveCalendarSelection(today, undefined, undefined, releaseDates)
 const browser = await chromium.launch(chromeOptions())
-const { days } = summarizeChangelog(changelogEntries, tokenRecords)
+const { days, modelsByEntry } = summarizeChangelog(changelogEntries, tokenRecords)
 const report = { chrome: browser.version(), origin, ssr: [], layouts: [], timezones: [], passed: [], errors: [] }
 
 async function openContext(options) {
@@ -78,9 +78,15 @@ try {
         assert.equal(await page.locator('[data-changelog-entry]').count(), entries.length)
         for (const entry of entries) {
           const target = buildLocalePath(code, entry.url)
-          const link = page.locator(`[data-changelog-entry="${entry.id}"] a`)
+          const item = page.locator(`[data-changelog-entry="${entry.id}"]`)
+          const link = item.locator('a')
           assert.equal(await link.getAttribute('href'), target)
           assert.ok((await link.textContent()).trim(), entry.id)
+          const expected = (modelsByEntry.get(entry.id) ?? []).flatMap(record => [
+            ...(record.model ? [copy.developmentModel, record.model] : []),
+            ...(record.reasoningEffort ? [copy.reasoningEffort, record.reasoningEffort] : []),
+          ])
+          assert.deepEqual(await item.locator('.entry-model dt, .entry-model dd').allTextContents(), expected, entry.id)
           const destination = await context.request.get(`${origin}${target}`, { maxRedirects: 0 })
           assert.equal(destination.status(), 200, target)
           await destination.dispose()
