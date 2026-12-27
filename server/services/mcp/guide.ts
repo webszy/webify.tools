@@ -1,5 +1,5 @@
 import { defaultLocale, isSupportedLocale, type Locale } from '~~/app/config/locales'
-import { codexSetup, mcpCopy } from '~~/app/i18n/mcp'
+import { codexSetup, mcpGuideCopy as mcpCopy } from '~~/app/i18n/mcp'
 
 function guideLocale(languages: string | null): Locale {
   let chosen: Locale = defaultLocale

@@ -24,7 +24,7 @@ if (!isAgentMode.value) useBreadcrumbStructuredData(() => [
       <span aria-current="page">{{ title }}</span>
     </nav>
     <header class="tool-page-heading">
-      <h1>{{ title }}</h1>
+      <ToolsPageTitle><h1>{{ title }}</h1></ToolsPageTitle>
       <AgentModeBar v-if="isAgentMode" />
       <p v-else>{{ description }}</p>
     </header>

@@ -4,6 +4,9 @@ import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/cli
 import { getExecutionRecipe, validateExecutionRecipe } from '../app/agent/recipe.ts'
 import { registeredTools, discoverable } from '../app/agent/registry.ts'
 import { supportedLocales } from '../app/config/locales.ts'
+import { mcpPrompt } from '../app/i18n/mcp.ts'
+import { listTools } from '../server/services/mcp/catalog.ts'
+import { JSDOM } from 'jsdom'
 import { withLocalWorker } from './lib/local-worker.mjs'
 import { checkRejectedRequests } from './lib/mcp-negative.mjs'
 
@@ -130,7 +133,9 @@ async function checkPage(origin, path, expected) {
   const response = await fetch(origin + path, { redirect: 'error' })
   assert.equal(response.status, 200)
   assert.match(response.headers.get('content-type'), /^text\/html/)
-  assert.ok(expected.test(await response.text()), path + ' SSR marker missing')
+  const html = await response.text()
+  if (expected) assert.ok(expected.test(html), path + ' SSR marker missing')
+  return html
 }
 
 async function enabled(origin) {
@@ -150,7 +155,11 @@ async function enabled(origin) {
   else {
     await connect(origin, 'legacy')
     report.negative = await checkRejectedRequests(origin)
-    await checkPage(origin, '/en/mcp', /class="mcp-page"[\s\S]*Experimental Preview[\s\S]*<h1[^>]*>Webify for Agents\.<\/h1>[\s\S]*codex mcp add webify --url https:\/\/webify\.tools\/api\/mcp\s+codex mcp list/)
+    const intro = JSDOM.fragment(await checkPage(origin, '/en/mcp')).querySelector('article.mcp-page')
+    assert.equal(intro.querySelector('h1').textContent.trim(), 'Webify MCP Your AI agent. Your browser. Your files.')
+    assert.equal(intro.querySelector('[data-mcp-prompt]').textContent, mcpPrompt)
+    assert.deepEqual([...intro.querySelectorAll('[data-mcp-tool]')].map(link => link.dataset.mcpTool).sort(),
+      listTools('en', false).tools.map(card => card.toolId).sort())
     await checkPage(origin, new URL(report[modernProtocol].card.url).pathname, /data-agent-mode="normal"/)
     assert.equal((await fetch(origin + '/api/me')).status, 404)
     report.pages = ['intro', 'normal', 'business-off']

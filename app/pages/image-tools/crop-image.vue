@@ -413,7 +413,7 @@ onBeforeUnmount(() => {
       <span aria-current="page">{{ tool.name }}</span>
     </nav>
     <header class="crop-heading">
-      <h1>{{ tool.name }}</h1>
+      <ToolsPageTitle><h1>{{ tool.name }}</h1></ToolsPageTitle>
       <p>{{ t('pages.crop.lead') }}</p>
     </header>
 

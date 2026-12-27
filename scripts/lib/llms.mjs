@@ -11,7 +11,7 @@ import { documentViewerCopy } from '../../app/data/document-viewer-content.ts'
 import { fileTextCountCopy } from '../../app/data/file-text-count-content.ts'
 import { wordCounterCopy } from '../../app/data/word-counter-content.ts'
 import { en } from '../../app/i18n/en.ts'
-import { codexSetup, mcpCopy, mcpEnvironments } from '../../app/i18n/mcp.ts'
+import { mcpCopy, mcpPrompt } from '../../app/i18n/mcp.ts'
 import { slimdeerRepository } from '../../app/i18n/pngdeer.ts'
 import { toolGuideCopy, toolGuideLabels, toolGuideLinks } from '../../app/i18n/tool-guides/index.ts'
 import { absoluteLocaleUrl } from '../../app/utils/locale-seo.ts'
@@ -19,6 +19,7 @@ import { normalizePublicPath } from '../../app/utils/locale.ts'
 import { parseLegalText } from '../../app/utils/legal-text.ts'
 import { resolveToolStory, toolStoryBrand } from '../../app/utils/tool-story.ts'
 import { getIndexablePublicPaths, isIndexablePublicPath, knownPublicPaths } from '../../app/utils/public-paths.ts'
+import { listTools } from '../../server/services/mcp/catalog.ts'
 import { getSitemapPaths, renderLocalizedSitemapXml } from '../../server/utils/sitemap.ts'
 
 export const siteOrigin = 'https://webify.tools'
@@ -120,7 +121,7 @@ export function createInventory({ catalogs, locales, categories, registeredTools
       const content = copy[path.slice(1)]
       title = content?.seoTitle
       description = content?.seoDescription
-      name = content?.title
+      name = path === '/mcp' ? `Webify MCP ${requireText(content?.title, `${code}/mcp/title`)}` : content?.title
       kind = 'general'
     }
     for (const [field, value] of Object.entries({ title, description, name })) requireText(value, `${code}/${path}/${field}`)
@@ -355,25 +356,27 @@ function pageContent(page, copy) {
   if (path === '/faq') return [prose(copy.faq.lead, locale), '', ...faqContent(copy.faq, locale)]
   if (path === '/changelog') return [prose(copy.changelog.lead, locale), '', prose(copy.changelog.releaseNote, locale), '']
   if (path === '/mcp') {
-    const { interfaces, workflow, efficiency, privacy, security, example, compatibility, faqTitle, faq } = mcpCopy[locale]
+    const { setup, workflow, why, tools: directory } = mcpCopy[locale]
+    const supported = listTools(locale, false).tools
     return [
-      `**Webify MCP · ${inline(copy.mcp.status)}**`, '', prose(copy.mcp.lead, locale), '',
-      `###### ${inline(interfaces.title)}`, '',
-      `- ${inline(interfaces.human)}: ${inline(interfaces.humanBody)}`,
-      `- ${inline(interfaces.agent)}: ${inline(interfaces.agentBody)}`, '',
-      `###### ${inline(workflow.title)}`, '', prose(workflow.plan, locale), '',
-      'Streamable HTTP', '', '```sh', ...codexSetup, '```', '', prose(workflow.setup, locale), '',
-      ...workflow.steps.map((step, index) => `${index + 1}. **${inline(step.title)}** — ${inline(step.body)}`), '',
-      `###### ${inline(efficiency.title)}`, '', prose(efficiency.body, locale), '',
-      `###### ${inline(privacy.title)}`, '', prose(privacy.body, locale), '',
-      ...privacy.principles.map(item => `- ${inline(item)}`), '',
-      `###### ${inline(security.title)}`, '', ...security.boundaries.map(item => `- ${inline(item)}`), '',
-      link(copy.nav.privacyPolicy, absoluteLocaleUrl(siteOrigin, locale, '/privacy')), '',
-      `###### ${inline(example.title)}`, '', inline(example.prompt), '', prose(example.note, locale), '',
-      ...example.steps.map((step, index) => `${index + 1}. ${inline(step)}`), '',
-      `###### ${inline(compatibility.title)}`, '', prose(compatibility.body, locale), '',
-      ...mcpEnvironments.map(project => `- ${inline(project.name)} — ${inline(project.testedWithHost ? compatibility.tested : compatibility.pending)}`), '',
-      `###### ${inline(faqTitle)}`, '', ...faq.flatMap(item => [`**${inline(item.question)}**`, '', prose(item.answer, locale), '']),
+      prose(copy.mcp.lead, locale), '',
+      `###### ${inline(setup.title)}`, '', prose(setup.hint, locale), '', '```text', mcpPrompt, '```', '',
+      prose(setup.compatibility, locale), '', prose(setup.permission, locale), '',
+      `###### ${inline(workflow.title)}`, '',
+      ...workflow.steps.map(({ role, title, body }, index) => `${index + 1}. **${inline(role)} · ${inline(title)}** — ${inline(body)}`), '',
+      prose(workflow.note, locale), '',
+      `###### ${inline(why.title)}`, '',
+      ...why.features.map(({ title, body }) => `- **${inline(title)}** — ${inline(body)}`), '',
+      `###### ${inline(directory.title)} (${supported.length})`, '', prose(directory.subtitle, locale), '',
+      ...toolCategories.flatMap(({ slug }) => {
+        const group = supported.filter(item => item.category === slug)
+        if (!group.length) return []
+        return [`**${inline(copy.categories[slug].name)} (${group.length})**`, '',
+          ...group.map(({ toolId, name, description }) => {
+            const route = tools.find(item => item.id === toolId).url
+            return `- ${link(name, absoluteLocaleUrl(siteOrigin, locale, route))} — ${inline(description)}`
+          }), '']
+      }),
     ]
   }
   if (path === '/about') return ['lead', 'intro', 'idea', 'local', 'whyBody', 'independentGoal'].flatMap(key => [prose(copy.about[key], locale), ''])
@@ -408,7 +411,7 @@ export function renderDocuments(sources, inventory = createInventory(sources)) {
       const page = inventory.find(item => item.locale === defaultLocale && item.path === path)
       return `- ${link(page.name, page.url)}`
     }),
-    `- ${link('Webify MCP', canonical('/mcp'))} — ${inline(english.mcp.status)}. ${inline(english.mcp.seoDescription)}`,
+    `- ${link('Webify MCP', canonical('/mcp'))} — ${inline(english.mcp.seoDescription)}`,
     `- ${link('Comprehensive documentation', `${siteOrigin}/llms-full.txt`)}`,
     `- ${link('Complete URL inventory (sitemap)', `${siteOrigin}/sitemap.xml`)}`, '', '## Languages', '',
     ...locales.map(locale => `- ${link(locale.name, absoluteLocaleUrl(siteOrigin, locale.code, '/'))}`), '')

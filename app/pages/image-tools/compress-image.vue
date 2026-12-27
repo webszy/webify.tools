@@ -417,7 +417,7 @@ onBeforeUnmount(() => {
       <span aria-current="page">{{ tool.name }}</span>
     </nav>
     <header class="compression-heading" :class="{ 'compression-agent': isAgentMode }">
-      <h1>{{ tool.name }}</h1>
+      <ToolsPageTitle><h1>{{ tool.name }}</h1></ToolsPageTitle>
       <template v-if="isAgentMode">
         <strong>{{ t('pages.compress.agentMode') }}</strong>
         <div>

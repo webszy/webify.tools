@@ -4,8 +4,10 @@ import { resolveAgentMode } from '~~/app/agent/mode'
 import { getExecutionRecipe, validateExecutionRecipe } from '~~/app/agent/recipe'
 import { agentRegistry } from '~~/app/agent/registry'
 import { supportedLocales } from '~~/app/config/locales'
+import publicTools from '~~/app/data/mcp-public-tools.generated.json' with { type: 'json' }
 import { tools } from '~~/app/data/tools'
 import { buildLocalePath } from '~~/app/utils/locale'
+import { isPublicMcpTool } from '~~/app/utils/public-mcp-tools'
 import summaries from './cards.generated.json' with { type: 'json' }
 import { listTools, lookupRecipe } from './catalog'
 
@@ -15,6 +17,20 @@ async function translations(code: string) {
 }
 
 const toolId = 'compress-image'
+
+test('landing page and MCP Ready badges match production Discovery in every language', () => {
+  assert.deepEqual(Object.keys(publicTools), supportedLocales.map(({ code }) => code))
+  for (const { code } of supportedLocales) {
+    const published = listTools(code, false).tools.map(tool => tool.toolId)
+    assert.deepEqual(publicTools[code], published, 'Run pnpm generate:mcp-cards')
+    assert.deepEqual(tools.filter(tool => isPublicMcpTool(code, tool.id)).map(tool => tool.id), published)
+    assert.equal(isPublicMcpTool(code, 'unknown-tool'), false)
+    for (const id of publicTools[code]) {
+      assert.equal(agentRegistry.find(entry => entry.toolId === id)?.status, 'production_verified')
+      assert.equal(tools.find(tool => tool.id === id)?.status, 'ready')
+    }
+  }
+})
 
 test('generated cards contain only the two approved localized fields for every registered adapter', async () => {
   assert.deepEqual(Object.keys(summaries).sort(), agentRegistry.map(entry => entry.toolId).sort())

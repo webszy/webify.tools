@@ -43,7 +43,8 @@ export function pageStructuredData(options: {
     const page = publicPath === '/mcp' ? messages.mcp : messages.about
     return {
       '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#webpage`,
-      name: page.title, description: page.seoDescription, url, inLanguage,
+      name: publicPath === '/mcp' ? `Webify MCP ${page.title}` : page.title,
+      description: page.seoDescription, url, inLanguage,
       isPartOf: { '@id': websiteId },
     }
   }

@@ -5,7 +5,7 @@ import { toolCategories } from '../data/tool-categories'
 import { homeCategories } from '../data/home-categories'
 import { supportedLocales } from '../config/locales'
 import { en } from './en'
-import { mcpCopy } from './mcp'
+import { mcpCopy, mcpGuideCopy, mcpPrompt } from './mcp'
 import { lookup, messageKeys } from './translate'
 import { toolGuideCopy, toolGuideLinks } from './tool-guides'
 import { resolveToolStory } from '../utils/tool-story'
@@ -55,21 +55,25 @@ test('locale catalogs match the english key set and placeholders', async () => {
   }
 })
 
-test('MCP introduction covers the same workflow, boundaries and FAQ in every language', () => {
-  const keys = messageKeys(mcpCopy.en).sort()
+test('MCP uses one English connection prompt across localized setup, workflow and tool sections', async () => {
+  assert.equal(mcpPrompt, 'Connect to Webify MCP at https://webify.tools/api/mcp and use its execution recipes to run tools locally in my browser.')
   for (const { code } of supportedLocales) {
     const copy = mcpCopy[code]
-    assert.deepEqual(messageKeys(copy).sort(), keys, code)
-    assert.equal(copy.workflow.steps.length, 4)
-    assert.equal(copy.privacy.principles.length, 4)
-    assert.equal(copy.security.boundaries.length, 7)
-    assert.equal(copy.example.steps.length, 7)
-    assert.equal(copy.faq.length, 9)
-    for (const key of keys) {
-      const value = lookup(copy, key)
-      assert.ok(typeof value === 'string' && value.trim(), `${code} mcp.${key}`)
-      assert.deepEqual(placeholders(value), placeholders(String(lookup(mcpCopy.en, key))))
-      if (code !== 'en') assert.notEqual(value, lookup(mcpCopy.en, key), `${code} mcp.${key}`)
+    const messages = code === 'en' ? en : (await catalogs[code]()).messages
+    assert.equal(copy.workflow.steps.length, 3)
+    assert.equal(copy.workflow.steps[1]?.role, 'Webify MCP')
+    assert.equal(copy.why.features.length, 4)
+    assert.equal(new Set([copy.setup.copy, copy.setup.copied, copy.setup.failed]).size, 3)
+    for (const [localized, english] of [[messages.mcp, en.mcp], [copy, mcpCopy.en], [mcpGuideCopy[code], mcpGuideCopy.en]]) {
+      const keys = messageKeys(english).sort()
+      assert.deepEqual(messageKeys(localized).sort(), keys, code)
+      for (const key of keys) {
+        const value = lookup(localized, key)
+        const original = lookup(english, key)
+        assert.ok(typeof value === 'string' && value.trim(), `${code} mcp.${key}`)
+        assert.deepEqual(placeholders(value), placeholders(String(original)))
+        if (code !== 'en' && key !== 'workflow.steps.1.role') assert.notEqual(value, original, `${code} mcp.${key}`)
+      }
     }
   }
 })

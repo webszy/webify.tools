@@ -40,7 +40,7 @@ use `pnpm check:geo` for the combined workflow.
 | Change a tool's name, purpose, SEO, accepted/output formats, instructions or limitations | `app/i18n/*.ts`: `tools[id]`, including `facts.input`, `facts.output`, `facts.how`, `facts.limitations` |
 | Change a shared guide's explanation, FAQ or suggested next tool | `app/i18n/tool-guides/`. The pages and the llms generator use the same localized copy and ready, indexable tool links. |
 | Change general page titles/descriptions or FAQ | `app/i18n/*.ts`: `home`, `about`, `faq`, `legal`, `categories` |
-| Change the Webify MCP introduction | `app/i18n/*.ts` for `mcp` metadata and hero copy, `app/i18n/mcp.ts` for the proposed workflow, limitations, compatibility and FAQ |
+| Change the Webify MCP introduction | `app/i18n/*.ts` for metadata and hero copy, `app/i18n/mcp.ts` for the setup prompt, permissions, workflow and features. The localized directory uses production Discovery from `listTools(locale, false)` and links to ordinary tool pages. |
 | Change sensitive redactor rules, formats, export policy or limits | `app/i18n/sensitive-redactor.ts`, `app/i18n/redaction-runtime.ts`; verify against `app/processing/redaction/` |
 | Change detailed word-counter/file-counter instructions or FAQ | `app/data/word-counter-content.ts`, `app/data/file-text-count-content.ts` |
 | Change Document Viewer instructions or security measures | `app/data/document-viewer-content.ts`; verify against `app/processing/document-viewer/` |

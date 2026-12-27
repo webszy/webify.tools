@@ -351,7 +351,7 @@ onBeforeUnmount(() => {
       <span aria-current="page">{{ tool.name }}</span>
     </nav>
     <header class="merge-heading">
-      <h1>{{ tool.name }}</h1>
+      <ToolsPageTitle><h1>{{ tool.name }}</h1></ToolsPageTitle>
       <AgentModeBar v-if="isAgentMode" />
       <p v-else>{{ tool.description }}</p>
     </header>

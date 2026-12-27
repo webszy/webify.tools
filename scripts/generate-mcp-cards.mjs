@@ -14,9 +14,20 @@ for (const { code } of supportedLocales) {
   }
 }
 
-const file = new URL('../server/services/mcp/cards.generated.json', import.meta.url)
-const content = JSON.stringify(cards, null, 2) + '\n'
-if (process.argv.includes('--check')) {
-  assert.equal(await readFile(file, 'utf8'), content, 'Run pnpm generate:mcp-cards')
+async function save(path, data) {
+  const file = new URL(path, import.meta.url)
+  const content = JSON.stringify(data, null, 2) + '\n'
+  if (process.argv.includes('--check')) {
+    assert.equal(await readFile(file, 'utf8'), content, 'Run pnpm generate:mcp-cards')
+  }
+  else await writeFile(file, content)
 }
-else await writeFile(file, content)
+
+await save('../server/services/mcp/cards.generated.json', cards)
+
+// Discovery reads the generated cards. Load it only after the cards are up to date.
+// Only public IDs reach the landing page. Names and routes come from the site catalog.
+const { listTools } = await import('../server/services/mcp/catalog.ts')
+await save('../app/data/mcp-public-tools.generated.json', Object.fromEntries(supportedLocales.map(({ code }) =>
+  [code, listTools(code, false).tools.map(tool => tool.toolId)],
+)))
