@@ -88,7 +88,9 @@ ${svg(`
 }
 
 function launch() {
-  if (engine === 'firefox') return firefox.launch()
+  // Firefox uses the browser preference for SVGs embedded via <img>, even
+  // when the page emulates no-preference. Test reduced motion separately below.
+  if (engine === 'firefox') return firefox.launch({ firefoxUserPrefs: { 'ui.prefersReducedMotion': 0 } })
   if (engine === 'webkit') return webkit.launch()
   if (engine === 'edge' && !browserPath) return chromium.launch({ channel: 'msedge', args: chromeOptions().args })
   return chromium.launch(chromeOptions(browserPath))
