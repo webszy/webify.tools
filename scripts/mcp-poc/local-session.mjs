@@ -97,7 +97,7 @@ export async function checkVideoIsolation(page) {
   return state
 }
 
-export async function createLab() {
+export async function createLab({ reuseBuildAssets = false } = {}) {
   const root = await mkdtemp(join(await realpath(tmpdir()), 'webify-compression-'))
   const inputs = join(root, 'inputs')
   let browser
@@ -119,6 +119,9 @@ export async function createLab() {
     const offline = await browser.newContext({ offline: true, serviceWorkers: 'block' })
     const blank = await offline.newPage()
     const files = await generateImages(blank, inputs)
+    // The two full-site matrices create hundreds of isolated contexts. Keep
+    // only public, immutable Nuxt bundles in the test process for this run.
+    const bundles = new Map()
     // All contexts share one loopback Worker and Playwright's HTTP agent.
     // Cap the whole lab, including simultaneous locale checks.
     const waiting = []
@@ -240,24 +243,50 @@ export async function createLab() {
           }
         }
         if (url.pathname.endsWith('.wasm')) network.wasmRequests++
+        const bundle = reuseBuildAssets && !agent && !request.isNavigationRequest()
+          && !url.search && !request.headers().range && !request.headers().authorization
+          && /^\/_nuxt\/[\w.-]+\.(?:js|css|webp)$/.test(url.pathname)
         if (available > 0) available--
         else await new Promise(resolve => waiting.push(resolve))
         let response
         let replied = false
         try {
+          const saved = bundle && bundles.get(url.pathname)
+          if (saved) {
+            replied = true
+            await route.fulfill(saved)
+            network.local++
+            network.buildAssetHits = (network.buildAssetHits ?? 0) + 1
+            return
+          }
           // Reuse sockets during a burst of module imports. Ask the server
           // to close the last connections as the queue drains.
           response = await route.fetch({
             headers: { ...request.headers(), connection: waiting.length ? 'keep-alive' : 'close' },
             maxRedirects: 0, maxRetries: 0, timeout: 30_000,
           })
-          replied = true
           if (!response.ok()) {
+            replied = true
             if (expectedPage && response.status() >= 300 && response.status() < 400) network.navigationBlocked = true
             if (tool && !tagged) console.error(tool.id, response.status(), url.pathname)
             network.errors++
             return await route.abort()
           }
+          if (bundle && response.status() === 200) {
+            const headers = response.headers()
+            const policy = headers['cache-control'] ?? ''
+            if (/\bpublic\b/i.test(policy) && /\bimmutable\b/i.test(policy)
+              && !/private|no-store|no-cache/i.test(policy) && !headers['set-cookie']
+              && (!headers.vary || /^accept-encoding$/i.test(headers.vary))) {
+              const body = await response.body()
+              const built = await readFile(join('.output/public', url.pathname))
+              assert.ok(body.equals(built), 'Worker returned a different Nuxt bundle')
+              // Playwright returns decoded bytes and supplies the new length.
+              for (const key of ['connection', 'transfer-encoding', 'content-encoding', 'content-length']) delete headers[key]
+              bundles.set(url.pathname, { status: 200, headers, body })
+            }
+          }
+          replied = true
           network.local++
           await route.fulfill({ response })
         }

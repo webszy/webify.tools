@@ -13,7 +13,7 @@ const cache = fileURLToPath(new URL('../../.cache/mcp-phase15/', import.meta.url
 await mkdir(cache, { recursive: true })
 const evidence = await mkdtemp(join(cache, 'tools-'))
 console.log(evidence)
-const lab = await createLab()
+const lab = await createLab({ reuseBuildAssets: process.argv.includes('--matrix') })
 const probe = process.argv.includes('--probe')
 const probeTools = ['convert-image', 'resize-image', 'markdown-to-html', 'svg-optimizer', 'favicon-generator', 'document-field-extractor', 'palette-extractor', 'word-counter']
 const matrix = process.argv.includes('--matrix')

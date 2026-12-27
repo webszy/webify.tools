@@ -10,7 +10,7 @@ const cache = fileURLToPath(new URL('../../.cache/mcp-phase15/', import.meta.url
 await mkdir(cache, { recursive: true })
 const evidence = await mkdtemp(join(cache, 'locale-'))
 console.log(evidence)
-const lab = await createLab()
+const lab = await createLab({ reuseBuildAssets: true })
 const probe = process.argv.includes('--probe')
 const report = []
 const requested = process.argv.slice(2).filter(value => !value.startsWith('--'))
