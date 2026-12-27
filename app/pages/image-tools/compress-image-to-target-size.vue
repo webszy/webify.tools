@@ -353,7 +353,7 @@ onBeforeUnmount(clearFile)
       <span aria-current="page">{{ tool.name }}</span>
     </nav>
     <header class="compression-heading">
-      <h1>{{ tool.name }}</h1>
+      <ToolsPageTitle><h1>{{ tool.name }}</h1></ToolsPageTitle>
       <p>{{ tool.description }}</p>
     </header>
 

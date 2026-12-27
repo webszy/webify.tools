@@ -8,8 +8,9 @@ import test from 'node:test'
 import { buildLocalePath } from '../app/utils/locale.ts'
 import { pageCanonicalUrl } from '../app/utils/locale-seo.ts'
 import { getIndexablePublicPaths } from '../app/utils/public-paths.ts'
-import { mcpCopy } from '../app/i18n/mcp.ts'
+import { mcpCopy, mcpPrompt } from '../app/i18n/mcp.ts'
 import { MAX_FRAMES } from '../app/processing/video-frame-extractor/timestamps.ts'
+import { listTools } from '../server/services/mcp/catalog.ts'
 import { createInventory, loadSources, renderDocuments, siteOrigin, validateDocuments, validateInventory, validateUrl } from './lib/llms.mjs'
 
 const sources = await loadSources()
@@ -97,21 +98,37 @@ test('new eligible tools and status changes flow from the registry without a URL
   assert.ok(!createInventory(changed).some(page => page.tool?.id === hidden.id))
 })
 
-test('MCP is indexed as an introduction with localized preview status, setup and boundaries', () => {
-  assert.ok(documents['llms.txt'].includes(`[Webify MCP](${siteOrigin}/en/mcp) — ${sources.catalogs.en.mcp.status}`))
+test('MCP documents one setup prompt, localized boundaries and only production tools', () => {
+  assert.ok(documents['llms.txt'].includes(`[Webify MCP](${siteOrigin}/en/mcp) — ${sources.catalogs.en.mcp.seoDescription}`))
+  assert.equal(mcpPrompt, `Connect to Webify MCP at ${siteOrigin}/api/mcp and use its execution recipes to run tools locally in my browser.`)
   for (const { code } of sources.locales) {
     const page = inventory.find(item => item.path === '/mcp' && item.locale === code)
     assert.equal(page.kind, 'general')
+    const messages = sources.catalogs[code]
+    assert.equal(page.name, `Webify MCP ${messages.mcp.title}`)
     const entry = documents['llms-full.txt'].split(`- Canonical URL: [${page.url}]`)[1].split('\n##### ')[0]
-    const copy = mcpCopy[code]
-    for (const text of [sources.catalogs[code].mcp.status, copy.workflow.plan, ...copy.security.boundaries,
-      copy.workflow.setup, copy.privacy.body, copy.compatibility.body, copy.compatibility.tested,
-      copy.example.note, copy.compatibility.pending, ...copy.faq.map(item => item.answer)]) {
-      assert.ok(entry.includes(text), `${code} MCP: ${text}`)
+    const { setup, workflow, why, tools } = mcpCopy[code]
+    const supported = listTools(code).tools
+    const content = JSDOM.fragment(new MarkdownIt({ html: false }).render(entry))
+    for (const text of [messages.mcp.lead, setup.title, setup.hint, setup.compatibility, setup.permission, workflow.title,
+      ...workflow.steps.flatMap(({ role, title, body }) => [role, title, body]), workflow.note, why.title,
+      ...why.features.flatMap(({ title, body }) => [title, body]), `${tools.title} (${supported.length})`, tools.subtitle]) {
+      assert.ok(content.textContent.includes(text), `${code} MCP: ${text}`)
     }
-    const setup = '```sh\ncodex mcp add webify --url https://webify.tools/api/mcp\ncodex mcp list\n```'
-    assert.ok(entry.includes(setup), code)
-    assert.doesNotMatch(entry.replace(setup, ''), /Status: Available|\/api\/mcp|\/mcp\/(docs|registry\.json)/)
+    assert.equal(content.querySelector('pre code.language-text')?.textContent.trim(), mcpPrompt)
+    assert.doesNotMatch(entry.replace(mcpPrompt, ''), /Status: Available|\/api\/mcp|\/mcp\/(docs|registry\.json)|codex mcp|mode=agent/)
+    const links = [...content.querySelectorAll('a')]
+    assert.equal(links.length, supported.length)
+    for (const { toolId, name, description } of supported) {
+      const url = inventory.find(item => item.locale === code && item.tool?.id === toolId).url
+      const anchor = links.find(item => item.href === url)
+      assert.equal(anchor?.textContent, name)
+      assert.ok(anchor.closest('li').textContent.includes(description))
+    }
+    for (const { slug } of sources.categories) {
+      const count = supported.filter(item => item.category === slug).length
+      assert.equal(content.textContent.includes(`${messages.categories[slug].name} (${count})`), count > 0)
+    }
   }
 })
 

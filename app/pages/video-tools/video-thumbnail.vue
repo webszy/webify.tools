@@ -371,7 +371,7 @@ onBeforeUnmount(reset)
       <span aria-current="page">{{ tool.name }}</span>
     </nav>
     <header class="thumb-heading">
-      <h1>{{ tool.name }}</h1>
+      <ToolsPageTitle><h1>{{ tool.name }}</h1></ToolsPageTitle>
       <p>{{ t('pages.thumbnail.lead') }}</p>
     </header>
 

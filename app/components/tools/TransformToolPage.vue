@@ -23,7 +23,7 @@ useBreadcrumbStructuredData(() => [
       <span aria-current="page">{{ title }}</span>
     </nav>
     <header class="tool-page-heading">
-      <h1>{{ title }}</h1>
+      <ToolsPageTitle><h1>{{ title }}</h1></ToolsPageTitle>
       <p>{{ description }}</p>
     </header>
     <slot />

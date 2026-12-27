@@ -10,7 +10,8 @@ import { buildLocalePath as localizedPath } from '../app/utils/locale.ts'
 import { getIndexablePublicPaths } from '../app/utils/public-paths.ts'
 import { checkSiteFaq } from './lib/site-faq.mjs'
 import { en } from '../app/i18n/en.ts'
-import { codexSetup, mcpCopy, mcpEndpoint } from '../app/i18n/mcp.ts'
+import { mcpCopy, mcpPrompt } from '../app/i18n/mcp.ts'
+import { listTools } from '../server/services/mcp/catalog.ts'
 import { checkToolEditorial, toolFaq, visibleText } from './lib/tool-editorial.mjs'
 
 // Read SSR HTML before any upload or interaction. Also run check:seo for Phase 2A regressions.
@@ -178,24 +179,35 @@ async function check(locale, path) {
   assert.equal(webpage.length, ['/about', '/mcp'].includes(path) ? 1 : 0, 'Informational page entity')
   if (webpage.length) {
     const page = messages[path.slice(1)]
-    assert.equal(webpage[0].name, page.title)
+    assert.equal(webpage[0].name, path === '/mcp' ? `Webify MCP ${page.title}` : page.title)
     assert.equal(webpage[0].description, page.seoDescription)
     assert.equal(webpage[0].inLanguage, locale.htmlLang)
     assert.equal(webpage[0].url, url)
   }
   if (path === '/mcp') {
-    const copy = mcpCopy[locale.code]
-    const content = visibleText(main)
+    const { setup, workflow, why, tools: directory } = mcpCopy[locale.code]
     assert.deepEqual(nodes.map(node => node['@type']), ['WebPage'])
     assert.ok(!main.querySelector('input[type="file"], form'), 'Introduction only')
-    for (const text of [messages.mcp.status, mcpEndpoint, ...codexSetup, copy.workflow.setup, copy.compatibility.tested,
-      copy.compatibility.body, copy.privacy.body, copy.workflow.plan, ...copy.workflow.steps.map(step => step.body),
-      ...copy.security.boundaries, copy.example.note, ...copy.example.steps, copy.compatibility.pending]) {
-      assert.ok(content.includes(text), `Missing MCP explanation in SSR: ${text}`)
+    assert.equal(visibleText(main.querySelector('#setup [data-mcp-prompt]')), mcpPrompt)
+    const sections = [
+      ['#setup', [setup.title, setup.hint, setup.copy, setup.compatibility, setup.permission]],
+      ['#how-it-works', [workflow.title, ...workflow.steps.flatMap(({ role, title, body }) => [role, title, body]), workflow.note]],
+      ['#why-webify', [why.title, ...why.features.flatMap(({ title, body }) => [title, body])]],
+      ['#supported-tools', [directory.title, directory.subtitle]],
+    ]
+    for (const [selector, values] of sections) {
+      const content = visibleText(main.querySelector(selector))
+      for (const value of values) assert.ok(content.includes(value), `Missing MCP explanation in SSR: ${value}`)
     }
-    assert.deepEqual([...main.querySelectorAll('details')].map(item => ({
-      question: visibleText(item.querySelector('summary')), answer: visibleText(item.querySelector('p')),
-    })), copy.faq, 'MCP questions and answers in SSR')
+    const supported = listTools(locale.code).tools
+    const links = [...main.querySelectorAll('#supported-tools a')]
+    assert.deepEqual(links.map(anchor => anchor.dataset.mcpTool).sort(), supported.map(item => item.toolId).sort(), 'Production Discovery tools in SSR')
+    for (const { toolId, name, description } of supported) {
+      const anchor = links.find(item => item.dataset.mcpTool === toolId)
+      const route = tools.find(item => item.id === toolId).url
+      assert.equal(anchor.getAttribute('href'), localizedPath(locale.code, route), 'Ordinary localized tool link')
+      assert.ok(visibleText(anchor).includes(name) && visibleText(anchor).includes(description), `Missing localized tool copy: ${toolId}`)
+    }
   }
   const navigation = [...html.matchAll(/<nav\b([^>]*)>([\s\S]*?)<\/nav>/g)]
     .find(([, attributes]) => attrs(attributes)['aria-label'] === messages.common.breadcrumb)

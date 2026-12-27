@@ -90,7 +90,7 @@ Use available tools without signing in or creating an account.
 - [Changelog](https://webify.tools/en/changelog)
 - [Privacy Policy](https://webify.tools/en/privacy)
 - [Terms of Use](https://webify.tools/en/terms)
-- [Webify MCP](https://webify.tools/en/mcp) — Experimental Preview. Connect Codex CLI to Webify MCP to get instructions for Compress Image. A separately authorized local browser processes the image on your device.
+- [Webify MCP](https://webify.tools/en/mcp) — Connect your AI agent to Webify and process images, videos, PDFs, and more locally in your browser using MCP execution recipes.
 - [Comprehensive documentation](https://webify.tools/llms-full.txt)
 - [Complete URL inventory (sitemap)](https://webify.tools/sitemap.xml)
 
