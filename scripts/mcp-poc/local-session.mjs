@@ -119,6 +119,10 @@ export async function createLab() {
     const offline = await browser.newContext({ offline: true, serviceWorkers: 'block' })
     const blank = await offline.newPage()
     const files = await generateImages(blank, inputs)
+    // All contexts share one loopback Worker and Playwright's HTTP agent.
+    // Cap the whole lab, including simultaneous locale checks.
+    const waiting = []
+    let available = 4
     async function session({ width = 1440, height = 960, deviceScaleFactor = 1, holdWorker = false, acceptDownloads = true, tool, agent = false, mockAnalytics = false, expectedPage, assets } = {}) {
       assert.ok(!agent || ((!tool || registration(tool.id)) && !mockAnalytics), 'Agent audit requires a registered tool without a mock tag')
       const output = await mkdtemp(join(root, 'output-'))
@@ -170,10 +174,7 @@ export async function createLab() {
       const started = Promise.withResolvers()
       const preloads = []
       let armed = Boolean(tool)
-      const waiting = []
       let navigated = false
-      // Match the normal Chrome per-host HTTP/1 connection limit.
-      let available = 6
       await context.routeWebSocket('**/*', socket => {
         network.socketBlocked++
         const url = new URL(socket.url())
@@ -244,9 +245,10 @@ export async function createLab() {
         let response
         let replied = false
         try {
-          // Do not reuse a keep-alive socket across gaps between user interactions.
+          // Reuse sockets during a burst of module imports. Ask the server
+          // to close the last connections as the queue drains.
           response = await route.fetch({
-            headers: { ...request.headers(), connection: 'close' },
+            headers: { ...request.headers(), connection: waiting.length ? 'keep-alive' : 'close' },
             maxRedirects: 0, maxRetries: 0, timeout: 30_000,
           })
           replied = true
