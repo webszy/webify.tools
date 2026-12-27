@@ -2,6 +2,10 @@ import type { Locale } from '../config/locales'
 import type { DeepString } from './translate'
 
 const en = {
+  mcpSetup: 'Set up Webify MCP with one prompt',
+  mcpSetupDescription: 'Copy the connection prompt for your AI agent, see how files are processed in your browser, and browse the tools available through Webify MCP.',
+  mcpBadge: 'Added an MCP Ready badge to supported tools',
+  mcpBadgeDescription: 'Select the badge below a tool’s title to open the Webify MCP setup guide in your language and see which tools your agent can use.',
   mcpPreview: 'Launched the Webify MCP experimental preview',
   mcpPreviewDescription: 'Compress Image is the first supported tool. Codex CLI can fetch instructions from Webify MCP and use a separately authorized local browser to compress one image at a time.',
   developmentModel: 'Development model',
@@ -61,6 +65,10 @@ const en = {
 export const changelogCopy = {
   en,
   'zh-cn': {
+    mcpSetup: '用一句提示词连接 Webify MCP',
+    mcpSetupDescription: '在介绍页复制连接提示词，粘贴到 AI 智能体的对话框中。你也可以了解文件如何在浏览器本地处理，并查看支持的工具。',
+    mcpBadge: '为支持的工具添加 MCP Ready 徽章',
+    mcpBadgeDescription: '点击工具标题下方的徽章，即可用当前语言查看 Webify MCP 连接说明和支持的工具。',
     mcpPreview: 'Webify MCP 开放实验预览',
     mcpPreviewDescription: '首个支持的工具是「压缩图片」。Codex CLI 可从 Webify MCP 获取操作说明，通过你单独授权的本地浏览器压缩图片，每次处理一张。',
     developmentModel: '开发模型',
@@ -117,6 +125,10 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改进', fixed: '修复' },
   },
   'zh-tw': {
+    mcpSetup: '用一句提示詞連接 Webify MCP',
+    mcpSetupDescription: '在介紹頁複製連線提示詞，貼到 AI 智慧代理的對話框中。你也可以瞭解檔案如何在瀏覽器本機處理，並查看支援的工具。',
+    mcpBadge: '為支援的工具加入 MCP Ready 徽章',
+    mcpBadgeDescription: '點選工具標題下方的徽章，即可以目前的語言查看 Webify MCP 連線說明和支援的工具。',
     mcpPreview: 'Webify MCP 開放實驗預覽',
     mcpPreviewDescription: '首個支援的工具是「壓縮圖片」。Codex CLI 可從 Webify MCP 取得操作說明，透過你另外授權的本機瀏覽器壓縮圖片，每次處理一張。',
     developmentModel: '開發模型',
@@ -173,6 +185,10 @@ export const changelogCopy = {
     types: { new: '新增', improved: '改進', fixed: '修正' },
   },
   ja: {
+    mcpSetup: 'ひとつのプロンプトで Webify MCP に接続',
+    mcpSetupDescription: 'AI エージェント用の接続プロンプトをコピーできます。ブラウザー内でファイルを処理する仕組みや、対応ツールの一覧も確認できます。',
+    mcpBadge: '対応ツールに MCP Ready バッジを追加',
+    mcpBadgeDescription: 'ツール名の下にあるバッジを選ぶと、表示中の言語で Webify MCP の接続方法と対応ツールを確認できます。',
     mcpPreview: 'Webify MCP の試験公開を開始',
     mcpPreviewDescription: '最初の対応ツールは「画像を圧縮」です。Codex CLI は Webify MCP から操作手順を取得し、別途アクセスを許可したローカルブラウザで画像を 1 枚ずつ圧縮できます。',
     developmentModel: '開発に使用したモデル',
@@ -229,6 +245,10 @@ export const changelogCopy = {
     types: { new: '新規', improved: '改善', fixed: '修正' },
   },
   es: {
+    mcpSetup: 'Conecta tu agente a Webify MCP con un solo mensaje',
+    mcpSetupDescription: 'Copia el mensaje de conexión para tu agente de IA, descubre cómo se procesan los archivos en tu navegador y consulta las herramientas disponibles.',
+    mcpBadge: 'Añadimos la insignia MCP Ready a las herramientas compatibles',
+    mcpBadgeDescription: 'Selecciona la insignia bajo el título de la herramienta para ver en tu idioma cómo conectar Webify MCP y qué herramientas admite.',
     mcpPreview: 'Lanzamos la vista previa experimental de Webify MCP',
     mcpPreviewDescription: 'Comprimir imagen es la primera herramienta compatible. Codex CLI puede consultar las instrucciones de Webify MCP y comprimir una imagen a la vez en un navegador local que autorices por separado.',
     developmentModel: 'Modelo de desarrollo',

@@ -70,4 +70,6 @@ node scripts/measure-build.mjs
 
 ## MCP 状态
 
+[2026-12-27 · Phase 9.3 生产验收](docs/mcp/PHASE_9_3_PRODUCTION_RELEASE_REPORT.md) 已完成。用户可从支持工具的 MCP Ready 徽章进入同语言的介绍页，复制连接提示词并查看正式工具清单。清单与徽章沿用公开 Discovery 范围。
+
 [Webify MCP 实验预览](https://webify.tools/en/mcp) 仅支持 Compress Image。只读 [Remote MCP Server](docs/mcp/REMOTE_MCP_SERVER_SPEC.md) 提供发现和 Recipe 查询。文件操作需要独立授权的本地浏览器和受限宿主。生产配置默认关闭，获准保留预览时需在 Wrangler 发布或版本上传时显式传入 `--var NUXT_MCP_ENABLED:true`。直接按默认配置部署会关闭预览。
