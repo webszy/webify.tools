@@ -62,6 +62,32 @@ test('a shared task counts once and separate tasks for one update accumulate', (
   assert.equal(summary.incomplete, false)
 })
 
+test('development settings follow linked updates and only identical settings collapse', () => {
+  const entries = ['first', 'second', 'legacy'].map(id => makeEntry(id))
+  const usage = { input: 10, output: 2, cached: 4 }
+  const shared = { ...makeRecord('shared', ['first', 'second'], usage), model: 'model-a', reasoningEffort: 'ultra' }
+  const followUp = { ...shared, id: 'follow-up', entryIds: ['first'] }
+  const changed = { ...followUp, id: 'changed', reasoningEffort: 'medium' }
+  const other = { ...makeRecord('other', ['second'], null), model: 'model-b' }
+  const summary = summarizeChangelog(entries, [shared, followUp, changed, other, makeRecord('legacy', ['legacy'], usage)])
+  assert.deepEqual(summary.modelsByEntry.get('first'), [shared, changed])
+  assert.deepEqual(summary.modelsByEntry.get('second'), [shared, other])
+  assert.equal(summary.modelsByEntry.has('legacy'), false)
+  assert.equal(summary.totals?.total, 48)
+})
+
+test('a known subtotal marks only its own day and the overall total as incomplete', () => {
+  const entries = [makeEntry('one'), makeEntry('two', '2024-03-01')]
+  const usage = { input: 10, output: 2, cached: 4 }
+  const partial = { ...makeRecord('partial', ['one'], usage), incomplete: true }
+  const summary = summarizeChangelog(entries, [partial, makeRecord('complete', ['two'], usage)])
+  assert.equal(summary.days.get('2024-02-29')?.totals?.total, 12)
+  assert.equal(summary.days.get('2024-02-29')?.incomplete, true)
+  assert.equal(summary.days.get('2024-03-01')?.incomplete, false)
+  assert.equal(summary.totals?.total, 24)
+  assert.equal(summary.incomplete, true)
+})
+
 test('unknown cache leaves totals reliable while unavailable token data stays missing', () => {
   const first = makeEntry('one')
   const entries = [first, makeEntry('two')]
@@ -108,6 +134,8 @@ test('identifiers, references and numeric values fail validation when invalid', 
   assert.throws(() => summarizeChangelog(entries, [{ ...record, entryIds: ['missing'] }]), /Unknown changelog update/)
   assert.throws(() => validateTokenRecord({ ...record, entryIds: ['one', 'one'] }), /distinct updates/)
   assert.throws(() => validateTokenRecord({ ...record, entryIds: [] }), /distinct updates/)
+  assert.throws(() => validateTokenRecord({ ...record, model: ' ' }), /Invalid model/)
+  assert.throws(() => validateTokenRecord({ ...record, reasoningEffort: '' }), /Invalid reasoningEffort/)
   for (const usage of [
     { input: -1, output: 5, cached: null },
     { input: 10, output: 1.5, cached: null },

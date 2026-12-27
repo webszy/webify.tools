@@ -8,11 +8,51 @@ export interface TokenRecord {
   id: string
   entryIds: readonly string[]
   agent: string
+  model?: string
+  reasoningEffort?: string
   source: string
   tokens: TokenUsage | null
+  incomplete?: boolean
 }
 
 export const tokenRecords: readonly TokenRecord[] = [
+  {
+    id: 'codex-mcp-phase93-production-release-20261227',
+    entryIds: ['webify-mcp-landing-page', 'webify-mcp-ready-badge'],
+    agent: 'Codex',
+    model: 'gpt-6.3-astra',
+    reasoningEffort: 'ultra',
+    source: 'Codex token_usage_record (main session and 3 subagents)',
+    tokens: { input: 21_894_649, output: 40_046, cached: 21_661_763 },
+  },
+  {
+    id: 'codex-mcp-phase91-landing-page-20261227',
+    entryIds: ['webify-mcp-landing-page'],
+    agent: 'Codex',
+    model: 'gpt-6.3-astra',
+    reasoningEffort: 'ultra',
+    source: 'Codex token_usage_record (main session and 3 subagents)',
+    tokens: { input: 18_496_691, output: 42_907, cached: 18_174_026 },
+  },
+  {
+    id: 'codex-mcp-phase92-tool-badge-20261227',
+    entryIds: ['webify-mcp-ready-badge'],
+    agent: 'Codex',
+    model: 'gpt-6.3-astra',
+    reasoningEffort: 'ultra',
+    source: 'Codex token_usage_record (main session and 2 subagents)',
+    tokens: { input: 12_319_587, output: 24_071, cached: 12_178_309 },
+  },
+  {
+    id: 'codex-mcp-phase-6-production-agent-20261226',
+    entryIds: ['webify-mcp-compress-image-preview'],
+    agent: 'Codex',
+    model: 'gpt-6.3-astra',
+    reasoningEffort: 'ultra',
+    source: 'Codex token_count + CLI turn.completed.usage',
+    tokens: { input: 49_851_382, output: 114_678, cached: 49_124_600 },
+    incomplete: true,
+  },
   {
     id: 'codex-recovery-04-release-20261226',
     entryIds: ['image-download-document-and-offline-fixes'],

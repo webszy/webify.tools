@@ -175,6 +175,16 @@ usePageSeo({ title: () => t('changelog.seoTitle'), description: () => t('changel
                 <p v-if="entry.description" class="text-body-sm text-on-surface-variant">
                   {{ entry.descriptionKey ? t(entry.descriptionKey) || entry.description : entry.description }}
                 </p>
+                <dl v-for="record in summary.modelsByEntry.get(entry.id)" :key="record.id" class="entry-model">
+                  <div v-if="record.model">
+                    <dt>{{ t('changelog.developmentModel') }}</dt>
+                    <dd>{{ record.model }}</dd>
+                  </div>
+                  <div v-if="record.reasoningEffort">
+                    <dt>{{ t('changelog.reasoningEffort') }}</dt>
+                    <dd>{{ record.reasoningEffort }}</dd>
+                  </div>
+                </dl>
               </div>
             </li>
           </ul>
@@ -244,10 +254,13 @@ usePageSeo({ title: () => t('changelog.seoTitle'), description: () => t('changel
 .calendar-token { color: var(--color-on-surface-variant); font-size: .6875rem; }
 .changelog-entries { display: grid; margin-top: 1.25rem; border-top: 1px solid var(--color-outline-variant); }
 .changelog-entries li { display: flex; align-items: center; gap: .75rem; padding-block: .75rem; border-bottom: 1px solid var(--color-outline-variant); }
-.entry-type { padding: .225rem .55rem; border-radius: .5rem; font-size: .75rem; color: var(--color-on-secondary-container); background: var(--color-secondary-container); }
+.entry-type { flex-shrink: 0; padding: .225rem .55rem; border-radius: .5rem; font-size: .75rem; color: var(--color-on-secondary-container); background: var(--color-secondary-container); }
 .entry-type[data-type='new'] { color: var(--color-primary); background: var(--color-primary-fixed); }
 .entry-link { display: inline-flex; align-items: center; gap: .4rem; min-width: 0; overflow-wrap: anywhere; color: var(--color-on-surface); font-weight: 550; }
 .entry-link:hover { color: var(--color-primary); }
+.entry-model { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: .5rem; color: var(--color-on-surface-variant); font-size: .8125rem; }
+.entry-model > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: .125rem .5rem; }
+.entry-model dd { color: var(--color-on-surface); font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
 .release-links { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 1rem; color: var(--color-primary); font-size: .875rem; }
 .release-links a:hover { text-decoration: underline; }
 

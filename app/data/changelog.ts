@@ -13,6 +13,36 @@ export interface ChangelogEntry {
 
 export const changelogEntries: readonly ChangelogEntry[] = [
   {
+    id: 'webify-mcp-landing-page',
+    date: '2026-12-27',
+    title: 'Set up Webify MCP with one prompt',
+    titleKey: 'changelog.mcpSetup',
+    description: 'Copy the connection prompt for your AI agent, see how files are processed in your browser, and browse the tools available through Webify MCP.',
+    descriptionKey: 'changelog.mcpSetupDescription',
+    url: '/mcp',
+    type: 'improved',
+  },
+  {
+    id: 'webify-mcp-ready-badge',
+    date: '2026-12-27',
+    title: 'Added an MCP Ready badge to supported tools',
+    titleKey: 'changelog.mcpBadge',
+    description: 'Select the badge below a tool’s title to open the Webify MCP setup guide in your language and see which tools your agent can use.',
+    descriptionKey: 'changelog.mcpBadgeDescription',
+    url: '/mcp',
+    type: 'improved',
+  },
+  {
+    id: 'webify-mcp-compress-image-preview',
+    date: '2026-12-26',
+    title: 'Launched the Webify MCP experimental preview',
+    titleKey: 'changelog.mcpPreview',
+    description: 'Compress Image is the first supported tool. Codex CLI can fetch instructions from Webify MCP and use a separately authorized local browser to compress one image at a time.',
+    descriptionKey: 'changelog.mcpPreviewDescription',
+    url: '/mcp',
+    type: 'new',
+  },
+  {
     id: 'image-download-document-and-offline-fixes',
     date: '2026-12-26',
     title: 'Fixed image downloads, document checks and offline processing',
