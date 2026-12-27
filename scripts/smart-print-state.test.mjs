@@ -7,6 +7,7 @@ import { ref, shallowRef, computed, watch } from 'vue'
 import { calculatePrintLayout } from '../app/utils/print-layout/index.ts'
 import { ProcessingError } from '../app/processing/errors.ts'
 import { movePrintImage, nextPrintRotation } from '../app/utils/smart-print-display.ts'
+import { maxPrintImages, printDefaults, printMarginUpperBound } from '../app/processing/smart-print/constraints.ts'
 import { getPrintImageQuality } from '../app/utils/smart-print-quality.ts'
 
 const source = await readFile(new URL('../app/composables/useSmartPrint.ts', import.meta.url), 'utf8')
@@ -26,8 +27,9 @@ function session(t, read = async () => ({ width: 1920, height: 1080 }), inspect 
       body: { append(link) { link.attached = true } },
       createElement() { const link = { click() { options.click?.(); link.clicked = true }, remove() { link.attached = false } }; links.push(link); return link },
     },
+    maxPrintImages, printDefaults, printMarginUpperBound,
     BLACK_WHITE_MAX_BYTES: 25 * 1024 * 1024,
-    inspectBlackAndWhiteFile: inspect,
+    async inspectBlackAndWhiteFile(...args) { await inspect(...args); return { mimeType: args[0].type } },
     readCompressionImageMetadata(file, signal) { reads.push({ file, signal }); return read(file, signal) },
     calculatePrintLayout(options) { layouts.push(options); return calculatePrintLayout(options) },
     onBeforeUnmount: cleanup => cleanups.push(cleanup),

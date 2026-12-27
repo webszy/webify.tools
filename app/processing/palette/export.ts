@@ -1,6 +1,7 @@
 import type { PaletteColor } from './colors'
+import { exportFormats, palettePngLayout } from './constraints'
 
-export const exportFormats = ['css', 'json', 'png'] as const
+export { exportFormats }
 export type ExportFormat = typeof exportFormats[number]
 
 export function paletteFilename(name: string, format: ExportFormat) {
@@ -23,8 +24,8 @@ export async function paletteBlob(colors: readonly PaletteColor[], format: Expor
   if (format === 'json') return new Blob([paletteJson(colors)], { type: 'application/json' })
 
   const canvas = document.createElement('canvas')
-  canvas.width = 1200
-  canvas.height = 220
+  canvas.width = palettePngLayout.width
+  canvas.height = palettePngLayout.height
   try {
     const ctx = canvas.getContext('2d')
     if (!ctx) throw new Error('Canvas is unavailable')
@@ -33,13 +34,13 @@ export async function paletteBlob(colors: readonly PaletteColor[], format: Expor
     ctx.font = '600 16px system-ui, sans-serif'
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
-    const inset = 24
+    const { inset, top, swatchHeight } = palettePngLayout
     const width = (canvas.width - inset * 2) / colors.length
     colors.forEach((color, index) => {
       const x = Math.round(inset + index * width)
       const right = Math.round(inset + (index + 1) * width)
       ctx.fillStyle = color.hex
-      ctx.fillRect(x, 20, right - x, 145)
+      ctx.fillRect(x, top, right - x, swatchHeight)
       ctx.fillStyle = '#1e293b'
       ctx.fillText(color.hex.toUpperCase(), (x + right) / 2, 191)
     })

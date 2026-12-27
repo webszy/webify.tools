@@ -2,6 +2,8 @@ import { ProcessingError } from '../errors'
 import { MAX_TARGET_BYTES, MIN_TARGET_BYTES, TARGET_KILOBYTE, TARGET_MEGABYTE, type TargetUnit } from './constants'
 
 export type TargetSizeError = 'invalid' | 'too-small' | 'too-large'
+export const TARGET_FRACTION_DIGITS = 3
+const targetPattern = new RegExp(`^\\d+(\\.\\d{1,${TARGET_FRACTION_DIGITS}})?$`)
 
 export interface ParsedTargetSize {
   bytes: number
@@ -13,7 +15,7 @@ export interface ParsedTargetSize {
 /** Accept a plain positive decimal with at most three fractional digits. */
 export function parseTargetSize(raw: string, unit: TargetUnit): ParsedTargetSize | TargetSizeError {
   const text = raw.trim()
-  if (!/^\d+(\.\d{1,3})?$/.test(text)) return 'invalid'
+  if (!targetPattern.test(text)) return 'invalid'
   const amount = Number(text)
   if (amount <= 0) return 'invalid'
   const bytes = Math.round(amount * (unit === 'mb' ? TARGET_MEGABYTE : TARGET_KILOBYTE))
@@ -23,7 +25,7 @@ export function parseTargetSize(raw: string, unit: TargetUnit): ParsedTargetSize
 }
 
 export function targetSizeToken(amount: number, unit: TargetUnit): string {
-  const text = new Intl.NumberFormat('en', { maximumFractionDigits: 3, useGrouping: false }).format(amount)
+  const text = new Intl.NumberFormat('en', { maximumFractionDigits: TARGET_FRACTION_DIGITS, useGrouping: false }).format(amount)
   return `${text}${unit}`
 }
 

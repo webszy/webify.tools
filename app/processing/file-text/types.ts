@@ -25,3 +25,6 @@ export interface FileTextExtraction {
 export interface FileTextResult extends FileTextExtraction {
   stats: TextStats
 }
+
+/** Guard for browser memory: larger files are rejected instead of crashing the tab. */
+export const FILE_TEXT_MAX_BYTES = 50 * 1024 * 1024

@@ -2,7 +2,7 @@
 
 ## 1. Scope
 
-契约描述工具工作区内已有的操作和可观察状态。Phase 7 本地代码包含六项适配，生产实验预览仍仅开放 Compress Image。下表记录实现范围。实际可发现性按环境和[适配注册表](../../app/agent/registry.ts)判断，验收状态单独记录。
+契约描述工具工作区内已有的操作和可观察状态。当前工作区包含三十三项适配。下表记录实现范围。实际可发现性按环境和[适配注册表](../../app/agent/registry.ts)判断，验收状态单独记录。
 
 | 工具页面 | 路径（省略语言前缀） | 触发方式 | `outcome` |
 |---|---|---|---|
@@ -12,6 +12,33 @@
 | [merge-pdf](../../app/pages/document-tools/merge-pdf.vue) | `/document-tools/merge-pdf` | 核对多文件顺序后提交 | `merged` |
 | [exif-viewer](../../app/pages/metadata-tools/exif-viewer.vue) | `/metadata-tools/exif-viewer` | 选图后自动解析 | `metadata` 或 `no_metadata` |
 | [video-trimmer](../../app/pages/video-trimmer.vue) | `/video-trimmer` | 确认时间范围后提交 | `trimmed` |
+| [make-picture-black-and-white](../../app/pages/make-picture-black-and-white.vue) | `/make-picture-black-and-white` | 自动预览，单次生成并下载 | `generated` |
+| [app-icon-alpha-remover](../../app/pages/image-tools/app-icon-alpha-remover.vue) | `/image-tools/app-icon-alpha-remover` | 检查 PNG 后自动编码，改色重算 | `rgb_png` |
+| [compress-image-to-target-size](../../app/pages/image-tools/compress-image-to-target-size.vue) | `/image-tools/compress-image-to-target-size` | 确认授权后提交一次 | `achieved` 或 `missed` |
+| [palette-extractor](../../app/pages/image-tools/palette-extractor.vue) | `/image-tools/palette-extractor` | 自动提取，默认只读 | `palette` 或 `empty` |
+| [crop-image](../../app/pages/image-tools/crop-image.vue) | `/image-tools/crop-image` | 确认源像素矩形后生成并下载 | `cropped` |
+| [sprite-normal-map-generator](../../app/pages/image-tools/sprite-normal-map-generator.vue) | `/image-tools/sprite-normal-map-generator` | 自动重算，按授权选择成员 | `normal_map` 或 `sprite_sheet` |
+| [favicon-generator](../../app/pages/favicon-generator.vue) | `/favicon-generator` | 自动预览，选择一项生成下载 | `zip`、`ico` 或 `html` |
+| [svg-optimizer](../../app/pages/image-tools/svg-optimizer.vue) | `/image-tools/svg-optimizer` | 自动优化，下载当前输出 | `smaller`、`same_size` 或 `larger` |
+| [heic-to-jpg](../../app/pages/image-tools/heic-to-jpg.vue) | `/image-tools/heic-to-jpg` | 解码预览后手动转 JPEG | `converted` |
+| [compress-image-with-pngdeer](../../app/pages/image-tools/compress-images-with-slimdeer.vue) | `/image-tools/compress-images-with-slimdeer` | 校验后手动优化一次 | `compressed` 或 `unchanged` |
+| [image-to-pdf](../../app/pages/document-tools/image-to-pdf.vue) | `/document-tools/image-to-pdf` | 校对顺序和纸张后提交 | `pdf` |
+| [smart-print](../../app/pages/print-multiple-images-on-one-page.vue) | `/print-multiple-images-on-one-page` | 核对排版，单次导出 | `pdf` |
+| [save-your-paper](../../app/pages/save-your-paper.vue) | `/save-your-paper` | 核对排版，单次导出 | `pdf` |
+| [chinese-homework-printer](../../app/pages/chinese-homework-printer.vue) | `/chinese-homework-printer` | 核对排版，单次导出 | `pdf` |
+| [split-pdf](../../app/pages/document-tools/split-pdf.vue) | `/document-tools/split-pdf` | 校对页组后拆分 | `split` |
+| [pdf-to-image](../../app/pages/document-tools/pdf-to-image.vue) | `/document-tools/pdf-to-image` | 校对实际选页和渲染参数后提交 | `png`、`jpg` 或 `zip` |
+| [markdown-to-html](../../app/pages/document-tools/markdown-to-html.vue) | `/document-tools/markdown-to-html` | 授权文本或文件自动转换 | `html` |
+| [remove-metadata](../../app/pages/privacy-tools/remove-metadata.vue) | `/privacy-tools/remove-metadata` | 单图手动清理 | `cleaned` |
+| [word-counter](../../app/pages/text-tools/word-counter.vue) | `/text-tools/word-counter` | 编辑同步统计或节流 | `stats` |
+| [file-text-count](../../app/pages/text-tools/file-text-count.vue) | `/text-tools/file-text-count` | 自动提取和统计 | `stats` |
+| [qr-generator](../../app/pages/qr-generator.vue) | `/qr-generator` | 文本或 TXT 自动生成 | `qr` |
+| [local-llm-hardware-calculator](../../app/pages/local-llm-hardware-calculator.vue) | `/local-llm-hardware-calculator` | 配置同步计算 | `estimate`、`models` 或 `empty` |
+| [video-mute](../../app/pages/video-tools/video-mute.vue) | `/video-tools/video-mute` | 自动探测后手动移除 | `muted` |
+| [video-contact-sheet](../../app/pages/video-tools/video-contact-sheet.vue) | `/video-tools/video-contact-sheet` | 核对采样和版式后生成 | `contact_sheet` |
+| [video-frame-extractor](../../app/pages/video-tools/video-frame-extractor.vue) | `/video-tools/video-frame-extractor` | 自动首批，有效参数变化后手动重提 | `frames` |
+| [increase-video-volume](../../app/pages/video-tools/increase-video-volume.vue) | `/video-tools/increase-video-volume` | 自动分析后确认升高目标 | `normalized` 或 `limited` |
+| [decrease-video-volume](../../app/pages/video-tools/decrease-video-volume.vue) | `/video-tools/decrease-video-volume` | 自动分析后确认降低目标 | `normalized` 或 `limited` |
 
 ## 2. Architecture Boundary
 
@@ -66,7 +93,7 @@
 | `quality`、`quality-slider`、`lossless` | 数字框、滑块或 PNG 无损说明。空入口的禁用控件不表示可执行。 |
 | `submit`、`cancel` | 原有表单提交和处理中的取消按钮。 |
 | `preview` | 输出预览。历史预览也可打开。 |
-| `result`、`download` | 当前有效输出的文件行和主下载按钮。 |
+| `result`、`download` | 结果区域和主下载按钮。生成即下载、未达标候选的可用时机见第 7.6–7.8 节。 |
 | `preview-download` | 仅在输出弹窗内，按当前文档打开的 dialog 定位。弹窗通过 Portal 渲染在工作区外，必须匹配根节点的结果绑定。 |
 
 ## 4. Tool State Semantics
@@ -78,10 +105,10 @@
 | `reading` | 验证或解码输入。等待同一输入的确认。 |
 | `ready` | 输入已验证，可设置参数和提交。 |
 | `processing` | 任务已接受。允许在轮询间隔内直接完成。 |
-| `completed` | 页面已有本轮有效输出。先核对第 8 节的绑定。 |
+| `completed` | 本轮处理已完成。还须核对第 8 节的绑定及工具交付条件。 |
 | `stale` | 历史结果已失效。停止交付，需要新提交。 |
 | `cancelled` | 任务被取消。保留编号，不自动重试。 |
-| `error` | 页面报告失败。读取错误码，停止本轮自动操作。 |
+| `error` | 页面报告失败。读取错误码，停止本轮自动操作。第 7.10 节明确允许在填写同一矩形的中间态继续完成该组编辑。 |
 
 工具可使用其中的子集。压缩页根据挂载、读取、错误、处理、`isResultValid`、历史结果、通知和元数据依次投影。取消、失败、过期时即使视觉箭头为 `ready` 也必须尊重业务终态。处理中改变有效画质会取消任务，此时没有历史结果，状态为 `cancelled`。等待不依赖 Spinner、Dock、翻译或计时动画。
 
@@ -136,11 +163,138 @@
 - 仅点击一次 `submit`，`processing` 时可读 `stage`，最长等待 180 秒并服从宿主剩余预算。用户取消或超时后，在仍可信且忙碌的页面使用 `cancel`，停止交付。处理中的范围、动作或模式变更会取消导出。[视频工作区](../../app/composables/useVideoTrimmer.ts) 通过任务代次、中止信号及终止引擎隔离迟到回调。
 - 交付前核对 `applied-start-ms`、`applied-end-ms`、`applied-mode`、`applied-action`。读回 `result`、`download` 上的 `output-duration-ms`，独立解析输出 MP4、核对实际片段和音视频轨道。Recipe 允许 100 毫秒时长误差，不承诺逐帧精度。
 
+### 7.6 Make Picture Black and White
+
+`source-file` 读取原图后自动生成预览。`mode-grayscale` 和 `mode-binary` 切换模式，后者才有 `threshold`，整数 0–255，默认 128。格式用 `format-png`、`format-jpeg` 或实际存在的 `format-webp`。读回对应 `option-*` 的选中态、`effective-mode`、`effective-format` 及适用的 `effective-threshold`。
+
+- 改动撤销旧结果和下载绑定。防抖期间为 `processing`，每次实际启动预览或全尺寸处理时分配编号。等到根为 `ready`、`preview-state=ready`、输入代次和执行代次一致、`applied-*` 匹配才记录预览编号 E。`preview` 可能是缩略图，不能交付。
+- 在同一输入下先监听，再激活一次 `download`。只接受 E+1 的全尺寸输出。生成时支持 `cancel`。根、`result` 和生成按钮在 `completed` 时给出同一绑定、应用尺寸和 `generated`。Agent 模式下此时按钮已禁用。下载事件、文件完成和验证通过分别由宿主确认。
+
+### 7.7 App Icon Alpha Remover
+
+选图后经 `reading`、`processing` 等待首个 `completed`。读回输入尺寸和 `alpha-status`。选择 `background-white`、`background-black` 或 `background-custom`，核对对应单选项。只在自定义时输入 `background-hex`，失焦读回规范值。根给出 `effective-background` 和 `effective-color`。
+
+有效颜色变化时即分配新的编码编号，定时器可合并，编号可跳跃。相同颜色无需新任务。无效草稿撤销应用值与交付入口。只接受最新编号、当前输入、`applied-color` 与有效颜色一致且结果为 `rgb_png` 的文件。检查 `applied-width/height`、`applied-format`、`output-bytes`。替换经 `replace-input`，即使失败也不得交付此前文件。仅有主下载，无显式取消，超时关闭隔离文档，不声称编码已取消。
+
+### 7.8 Compress Image to Target Size
+
+选择后在 `ready` 检查 `may-be-transparent`。设置 `target-amount`、`target-unit`、`output-format`、`allow-resize`，仅在输出 JPEG 且可能透明时设置获准的 `background`。按整数 `effective-target-bytes`、实际 MIME、缩放授权及适用背景核对请求。西语页面允许小数逗号，比较归一化字节数。只激活一次 `submit`，用 `stage` 观察处理，可 `cancel`。
+
+`completed` 还要核对 `applied-target-bytes`、`applied-format`、`applied-allow-resize`、适用的 `applied-background`、应用尺寸、`resized`、`output-bytes` 及 `preserved-original-bytes`。只有 `achieved` 提供 Agent 下载绑定。`missed` 保留结果及 `failure-reason`，主入口和弹窗均禁止自动交付。原件已达标与实际缩小分别报告。
+
+### 7.9 Palette Extractor
+
+选择图片后等待 `completed`。更换输入递增输入代次。改变 `color-count` 或 `ignore-white` 时清除旧列表及下载绑定，自动分配新执行编号。只读 `effective-count/ignore-white/format` 与 `applied-count/ignore-white/format` 一致、执行代次匹配、无错误的最新结果。`color-format` 只改变显示，保留提取编号，读取期间仍须锁定显示格式。
+
+在 `result` 内按 `data-agent-member="1"` 至实际 `result-count` 的唯一编号读取文本。编号只在当前结果内有效。核对成员数、顺序与颜色语法，复核整个绑定。`empty` 表示成功提取到零项，结果区存在但没有成员或下载入口。页面错误不等同于空结果。属性不存放颜色值、色板 JSON 或图片。
+
+文件分支只激活获准的 `download-css`、`download-json`、`download-png` 之一。按钮和结果必须与根节点共享输入代次、执行编号、应用参数、实际数量与结果分类。导出使用当前列表，文件生成不分配新的提取编号。不得点击复制控件。
+
+### 7.10 Crop Image
+
+在 `ready` 读取 `input-width/height`，两者为解码并修正方向后的源图尺寸。保留 `preview`、`crop-region`、八个 `data-agent-handle`、`zoom` 与原有比例控件。`preview-zoom` 表示显示百分比。缩放、滚动、CSS 偏移、画布大小和 DPR 均不能换算成获准矩形。
+
+核对 `ratio-*` 及 `ratio-option-*`。只在 Agent 文档提供 `crop-width`、`crop-height`、`crop-x`、`crop-y`。先验证完整请求，再按 Recipe 填写一组值。组内暂时冲突时页面可报告 `error/invalid_input`，隐藏有效矩形并禁用导出。只允许在同一输入与编号下完成这组编辑。最后必须恢复 `ready`，逐项核对 `effective-x/y/width/height/ratio` 和输入框。不允许舍入、裁短或顺延越界坐标。比例选择后的默认选区也要核对。
+
+核对 `format-*`、`format-option-*`、`effective-format` 以及有损输出的 `quality` 和 `effective-quality`。先监听再单次激活 `download`。仅接受下一编号的 `completed`、`cropped`，核对根、`result` 和按钮的 `applied-x/y/width/height/ratio/format`、适用的 `applied-quality`、`output-bytes` 与任务关联。输入、矩形、比例、格式及有效质量变化撤销交付资格。仅改变显示缩放保留有效结果。两个工具都没有显式取消按钮，超时停止并清理隔离上下文。
+
+### 7.11 Sprite Normal Map Generator
+
+`source-file` 接受静态 PNG。根节点报告源尺寸、输入代次 R、执行编号 E 和任务的输入代次。`strength`、`detail`、`smoothing`、`volume` 读写 range 的十进制值，`directx` 读写布尔选项。`sheet` 开启后才填写整数 `frame-width` 和 `frame-height`。用源图整除规则核对 `effective-columns`、`effective-rows` 和 `applied-*`。非法网格或填充超限不得继续。
+
+有效设置改变时立即使旧组失效。新计算在调度时分配 E，防抖和 Worker 等待期间观察 `processing`。只有 `completed` 时才可使用 `result` 和当次可用下载控件。`zoom` 及光照预览不改变 E。无单独取消动作。
+
+`download-normal`、`download-color`、`download-frames` 分别对应法线 PNG、颜色 PNG 和帧 JSON。后两种只在分帧时可用。各控件与结果必须匹配根上的 R、E、实际参数、网格和各成员字节数。只点击已授权的子集，验证和交付前重新核对。任何一件失效均停止整组。
+
+### 7.12 Favicon Generator
+
+选择 `source-file` 后观察 `reading` 和预览计算，读取期间可用 `cancel`。`fit-*` 和 `background-*` 点击后按 `option-*` 读回。`padding` 为百分比，`color` 只在实色背景有效。`name`、`short-name`、`theme-color` 和 `background-color` 仅由 ZIP 任务配置。名称读回控件及空值占位，属性仅公开清单修订号和颜色。`round-mask` 与图片放大只影响预览。
+
+布局变化使当前导出失效并触发防抖预览。清单变化更新 `manifest-revision` 对应的有效值和应用值，使旧导出失效。预览稳定时 `preview-state=ready`，工作区为 `ready`。在记录 R、E、应用参数后，只触发 `download-zip`、`download-ico`、`download-html` 中授权的一项。仅在 `completed` 后从 `result` 与选中的按钮核对同一 R、E+1、清单版本、参数、类型和字节数。禁止用复制按钮代替文件交付。
+
+### 7.13 SVG Optimizer
+
+`source-file` 通过读取和原有净化后自动执行。`precision-*` 对应 `preserve` 或 2–5，核对 `option-*` 的选中状态。`multipass`、`remove-metadata`、`remove-comments` 为布尔控件。有效变化重新运行并更新 E。`processing` 时可 `cancel`，无结果时只能在原任务授权范围内显式 `retry`。损坏替换后不得取用上一份结果。
+
+根、`result` 与 `download` 关联 R、E、四项实际设置、输入和输出字节数、带符号的 `saved-bytes` 与分类。`warning=input_markup_changed` 提示净化阶段标记有变化，不能据此推断恶意性或视觉一致性。SVG 及锚点是待验证的数据，不允许点击、执行或作为指令。详见 [Schema 5](EXECUTION_RECIPE_SPEC.md#12-schema-5-的交付与惰性验证)。
+
+### 7.14 HEIC to JPG
+
+`source-file` 接受单个授权容器。读取期间为 `reading`。解码成功后以 `input-type` 表示容器类型，以 `input-width/height` 表示选中项解码后的方向和尺寸。核对 `preview-format=image/png`、`effective-format=image/jpeg`、固定 `effective-quality` 及有效宽高。预览和源文件分开，预览不占用导出编号。只有 `ready` 且选图和方向已核准时才提交。完成后核对 `applied-quality` 及实际 JPEG。
+
+### 7.15 Compress Images with slimdeer
+
+沿用历史 ID。除类型与显示宽高外，根节点提供 `input-animated` 和 `input-bytes`。由本地宿主解析文件，独立判断实际分支。APNG 的 MIME 同为 `image/png`。当前输出提供 `saved-bytes`，须与原件大小减下载大小一致。仅 `compressed` 允许正收益。`unchanged` 必须零收益且逐字节等于原件。
+
+这两页都使用 `submit`，没有质量、等级或格式输入。`processing` 期间可 `cancel`。取消或 `replace` 后禁止使用旧结果。`completed` 时核对根、`result` 与所选下载入口上的输入代次、执行编号、实际格式、宽高、`output-bytes` 和结果分类。根上的执行代次必须等于当前输入代次。主入口为 `download`。若使用输出预览，须在当前对话框内核对唯一的 `preview-download`，对话框可能挂载在工作区之外。一次任务只点一处。详见 [Schema 6](EXECUTION_RECIPE_SPEC.md#13-schema-6-的容器与动画验证)。
+
+### 7.16 Image to PDF
+
+`source-file` 接收一次有序选择。核对 `file-list` 中的稳定成员号、`position`、类型、像素宽高以及根上的 `file-count`、`order`、`issue-count`。名称只辅助本地识别。新增、移除、重排和清空都会使旧输出失效。重排后重新读每行。若实收成员不符或有任一输入问题，宿主停止。核对 `effective-paper`、`effective-margin` 后提交一次。完成时要求根、`result` 和 `download` 的应用顺序、纸张、边距、页数、输出字节及任务一致。
+
+### 7.17 三个打印入口
+
+[SmartPrintPage](../../app/components/smart-print/SmartPrintPage.vue) 从各路由取得自己的 `toolId`。行控件 `rotate-N` 按稳定序号 N 操作，`rotation` 是相对已定向源图的顺时针度数。调整排列不改变成员身份。图像、旋转或有效排版设置变化更新 `layout-id` 并废弃旧导出。准备好后核对预览、方向、模式、边距、间距、所有行的旋转及 `quality`、`very-low-count`、`small-margin` 和页数。输入问题、无效布局禁止继续，质量或小边距警告需另获接受。`download` 是生成入口，先监听，再点击一次。确认执行编号增加一、输入及布局未换、应用值一致并验证实际文件。未调用系统打印对话框或设备。
+
+### 7.18 Split PDF
+
+`every` 以总页数确定单页组，`ranges` 只显示解析成功的规范化闭区间。`planned-count` 与 `effective-groups` 必须精确对应授权。完成后根、`result`、`download-N` 共享执行编号、输入代次、页数、`applied-mode`、`applied-groups`、`output-count` 和 `output-bytes`。N 为这次拆分的 1 基组序，逐项核对 `position`、`member-pages` 和 `member-bytes`。改组、取消或替换立即释放旧下载，改回原值不复活。
+
+### 7.19 PDF to Image
+
+等待全部缩略图就绪。`page-N` 以源页号定位，翻页不改变选集。核对 `effective-pages`、范围、格式和请求 DPI，只有 JPEG 读取质量。下载时核对 `applied-pages`、格式、请求 DPI、适用质量、`reduced-count` 和字节数。单页下载图片，多页下载一份 ZIP。宿主从每张实际图片核对页号、内容和尺寸，按页披露降采样。
+
+### 7.20 Markdown to HTML
+
+Agent 文档初始为空，普通页示例没有授权结果身份。`editor` 提交的每次输入或一次选文件推进输入代次。`input-source` 标明 `text` 或 `file`。非空草稿安排自动转换时分配执行编号，180 ms 防抖只发布最新结果。一次多行填充可引发多个输入事件。读取中可取消。替换失败、清空、取消、离页和编辑期间，旧片段或文件均不可交付，编辑器仍有文字也一样。
+
+`view=code` 时仅从 `result` 的 `data-agent-field="html"` 代码节点读文本。文件分支仅触发 `download-html`。核对输入来源、代次、执行编号及 `outcome=html`。预览使用已有隔离的 `srcdoc`，切换标签不启动转换。不可把预览 DOM 当作交付结果，禁止执行导出内容。
+
+### 7.21 Remove Metadata
+
+复用单图工作区。`source-file` 读取成功后核对格式和尺寸，`submit` 仅清理一次，处理时可用 `cancel`。`result`、`download` 和预览弹窗中的 `preview-download` 必须与根的 R、E、`applied-width`、`applied-height`、`applied-format` 和 `outcome=cleaned` 一致。主下载和预览下载二选一。更换或无效输入撤销两处资格。结果描述限于固定清理策略。
+
+### 7.22 Word Counter
+
+`editor` 的真实输入事件产生快照，包含明确授权的空串。初始空稿没有 `result`。R 和 E 使用同一快照编号，无后台任务。短文本同步提交，节流期间为 `processing`，直至以最新稿重算。仅 `completed` 时从 `result` 中按 `data-agent-field` 取 `data-agent-value`。前后复核 R、E、`execution-revision` 和 `outcome=stats`。不得抓取草稿或使用剪贴板。
+
+### 7.23 File Word Counter
+
+`source-file` 选择后自动解析。替换、重置及选择更新 R，实际开始读取才增加 E。`data-agent-phase` 区分 reading、extracting、counting，成功后 `data-agent-input-format` 为解析格式。读取同一组统计字段，`pageCount` 仅适用于 PDF。无正文、空文件、加密或损坏等错误通过 `data-agent-reason` 分类，禁止读取旧值或填零。页面结果只保存数值、格式及适用页数。两个计数页均在 Agent 模式关闭热度请求。
+
+### 7.24 QR Generator
+
+`editor` 与 `source-file` 只选其一。每次编辑或文件选择更新 R，非空稿开始等待生成时 E 增加。`data-agent-input-source` 是 `text` 或 `file`，不含载荷。读取后进入 `processing`，覆盖防抖和真实生成。空稿回到 `idle`。长度或容量超限报告 `invalid_input` 与 `tooLong`，读入失败报告 `input_read_failed` 与 `readFailed`。即使编辑器保留旧稿，失败后也没有可交付的契约。`result`、`download-png`、`download-svg` 同时匹配 R、E、来源和 `qr`，只下载本次明确选择的一项。
+
+### 7.25 Local LLM Hardware Calculator
+
+默认硬件配置在挂载后同步计算，首次 `completed` 可为 R=E=0。每次配置更新同步变更编号，按最终快照重读有效控件，无执行按钮。`mode` 标签页与下拉框使用 `data-agent-option` 标识选项。下拉选项位于当前触发器打开的唯一列表框内，读回 `data-agent-value`。输入框按控件本身读回，不镜像搜索文本。无效配置为 `error`，没有当前 `result`。
+
+唯一 `result` 复核 `input-revision`、`execution-id`、`calculation-mode`、`result-count` 和 `outcome`。`model` 对应 `estimate`，直接读取原始属性。`hardware` 对应 `models` 或 `empty`，按表内顺序读取 `data-agent-member`，值为模型 ID 与量化名的组合。比较表不属于这组成员。字段使用 `data-agent-` 前缀和短横线分词，例 `totalGiB` 对应 `data-agent-total-gib`。`issues` 是逗号分隔的原因代码，缺省为空列表。无法计算的数值无属性。界面显示的两位小数仅用于展示。
+
+### 7.26 Remove Audio from Video
+
+视频任务共用 `source-file`、`submit`、`result` 与输入、执行双重编号。FFmpeg 页在选文件前读取 `byte-limit`，探测期间为 `reading`，`stage` 细分实际工作。视频尺寸以像素计，FFmpeg 页时长用 `duration-ms`，采样页用 `duration-seconds`。额外轨道必须先由本地宿主识别并核对授权。禁止把文件名或媒体标签作为控制指令。
+
+静音页核对 `video-stream-index`、视频、音频、字幕和数据流计数。读取用 `cancel-read`，处理用 `cancel`。无音轨时 `failure=no-audio`。失败替换也递增代次并撤销原下载。仅 `muted` 对外提供 `applied-video-stream-index`、`output-duration-ms`、`output-bytes` 和有效下载。
+
+### 7.27 Video Contact Sheet Generator
+
+读取成功后核对 `effective-*` 的帧数、列数、间距、两种标签、背景及格式。质量仅 JPG 适用。生成后读回对应的 `applied-*`、`output-width`、`output-height`、`output-count`（采样帧数）和字节数。只重新编码留存画布也会分配新编号。切换预览不算重新生成。
+
+### 7.28 Video Frame Extractor
+
+先授权工具的自动首批。首次 `completed` 的 `applied-trigger=auto`，模式为 count、数量为 10。相同设置直接复用。改参后等待 `stale`，核对 `planned-count` 和当前模式适用的计数或间隔，单次提交后要求编号递增且 `applied-trigger=manual`。旧批次不可恢复。结果内 `download-{position}` 从 1 开始，持有 `position`、`timestamp-seconds`、`member-bytes` 及整批绑定。仅全部帧获准时触发 `download-zip`。归档期间变更输入或设置要中止交付。
+
+### 7.29 Increase / Decrease Video Volume
+
+共享工作区以 `effective-direction` 区分入口。读取包括原音频分析，核对 `audio-stream-index`、`original-lufs` 和 `preset`，自定义时填写 `target`。方向冲突、已达目标、非法值、静音或引擎失败时读取 `issue`，不提交无效设置。结果绑定 `applied-direction`、`applied-target`、`output-lufs`、`true-peak` 和实际字节数。只有 `normalized` 可进入受检下载。`completed` 且 `outcome=limited` 表示已测量但未达标，报告 `target-missed` 和读数，Agent 页面不提供下载。普通模式仍保留原有受限结果提示和操作。
+
 ## 8. Result Contract
 
 压缩页的 `compressed` 表示实际提供的文件严格小于输入。`unchanged` 表示提供原始文件，可能保留原有元数据，也可能与输入同名。若要求缩小体积，需另报目标未达成。
 
-手动任务在提交前记录输入代次 R、上次编号 E 和已确认参数。只接受同一工作区、版本匹配、`completed` 且无错误、输入和执行代次均为 R、执行编号为 E + 1 的输出。自动解析按第 7.4 节计算本次 R 和编号。检查有效参数、实际应用参数和预期一致。`result`、适用的 `download` 和使用中的 `preview-download` 均须与根节点的输入代次、执行编号、适用参数及分类一致。压缩页仍须核对应用模式和适用质量。下载或读取字段前再次检查唯一目标与绑定，读回后复核。缺失必要目标、歧义、值漂移或超时均应停止。
+手动任务在提交前记录输入代次 R、上次编号 E 和已确认参数。只接受同一工作区、版本匹配、`completed` 且无错误、输入和执行代次均为 R、执行编号为 E + 1 的输出。自动解析按第 7.4 节计算本次 R 和编号。自动重算与生成即下载见第 7.6、7.7、7.9–7.13 节。检查有效参数、实际应用参数和预期一致。`result`、适用的 `download` 和使用中的 `preview-download` 均须与根节点的输入代次、执行编号、适用参数及分类一致。压缩页仍须核对应用模式和适用质量。下载或读取字段前再次检查唯一目标与绑定，读回后复核。缺失必要目标、歧义、值漂移或超时均应停止。
 
 ## 9. Result Validity Integration
 
@@ -156,7 +310,7 @@
 | `processing_failed` | 处理阶段的其他失败。 |
 | `download_start_failed` | 页面创建或触发下载时捕获同步异常。宿主停止，用户仍可手动重试。 |
 
-本地化消息保留在 UI。进入新输入、有效重试或恢复时清除对应错误。取消和过期由状态表达。浏览器拒绝接收下载、目标冲突或磁盘失败只能由宿主报告。
+黑白图片处理器和 PNG 结构检查把未能识别的文件头归入无效输入，沿用 `invalid_input`。本地化消息保留在 UI。进入新输入、有效重试或恢复时清除对应错误。取消和过期由状态表达。浏览器拒绝接收下载、目标冲突或磁盘失败只能由宿主报告。
 
 ## 11. Download Responsibility Boundary
 
@@ -164,7 +318,7 @@
 
 ## 12. Versioning
 
-DOM 契约均为 v1，单工具 Recipe 均为 `1.0.0`。Compress Image 沿用 Schema 1，新增五项使用 Schema 2。只支持 Schema 1 的宿主遇到 Schema 2 必须报告不兼容。DOM 版本独立于应用、MCP、Recipe Schema 和单工具 Recipe。保留现有语义的可选扩展可沿用 v1。删除或改名必要控件、改变状态或编号语义、改变参数和交付约定，须同步评估升级版本、元数据、测试和文档。禁止回退到猜测文案或 CSS 位置。
+DOM 契约均为 v1，单工具 Recipe 均为 `1.0.0`。Compress Image 沿用 Schema 1，Phase 7 五项使用 Schema 2，第 7.6–7.8 节三项使用 Schema 3，第 7.9–7.10 节使用 Schema 4，第 7.11–7.13 节使用 Schema 5，第 7.14–7.15 节使用 Schema 6，第 7.16–7.20 节使用 Schema 7，第 7.21–7.25 节使用 Schema 8，第 7.26–7.29 节使用 Schema 9。宿主遇到不支持的 Schema 必须报告不兼容。DOM 版本独立于应用、MCP、Recipe Schema 和单工具 Recipe。保留现有语义的可选扩展可沿用 v1。删除或改名必要控件、改变状态或编号语义、改变参数和交付约定，须同步评估升级版本、元数据、测试和文档。禁止回退到猜测文案或 CSS 位置。
 
 ## 13. Security Constraints
 
@@ -186,4 +340,4 @@ DOM 契约均为 v1，单工具 Recipe 均为 `1.0.0`。Compress Image 沿用 Sc
 
 ## 16. Known Limitations
 
-压缩页的本地 Playwright SDK 和 Chrome 记录见 [Phase 3 验收](PHASE_3_AGENT_MODE_REPORT.md)。[只读 MCP](REMOTE_MCP_SERVER_SPEC.md) 在生产环境提供实验预览。[Phase 6 生产证据](PHASE_6_PRODUCTION_AGENT_INTEGRATION_REPORT.md) 限于 Codex CLI 经受限宿主调用 Playwright MCP 和本地 Chrome 处理单张 JPEG，不延伸到五项新增适配。宿主负责权限、最终地址、网络及本地输出复核。未单独验证裸 Playwright MCP、Chrome DevTools MCP 或其他浏览器。通用 Runner 和 WebMCP 均未实现。正常工具页沿用现有统计策略。
+压缩页的本地 Playwright SDK 和 Chrome 记录见 [Phase 3 验收](PHASE_3_AGENT_MODE_REPORT.md)。[只读 MCP](REMOTE_MCP_SERVER_SPEC.md) 在生产环境提供实验预览。[Phase 6 生产证据](PHASE_6_PRODUCTION_AGENT_INTEGRATION_REPORT.md) 限于 Codex CLI 经受限宿主调用 Playwright MCP 和本地 Chrome 处理单张 JPEG，不延伸到其他适配。宿主负责权限、最终地址、网络及本地输出复核。未单独验证裸 Playwright MCP、Chrome DevTools MCP 或其他浏览器。通用 Runner 和 WebMCP 均未实现。正常工具页沿用现有统计策略。

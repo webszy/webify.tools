@@ -5,12 +5,13 @@ import { formatImageBytes, imageCompressionError, readCompressionImageMetadata }
 import type { CompressionImageMetadata, ImageCompressionMimeType } from '~/processing/image-compression/types'
 
 type Settings =
+  | { kind: 'metadata' }
   | { kind: 'resize', width: number | null, height: number | null }
   | { kind: 'convert', mimeType: ImageCompressionMimeType }
 
 type Execution = CompressionImageMetadata & { id: number, inputRevision: number }
 
-// Resize and Convert share the same single-file picker, decoder, preview and processor.
+// Resize, Convert and Remove Metadata share the same single-file picker, decoder, preview and processor.
 export function useImageTransformWorkspace(
   settings: () => Settings,
   dimensions?: { apply: (info: CompressionImageMetadata) => void, reset: () => void },
@@ -39,6 +40,7 @@ export function useImageTransformWorkspace(
     const info = metadata.value
     if (!info) return
     const options = parameters.value
+    if (options.kind === 'metadata') return info
     if (options.kind === 'convert') return { ...info, mimeType: options.mimeType }
     if (options.width && options.height) return { width: options.width, height: options.height, mimeType: info.mimeType }
   })
@@ -82,7 +84,7 @@ export function useImageTransformWorkspace(
       ...applied.value,
       'data-agent-input-revision': task.inputRevision,
       'data-agent-execution-id': task.id,
-      'data-agent-outcome': parameters.value.kind === 'resize' ? 'resized' : 'converted',
+      'data-agent-outcome': ({ resize: 'resized', convert: 'converted', metadata: 'cleaned' })[parameters.value.kind],
     }
   })
   const workspaceBinding = computed(() => ({
@@ -203,9 +205,10 @@ export function useImageTransformWorkspace(
     invalidated.value = undefined
     execution.value = { id: (execution.value?.id ?? 0) + 1, inputRevision: inputRevision.value, ...options }
     const { width, height, mimeType } = options
-    await output.runTransform(parameters.value.kind === 'resize'
-      ? { kind: 'resize', file: file.value, width, height }
-      : { kind: 'convert', file: file.value, mimeType })
+    const kind = parameters.value.kind
+    if (kind === 'metadata') await output.runTransform({ kind, file: file.value })
+    else if (kind === 'resize') await output.runTransform({ kind, file: file.value, width, height })
+    else await output.runTransform({ kind, file: file.value, mimeType })
   }
 
   function cancelTransform() {

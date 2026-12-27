@@ -1,0 +1,437 @@
+{
+  "schemaVersion": "5",
+  "recipeVersion": "1.0.0",
+  "toolId": "sprite-normal-map-generator",
+  "contractVersion": "1",
+  "executionMode": "local-browser",
+  "page": {
+    "path": "/en/image-tools/sprite-normal-map-generator",
+    "locale": "en",
+    "locales": [
+      "en",
+      "zh-cn",
+      "zh-tw",
+      "ja",
+      "es"
+    ],
+    "mode": "agent"
+  },
+  "requiredCapabilities": [
+    "isolatedLocalBrowser",
+    "restrictedNetwork",
+    "authorizedFileSelection",
+    "domAttributes",
+    "formControls",
+    "downloadEvents",
+    "exclusiveLocalSave",
+    "fileReadBack",
+    "imageDecode",
+    "boundedWait",
+    "stagedDownload",
+    "pngStructure",
+    "artifactGroup",
+    "spriteConsistency"
+  ],
+  "inputs": {
+    "file": {
+      "type": "authorizedLocalFile",
+      "count": 1,
+      "staticOnly": true,
+      "minBytes": 1,
+      "mimeTypes": [
+        "image/png"
+      ],
+      "maxBytes": 67108864,
+      "checkCrc": true,
+      "maxPaddedPixels": 4194304,
+      "padding": "spriteSmoothingF32"
+    }
+  },
+  "parameters": {
+    "strength": {
+      "type": "decimal",
+      "min": 0,
+      "max": 8,
+      "default": 1.5,
+      "step": 0.05,
+      "precision": 2,
+      "unit": "unitless",
+      "offStep": "reject"
+    },
+    "detail": {
+      "type": "decimal",
+      "min": 0,
+      "max": 8,
+      "default": 6,
+      "step": 0.05,
+      "precision": 2,
+      "unit": "unitless",
+      "offStep": "reject"
+    },
+    "smoothing": {
+      "type": "decimal",
+      "min": 0.6,
+      "max": 8,
+      "default": 0.6,
+      "step": 0.05,
+      "precision": 2,
+      "unit": "unitless",
+      "offStep": "reject"
+    },
+    "volume": {
+      "type": "decimal",
+      "min": 0,
+      "max": 8,
+      "default": 1.15,
+      "step": 0.05,
+      "precision": 2,
+      "unit": "unitless",
+      "offStep": "reject"
+    },
+    "directx": {
+      "type": "boolean",
+      "default": false
+    },
+    "sheet": {
+      "type": "boolean",
+      "default": false
+    },
+    "frameWidth": {
+      "type": "integer",
+      "min": 1,
+      "step": 1,
+      "unit": "px",
+      "when": "sheet",
+      "requiredWhenApplicable": true,
+      "mustDivideSource": true,
+      "max": "inputWidth"
+    },
+    "frameHeight": {
+      "type": "integer",
+      "min": 1,
+      "step": 1,
+      "unit": "px",
+      "when": "sheet",
+      "requiredWhenApplicable": true,
+      "mustDivideSource": true,
+      "max": "inputHeight"
+    },
+    "members": {
+      "type": "list",
+      "allowed": [
+        "normal",
+        "color",
+        "frames"
+      ],
+      "minItems": 1,
+      "maxItems": 3,
+      "unique": true,
+      "explicitConsent": true
+    }
+  },
+  "steps": [
+    {
+      "action": "check_permissions",
+      "input": "file",
+      "output": "separateDirectory",
+      "budgets": [
+        "bytes",
+        "pixels",
+        "time",
+        "outputBytes"
+      ],
+      "require": [
+        "requestedMembersOnly",
+        "totalOutputBudget",
+        "exactDecimalSteps",
+        "validSheetGrid",
+        "paddedPixelBudget"
+      ]
+    },
+    {
+      "action": "navigate",
+      "redirects": false,
+      "timeoutMs": 45000
+    },
+    {
+      "action": "wait_for",
+      "state": "idle",
+      "require": [
+        "uniqueRoot",
+        "knownVersion",
+        "agentMode",
+        "noResult"
+      ],
+      "remember": [
+        "workspace",
+        "inputRevision",
+        "executionId"
+      ],
+      "timeoutMs": 30000
+    },
+    {
+      "action": "select_files",
+      "target": "source-file",
+      "input": "file",
+      "trigger": "automatic"
+    },
+    {
+      "action": "wait_for",
+      "state": "completed",
+      "whileState": [
+        "reading",
+        "processing"
+      ],
+      "timeoutMs": 90000,
+      "require": [
+        "nextInputRevision",
+        "nextExecutionId",
+        "matchingExecutionRevision",
+        "matchingMime",
+        "matchingDimensions",
+        "noError"
+      ],
+      "remember": [
+        "inputRevision",
+        "executionId",
+        "inputWidth",
+        "inputHeight"
+      ]
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "strength",
+      "target": "strength",
+      "commit": "rangeInput",
+      "trigger": "onEffectiveChange"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "detail",
+      "target": "detail",
+      "commit": "rangeInput",
+      "trigger": "onEffectiveChange"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "smoothing",
+      "target": "smoothing",
+      "commit": "rangeInput",
+      "trigger": "onEffectiveChange"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "volume",
+      "target": "volume",
+      "commit": "rangeInput",
+      "trigger": "onEffectiveChange"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "directx",
+      "target": "directx",
+      "commit": "select",
+      "trigger": "onEffectiveChange"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "sheet",
+      "target": "sheet",
+      "commit": "check",
+      "trigger": "onEffectiveChange"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "frameWidth",
+      "target": "frame-width",
+      "commit": "blur",
+      "when": "sheet",
+      "trigger": "onEffectiveChange"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "frameHeight",
+      "target": "frame-height",
+      "commit": "blur",
+      "when": "sheet",
+      "trigger": "onEffectiveChange"
+    },
+    {
+      "action": "verify",
+      "readBack": [
+        "effectiveStrength",
+        "effectiveDetail",
+        "effectiveSmoothing",
+        "effectiveVolume",
+        "effectiveDirectx",
+        "effectiveSheet"
+      ],
+      "whenSheet": [
+        "effectiveFrameWidth",
+        "effectiveFrameHeight",
+        "effectiveColumns",
+        "effectiveRows"
+      ],
+      "require": [
+        "sameInputRevision",
+        "confirmedParameters",
+        "validSheetGrid",
+        "paddedPixelBudget"
+      ],
+      "remember": [
+        "executionId"
+      ]
+    },
+    {
+      "action": "wait_for",
+      "state": "completed",
+      "whileState": "processing",
+      "timeoutMs": 90000,
+      "require": [
+        "sameInputRevision",
+        "latestExecutionId",
+        "matchingExecutionRevision",
+        "confirmedParameters",
+        "matchingAppliedParameters"
+      ]
+    },
+    {
+      "action": "verify",
+      "targets": [
+        "result"
+      ],
+      "require": [
+        "requestedMembersOnly",
+        "totalOutputBudget"
+      ],
+      "matchRoot": [
+        "inputRevision",
+        "executionId",
+        "appliedStrength",
+        "appliedDetail",
+        "appliedSmoothing",
+        "appliedVolume",
+        "appliedDirectx",
+        "appliedSheet",
+        "normalBytes",
+        "outcome"
+      ],
+      "whenApplicable": [
+        "appliedFrameWidth",
+        "appliedFrameHeight",
+        "appliedColumns",
+        "appliedRows",
+        "colorBytes",
+        "framesBytes"
+      ]
+    },
+    {
+      "action": "download",
+      "targets": [
+        "download-normal",
+        "download-color",
+        "download-frames"
+      ],
+      "recheckCurrentResult": true,
+      "listenBeforeClick": true,
+      "count": 1,
+      "per": "requestedMember",
+      "timeoutMs": 30000,
+      "require": [
+        "requestedMembersOnly",
+        "sameInputRevision",
+        "sameExecutionId",
+        "isolateUntilVerified"
+      ]
+    },
+    {
+      "action": "verify_file",
+      "require": [
+        "downloadCompleted",
+        "exactRequestedSet",
+        "totalOutputBudget",
+        "matchingOutputBytes",
+        "decodedDimensions",
+        "pngStructureAndCrc",
+        "normalDirectionAndAlpha",
+        "isolatedFrameBoundaries",
+        "matchingColorPixels",
+        "parsedFrameGrid",
+        "crossArtifactConsistency",
+        "sameExecutionId",
+        "sourceIntact",
+        "exclusiveSave",
+        "diskReadBack"
+      ]
+    }
+  ],
+  "output": {
+    "type": "local-file",
+    "count": "requestedMembers",
+    "members": [
+      {
+        "kind": "normal",
+        "target": "download-normal",
+        "mimeType": "image/png",
+        "check": "normalRgba8"
+      },
+      {
+        "kind": "color",
+        "target": "download-color",
+        "mimeType": "image/png",
+        "when": "sheet",
+        "check": "sourceRgba8"
+      },
+      {
+        "kind": "frames",
+        "target": "download-frames",
+        "mimeType": "application/json",
+        "when": "sheet",
+        "check": "rowMajorAtlas"
+      }
+    ],
+    "overwrite": false,
+    "outcomes": [
+      "normal_map",
+      "sprite_sheet"
+    ],
+    "maxTotalBytes": 67108864,
+    "sameDimensions": true,
+    "sameExecution": true,
+    "beforeSave": "verifyEntireGroup",
+    "partialSave": "reportAndStop"
+  },
+  "stopOn": [
+    "permission_denied",
+    "missing_host_capability",
+    "resource_limit",
+    "invalid_recipe",
+    "unsupported_schema_version",
+    "unsupported_recipe_version",
+    "unsupported_tool",
+    "unsupported_locale",
+    "contract_version_mismatch",
+    "agent_mode_mismatch",
+    "unexpected_navigation",
+    "unexpected_network_request",
+    "ambiguous_target",
+    "invalid_input",
+    "parameter_mismatch",
+    "input_revision_changed",
+    "execution_mismatch",
+    "stale_result",
+    "cancelled",
+    "timeout",
+    "processing_failed",
+    "download_failed",
+    "output_collision",
+    "output_verification_failed"
+  ],
+  "onStop": {
+    "cancelIfProcessing": true,
+    "releaseTemporaryFiles": true,
+    "closeIsolatedContext": true,
+    "retry": false,
+    "deliver": false
+  }
+}

@@ -1,14 +1,15 @@
 import { ProcessingError } from '~/processing/errors'
 import { openCompressionImage } from '~/processing/image-compression/image'
 import type { SpriteJob, SpriteReply } from '~/processing/sprite-normal-map/generator.worker'
-import { exceedsPixelBudget, normalDefaults, sheetDimensions, spriteDownloadName } from '~/processing/sprite-normal-map/settings'
+import { exceedsPixelBudget, normalDefaults, type NormalOptions, sheetDimensions, spriteDownloadName } from '~/processing/sprite-normal-map/settings'
 import { WorkerClient } from '~/processing/worker-client'
 
 const errorKeys = ['animated', 'fileTooLarge', 'generationFailed', 'invalidPng', 'pixelLimit', 'staticPng', 'wasmUnavailable'] as const
+type SpriteTask = { id: number, revision: number, options: NormalOptions }
 
 export function useSpriteNormalMap() {
   const source = shallowRef<{ file: File, url: string, width: number, height: number }>()
-  const output = shallowRef<{ png: Blob, url: string, directx: boolean, color?: Blob, metadata?: Blob }>()
+  const output = shallowRef<{ png: Blob, url: string, task: SpriteTask, color?: Blob, metadata?: Blob }>()
   const settings = reactive({ ...normalDefaults })
   const sheet = ref(false)
   const frameWidth = ref('')
@@ -19,8 +20,9 @@ export function useSpriteNormalMap() {
   let worker: WorkerClient<SpriteJob, SpriteReply> | undefined
   let imageController: AbortController | undefined
   let debounce: ReturnType<typeof setTimeout> | undefined
-  let selection = 0
-  let revision = 0
+  const selection = ref(0)
+  const executionId = ref(0)
+  const execution = shallowRef<SpriteTask>()
   let busy = false
   let due = false
 
@@ -30,7 +32,8 @@ export function useSpriteNormalMap() {
     if (sheet.value && !frame.value) return 'frameGrid'
     return exceedsPixelBudget(source.value, settings.smoothing) ? 'pixelLimit' : ''
   })
-  const canDownload = computed(() => !!output.value && !generating.value && !settingsError.value
+  const canDownload = computed(() => !!output.value && output.value.task === execution.value
+    && output.value.task.revision === selection.value && !generating.value && !settingsError.value
     && (!error.value || error.value === 'downloadFailed'))
 
   function client() {
@@ -50,8 +53,8 @@ export function useSpriteNormalMap() {
   }
 
   function clear() {
-    selection++
-    revision++
+    selection.value++
+    execution.value = undefined
     clearTimeout(debounce)
     imageController?.abort()
     imageController = undefined
@@ -71,26 +74,26 @@ export function useSpriteNormalMap() {
   async function select(file: File) {
     clear()
     reading.value = true
-    const token = selection
+    const token = selection.value
     const signal = (imageController = new AbortController()).signal
     try {
       const reply = await client().run({ file })
-      if (token !== selection || reply.type !== 'source') return
+      if (token !== selection.value || reply.type !== 'source') return
       const image = await openCompressionImage(file, signal)
       image.dispose()
-      if (token !== selection) return
+      if (token !== selection.value) return
       source.value = { file, ...reply.size, url: URL.createObjectURL(file) }
       frameWidth.value = String(reply.size.width)
       frameHeight.value = String(reply.size.height)
     }
     catch (cause) {
-      if (token !== selection) return
+      if (token !== selection.value) return
       worker?.dispose()
       worker = undefined
       error.value = errorFor(cause, 'invalidPng')
     }
     finally {
-      if (token === selection) {
+      if (token === selection.value) {
         reading.value = false
         imageController = undefined
       }
@@ -99,50 +102,51 @@ export function useSpriteNormalMap() {
 
   async function generate() {
     const selected = source.value
-    if (!selected || busy || !due || settingsError.value) return
-    const sourceToken = selection
-    const resultToken = revision
-    const options = { ...settings, ...frame.value }
+    const task = execution.value
+    if (!selected || !task || busy || !due || settingsError.value) return
     busy = true
     due = false
     try {
-      const result = await client().run({ file: selected.file, options })
-      if (sourceToken !== selection || resultToken !== revision || result.type !== 'map') return
+      const result = await client().run({ file: selected.file, options: task.options })
+      if (task !== execution.value || result.type !== 'map') return
       const png = new Blob([result.normal], { type: 'image/png' })
       const next = {
         png,
         color: result.color && new Blob([result.color], { type: 'image/png' }),
         metadata: result.metadata ? new Blob([result.metadata], { type: 'application/json' }) : undefined,
-        directx: options.directx,
+        task,
         url: URL.createObjectURL(png),
       }
       if (output.value) URL.revokeObjectURL(output.value.url)
       output.value = next
     }
     catch (cause) {
-      if (sourceToken !== selection) return
+      if (task.revision !== selection.value) return
       if (cause instanceof ProcessingError && cause.code === 'worker-error') {
         worker?.dispose()
         worker = undefined
       }
-      if (resultToken === revision) error.value = errorFor(cause)
+      if (task === execution.value) error.value = errorFor(cause)
     }
     finally {
-      if (sourceToken === selection) {
+      if (task.revision === selection.value) {
         busy = false
-        if (resultToken === revision) generating.value = false
+        if (task === execution.value) generating.value = false
         if (due) void generate()
       }
     }
   }
 
   function schedule(delay = 250) {
-    revision++
+    execution.value = undefined
     clearTimeout(debounce)
     due = false
     error.value = ''
     generating.value = Boolean(source.value && !settingsError.value)
     if (!generating.value) return
+    // Revoke the entire previous group before debounce. The worker and all
+    // three downloads share this exact snapshot, even after an edit and undo.
+    execution.value = { id: ++executionId.value, revision: selection.value, options: { ...settings, ...frame.value } }
     debounce = setTimeout(() => {
       due = true
       void generate()
@@ -189,5 +193,6 @@ export function useSpriteNormalMap() {
   }
 
   onBeforeUnmount(clear)
-  return { source, output, settings, sheet, frameWidth, frameHeight, reading, generating, error, settingsError, select, clear, resetSettings, schedule, canDownload, download }
+  return { source, output, settings, sheet, frame, frameWidth, frameHeight, reading, generating, error, settingsError,
+    selection, executionId, execution, select, clear, resetSettings, schedule, canDownload, download }
 }

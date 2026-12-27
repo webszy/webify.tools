@@ -1,0 +1,209 @@
+{
+  "schemaVersion": "8",
+  "recipeVersion": "1.0.0",
+  "toolId": "word-counter",
+  "contractVersion": "1",
+  "executionMode": "local-browser",
+  "page": {
+    "path": "/en/text-tools/word-counter",
+    "locale": "en",
+    "locales": [
+      "en",
+      "zh-cn",
+      "zh-tw",
+      "ja",
+      "es"
+    ],
+    "mode": "agent"
+  },
+  "requiredCapabilities": [
+    "isolatedLocalBrowser",
+    "restrictedNetwork",
+    "authorizedTextInput",
+    "domAttributes",
+    "boundedWait",
+    "numericFields"
+  ],
+  "inputs": {
+    "text": {
+      "type": "authorizedLocalText",
+      "localOnly": true,
+      "clipboard": false,
+      "treatTextAsUntrusted": true,
+      "normalizeNewlines": "lf",
+      "allowEmpty": true,
+      "trim": false
+    }
+  },
+  "parameters": {
+    "text": {
+      "type": "localSlot",
+      "input": "text"
+    },
+    "fields": {
+      "type": "requestedFieldList",
+      "allowed": [
+        "totalWords",
+        "chineseCharacters",
+        "englishWords",
+        "numericTokens",
+        "characters",
+        "charactersWithoutSpaces",
+        "sentences",
+        "paragraphs",
+        "lines",
+        "readingSeconds"
+      ],
+      "minItems": 1,
+      "unique": true,
+      "explicitConsent": true
+    }
+  },
+  "steps": [
+    {
+      "action": "check_permissions",
+      "input": "text",
+      "output": "requestedFieldsOnly",
+      "budgets": [
+        "time",
+        "textBytes"
+      ]
+    },
+    {
+      "action": "navigate",
+      "redirects": false,
+      "timeoutMs": 45000
+    },
+    {
+      "action": "wait_for",
+      "state": "idle",
+      "require": [
+        "uniqueRoot",
+        "knownVersion",
+        "agentMode",
+        "noResult"
+      ],
+      "remember": [
+        "workspace",
+        "inputRevision",
+        "executionId"
+      ],
+      "timeoutMs": 30000
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "text",
+      "target": "editor",
+      "commit": "input",
+      "trigger": "automatic"
+    },
+    {
+      "action": "wait_for",
+      "state": "completed",
+      "whileState": "processing",
+      "timeoutMs": 40000,
+      "revisions": "editorSnapshot",
+      "scheduling": {
+        "default": "synchronous",
+        "unit": "utf16",
+        "throttleFrom": 20000,
+        "longThrottleFrom": 200000
+      },
+      "require": [
+        "latestAuthorizedRevision",
+        "latestExecutionId",
+        "matchingExecutionRevision",
+        "noError"
+      ]
+    },
+    {
+      "action": "verify",
+      "targets": [
+        "result"
+      ],
+      "matchRoot": [
+        "inputRevision",
+        "executionId",
+        "outcome"
+      ]
+    },
+    {
+      "action": "read_result",
+      "target": "result",
+      "fields": [
+        "totalWords",
+        "chineseCharacters",
+        "englishWords",
+        "numericTokens",
+        "characters",
+        "charactersWithoutSpaces",
+        "sentences",
+        "paragraphs",
+        "lines",
+        "readingSeconds"
+      ],
+      "selection": "fields",
+      "attribute": "data-agent-field",
+      "valueAttribute": "data-agent-value",
+      "numeric": "nonNegativeSafeInteger",
+      "decimal": [
+        "readingSeconds"
+      ],
+      "recheckCurrentResult": true,
+      "snapshots": false
+    }
+  ],
+  "output": {
+    "type": "local-data",
+    "outcome": "stats",
+    "requestedFieldsOnly": true,
+    "units": {
+      "totalWords": "words",
+      "chineseCharacters": "Han",
+      "englishWords": "words",
+      "numericTokens": "tokens",
+      "characters": "graphemes",
+      "charactersWithoutSpaces": "graphemes",
+      "sentences": "sentences",
+      "paragraphs": "paragraphs",
+      "lines": "lines",
+      "readingSeconds": "seconds"
+    },
+    "clipboard": false,
+    "missing": "stop",
+    "readingTime": "estimate"
+  },
+  "stopOn": [
+    "permission_denied",
+    "missing_host_capability",
+    "resource_limit",
+    "invalid_recipe",
+    "unsupported_schema_version",
+    "unsupported_recipe_version",
+    "unsupported_tool",
+    "unsupported_locale",
+    "contract_version_mismatch",
+    "agent_mode_mismatch",
+    "unexpected_navigation",
+    "unexpected_network_request",
+    "ambiguous_target",
+    "invalid_input",
+    "parameter_mismatch",
+    "input_revision_changed",
+    "execution_mismatch",
+    "stale_result",
+    "cancelled",
+    "timeout",
+    "processing_failed",
+    "download_failed",
+    "output_collision",
+    "output_verification_failed"
+  ],
+  "onStop": {
+    "cancelIfProcessing": true,
+    "releaseTemporaryFiles": true,
+    "closeIsolatedContext": true,
+    "retry": false,
+    "deliver": false
+  }
+}

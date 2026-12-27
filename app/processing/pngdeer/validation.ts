@@ -1,9 +1,8 @@
 import { ProcessingError, throwIfProcessingAborted } from '../errors'
 import { inspectPng } from '../png/inspect'
+import { PNGDEER_MAX_BYTES, PNGDEER_MAX_PIXELS, PNGDEER_MAX_SIDE, pngdeerJpeg } from './constraints'
 
-export const PNGDEER_MAX_BYTES = 10 * 1024 * 1024
-export const PNGDEER_MAX_PIXELS = 4_000_000
-export const PNGDEER_MAX_SIDE = 8192
+export { PNGDEER_MAX_BYTES, PNGDEER_MAX_PIXELS, PNGDEER_MAX_SIDE }
 
 /** Check the budget before any pixel decoding or whole-file allocation. */
 export function inspectPngdeerHeader(bytes: Uint8Array, size: number) {
@@ -101,7 +100,7 @@ export function inspectJpeg(bytes: Uint8Array) {
       const precision = bytes[offset + 2]
       const components = bytes[offset + 7]!
       if (length !== 8 + 3 * components) throw invalid()
-      if (precision !== 8 || ![1, 3].includes(components)) throw new ProcessingError('unsupported-format', 'unsupportedJpeg')
+      if (precision !== pngdeerJpeg.precision || !pngdeerJpeg.components.some(count => count === components)) throw new ProcessingError('unsupported-format', 'unsupportedJpeg')
       const height = view.getUint16(offset + 3)
       const width = view.getUint16(offset + 5)
       if (!width || !height) throw invalid()

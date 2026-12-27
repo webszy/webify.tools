@@ -1,0 +1,259 @@
+{
+  "schemaVersion": "8",
+  "recipeVersion": "1.0.0",
+  "toolId": "qr-generator",
+  "contractVersion": "1",
+  "executionMode": "local-browser",
+  "page": {
+    "path": "/en/qr-generator",
+    "locale": "en",
+    "locales": [
+      "en",
+      "zh-cn",
+      "zh-tw",
+      "ja",
+      "es"
+    ],
+    "mode": "agent"
+  },
+  "requiredCapabilities": [
+    "isolatedLocalBrowser",
+    "restrictedNetwork",
+    "authorizedFileSelection",
+    "domAttributes",
+    "formControls",
+    "downloadEvents",
+    "exclusiveLocalSave",
+    "fileReadBack",
+    "imageDecode",
+    "authorizedTextInput",
+    "boundedWait",
+    "stagedDownload",
+    "pngStructure",
+    "inertSvg",
+    "offlineQrDecode"
+  ],
+  "inputs": {
+    "file": {
+      "type": "authorizedLocalFile",
+      "count": 1,
+      "extensions": [
+        ".txt"
+      ],
+      "maxBytes": 65536,
+      "encoding": "utf-8",
+      "fatal": true,
+      "stripLeadingBom": true,
+      "rejectBinaryControls": true,
+      "rejectPdfHeader": true,
+      "normalizeNewlines": "preserve",
+      "localOnly": true,
+      "treatTextAsUntrusted": true,
+      "maxUtf16": 5596,
+      "prefilterOnly": true,
+      "trim": false,
+      "unicodeNormalization": "none",
+      "requireEncoderSuccess": true
+    },
+    "text": {
+      "type": "authorizedLocalText",
+      "clipboard": false,
+      "normalizeNewlines": "lf",
+      "localOnly": true,
+      "treatTextAsUntrusted": true,
+      "maxUtf16": 5596,
+      "prefilterOnly": true,
+      "trim": false,
+      "unicodeNormalization": "none",
+      "requireEncoderSuccess": true
+    }
+  },
+  "parameters": {
+    "text": {
+      "type": "localSlot",
+      "input": "text",
+      "when": "text"
+    },
+    "output": {
+      "type": "enum",
+      "options": [
+        "png",
+        "svg"
+      ],
+      "required": true,
+      "selectOne": true
+    }
+  },
+  "steps": [
+    {
+      "action": "check_permissions",
+      "input": [
+        "file",
+        "text"
+      ],
+      "selectOne": true,
+      "output": "separateDirectory",
+      "budgets": [
+        "bytes",
+        "time",
+        "textBytes",
+        "outputBytes",
+        "pixels"
+      ]
+    },
+    {
+      "action": "navigate",
+      "redirects": false,
+      "timeoutMs": 45000
+    },
+    {
+      "action": "wait_for",
+      "state": "idle",
+      "require": [
+        "uniqueRoot",
+        "knownVersion",
+        "agentMode",
+        "noResult"
+      ],
+      "remember": [
+        "workspace",
+        "inputRevision",
+        "executionId"
+      ],
+      "timeoutMs": 30000
+    },
+    {
+      "action": "select_files",
+      "target": "source-file",
+      "input": "file",
+      "when": "file",
+      "trigger": "automatic"
+    },
+    {
+      "action": "set_parameter",
+      "when": "text",
+      "parameter": "text",
+      "target": "editor",
+      "commit": "input",
+      "trigger": "automatic"
+    },
+    {
+      "action": "wait_for",
+      "state": "completed",
+      "whileState": [
+        "reading",
+        "processing"
+      ],
+      "timeoutMs": 40000,
+      "debounceMs": 250,
+      "onEmpty": "stop",
+      "revisions": {
+        "file": "onePerSelection",
+        "text": "onePerEditorInput",
+        "executions": "nonEmptyDrafts"
+      },
+      "require": [
+        "latestAuthorizedRevision",
+        "latestExecutionId",
+        "matchingExecutionRevision",
+        "matchingInputSource",
+        "noError"
+      ]
+    },
+    {
+      "action": "verify",
+      "targets": [
+        "result",
+        "download-png",
+        "download-svg"
+      ],
+      "matchRoot": [
+        "inputRevision",
+        "executionId",
+        "inputSource",
+        "outcome"
+      ]
+    },
+    {
+      "action": "download",
+      "targets": [
+        "download-png",
+        "download-svg"
+      ],
+      "recheckCurrentResult": true,
+      "listenBeforeClick": true,
+      "count": 1,
+      "timeoutMs": 30000,
+      "require": [
+        "selectedExportOnly",
+        "isolateUntilVerified"
+      ]
+    },
+    {
+      "action": "verify_file",
+      "require": [
+        "downloadCompleted",
+        "matchingFormat",
+        "decodedDimensions",
+        "offlineQrDecode",
+        "matchingPayloadBytes",
+        "sourceIntact",
+        "exclusiveSave",
+        "diskReadBack"
+      ],
+      "png": "pngStructure",
+      "svg": "inertSvg",
+      "followLinks": false,
+      "execute": false,
+      "logPayload": false
+    }
+  ],
+  "output": {
+    "type": "local-file",
+    "formats": [
+      "png",
+      "svg"
+    ],
+    "count": 1,
+    "outcome": "qr",
+    "overwrite": false,
+    "width": 1024,
+    "height": 1024,
+    "errorCorrection": "M",
+    "encoding": "utf-8",
+    "encrypted": false
+  },
+  "stopOn": [
+    "permission_denied",
+    "missing_host_capability",
+    "resource_limit",
+    "invalid_recipe",
+    "unsupported_schema_version",
+    "unsupported_recipe_version",
+    "unsupported_tool",
+    "unsupported_locale",
+    "contract_version_mismatch",
+    "agent_mode_mismatch",
+    "unexpected_navigation",
+    "unexpected_network_request",
+    "ambiguous_target",
+    "invalid_input",
+    "parameter_mismatch",
+    "input_revision_changed",
+    "execution_mismatch",
+    "stale_result",
+    "cancelled",
+    "timeout",
+    "processing_failed",
+    "download_failed",
+    "output_collision",
+    "output_verification_failed"
+  ],
+  "onStop": {
+    "cancelIfProcessing": true,
+    "releaseTemporaryFiles": true,
+    "closeIsolatedContext": true,
+    "retry": false,
+    "deliver": false
+  }
+}

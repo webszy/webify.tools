@@ -161,21 +161,27 @@ test('quality uses real codec limits and never coerces or silently drops caller 
   assert.deepEqual(resolveQuality('image/gif'), { ok: false, error: 'invalid_input' })
 })
 
-test('schema 2 binds each ordered program and explicitly rejects unsupported host versions', async () => {
+test('extended recipes bind each ordered program and explicitly reject unsupported host versions', async () => {
   assert.equal(validateExecutionRecipe(lookup(), ['1']).ok, true)
   for (const { entry: { toolId: id, schemaVersion } } of registeredTools) {
-    if (schemaVersion !== '2') continue
+    if (schemaVersion === '1') continue
     const found = getExecutionRecipe(id, 'en')
     assert.ok(found.ok)
     const { recipe } = found
     const example = await readFile(new URL('../../docs/mcp/' + id + '.recipe.json', import.meta.url), 'utf8')
     assert.deepEqual(JSON.parse(example), recipe)
-    assert.equal(recipe.schemaVersion, '2')
+    assert.equal(recipe.schemaVersion, schemaVersion)
     assert.equal(recipe.recipeVersion, '1.0.0')
     assert.equal(recipe.contractVersion, '1')
     assert.deepEqual(validateExecutionRecipe(recipe, ['1']), { ok: false, error: 'unsupported_schema_version' })
     assert.deepEqual(validateExecutionRecipe({ ...recipe, schemaVersion: '1' }), { ok: false, error: 'unsupported_schema_version' })
-    assert.deepEqual(validateExecutionRecipe(JSON.parse(JSON.stringify(recipe)), ['2']), found)
+    // Check the host support boundary and every possible downgrade separately.
+    const previous = ['1', '2', '3', '4', '5', '6', '7', '8'].slice(0, Number(schemaVersion) - 1)
+    assert.deepEqual(validateExecutionRecipe(recipe, previous), { ok: false, error: 'unsupported_schema_version' })
+    for (const older of previous) {
+      assert.deepEqual(validateExecutionRecipe({ ...recipe, schemaVersion: older }), { ok: false, error: 'unsupported_schema_version' })
+    }
+    assert.deepEqual(validateExecutionRecipe(JSON.parse(JSON.stringify(recipe)), [schemaVersion]), found)
     for (const change of [
       { page: { ...recipe.page, path: '/en/image-tools/compress-image' } },
       { inputs: { ...recipe.inputs, path: '/private' } },
@@ -190,8 +196,59 @@ test('schema 2 binds each ordered program and explicitly rejects unsupported hos
   }
 })
 
-test('schema 2 rejects changes to tool-specific business and privacy constraints', () => {
+test('schemas 2–9 reject changes to tool-specific business and privacy constraints', () => {
   for (const [id, from, to] of [
+    ['heic-to-jpg', '"firstDecoderImage"', '"primaryImage"'],
+    ['heic-to-jpg', '"allImages":false', '"allImages":true'],
+    ['heic-to-jpg', '"matchingOrientedSourcePixels"', '"matchingDimensions"'],
+    ['heic-to-jpg', '"heifDecodeVerification"', '"imageDecode"'],
+    ['heic-to-jpg', '"previewOnly":"image/png"', '"previewOnly":"image/jpeg"'],
+    ['heic-to-jpg', '"whiteBackground"', '"preserve"'],
+    ['compress-image-with-pngdeer', '"apngFrames"', '"imageDecode"'],
+    ['compress-image-with-pngdeer', '"matchingDefaultImage"', '"ignorePoster"'],
+    ['compress-image-with-pngdeer', '"matchingLoopCount"', '"ignoreLoop"'],
+    ['compress-image-with-pngdeer', '"equivalentFrameDurations"', '"sameTotalDuration"'],
+    ['compress-image-with-pngdeer', '"matchingOrderedCompositedFramesAndAlpha"', '"firstFrameOnly"'],
+    ['compress-image-with-pngdeer', '"widthTimesHeightTimesFrameCount"', '"widthTimesHeight"'],
+    ['compress-image-with-pngdeer', '"matchingOrientation"', '"matchingDimensions"'],
+    ['compress-image-with-pngdeer', '"byteIdenticalOriginal"', '"sameSize"'],
+    ['compress-image-with-pngdeer', '"automaticLossy"', '"lossless"'],
+    ['local-llm-hardware-calculator', '"probeHardware":false', '"probeHardware":true'],
+    ['local-llm-hardware-calculator', '"estimateOnly":true', '"estimateOnly":false'],
+    ['local-llm-hardware-calculator', '"GiB"', '"GB"'],
+    ['local-llm-hardware-calculator', '"orderedPrefix"', '"all"'],
+    ['qr-generator', '"logPayload":false', '"logPayload":true'],
+    ['qr-generator', '"offlineQrDecode"', '"fileExists"'],
+    ['qr-generator', '"prefilterOnly":true', '"prefilterOnly":false'],
+    ['word-counter', '"latestAuthorizedRevision"', '"previousRevision"'],
+    ['word-counter', '"data-agent-value"', '"innerText"'],
+    ['file-text-count', '"returnExtractedText":false', '"returnExtractedText":true'],
+    ['file-text-count', '"no_text"', '"zeroWords"'],
+    ['remove-metadata', '"metadataVerification"', '"imageDecode"'],
+    ['remove-metadata', '"preserveEncodedImage"', '"reencode"'],
+    ['remove-metadata', '"anonymous":false', '"anonymous":true'],
+    ['markdown-to-html', '"authorizedLocalText"', '"remoteText"'],
+    ['markdown-to-html', '"data-agent-field"', '"innerHTML"'],
+    ['markdown-to-html', '"fetchResources":false', '"fetchResources":true'],
+    ['markdown-to-html', '"inertHtmlDocument"', '"fileExists"'],
+    ['split-pdf', '"ascendingContiguous"', '"arbitrary"'],
+    ['split-pdf', '"verifyEntireGroup"', '"saveFirst"'],
+    ['pdf-to-image', '"zipStructure"', '"fileExists"'],
+    ['pdf-to-image', '"decodedDimensions"', '"assumeDpi"'],
+    ['smart-print', '"printerAccess":false', '"printerAccess":true'],
+    ['save-your-paper', '"warningsAcceptedIfPresent"', '"continue"'],
+    ['chinese-homework-printer', '"serial"', '"index"'],
+    ['image-to-pdf', '"skipInvalid":false', '"skipInvalid":true'],
+    ['image-to-pdf', '"oneImagePerPage"', '"fileExists"'],
+    ['sprite-normal-map-generator', '"step":0.05', '"step":0.01'],
+    ['sprite-normal-map-generator', '"requestedMember"', '"all"'],
+    ['sprite-normal-map-generator', '"crossArtifactConsistency"', '"fileExists"'],
+    ['favicon-generator', '"maxLength":120', '"maxLength":121'],
+    ['favicon-generator', '"maxCompressionRatio":1', '"maxCompressionRatio":1000'],
+    ['favicon-generator', '"execute":false', '"execute":true'],
+    ['svg-optimizer', '"inertSvg"', '"imageDecode"'],
+    ['svg-optimizer', '"followLinks":false', '"followLinks":true'],
+    ['svg-optimizer', '"signedByteSavings"', '"assumeSmaller"'],
     ['resize-image', '"onConflict":"stop"', '"onConflict":"ignore"'],
     ['convert-image', '"whiteBackground"', '"preserve"'],
     ['convert-image', '"image/webp"', '"image/gif"'],
@@ -202,9 +259,45 @@ test('schema 2 rejects changes to tool-specific business and privacy constraints
     ['exif-viewer', '"snapshots":false', '"snapshots":true'],
     ['exif-viewer', '"Model"', '"GPSLatitude"'],
     ['exif-viewer', '"read_result"', '"download"'],
+    ['video-mute', '"stopUnlessExplicitlyAuthorizedByIndex"', '"discard"'],
+    ['video-mute', '"matchingVideoPackets"', '"matchingFilename"'],
+    ['video-mute', '"noServiceWorkerController"', '"anyController"'],
+    ['video-contact-sheet', '"equalSliceMidpoints"', '"firstFrame"'],
+    ['video-contact-sheet', '"when":"jpg"', '"when":"png"'],
+    ['video-frame-extractor', '"reuseAutomaticResult"', '"alwaysSubmit"'],
+    ['video-frame-extractor', '"maxFrames":100', '"maxFrames":101'],
+    ['video-frame-extractor', '"allFramesAuthorized"', '"anyFrameAuthorized"'],
+    ['increase-video-volume', '"fixed":"increase"', '"fixed":"decrease"'],
+    ['increase-video-volume', '"missed":"stop"', '"missed":"deliver"'],
+    ['decrease-video-volume', '"maxTruePeakDBTP":-1.5', '"maxTruePeakDBTP":0'],
+    ['decrease-video-volume', '"independentLoudness"', '"matchingFilename"'],
     ['video-trimmer', '"milliseconds"', '"seconds"'],
     ['video-trimmer', '"cancelTarget":"cancel"', '"cancelTarget":"submit"'],
     ['video-trimmer', '"frameAccurate":false', '"frameAccurate":true'],
+    ['make-picture-black-and-white', '"generate":true', '"generate":false'],
+    ['make-picture-black-and-white', '"listenBeforeClick":true', '"listenBeforeClick":false'],
+    ['make-picture-black-and-white', '"when":"binary"', '"when":"grayscale"'],
+    ['app-icon-alpha-remover', '"digits":[3,6]', '"digits":[3,6,8]'],
+    ['app-icon-alpha-remover', '"latestExecutionId"', '"sameExecutionId"'],
+    ['app-icon-alpha-remover', '"colorType":2', '"colorType":6'],
+    ['compress-image-to-target-size', '"missed":"stop"', '"missed":"deliver"'],
+    ['compress-image-to-target-size', '"kb":1000', '"kb":1024'],
+    ['compress-image-to-target-size', '"explicitConsent":true', '"explicitConsent":false'],
+    ['palette-extractor', '"clipboard":false', '"clipboard":true'],
+    ['palette-extractor', '"treatTextAsUntrusted":true', '"treatTextAsUntrusted":false'],
+    ['palette-extractor', '"ordered":true', '"ordered":false'],
+    ['palette-extractor', '"pad":false', '"pad":true'],
+    ['palette-extractor', '"when":"fileOutput"', '"when":"dataOutput"'],
+    ['palette-extractor', '"selectOne":true', '"selectOne":false'],
+    ['palette-extractor', '"data-agent-member"', '"innerHTML"'],
+    ['palette-extractor', '"explicitConsent":true', '"explicitConsent":false'],
+    ['crop-image', '"validateAfter":"allFields"', '"validateAfter":"eachInput"'],
+    ['crop-image', '"origin":"topLeft"', '"origin":"viewport"'],
+    ['crop-image', '"requireExactAspect":true', '"requireExactAspect":false'],
+    ['crop-image', '"integerOnly":true', '"integerOnly":false'],
+    ['crop-image', '"matchingOrientedSourcePixels"', '"dimensionsOnly"'],
+    ['crop-image', '"generate":true', '"generate":false'],
+    ['crop-image', '"lossyOutput"', '"always"'],
   ] as const) {
     const found = getExecutionRecipe(id, 'en')
     assert.ok(found.ok)

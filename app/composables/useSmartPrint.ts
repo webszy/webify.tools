@@ -5,11 +5,14 @@ import { ProcessingError } from '~/processing/errors'
 import { calculatePrintLayout } from '~/utils/print-layout'
 import type { PrintLayoutImage, PrintLayoutOptions, PrintLayoutResult } from '~/utils/print-layout'
 import { movePrintImage, nextPrintRotation } from '~/utils/smart-print-display'
+import { maxPrintImages, printDefaults, printMarginUpperBound } from '~/processing/smart-print/constraints'
 import { generatePrintPdf } from '~/processing/smart-print/pdf'
 import { getPrintImageQuality, type PrintImageQuality } from '~/utils/smart-print-quality'
 
 export interface UploadedPrintImage extends PrintLayoutImage {
   file: File
+  serial: number
+  mimeType: string
   name: string
   previewUrl: string
 }
@@ -23,12 +26,13 @@ export function useSmartPrint() {
   const reading = ref(false)
   const completed = ref(0)
   const total = ref(0)
-  const mode = ref<PrintMode>('auto')
-  const orientation = ref<'portrait' | 'landscape'>('portrait')
-  const marginInput = ref('10')
-  const gapInput = ref('5')
-  const maxImages = 20
+  const mode = ref<PrintMode>(printDefaults.mode)
+  const orientation = ref<'portrait' | 'landscape'>(printDefaults.orientation)
+  const marginInput = ref(String(printDefaults.margin))
+  const gapInput = ref(String(printDefaults.gap))
+  const maxImages = maxPrintImages
   const exporting = ref(false)
+  const outputBytes = ref<number>()
   const exportError = ref('')
   const downloadStarted = ref(false)
   const exportChanged = ref(false)
@@ -44,7 +48,7 @@ export function useSmartPrint() {
   const layoutState = computed<{ result: PrintLayoutResult | null, error: 'margin' | 'gap' | 'layout' | null }>(() => {
     const marginMm = margin.value
     const gapMm = gap.value
-    if (!Number.isFinite(marginMm) || marginMm < 0 || marginMm >= 105) return { result: null, error: 'margin' }
+    if (!Number.isFinite(marginMm) || marginMm < 0 || marginMm >= printMarginUpperBound) return { result: null, error: 'margin' }
     if (!Number.isFinite(gapMm) || gapMm < 0) return { result: null, error: 'gap' }
     const common = {
       images: images.value.map(({ id, widthPx, heightPx, rotation }) => ({ id, widthPx, heightPx, rotation })),
@@ -78,6 +82,7 @@ export function useSmartPrint() {
     exportController = undefined
     exporting.value = false
     exportChanged.value = false
+    outputBytes.value = undefined
     downloadStarted.value = false
     exportError.value = ''
   }
@@ -103,6 +108,7 @@ export function useSmartPrint() {
     exporting.value = true
     exportChanged.value = false
     exportError.value = ''
+    outputBytes.value = undefined
     downloadStarted.value = false
     try {
       const blob = await generatePrintPdf(snapshot, { signal: current.signal })
@@ -122,6 +128,8 @@ export function useSmartPrint() {
         clearTimeout(timer); downloads.delete(url); URL.revokeObjectURL(url)
         throw new ProcessingError('processing-failed', 'pdfDownloadFailed')
       }
+      if (token !== exportGeneration || current.signal.aborted) return
+      outputBytes.value = blob.size
       downloadStarted.value = true
     }
     catch (cause) {
@@ -193,13 +201,13 @@ export function useSmartPrint() {
       for (const file of files) {
         try {
           // Reuse the existing bounded JPEG/PNG/WebP header inspector before decoding.
-          await inspectBlackAndWhiteFile(file, current.signal)
+          const header = await inspectBlackAndWhiteFile(file, current.signal)
           if (token !== generation || current.signal.aborted) return
           const metadata = await readCompressionImageMetadata(file, current.signal)
           if (token !== generation || current.signal.aborted) return
           const previewUrl = URL.createObjectURL(file)
           const image: UploadedPrintImage = {
-            id: `smart-print-${++nextId}`, file, name: file.name, widthPx: metadata.width,
+            id: `smart-print-${++nextId}`, serial: nextId, mimeType: header.mimeType, file, name: file.name, widthPx: metadata.width,
             heightPx: metadata.height, rotation: 0, previewUrl,
           }
           images.value = [...images.value, image]
@@ -230,5 +238,5 @@ export function useSmartPrint() {
   }
 
   onBeforeUnmount(() => { clear(); releaseDownloads() })
-  return { images, issues, reading, completed, total, mode, orientation, marginInput, gapInput, layoutState, qualityById, veryLowCount, smallMargin, maxImages, maxBytes: BLACK_WHITE_MAX_BYTES, addFiles, invalid, remove, move, reorder, rotate, clear, cancel, canExport, exporting, exportChanged, exportError, downloadStarted, downloadPdf, cancelExport }
+  return { outputBytes, margin, gap, images, issues, reading, completed, total, mode, orientation, marginInput, gapInput, layoutState, qualityById, veryLowCount, smallMargin, maxImages, maxBytes: BLACK_WHITE_MAX_BYTES, addFiles, invalid, remove, move, reorder, rotate, clear, cancel, canExport, exporting, exportChanged, exportError, downloadStarted, downloadPdf, cancelExport }
 }

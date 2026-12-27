@@ -1,0 +1,320 @@
+{
+  "schemaVersion": "5",
+  "recipeVersion": "1.0.0",
+  "toolId": "svg-optimizer",
+  "contractVersion": "1",
+  "executionMode": "local-browser",
+  "page": {
+    "path": "/en/image-tools/svg-optimizer",
+    "locale": "en",
+    "locales": [
+      "en",
+      "zh-cn",
+      "zh-tw",
+      "ja",
+      "es"
+    ],
+    "mode": "agent"
+  },
+  "requiredCapabilities": [
+    "isolatedLocalBrowser",
+    "restrictedNetwork",
+    "authorizedFileSelection",
+    "domAttributes",
+    "formControls",
+    "boundedWait",
+    "cancelOperation",
+    "downloadEvents",
+    "exclusiveLocalSave",
+    "fileReadBack",
+    "stagedDownload",
+    "inertSvg"
+  ],
+  "inputs": {
+    "file": {
+      "type": "authorizedLocalFile",
+      "count": 1,
+      "minBytes": 1,
+      "maxBytes": 5242880,
+      "mimeTypes": [
+        "image/svg+xml"
+      ],
+      "encoding": "utf-8",
+      "rejectDtdAndEntities": true,
+      "requireSvgNamespace": true,
+      "sanitizedMaxBytes": 5242880
+    }
+  },
+  "parameters": {
+    "precision": {
+      "type": "enum",
+      "default": "preserve",
+      "options": [
+        {
+          "value": "preserve",
+          "target": "precision-preserve",
+          "readBack": "option-preserve"
+        },
+        {
+          "value": 2,
+          "target": "precision-2",
+          "readBack": "option-2"
+        },
+        {
+          "value": 3,
+          "target": "precision-3",
+          "readBack": "option-3"
+        },
+        {
+          "value": 4,
+          "target": "precision-4",
+          "readBack": "option-4"
+        },
+        {
+          "value": 5,
+          "target": "precision-5",
+          "readBack": "option-5"
+        }
+      ]
+    },
+    "multipass": {
+      "type": "boolean",
+      "default": false
+    },
+    "removeMetadata": {
+      "type": "boolean",
+      "default": false
+    },
+    "removeComments": {
+      "type": "boolean",
+      "default": false,
+      "preserveLicenseComments": true
+    }
+  },
+  "steps": [
+    {
+      "action": "check_permissions",
+      "input": "file",
+      "output": "separateDirectory",
+      "budgets": [
+        "bytes",
+        "time",
+        "outputBytes",
+        "xmlNodes",
+        "cssBytes"
+      ],
+      "stopIfStrictVisualEquivalenceRequired": true
+    },
+    {
+      "action": "navigate",
+      "redirects": false,
+      "timeoutMs": 45000
+    },
+    {
+      "action": "wait_for",
+      "state": "idle",
+      "require": [
+        "uniqueRoot",
+        "knownVersion",
+        "agentMode",
+        "noResult"
+      ],
+      "remember": [
+        "workspace",
+        "inputRevision",
+        "executionId"
+      ],
+      "timeoutMs": 30000
+    },
+    {
+      "action": "select_files",
+      "target": "source-file",
+      "input": "file",
+      "trigger": "automatic"
+    },
+    {
+      "action": "wait_for",
+      "state": "completed",
+      "whileState": [
+        "reading",
+        "processing"
+      ],
+      "timeoutMs": 90000,
+      "cancelTarget": "cancel",
+      "cancelWhile": "processing",
+      "require": [
+        "nextInputRevision",
+        "nextExecutionId",
+        "matchingExecutionRevision",
+        "matchingMime",
+        "matchingInputBytes",
+        "noError"
+      ],
+      "remember": [
+        "inputRevision",
+        "executionId",
+        "inputBytes",
+        "warning"
+      ]
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "precision",
+      "commit": "clickOption",
+      "trigger": "onEffectiveChange",
+      "require": [
+        "supportedOption",
+        "checkedOption"
+      ]
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "multipass",
+      "target": "multipass",
+      "commit": "check",
+      "trigger": "onEffectiveChange"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "removeMetadata",
+      "target": "remove-metadata",
+      "commit": "check",
+      "trigger": "onEffectiveChange"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "removeComments",
+      "target": "remove-comments",
+      "commit": "check",
+      "trigger": "onEffectiveChange"
+    },
+    {
+      "action": "verify",
+      "readBack": [
+        "effectivePrecision",
+        "effectiveMultipass",
+        "effectiveRemoveMetadata",
+        "effectiveRemoveComments"
+      ],
+      "require": [
+        "sameInputRevision",
+        "confirmedParameters"
+      ],
+      "remember": [
+        "executionId"
+      ]
+    },
+    {
+      "action": "wait_for",
+      "state": "completed",
+      "whileState": "processing",
+      "timeoutMs": 90000,
+      "cancelTarget": "cancel",
+      "require": [
+        "sameInputRevision",
+        "latestExecutionId",
+        "matchingExecutionRevision",
+        "confirmedParameters",
+        "matchingAppliedParameters"
+      ]
+    },
+    {
+      "action": "verify",
+      "targets": [
+        "result",
+        "download"
+      ],
+      "matchRoot": [
+        "inputRevision",
+        "executionId",
+        "appliedPrecision",
+        "appliedMultipass",
+        "appliedRemoveMetadata",
+        "appliedRemoveComments",
+        "inputBytes",
+        "outputBytes",
+        "savedBytes",
+        "outcome"
+      ]
+    },
+    {
+      "action": "download",
+      "target": "download",
+      "recheckCurrentResult": true,
+      "listenBeforeClick": true,
+      "count": 1,
+      "timeoutMs": 30000
+    },
+    {
+      "action": "verify_file",
+      "require": [
+        "downloadCompleted",
+        "inertSvg",
+        "svgNamespace",
+        "matchingDimensionsAndViewBox",
+        "matchingGeometryPrecision",
+        "metadataAndCommentPolicy",
+        "noActiveContent",
+        "noNewExternalReferences",
+        "matchingOutputBytes",
+        "signedByteSavings",
+        "sourceIntact",
+        "exclusiveSave",
+        "diskReadBack"
+      ]
+    }
+  ],
+  "output": {
+    "type": "local-file",
+    "count": 1,
+    "overwrite": false,
+    "mimeType": "image/svg+xml",
+    "outcomes": [
+      "smaller",
+      "same_size",
+      "larger"
+    ],
+    "warning": "input_markup_changed",
+    "externalAnchorProtocols": [
+      "http:",
+      "https:",
+      "mailto:"
+    ],
+    "followLinks": false,
+    "clipboard": false,
+    "visualEquivalenceGuaranteed": false
+  },
+  "stopOn": [
+    "permission_denied",
+    "missing_host_capability",
+    "resource_limit",
+    "invalid_recipe",
+    "unsupported_schema_version",
+    "unsupported_recipe_version",
+    "unsupported_tool",
+    "unsupported_locale",
+    "contract_version_mismatch",
+    "agent_mode_mismatch",
+    "unexpected_navigation",
+    "unexpected_network_request",
+    "ambiguous_target",
+    "invalid_input",
+    "parameter_mismatch",
+    "input_revision_changed",
+    "execution_mismatch",
+    "stale_result",
+    "cancelled",
+    "timeout",
+    "processing_failed",
+    "download_failed",
+    "output_collision",
+    "output_verification_failed"
+  ],
+  "onStop": {
+    "cancelIfProcessing": true,
+    "releaseTemporaryFiles": true,
+    "closeIsolatedContext": true,
+    "retry": false,
+    "deliver": false
+  }
+}

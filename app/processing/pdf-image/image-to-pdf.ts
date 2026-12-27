@@ -14,7 +14,7 @@ export interface ImageSource {
   directJpeg: boolean
 }
 
-export async function prepareImage(file: File, pixelsRemaining: number, signal: AbortSignal): Promise<ImageSource & { thumbnail: Blob }> {
+export async function prepareImage(file: File, pixelsRemaining: number, signal: AbortSignal): Promise<ImageSource & { thumbnail: Blob, mimeType: string }> {
   try {
     const header = await inspectBlackAndWhiteFile(file, signal)
     if (header.width * header.height > pixelsRemaining) throw new PdfImageError('batchLimit')
@@ -36,7 +36,7 @@ export async function prepareImage(file: File, pixelsRemaining: number, signal: 
       const context = canvasContext(canvas, Math.max(1, Math.round(source.width * scale)), Math.max(1, Math.round(source.height * scale)))
       context.drawImage(source.image, 0, 0, canvas.width, canvas.height)
       const thumbnail = await encodeCanvas(canvas, 'image/png', undefined, signal)
-      return { file, width: source.width, height: source.height, directJpeg, thumbnail }
+      return { file, mimeType: header.mimeType, width: source.width, height: source.height, directJpeg, thumbnail }
     }
     finally {
       releaseCanvas(canvas)

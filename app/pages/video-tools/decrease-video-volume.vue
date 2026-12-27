@@ -1,7 +1,8 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'default' })
 // Preserve the initial module inventory until the opt-in offline cache warms.
-useHead({ script: [{ key: 'loudness-resource-timing', textContent: 'globalThis.performance?.setResourceTimingBufferSize?.(2000)' }] })
+const { isAgentMode } = useAgentMode()
+if (!isAgentMode.value) useHead({ script: [{ key: 'loudness-resource-timing', textContent: 'globalThis.performance?.setResourceTimingBufferSize?.(2000)' }] })
 const tool = useLocalizedTool('decrease-video-volume')
 const category = useCategoryCopy('video-tools')
 usePageSeo({ title: () => tool.value.seoTitle, description: () => tool.value.seoDescription })
@@ -10,6 +11,6 @@ usePageSeo({ title: () => tool.value.seoTitle, description: () => tool.value.seo
 <template>
   <ToolsTransformToolPage :title="tool.name" :description="tool.description" :category-name="category.name" category-path="/video-tools">
     <ToolsVideoLoudnessTool mode="decrease" />
-    <ToolsVideoLoudnessContent id="decrease-video-volume" />
+    <ToolsVideoLoudnessContent v-if="!isAgentMode" id="decrease-video-volume" />
   </ToolsTransformToolPage>
 </template>

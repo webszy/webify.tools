@@ -1,4 +1,6 @@
-export const QR_TEXT_FILE_MAX_BYTES = 64 * 1024
+import { QR_TEXT_FILE_MAX_BYTES } from './limits'
+
+export { QR_TEXT_FILE_MAX_BYTES }
 
 export async function readQrTextFile(file: File): Promise<string> {
   if (!/\.txt$/i.test(file.name) || file.size > QR_TEXT_FILE_MAX_BYTES) {

@@ -2,7 +2,7 @@ import { inputVirtualName, outputVirtualName, type ManagedVirtualFile } from '..
 import type { ProbeSummary } from '../video-mute/probeVideo'
 import { audioStreamMap, measureAudio, readLoudnessProbe, validateSource } from './analysis'
 import { assertActive, deleteManagedFiles, loudnessFailure } from './engine'
-import { DEFAULT_TARGET_LUFS, DIRECTION_TOLERANCE_LU, MAX_TARGET_LUFS, MIN_TARGET_LUFS, TARGET_LRA, TARGET_TRUE_PEAK, VideoLoudnessError, type LoudnessAnalysis, type LoudnessContext, type LoudnessEngine, type LoudnessMeasurement, type LoudnessMode, type LoudnessOutput } from './types'
+import { DEFAULT_TARGET_LUFS, DIRECTION_TOLERANCE_LU, DURATION_TOLERANCE_MS, MAX_TARGET_LUFS, MIN_TARGET_LUFS, TARGET_LRA, TARGET_TOLERANCE_LU, TARGET_TRUE_PEAK, VideoLoudnessError, type LoudnessAnalysis, type LoudnessContext, type LoudnessEngine, type LoudnessMeasurement, type LoudnessMode, type LoudnessOutput } from './types'
 
 export function validateTarget(target: number): boolean {
   return Number.isFinite(target) && target >= MIN_TARGET_LUFS && target <= MAX_TARGET_LUFS
@@ -32,7 +32,7 @@ export function validateLoudnessOutput(source: ProbeSummary, output: ProbeSummar
   return source.container === output.container && source.codec === output.codec && source.width === output.width && source.height === output.height
     && output.videoCount === 1 && output.audioCount === 1 && output.subtitleCount === 0 && output.dataCount === 0
     && output.audioCodecs[0] === (output.container === 'mp4' ? 'aac' : 'opus')
-    && Boolean(source.duration && output.duration && Math.abs(source.duration - output.duration) <= 0.25)
+    && Boolean(source.duration && output.duration && Math.abs(source.duration - output.duration) <= DURATION_TOLERANCE_MS / 1000)
 }
 
 export async function normalizeLoudness(bytes: Uint8Array, analysis: LoudnessAnalysis, target: number, mode: LoudnessMode, engine: LoudnessEngine, context: LoudnessContext = {}): Promise<LoudnessOutput> {
@@ -85,7 +85,7 @@ export async function normalizeLoudness(bytes: Uint8Array, analysis: LoudnessAna
       const produced = await engine.readFile(output)
       assertActive(context)
       if (!produced.byteLength) throw new VideoLoudnessError('output-invalid')
-      return { bytes: produced, summary, original: first.measurement, actual, target, normalization, limited: Math.abs(actual.inputI - target) > 0.5 }
+      return { bytes: produced, summary, original: first.measurement, actual, target, normalization, limited: Math.abs(actual.inputI - target) > TARGET_TOLERANCE_LU }
     }
     throw new VideoLoudnessError('output-invalid')
   }

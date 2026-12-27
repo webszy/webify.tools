@@ -35,7 +35,7 @@ function resolveTarget({ parameters, output }, file, request) {
   return { width, height, mime, lock, option }
 }
 
-async function verifyImage(blank, file, bytes, target) {
+export async function verifyImage(blank, file, bytes, target) {
   assert.ok(bytes.length && bytes.length <= labLimits.outputBytes)
   const signature = bytes.subarray(0, 12).toString('hex')
   const mime = signature.startsWith('ffd8ff') ? 'image/jpeg'
@@ -44,7 +44,7 @@ async function verifyImage(blank, file, bytes, target) {
   assert.equal(mime, target.mime)
   // Decode without a MIME hint in the offline context. The PNG fixture has a half-transparent strip.
   const alpha = file.mime === 'image/png' && target.option ? target.option.alpha : null
-  const decoded = await blank.evaluate(async ({ data, source, alpha, width, height }) => {
+  const decoded = await blank.evaluate(async ({ data, source, alpha, background, width, height }) => {
     async function decode(encoded) {
       const bytes = Uint8Array.from(atob(encoded), character => character.charCodeAt(0))
       const bitmap = await createImageBitmap(new Blob([bytes]))
@@ -60,18 +60,32 @@ async function verifyImage(blank, file, bytes, target) {
     const output = await decode(data)
     if (!alpha) return { width, height }
     const original = await decode(source)
-    let delta = 0
+    const delta = [0, 0, 0]
+    const absolute = [0, 0, 0]
     let count = 0
     for (let i = 0; i < output.length; i += 4) {
       const opacity = original[i + 3]
       if (output[i + 3] !== (alpha === 'preserve' ? opacity : 255)) throw new Error('Alpha channel mismatch')
       if (opacity === 255) continue
       count++
-      for (let c = 0; c < 3; c++) delta += output[i + c] - (original[i + c] * opacity / 255 + 255 - opacity)
+      for (let c = 0; c < 3; c++) {
+        const expected = (original[i + c] * opacity + background[c] * (255 - opacity)) / 255
+        const error = output[i + c] - expected
+        delta[c] += error
+        absolute[c] += Math.abs(error)
+      }
     }
-    if (!count || (alpha === 'whiteBackground' && Math.abs(delta / (count * 3)) > 4)) throw new Error('Unexpected alpha compositing')
-    return { width, height, alpha, translucentPixels: count }
-  }, { data: bytes.toString('base64'), source: alpha && file.data.toString('base64'), alpha, width: target.width, height: target.height })
+    if (!count) throw new Error('Expected translucent samples')
+    // Allow lossy JPEG chroma variation, but do not let opposite errors hide a wrong matte.
+    const meanError = absolute.map(sum => sum / count)
+    if (alpha !== 'preserve' && (delta.some(sum => Math.abs(sum / count) > 4) || meanError.some(value => value > 16))) {
+      throw new Error('Unexpected alpha compositing: ' + meanError.join(','))
+    }
+    return { width, height, alpha, translucentPixels: count, ...(alpha === 'preserve' ? {} : { meanError }) }
+  }, {
+    data: bytes.toString('base64'), source: alpha && file.data.toString('base64'), alpha,
+    background: target.backgroundRGB ?? [255, 255, 255], width: target.width, height: target.height,
+  })
   return { ...decoded, mime, bytes: bytes.length }
 }
 
@@ -172,14 +186,14 @@ async function exercise(session, file, path, request, name) {
   return { actions, revision, execution: previous + 1, ...verification, sourceIntact: true }
 }
 
-async function fixture({ input, output }, file) {
+export async function fixture({ input, output }, file) {
   assert.notEqual(input, output)
   const path = join(input, file.name)
   await writeFile(path, file.data, { flag: 'wx', mode: 0o400 })
   return path
 }
 
-async function invalidate(session, change, restore) {
+export async function invalidate(session, change, restore) {
   const previous = await session.control('download').elementHandle()
   try {
     for (const action of [change, restore]) {

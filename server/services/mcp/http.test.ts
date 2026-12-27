@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { registeredTools, discoverable } from '~~/app/agent/registry'
+import { getExecutionRecipe } from '~~/app/agent/recipe'
+import { registeredTools, discoverable, type Compatibility } from '~~/app/agent/registry'
 import { supportedLocales } from '~~/app/config/locales'
+import publicTools from '~~/app/data/mcp-public-tools.generated.json' with { type: 'json' }
 import { serveMcp, serveWorkerMcp } from './http'
 import { legacy, modern } from './server'
 
@@ -227,18 +229,61 @@ test('Codex correlation fields are bounded, never echoed and only accepted outsi
   assert.equal((await serveMcp(post({ ...list, params: { _meta: trace } }, headers), config)).status, 400)
 })
 
-test('a public Worker URL never publishes local cards, schemas or direct lookups', async () => {
+async function query(name?: string, args = {}, url = 'https://webify.tools/api/mcp') {
   const allow = { async limit() { return { success: true } } }
   const env = { NUXT_MCP_ENABLED: 'true', MCP_TRAFFIC: allow, MCP_CLIENT: allow }
-  async function query(name?: string, args = {}) {
-    const message = name ? { ...list, method: 'tools/call', params: { _meta: meta, name, arguments: args } } : list
-    const request = new Request('https://webify.tools/api/mcp', {
-      method: 'POST', body: JSON.stringify(message),
-      headers: { ...headers, ...listHeaders, ...name && { 'mcp-method': 'tools/call', 'mcp-name': name } },
-    })
-    const response = await serveWorkerMcp(request, env)
-    assert.equal(response.status, 200)
-    return (await response.json()).result
+  const message = name ? { ...list, method: 'tools/call', params: { _meta: meta, name, arguments: args } } : list
+  const request = new Request(url, {
+    method: 'POST', body: JSON.stringify(message),
+    headers: { ...headers, ...listHeaders, ...name && { 'mcp-method': 'tools/call', 'mcp-name': name } },
+  })
+  const response = await serveWorkerMcp(request, env)
+  assert.equal(response.status, 200)
+  return (await response.json()).result
+}
+
+test('the public Worker serves matching schemas, cards and recipes for the published directory', async () => {
+  const [catalog, lookup] = (await query()).tools
+  const { items, maxItems } = catalog.outputSchema.properties.tools
+  const { recipe } = lookup.outputSchema.properties
+  const cardSchemas = items.oneOf ?? [items]
+  const recipeSchemas = recipe.oneOf ?? [recipe]
+  const cards = (await query('webify_list_tools')).structuredContent.tools
+  for (const size of [maxItems, cards.length, cardSchemas.length, recipeSchemas.length]) {
+    assert.equal(size, publicTools.en.length)
+  }
+  for (const [index, toolId] of publicTools.en.entries()) {
+    const expected = getExecutionRecipe(toolId, 'en')
+    assert.ok(expected.ok)
+    assert.equal(cardSchemas[index].properties.toolId.const, toolId)
+    assert.equal(cards[index].toolId, toolId)
+    const schema = recipeSchemas[index].properties
+    assert.equal(schema.toolId.const, toolId)
+    assert.equal(schema.schemaVersion.const, expected.recipe.schemaVersion)
+    assert.equal(schema.steps.minItems, expected.recipe.steps.length)
+    assert.equal(schema.steps.maxItems, expected.recipe.steps.length)
+    const result = await query('webify_get_execution_recipe', { toolId })
+    assert.deepEqual(result.structuredContent, { recipe: expected.recipe, url: cards[index].url })
+  }
+})
+
+test('a public Worker URL never publishes local, implemented or disabled adapters', async (t) => {
+  // Simulate a rollback to a single published adapter even when the full registry is live.
+  for (const { entry } of registeredTools) {
+    if (entry.toolId === 'compress-image') continue
+    const original = entry.status
+    t.after(() => { Reflect.set(entry, 'status', original) })
+    const status: Compatibility = entry.toolId === 'resize-image' ? 'implemented'
+      : entry.toolId === 'merge-pdf' ? 'disabled' : 'locally_verified'
+    assert.ok(Reflect.set(entry, 'status', status))
+  }
+  const local: { toolId: string }[] = (await query('webify_list_tools', {}, endpoint)).structuredContent.tools
+  assert.ok(local.some(card => card.toolId === 'convert-image'))
+  for (const toolId of ['resize-image', 'merge-pdf']) {
+    assert.ok(!local.some(card => card.toolId === toolId))
+    const result = await query('webify_get_execution_recipe', { toolId }, endpoint)
+    assert.equal(result.isError, true)
+    assert.equal(result.content[0].text, 'unsupported_tool')
   }
   const schema = (await query()).tools[1].outputSchema.properties.recipe.properties
   assert.equal(schema.schemaVersion.const, '1')

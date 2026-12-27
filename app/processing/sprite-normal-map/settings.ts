@@ -1,7 +1,8 @@
 import { positiveInteger } from '../image-transform/dimensions'
 
 export const MAX_SPRITE_BYTES = 64 * 1024 * 1024
-const MAX_PADDED_PIXELS = 4_194_304
+export const MAX_PADDED_PIXELS = 4_194_304
+export const NORMAL_SLIDER_STEP = 0.05
 
 export const normalSliders = [
   { key: 'strength', min: 0, max: 8, initial: 1.5 },

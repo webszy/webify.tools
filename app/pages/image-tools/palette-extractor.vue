@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import TransformToolPage from '~/components/tools/TransformToolPage.vue'
+import { agentContractVersion, type AgentErrorCode, type AgentToolState } from '~/agent/contract'
 import { ProcessingError } from '~/processing/errors'
 import { colorCounts, colorFormats, formatColor, inkColor, type ColorCount, type ColorFormat, type PaletteColor } from '~/processing/palette/colors'
+import { paletteDefaults } from '~/processing/palette/constraints'
 import { extractPalette, PALETTE_ACCEPT, PALETTE_MAX_BYTES, readPaletteImage } from '~/processing/palette/extract'
 import { exportFormats, paletteBlob, paletteFilename, type ExportFormat } from '~/processing/palette/export'
 
 const { messages, t, localePath } = useI18n()
+const { mode, isAgentMode } = useAgentMode()
 const tool = useLocalizedTool('palette-extractor')
 const category = useCategoryCopy('image-tools')
 const copy = computed(() => messages.value.pages.palette)
@@ -19,9 +22,9 @@ type Source = Awaited<ReturnType<typeof readPaletteImage>> & { file: File, url: 
 type ErrorKey = keyof typeof copy.value.errors
 const source = shallowRef<Source | null>(null)
 const palette = shallowRef<PaletteColor[]>([])
-const count = ref<ColorCount>(6)
-const format = ref<ColorFormat>('hex')
-const ignoreWhite = ref(false)
+const count = ref<ColorCount>(paletteDefaults.count)
+const format = ref<ColorFormat>(paletteDefaults.format)
+const ignoreWhite = ref<boolean>(paletteDefaults.ignoreWhite)
 const reading = ref(false)
 const extracting = ref(false)
 const exporting = ref(false)
@@ -32,12 +35,51 @@ const pickerArea = useTemplateRef<HTMLElement>('pickerArea')
 const downloads = new Map<string, ReturnType<typeof setTimeout>>()
 let reader: AbortController | undefined
 const dominant = computed(() => palette.value[0])
+// The extractor's ordered list owns the serials. Switching notation keeps them intact.
+const members = computed(() => palette.value.map((color, index) => ({ id: index + 1, color })))
+const mounted = ref(false)
+const inputRevision = ref(0)
+const execution = shallowRef<{ id: number, revision: number, count: ColorCount, ignoreWhite: boolean }>()
+const exportFailed = ref(false)
+const agentError = computed<AgentErrorCode | undefined>(() => {
+  if (exportFailed.value) return 'download_start_failed'
+  if (error.value === 'extractFailed') return 'processing_failed'
+  if (error.value === 'unsupportedFormat' || error.value === 'animated') return 'unsupported_format'
+  if (error.value === 'unsupportedBrowser') return 'input_read_failed'
+  if (error.value) return 'invalid_input'
+  return undefined
+})
+const agentState = computed<AgentToolState>(() => {
+  if (!mounted.value) return 'mounting'
+  if (reading.value) return 'reading'
+  if (agentError.value) return 'error'
+  if (!source.value) return 'idle'
+  if (extracting.value) return 'processing'
+  const task = execution.value
+  return task?.revision === inputRevision.value && task.count === count.value && task.ignoreWhite === ignoreWhite.value
+    ? 'completed' : 'stale'
+})
+const resultBinding = computed(() => {
+  const task = execution.value
+  if (!task || agentState.value !== 'completed') return {}
+  return {
+    'data-agent-input-revision': task.revision,
+    'data-agent-execution-id': task.id,
+    'data-agent-applied-count': task.count,
+    'data-agent-applied-ignore-white': task.ignoreWhite,
+    'data-agent-applied-format': format.value,
+    'data-agent-result-count': members.value.length,
+    'data-agent-outcome': members.value.length ? 'palette' : 'empty',
+  }
+})
 const previewItems = computed(() => {
   const image = source.value
   return image ? [{ src: image.url, label: image.file.name, alt: t('common.originalPreview', { name: image.file.name }), meta: `${image.width} × ${image.height} px` }] : []
 })
 
 function resetSource() {
+  inputRevision.value++
+  exportFailed.value = false
   reader?.abort()
   reader = undefined
   reading.value = false
@@ -95,6 +137,8 @@ watch([source, count, ignoreWhite], async ([image, size, excludeWhite], _previou
   extracting.value = Boolean(image)
   palette.value = []
   if (!image) return
+  execution.value = { id: (execution.value?.id ?? 0) + 1, revision: inputRevision.value, count: size, ignoreWhite: excludeWhite }
+  exportFailed.value = false
   error.value = ''
   const current = new AbortController()
   onCleanup(() => current.abort())
@@ -134,6 +178,8 @@ async function save(kind: ExportFormat) {
   const image = source.value
   const colors = palette.value
   if (!image || !colors.length || exporting.value) return
+  if (isAgentMode.value && agentState.value !== 'completed') return
+  exportFailed.value = false
   exporting.value = true
   try {
     const blob = await paletteBlob(colors, kind)
@@ -148,23 +194,51 @@ async function save(kind: ExportFormat) {
     finally { link.remove() }
   }
   catch {
-    if (source.value === image) toast.add({ title: copy.value.errors.exportFailed, color: 'error' })
+    if (source.value === image && palette.value === colors) {
+      exportFailed.value = true
+      toast.add({ title: copy.value.errors.exportFailed, color: 'error' })
+    }
   }
   finally { exporting.value = false }
 }
 
-onBeforeUnmount(() => {
+function dispose() {
+  mounted.value = false
   resetSource()
   for (const url of downloads.keys()) releaseDownload(url)
-})
+}
+useAgentDocument(dispose)
+onMounted(() => { mounted.value = true })
+onBeforeUnmount(dispose)
 </script>
 
 <template>
-  <TransformToolPage :title="guide.heading" :description="tool.description" :category-name="category.name" category-path="/image-tools">
+  <TransformToolPage
+    :title="guide.heading" :description="tool.description" :category-name="category.name" category-path="/image-tools"
+    data-agent-tool="palette-extractor"
+    :data-agent-version="agentContractVersion"
+    :data-agent-mode="mode"
+    :data-agent-state="agentState"
+    :data-agent-error="agentError"
+    :data-agent-input-revision="inputRevision"
+    :data-agent-input-type="source?.mimeType"
+    :data-agent-input-width="source?.width"
+    :data-agent-input-height="source?.height"
+    :data-agent-execution-id="execution?.id ?? 0"
+    :data-agent-execution-revision="execution?.revision"
+    :data-agent-effective-count="source ? count : undefined"
+    :data-agent-effective-ignore-white="source ? ignoreWhite : undefined"
+    :data-agent-effective-format="source ? format : undefined"
+    v-bind="resultBinding"
+  >
     <div v-if="!source" ref="pickerArea" class="palette-entry" :aria-busy="reading">
-      <FilePicker :accept="PALETTE_ACCEPT" :max-file-size="PALETTE_MAX_BYTES" :primary-text="copy.upload" :detail-text="copy.formatsHint" @select="select" @invalid="invalid" />
+      <FilePicker
+        :agent-ids="{ input: 'source-file', trigger: 'choose-file' }"
+        :accept="PALETTE_ACCEPT" :max-file-size="PALETTE_MAX_BYTES" :primary-text="copy.upload"
+        :detail-text="copy.formatsHint" @select="select" @invalid="invalid"
+      />
       <p v-if="reading" class="palette-status" role="status">{{ copy.reading }}</p>
-      <p v-if="error" class="palette-error" role="alert">{{ copy.errors[error] }}</p>
+      <p v-if="error" data-agent-id="input-error" class="palette-error" role="alert">{{ copy.errors[error] }}</p>
     </div>
 
     <div v-else class="palette-workspace">
@@ -179,21 +253,21 @@ onBeforeUnmount(() => {
           <strong>{{ source.file.name }}</strong>
           <p>{{ source.width }} × {{ source.height }} px</p>
         </div>
-        <input ref="replacement" type="file" hidden :accept="PALETTE_ACCEPT" @change="replace">
+        <input ref="replacement" data-agent-id="replace-input" type="file" hidden :accept="PALETTE_ACCEPT" @change="replace">
         <div class="palette-actions">
-          <button type="button" class="tool-page-button tool-page-button-quiet" @click="replacement?.click()">{{ t('common.replaceImage') }}</button>
-          <button type="button" class="tool-page-button tool-page-button-quiet" @click="remove">{{ copy.remove }}</button>
+          <button data-agent-id="replace" type="button" class="tool-page-button tool-page-button-quiet" @click="replacement?.click()">{{ t('common.replaceImage') }}</button>
+          <button data-agent-id="remove" type="button" class="tool-page-button tool-page-button-quiet" @click="remove">{{ copy.remove }}</button>
         </div>
       </section>
 
-      <section class="palette-inspector" :aria-busy="extracting">
+      <section :data-agent-id="agentState === 'completed' ? 'result' : undefined" v-bind="resultBinding" class="palette-inspector" :aria-busy="extracting">
         <div class="palette-settings">
-          <label>{{ copy.count }}<select v-model="count"><option v-for="value in colorCounts" :key="value" :value="value">{{ value }}</option></select></label>
-          <label>{{ copy.format }}<select v-model="format"><option v-for="value in colorFormats" :key="value" :value="value">{{ value.toUpperCase() }}</option></select></label>
-          <label class="palette-filter"><input v-model="ignoreWhite" type="checkbox">{{ copy.ignoreWhite }}</label>
+          <label>{{ copy.count }}<select v-model="count" data-agent-id="color-count"><option v-for="value in colorCounts" :key="value" :value="value">{{ value }}</option></select></label>
+          <label>{{ copy.format }}<select v-model="format" data-agent-id="color-format"><option v-for="value in colorFormats" :key="value" :value="value">{{ value.toUpperCase() }}</option></select></label>
+          <label class="palette-filter"><input v-model="ignoreWhite" data-agent-id="ignore-white" type="checkbox">{{ copy.ignoreWhite }}</label>
         </div>
-        <p v-if="extracting" class="palette-status" role="status">{{ copy.extracting }}</p>
-        <p v-else-if="error" class="palette-error" role="alert">{{ copy.errors[error] }}</p>
+        <p v-if="extracting" data-agent-id="extracting" class="palette-status" role="status">{{ copy.extracting }}</p>
+        <p v-else-if="error" data-agent-id="extract-error" class="palette-error" role="alert">{{ copy.errors[error] }}</p>
         <template v-else-if="dominant">
           <h2>{{ copy.dominant }}</h2>
           <button
@@ -203,30 +277,33 @@ onBeforeUnmount(() => {
             <span>{{ code(dominant) }}</span><UIcon name="i-lucide-copy" aria-hidden="true" />
           </button>
           <h2>{{ copy.result }}</h2>
-          <ul class="palette-grid">
-            <li v-for="color in palette" :key="color.hex">
+          <ul data-agent-id="palette-list" class="palette-grid">
+            <li v-for="member in members" :key="member.color.hex">
               <button
-                type="button" class="palette-swatch" :style="{ backgroundColor: color.hex, color: inkColor(color) }"
-                :aria-label="t('pages.palette.copyColor', { color: code(color) })" @click="copyCodes([color])"
+                type="button" class="palette-swatch" :style="{ backgroundColor: member.color.hex, color: inkColor(member.color) }"
+                :aria-label="t('pages.palette.copyColor', { color: code(member.color) })" @click="copyCodes([member.color])"
               >
-                <span>{{ code(color) }}</span><UIcon name="i-lucide-copy" aria-hidden="true" />
+                <span :data-agent-member="member.id">{{ code(member.color) }}</span><UIcon name="i-lucide-copy" aria-hidden="true" />
               </button>
             </li>
           </ul>
           <div class="palette-actions">
             <button type="button" class="tool-page-button tool-page-button-primary" @click="copyCodes(palette)">{{ copy.copyAll }}</button>
-            <button v-for="kind in exportFormats" :key="kind" type="button" class="tool-page-button tool-page-button-quiet" :disabled="exporting" @click="save(kind)">
+            <button
+              v-for="kind in exportFormats" :key="kind" :data-agent-id="`download-${kind}`" v-bind="resultBinding"
+              type="button" class="tool-page-button tool-page-button-quiet" :disabled="exporting" @click="save(kind)"
+            >
               {{ t('pages.palette.export', { format: kind.toUpperCase() }) }}
             </button>
           </div>
         </template>
-        <p v-else class="palette-status" role="status">{{ ignoreWhite ? copy.noColorFiltered : copy.noColor }}</p>
+        <p v-else data-agent-id="empty" class="palette-status" role="status">{{ ignoreWhite ? copy.noColorFiltered : copy.noColor }}</p>
       </section>
     </div>
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems" />
 
-    <ToolsFacts id="palette-extractor" />
-    <div class="palette-guide">
+    <ToolsFacts v-if="!isAgentMode" id="palette-extractor" />
+    <div v-if="!isAgentMode" class="palette-guide">
       <section>
         <h2>{{ guide.howTitle }}</h2>
         <ol><li v-for="step in guide.steps" :key="step">{{ step }}</li></ol>

@@ -1,0 +1,255 @@
+{
+  "schemaVersion": "8",
+  "recipeVersion": "1.0.0",
+  "toolId": "remove-metadata",
+  "contractVersion": "1",
+  "executionMode": "local-browser",
+  "page": {
+    "path": "/en/privacy-tools/remove-metadata",
+    "locale": "en",
+    "locales": [
+      "en",
+      "zh-cn",
+      "zh-tw",
+      "ja",
+      "es"
+    ],
+    "mode": "agent"
+  },
+  "requiredCapabilities": [
+    "isolatedLocalBrowser",
+    "restrictedNetwork",
+    "authorizedFileSelection",
+    "domAttributes",
+    "formControls",
+    "downloadEvents",
+    "exclusiveLocalSave",
+    "fileReadBack",
+    "imageDecode",
+    "boundedWait",
+    "cancelOperation",
+    "stagedDownload",
+    "metadataVerification",
+    "sourcePixelComparison"
+  ],
+  "inputs": {
+    "file": {
+      "type": "authorizedLocalFile",
+      "count": 1,
+      "staticOnly": true,
+      "minBytes": 1,
+      "mimeTypes": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ]
+    }
+  },
+  "parameters": {},
+  "steps": [
+    {
+      "action": "check_permissions",
+      "input": "file",
+      "output": "separateDirectory",
+      "budgets": [
+        "bytes",
+        "pixels",
+        "time",
+        "outputBytes"
+      ]
+    },
+    {
+      "action": "navigate",
+      "redirects": false,
+      "timeoutMs": 45000
+    },
+    {
+      "action": "wait_for",
+      "state": "idle",
+      "require": [
+        "uniqueRoot",
+        "knownVersion",
+        "agentMode",
+        "noResult"
+      ],
+      "remember": [
+        "workspace",
+        "inputRevision",
+        "executionId"
+      ],
+      "timeoutMs": 30000
+    },
+    {
+      "action": "select_files",
+      "target": "source-file",
+      "input": "file"
+    },
+    {
+      "action": "wait_for",
+      "state": "ready",
+      "require": [
+        "nextInputRevision",
+        "sameExecutionId",
+        "matchingMime",
+        "matchingDimensions",
+        "noResult"
+      ],
+      "remember": [
+        "inputType",
+        "inputWidth",
+        "inputHeight"
+      ],
+      "timeoutMs": 40000
+    },
+    {
+      "action": "click",
+      "target": "submit",
+      "count": 1,
+      "require": [
+        "sameInputRevision",
+        "sameExecutionId",
+        "confirmedParameters",
+        "sameFormat",
+        "sameDimensions",
+        "fixedPolicy"
+      ]
+    },
+    {
+      "action": "wait_for",
+      "state": "completed",
+      "whileState": "processing",
+      "cancelTarget": "cancel",
+      "timeoutMs": 90000,
+      "require": [
+        "sameInputRevision",
+        "nextExecutionId",
+        "matchingExecutionRevision",
+        "confirmedParameters",
+        "matchingAppliedParameters"
+      ]
+    },
+    {
+      "action": "verify",
+      "targets": [
+        "result",
+        "download"
+      ],
+      "matchRoot": [
+        "inputRevision",
+        "executionId",
+        "appliedWidth",
+        "appliedHeight",
+        "appliedFormat",
+        "outcome"
+      ]
+    },
+    {
+      "action": "download",
+      "target": "download",
+      "recheckCurrentResult": true,
+      "listenBeforeClick": true,
+      "count": 1,
+      "timeoutMs": 30000,
+      "previewTarget": "preview-download",
+      "selectOne": true
+    },
+    {
+      "action": "verify_file",
+      "require": [
+        "downloadCompleted",
+        "exclusiveSave",
+        "diskReadBack",
+        "matchingSignature",
+        "matchingMime",
+        "decodedDimensions",
+        "sourceIntact",
+        "preserveEncodedImage",
+        "matchingOrientedDimensions",
+        "matchingDecodedPixels",
+        "minimalOrientationOnly",
+        "metadataAllowlist",
+        "preserveColorData"
+      ]
+    }
+  ],
+  "output": {
+    "type": "local-file",
+    "count": 1,
+    "overwrite": false,
+    "outcome": "cleaned",
+    "sameFormat": true,
+    "sameDimensions": true,
+    "anonymous": false,
+    "reencode": false,
+    "exif": {
+      "only": "orientation",
+      "min": 2,
+      "max": 8
+    },
+    "jpeg": {
+      "keepApplicationData": [
+        "APP2:ICC_PROFILE",
+        "APP14:Adobe"
+      ],
+      "keepComments": false
+    },
+    "png": {
+      "keepChunks": [
+        "IHDR",
+        "PLTE",
+        "IDAT",
+        "IEND",
+        "tRNS",
+        "cHRM",
+        "gAMA",
+        "sRGB",
+        "iCCP",
+        "sBIT",
+        "bKGD"
+      ]
+    },
+    "webp": {
+      "keepChunks": [
+        "VP8X",
+        "VP8 ",
+        "VP8L",
+        "ALPH",
+        "ICCP"
+      ],
+      "updateFlags": true
+    }
+  },
+  "stopOn": [
+    "permission_denied",
+    "missing_host_capability",
+    "resource_limit",
+    "invalid_recipe",
+    "unsupported_schema_version",
+    "unsupported_recipe_version",
+    "unsupported_tool",
+    "unsupported_locale",
+    "contract_version_mismatch",
+    "agent_mode_mismatch",
+    "unexpected_navigation",
+    "unexpected_network_request",
+    "ambiguous_target",
+    "invalid_input",
+    "parameter_mismatch",
+    "input_revision_changed",
+    "execution_mismatch",
+    "stale_result",
+    "cancelled",
+    "timeout",
+    "processing_failed",
+    "download_failed",
+    "output_collision",
+    "output_verification_failed"
+  ],
+  "onStop": {
+    "cancelIfProcessing": true,
+    "releaseTemporaryFiles": true,
+    "closeIsolatedContext": true,
+    "retry": false,
+    "deliver": false
+  }
+}

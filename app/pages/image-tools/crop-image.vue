@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import { agentContractVersion, type AgentErrorCode, type AgentToolState } from '~/agent/contract'
+import { cropFormats as formats, cropRatios as ratios, cropQuality } from '~/processing/image-crop/constraints'
 import { imageCompressionError, openCompressionImage, validateCompressionImage } from '~/processing/image-compression/image'
 import type { ImageCompressionMimeType } from '~/processing/image-compression/types'
 import { assertCropSourceSize, renderCropImage } from '~/processing/image-crop/export'
-import { cropFilename, cropHandles, initialCrop, outputCrop, resizeCrop, type CropHandle, type CropRect } from '~/processing/image-crop/geometry'
+import { cropFilename, cropHandles, initialCrop, isExactCrop, minimumCropEdge, outputCrop, resizeCrop, type CropHandle, type CropRect } from '~/processing/image-crop/geometry'
 
 definePageMeta({ layout: 'default' })
 
@@ -14,32 +16,17 @@ usePageSeo({
   title: () => tool.value.seoTitle,
   description: () => tool.value.seoDescription,
 })
-useBreadcrumbStructuredData(() => [
+const { mode, isAgentMode } = useAgentMode()
+if (!isAgentMode.value) useBreadcrumbStructuredData(() => [
   { name: category.value.name, path: localePath('/image-tools') },
   { name: tool.value.name, path: route.path },
 ])
 const userMessage = useUserMessage()
 
-const ratios = [
-  { id: 'free', label: 'pages.crop.free', mark: 'free' },
-  { id: 'square', label: 'pages.crop.square', mark: 'square' },
-  { id: 'fourThree', label: 'pages.crop.fourThree', mark: 'landscape' },
-  { id: 'sixteenNine', label: 'pages.crop.sixteenNine', mark: 'wide' },
-  { id: 'nineSixteen', label: 'pages.crop.nineSixteen', mark: 'portrait' },
-] as const
-const formats = [
-  { id: 'png', label: 'pages.crop.png' },
-  { id: 'jpg', label: 'pages.crop.jpg' },
-  { id: 'webp', label: 'pages.crop.webp' },
-] as const
-const ratioValues = { square: 1, fourThree: 4 / 3, sixteenNine: 16 / 9, nineSixteen: 9 / 16 } as const
-const formatMime = { png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp' } as const satisfies Record<typeof formats[number]['id'], ImageCompressionMimeType>
-
 type RatioId = typeof ratios[number]['id']
 type ExportFormat = typeof formats[number]['id']
 
 const DEFAULT_ZOOM = 100
-const DEFAULT_QUALITY = 90
 const STAGE_MARGIN = 48
 
 const file = shallowRef<File | null>(null)
@@ -50,7 +37,7 @@ const crop = ref<CropRect>({ x: 0, y: 0, width: 0, height: 0 })
 const ratio = ref<RatioId>('free')
 const zoom = ref(DEFAULT_ZOOM)
 const format = ref<ExportFormat>('jpg')
-const quality = ref(DEFAULT_QUALITY)
+const quality = ref<number>(cropQuality.default)
 const error = ref('')
 const reading = ref(false)
 const exporting = ref(false)
@@ -62,7 +49,8 @@ const imageHost = useTemplateRef<HTMLElement>('imageHost')
 const canvasEl = useTemplateRef<HTMLElement>('canvas')
 const replaceInput = useTemplateRef<HTMLInputElement>('replaceInput')
 const bounds = computed(() => ({ width: sourceWidth.value, height: sourceHeight.value }))
-const aspect = computed(() => ratio.value === 'free' ? null : ratioValues[ratio.value])
+const aspect = computed(() => ratios.find(item => item.id === ratio.value)!.aspect)
+const outputMime = computed(() => formats.find(item => item.id === format.value)!.mimeType)
 const outputSize = computed(() => sourceWidth.value ? outputCrop(crop.value, bounds.value) : { x: 0, y: 0, width: 0, height: 0 })
 const frameStyle = computed(() => sourceWidth.value ? {
   left: `${crop.value.x / sourceWidth.value * 100}%`,
@@ -86,7 +74,64 @@ const fitted = computed(() => {
 const displayWidth = computed(() => fitted.value.width * zoom.value / 100)
 const displayHeight = computed(() => fitted.value.height * zoom.value / 100)
 const showQuality = computed(() => format.value !== 'png')
-let generation = 0
+const generation = ref(0)
+const mounted = ref(false)
+const inputType = ref<ImageCompressionMimeType>()
+const failure = ref<AgentErrorCode>()
+const executionId = ref(0)
+const executionRevision = ref<number>()
+const completed = shallowRef<{
+  revision: number, execution: number, rect: CropRect, ratio: RatioId, mime: ImageCompressionMimeType,
+  quality?: number, bytes: number
+}>()
+const minEdge = computed(() => minimumCropEdge(bounds.value))
+// A draft may pass through invalid intermediate combinations while the four
+// fields are being edited. Only commit an exact rectangle to the real editor.
+const draft = shallowRef<Record<keyof CropRect, string>>()
+const invalidRegion = computed(() => isAgentMode.value && !!inputType.value
+  && (!!draft.value || !isExactCrop(outputSize.value, bounds.value, aspect.value)))
+const agentError = computed(() => invalidRegion.value ? 'invalid_input' : failure.value)
+const agentState = computed<AgentToolState>(() => {
+  if (!mounted.value) return 'mounting'
+  if (reading.value) return 'reading'
+  if (agentError.value) return 'error'
+  if (!inputType.value) return 'idle'
+  if (exporting.value) return 'processing'
+  return completed.value ? 'completed' : 'ready'
+})
+const effective = computed(() => inputType.value && !invalidRegion.value ? outputSize.value : undefined)
+const resultBinding = computed(() => {
+  const task = completed.value
+  if (!task || agentState.value !== 'completed') return {}
+  return {
+    'data-agent-input-revision': task.revision,
+    'data-agent-execution-id': task.execution,
+    'data-agent-applied-x': task.rect.x,
+    'data-agent-applied-y': task.rect.y,
+    'data-agent-applied-width': task.rect.width,
+    'data-agent-applied-height': task.rect.height,
+    'data-agent-applied-ratio': task.ratio,
+    'data-agent-applied-format': task.mime,
+    'data-agent-applied-quality': task.quality,
+    'data-agent-output-bytes': task.bytes,
+    'data-agent-outcome': 'cropped',
+  }
+})
+
+function editCoordinate(key: keyof CropRect, event: Event) {
+  if (!isAgentMode.value || !inputType.value || reading.value || exporting.value) return
+  const { x, y, width, height } = outputSize.value
+  const values = draft.value ?? { x: String(x), y: String(y), width: String(width), height: String(height) }
+  const next = { ...values, [key]: (event.target as HTMLInputElement).value }
+  const rect = { x: Number(next.x), y: Number(next.y), width: Number(next.width), height: Number(next.height) }
+  if (Object.values(next).some(value => !/^\d+$/.test(value)) || !isExactCrop(rect, bounds.value, aspect.value)) {
+    draft.value = next
+    completed.value = undefined
+    return
+  }
+  crop.value = rect
+}
+
 let exportGeneration = 0
 let loadController: AbortController | undefined
 let stageObserver: ResizeObserver | undefined
@@ -106,16 +151,19 @@ let drag: {
   scaleY: number
 } | null = null
 
-watch([source, () => JSON.stringify(outputSize.value), format, () => showQuality.value ? quality.value : null], () => {
+watch([crop, ratio], () => { draft.value = undefined }, { flush: 'sync' })
+watch([source, () => JSON.stringify(outputSize.value), format, () => showQuality.value ? quality.value : null,
+  () => isAgentMode.value ? ratio.value : undefined, generation], () => {
+  completed.value = undefined
   if (!exporting.value) return
   exportGeneration++
   exporting.value = false
   exportChanged.value = true
 }, { flush: 'sync' })
 watch(source, () => { exportChanged.value = false })
-watch(ratio, (value) => {
-  if (!sourceWidth.value || value === 'free') return
-  crop.value = initialCrop(bounds.value, ratioValues[value])
+watch(ratio, () => {
+  if (!sourceWidth.value || aspect.value === null) return
+  crop.value = initialCrop(bounds.value, aspect.value)
 }, { flush: 'sync' })
 
 watch(zoom, async (next, previous) => {
@@ -192,7 +240,10 @@ function onSelect(files: File[]) {
 }
 
 async function readSelection(selected: File) {
-  const token = ++generation
+  const token = ++generation.value
+  inputType.value = undefined
+  failure.value = undefined
+  draft.value = undefined
   loadController?.abort()
   const controller = new AbortController()
   loadController = controller
@@ -200,10 +251,10 @@ async function readSelection(selected: File) {
   error.value = ''
   let pendingSource: Awaited<ReturnType<typeof openCompressionImage>> | null = null
   try {
-    await validateCompressionImage(selected, controller.signal)
+    const mime = await validateCompressionImage(selected, controller.signal)
     const opened = await openCompressionImage(selected, controller.signal)
     pendingSource = opened
-    if (token !== generation || controller.signal.aborted) return
+    if (token !== generation.value || controller.signal.aborted) return
     assertCropSourceSize(opened.width, opened.height)
     stopDrag()
     releaseDownload()
@@ -216,25 +267,34 @@ async function readSelection(selected: File) {
     ratio.value = 'free'
     zoom.value = DEFAULT_ZOOM
     format.value = 'jpg'
-    quality.value = DEFAULT_QUALITY
+    quality.value = cropQuality.default
     keyboardAnnouncement.value = ''
     crop.value = initialCrop({ width: opened.width, height: opened.height }, null)
     await nextTick()
-    if (source.value !== opened) return
+    if (token !== generation.value || source.value !== opened) return
+    inputType.value = mime
     measureStage()
     mountImage(opened.image)
   }
   catch (cause) {
-    if (token !== generation || controller.signal.aborted) return
-    error.value = imageCompressionError(cause, 'Unable to read this image.').message
+    if (token !== generation.value || controller.signal.aborted) return
+    const issue = imageCompressionError(cause, 'Unable to read this image.')
+    failure.value = issue.code === 'unsupported-format' ? 'unsupported_format'
+      : issue.code === 'invalid-input' ? 'invalid_input' : 'input_read_failed'
+    error.value = issue.message
   }
   finally {
     pendingSource?.dispose()
-    if (token === generation) reading.value = false
+    if (token === generation.value) reading.value = false
   }
 }
 
 function invalidSelection(selection: { code: 'type' | 'size' | 'count', message: string }) {
+  generation.value++
+  loadController?.abort()
+  reading.value = false
+  inputType.value = undefined
+  failure.value = selection.code === 'type' ? 'unsupported_format' : 'invalid_input'
   error.value = selection.code === 'count'
     ? 'Choose one image at a time.'
     : selection.code === 'size'
@@ -266,7 +326,7 @@ function resetCrop() {
 function resetSettings() {
   ratio.value = 'free'
   format.value = 'jpg'
-  quality.value = DEFAULT_QUALITY
+  quality.value = cropQuality.default
   resetCrop()
 }
 
@@ -366,15 +426,26 @@ async function downloadCrop() {
   const opened = source.value
   const current = file.value
   if (!opened || !current || reading.value || exporting.value) return
+  if (isAgentMode.value && (agentState.value !== 'ready' || !isExactCrop(outputSize.value, bounds.value, aspect.value))) return
   const rect = outputSize.value
   crop.value = rect
+  const revision = generation.value
+  const execution = ++executionId.value
+  executionRevision.value = revision
+  const mime = outputMime.value
+  const appliedRatio = ratio.value
+  const appliedQuality = showQuality.value ? quality.value : undefined
+  completed.value = undefined
+  failure.value = undefined
   const token = ++exportGeneration
   exporting.value = true
   exportChanged.value = false
   error.value = ''
+  let generated = false
   try {
-    const result = await renderCropImage(opened.image, rect, bounds.value, formatMime[format.value], quality.value)
-    if (token !== exportGeneration) return
+    const result = await renderCropImage(opened.image, rect, bounds.value, mime, quality.value)
+    if (token !== exportGeneration || generation.value !== revision || source.value !== opened) return
+    generated = true
     releaseDownload()
     downloadUrl = URL.createObjectURL(result.blob)
     const link = document.createElement('a')
@@ -384,41 +455,73 @@ async function downloadCrop() {
     try { link.click() }
     finally { link.remove() }
     downloadTimer = setTimeout(releaseDownload, 60_000)
+    completed.value = { revision, execution, rect, ratio: appliedRatio, mime: result.mimeType, quality: appliedQuality, bytes: result.blob.size }
   }
   catch (cause) {
     if (token !== exportGeneration) return
     releaseDownload()
-    error.value = imageCompressionError(cause, 'Unable to crop this image.').message
+    const issue = imageCompressionError(cause, 'Unable to crop this image.')
+    failure.value = generated ? 'download_start_failed' : issue.code === 'unsupported-format' ? 'unsupported_format' : 'processing_failed'
+    error.value = issue.message
   }
   finally {
     if (token === exportGeneration) exporting.value = false
   }
 }
 
-onBeforeUnmount(() => {
-  generation += 1
+function dispose() {
+  mounted.value = false
+  generation.value++
+  inputType.value = undefined
   exportGeneration += 1
   loadController?.abort()
   stopDrag()
   releaseDownload()
   releaseSource()
-})
+}
+useAgentDocument(dispose)
+onMounted(() => { mounted.value = true })
+onBeforeUnmount(dispose)
 </script>
 
 <template>
-  <div class="crop-tool">
-    <nav :aria-label="t('common.breadcrumb')" class="crop-breadcrumb">
+  <div
+    class="crop-tool"
+    data-agent-tool="crop-image"
+    :data-agent-version="agentContractVersion"
+    :data-agent-mode="mode"
+    :data-agent-state="agentState"
+    :data-agent-error="agentError"
+    :data-agent-input-revision="generation"
+    :data-agent-input-type="inputType"
+    :data-agent-input-width="inputType ? sourceWidth : undefined"
+    :data-agent-input-height="inputType ? sourceHeight : undefined"
+    :data-agent-execution-id="executionId"
+    :data-agent-execution-revision="executionRevision"
+    :data-agent-effective-x="effective?.x"
+    :data-agent-effective-y="effective?.y"
+    :data-agent-effective-width="effective?.width"
+    :data-agent-effective-height="effective?.height"
+    :data-agent-effective-ratio="inputType ? ratio : undefined"
+    :data-agent-effective-format="inputType ? outputMime : undefined"
+    :data-agent-effective-quality="inputType && showQuality ? quality : undefined"
+    :data-agent-preview-zoom="inputType ? zoom : undefined"
+    v-bind="resultBinding"
+  >
+    <nav v-if="!isAgentMode" :aria-label="t('common.breadcrumb')" class="crop-breadcrumb">
       <NuxtLink :to="localePath('/image-tools')">{{ category.name }}</NuxtLink>
       <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
       <span aria-current="page">{{ tool.name }}</span>
     </nav>
     <header class="crop-heading">
       <ToolsPageTitle><h1>{{ tool.name }}</h1></ToolsPageTitle>
-      <p>{{ t('pages.crop.lead') }}</p>
+      <AgentModeBar v-if="isAgentMode" />
+      <p v-else>{{ t('pages.crop.lead') }}</p>
     </header>
 
     <div v-if="!file" class="crop-entry">
       <FilePicker
+        :agent-ids="{ input: 'source-file', trigger: 'choose-file' }"
         accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
         :primary-text="t('pages.crop.drop')"
         :secondary-text="t('pages.crop.browse')"
@@ -440,10 +543,11 @@ onBeforeUnmount(() => {
       <div class="crop-stage-column">
         <div ref="stage" class="crop-stage">
           <div class="crop-scroll" :style="{ width: `max(100%, ${displayWidth + STAGE_MARGIN}px)`, height: `max(100%, ${displayHeight + STAGE_MARGIN}px)` }">
-            <div ref="canvas" class="crop-canvas" :style="{ width: `${displayWidth}px`, height: `${displayHeight}px` }">
+            <div ref="canvas" data-agent-id="preview" class="crop-canvas" :style="{ width: `${displayWidth}px`, height: `${displayHeight}px` }">
               <div ref="imageHost" class="crop-image-host" />
               <div
                 v-if="displayWidth"
+                data-agent-id="crop-region"
                 class="crop-window"
                 :style="frameStyle"
                 role="group"
@@ -459,6 +563,7 @@ onBeforeUnmount(() => {
                   v-for="handle in cropHandles"
                   :key="handle"
                   type="button"
+                  :data-agent-handle="handle"
                   class="crop-handle"
                   :class="`crop-handle-${handle}`"
                   :aria-label="t('pages.crop.resizeHandle', { edge: t(`pages.crop.edges.${handle}`) })"
@@ -484,8 +589,8 @@ onBeforeUnmount(() => {
         <fieldset class="crop-section">
           <legend>{{ t('pages.crop.aspectRatio') }}</legend>
           <div class="crop-ratios">
-            <label v-for="item in ratios" :key="item.id" class="crop-ratio" :class="{ selected: ratio === item.id }">
-              <input v-model="ratio" class="sr-only" type="radio" name="crop-ratio" :value="item.id">
+            <label v-for="item in ratios" :key="item.id" :data-agent-id="`ratio-${item.id}`" class="crop-ratio" :class="{ selected: ratio === item.id }">
+              <input v-model="ratio" :data-agent-id="`ratio-option-${item.id}`" class="sr-only" type="radio" name="crop-ratio" :value="item.id">
               <span class="crop-mark" :class="`crop-mark-${item.mark}`" aria-hidden="true" />
               <span>{{ t(item.label) }}</span>
             </label>
@@ -502,6 +607,7 @@ onBeforeUnmount(() => {
             <input
               id="crop-zoom"
               v-model.number="zoom"
+              data-agent-id="zoom"
               class="crop-slider"
               type="range"
               min="100"
@@ -511,12 +617,47 @@ onBeforeUnmount(() => {
               :style="{ '--crop-fill': `${(zoom - 100) / 3}%` }"
             >
           </div>
-          <div class="crop-size">
+          <div v-if="isAgentMode" class="crop-coordinates">
+            <label>
+              {{ t('pages.redactor.x') }}
+              <input
+                data-agent-id="crop-x" type="number" required min="0" :max="sourceWidth - minEdge" step="1"
+                :value="draft?.x ?? outputSize.x" :aria-invalid="invalidRegion" :disabled="reading || exporting"
+                @input="editCoordinate('x', $event)"
+              >
+            </label>
+            <label>
+              {{ t('pages.redactor.y') }}
+              <input
+                data-agent-id="crop-y" type="number" required min="0" :max="sourceHeight - minEdge" step="1"
+                :value="draft?.y ?? outputSize.y" :aria-invalid="invalidRegion" :disabled="reading || exporting"
+                @input="editCoordinate('y', $event)"
+              >
+            </label>
+            <label>
+              {{ t('pages.redactor.width') }}
+              <input
+                data-agent-id="crop-width" type="number" required :min="minEdge" :max="sourceWidth" step="1"
+                :value="draft?.width ?? outputSize.width" :aria-invalid="invalidRegion" :disabled="reading || exporting"
+                @input="editCoordinate('width', $event)"
+              >
+            </label>
+            <label>
+              {{ t('pages.redactor.height') }}
+              <input
+                data-agent-id="crop-height" type="number" required :min="minEdge" :max="sourceHeight" step="1"
+                :value="draft?.height ?? outputSize.height" :aria-invalid="invalidRegion" :disabled="reading || exporting"
+                @input="editCoordinate('height', $event)"
+              >
+            </label>
+          </div>
+          <p v-if="invalidRegion" class="crop-error" role="alert">{{ t('errors.invalidCrop') }}</p>
+          <div class="crop-size" :data-agent-id="agentState === 'completed' ? 'result' : undefined" v-bind="resultBinding">
             <p class="crop-size-label">{{ t('pages.crop.cropSize') }}</p>
             <p class="crop-size-value">{{ t('pages.crop.sizeReadout', { width: outputSize.width, height: outputSize.height }) }}</p>
             <p class="crop-note">{{ t('pages.crop.sizeNote') }}</p>
           </div>
-          <button type="button" class="crop-button crop-button-quiet" @click="resetCrop">
+          <button type="button" class="crop-button crop-button-quiet" data-agent-id="reset-crop" @click="resetCrop">
             <UIcon name="i-lucide-rotate-ccw" aria-hidden="true" />{{ t('pages.crop.resetCrop') }}
           </button>
         </section>
@@ -526,8 +667,8 @@ onBeforeUnmount(() => {
           <fieldset class="crop-format" :disabled="exporting">
             <legend>{{ t('pages.crop.format') }}</legend>
             <div class="crop-segments">
-              <label v-for="item in formats" :key="item.id" class="crop-segment" :class="{ selected: format === item.id }">
-                <input v-model="format" class="sr-only" type="radio" name="crop-format" :value="item.id">
+              <label v-for="item in formats" :key="item.id" :data-agent-id="`format-${item.id}`" class="crop-segment" :class="{ selected: format === item.id }">
+                <input v-model="format" :data-agent-id="`format-option-${item.id}`" class="sr-only" type="radio" name="crop-format" :value="item.id">
                 <span>{{ t(item.label) }}</span>
               </label>
             </div>
@@ -540,17 +681,24 @@ onBeforeUnmount(() => {
             <input
               id="crop-quality"
               v-model.number="quality"
+              data-agent-id="quality"
               class="crop-slider"
               type="range"
-              min="1"
-              max="100"
-              step="1"
+              :min="cropQuality.min"
+              :max="cropQuality.max"
+              :step="cropQuality.step"
               :disabled="exporting"
               :aria-valuetext="t('pages.crop.qualityValue', { value: quality })"
               :style="{ '--crop-fill': `${quality}%` }"
             >
           </div>
-          <button type="button" class="crop-button crop-button-primary" :disabled="exporting || reading" :aria-busy="exporting" @click="downloadCrop">
+          <button
+            :data-agent-id="agentState === 'ready' || agentState === 'completed' ? 'download' : undefined"
+            v-bind="resultBinding"
+            type="button" class="crop-button crop-button-primary"
+            :disabled="exporting || reading || (isAgentMode && agentState !== 'ready')" :aria-busy="exporting"
+            @click="downloadCrop"
+          >
             <UIcon name="i-lucide-crop" aria-hidden="true" />{{ exporting ? t('pages.crop.cropping') : t('pages.crop.action') }}
           </button>
           <p v-if="exportChanged" class="crop-note" role="status">{{ t('common.exportAgain') }}</p>
@@ -558,15 +706,15 @@ onBeforeUnmount(() => {
             <UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ userMessage(error) }}
           </p>
           <div class="crop-secondary">
-            <button type="button" class="crop-button crop-button-quiet" :disabled="exporting" @click="changeImage">
+            <button type="button" class="crop-button crop-button-quiet" :disabled="exporting" data-agent-id="replace" @click="changeImage">
               <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />{{ t('pages.crop.changeImage') }}
             </button>
-            <button type="button" class="crop-button crop-button-quiet" :disabled="exporting" @click="resetSettings">
+            <button type="button" class="crop-button crop-button-quiet" :disabled="exporting" data-agent-id="reset-settings" @click="resetSettings">
               <UIcon name="i-lucide-rotate-ccw" aria-hidden="true" />{{ t('pages.crop.reset') }}
             </button>
           </div>
           <input
-            ref="replaceInput"
+            ref="replaceInput" data-agent-id="replace-input"
             class="crop-replace-input"
             type="file"
             tabindex="-1"
@@ -577,13 +725,16 @@ onBeforeUnmount(() => {
         </section>
       </aside>
     </section>
-    <ToolsFacts id="crop-image" />
-    <ToolsGuide id="crop-image" />
+    <ToolsFacts v-if="!isAgentMode" id="crop-image" />
+    <ToolsGuide v-if="!isAgentMode" id="crop-image" />
   </div>
 </template>
 
 <style scoped>
 .crop-tool { width: 100%; min-width: 0; }
+.crop-coordinates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.crop-coordinates label { display: grid; gap: 4px; min-width: 0; color: var(--color-secondary); font-size: 13px; overflow-wrap: anywhere; }
+.crop-coordinates input { width: 100%; min-width: 0; height: 40px; padding: 0 8px; border: 1px solid var(--color-outline-variant); border-radius: 8px; color: var(--color-on-surface); }
 .crop-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; color: var(--color-secondary); font-size: 12px; line-height: 18px; }
 .crop-breadcrumb a { transition: color 180ms ease; }
 .crop-breadcrumb a:hover { color: var(--color-primary); }

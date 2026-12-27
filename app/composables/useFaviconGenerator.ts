@@ -1,8 +1,9 @@
+import { agentContractVersion, type AgentErrorCode, type AgentToolState } from '~/agent/contract'
 import {
   exportFaviconZip, faviconHtml, faviconManifest, htmlAsset, renderFaviconAssets, type FaviconAssets,
 } from '~/processing/favicon/generate'
 import {
-  defaultIconSettings, FaviconError, type FaviconErrorCode, type IconFilename, type ManifestSettings,
+  defaultIconSettings, defaultManifest, FaviconError, type FaviconErrorCode, type IconFilename, type ManifestSettings,
 } from '~/processing/favicon/model'
 import type { FaviconSource } from '~/processing/favicon/source'
 
@@ -15,7 +16,6 @@ export function useFaviconGenerator() {
   const copy = computed(() => messages.value.pages.favicon)
   const toast = useToast()
   const options = reactive({ ...defaultIconSettings })
-  const defaultManifest = { name: '', shortName: '', themeColor: '#ffffff', backgroundColor: '#ffffff' }
   const manifestOptions = reactive<ManifestSettings>({ ...defaultManifest })
   const settings = computed(() => ({ ...options }))
   const siteName = computed(() => manifestOptions.name.trim() || copy.value.defaultName)
@@ -35,6 +35,73 @@ export function useFaviconGenerator() {
   const manifest = computed(() => faviconManifest({ ...manifestOptions, name: siteName.value, shortName: shortName.value }))
   const html = computed(() => faviconHtml(Boolean(source.value?.svg)))
   const ready = computed(() => Boolean(preview.value) && !reading.value && !rendering.value && !renderError.value)
+  const { mode, isAgentMode } = useAgentMode()
+  const mounted = ref(false)
+  const inputRevision = ref(0)
+  const sourceRevision = ref<number>()
+  const executionId = ref(0)
+  const manifestRevision = ref(0)
+  const cancelled = ref(false)
+  const invalid = ref(false)
+  const exported = shallowRef<{ outcome: 'zip' | 'ico' | 'html', bytes: number }>()
+  const accepted = computed(() => sourceRevision.value === inputRevision.value ? source.value : null)
+  const agentError = computed<AgentErrorCode | undefined>(() => {
+    if (invalid.value || readError.value) return 'invalid_input'
+    if (!accepted.value) return
+    if (renderError.value) return 'processing_failed'
+    if (actionError.value) return 'download_start_failed'
+  })
+  const state = computed<AgentToolState>(() => {
+    if (!mounted.value) return 'mounting'
+    if (reading.value) return 'reading'
+    if (cancelled.value) return 'cancelled'
+    if (agentError.value) return 'error'
+    if (!accepted.value) return 'idle'
+    if (exporting.value || !ready.value) return 'processing'
+    return exported.value ? 'completed' : 'ready'
+  })
+  const canExport = computed(() => ready.value && (!isAgentMode.value || state.value === 'ready'))
+  // Names stay in their original controls and the local manifest. Only a monotone
+  // revision is exposed in attributes. Manifest edits do not rerasterize the icons.
+  const applied = computed(() => state.value === 'ready' || state.value === 'completed' ? {
+    'data-agent-input-revision': sourceRevision.value,
+    'data-agent-execution-id': executionId.value,
+    'data-agent-applied-fit': options.fit,
+    'data-agent-applied-padding': options.padding,
+    'data-agent-applied-background': options.background,
+    'data-agent-applied-color': options.background === 'solid' ? options.color : undefined,
+    'data-agent-applied-manifest-revision': manifestRevision.value,
+    'data-agent-applied-theme-color': manifestOptions.themeColor,
+    'data-agent-applied-background-color': manifestOptions.backgroundColor,
+  } : {})
+  const resultBinding = computed(() => state.value === 'completed' ? {
+    ...applied.value,
+    'data-agent-outcome': exported.value?.outcome,
+    'data-agent-output-bytes': exported.value?.bytes,
+  } : {})
+  const workspaceBinding = computed(() => ({
+    'data-agent-version': agentContractVersion,
+    'data-agent-mode': mode.value,
+    'data-agent-state': state.value,
+    'data-agent-error': agentError.value,
+    'data-agent-input-revision': inputRevision.value,
+    'data-agent-input-type': accepted.value?.mimeType,
+    'data-agent-input-width': accepted.value?.width,
+    'data-agent-input-height': accepted.value?.height,
+    'data-agent-execution-id': executionId.value,
+    'data-agent-execution-revision': accepted.value ? sourceRevision.value : undefined,
+    'data-agent-preview-state': accepted.value ? (ready.value ? 'ready' : 'updating') : undefined,
+    'data-agent-effective-fit': options.fit,
+    'data-agent-effective-padding': options.padding,
+    'data-agent-effective-background': options.background,
+    'data-agent-effective-color': options.background === 'solid' ? options.color : undefined,
+    'data-agent-effective-manifest-revision': manifestRevision.value,
+    'data-agent-effective-theme-color': manifestOptions.themeColor,
+    'data-agent-effective-background-color': manifestOptions.backgroundColor,
+    ...applied.value,
+    ...resultBinding.value,
+  }))
+  onMounted(() => { mounted.value = true })
   const downloadUrls = new Map<string, ReturnType<typeof setTimeout>>()
   let loader: AbortController | undefined
   let packer: AbortController | undefined
@@ -52,14 +119,28 @@ export function useFaviconGenerator() {
   }
 
   function cancelReading() {
+    if (loader) cancelled.value = true
     loader?.abort()
     loader = undefined
     reading.value = false
   }
 
-  function clear() {
+  function invalidateInput() {
     cancelReading()
     cancelExport()
+    inputRevision.value++
+    exported.value = undefined
+    cancelled.value = invalid.value = false
+  }
+
+  function invalidSelection({ code }: { code: 'type' | 'size' | 'count' }) {
+    invalidateInput()
+    invalid.value = true
+    readError.value = source.value ? (code === 'size' ? 'size' : 'invalid') : undefined
+  }
+
+  function clear() {
+    invalidateInput()
     originalOpen.value = false
     source.value?.dispose()
     source.value = null
@@ -72,8 +153,7 @@ export function useFaviconGenerator() {
 
   async function select(files: File[]) {
     if (!files[0]) return false
-    cancelReading()
-    cancelExport()
+    invalidateInput()
     const request = new AbortController()
     loader = request
     reading.value = true
@@ -88,6 +168,7 @@ export function useFaviconGenerator() {
       originalOpen.value = false
       releasePreviews()
       source.value?.dispose()
+      sourceRevision.value = inputRevision.value
       source.value = next
       return true
     }
@@ -103,8 +184,15 @@ export function useFaviconGenerator() {
     }
   }
 
-  watch([source, settings, revision], ([current, layout], _, onCleanup) => {
+  function invalidateExport() {
     cancelExport()
+    exported.value = undefined
+    if (accepted.value) executionId.value++
+    if (isAgentMode.value) actionError.value = undefined
+  }
+
+  watch([source, settings, revision], ([current, layout], _, onCleanup) => {
+    invalidateExport()
     renderError.value = undefined
     rendering.value = Boolean(current)
     if (!current) return
@@ -129,7 +217,10 @@ export function useFaviconGenerator() {
       request.abort()
     })
   }, { flush: 'sync' })
-  watch([html, manifest], cancelExport, { flush: 'sync' })
+  watch(manifest, () => {
+    manifestRevision.value++
+    invalidateExport()
+  }, { flush: 'sync' })
 
   function download(blob: Blob, filename: string) {
     const url = URL.createObjectURL(blob)
@@ -148,7 +239,9 @@ export function useFaviconGenerator() {
   async function downloadZip() {
     const current = source.value
     const result = preview.value
-    if (!ready.value || !current || !result || exporting.value) return
+    if (!canExport.value || !current || !result || exporting.value) return
+    const task = ++executionId.value
+    exported.value = undefined
     const request = new AbortController()
     const layout = settings.value
     const htmlText = html.value
@@ -165,7 +258,9 @@ export function useFaviconGenerator() {
       }
       const zip = await exportFaviconZip(result.assets, htmlText, manifestText, vector, request.signal)
       request.signal.throwIfAborted()
+      if (isAgentMode.value && (task !== executionId.value || accepted.value !== current || result !== preview.value)) return
       download(zip, 'favicon-package.zip')
+      if (!request.signal.aborted && task === executionId.value) exported.value = { outcome: 'zip', bytes: zip.size }
     }
     catch {
       if (!request.signal.aborted) actionError.value = 'output'
@@ -174,11 +269,14 @@ export function useFaviconGenerator() {
   }
 
   function downloadPart(kind: 'ico' | 'html') {
-    if (!ready.value || !preview.value) return
+    if (!canExport.value || !preview.value) return
+    const task = ++executionId.value
+    exported.value = undefined
     actionError.value = undefined
     try {
-      if (kind === 'ico') download(preview.value.assets.ico, 'favicon.ico')
-      else download(htmlAsset(html.value), 'favicon.html')
+      const blob = kind === 'ico' ? preview.value.assets.ico : htmlAsset(html.value)
+      download(blob, `favicon.${kind}`)
+      if (task === executionId.value && accepted.value) exported.value = { outcome: kind, bytes: blob.size }
     }
     catch { actionError.value = 'output' }
   }
@@ -193,7 +291,7 @@ export function useFaviconGenerator() {
     catch { if (!disposed) actionError.value = 'clipboard' }
   }
 
-  onBeforeUnmount(() => {
+  function dispose() {
     disposed = true
     clear()
     for (const [url, timer] of downloadUrls) {
@@ -201,9 +299,12 @@ export function useFaviconGenerator() {
       URL.revokeObjectURL(url)
     }
     downloadUrls.clear()
-  })
+  }
+  useAgentDocument(dispose)
+  onBeforeUnmount(dispose)
 
   return {
+    workspaceBinding, resultBinding, exported, state, canExport, invalidSelection, isAgentMode,
     copy, options, manifestOptions, siteName, shortName, source, preview, html, manifest, ready,
     reading, rendering, exporting, originalOpen, roundMask, readError, renderError, actionError,
     select, cancelReading, clear, downloadZip, downloadPart, copyCode, retryPreview: () => { revision.value++ },

@@ -14,7 +14,7 @@ import {
   UNSUPPORTED_FILE_MESSAGE,
 } from './messages'
 import { extractPdfText } from './pdf'
-import type { FileTextExtraction, FileTextResult } from './types'
+import { FILE_TEXT_MAX_BYTES, type FileTextExtraction, type FileTextResult } from './types'
 
 /**
  * File → plain text → shared statistics.
@@ -24,8 +24,7 @@ import type { FileTextExtraction, FileTextResult } from './types'
  * or DOCX support it does not use.
  */
 
-/** Guard for browser memory: larger files are rejected instead of crashing the tab. */
-export const FILE_TEXT_MAX_BYTES = 50 * 1024 * 1024
+export { FILE_TEXT_MAX_BYTES }
 
 /** Coarse progress steps, reported so the page can show honest status text. */
 export type FileTextPhase = 'reading' | 'extracting' | 'counting'

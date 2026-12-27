@@ -1,12 +1,11 @@
 import { ProcessingError, throwIfProcessingAborted } from '../errors'
 import { compressedImageFilename, detectImageFormat, inspectPng } from '../image-compression/image'
 import type { ImageCompressionMimeType } from '../image-compression/types'
+import { BLACK_WHITE_MAX_BYTES, BLACK_WHITE_MAX_PIXELS, BLACK_WHITE_MAX_SIDE, BLACK_WHITE_THRESHOLD } from './constraints'
+
+export * from './constraints'
 
 export type BlackAndWhiteMode = 'grayscale' | 'binary'
-export const BLACK_WHITE_MAX_BYTES = 25 * 1024 * 1024
-export const BLACK_WHITE_MAX_PIXELS = 16_000_000
-export const BLACK_WHITE_MAX_SIDE = 8192
-export const BLACK_WHITE_PREVIEW_SIDE = 1200
 
 export interface BlackAndWhiteInput {
   file: File
@@ -114,7 +113,8 @@ const linearSrgb = Float64Array.from({ length: 256 }, (_, value) => {
 
 /** Rec. 709 luminance in linear sRGB, encoded back to an 8-bit gray value. */
 export function convertBlackAndWhitePixels(data: Uint8ClampedArray, mode: BlackAndWhiteMode, threshold: number) {
-  const cutoff = Math.min(255, Math.max(0, Number.isFinite(threshold) ? Math.round(threshold) : 128))
+  const { max, min, default: initial } = BLACK_WHITE_THRESHOLD
+  const cutoff = Math.min(max, Math.max(min, Number.isFinite(threshold) ? Math.round(threshold) : initial))
   for (let offset = 0; offset < data.length; offset += 4) {
     const luminance = 0.2126 * linearSrgb[data[offset]!]! + 0.7152 * linearSrgb[data[offset + 1]!]! + 0.0722 * linearSrgb[data[offset + 2]!]!
     const gray = Math.round(255 * (luminance <= 0.0031308 ? 12.92 * luminance : 1.055 * luminance ** (1 / 2.4) - 0.055))

@@ -3,13 +3,21 @@ import { isSupportedVideoSelection } from '~/processing/video-mute/accept'
 import { readDeviceHints, videoByteLimit, MOBILE_VIDEO_BYTE_LIMIT } from '~/processing/video-mute/limits'
 import { VideoMuteError } from '~/processing/video-mute/errors'
 import {
-  DEFAULT_TARGET_LUFS, DIRECTION_TOLERANCE_LU, MAX_TARGET_LUFS, MIN_TARGET_LUFS,
+  DEFAULT_TARGET_LUFS, DIRECTION_TOLERANCE_LU, MAX_TARGET_LUFS, MIN_TARGET_LUFS, TARGET_STEP_LUFS,
   VideoLoudnessError,
   type LoudnessAnalysis, type LoudnessEngine, type LoudnessErrorCode, type LoudnessMode,
   type LoudnessOutput, type LoudnessPhase,
 } from '~/processing/video-loudness/types'
 
+interface LoudnessTask {
+  id: number
+  inputRevision: number
+  mode: LoudnessMode
+  target: number
+}
+
 interface LoudnessResult extends Omit<LoudnessOutput, 'bytes'> {
+  task: LoudnessTask
   url: string
   name: string
   size: number
@@ -17,6 +25,9 @@ interface LoudnessResult extends Omit<LoudnessOutput, 'bytes'> {
 
 /** Owns one media session. Late tasks cannot update the next selection. */
 export function useVideoLoudness(mode: MaybeRefOrGetter<LoudnessMode>) {
+  const { isAgentMode } = useAgentMode()
+  const inputRevision = ref(0)
+  const execution = shallowRef<LoudnessTask>()
   const file = shallowRef<File | null>(null)
   const analysis = shallowRef<LoudnessAnalysis | null>(null)
   const result = shallowRef<LoudnessResult | null>(null)
@@ -27,7 +38,10 @@ export function useVideoLoudness(mode: MaybeRefOrGetter<LoudnessMode>) {
   const busy = ref(false)
   const error = ref<LoudnessErrorCode | ''>('')
   const byteLimit = ref(MOBILE_VIDEO_BYTE_LIMIT)
-  const { buildId, ready: offlineReady, refresh, invalidate: invalidateOffline } = useOfflineAvailability('video-loudness')
+  // An isolated Agent document neither queries the normal offline cache nor
+  // registers its root-scope controller. Only load FFmpeg for selected media.
+  const offline = isAgentMode.value ? undefined : useOfflineAvailability('video-loudness')
+  const offlineReady = offline?.ready ?? ref(false)
   let generation = 0
   let controller: AbortController | undefined
   let engine: LoudnessEngine | undefined
@@ -35,7 +49,8 @@ export function useVideoLoudness(mode: MaybeRefOrGetter<LoudnessMode>) {
 
   const numericTarget = computed(() => target.value === '' ? Number.NaN : Number(target.value))
   const validTarget = computed(() => Number.isFinite(numericTarget.value)
-    && numericTarget.value >= MIN_TARGET_LUFS && numericTarget.value <= MAX_TARGET_LUFS)
+    && numericTarget.value >= MIN_TARGET_LUFS && numericTarget.value <= MAX_TARGET_LUFS
+    && (!isAgentMode.value || Number.isInteger(numericTarget.value * (1 / TARGET_STEP_LUFS))))
   const direction = computed(() => {
     if (!analysis.value || !validTarget.value) return undefined
     const difference = numericTarget.value - analysis.value.measurement.inputI
@@ -45,6 +60,12 @@ export function useVideoLoudness(mode: MaybeRefOrGetter<LoudnessMode>) {
   const expectedChange = computed(() => analysis.value && validTarget.value
     ? numericTarget.value - analysis.value.measurement.inputI : undefined)
   const canProcess = computed(() => Boolean(analysis.value) && validTarget.value && !direction.value && !busy.value)
+  const currentResult = computed(() => {
+    const output = result.value
+    return output && output.task === execution.value && output.task.inputRevision === inputRevision.value
+      && output.task.mode === toValue(mode) && output.target === numericTarget.value && !busy.value && !error.value
+      ? output : null
+  })
 
   function dropEngine() { engine?.terminate(); engine = undefined }
   function clearResult() {
@@ -87,11 +108,11 @@ export function useVideoLoudness(mode: MaybeRefOrGetter<LoudnessMode>) {
     if (!current(id)) throw new VideoLoudnessError('cancelled')
     if (engine?.loaded) return engine
     phase.value = 'loading'
-    const { prepareLoudnessOffline } = await import('~/processing/video-loudness/offline')
+    const support = offline ? await import('~/processing/video-loudness/offline') : undefined
+    if (!current(id)) throw new VideoLoudnessError('cancelled')
     // Only activation precedes Worker startup; cache warming never delays audio.
-    const available = await prepareLoudnessOffline(buildId, false)
-    if (!available && !navigator.onLine) {
-      invalidateOffline()
+    if (offline && support && !await support.prepareLoudnessOffline(offline.buildId, false) && !navigator.onLine) {
+      offline.invalidate()
       throw new VideoLoudnessError('engine-failed')
     }
     if (!current(id)) throw new VideoLoudnessError('cancelled')
@@ -105,7 +126,9 @@ export function useVideoLoudness(mode: MaybeRefOrGetter<LoudnessMode>) {
       throw new VideoLoudnessError('cancelled')
     }
     // Offline support is best effort; failure never changes audio processing.
-    void prepareLoudnessOffline(buildId).then(() => { if (!disposed) void refresh() })
+    if (offline && support) {
+      void support.prepareLoudnessOffline(offline.buildId).then(() => { if (!disposed) void offline.refresh() })
+    }
     return created
   }
   async function bytesFor(selected: File, id: number) {
@@ -141,6 +164,7 @@ export function useVideoLoudness(mode: MaybeRefOrGetter<LoudnessMode>) {
     }
   }
   async function select(selected: File) {
+    inputRevision.value++
     invalidate()
     clearResult()
     analysis.value = null
@@ -161,13 +185,17 @@ export function useVideoLoudness(mode: MaybeRefOrGetter<LoudnessMode>) {
     if (!canProcess.value || !file.value || !analysis.value) return
     const selected = file.value
     const original = analysis.value
-    const requestedTarget = numericTarget.value
+    const applied: LoudnessTask = {
+      id: (execution.value?.id ?? 0) + 1, inputRevision: inputRevision.value,
+      target: numericTarget.value, mode: toValue(mode),
+    }
+    execution.value = applied
     clearResult()
     const task = begin()
     try {
       const loaded = await engineFor(task.id, task.signal)
       const { normalizeLoudness } = await import('~/processing/video-loudness/engine')
-      const output = await normalizeLoudness(await bytesFor(selected, task.id), original, requestedTarget, toValue(mode), loaded, {
+      const output = await normalizeLoudness(await bytesFor(selected, task.id), original, applied.target, applied.mode, loaded, {
         signal: task.signal,
         onPhase: value => { if (current(task.id)) phase.value = value },
       })
@@ -180,6 +208,7 @@ export function useVideoLoudness(mode: MaybeRefOrGetter<LoudnessMode>) {
       const { bytes: _bytes, ...measurements } = output
       result.value = {
         ...measurements,
+        task: applied,
         url: URL.createObjectURL(blob),
         name: `${stem}.${toValue(mode) === 'increase' ? 'increased' : 'decreased'}.${output.summary.container}`,
         size: blob.size,
@@ -202,6 +231,7 @@ export function useVideoLoudness(mode: MaybeRefOrGetter<LoudnessMode>) {
     error.value = 'cancelled'
   }
   function reset() {
+    inputRevision.value++
     invalidate()
     clearResult()
     if (sourceUrl.value) URL.revokeObjectURL(sourceUrl.value)
@@ -215,7 +245,7 @@ export function useVideoLoudness(mode: MaybeRefOrGetter<LoudnessMode>) {
   onMounted(() => { byteLimit.value = videoByteLimit(readDeviceHints()) })
   onBeforeUnmount(() => { reset(); disposed = true })
   return {
-    file, analysis, result, settingsChanged, sourceUrl, target, numericTarget, validTarget, phase, busy, error,
+    file, analysis, result: currentResult, inputRevision, execution, settingsChanged, sourceUrl, target, numericTarget, validTarget, phase, busy, error,
     byteLimit, offlineReady, direction, expectedChange, canProcess, select, analyze, process, cancel, reset,
   }
 }

@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { agentContractVersion, type AgentToolState } from '~/agent/contract'
 import { analyzeText } from '~/processing/text-stats/analyze'
-import type { TextStats } from '~/processing/text-stats/types'
+import { LARGE_THROTTLE_THRESHOLD, THROTTLE_THRESHOLD, type TextStats } from '~/processing/text-stats/types'
 import { readingTimeLabel, wordCounterCopy, type WordCounterMetricKey } from '~/data/word-counter-content'
 
 definePageMeta({ layout: 'default' })
@@ -8,13 +9,14 @@ definePageMeta({ layout: 'default' })
 const { t, locale, htmlLang, localePath } = useI18n()
 const tool = useLocalizedTool('word-counter')
 const category = useCategoryCopy('text-tools')
-useToolStats()
+const { mode, isAgentMode } = useAgentMode()
+if (!isAgentMode.value) useToolStats()
 
 usePageSeo({
   title: () => tool.value.seoTitle,
   description: () => tool.value.seoDescription,
 })
-useBreadcrumbStructuredData(() => [
+if (!isAgentMode.value) useBreadcrumbStructuredData(() => [
   { name: t('common.home'), path: localePath('/') },
   { name: category.value.name, path: localePath('/text-tools') },
   { name: tool.value.name, path: localePath('/text-tools/word-counter') },
@@ -22,11 +24,19 @@ useBreadcrumbStructuredData(() => [
 
 const content = computed(() => wordCounterCopy(locale.value))
 
-/** Above this size the panel updates on a short throttle instead of every keystroke. */
-const THROTTLE_THRESHOLD = 20_000
-const LARGE_THROTTLE_THRESHOLD = 200_000
-
-const text = ref('')
+const mounted = ref(false)
+const inputRevision = ref(0)
+const draft = ref('')
+// A real input event, even for the initially empty editor, authorizes a new
+// snapshot. Keep the draft private and bind only its revision and the counts.
+const text = computed({
+  get: () => draft.value,
+  set(value: string) {
+    draft.value = value
+    inputRevision.value++
+    updateStats(value)
+  },
+})
 const stats = shallowRef<TextStats>(analyzeText(''))
 const updating = ref(false)
 const clipboardError = ref('')
@@ -39,7 +49,7 @@ let copiedTimer: ReturnType<typeof setTimeout> | undefined
 
 // Counting is local and synchronous. Short text updates immediately; long text
 // is throttled so typing stays smooth on large documents.
-watch(text, (value) => {
+function updateStats(value: string) {
   resetFeedback()
   updating.value = value.length >= THROTTLE_THRESHOLD
   if (!updating.value) {
@@ -54,7 +64,19 @@ watch(text, (value) => {
     stats.value = analyzeText(text.value)
     updating.value = false
   }, delay)
-}, { flush: 'sync' })
+}
+
+const agentState = computed<AgentToolState>(() => {
+  if (!mounted.value) return 'mounting'
+  if (!inputRevision.value) return 'idle'
+  return updating.value ? 'processing' : 'completed'
+})
+const current = computed(() => agentState.value === 'completed')
+const resultBinding = computed(() => current.value ? {
+  'data-agent-input-revision': inputRevision.value,
+  'data-agent-execution-id': inputRevision.value,
+  'data-agent-outcome': 'stats',
+} : {})
 
 const hasText = computed(() => text.value.length > 0)
 const numberFormat = computed(() => new Intl.NumberFormat(htmlLang.value))
@@ -130,10 +152,15 @@ async function copyText() {
 function clearText() {
   resetFeedback()
   text.value = ''
-  stats.value = analyzeText('')
   editor.value?.focus()
 }
 
+onMounted(() => { mounted.value = true })
+useAgentDocument(() => {
+  mounted.value = false
+  text.value = ''
+  if (editor.value) editor.value.value = ''
+})
 onBeforeUnmount(() => {
   if (statsTimer) clearTimeout(statsTimer)
   if (copiedTimer) clearTimeout(copiedTimer)
@@ -142,7 +169,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="wc-tool">
-    <nav :aria-label="t('common.breadcrumb')" class="wc-breadcrumb">
+    <nav v-if="!isAgentMode" :aria-label="t('common.breadcrumb')" class="wc-breadcrumb">
       <NuxtLink :to="localePath('/')">{{ t('common.home') }}</NuxtLink>
       <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
       <NuxtLink :to="localePath('/text-tools')">{{ category.name }}</NuxtLink>
@@ -152,18 +179,29 @@ onBeforeUnmount(() => {
 
     <header class="wc-heading">
       <ToolsPageTitle><h1>{{ tool.name }}</h1></ToolsPageTitle>
-      <p>{{ tool.description }}</p>
+      <AgentModeBar v-if="isAgentMode" />
+      <p v-else>{{ tool.description }}</p>
     </header>
 
-    <section class="wc-workspace">
+    <section
+      class="wc-workspace"
+      data-agent-tool="word-counter"
+      :data-agent-mode="mode"
+      :data-agent-version="agentContractVersion"
+      :data-agent-state="agentState"
+      :data-agent-input-revision="inputRevision"
+      :data-agent-execution-id="inputRevision"
+      :data-agent-execution-revision="inputRevision || undefined"
+      v-bind="resultBinding"
+    >
       <div class="wc-editor">
         <div class="wc-editor-bar">
           <label :for="editorId" class="wc-editor-label">{{ content.editorLabel }}</label>
           <div class="wc-editor-actions">
-            <button type="button" class="wc-action" @click="pasteText">
+            <button v-if="!isAgentMode" type="button" class="wc-action" @click="pasteText">
               <UIcon name="i-lucide-clipboard-paste" aria-hidden="true" />{{ content.paste }}
             </button>
-            <button type="button" class="wc-action" :disabled="!hasText" @click="copyText">
+            <button v-if="!isAgentMode" type="button" class="wc-action" :disabled="!hasText" @click="copyText">
               <UIcon name="i-lucide-copy" aria-hidden="true" />{{ content.copy }}
             </button>
             <button type="button" class="wc-action" :disabled="!hasText" @click="clearText">
@@ -175,10 +213,11 @@ onBeforeUnmount(() => {
           :id="editorId"
           ref="editor"
           v-model="text"
+          data-agent-id="editor"
           class="wc-textarea"
           :placeholder="content.placeholder"
           autocomplete="off"
-          spellcheck="true"
+          :spellcheck="!isAgentMode"
         />
         <p v-if="clipboardError" class="wc-alert" role="alert">
           <UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ clipboardError }}
@@ -186,30 +225,33 @@ onBeforeUnmount(() => {
         <p v-else-if="copied" class="wc-copied" role="status">{{ content.copied }}</p>
       </div>
 
-      <aside class="wc-stats" :aria-labelledby="statsHeadingId" :aria-busy="updating">
+      <aside
+        class="wc-stats" :aria-labelledby="statsHeadingId" :aria-busy="updating"
+        :data-agent-id="current ? 'result' : undefined" v-bind="resultBinding"
+      >
         <h2 :id="statsHeadingId" class="wc-stats-title">{{ content.statsTitle }}</h2>
 
         <div class="wc-primary">
           <p class="wc-primary-label">{{ content.totalLabel }}</p>
-          <p class="wc-primary-value">{{ formatNumber(stats.totalWords) }}</p>
-          <p class="wc-primary-hint">{{ updating ? t('common.processing') : content.totalHint }}</p>
+          <p class="wc-primary-value" data-agent-field="totalWords" :data-agent-value="current ? stats.totalWords : undefined">{{ formatNumber(stats.totalWords) }}</p>
+          <p class="wc-primary-hint" data-agent-field="numericTokens" :data-agent-value="current ? stats.numericTokens : undefined">{{ updating ? t('common.processing') : content.totalHint }}</p>
         </div>
 
         <div class="wc-highlights">
           <div class="wc-tile">
             <p class="wc-tile-label">{{ content.charactersLabel }}</p>
-            <p class="wc-tile-value">{{ formatNumber(stats.characters) }}</p>
+            <p class="wc-tile-value" data-agent-field="characters" :data-agent-value="current ? stats.characters : undefined">{{ formatNumber(stats.characters) }}</p>
           </div>
           <div class="wc-tile">
             <p class="wc-tile-label">{{ content.readingTimeLabel }}</p>
-            <p class="wc-tile-value wc-tile-time">{{ readingTime }}</p>
+            <p class="wc-tile-value wc-tile-time" data-agent-field="readingSeconds" :data-agent-value="current ? stats.readingSeconds : undefined">{{ readingTime }}</p>
           </div>
         </div>
 
         <dl class="wc-grid">
           <div v-for="metric in metricCards" :key="metric.key" class="wc-card">
             <dt class="wc-card-label">{{ metric.label }}</dt>
-            <dd class="wc-card-value">{{ metric.value }}</dd>
+            <dd class="wc-card-value" :data-agent-field="metric.key" :data-agent-value="current ? stats[metric.key] : undefined">{{ metric.value }}</dd>
             <p class="wc-card-hint">{{ metric.hint }}</p>
           </div>
         </dl>
@@ -219,30 +261,32 @@ onBeforeUnmount(() => {
       </aside>
     </section>
 
-    <section class="wc-section">
-      <h2>{{ content.howToTitle }}</h2>
-      <ol class="wc-steps">
-        <li v-for="step in content.howToSteps" :key="step">{{ step }}</li>
-      </ol>
-    </section>
+    <template v-if="!isAgentMode">
+      <section class="wc-section">
+        <h2>{{ content.howToTitle }}</h2>
+        <ol class="wc-steps">
+          <li v-for="step in content.howToSteps" :key="step">{{ step }}</li>
+        </ol>
+      </section>
 
-    <section class="wc-section">
-      <h2>{{ content.howItWorksTitle }}</h2>
-      <p v-for="paragraph in content.howItWorksParagraphs" :key="paragraph" class="wc-paragraph">{{ paragraph }}</p>
-    </section>
+      <section class="wc-section">
+        <h2>{{ content.howItWorksTitle }}</h2>
+        <p v-for="paragraph in content.howItWorksParagraphs" :key="paragraph" class="wc-paragraph">{{ paragraph }}</p>
+      </section>
 
-    <section class="wc-section">
-      <h2>{{ content.faqTitle }}</h2>
-      <dl class="wc-faq">
-        <div v-for="item in content.faqItems" :key="item.question">
-          <dt>{{ item.question }}</dt>
-          <dd>{{ item.answer }}</dd>
-        </div>
-      </dl>
-    </section>
+      <section class="wc-section">
+        <h2>{{ content.faqTitle }}</h2>
+        <dl class="wc-faq">
+          <div v-for="item in content.faqItems" :key="item.question">
+            <dt>{{ item.question }}</dt>
+            <dd>{{ item.answer }}</dd>
+          </div>
+        </dl>
+      </section>
 
-    <ToolsFacts id="word-counter" :omit="['how']" />
-    <ToolsGuide id="word-counter" :related-title="content.relatedTitle" />
+      <ToolsFacts id="word-counter" :omit="['how']" />
+      <ToolsGuide id="word-counter" :related-title="content.relatedTitle" />
+    </template>
   </div>
 </template>
 

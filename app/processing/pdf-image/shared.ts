@@ -1,10 +1,4 @@
-export const MIB = 1024 * 1024
-export const PDF_BYTES = 50 * MIB
-export const PDF_PAGES = 100
-export const IMAGE_COUNT = 20
-export const IMAGE_BATCH_BYTES = 80 * MIB
-export const IMAGE_BATCH_PIXELS = 40_000_000
-export const OUTPUT_BYTES = 128 * MIB
+export * from './limits'
 
 type ErrorCode = 'invalidPdf' | 'password' | 'tooManyPages' | 'invalidImage' | 'animated'
   | 'tooLarge' | 'batchLimit' | 'outputLimit' | 'unsupported' | 'timeout' | 'failed'

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { agentContractVersion, type AgentErrorCode, type AgentToolState } from '~/agent/contract'
 import { formatImageBytes } from '~/processing/image-compression/image'
 import { ProcessingError } from '~/processing/errors'
 import { PDF_UNREADABLE_MESSAGE, readPdfInfo } from '~/processing/pdf/info'
@@ -8,28 +9,38 @@ import type { ProcessingProgress } from '~/processing/types'
 
 definePageMeta({ layout: 'default' })
 const { t, tp, localePath } = useI18n()
+const { mode: documentMode, isAgentMode } = useAgentMode()
 const tool = useLocalizedTool('split-pdf')
 const category = useCategoryCopy('document-tools')
 usePageSeo({
   title: () => tool.value.seoTitle,
   description: () => tool.value.seoDescription,
 })
-useBreadcrumbStructuredData(() => [
-  { name: t('common.home'), path: localePath('/') },
-  { name: category.value.name, path: localePath('/document-tools') },
-  { name: tool.value.name, path: localePath('/document-tools/split-pdf') },
-])
+if (!isAgentMode.value) {
+  useBreadcrumbStructuredData(() => [
+    { name: t('common.home'), path: localePath('/') },
+    { name: category.value.name, path: localePath('/document-tools') },
+    { name: tool.value.name, path: localePath('/document-tools/split-pdf') },
+  ])
+}
 const userMessage = useUserMessage()
 
 interface SplitRow {
   name: string
   pageLabel: string
+  pages: string
   pageCount: number
   size: number
   url: string
 }
 
 const file = shallowRef<File | null>(null)
+const mounted = ref(false)
+const inputRevision = ref(0)
+const executionId = ref(0)
+const cancelled = ref(false)
+const inputError = ref<AgentErrorCode>()
+const execution = shallowRef<{ revision: number, id: number, mode: 'every' | 'ranges', groups: string }>()
 const pageCount = ref<number | null>(null)
 const reading = ref(false)
 const readError = ref('')
@@ -66,29 +77,83 @@ const sourceMeta = computed(() => {
 const resultCount = computed(() => tp('common.pdfFileCount', outputs.value.length))
 const showProgress = computed(() => processing.value && progress.value.stage === 'creating' && progress.value.value > 0 && progress.value.value < 1)
 
+function groupLabel(pages: readonly number[]) {
+  return pages.length === 1 ? String(pages[0]) : `${pages[0]}-${pages[pages.length - 1]}`
+}
+
+// Only publish parsed numeric ranges. The source text and file stay local.
+const effectiveGroups = computed(() => {
+  if (!pageCount.value) return undefined
+  if (mode.value === 'every') return 'every'
+  return parsed.value.ok ? parsed.value.groups.map(groupLabel).join(',') : undefined
+})
+const validResult = computed(() => {
+  const task = execution.value
+  return !!task && task.revision === inputRevision.value && task.id === executionId.value
+    && task.mode === mode.value && task.groups === effectiveGroups.value && outputs.value.length === plan.value.count && canSplit.value
+})
+const agentError = computed<AgentErrorCode | undefined>(() => {
+  if (inputError.value) return inputError.value
+  if (plan.value.error) return 'invalid_input'
+  if (actionError.value) return 'processing_failed'
+  return undefined
+})
+const agentState = computed<AgentToolState>(() => {
+  if (!mounted.value) return 'mounting'
+  if (reading.value) return 'reading'
+  if (agentError.value) return 'error'
+  if (processing.value) return 'processing'
+  if (cancelled.value) return 'cancelled'
+  if (validResult.value) return 'completed'
+  return pageCount.value ? 'ready' : 'idle'
+})
+const resultBinding = computed(() => {
+  const task = execution.value
+  if (!task || !validResult.value) return {}
+  return {
+    'data-agent-input-revision': task.revision,
+    'data-agent-execution-id': task.id,
+    'data-agent-applied-mode': task.mode,
+    'data-agent-applied-groups': task.groups,
+    'data-agent-page-count': pageCount.value,
+    'data-agent-output-count': outputs.value.length,
+    'data-agent-output-bytes': outputs.value.reduce((total, row) => total + row.size, 0),
+    'data-agent-outcome': 'split',
+  }
+})
+
+function guardDownload(event: MouseEvent, index: number) {
+  const link = event.currentTarget
+  if (!validResult.value || !(link instanceof HTMLAnchorElement) || link.href !== outputs.value[index]?.url) event.preventDefault()
+}
+
 function messageFor(cause: unknown, fallback: string) {
   if (cause instanceof ProcessingError && cause.code !== 'cancelled' && cause.message && cause.message !== cause.code) return cause.message
   return fallback
 }
 
 function resultMeta(row: SplitRow) {
-  return t('pages.split.resultMeta', { label: row.pageLabel, pages: tp('common.pageCount', row.pageCount), size: formatImageBytes(row.size) })
+  // Use the normalized, language-independent source range in Agent Mode.
+  const label = isAgentMode.value ? row.pages : row.pageLabel
+  return t('pages.split.resultMeta', { label, pages: tp('common.pageCount', row.pageCount), size: formatImageBytes(row.size) })
 }
 
 function clearOutputs() {
+  execution.value = undefined
   for (const row of outputs.value) URL.revokeObjectURL(row.url)
   outputs.value = []
 }
 
 function releasePage() {
-  generation += 1
-  controller?.abort()
-  controller = undefined
+  mounted.value = false
+  reset()
   splitter.dispose()
-  clearOutputs()
 }
 
 function reset() {
+  inputRevision.value++
+  inputError.value = undefined
+  cancelled.value = false
   generation += 1
   controller?.abort()
   controller = undefined
@@ -108,6 +173,7 @@ function reset() {
 
 watch([mode, rangeInput], () => {
   if (applyingOptions) return
+  cancelled.value = false
   clearOutputs()
   actionError.value = ''
   if (!processing.value) return
@@ -122,6 +188,11 @@ async function replacePdf() {
   reset()
   await nextTick()
   pickerArea.value?.querySelector('button')?.focus()
+}
+
+function rejectSelection({ code }: { code: 'type' | 'size' | 'count' }) {
+  reset()
+  inputError.value = code === 'type' ? 'unsupported_format' : 'invalid_input'
 }
 
 async function selectPdf(files: File[]) {
@@ -140,6 +211,8 @@ async function selectPdf(files: File[]) {
   }
   catch (cause) {
     if (token !== generation || current.signal.aborted) return
+    inputError.value = cause instanceof ProcessingError && cause.code === 'unsupported-format' ? 'unsupported_format'
+      : cause instanceof ProcessingError && cause.code === 'invalid-input' ? 'invalid_input' : 'input_read_failed'
     readError.value = messageFor(cause, PDF_UNREADABLE_MESSAGE)
   }
   finally {
@@ -153,12 +226,14 @@ async function selectPdf(files: File[]) {
 async function runSplit() {
   if (!canSplit.value || !file.value || !pageCount.value) return
   const groups = mode.value === 'every' ? everyPageGroups(pageCount.value) : parsed.value.ok ? parsed.value.groups : null
-  if (!groups?.length) return
+  if (!groups?.length || !effectiveGroups.value) return
   const token = ++generation
   controller?.abort()
   const current = new AbortController()
   controller = current
   clearOutputs()
+  cancelled.value = false
+  execution.value = { revision: inputRevision.value, id: ++executionId.value, mode: mode.value, groups: effectiveGroups.value }
   actionError.value = ''
   progress.value = { value: 0, stage: 'reading', message: 'Reading PDF…' }
   processing.value = true
@@ -170,9 +245,10 @@ async function runSplit() {
     if (token !== generation || current.signal.aborted) return
     const rows: SplitRow[] = []
     try {
-      for (const part of output.files) {
+      for (const [index, part] of output.files.entries()) {
+        const pages = groups[index]!
         const blob = new Blob([new Uint8Array(part.bytes)], { type: 'application/pdf' })
-        rows.push({ name: part.name, pageLabel: part.pageLabel, pageCount: part.pageCount, size: blob.size, url: URL.createObjectURL(blob) })
+        rows.push({ name: part.name, pageLabel: part.pageLabel, pages: groupLabel(pages), pageCount: part.pageCount, size: blob.size, url: URL.createObjectURL(blob) })
       }
     }
     catch (cause) {
@@ -200,6 +276,7 @@ async function runSplit() {
 
 function cancelSplit() {
   if (!processing.value && !controller) return
+  cancelled.value = true
   generation += 1
   controller?.abort()
   controller = undefined
@@ -208,12 +285,24 @@ function cancelSplit() {
   clearOutputs()
 }
 
+onMounted(() => { mounted.value = true })
+useAgentDocument(releasePage)
 onBeforeUnmount(releasePage)
 </script>
 
 <template>
-  <div class="split-tool">
-    <nav :aria-label="t('common.breadcrumb')" class="split-breadcrumb">
+  <div
+    class="split-tool" data-agent-tool="split-pdf"
+    :data-agent-version="agentContractVersion" :data-agent-mode="documentMode"
+    :data-agent-state="agentState" :data-agent-error="agentError"
+    :data-agent-input-revision="inputRevision" :data-agent-execution-id="executionId"
+    :data-agent-execution-revision="execution?.revision"
+    :data-agent-input-type="pageCount ? 'application/pdf' : undefined"
+    :data-agent-input-bytes="pageCount ? file?.size : undefined" :data-agent-page-count="pageCount"
+    :data-agent-effective-mode="mode" :data-agent-effective-groups="effectiveGroups" :data-agent-planned-count="plan.count"
+    v-bind="resultBinding"
+  >
+    <nav v-if="!isAgentMode" :aria-label="t('common.breadcrumb')" class="split-breadcrumb">
       <NuxtLink :to="localePath('/')">{{ t('common.home') }}</NuxtLink>
       <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
       <NuxtLink :to="localePath('/document-tools')">{{ category.name }}</NuxtLink>
@@ -222,16 +311,19 @@ onBeforeUnmount(releasePage)
     </nav>
     <header class="split-heading">
       <ToolsPageTitle><h1>{{ tool.name }}</h1></ToolsPageTitle>
-      <p>{{ tool.description }}</p>
+      <AgentModeBar v-if="isAgentMode" />
+      <p v-else>{{ tool.description }}</p>
     </header>
 
     <div v-if="!file" ref="pickerArea" class="split-entry">
       <FilePicker
+        :agent-ids="{ input: 'source-file', trigger: 'choose-file' }"
         accept="application/pdf,.pdf"
         :primary-text="t('pages.split.drop')"
         :multiple="false"
         local-only
         @select="selectPdf"
+        @invalid="rejectSelection"
       />
     </div>
 
@@ -240,7 +332,7 @@ onBeforeUnmount(releasePage)
         <div class="split-source-row">
           <UIcon name="i-lucide-file-text" class="split-doc" aria-hidden="true" />
           <p class="split-filename" :title="file.name">{{ file.name }}</p>
-          <button type="button" class="split-replace" @click="replacePdf">
+          <button type="button" class="split-replace" data-agent-id="replace" @click="replacePdf">
             <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />{{ t('common.replace') }}
           </button>
         </div>
@@ -252,12 +344,12 @@ onBeforeUnmount(releasePage)
       <form v-if="pageCount" class="split-options" @submit.prevent="runSplit">
         <h2>{{ t('pages.split.options') }}</h2>
         <div class="split-segmented" role="radiogroup" :aria-label="t('pages.split.mode')">
-          <label :class="{ selected: mode === 'every' }">
-            <input v-model="mode" class="sr-only" type="radio" name="split-mode" value="every">
+          <label data-agent-id="mode-every" :class="{ selected: mode === 'every' }">
+            <input v-model="mode" data-agent-id="option-every" class="sr-only" type="radio" name="split-mode" value="every">
             {{ t('pages.split.every') }}
           </label>
-          <label :class="{ selected: mode === 'ranges' }">
-            <input v-model="mode" class="sr-only" type="radio" name="split-mode" value="ranges">
+          <label data-agent-id="mode-ranges" :class="{ selected: mode === 'ranges' }">
+            <input v-model="mode" data-agent-id="option-ranges" class="sr-only" type="radio" name="split-mode" value="ranges">
             {{ t('pages.split.ranges') }}
           </label>
         </div>
@@ -267,6 +359,7 @@ onBeforeUnmount(releasePage)
           <input
             :id="rangeId"
             v-model="rangeInput"
+            data-agent-id="groups"
             type="text"
             inputmode="text"
             autocomplete="off"
@@ -281,35 +374,39 @@ onBeforeUnmount(releasePage)
 
         <p v-if="plan.message" class="split-plan">{{ plan.message }}</p>
         <div class="split-actions">
-          <button type="submit" class="split-primary" :disabled="!canSplit" :aria-busy="processing">{{ processing ? t('pages.split.splitting') : t('pages.split.split') }}</button>
-          <button v-if="processing" type="button" class="split-quiet" @click="cancelSplit">{{ t('common.cancel') }}</button>
+          <button type="submit" data-agent-id="submit" class="split-primary" :disabled="!canSplit" :aria-busy="processing">{{ processing ? t('pages.split.splitting') : t('pages.split.split') }}</button>
+          <button v-if="processing" type="button" data-agent-id="cancel" class="split-quiet" @click="cancelSplit">{{ t('common.cancel') }}</button>
         </div>
         <p v-if="processing" class="split-status" role="status">{{ progress.message ? userMessage(progress.message) : t('pages.split.splitting') }}</p>
         <div v-if="showProgress" class="split-progress" aria-hidden="true"><span :style="{ transform: `scaleX(${progress.value})` }" /></div>
         <p v-if="actionError" class="split-error" role="alert"><UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ userMessage(actionError) }}</p>
       </form>
 
-      <section v-if="outputs.length" class="split-results" :aria-label="t('pages.split.results')">
+      <section v-if="validResult" data-agent-id="result" v-bind="resultBinding" class="split-results" :aria-label="t('pages.split.results')">
         <div class="split-results-header">
           <h2>{{ t('pages.split.completeTitle') }}</h2>
           <p>{{ resultCount }}</p>
         </div>
         <p class="sr-only" role="status">{{ t('pages.split.complete', { count: resultCount }) }}</p>
         <ul>
-          <li v-for="row in outputs" :key="row.url">
+          <li v-for="(row, index) in outputs" :key="row.url">
             <div class="split-result-copy">
               <p class="split-result-name" :title="row.name">{{ row.name }}</p>
               <p class="split-result-meta">{{ resultMeta(row) }}</p>
             </div>
-            <a class="split-download" :href="row.url" :download="row.name" :aria-label="t('pages.split.download', { name: row.name })">
+            <a
+              class="split-download" :href="row.url" :download="row.name" :aria-label="t('pages.split.download', { name: row.name })"
+              :data-agent-id="`download-${index + 1}`" v-bind="resultBinding" :data-agent-position="index + 1"
+              :data-agent-member-pages="row.pages" :data-agent-member-bytes="row.size" @click="guardDownload($event, index)"
+            >
               <UIcon name="i-lucide-download" aria-hidden="true" />{{ t('common.download') }}
             </a>
           </li>
         </ul>
       </section>
     </div>
-    <ToolsFacts id="split-pdf" />
-    <ToolsGuide id="split-pdf" />
+    <ToolsFacts v-if="!isAgentMode" id="split-pdf" />
+    <ToolsGuide v-if="!isAgentMode" id="split-pdf" />
   </div>
 </template>
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { agentContractVersion, type AgentErrorCode, type AgentToolState } from '~/agent/contract'
 import ToolStory from '~/components/tools/ToolStory.vue'
 import TransformToolLayout, { type TransformStatus } from '~/components/tools/TransformToolLayout.vue'
 import type { PreviewImage } from '~/components/image/types'
@@ -16,13 +17,14 @@ import { decimalSizeParts, normalizeBackground, parseTargetSize, targetSettingsK
 
 definePageMeta({ layout: 'default', key: 'compress-image-to-target-size' })
 const { t, htmlLang, localePath } = useI18n()
+const { isAgentMode, mode } = useAgentMode()
 const tool = useLocalizedTool('compress-image-to-target-size')
 const category = useCategoryCopy('image-tools')
 usePageSeo({
   title: () => tool.value.seoTitle,
   description: () => tool.value.seoDescription,
 })
-useBreadcrumbStructuredData(() => [
+if (!isAgentMode.value) useBreadcrumbStructuredData(() => [
   { name: category.value.name, path: localePath('/image-tools') },
   { name: tool.value.name, path: localePath('/image-tools/compress-image-to-target-size') },
 ])
@@ -33,7 +35,15 @@ const processor = new TargetSizeProcessor()
 const file = shallowRef<File | null>(null)
 const metadata = shallowRef<CompressionImageMetadata | null>(null)
 const mayBeTransparent = ref(false)
-interface SavedResult extends TargetSizeResult { token: string, settingsKey: string, targetBytes: number }
+interface SavedResult extends TargetSizeResult {
+  token: string
+  settingsKey: string
+  targetBytes: number
+  inputRevision: number
+  executionId: number
+  allowResize: boolean
+  background?: string
+}
 const result = shallowRef<SavedResult | null>(null)
 const outputUrl = ref('')
 const previewOpen = ref(false)
@@ -50,6 +60,11 @@ const error = ref('')
 const notice = ref('')
 const progress = shallowRef<ProcessingProgress>({ value: 0 })
 const showProcessing = ref(false)
+const mounted = ref(false)
+const inputRevision = ref(0)
+const executionId = ref(0)
+const executionRevision = ref<number>()
+const inputError = ref<AgentErrorCode>()
 const pickerArea = useTemplateRef<HTMLElement>('pickerArea')
 let controller: AbortController | undefined
 let generation = 0
@@ -94,7 +109,55 @@ const stageText = computed(() => {
   return ui('stagePreparing')
 })
 const actionLabel = computed(() => processing.value ? ui('compressing') : result.value ? ui('recompress') : ui('compress'))
-const downloadEnabled = computed(() => !!result.value && !stale.value)
+// A completed search may only yield an over-budget candidate. Keep it inspectable,
+// but never give the Agent a download path for a missed target.
+const current = computed(() => {
+  const output = result.value
+  return !!(output && file.value && metadata.value && !processing.value && !stale.value
+    && output.inputRevision === inputRevision.value && output.executionId === executionId.value
+    && output.settingsKey === currentKey.value && output.outputFormat === outputMime.value
+    && output.outputSize === output.blob.size && output.outputSize > 0
+    && output.targetAchieved === (output.outputSize <= output.targetBytes)
+    && (output.allowResize || (output.outputWidth === metadata.value.width && output.outputHeight === metadata.value.height)))
+})
+const agentError = computed<AgentErrorCode | undefined>(() => {
+  if (inputError.value) return inputError.value
+  if (error.value) return result.value ? 'download_start_failed' : 'processing_failed'
+  if (metadata.value && targetError.value) return 'invalid_input'
+  if (result.value && !stale.value && !current.value) return 'processing_failed'
+  return undefined
+})
+const agentState = computed<AgentToolState>(() => {
+  if (!mounted.value) return 'mounting'
+  if (reading.value) return 'reading'
+  if (agentError.value) return 'error'
+  if (processing.value) return 'processing'
+  if (current.value) return 'completed'
+  if (stale.value) return 'stale'
+  if (notice.value) return 'cancelled'
+  return metadata.value ? 'ready' : 'idle'
+})
+const resultBinding = computed(() => {
+  const output = result.value
+  if (!output || agentState.value !== 'completed') return {}
+  return {
+    'data-agent-input-revision': output.inputRevision,
+    'data-agent-execution-id': output.executionId,
+    'data-agent-applied-target-bytes': output.targetBytes,
+    'data-agent-applied-format': output.outputFormat,
+    'data-agent-applied-allow-resize': output.allowResize,
+    'data-agent-applied-background': output.background,
+    'data-agent-applied-width': output.outputWidth,
+    'data-agent-applied-height': output.outputHeight,
+    'data-agent-output-bytes': output.outputSize,
+    'data-agent-resized': output.resized,
+    'data-agent-preserved-original-bytes': output.preservedOriginalBytes,
+    'data-agent-outcome': targetStatus.value,
+    'data-agent-failure-reason': output.failureReason,
+  }
+})
+const deliverable = computed(() => agentState.value === 'completed' && !!result.value?.targetAchieved)
+const downloadEnabled = computed(() => isAgentMode.value ? deliverable.value : !!result.value && !stale.value)
 const downloadLabel = computed(() => result.value && !result.value.targetAchieved ? ui('downloadOver') : ui('download'))
 const outputFilename = computed(() => result.value && file.value ? targetSizeFilename(file.value.name, result.value.outputFormat, result.value.token) : '')
 
@@ -182,6 +245,8 @@ function stopWork() {
   showProcessing.value = false
 }
 function clearFile() {
+  inputRevision.value++
+  inputError.value = undefined
   stopWork()
   clearResult()
   releaseDownload()
@@ -202,13 +267,7 @@ async function replaceImage() {
 async function selectImage(files: File[]) {
   const selected = files[0]
   if (!selected) return
-  stopWork()
-  clearResult()
-  releaseDownload()
-  error.value = ''
-  notice.value = ''
-  metadata.value = null
-  mayBeTransparent.value = false
+  clearFile()
   const token = generation
   const current = new AbortController()
   controller = current
@@ -226,7 +285,10 @@ async function selectImage(files: File[]) {
   }
   catch (cause) {
     if (token !== generation || current.signal.aborted) return
-    error.value = imageCompressionError(cause, 'Unable to read this image.').message
+    const failure = imageCompressionError(cause, 'Unable to read this image.')
+    inputError.value = failure.code === 'unsupported-format' ? 'unsupported_format'
+      : failure.code === 'invalid-input' ? 'invalid_input' : 'input_read_failed'
+    error.value = failure.message
     file.value = null
     metadata.value = null
     state.value = 'error'
@@ -239,8 +301,10 @@ async function selectImage(files: File[]) {
   }
 }
 function invalidSelection(selection: { code: 'type' | 'size' | 'count' }) {
+  clearFile()
+  inputError.value = selection.code === 'type' ? 'unsupported_format' : 'invalid_input'
   error.value = selection.code === 'count' ? 'Choose one image at a time.' : 'Unsupported image format. Choose a JPEG, WebP, or static PNG.'
-  if (!file.value) state.value = 'error'
+  state.value = 'error'
 }
 function applyPreset(amount: number, unit: TargetUnit) {
   targetAmount.value = String(amount)
@@ -265,6 +329,10 @@ async function compress() {
     allowResize: allowResize.value,
     background: normalizeBackground(background.value),
   }
+  const revision = inputRevision.value
+  const id = ++executionId.value
+  executionRevision.value = revision
+  const appliedBackground = showBackground.value ? request.background.toUpperCase() : undefined
   const settingsKey = targetSettingsKey({
     targetBytes: request.targetBytes,
     outputFormat: request.outputFormat,
@@ -285,7 +353,10 @@ async function compress() {
     })
     if (token !== generation || current.signal.aborted) return
     outputUrl.value = URL.createObjectURL(compressed.blob)
-    result.value = { ...compressed, token: target.token, settingsKey, targetBytes: target.bytes }
+    result.value = {
+      ...compressed, token: target.token, settingsKey, targetBytes: request.targetBytes,
+      inputRevision: revision, executionId: id, allowResize: request.allowResize, background: appliedBackground,
+    }
     state.value = 'selected'
   }
   catch (cause) {
@@ -325,7 +396,7 @@ function openPreview(event: MouseEvent) {
   previewOpen.value = true
 }
 function downloadImage() {
-  if (!result.value || !file.value || stale.value) return
+  if (!result.value || !file.value || !downloadEnabled.value) return
   try {
     releaseDownload()
     downloadUrl = URL.createObjectURL(result.value.blob)
@@ -342,22 +413,48 @@ function downloadImage() {
     error.value = 'Unable to download this image. Try again.'
   }
 }
+watch(currentKey, () => { if (processing.value) cancel() }, { flush: 'sync' })
+useAgentDocument(() => {
+  mounted.value = false
+  clearFile()
+})
+onMounted(() => { mounted.value = true })
 onBeforeUnmount(clearFile)
 </script>
 
 <template>
   <div class="compression-tool">
-    <nav :aria-label="t('common.breadcrumb')" class="compression-breadcrumb">
+    <nav v-if="!isAgentMode" :aria-label="t('common.breadcrumb')" class="compression-breadcrumb">
       <NuxtLink :to="localePath('/image-tools')">{{ category.name }}</NuxtLink>
       <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
       <span aria-current="page">{{ tool.name }}</span>
     </nav>
     <header class="compression-heading">
       <ToolsPageTitle><h1>{{ tool.name }}</h1></ToolsPageTitle>
-      <p>{{ tool.description }}</p>
+      <AgentModeBar v-if="isAgentMode" />
+      <p v-else>{{ tool.description }}</p>
     </header>
 
     <TransformToolLayout
+      agent-regions
+      data-agent-tool="compress-image-to-target-size"
+      :data-agent-version="agentContractVersion"
+      :data-agent-mode="mode"
+      :data-agent-state="agentState"
+      :data-agent-error="agentError"
+      :data-agent-input-revision="inputRevision"
+      :data-agent-input-type="metadata?.mimeType"
+      :data-agent-input-width="metadata?.width"
+      :data-agent-input-height="metadata?.height"
+      :data-agent-may-be-transparent="metadata ? mayBeTransparent : undefined"
+      :data-agent-execution-id="executionId"
+      :data-agent-execution-revision="executionRevision"
+      :data-agent-effective-target-bytes="metadata && typeof parsedTarget !== 'string' ? parsedTarget.bytes : undefined"
+      :data-agent-effective-format="metadata ? outputMime : undefined"
+      :data-agent-effective-allow-resize="metadata ? allowResize : undefined"
+      :data-agent-effective-background="showBackground ? normalizeBackground(background).toUpperCase() : undefined"
+      :data-agent-stage="processing ? progress.stage : undefined"
+      v-bind="resultBinding"
       :input-label="ui('original')"
       :output-label="ui('compressed')"
       :status="transformStatus"
@@ -368,6 +465,7 @@ onBeforeUnmount(clearFile)
       <template #input>
         <div v-if="!file" ref="pickerArea" class="compression-picker">
           <FilePicker
+            :agent-ids="{ input: 'source-file', trigger: 'choose-file' }"
             accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
             :primary-text="ui('drop')"
             :multiple="false"
@@ -388,7 +486,7 @@ onBeforeUnmount(clearFile)
         <template v-if="file">
           <div class="compression-file-row">
             <h3 :title="file.name">{{ file.name }}</h3>
-            <button type="button" class="compression-button compression-button-quiet compression-file-action" @click="replaceImage">
+            <button data-agent-id="replace" type="button" class="compression-button compression-button-quiet compression-file-action" @click="replaceImage">
               <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />{{ t('common.replaceImage') }}
             </button>
           </div>
@@ -398,7 +496,7 @@ onBeforeUnmount(clearFile)
       </template>
       <template #output>
         <div class="compression-preview-content" :aria-busy="processing">
-          <button v-if="outputUrl" type="button" class="compression-preview" :aria-label="ui('previewCompressed', { name: file?.name ?? '' })" @click="openPreview">
+          <button v-if="outputUrl" data-agent-id="preview" type="button" class="compression-preview" :aria-label="ui('previewCompressed', { name: file?.name ?? '' })" @click="openPreview">
             <ImageLoader :src="outputUrl" :alt="ui('altCompressed', { name: file?.name ?? '' })" fit="contain" />
           </button>
           <div v-else class="compression-placeholder">
@@ -411,12 +509,18 @@ onBeforeUnmount(clearFile)
         <template v-if="result">
           <div class="compression-file-row">
             <h3 :title="outputFilename">{{ outputFilename }}</h3>
-            <button type="button" class="compression-button compression-button-quiet compression-file-action" data-download :disabled="!downloadEnabled" :aria-label="downloadLabel" @click.stop="downloadImage">
+            <button
+              type="button" class="compression-button compression-button-quiet compression-file-action" data-download
+              :data-agent-id="deliverable ? 'download' : undefined" v-bind="deliverable ? resultBinding : {}"
+              :disabled="!downloadEnabled" :aria-label="downloadLabel" @click.stop="downloadImage"
+            >
               <UIcon name="i-lucide-download" aria-hidden="true" />{{ downloadLabel }}
             </button>
           </div>
           <dl
             class="target-summary"
+            :data-agent-id="agentState === 'completed' ? 'result' : undefined"
+            v-bind="resultBinding"
             :data-target-status="targetStatus"
             :data-output-bytes="result.outputSize"
             :data-output-width="result.outputWidth"
@@ -447,9 +551,9 @@ onBeforeUnmount(clearFile)
               <p class="compression-metadata-note">{{ ui('metadataNote') }}</p>
               <div class="target-size-row">
                 <label for="target-size-amount">{{ ui('targetSize') }}</label>
-                <input id="target-size-amount" data-target-amount :value="htmlLang === 'es' ? targetAmount.replace('.', ',') : targetAmount" class="target-amount" type="text" inputmode="decimal" autocomplete="off" :aria-invalid="targetError ? 'true' : 'false'" @input="updateAmount">
+                <input id="target-size-amount" data-agent-id="target-amount" data-target-amount :value="htmlLang === 'es' ? targetAmount.replace('.', ',') : targetAmount" class="target-amount" type="text" inputmode="decimal" autocomplete="off" :aria-invalid="targetError ? 'true' : 'false'" @input="updateAmount">
                 <label class="sr-only" for="target-size-unit">{{ ui('unitLabel') }}</label>
-                <select id="target-size-unit" v-model="targetUnit" data-target-unit class="target-select">
+                <select id="target-size-unit" v-model="targetUnit" data-agent-id="target-unit" data-target-unit class="target-select">
                   <option value="kb">{{ ui('unitKb') }}</option>
                   <option value="mb">{{ ui('unitMb') }}</option>
                 </select>
@@ -459,7 +563,7 @@ onBeforeUnmount(clearFile)
               </div>
               <div class="target-size-row">
                 <label for="target-size-format">{{ ui('outputFormat') }}</label>
-                <select id="target-size-format" v-model="outputFormat" data-output-format class="target-select">
+                <select id="target-size-format" v-model="outputFormat" data-agent-id="output-format" data-output-format class="target-select">
                   <option value="keep">{{ ui('keepFormat') }}</option>
                   <option value="image/jpeg">{{ ui('formatJpeg') }}</option>
                   <option value="image/png">{{ ui('formatPng') }}</option>
@@ -467,21 +571,21 @@ onBeforeUnmount(clearFile)
                 </select>
               </div>
               <label class="target-check">
-                <input v-model="allowResize" data-allow-resize type="checkbox">
+                <input v-model="allowResize" data-agent-id="allow-resize" data-allow-resize type="checkbox">
                 <span>{{ ui('allowResize') }}</span>
               </label>
               <p class="compression-metadata-note">{{ ui('resizeHelp') }}</p>
               <div v-if="showBackground" class="target-size-row">
                 <label for="target-size-background">{{ ui('background') }}</label>
-                <input id="target-size-background" v-model="background" data-background type="color">
+                <input id="target-size-background" v-model="background" data-agent-id="background" data-background type="color">
                 <p class="target-warning" data-transparency-warning>{{ ui('transparencyWarning') }}</p>
               </div>
             </fieldset>
             <div class="compression-actions">
-              <button type="submit" data-compress class="compression-button compression-button-primary" :disabled="!metadata || reading || processing || !!targetError">
+              <button type="submit" data-agent-id="submit" data-compress class="compression-button compression-button-primary" :disabled="!metadata || reading || processing || !!targetError">
                 <UIcon name="i-lucide-minimize-2" aria-hidden="true" />{{ actionLabel }}
               </button>
-              <button v-if="processing" type="button" data-cancel class="compression-button compression-button-quiet" @click="cancel">{{ t('common.cancel') }}</button>
+              <button v-if="processing" type="button" data-agent-id="cancel" data-cancel class="compression-button compression-button-quiet" @click="cancel">{{ t('common.cancel') }}</button>
             </div>
           </div>
         </form>
@@ -497,11 +601,14 @@ onBeforeUnmount(clearFile)
     <ImagePreviewer v-model:open="originalPreviewOpen" :items="originalPreviewItems" />
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems">
       <template #actions>
-        <button v-if="downloadEnabled" type="button" :aria-label="downloadLabel" :title="downloadLabel" @click.stop="downloadImage"><UIcon name="i-lucide-download" aria-hidden="true" /></button>
+        <button
+          v-if="downloadEnabled" type="button" :aria-label="downloadLabel" :title="downloadLabel"
+          :data-agent-id="deliverable ? 'preview-download' : undefined" v-bind="deliverable ? resultBinding : {}" @click.stop="downloadImage"
+        ><UIcon name="i-lucide-download" aria-hidden="true" /></button>
       </template>
     </ImagePreviewer>
-    <ToolStory :story="tool.story" />
-    <ToolsTargetSizeContent />
+    <ToolStory v-if="!isAgentMode" :story="tool.story" />
+    <ToolsTargetSizeContent v-if="!isAgentMode" />
   </div>
 </template>
 

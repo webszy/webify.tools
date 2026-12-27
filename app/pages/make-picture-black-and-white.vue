@@ -3,7 +3,7 @@ import type { PreviewImage } from '~/components/image/types'
 import TransformToolLayout, { type TransformStatus } from '~/components/tools/TransformToolLayout.vue'
 import TransformToolPage from '~/components/tools/TransformToolPage.vue'
 import { formatImageBytes } from '~/processing/image-compression/image'
-import { blackAndWhiteFilename } from '~/processing/black-and-white/image'
+import { BLACK_WHITE_THRESHOLD, blackAndWhiteFilename } from '~/processing/black-and-white/image'
 
 definePageMeta({ layout: 'default' })
 const { t, messages } = useI18n()
@@ -14,6 +14,7 @@ const category = useCategoryCopy('image-tools')
 usePageSeo({ title: () => tool.value.seoTitle, description: () => tool.value.seoDescription })
 
 const {
+  workspaceBinding, resultBinding, isAgentMode, state,
   file, metadata, result, mode, threshold, mimeType, originalUrl, previewUrl, reading, previewing,
   exporting, error, notice, webpSupported, maxBytes, select, invalid, reset, updatePreview, download, cancel,
 } = useBlackAndWhite()
@@ -57,9 +58,10 @@ watch([mode, threshold, mimeType], () => {
     :category-name="category.name"
     category-path="/image-tools"
   >
-    <div class="bw-tool" :data-busy="reading || previewing || exporting">
+    <div class="bw-tool" data-agent-tool="make-picture-black-and-white" v-bind="workspaceBinding" :data-busy="reading || previewing || exporting">
       <div v-if="!file" ref="pickerArea" class="bw-entry">
         <FilePicker
+          :agent-ids="{ input: 'source-file', trigger: 'choose-file' }"
           accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
           :primary-text="copy.drop"
           :detail-text="copy.limits"
@@ -72,6 +74,7 @@ watch([mode, threshold, mimeType], () => {
       </div>
       <TransformToolLayout
         v-else
+        agent-regions
         :input-label="copy.before"
         :output-label="view === 'before' ? copy.before : copy.after"
         :status="transformStatus"
@@ -80,7 +83,7 @@ watch([mode, threshold, mimeType], () => {
       >
         <template #input>
           <div class="tool-page-stage" :aria-busy="reading">
-            <button v-if="originalUrl" type="button" class="tool-page-zoom" :aria-label="t('common.previewOriginalNamed', { name: file.name })" @click="openPreview($event, 0)">
+            <button v-if="originalUrl" data-agent-id="preview-source" type="button" class="tool-page-zoom" :aria-label="t('common.previewOriginalNamed', { name: file.name })" @click="openPreview($event, 0)">
               <ImageLoader :src="originalUrl" :alt="copy.before" />
             </button>
             <div v-else class="tool-page-placeholder"><p>{{ t('common.readingImage') }}</p></div>
@@ -89,14 +92,14 @@ watch([mode, threshold, mimeType], () => {
         <template #input-meta>
           <div class="tool-page-file-row">
             <h3 :title="file.name">{{ file.name }}</h3>
-            <button type="button" class="tool-page-button tool-page-button-quiet tool-page-file-action" @click="replace">
+            <button data-agent-id="replace" type="button" class="tool-page-button tool-page-button-quiet tool-page-file-action" @click="replace">
               <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />{{ t('common.replaceImage') }}
             </button>
           </div>
           <p v-if="metadata" class="tool-page-file-meta">{{ metadata.width }} × {{ metadata.height }} · {{ formatImageBytes(file.size) }}</p>
         </template>
         <template #output>
-          <div class="tool-page-stage" :aria-busy="previewing">
+          <div data-agent-id="preview" class="tool-page-stage" :aria-busy="previewing">
             <button v-if="displayUrl" type="button" class="tool-page-zoom" :aria-label="view === 'before' ? t('common.previewOriginalNamed', { name: file.name }) : t('common.previewProcessed')" @click="openPreview($event, view === 'before' ? 0 : 1)">
               <ImageLoader :src="displayUrl" :alt="view === 'before' ? copy.before : copy.after" />
             </button>
@@ -112,7 +115,7 @@ watch([mode, threshold, mimeType], () => {
             <button type="button" class="tool-page-button tool-page-button-quiet" :aria-pressed="view === 'after'" :disabled="!previewUrl" @click="view = 'after'">{{ copy.after }}</button>
           </div>
           <p class="tool-page-file-meta">{{ copy.previewNote }}</p>
-          <div v-if="result" class="bw-result">
+          <div v-if="result" :data-agent-id="state === 'completed' ? 'result' : undefined" v-bind="resultBinding" class="bw-result">
             <p class="tool-page-file-meta" :title="outputFilename">{{ outputFilename }}</p>
             <p class="tool-page-file-meta">{{ result.width }} × {{ result.height }} · {{ formatImageBytes(result.blob.size) }}</p>
           </div>
@@ -125,30 +128,38 @@ watch([mode, threshold, mimeType], () => {
                 <fieldset class="bw-field">
                   <legend class="tool-page-format-label">{{ copy.mode }}</legend>
                   <div class="tool-page-segments">
-                    <label class="tool-page-segment"><input v-model="mode" type="radio" name="bw-mode" value="grayscale"><span>{{ copy.grayscale }}</span></label>
-                    <label class="tool-page-segment"><input v-model="mode" type="radio" name="bw-mode" value="binary"><span>{{ copy.binary }}</span></label>
+                    <label data-agent-id="mode-grayscale" class="tool-page-segment"><input v-model="mode" data-agent-id="option-grayscale" type="radio" name="bw-mode" value="grayscale"><span>{{ copy.grayscale }}</span></label>
+                    <label data-agent-id="mode-binary" class="tool-page-segment"><input v-model="mode" data-agent-id="option-binary" type="radio" name="bw-mode" value="binary"><span>{{ copy.binary }}</span></label>
                   </div>
                 </fieldset>
                 <div v-if="mode === 'binary'" class="bw-threshold">
                   <label :for="thresholdId" class="tool-page-format-label">{{ copy.threshold }} <output :for="thresholdId">{{ threshold }}</output></label>
-                  <input :id="thresholdId" v-model.number="threshold" type="range" min="0" max="255" step="1" :aria-describedby="`${thresholdId}-hint`">
+                  <input
+                    :id="thresholdId" v-model.number="threshold" data-agent-id="threshold" type="range"
+                    :min="BLACK_WHITE_THRESHOLD.min" :max="BLACK_WHITE_THRESHOLD.max" :step="BLACK_WHITE_THRESHOLD.step"
+                    :aria-describedby="`${thresholdId}-hint`"
+                  >
                   <p :id="`${thresholdId}-hint`">{{ copy.thresholdHint }}</p>
                 </div>
                 <fieldset class="bw-field">
                   <legend class="tool-page-format-label">{{ copy.outputFormat }}</legend>
                   <div class="tool-page-segments">
-                    <label class="tool-page-segment"><input v-model="mimeType" type="radio" name="bw-format" value="image/png"><span>PNG</span></label>
-                    <label class="tool-page-segment"><input v-model="mimeType" type="radio" name="bw-format" value="image/jpeg"><span>JPG</span></label>
-                    <label v-if="webpSupported" class="tool-page-segment"><input v-model="mimeType" type="radio" name="bw-format" value="image/webp"><span>WebP</span></label>
+                    <label data-agent-id="format-png" class="tool-page-segment"><input v-model="mimeType" data-agent-id="option-png" type="radio" name="bw-format" value="image/png"><span>PNG</span></label>
+                    <label data-agent-id="format-jpeg" class="tool-page-segment"><input v-model="mimeType" data-agent-id="option-jpeg" type="radio" name="bw-format" value="image/jpeg"><span>JPG</span></label>
+                    <label v-if="webpSupported" data-agent-id="format-webp" class="tool-page-segment"><input v-model="mimeType" data-agent-id="option-webp" type="radio" name="bw-format" value="image/webp"><span>WebP</span></label>
                   </div>
                 </fieldset>
                 <p>{{ mimeType === 'image/jpeg' ? copy.jpgNote : copy.pngNote }}</p>
               </fieldset>
               <div class="tool-page-actions">
-                <button type="submit" class="tool-page-button tool-page-button-primary bw-download" :disabled="!previewUrl || reading || previewing || exporting">
+                <button
+                  :data-agent-id="state === 'ready' || state === 'completed' ? 'download' : undefined" v-bind="resultBinding"
+                  type="submit" class="tool-page-button tool-page-button-primary bw-download"
+                  :disabled="!previewUrl || reading || previewing || exporting || (isAgentMode && state !== 'ready')"
+                >
                   <UIcon name="i-lucide-download" aria-hidden="true" />{{ exporting ? copy.exporting : t('common.download') }}
                 </button>
-                <button v-if="exporting" type="button" class="tool-page-button tool-page-button-quiet" @click="cancel">{{ t('common.cancel') }}</button>
+                <button v-if="exporting" data-agent-id="cancel" type="button" class="tool-page-button tool-page-button-quiet" @click="cancel">{{ t('common.cancel') }}</button>
                 <button v-if="error && metadata && !exporting && !previewing" type="button" class="tool-page-button tool-page-button-quiet" @click="updatePreview">{{ copy.retry }}</button>
               </div>
             </div>
@@ -156,24 +167,24 @@ watch([mode, threshold, mimeType], () => {
         </template>
       </TransformToolLayout>
       <p v-if="reading || previewing || exporting || notice" class="tool-page-status" role="status" aria-live="polite">{{ exporting ? copy.exporting : reading ? t('common.readingImage') : previewing ? copy.updating : copy[notice as 'ready' | 'cancelled'] }}</p>
-      <p v-if="error" class="tool-page-error" role="alert">{{ copy[error as 'invalid'] }}</p>
+      <p v-if="error" data-agent-id="error" class="tool-page-error" role="alert">{{ copy[error as 'invalid'] }}</p>
     </div>
 
-    <section class="bw-content" :aria-label="content.introTitle">
+    <section v-if="!isAgentMode" class="bw-content" :aria-label="content.introTitle">
       <h2>{{ content.introTitle }}</h2>
       <p>{{ content.introBody }}</p>
       <h2>{{ content.howTitle }}</h2>
       <ol><li v-for="(step, key) in content.steps" :key="key">{{ step }}</li></ol>
     </section>
-    <ToolsFacts id="make-picture-black-and-white" :omit="['how']" />
-    <section class="bw-content">
+    <ToolsFacts v-if="!isAgentMode" id="make-picture-black-and-white" :omit="['how']" />
+    <section v-if="!isAgentMode" class="bw-content">
       <h2>{{ content.faqTitle }}</h2>
       <details v-for="(item, key) in content.faq" :key="key">
         <summary>{{ item.question }}</summary>
         <p>{{ item.answer }}</p>
       </details>
     </section>
-    <ToolsGuide id="make-picture-black-and-white" :related-title="content.related" />
+    <ToolsGuide v-if="!isAgentMode" id="make-picture-black-and-white" :related-title="content.related" />
     <ImagePreviewer v-model:open="previewOpen" v-model:index="previewIndex" :items="previewItems" />
   </TransformToolPage>
 </template>

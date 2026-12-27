@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { agentContractVersion, type AgentToolState } from '~/agent/contract'
+import { printModes as modes, printOrientations } from '~/processing/smart-print/constraints'
 import TransformToolPage from '~/components/tools/TransformToolPage.vue'
 import ToolStory from '~/components/tools/ToolStory.vue'
 import PrintPreview from '~/components/smart-print/PrintPreview.vue'
@@ -12,14 +14,86 @@ const tool = computed(() => messages.value.tools[props.toolId])
 const content = computed(() => tool.value.content)
 const category = useCategoryCopy('document-tools')
 usePageSeo({ title: () => tool.value.seoTitle, description: () => tool.value.seoDescription })
-const { images, issues, reading, completed, total, mode, orientation, marginInput, gapInput, layoutState, qualityById, veryLowCount, smallMargin, maxImages, maxBytes, addFiles, invalid, remove, move, reorder, rotate, clear, cancel, canExport, exporting, exportChanged, exportError, downloadStarted, downloadPdf, cancelExport } = useSmartPrint()
+const { outputBytes, margin, gap, images, issues, reading, completed, total, mode, orientation, marginInput, gapInput, layoutState, qualityById, veryLowCount, smallMargin, maxImages, maxBytes, addFiles, invalid, remove, move, reorder, rotate, clear, cancel, canExport, exporting, exportChanged, exportError, downloadStarted, downloadPdf, cancelExport } = useSmartPrint()
 const previewImages = computed<Record<string, PrintPreviewImage>>(() => Object.fromEntries(images.value.map(({ id, name, previewUrl }) => [id, { name, previewUrl }])))
 const marginField = useTemplateRef<HTMLInputElement>('marginField')
 const gapField = useTemplateRef<HTMLInputElement>('gapField')
 const controlId = useId()
 const pickerKey = ref(0)
-const modes = ['auto', 1, 2, 4, 6] as const
-function clearImages() { clear(); pickerKey.value++ }
+const { mode: documentMode, isAgentMode } = useAgentMode()
+const mounted = ref(false)
+const revision = ref(0)
+const layoutId = ref(0)
+const executionId = ref(0)
+const cancelled = ref(false)
+const order = computed(() => images.value.map(image => image.serial).join(','))
+const rotations = computed(() => images.value.map(image => `${image.serial}:${image.rotation}`).join(','))
+const pages = computed(() => layoutState.value.result?.pages.length ?? 0)
+const snapshot = () => ({
+  'data-agent-input-revision': revision.value,
+  'data-agent-execution-id': executionId.value,
+  'data-agent-layout-id': layoutId.value,
+  'data-agent-applied-order': order.value,
+  'data-agent-applied-mode': mode.value,
+  'data-agent-applied-orientation': orientation.value,
+  'data-agent-applied-margin': margin.value,
+  'data-agent-applied-gap': gap.value,
+  'data-agent-applied-rotations': rotations.value,
+  'data-agent-page-count': pages.value,
+})
+const task = shallowRef<ReturnType<typeof snapshot>>()
+const failed = computed(() => issues.value.length || layoutState.value.error ? 'invalid_input'
+  : exportError.value === 'pdfDownloadFailed' ? 'download_start_failed' : exportError.value ? 'processing_failed' : undefined)
+const state = computed<AgentToolState>(() => {
+  if (!mounted.value) return 'mounting'
+  if (reading.value) return 'reading'
+  if (failed.value) return 'error'
+  if (cancelled.value) return 'cancelled'
+  if (exporting.value) return 'processing'
+  if (!images.value.length) return 'idle'
+  if (!downloadStarted.value) return 'ready'
+  return task.value?.['data-agent-layout-id'] === layoutId.value && task.value['data-agent-input-revision'] === revision.value
+    && outputBytes.value ? 'completed' : 'stale'
+})
+const resultBinding = computed(() => state.value === 'completed'
+  ? { ...task.value, 'data-agent-output-bytes': outputBytes.value, 'data-agent-outcome': 'pdf' } : {})
+const blocked = computed(() => !canExport.value || (isAgentMode.value && (issues.value.length > 0 || cancelled.value)))
+
+watch([images, mode, orientation, margin, gap], () => {
+  layoutId.value++
+  task.value = undefined
+  cancelled.value = false
+}, { flush: 'sync' })
+watch(order, () => { if (!reading.value) revision.value++ }, { flush: 'sync' })
+
+function selectImages(files: File[]) {
+  revision.value++
+  cancelled.value = false
+  if (isAgentMode.value) cancelExport()
+  return addFiles(files)
+}
+function rejectImages(selection: Parameters<typeof invalid>[0]) {
+  revision.value++
+  cancelled.value = false
+  if (isAgentMode.value) cancelExport()
+  invalid(selection)
+}
+function clearImages() {
+  if (!images.value.length) revision.value++
+  clear()
+  cancelled.value = false
+  pickerKey.value++
+}
+function stopReading() { cancel(); cancelled.value = true }
+function stopExport() { cancelExport(); cancelled.value = true }
+function exportPdf() {
+  if (blocked.value) return
+  executionId.value++
+  task.value = snapshot()
+  return downloadPdf()
+}
+onMounted(() => { mounted.value = true })
+useAgentDocument(clearImages)
 const settingsError = computed(() => layoutState.value.error ? copy.value[layoutState.value.error] : '')
 watchEffect(() => {
   marginField.value?.setCustomValidity(layoutState.value.error === 'margin' ? settingsError.value : '')
@@ -29,29 +103,44 @@ watchEffect(() => {
 
 <template>
   <TransformToolPage :title="toolId === 'smart-print' ? copy.heading : tool.name" :description="tool.description" :category-name="category.name" category-path="/document-tools">
-    <div v-if="toolId === 'smart-print' || toolId === 'save-your-paper'" class="smart-print-brand">
+    <div v-if="!isAgentMode && (toolId === 'smart-print' || toolId === 'save-your-paper')" class="smart-print-brand">
       <span v-if="toolId === 'smart-print'">Smart Print · Save Your Paper</span>
       <span>{{ copy.tagline }}</span>
     </div>
-    <div class="smart-print-workspace">
+    <div
+      class="smart-print-workspace"
+      :data-agent-tool="toolId" :data-agent-version="agentContractVersion" :data-agent-mode="documentMode"
+      :data-agent-input-revision="revision" :data-agent-execution-id="executionId"
+      :data-agent-execution-revision="task?.['data-agent-input-revision']"
+      :data-agent-state="state" :data-agent-error="failed"
+      :data-agent-order="order" :data-agent-file-count="images.length" :data-agent-issue-count="issues.length"
+      :data-agent-layout-id="layoutId" :data-agent-page-count="pages"
+      :data-agent-effective-mode="mode" :data-agent-effective-orientation="orientation"
+      :data-agent-effective-margin="Number.isFinite(margin) ? margin : undefined"
+      :data-agent-effective-gap="Number.isFinite(gap) ? gap : undefined"
+      :data-agent-effective-rotations="rotations"
+      :data-agent-very-low-count="veryLowCount" :data-agent-small-margin="smallMargin"
+      v-bind="resultBinding"
+    >
       <div class="smart-print-operations">
       <section class="smart-print-input" :aria-label="copy.upload">
         <div class="smart-print-section-heading">
           <h2>{{ copy.upload }}</h2>
-          <button v-if="images.length || reading || issues.length" type="button" class="tool-page-button tool-page-button-quiet" @click="clearImages">{{ copy.clear }}</button>
+          <button v-if="images.length || reading || issues.length" type="button" class="tool-page-button tool-page-button-quiet" data-agent-id="clear" @click="clearImages">{{ copy.clear }}</button>
         </div>
         <div class="smart-print-entry">
           <FilePicker
             :key="pickerKey"
+            :agent-ids="{ input: 'source-file', trigger: 'choose-file' }"
             accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
-            multiple :paste="true" :local-only="true" :disabled="reading" :max-files="maxImages" :max-file-size="maxBytes"
+            multiple :paste="!isAgentMode" :local-only="true" :disabled="reading" :max-files="maxImages" :max-file-size="maxBytes"
             :primary-text="images.length ? copy.add : ('drop' in content ? content.drop : copy.drop)" :detail-text="copy.limits" :trust-text="copy.privacy"
-            @select="addFiles" @invalid="invalid"
+            @select="selectImages" @invalid="rejectImages"
           />
         </div>
         <div v-if="reading" class="smart-print-reading" role="status" aria-live="polite">
           <span>{{ t('pages.smartPrint.reading', { done: completed, total }) }}</span>
-          <button type="button" class="tool-page-button tool-page-button-quiet" @click="cancel">{{ t('common.cancel') }}</button>
+          <button type="button" class="tool-page-button tool-page-button-quiet" data-agent-id="cancel-reading" @click="stopReading">{{ t('common.cancel') }}</button>
         </div>
         <ul v-if="issues.length" class="smart-print-errors" role="alert">
           <li v-for="(issue, index) in issues" :key="index"><span v-if="issue.name">{{ issue.name }}: </span>{{ copy[issue.code] }}</li>
@@ -67,8 +156,8 @@ watchEffect(() => {
           <fieldset class="smart-print-fieldset">
             <legend>{{ copy.mode }}</legend>
             <div class="smart-print-modes">
-              <label v-for="choice in modes" :key="choice" :class="{ selected: mode === choice }">
-                <input v-model="mode" type="radio" :name="`${controlId}-mode`" :value="choice">
+              <label v-for="choice in modes" :key="choice" :data-agent-id="`mode-${choice}`" :class="{ selected: mode === choice }">
+                <input v-model="mode" :data-agent-id="`option-${choice}`" type="radio" :name="`${controlId}-mode`" :value="choice">
                 <span>{{ choice === 'auto' ? copy.auto : t('pages.smartPrint.perPage', { count: choice }) }}</span>
               </label>
             </div>
@@ -77,14 +166,14 @@ watchEffect(() => {
           <fieldset class="smart-print-fieldset">
             <legend>{{ copy.orientation }}</legend>
             <div class="smart-print-orientation">
-              <label v-for="choice in (['portrait', 'landscape'] as const)" :key="choice" :class="{ selected: orientation === choice }">
-                <input v-model="orientation" type="radio" :name="`${controlId}-orientation`" :value="choice"><span>{{ copy[choice] }}</span>
+              <label v-for="choice in printOrientations" :key="choice" :data-agent-id="`orientation-${choice}`" :class="{ selected: orientation === choice }">
+                <input v-model="orientation" :data-agent-id="`option-${choice}`" type="radio" :name="`${controlId}-orientation`" :value="choice"><span>{{ copy[choice] }}</span>
               </label>
             </div>
           </fieldset>
           <div class="smart-print-measurements">
-            <label :for="`${controlId}-margin`">{{ copy.margins }}<span><input :id="`${controlId}-margin`" ref="marginField" :value="marginInput" type="number" min="0" max="104.99999999999999" step="any" required :aria-invalid="layoutState.error === 'margin'" :aria-describedby="`${controlId}-hint`" @input="marginInput = ($event.target as HTMLInputElement).value">mm</span></label>
-            <label :for="`${controlId}-gap`">{{ copy.spacing }}<span><input :id="`${controlId}-gap`" ref="gapField" :value="gapInput" type="number" min="0" step="any" required :aria-invalid="layoutState.error === 'gap' || layoutState.error === 'layout'" :aria-describedby="`${controlId}-hint`" @input="gapInput = ($event.target as HTMLInputElement).value">mm</span></label>
+            <label :for="`${controlId}-margin`">{{ copy.margins }}<span><input :id="`${controlId}-margin`" ref="marginField" data-agent-id="margin" :value="marginInput" type="number" min="0" max="104.99999999999999" step="any" required :aria-invalid="layoutState.error === 'margin'" :aria-describedby="`${controlId}-hint`" @input="marginInput = ($event.target as HTMLInputElement).value">mm</span></label>
+            <label :for="`${controlId}-gap`">{{ copy.spacing }}<span><input :id="`${controlId}-gap`" ref="gapField" data-agent-id="gap" :value="gapInput" type="number" min="0" step="any" required :aria-invalid="layoutState.error === 'gap' || layoutState.error === 'layout'" :aria-describedby="`${controlId}-hint`" @input="gapInput = ($event.target as HTMLInputElement).value">mm</span></label>
           </div>
           <p :id="`${controlId}-hint`" class="smart-print-hint">{{ copy.parameterHint }}</p>
           <p v-if="settingsError" class="smart-print-setting-error" role="alert">{{ settingsError }}</p>
@@ -99,9 +188,9 @@ watchEffect(() => {
         <div class="smart-print-export" :aria-busy="exporting">
           <p v-if="veryLowCount" class="smart-print-quality-warning" data-quality-warning role="status">{{ tp('pages.smartPrint.lowDpiWarning', veryLowCount) }}</p>
           <p v-if="smallMargin" class="smart-print-export-hint" data-small-margin>{{ copy.smallMargin }}</p>
-          <button type="button" class="tool-page-button tool-page-button-primary smart-print-download" :disabled="!canExport" data-download-pdf @click="downloadPdf"><UIcon :name="exporting ? 'i-lucide-loader-circle' : 'i-lucide-download'" :class="{ 'smart-print-spinner': exporting }" aria-hidden="true" />{{ exporting ? copy.pdfGenerating : copy.downloadPdf }}</button>
-          <button v-if="exporting" type="button" class="tool-page-button tool-page-button-quiet" @click="cancelExport">{{ t('common.cancel') }}</button>
-          <p v-if="exporting || downloadStarted" role="status" aria-live="polite">{{ exporting ? copy.pdfGenerating : copy.pdfDownloaded }}</p>
+          <button type="button" class="tool-page-button tool-page-button-primary smart-print-download" :disabled="blocked" data-download-pdf :data-agent-id="images.length ? 'download' : undefined" v-bind="resultBinding" @click="exportPdf"><UIcon :name="exporting ? 'i-lucide-loader-circle' : 'i-lucide-download'" :class="{ 'smart-print-spinner': exporting }" aria-hidden="true" />{{ exporting ? copy.pdfGenerating : copy.downloadPdf }}</button>
+          <button v-if="exporting" type="button" class="tool-page-button tool-page-button-quiet" data-agent-id="cancel" @click="stopExport">{{ t('common.cancel') }}</button>
+          <p v-if="exporting || downloadStarted" :data-agent-id="state === 'completed' ? 'result' : undefined" v-bind="resultBinding" role="status" aria-live="polite">{{ exporting ? copy.pdfGenerating : copy.pdfDownloaded }}</p>
           <p v-else-if="exportChanged" role="status">{{ t('common.exportAgain') }}</p>
           <p v-if="exportError" class="smart-print-setting-error" role="alert">{{ t(`pages.smartPrint.${exportError}`) }}</p>
           <p class="smart-print-export-hint">{{ copy.pdfSnapshot }}</p>
@@ -110,10 +199,10 @@ watchEffect(() => {
         </div>
       </section>
       </div>
-      <PrintPreview :result="layoutState.result" :images="previewImages" :error="images.length ? settingsError : ''" />
+      <PrintPreview data-agent-id="preview" :result="layoutState.result" :images="previewImages" :error="images.length ? settingsError : ''" />
     </div>
-    <ToolStory v-if="'story' in tool" :story="tool.story" />
-    <section class="smart-print-help" :aria-labelledby="`${controlId}-how`">
+    <ToolStory v-if="!isAgentMode && 'story' in tool" :story="tool.story" />
+    <section v-if="!isAgentMode" class="smart-print-help" :aria-labelledby="`${controlId}-how`">
       <h2 :id="`${controlId}-how`">{{ content.howTitle }}</h2>
       <ol><li v-for="(step, key) in content.steps" :key="key">{{ step }}</li></ol>
       <p>{{ copy.previewNote }}</p>
@@ -124,8 +213,8 @@ watchEffect(() => {
       <h2>{{ content.faqTitle }}</h2>
       <dl class="smart-print-faq"><div v-for="(item, key) in content.faq" :key="key"><dt>{{ item.question }}</dt><dd>{{ item.answer }}</dd></div></dl>
     </section>
-    <ToolsFacts :id="toolId" :omit="['how']" />
-    <ToolsGuide :id="toolId" />
+    <ToolsFacts v-if="!isAgentMode" :id="toolId" :omit="['how']" />
+    <ToolsGuide v-if="!isAgentMode" :id="toolId" />
   </TransformToolPage>
 </template>
 

@@ -2,14 +2,13 @@ import { BLACK_WHITE_MAX_BYTES, inspectBlackAndWhiteFile } from '../black-and-wh
 import { ProcessingError } from '../errors'
 import { openCompressionImage } from '../image-compression/image'
 import type { ColorCount, PaletteColor } from './colors'
+import { SAMPLE_SIDE, WHITE_THRESHOLD } from './constraints'
 
 export const PALETTE_MAX_BYTES = BLACK_WHITE_MAX_BYTES
 export const PALETTE_ACCEPT = 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp'
-const SAMPLE_SIDE = 160
-const WHITE_THRESHOLD = 250
 
 export async function readPaletteImage(file: File, signal: AbortSignal) {
-  await inspectBlackAndWhiteFile(file, signal)
+  const { mimeType } = await inspectBlackAndWhiteFile(file, signal)
   if (typeof Image === 'undefined') throw new ProcessingError('processing-failed', 'unsupportedBrowser')
   const image = await openCompressionImage(file, signal)
   const canvas = document.createElement('canvas')
@@ -22,7 +21,7 @@ export async function readPaletteImage(file: File, signal: AbortSignal) {
     // Pick source pixels without introducing intermediate colors at hard edges.
     ctx.imageSmoothingEnabled = false
     ctx.drawImage(image.image, 0, 0, canvas.width, canvas.height)
-    return { width: image.width, height: image.height, pixels: ctx.getImageData(0, 0, canvas.width, canvas.height) }
+    return { mimeType, width: image.width, height: image.height, pixels: ctx.getImageData(0, 0, canvas.width, canvas.height) }
   }
   finally {
     image.dispose()
