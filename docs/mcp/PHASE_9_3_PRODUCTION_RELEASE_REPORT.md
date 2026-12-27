@@ -146,10 +146,10 @@ server/services/mcp/catalog.test.ts
 
 Agent 为 Codex。Model 为 `gpt-6.3-astra`，Reasoning effort 为 `ultra`，由各开发会话的 `turn_context` 核实。TokenRecord ID 为 `codex-mcp-phase93-production-release-20261227`。
 
-Source 为主会话本任务和三个直属协作会话的 `token_usage_record`。按响应去重，逐轮核对 `turn_token_usage` 并校验线程增量。截止北京时间 2026-12-27 14:42:33，不含其后填表和最终回复。Input 已含 Cached，Total 为 Input 加 Output。本次发布核验的用量单列，未并入 9.1 或 9.2 的原开发用量。
+Source 为主会话本任务和三个直属协作会话的 `token_usage_record`。按响应去重，逐轮核对 `turn_token_usage` 并校验线程增量。最终统计截至北京时间 2026-12-27 14:53:19，包含[主分支 CI](https://github.com/webszy/webify.tools/actions/runs/52070429567) 通过后的收尾核对，不含后续登记用量。Input 已含 Cached，Total 为 Input 加 Output。9.3 的发布用量通过一条共享记录关联介绍页与徽章，当日只计一次，9.1 和 9.2 的原开发用量保持不变。
 
 | 范围 | Input | Output | Cached | Total |
 | --- | ---: | ---: | ---: | ---: |
-| 主会话 | 15,542,889 | 25,858 | 15,416,883 | 15,568,747 |
+| 主会话 | 17,474,574 | 27,431 | 17,344,573 | 17,502,005 |
 | 三份协作会话合计 | 4,420,075 | 12,615 | 4,317,190 | 4,432,690 |
-| 本阶段合计 | 19,962,964 | 38,473 | 19,734,073 | 20,001,437 |
+| 本阶段合计 | 21,894,649 | 40,046 | 21,661,763 | 21,934,695 |

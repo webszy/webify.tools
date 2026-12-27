@@ -17,6 +17,15 @@ export interface TokenRecord {
 
 export const tokenRecords: readonly TokenRecord[] = [
   {
+    id: 'codex-mcp-phase93-production-release-20261227',
+    entryIds: ['webify-mcp-landing-page', 'webify-mcp-ready-badge'],
+    agent: 'Codex',
+    model: 'gpt-6.3-astra',
+    reasoningEffort: 'ultra',
+    source: 'Codex token_usage_record (main session and 3 subagents)',
+    tokens: { input: 21_894_649, output: 40_046, cached: 21_661_763 },
+  },
+  {
     id: 'codex-mcp-phase91-landing-page-20261227',
     entryIds: ['webify-mcp-landing-page'],
     agent: 'Codex',
