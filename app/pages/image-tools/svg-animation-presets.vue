@@ -392,4 +392,7 @@ p.svg-animation-note { margin-top: 6px; }
   .svg-animation-guide dl { grid-template-columns: minmax(0, 1fr); }
   .svg-animation-workspace .tool-page-button { padding-inline: 9px; }
 }
+@media (max-width: 359px) {
+  .svg-animation-controls:lang(es) { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
