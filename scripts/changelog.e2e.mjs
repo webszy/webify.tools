@@ -166,6 +166,25 @@ try {
     assert.equal(await page.locator('.calendar-day').count(), 29)
     assert.equal(await dayButton(page, '2024-02-01').evaluate(day => [...day.parentElement.children].indexOf(day)), 4)
 
+    // February 2015 fills all four corners, with no leading or trailing blanks.
+    await page.goto(`${origin}/en/changelog?month=2015-02`)
+    await waitForHydration(page)
+    for (const [date, corner] of [['01', 'TopLeft'], ['07', 'TopRight'], ['22', 'BottomLeft'], ['28', 'BottomRight']]) {
+      const day = dayButton(page, `2015-02-${date}`)
+      await day.click()
+      await day.and(page.locator('[aria-pressed="true"]')).waitFor()
+      const { radius, innerRadius } = await day.evaluate((button, corner) => {
+        const grid = getComputedStyle(button.parentElement)
+        const property = `border${corner}Radius`
+        return {
+          radius: parseFloat(getComputedStyle(button)[property]),
+          innerRadius: parseFloat(grid[property]) - parseFloat(grid.borderTopWidth),
+        }
+      }, corner)
+      assert.equal(radius, innerRadius, `${corner} selection should follow the grid's inner edge`)
+    }
+    report.passed.push('Selection follows all four rounded calendar corners')
+
     await page.goto(`${origin}/en/changelog?date=${releaseDate}`)
     await waitForHydration(page)
     const empty = dayButton(page, emptyDate)
