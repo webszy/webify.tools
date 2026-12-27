@@ -15,17 +15,26 @@ async function checkReplacements(ctx, clip, source, ready, submit, complete, but
   // between the two cases, then exercise the detached button against a new job.
   let revision = 1
   let id = 1
+  async function replaceAndCheckPreview(file) {
+    const player = await root.locator('video').elementHandle()
+    try {
+      assert.ok(await player.getAttribute('src'))
+      await replace.setInputFiles(file)
+      assert.equal(await player.getAttribute('src'), null, 'Stop loading the previous preview before revoking its URL')
+    }
+    finally { await player.dispose() }
+  }
   for (const [failure, error, file] of rejected) {
     const previous = await button.elementHandle()
     try {
-      await replace.setInputFiles(file)
+      await replaceAndCheckPreview(file)
       await waitForState(ctx, ready, { error })
       await expectNoResult(ctx, {
         failure, 'input-revision': ++revision, 'execution-id': id, 'input-type': null, 'applied-video-stream-index': null,
       })
       assert.ok(await control(submit.target).isDisabled())
       await previous.evaluate(node => node.click())
-      await replace.setInputFiles(clip.path)
+      await replaceAndCheckPreview(clip.path)
       await waitForState(ctx, ready)
       await expectNoResult(ctx, { ...source, 'input-revision': ++revision, 'execution-id': id })
       await control(submit.target).click()

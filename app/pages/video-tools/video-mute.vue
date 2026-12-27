@@ -172,14 +172,24 @@ function clearError() {
   errorSize.value = ''
 }
 
+function revokeVideoUrl(url: string) {
+  // The keyed player can still be loading metadata until Vue replaces it.
+  const player = videoEl.value
+  if (player?.getAttribute('src') === url) {
+    player.pause()
+    player.removeAttribute('src')
+    player.load()
+  }
+  URL.revokeObjectURL(url)
+}
+
 function releasePreview() {
-  videoEl.value?.pause()
-  if (previewUrl.value) URL.revokeObjectURL(previewUrl.value)
+  if (previewUrl.value) revokeVideoUrl(previewUrl.value)
   previewUrl.value = ''
 }
 
 function releaseResult() {
-  if (result.value) URL.revokeObjectURL(result.value.url)
+  if (result.value) revokeVideoUrl(result.value.url)
   result.value = null
   resultPreviewBroken.value = false
   previewMode.value = 'original'
