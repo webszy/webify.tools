@@ -123,7 +123,9 @@ async function connect(origin, mode) {
 }
 
 async function disabled(origin) {
-  const response = await fetch(endpoint(origin), { method: 'POST', body: '{}' })
+  // Disabled Workers reject before reading the body. Unread bytes can reset
+  // workerd's next proxy request. http.test.ts checks rejection with a body.
+  const response = await fetch(endpoint(origin), { method: 'POST' })
   assert.equal(response.status, 404)
   assert.equal((await response.json()).error.message, 'mcp_disabled')
   report.disabled = response.status

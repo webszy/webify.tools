@@ -159,6 +159,11 @@ test('strict, localized discovery schemas only describe the two anonymous querie
 })
 
 test('disabled, disallowed and invalid transport requests fail before reading', async () => {
+  const disabledPost = post({})
+  const disabledResponse = await serveWorkerMcp(disabledPost, { NUXT_MCP_ENABLED: 'false' })
+  assert.equal(disabledResponse.status, 404)
+  assert.equal((await disabledResponse.json()).error.message, 'mcp_disabled')
+  assert.equal(disabledPost.bodyUsed, false)
   for (const enabled of [undefined, false, 'false', 1, '1']) {
     const request = post(list)
     assert.equal((await serveMcp(request, { ...config, enabled })).status, 404)
