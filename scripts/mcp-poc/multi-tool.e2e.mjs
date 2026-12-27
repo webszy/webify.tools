@@ -392,15 +392,15 @@ async function run(origin) {
       await identity()
       assert.equal(session.downloads.length, record.downloads.length)
       assert.equal((await readdir(output)).length, record.downloads.length)
-      // networkidle is a document milestone. A reset can reveal links and
-      // schedule another round of Nuxt prefetches after it already fired.
+      // networkidle is a document milestone. Verify a fresh quiet window
+      // after normal-page prefetches and after terminating a Worker.
       const deadline = performance.now() + 15000
       await page.waitForLoadState('networkidle', { timeout: 15000 })
-      if (normal) {
+      if (normal || record.result?.workerClosed) {
         let attempts
         do {
           attempts = network.httpAttempts
-          assert.ok(performance.now() + 500 <= deadline, 'Normal page did not settle')
+          assert.ok(performance.now() + 500 <= deadline, 'Tool page did not settle')
           await delay(500)
           check()
         } while (attempts !== network.httpAttempts)

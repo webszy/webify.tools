@@ -38,6 +38,9 @@ export async function waitForState({ page, root, workspace, control, identity },
 // The HEIF preview has already finished. Observe only the next Worker and
 // use the real cancel button without pausing network requests or the engine.
 export async function submitAndCancel({ page, control }, submit, wait) {
+  // Establish document idle before cancelling an in-flight Worker import.
+  // Chromium can omit its final request event once the Worker is terminated.
+  await page.waitForLoadState('networkidle', { timeout: 15000 })
   const [worker] = await Promise.all([
     page.waitForEvent('worker', { timeout: 10000 }),
     control(submit.target).click({ timeout: 5000 }),
