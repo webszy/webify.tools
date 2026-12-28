@@ -934,6 +934,22 @@ No. Text and TXT files are processed in your browser. The generated PNG and SVG 
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
+**ONE TOOL, ONE STORY**
+
+###### Why we built this tool
+
+Imagine taking a photo at your child's school event. It's a lovely moment that you'd like to share with friends or post online.
+
+But your child isn't the only person in the picture. Other children and their families may be in the background, and not everyone wants their face to appear on the internet.
+
+You want to share the memory while respecting other people's privacy.
+
+We built Face Blur Tool for moments like this. It gives you a simple way to obscure faces before sharing a photo, without having to upload the original image to another server.
+
+A small extra step can make sharing a little more considerate.
+
+Share the moment, protect the people.
+
 ###### How to Blur Faces in a Photo
 
 1. Choose or drop a photo.
@@ -1948,6 +1964,22 @@ Yes. Raw HTML is escaped, and the generated markup is filtered to remove unsafe 
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
+**ONE TOOL, ONE STORY**
+
+###### Why we built this tool
+
+A lot of useful information is already sitting inside documents. A PDF report, a Word file, or an Excel spreadsheet may contain exactly the data you need.
+
+The problem is getting that information out.
+
+When you only need a handful of specific fields, opening documents, searching for values, copying them one by one, and organizing them into another format quickly becomes repetitive work.
+
+We wanted a simpler way to turn information stored in documents into structured data.
+
+That's why we built Document Field Extractor. Instead of treating a document as something you can only read, we wanted to make its contents easier to extract and reuse in other workflows.
+
+The information is already there. Why copy it by hand?
+
 ###### How to extract document fields
 
 1. Choose a local file and open the text preview to check the locations.
@@ -2271,6 +2303,24 @@ The saved size comes from the crop. Large crops may be scaled down to meet the o
 - Limitations: No URLs, batch processing, scene detection or custom sample times. Frames are not upscaled and are limited to 480 pixels on their longest edge. The output is limited to 4096 pixels per edge and 16 million pixels.
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+**ONE TOOL, ONE STORY**
+
+###### Why we built this tool
+
+Part of my work involves reviewing video ads. When you have a lot of videos to review, opening and playing each one individually takes more time than you might expect.
+
+There's also another small problem. Sometimes I forget to turn down the volume before playing an ad, and suddenly everyone else in the office gets to hear it too.
+
+I wanted a faster and quieter way to review video creatives without having to play every single video.
+
+That's why I built Video Contact Sheet Generator. By extracting frames from different moments and arranging them into a single image, I can quickly get an overview of a video's visual content.
+
+It doesn't replace watching a video when a closer review is needed, but it makes the initial review much easier.
+
+See the whole video without watching the whole video.
+
+Walter Sun — Founder of Webify
 
 ###### Set the sampling density and grid width
 
@@ -2634,6 +2684,20 @@ Comments, tracked changes, hidden worksheets, document text and embedded files a
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
 
+**ONE TOOL, ONE STORY**
+
+###### Why we built this tool
+
+Building in public often means sharing screenshots. A dashboard, a revenue report, a development update, or simply something interesting you found on your screen.
+
+But screenshots can reveal much more than you intended. An email address in the corner, an account ID, a private notification, or a number that wasn't meant to be public.
+
+Sometimes, you only notice these details after you're about to publish the image.
+
+We built Screenshot Redactor to make this small but important step easier. Instead of opening a full image editor, you can hide sensitive information locally in your browser before sharing the screenshot.
+
+Sharing your work doesn't mean sharing everything.
+
 ###### Review every covered area at full size
 
 Use a solid cover and leave a margin around sensitive text so letter edges are covered. Open the exported image and zoom in on each region. Check nearby details such as account names, notifications and identifying images before sharing.
@@ -2664,6 +2728,22 @@ The export is a new raster image with the selected treatment applied to its pixe
 - Limitations: Color profiles and orientation needed for correct display can be retained. APNG and animated WebP are unsupported. This is not a guarantee that every hidden payload is removed.
 
 **File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+**ONE TOOL, ONE STORY**
+
+###### Why we built this tool
+
+A photo can contain much more than what you see.
+
+Depending on the camera and its settings, an image file may also contain the time it was taken, the device used to capture it, and even its GPS location.
+
+A simple photo taken at home could carry information about where you live. A travel photo could reveal details about where you've been. Yet these details aren't always visible when you look at the image.
+
+When sharing a photo, most of us are thinking about the picture itself, not the hidden information stored alongside it.
+
+That's why we built Remove Metadata. We wanted to give people more control over the information they share, while keeping image processing on their own devices.
+
+Share the photo, not the location.
 
 ###### Inspect the copy you plan to share
 
@@ -3711,6 +3791,22 @@ PNG 是 1024 × 1024 像素的图片，适合分享或插入文档。SVG 是矢�
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
+**ONE TOOL, ONE STORY**
+
+###### 为什么我们开发了这个工具
+
+假设你在孩子的学校活动中拍了一张照片。这是一个值得纪念的瞬间，你想分享给朋友，或者发布到社交平台上。
+
+但照片中并不只有自己的孩子。画面里可能还有其他孩子和家长，而并不是每个人都希望自己的面孔出现在互联网上。
+
+你想分享这段美好的回忆，同时也希望尊重其他人的隐私。
+
+这就是我们开发 Face Blur Tool 的原因。它让你在分享照片之前，可以简单地对人脸进行模糊处理，而不需要将原始照片上传到其他服务器。
+
+多做一个小步骤，就能让分享多一份体贴。
+
+分享美好瞬间，也保护照片中的人。
+
 ###### 如何给照片里的人脸打码
 
 1. 选取或拖入一张照片。
@@ -4725,6 +4821,22 @@ DOCX 和 Markdown 中受支持的外部链接在预览下方列出。PDF 中受�
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
+**ONE TOOL, ONE STORY**
+
+###### 为什么我们开发了这个工具
+
+许多有用的信息，其实已经存在于各种文档中。一份 PDF 报告、一个 Word 文件，或者一张 Excel 表格，可能就包含了你需要的数据。
+
+问题在于，如何把这些信息提取出来。
+
+当你只需要其中几个特定字段时，打开文件、查找数值、逐个复制，再整理成另一种数据格式，很快就会变成一项重复性的工作。
+
+我们希望找到一种更加简单的方式，将文档中的信息转换为结构化数据。
+
+于是我们开发了 Document Field Extractor。文档不应该只能被阅读，其中的信息也应该能够更方便地被提取，并在其他工作流程中重复使用。
+
+信息已经在那里了，为什么还要手动复制？
+
 ###### 如何提取文档字段
 
 1. 选择本地文件，打开文本预览确认内容位置。
@@ -5048,6 +5160,24 @@ Walter Sun — Webify 创始人
 - 限制: 不支持网址、批量处理、场景检测或自定义采样时间。单帧不放大，最长边不超过 480 像素；输出每边不超过 4096 像素，总像素不超过 1600 万。
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+**ONE TOOL, ONE STORY**
+
+###### 为什么我们开发了这个工具
+
+我的日常工作中，有一部分是审核视频广告素材。当需要查看大量视频时，逐个打开并播放每一条视频，比想象中更加耗费时间。
+
+还有一个小问题：有时候我会忘记调低电脑音量，广告视频突然播放起来，还会影响办公室里的其他同事。
+
+我希望找到一种更快速、更安静的方式，在不逐个播放视频的情况下，完成广告素材的初步审核。
+
+于是我开发了 Video Contact Sheet Generator。通过提取视频中不同时间点的画面，并将它们排列成一张图片，我可以快速了解整个视频的大致视觉内容。
+
+它不能完全替代视频播放，但让初步审核变得简单了许多。
+
+不用播放整段视频，也能快速了解它的内容。
+
+Walter Sun — Webify 创始人
 
 ###### 选择抽样密度和网格宽度
 
@@ -5411,6 +5541,20 @@ JSON 使用 AST 偏移和字符串转义。未修改的数字、布尔值保持�
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
 
+**ONE TOOL, ONE STORY**
+
+###### 为什么我们开发了这个工具
+
+Build in Public 经常需要分享截图。可能是一张数据后台截图、一份收入报告、一段开发进度，或者只是屏幕上某个有趣的发现。
+
+但截图可能会暴露比你想象中更多的信息。角落里的邮箱地址、账号 ID、一条私人通知，或者某个不适合公开的数字。
+
+有时候，直到准备发布图片时，你才注意到这些细节。
+
+于是我们开发了 Screenshot Redactor，希望让这个虽小却重要的步骤变得更加简单。不需要打开完整的图片编辑器，在分享截图之前，直接在浏览器中遮盖敏感信息即可，整个过程都在本机完成。
+
+分享你的工作，并不意味着公开你的一切。
+
 ###### 放大检查每处遮盖区域
 
 用实色覆盖敏感文字，并在周围留出余量，把字的边缘也盖住。打开导出的图片，放大逐处检查。分享前再看看附近的账号名称、通知或可识别身份的图片。
@@ -5441,6 +5585,22 @@ JSON 使用 AST 偏移和字符串转义。未修改的数字、布尔值保持�
 - 限制: 可能保留正确显示所需的颜色配置和方向。不支持 APNG 和动画 WebP。不保证清除所有隐藏数据。
 
 **文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+**ONE TOOL, ONE STORY**
+
+###### 为什么我们开发了这个工具
+
+一张照片包含的信息，可能远比你看到的更多。
+
+根据拍摄设备及其设置，图片文件中还可能保存拍摄时间、设备信息，甚至 GPS 地理位置。
+
+一张在家里随手拍摄的照片，可能包含你的居住位置。一张旅行照片，也可能记录你曾经去过哪些地方。而这些信息，在正常查看照片时并不一定能够看到。
+
+当我们分享照片时，通常关注的是照片本身，而不是隐藏在文件内部的信息。
+
+于是我们开发了 Remove Metadata。我们希望用户能够更主动地控制自己分享的信息，同时让图片处理过程始终留在自己的设备上。
+
+分享照片，而不是你的位置。
 
 ###### 检查准备分享的图片副本
 
@@ -6488,6 +6648,22 @@ PNG 是 1024 × 1024 像素的圖片，適合分享或插入文件。SVG 是向�
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
+**ONE TOOL, ONE STORY**
+
+###### 我們為什麼開發這個工具
+
+想像一下，你在孩子的學校活動中拍了一張照片。這一刻很值得紀念，你想和朋友分享，或是貼到社群平台上。
+
+但照片裡不只有自己的孩子。背景中可能還有其他小朋友和家長，並非每個人都希望自己在網路上露臉。
+
+你想分享這段美好的回憶，也想尊重其他人的隱私。
+
+這就是我們開發 Face Blur Tool 的原因。分享前，你可以輕鬆地在自己的裝置上把人臉模糊處理，不必將原始照片上傳到其他伺服器。
+
+多做一個小步驟，分享時就多一分體貼。
+
+分享美好瞬間，也保護照片裡的人。
+
 ###### 如何模糊照片裡的人臉
 
 1. 選擇或拖放一張照片。
@@ -7502,6 +7678,22 @@ DOCX 和 Markdown 中支援的外部連結會列在預覽下方。PDF 中支援�
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
+**ONE TOOL, ONE STORY**
+
+###### 我們為什麼開發這個工具
+
+許多有用的資訊，其實就在手邊的文件裡。一份 PDF 報告、一份 Word 文件或一張 Excel 試算表，可能就有你要的資料。
+
+問題是，怎麼把這些資料取出來？
+
+明明只需要幾個欄位，卻得開啟文件、查找數值、逐一複製，再整理成另一種格式。做上幾次，就覺得很費事。
+
+我們想找個更簡單的方法，把文件裡的資訊轉成結構化資料。
+
+於是我們開發了 Document Field Extractor。除了閱讀文件，我們也希望大家能輕鬆擷取其中的資料，在其他工作流程中重複使用。
+
+資料明明就在眼前，為什麼還要手動複製？
+
 ###### 如何擷取文件欄位
 
 1. 選擇本機檔案，開啟文字預覽以確認內容位置。
@@ -7825,6 +8017,24 @@ Walter Sun — Webify 創辦人
 - 限制: 不支援網址、批次處理、場景偵測或自訂取樣時間。單一影格不放大，最長邊不超過 480 像素；輸出每邊不超過 4096 像素，總像素不超過 1600 萬。
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+**ONE TOOL, ONE STORY**
+
+###### 我們為什麼開發這個工具
+
+我的日常工作有一部分是審核影音廣告素材。影片一多，逐一開啟、播放，比想像中還花時間。
+
+還有個小問題。有時我忘了先把電腦音量調低，廣告一播，整間辦公室的同事都跟著聽到了。
+
+我想找個更快、更安靜的方法，不必逐一播放影片，就能先看過一輪廣告素材。
+
+於是我開發了 Video Contact Sheet Generator。把影片中不同時間點的畫面擷取出來，排成一張圖，我就能快速掌握影片大致拍了些什麼。
+
+需要仔細審核時，我還是會播放影片，但初審方便多了。
+
+不用從頭看到尾，也能先看懂影片的大意。
+
+Walter Sun — Webify 創辦人
 
 ###### 選擇取樣密度與網格欄數
 
@@ -8188,6 +8398,20 @@ JSON 使用 AST 位移與字串跳脫。未修改的數字、布林值保留原�
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
 
+**ONE TOOL, ONE STORY**
+
+###### 我們為什麼開發這個工具
+
+實踐 Build in Public，經常要分享螢幕截圖。可能是後台數據、營收報表、開發進度，或只是剛好在螢幕上看到的趣事。
+
+但截圖裡可能藏著比你想公開的更多資訊。角落的電子郵件地址、帳號 ID、一則私人通知，或是某個不方便公開的數字。
+
+有時候，直到準備貼出圖片的那一刻，你才注意到這些細節。
+
+我們開發 Screenshot Redactor，就是想讓這個小小卻重要的步驟更簡單。分享前不用特地開啟修圖軟體，直接在瀏覽器裡就能遮住敏感資訊，處理過程都在自己的裝置上完成。
+
+分享工作成果，不代表要公開自己的一切。
+
 ###### 放大確認每一處遮蔽
 
 用純色蓋住敏感文字，並在周圍留出一些空間以遮住字的邊緣。開啟匯出的圖片並逐處放大檢查。分享前也要留意附近的帳號名稱、通知和可辨識身分的圖片。
@@ -8218,6 +8442,22 @@ JSON 使用 AST 位移與字串跳脫。未修改的數字、布林值保留原�
 - 限制: 可能保留正確顯示所需的色彩設定檔和方向。不支援 APNG 和動畫 WebP。不保證清除所有隱藏資料。
 
 **檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+**ONE TOOL, ONE STORY**
+
+###### 我們為什麼開發這個工具
+
+一張照片裡的資訊，可能比你看到的多得多。
+
+視相機和設定而定，影像檔裡可能還記錄了拍攝時間、使用的裝置，甚至是 GPS 座標。
+
+在家隨手拍的照片，可能透露你住在哪裡。旅行時拍的照片，也可能留下你的足跡。光看畫面，未必會發現檔案裡還存了這些資訊。
+
+分享照片時，我們通常只留意畫面，很少想到檔案裡還藏著哪些中繼資料。
+
+於是我們開發了 Remove Metadata。我們希望讓大家自己決定要分享哪些資訊，照片也全程留在自己的裝置上處理。
+
+分享照片，保留你的位置隱私。
 
 ###### 檢查準備分享的圖片副本
 
@@ -9265,6 +9505,22 @@ PNGは1024 × 1024ピクセルの画像で、共有や文書への貼り付け�
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
+**ONE TOOL, ONE STORY**
+
+###### このツールを作った理由
+
+お子さんの学校行事で写真を撮ったとします。いい表情が撮れたので、友人に送ったり、SNS に載せたりしたくなりました。
+
+でも、写っているのは自分の子どもだけではありません。後ろにいるほかの子どもや保護者の中には、ネットに顔を出したくない人もいるかもしれません。
+
+思い出は共有したい。周りの人のプライバシーも大切にしたい。
+
+そんなときのために Face Blur Tool を作りました。元の写真をサーバーにアップロードせずに、手元の端末で顔にぼかしを入れてから写真を共有できます。
+
+ちょっとしたひと手間が、相手への思いやりにつながります。
+
+思い出を分かち合い、写っている人を守る。
+
 ###### 写真に写った顔をぼかす方法
 
 1. 写真を選ぶか、ドラッグして追加します。
@@ -10279,6 +10535,22 @@ DOCX と Markdown の対応する外部リンクはプレビューの下に表�
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
+**ONE TOOL, ONE STORY**
+
+###### このツールを作った理由
+
+欲しいデータは、すでに手元の資料に載っていることがよくあります。PDF の報告書や Word 文書、Excel の表などです。
+
+問題は、そこからどう取り出すかです。
+
+必要なのはほんの数項目。それでも、ファイルを開き、値を探し、一つずつコピーして別の形式にまとめるとなると、同じ作業の繰り返しです。
+
+文書の中の情報を、もっと簡単に構造化データに変えられないかと考えました。
+
+そうして生まれたのが Document Field Extractor です。文書を読んで終わりにせず、必要な情報を取り出して、別の作業でも使いやすくしたいと思いました。
+
+もうそこにある情報を、なぜ手作業でコピーするのでしょうか。
+
 ###### 文書から項目を抽出する方法
 
 1. 端末内のファイルを選択し、プレビューでテキストと位置を確認します。
@@ -10602,6 +10874,24 @@ Walter Sun — Webify 創業者
 - 制限: URL、一括処理、シーン検出、時刻の個別指定には非対応。フレームは拡大せず、長辺は最大480ピクセルです。出力は各辺4096ピクセル、合計1600万画素までです。
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+**ONE TOOL, ONE STORY**
+
+###### このツールを作った理由
+
+仕事の一つに動画広告の審査があります。本数が多いと、一本ずつ開いて再生するだけでも、思いのほか時間がかかります。
+
+もう一つ、ちょっとした悩みもありました。パソコンの音量を下げ忘れて、広告の音がオフィス中に響いてしまうことがあるんです。
+
+全部を一本ずつ再生せずに、もっと手早く、静かに広告素材の下見ができたらと思いました。
+
+そこで作ったのが Video Contact Sheet Generator です。動画のいろいろな場面を切り出して一枚の画像に並べると、どんな映像なのかがひと目でわかります。
+
+細かく確認するときは今でも再生しますが、最初のチェックはずいぶん楽になりました。
+
+最後まで再生しなくても、動画の全体像がつかめます。
+
+Walter Sun — Webify 創業者
 
 ###### 抽出する枚数と列数を選ぶ
 
@@ -10965,6 +11255,20 @@ PPTX のコアプロパティ、対応する拡張プロパティ、カスタム
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
 
+**ONE TOOL, ONE STORY**
+
+###### このツールを作った理由
+
+開発の過程を公開する「Build in Public」では、よくスクリーンショットを共有します。管理画面や売上レポート、開発の進捗、たまたま画面で見つけた面白いものなどです。
+
+でも、画面の隅のメールアドレスやアカウント ID、個人的な通知、公開するつもりのない数字まで写り込んでいることがあります。
+
+投稿ボタンを押す直前になって、ようやく気づくこともあります。
+
+そんな小さくても大切なひと手間を楽にしたくて、Screenshot Redactor を作りました。画像編集ソフトを立ち上げなくても、共有する前に手元のブラウザで見せたくない部分を隠せます。画像の処理は端末内で完結します。
+
+仕事を公開しても、何もかも見せる必要はありません。
+
 ###### 書き出した画像を拡大して確認する
 
 機密性の高い文字は単色で塗りつぶし、文字の端まで隠れるよう余白を取ります。書き出した画像を開き、範囲ごとに拡大してください。共有前に付近のアカウント名、通知、人物を特定できる写真も確認します。
@@ -10995,6 +11299,22 @@ PPTX のコアプロパティ、対応する拡張プロパティ、カスタム
 - 制限: 正しい表示に必要なカラープロファイルや向きは残る場合があります。APNG とアニメーション WebP は非対応です。すべての隠しデータの削除は保証しません。
 
 **ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+**ONE TOOL, ONE STORY**
+
+###### このツールを作った理由
+
+写真には、目に見える以上の情報が含まれていることがあります。
+
+カメラの種類や設定によっては、撮影日時や機種、さらには GPS による位置情報まで画像ファイルに記録されます。
+
+自宅で何気なく撮った一枚から住んでいる場所が、旅先の写真から訪れた場所がわかるかもしれません。写真を眺めているだけでは、こうした記録にはなかなか気づきません。
+
+写真を共有するときに気にするのは、たいてい何が写っているかです。ファイルに保存されたメタデータにまで気が回ることはあまりありません。
+
+そこで Remove Metadata を作りました。写真の処理は手元の端末で済ませて、どの情報を共有するかを自分で決められるようにしたかったのです。
+
+写真を届けて、位置情報は手元に。
 
 ###### 共有用の画像を確認する
 
@@ -12042,6 +12362,22 @@ No. El texto y los archivos TXT se procesan en tu navegador. El PNG y el SVG gen
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
 
+**ONE TOOL, ONE STORY**
+
+###### Por qué creamos esta herramienta
+
+Imagina que haces una foto en una actividad del colegio de tu hija. Es un momento precioso y te apetece compartirlo con tus amigos o publicarlo en redes sociales.
+
+Pero tu hija no es la única que sale en la foto. Al fondo puede haber otros niños y sus familias, y no todo el mundo quiere que su cara aparezca en internet.
+
+Quieres compartir el recuerdo y a la vez respetar la privacidad de los demás.
+
+Creamos Face Blur Tool para momentos así. Puedes difuminar las caras en tu propio dispositivo antes de compartir la foto, sin subir el original a un servidor.
+
+Ese pequeño gesto es una forma de tener en cuenta a los demás.
+
+Comparte el momento y protege a quienes salen en la foto.
+
 ###### Cómo difuminar rostros en una foto
 
 1. Elige o arrastra una foto.
@@ -13056,6 +13392,22 @@ Sí. El HTML insertado en Markdown se escapa y se filtran elementos, atributos y
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
 
+**ONE TOOL, ONE STORY**
+
+###### Por qué creamos esta herramienta
+
+Muchas veces, los datos que buscas ya están en un informe en PDF, un documento de Word o una hoja de cálculo de Excel.
+
+El problema es sacarlos de ahí.
+
+Quizá solo necesites unos pocos campos. Pero abrir cada archivo, buscar los valores, copiarlos uno a uno y organizarlos en otro formato pronto se convierte en una tarea repetitiva.
+
+Queríamos una forma más sencilla de convertir la información de los documentos en datos estructurados.
+
+Por eso creamos Document Field Extractor. Queríamos que, además de leer un documento, pudieras extraer los datos que te interesan y reutilizarlos en otros procesos.
+
+Si la información ya está ahí, ¿por qué copiarla a mano?
+
 ###### Cómo extraer campos de un documento
 
 1. Selecciona un archivo de tu dispositivo y abre la vista previa para comprobar el texto y su ubicación.
@@ -13379,6 +13731,24 @@ El tamaño guardado depende del recorte. Los recortes grandes pueden reducirse p
 - Limitaciones: Sin URL, lotes, detección de escenas ni tiempos personalizados. Los fotogramas no se amplían y su lado mayor no supera 480 píxeles. La imagen se limita a 4096 píxeles por lado y 16 millones de píxeles.
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+**ONE TOOL, ONE STORY**
+
+###### Por qué creamos esta herramienta
+
+Parte de mi trabajo consiste en revisar anuncios de vídeo. Cuando se acumulan, abrirlos y reproducirlos uno por uno lleva más tiempo del que parece.
+
+También hay un pequeño inconveniente. A veces se me olvida bajar el volumen del ordenador y, de repente, toda la oficina escucha el anuncio conmigo.
+
+Quería hacer una primera revisión de los anuncios de forma más rápida y silenciosa, sin tener que reproducirlos todos.
+
+Por eso creé Video Contact Sheet Generator. Al reunir fotogramas de distintos momentos en una sola imagen, puedo ver de un vistazo qué aparece en el vídeo.
+
+Cuando necesito revisar algo a fondo, sigo viendo el vídeo, pero el primer vistazo es mucho más sencillo.
+
+Una visión de conjunto sin tener que ver el vídeo entero.
+
+Walter Sun — fundador de Webify
 
 ###### Ajusta el número de muestras y el ancho de la cuadrícula
 
@@ -13742,6 +14112,20 @@ Se conservan comentarios, cambios controlados, hojas ocultas, texto y archivos i
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
 
+**ONE TOOL, ONE STORY**
+
+###### Por qué creamos esta herramienta
+
+Quienes comparten el desarrollo de su proyecto en público, una práctica conocida como Build in Public, suelen publicar capturas de pantalla. Puede ser un panel de control, un informe de ingresos, un avance del proyecto o algo curioso que apareció en pantalla.
+
+En una captura se puede colar más de lo previsto. Una dirección de correo en una esquina, un ID de cuenta, una notificación privada o una cifra que no querías hacer pública.
+
+A veces solo te das cuenta justo antes de publicar la imagen.
+
+Creamos Screenshot Redactor para facilitar ese pequeño pero importante paso. Sin abrir un editor de imágenes completo, puedes ocultar datos sensibles antes de compartir la captura. Todo se procesa en el navegador de tu dispositivo.
+
+Compartir tu trabajo no significa compartirlo todo.
+
 ###### Amplía la imagen para revisar cada zona tapada
 
 Cubre el texto sensible con un color sólido y deja un margen para tapar los bordes de las letras. Abre la imagen exportada y amplía cada zona. Antes de compartirla, fíjate también en los nombres de cuenta, las notificaciones y las imágenes que puedan identificar a alguien.
@@ -13772,6 +14156,22 @@ La exportación crea una imagen ráster nueva con el tratamiento aplicado a los 
 - Limitaciones: Se pueden conservar perfiles de color y orientación necesarios para mostrarla correctamente. APNG y WebP animado no son compatibles. No se garantiza la eliminación de todos los datos ocultos.
 
 **Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+**ONE TOOL, ONE STORY**
+
+###### Por qué creamos esta herramienta
+
+Una foto puede contener mucho más de lo que se ve.
+
+Según la cámara y su configuración, el archivo también puede guardar la fecha y la hora de la toma, el dispositivo utilizado e incluso las coordenadas GPS.
+
+Una foto cualquiera tomada en casa podría revelar dónde vives. Una foto de viaje podría indicar qué lugares has visitado. Al mirar la imagen, no siempre te das cuenta de que esos datos están ahí.
+
+Cuando compartimos una foto, solemos fijarnos en lo que aparece en ella. Es fácil olvidarse de los metadatos que guarda el archivo.
+
+Por eso creamos Remove Metadata. Queríamos que cada persona tuviera más control sobre los datos que comparte y que la imagen se procesara en su propio dispositivo.
+
+Comparte la foto sin compartir tu ubicación.
 
 ###### Revisa la copia que vas a compartir
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ToolStory from '~/components/tools/ToolStory.vue'
 import TransformToolPage from '~/components/tools/TransformToolPage.vue'
 import { formatImageBytes } from '~/processing/image-compression/image'
 import {
@@ -234,6 +235,7 @@ async function submit() {
       </section>
     </div>
 
+    <ToolStory :story="tool.story" />
     <ToolsFacts id="document-field-extractor" :omit="['how']" />
     <section class="extractor-guide" aria-labelledby="field-how-heading">
       <h2 id="field-how-heading">{{ content.howTitle }}</h2>

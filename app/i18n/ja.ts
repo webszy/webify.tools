@@ -361,7 +361,19 @@ export const messages = {
     localProcessing: '選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。',
   },
   tools: {
-    'face-blur': faceBlurTools['ja'],
+    'face-blur': {
+      ...faceBlurTools['ja'],
+      story: {
+        paragraphs: [
+          'お子さんの学校行事で写真を撮ったとします。いい表情が撮れたので、友人に送ったり、SNS に載せたりしたくなりました。',
+          'でも、写っているのは自分の子どもだけではありません。後ろにいるほかの子どもや保護者の中には、ネットに顔を出したくない人もいるかもしれません。',
+          '思い出は共有したい。周りの人のプライバシーも大切にしたい。',
+          'そんなときのために Face Blur Tool を作りました。元の写真をサーバーにアップロードせずに、手元の端末で顔にぼかしを入れてから写真を共有できます。',
+          'ちょっとしたひと手間が、相手への思いやりにつながります。',
+          '思い出を分かち合い、写っている人を守る。',
+        ],
+      },
+    },
     'sprite-normal-map-generator': spriteNormalMapCopy['ja'].tool,
     'palette-extractor': paletteTools['ja'],
     ...pdfImageTools['ja'],
@@ -376,7 +388,19 @@ export const messages = {
     'sensitive-text-redactor': sensitiveRedactorCopy['ja'].text,
     'sensitive-file-redactor': sensitiveRedactorCopy['ja'].file,
     'document-metadata-remover': documentMetadataCopy.ja.tool,
-    'document-field-extractor': fieldExtractorCopy.ja.tool,
+    'document-field-extractor': {
+      ...fieldExtractorCopy.ja.tool,
+      story: {
+        paragraphs: [
+          '欲しいデータは、すでに手元の資料に載っていることがよくあります。PDF の報告書や Word 文書、Excel の表などです。',
+          '問題は、そこからどう取り出すかです。',
+          '必要なのはほんの数項目。それでも、ファイルを開き、値を探し、一つずつコピーして別の形式にまとめるとなると、同じ作業の繰り返しです。',
+          '文書の中の情報を、もっと簡単に構造化データに変えられないかと考えました。',
+          'そうして生まれたのが Document Field Extractor です。文書を読んで終わりにせず、必要な情報を取り出して、別の作業でも使いやすくしたいと思いました。',
+          'もうそこにある情報を、なぜ手作業でコピーするのでしょうか。',
+        ],
+      },
+    },
     'markdown-to-html': markdownToHtmlCopy.ja.tool,
     'increase-video-volume': videoLoudnessCopy['ja'].increase,
     'decrease-video-volume': videoLoudnessCopy['ja'].decrease,
@@ -421,6 +445,15 @@ export const messages = {
       seoDescription: '動画から JPEG の静止画をブラウザで抽出できます。間隔やフレーム数を指定し、ZIP でまとめてダウンロードできます。',
     },
     'screenshot-redactor': {
+      story: {
+        paragraphs: [
+          '開発の過程を公開する「Build in Public」では、よくスクリーンショットを共有します。管理画面や売上レポート、開発の進捗、たまたま画面で見つけた面白いものなどです。',
+          'でも、画面の隅のメールアドレスやアカウント ID、個人的な通知、公開するつもりのない数字まで写り込んでいることがあります。',
+          '投稿ボタンを押す直前になって、ようやく気づくこともあります。',
+          'そんな小さくても大切なひと手間を楽にしたくて、Screenshot Redactor を作りました。画像編集ソフトを立ち上げなくても、共有する前に手元のブラウザで見せたくない部分を隠せます。画像の処理は端末内で完結します。',
+          '仕事を公開しても、何もかも見せる必要はありません。',
+        ],
+      },
       facts: {
         input: '静止画の JPEG、PNG、WebP スクリーンショット。',
         output: '入力と同じ形式の墨消し画像。画素から再エンコードし、元の EXIF、GPS、XMP、IPTC はコピーしません。',
@@ -453,6 +486,16 @@ export const messages = {
     },
     'compress-image-to-target-size': targetSizeTools.ja,
     'remove-metadata': {
+      story: {
+        paragraphs: [
+          '写真には、目に見える以上の情報が含まれていることがあります。',
+          'カメラの種類や設定によっては、撮影日時や機種、さらには GPS による位置情報まで画像ファイルに記録されます。',
+          '自宅で何気なく撮った一枚から住んでいる場所が、旅先の写真から訪れた場所がわかるかもしれません。写真を眺めているだけでは、こうした記録にはなかなか気づきません。',
+          '写真を共有するときに気にするのは、たいてい何が写っているかです。ファイルに保存されたメタデータにまで気が回ることはあまりありません。',
+          'そこで Remove Metadata を作りました。写真の処理は手元の端末で済ませて、どの情報を共有するかを自分で決められるようにしたかったのです。',
+          '写真を届けて、位置情報は手元に。',
+        ],
+      },
       facts: {
         input: '静止画の JPEG、PNG、WebP 画像。',
         output: '画素を再エンコードせず、不要なメタデータを削除した同じ形式の画像。',
@@ -680,6 +723,17 @@ export const messages = {
       seoDescription: 'デコードできる MP4・WebM のフレームを 16:9、9:16、1:1 に切り抜き、必要に応じてタイトルを追加。アップロードせず PNG または JPG で保存できます。',
     },
     'video-contact-sheet': {
+      story: {
+        author: 'Walter Sun — Webify 創業者',
+        paragraphs: [
+          '仕事の一つに動画広告の審査があります。本数が多いと、一本ずつ開いて再生するだけでも、思いのほか時間がかかります。',
+          'もう一つ、ちょっとした悩みもありました。パソコンの音量を下げ忘れて、広告の音がオフィス中に響いてしまうことがあるんです。',
+          '全部を一本ずつ再生せずに、もっと手早く、静かに広告素材の下見ができたらと思いました。',
+          'そこで作ったのが Video Contact Sheet Generator です。動画のいろいろな場面を切り出して一枚の画像に並べると、どんな映像なのかがひと目でわかります。',
+          '細かく確認するときは今でも再生しますが、最初のチェックはずいぶん楽になりました。',
+          '最後まで再生しなくても、動画の全体像がつかめます。',
+        ],
+      },
       facts: {
         input: 'ブラウザでデコードできる、端末内のMP4またはWebM動画1本。',
         output: '等間隔の4、9、16、25フレームを並べたPNGまたはJPG画像。タイムスタンプとフレーム番号を追加できます。',

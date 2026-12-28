@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ToolStory from '~/components/tools/ToolStory.vue'
 import type { PreviewImage } from '~/components/image/types'
 import ScreenshotRedactorCanvas from '~/components/privacy/ScreenshotRedactorCanvas.vue'
 import { ProcessingError } from '~/processing/errors'
@@ -461,6 +462,7 @@ onBeforeUnmount(() => {
         </button>
       </template>
     </ImagePreviewer>
+    <ToolStory :story="tool.story" />
     <ToolsFacts id="screenshot-redactor" />
     <ToolsGuide id="screenshot-redactor" />
   </div>

@@ -367,7 +367,19 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     localProcessing: 'Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.',
   },
   tools: {
-    'face-blur': faceBlurTools['en'],
+    'face-blur': {
+      ...faceBlurTools['en'],
+      story: {
+        paragraphs: [
+          "Imagine taking a photo at your child's school event. It's a lovely moment that you'd like to share with friends or post online.",
+          "But your child isn't the only person in the picture. Other children and their families may be in the background, and not everyone wants their face to appear on the internet.",
+          "You want to share the memory while respecting other people's privacy.",
+          'We built Face Blur Tool for moments like this. It gives you a simple way to obscure faces before sharing a photo, without having to upload the original image to another server.',
+          'A small extra step can make sharing a little more considerate.',
+          'Share the moment, protect the people.',
+        ],
+      },
+    },
     'sprite-normal-map-generator': spriteNormalMapCopy['en'].tool,
     'palette-extractor': paletteTools['en'],
     ...pdfImageTools['en'],
@@ -382,7 +394,19 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     'sensitive-text-redactor': sensitiveRedactorCopy['en'].text,
     'sensitive-file-redactor': sensitiveRedactorCopy['en'].file,
     'document-metadata-remover': documentMetadataCopy.en.tool,
-    'document-field-extractor': fieldExtractorCopy.en.tool,
+    'document-field-extractor': {
+      ...fieldExtractorCopy.en.tool,
+      story: {
+        paragraphs: [
+          'A lot of useful information is already sitting inside documents. A PDF report, a Word file, or an Excel spreadsheet may contain exactly the data you need.',
+          'The problem is getting that information out.',
+          'When you only need a handful of specific fields, opening documents, searching for values, copying them one by one, and organizing them into another format quickly becomes repetitive work.',
+          'We wanted a simpler way to turn information stored in documents into structured data.',
+          "That's why we built Document Field Extractor. Instead of treating a document as something you can only read, we wanted to make its contents easier to extract and reuse in other workflows.",
+          'The information is already there. Why copy it by hand?',
+        ],
+      },
+    },
     'markdown-to-html': markdownToHtmlCopy.en.tool,
     'increase-video-volume': videoLoudnessCopy['en'].increase,
     'decrease-video-volume': videoLoudnessCopy['en'].decrease,
@@ -427,6 +451,15 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       seoDescription: 'Extract still JPEG frames from a video in your browser. Set an interval or frame count and download the frames as a ZIP.',
     },
     'screenshot-redactor': {
+      story: {
+        paragraphs: [
+          'Building in public often means sharing screenshots. A dashboard, a revenue report, a development update, or simply something interesting you found on your screen.',
+          "But screenshots can reveal much more than you intended. An email address in the corner, an account ID, a private notification, or a number that wasn't meant to be public.",
+          "Sometimes, you only notice these details after you're about to publish the image.",
+          'We built Screenshot Redactor to make this small but important step easier. Instead of opening a full image editor, you can hide sensitive information locally in your browser before sharing the screenshot.',
+          "Sharing your work doesn't mean sharing everything.",
+        ],
+      },
       facts: {
         input: 'Static JPEG, PNG, and WebP screenshots.',
         output: 'A redacted image in the input format, encoded from pixels without copying source EXIF, GPS, XMP, or IPTC.',
@@ -459,6 +492,16 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     },
     'compress-image-to-target-size': targetSizeTools.en,
     'remove-metadata': {
+      story: {
+        paragraphs: [
+          'A photo can contain much more than what you see.',
+          'Depending on the camera and its settings, an image file may also contain the time it was taken, the device used to capture it, and even its GPS location.',
+          "A simple photo taken at home could carry information about where you live. A travel photo could reveal details about where you've been. Yet these details aren't always visible when you look at the image.",
+          'When sharing a photo, most of us are thinking about the picture itself, not the hidden information stored alongside it.',
+          "That's why we built Remove Metadata. We wanted to give people more control over the information they share, while keeping image processing on their own devices.",
+          'Share the photo, not the location.',
+        ],
+      },
       facts: {
         input: 'Static JPEG, PNG, and WebP images.',
         output: 'An image in the input format with nonessential metadata removed, without re-encoding its pixels.',
@@ -686,6 +729,17 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       seoDescription: 'Pick a frame from a decodable MP4 or WebM, crop it to 16:9, 9:16 or 1:1 and add an optional title. Save your cover as PNG or JPG without uploading.',
     },
     'video-contact-sheet': {
+      story: {
+        author: 'Walter Sun — Founder of Webify',
+        paragraphs: [
+          'Part of my work involves reviewing video ads. When you have a lot of videos to review, opening and playing each one individually takes more time than you might expect.',
+          "There's also another small problem. Sometimes I forget to turn down the volume before playing an ad, and suddenly everyone else in the office gets to hear it too.",
+          'I wanted a faster and quieter way to review video creatives without having to play every single video.',
+          "That's why I built Video Contact Sheet Generator. By extracting frames from different moments and arranging them into a single image, I can quickly get an overview of a video's visual content.",
+          "It doesn't replace watching a video when a closer review is needed, but it makes the initial review much easier.",
+          'See the whole video without watching the whole video.',
+        ],
+      },
       facts: {
         input: 'One local MP4 or WebM video that your browser can decode.',
         output: 'One PNG or JPG contact sheet with 4, 9, 16 or 25 evenly spaced frames, optional timestamps and frame numbers.',

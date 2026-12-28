@@ -361,7 +361,19 @@ export const messages = {
     localProcessing: '所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。',
   },
   tools: {
-    'face-blur': faceBlurTools['zh-tw'],
+    'face-blur': {
+      ...faceBlurTools['zh-tw'],
+      story: {
+        paragraphs: [
+          '想像一下，你在孩子的學校活動中拍了一張照片。這一刻很值得紀念，你想和朋友分享，或是貼到社群平台上。',
+          '但照片裡不只有自己的孩子。背景中可能還有其他小朋友和家長，並非每個人都希望自己在網路上露臉。',
+          '你想分享這段美好的回憶，也想尊重其他人的隱私。',
+          '這就是我們開發 Face Blur Tool 的原因。分享前，你可以輕鬆地在自己的裝置上把人臉模糊處理，不必將原始照片上傳到其他伺服器。',
+          '多做一個小步驟，分享時就多一分體貼。',
+          '分享美好瞬間，也保護照片裡的人。',
+        ],
+      },
+    },
     'sprite-normal-map-generator': spriteNormalMapCopy['zh-tw'].tool,
     'palette-extractor': paletteTools['zh-tw'],
     ...pdfImageTools['zh-tw'],
@@ -376,7 +388,19 @@ export const messages = {
     'sensitive-text-redactor': sensitiveRedactorCopy['zh-tw'].text,
     'sensitive-file-redactor': sensitiveRedactorCopy['zh-tw'].file,
     'document-metadata-remover': documentMetadataCopy['zh-tw'].tool,
-    'document-field-extractor': fieldExtractorCopy['zh-tw'].tool,
+    'document-field-extractor': {
+      ...fieldExtractorCopy['zh-tw'].tool,
+      story: {
+        paragraphs: [
+          '許多有用的資訊，其實就在手邊的文件裡。一份 PDF 報告、一份 Word 文件或一張 Excel 試算表，可能就有你要的資料。',
+          '問題是，怎麼把這些資料取出來？',
+          '明明只需要幾個欄位，卻得開啟文件、查找數值、逐一複製，再整理成另一種格式。做上幾次，就覺得很費事。',
+          '我們想找個更簡單的方法，把文件裡的資訊轉成結構化資料。',
+          '於是我們開發了 Document Field Extractor。除了閱讀文件，我們也希望大家能輕鬆擷取其中的資料，在其他工作流程中重複使用。',
+          '資料明明就在眼前，為什麼還要手動複製？',
+        ],
+      },
+    },
     'markdown-to-html': markdownToHtmlCopy['zh-tw'].tool,
     'increase-video-volume': videoLoudnessCopy['zh-tw'].increase,
     'decrease-video-volume': videoLoudnessCopy['zh-tw'].decrease,
@@ -421,6 +445,15 @@ export const messages = {
       seoDescription: '在瀏覽器中從影片擷取 JPEG 靜態影格，可設定間隔或影格數量，並打包成 ZIP 下載。',
     },
     'screenshot-redactor': {
+      story: {
+        paragraphs: [
+          '實踐 Build in Public，經常要分享螢幕截圖。可能是後台數據、營收報表、開發進度，或只是剛好在螢幕上看到的趣事。',
+          '但截圖裡可能藏著比你想公開的更多資訊。角落的電子郵件地址、帳號 ID、一則私人通知，或是某個不方便公開的數字。',
+          '有時候，直到準備貼出圖片的那一刻，你才注意到這些細節。',
+          '我們開發 Screenshot Redactor，就是想讓這個小小卻重要的步驟更簡單。分享前不用特地開啟修圖軟體，直接在瀏覽器裡就能遮住敏感資訊，處理過程都在自己的裝置上完成。',
+          '分享工作成果，不代表要公開自己的一切。',
+        ],
+      },
       facts: {
         input: '靜態 JPEG、PNG 和 WebP 螢幕截圖。',
         output: '與輸入格式相同的遮蓋後圖片，由像素重新編碼，不複製原始 EXIF、GPS、XMP 或 IPTC。',
@@ -453,6 +486,16 @@ export const messages = {
     },
     'compress-image-to-target-size': targetSizeTools['zh-tw'],
     'remove-metadata': {
+      story: {
+        paragraphs: [
+          '一張照片裡的資訊，可能比你看到的多得多。',
+          '視相機和設定而定，影像檔裡可能還記錄了拍攝時間、使用的裝置，甚至是 GPS 座標。',
+          '在家隨手拍的照片，可能透露你住在哪裡。旅行時拍的照片，也可能留下你的足跡。光看畫面，未必會發現檔案裡還存了這些資訊。',
+          '分享照片時，我們通常只留意畫面，很少想到檔案裡還藏著哪些中繼資料。',
+          '於是我們開發了 Remove Metadata。我們希望讓大家自己決定要分享哪些資訊，照片也全程留在自己的裝置上處理。',
+          '分享照片，保留你的位置隱私。',
+        ],
+      },
       facts: {
         input: '靜態 JPEG、PNG 和 WebP 圖片。',
         output: '移除非必要中繼資料後的同格式圖片，不重新編碼像素。',
@@ -680,6 +723,17 @@ export const messages = {
       seoDescription: '從可解碼的 MP4 或 WebM 挑一個影格，裁成 16:9、9:16 或 1:1，視需要加上標題。無須上傳即可儲存 PNG 或 JPG 封面。',
     },
     'video-contact-sheet': {
+      story: {
+        author: 'Walter Sun — Webify 創辦人',
+        paragraphs: [
+          '我的日常工作有一部分是審核影音廣告素材。影片一多，逐一開啟、播放，比想像中還花時間。',
+          '還有個小問題。有時我忘了先把電腦音量調低，廣告一播，整間辦公室的同事都跟著聽到了。',
+          '我想找個更快、更安靜的方法，不必逐一播放影片，就能先看過一輪廣告素材。',
+          '於是我開發了 Video Contact Sheet Generator。把影片中不同時間點的畫面擷取出來，排成一張圖，我就能快速掌握影片大致拍了些什麼。',
+          '需要仔細審核時，我還是會播放影片，但初審方便多了。',
+          '不用從頭看到尾，也能先看懂影片的大意。',
+        ],
+      },
       facts: {
         input: '一段本機 MP4 或 WebM 影片，需瀏覽器支援解碼。',
         output: '一張 PNG 或 JPG 分鏡表，包含 4、9、16 或 25 張等間隔影格，可加入時間戳記和影格編號。',

@@ -85,12 +85,12 @@
 - 只有用户明确要求把某项改动写入 Changelog 时，才登记该项。开发完成、提交、推送或部署都不触发自动登记。未获明确指示时，不写入 `app/data/changelog.ts`、`app/data/token-usage.ts` 或 `docs/changelog-pending.json`。
 - 用户事后指定某条聊天记录时，沿用原任务的改动内容、开发模型、推理强度、用量、来源和记录 ID。不要把后续登记或部署的消耗算入原任务。若原用量无法核实，按下方缺失值规则处理。
 
-### 部署与日期规则
+### 提交与日期规则
 
-- 本次首次上线的条目统一以**本次生产部署成功时的北京时间**（`Asia/Shanghai`）为准，按 `YYYY-MM-DD` 填写公开 Changelog 的 `date`。不得用开发完成、Git 提交或推送日期代替。预览、试部署和失败的部署不计入正式上线。
-- 用户已指定登记但尚未上线的改动可暂存于 `docs/changelog-pending.json`，`date` 留为 `null`，不提前公开。
-- 对用户已指定的改动，核对实际部署的 Git 版本和生产部署记录，将条目写入 `app/data/changelog.ts`，同时在 `app/data/token-usage.ts` 中通过 `entryIds` 关联用量记录。已上线的改动可直接补录。跨北京时间午夜时以部署成功时刻归日。完成登记后仅移除对应的待发布记录。
-- 重复部署或回滚不重复登记，也不改写已上线条目的日期。历史补录用 Git 版本核对发布内容，用首次成功上线的生产部署记录确定日期。已登记的真实用量仅在有可靠纠错证据时修正。
+- 功能开发完成后，在提交代码时按**作者本人指定的日期**填写公开 Changelog 的 `date`（`Asia/Shanghai`，`YYYY-MM-DD`）。允许指定历史日期、事后补写或按作者要求更正日期，无需等待生产部署。不得自行用开发完成、Git 提交、推送或部署时间替代作者指定的日期。
+- 作者已要求登记但尚未指定日期时，可暂存于 `docs/changelog-pending.json`，`date` 留为 `null`。作者明确日期后，按指定日期登记。
+- 核对实际改动，将条目写入 `app/data/changelog.ts`，同时在 `app/data/token-usage.ts` 中通过 `entryIds` 关联原任务用量。补写时根据原任务记录或 Git 版本核对内容，保留原有记录 ID 和用量。完成登记后仅移除对应的待登记记录。
+- 重复提交、部署或回滚不重复登记，不自动改写日期。已登记的真实用量仅在有可靠纠错证据时修正。
 
 ### 使用量口径
 
@@ -105,7 +105,7 @@
 
 ### 完成报告
 
-每次修改后在聊天中报告下列字段。`Development completed` 填开发完成时间。`Changelog recorded` 默认填 `No`，用户已指定且待上线时填 `Pending`，两份 TS 文件均已登记后填 `Yes`。`Changelog date (Asia/Shanghai)` 填首次正式部署成功的北京时间日期，待部署时填 `Pending`，未要求登记时填 `N/A`。不可获取的 Token 字段填 `Unavailable`，Input 和 Output 均可靠时才报告 Total。
+每次修改后在聊天中报告下列字段。`Development completed` 填开发完成时间。`Changelog recorded` 默认填 `No`，已要求登记但尚未完成登记时填 `Pending`，两份 TS 文件均已登记后填 `Yes`。`Changelog date (Asia/Shanghai)` 填作者本人指定的日期，已要求登记但日期待定时填 `Pending`，未要求登记时填 `N/A`。不可获取的 Token 字段填 `Unavailable`，Input 和 Output 均可靠时才报告 Total。
 
 ```text
 Changelog

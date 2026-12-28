@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ToolStory from '~/components/tools/ToolStory.vue'
 import FaceBlurEditor from '~/components/image/FaceBlurEditor.vue'
 import TransformToolPage from '~/components/tools/TransformToolPage.vue'
 import { ProcessingError } from '~/processing/errors'
@@ -368,6 +369,7 @@ onBeforeUnmount(() => {
       </section>
     </div>
 
+    <ToolStory :story="tool.story" />
     <ToolsFacts id="face-blur" :omit="['how']" />
     <div class="face-guide">
       <section>

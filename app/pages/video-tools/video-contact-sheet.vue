@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ToolStory from '~/components/tools/ToolStory.vue'
 import type { AgentErrorCode, AgentToolState } from '~/agent/contract'
 import { formatImageBytes } from '~/processing/image-compression/image'
 import { ProcessingError } from '~/processing/errors'
@@ -839,6 +840,7 @@ onBeforeUnmount(reset)
         </div>
       </aside>
     </section>
+    <ToolStory v-if="!isAgentMode" :story="tool.story" />
     <ToolsFacts v-if="!isAgentMode" id="video-contact-sheet" />
     <ToolsGuide v-if="!isAgentMode" id="video-contact-sheet" />
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems" />

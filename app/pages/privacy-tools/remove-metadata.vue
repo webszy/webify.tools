@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ToolStory from '~/components/tools/ToolStory.vue'
 import TransformToolLayout from '~/components/tools/TransformToolLayout.vue'
 import TransformToolPage from '~/components/tools/TransformToolPage.vue'
 import { formatImageBytes } from '~/processing/image-compression/image'
@@ -113,6 +114,7 @@ const {
       </template>
     </TransformToolLayout>
 
+    <ToolStory v-if="!isAgentMode" :story="tool.story" />
     <ToolsFacts v-if="!isAgentMode" id="remove-metadata" />
     <ToolsGuide v-if="!isAgentMode" id="remove-metadata" />
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems" />

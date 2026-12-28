@@ -359,7 +359,19 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     localProcessing: 'Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.',
   },
   tools: {
-    'face-blur': faceBlurTools['es'],
+    'face-blur': {
+      ...faceBlurTools['es'],
+      story: {
+        paragraphs: [
+          'Imagina que haces una foto en una actividad del colegio de tu hija. Es un momento precioso y te apetece compartirlo con tus amigos o publicarlo en redes sociales.',
+          'Pero tu hija no es la única que sale en la foto. Al fondo puede haber otros niños y sus familias, y no todo el mundo quiere que su cara aparezca en internet.',
+          'Quieres compartir el recuerdo y a la vez respetar la privacidad de los demás.',
+          'Creamos Face Blur Tool para momentos así. Puedes difuminar las caras en tu propio dispositivo antes de compartir la foto, sin subir el original a un servidor.',
+          'Ese pequeño gesto es una forma de tener en cuenta a los demás.',
+          'Comparte el momento y protege a quienes salen en la foto.',
+        ],
+      },
+    },
     'sprite-normal-map-generator': spriteNormalMapCopy['es'].tool,
     'palette-extractor': paletteTools['es'],
     ...pdfImageTools['es'],
@@ -374,7 +386,19 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     'sensitive-text-redactor': sensitiveRedactorCopy['es'].text,
     'sensitive-file-redactor': sensitiveRedactorCopy['es'].file,
     'document-metadata-remover': documentMetadataCopy.es.tool,
-    'document-field-extractor': fieldExtractorCopy.es.tool,
+    'document-field-extractor': {
+      ...fieldExtractorCopy.es.tool,
+      story: {
+        paragraphs: [
+          'Muchas veces, los datos que buscas ya están en un informe en PDF, un documento de Word o una hoja de cálculo de Excel.',
+          'El problema es sacarlos de ahí.',
+          'Quizá solo necesites unos pocos campos. Pero abrir cada archivo, buscar los valores, copiarlos uno a uno y organizarlos en otro formato pronto se convierte en una tarea repetitiva.',
+          'Queríamos una forma más sencilla de convertir la información de los documentos en datos estructurados.',
+          'Por eso creamos Document Field Extractor. Queríamos que, además de leer un documento, pudieras extraer los datos que te interesan y reutilizarlos en otros procesos.',
+          'Si la información ya está ahí, ¿por qué copiarla a mano?',
+        ],
+      },
+    },
     'markdown-to-html': markdownToHtmlCopy.es.tool,
     'increase-video-volume': videoLoudnessCopy['es'].increase,
     'decrease-video-volume': videoLoudnessCopy['es'].decrease,
@@ -419,6 +443,15 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       seoDescription: 'Extrae fotogramas JPEG de un vídeo en tu navegador. Define un intervalo o un número de fotogramas y descárgalos en un ZIP.',
     },
     'screenshot-redactor': {
+      story: {
+        paragraphs: [
+          'Quienes comparten el desarrollo de su proyecto en público, una práctica conocida como Build in Public, suelen publicar capturas de pantalla. Puede ser un panel de control, un informe de ingresos, un avance del proyecto o algo curioso que apareció en pantalla.',
+          'En una captura se puede colar más de lo previsto. Una dirección de correo en una esquina, un ID de cuenta, una notificación privada o una cifra que no querías hacer pública.',
+          'A veces solo te das cuenta justo antes de publicar la imagen.',
+          'Creamos Screenshot Redactor para facilitar ese pequeño pero importante paso. Sin abrir un editor de imágenes completo, puedes ocultar datos sensibles antes de compartir la captura. Todo se procesa en el navegador de tu dispositivo.',
+          'Compartir tu trabajo no significa compartirlo todo.',
+        ],
+      },
       facts: {
         input: 'Capturas estáticas JPEG, PNG y WebP.',
         output: 'Una imagen censurada en el formato de entrada, recodificada a partir de píxeles sin copiar EXIF, GPS, XMP ni IPTC originales.',
@@ -451,6 +484,16 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     },
     'compress-image-to-target-size': targetSizeTools.es,
     'remove-metadata': {
+      story: {
+        paragraphs: [
+          'Una foto puede contener mucho más de lo que se ve.',
+          'Según la cámara y su configuración, el archivo también puede guardar la fecha y la hora de la toma, el dispositivo utilizado e incluso las coordenadas GPS.',
+          'Una foto cualquiera tomada en casa podría revelar dónde vives. Una foto de viaje podría indicar qué lugares has visitado. Al mirar la imagen, no siempre te das cuenta de que esos datos están ahí.',
+          'Cuando compartimos una foto, solemos fijarnos en lo que aparece en ella. Es fácil olvidarse de los metadatos que guarda el archivo.',
+          'Por eso creamos Remove Metadata. Queríamos que cada persona tuviera más control sobre los datos que comparte y que la imagen se procesara en su propio dispositivo.',
+          'Comparte la foto sin compartir tu ubicación.',
+        ],
+      },
       facts: {
         input: 'Imágenes estáticas JPEG, PNG y WebP.',
         output: 'Una imagen en el formato de entrada sin metadatos no esenciales, sin recodificar sus píxeles.',
@@ -678,6 +721,17 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       seoDescription: 'Elige un fotograma de un MP4 o WebM compatible, recórtalo a 16:9, 9:16 o 1:1 y añade un título opcional. Guarda en PNG o JPG sin subir el vídeo.',
     },
     'video-contact-sheet': {
+      story: {
+        author: 'Walter Sun — fundador de Webify',
+        paragraphs: [
+          'Parte de mi trabajo consiste en revisar anuncios de vídeo. Cuando se acumulan, abrirlos y reproducirlos uno por uno lleva más tiempo del que parece.',
+          'También hay un pequeño inconveniente. A veces se me olvida bajar el volumen del ordenador y, de repente, toda la oficina escucha el anuncio conmigo.',
+          'Quería hacer una primera revisión de los anuncios de forma más rápida y silenciosa, sin tener que reproducirlos todos.',
+          'Por eso creé Video Contact Sheet Generator. Al reunir fotogramas de distintos momentos en una sola imagen, puedo ver de un vistazo qué aparece en el vídeo.',
+          'Cuando necesito revisar algo a fondo, sigo viendo el vídeo, pero el primer vistazo es mucho más sencillo.',
+          'Una visión de conjunto sin tener que ver el vídeo entero.',
+        ],
+      },
       facts: {
         input: 'Un vídeo MP4 o WebM local que tu navegador pueda decodificar.',
         output: 'Una hoja PNG o JPG con 4, 9, 16 o 25 fotogramas a intervalos uniformes, con marcas de tiempo y números opcionales.',
