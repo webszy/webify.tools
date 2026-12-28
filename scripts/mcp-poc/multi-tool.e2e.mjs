@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { access, constants, mkdtemp, realpath, readdir, writeFile } from 'node:fs/promises'
+import { access, constants, mkdtemp, readFile, realpath, readdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { JSDOM } from 'jsdom'
@@ -81,6 +81,8 @@ async function run(origin) {
   process.env.WEBIFY_TEST_ORIGIN = origin
   const definitions = await recipes(origin)
   const assets = new Set((await readdir('.output/public', { recursive: true })).map(file => '/' + file))
+  const { buildVersion } = JSON.parse(await readFile('.output/public/build-info.json', 'utf8'))
+  const manifest = origin + '/_nuxt/builds/meta/' + buildVersion + '.json'
   const sitemap = await fetch(origin + '/sitemap.xml', { redirect: 'error' })
   assert.equal(sitemap.status, 200)
   assert.doesNotMatch(await sitemap.text(), /mode=agent/)
@@ -392,6 +394,9 @@ async function run(origin) {
       await identity()
       assert.equal(session.downloads.length, record.downloads.length)
       assert.equal((await readdir(output)).length, record.downloads.length)
+      // Nuxt schedules this request after hydration, sometimes after networkidle.
+      // Keep interception active until the browser receives the build manifest.
+      await page.waitForFunction(url => performance.getEntriesByName(url).some(entry => entry.responseEnd > 0), manifest)
       // networkidle is a document milestone. Verify a fresh quiet window
       // after normal-page prefetches and after terminating a Worker.
       const deadline = performance.now() + 15000
