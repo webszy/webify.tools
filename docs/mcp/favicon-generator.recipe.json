@@ -1,0 +1,521 @@
+{
+  "schemaVersion": "5",
+  "recipeVersion": "1.0.0",
+  "toolId": "favicon-generator",
+  "contractVersion": "1",
+  "executionMode": "local-browser",
+  "page": {
+    "path": "/en/favicon-generator",
+    "locale": "en",
+    "locales": [
+      "en",
+      "zh-cn",
+      "zh-tw",
+      "ja",
+      "es"
+    ],
+    "mode": "agent"
+  },
+  "requiredCapabilities": [
+    "isolatedLocalBrowser",
+    "restrictedNetwork",
+    "authorizedFileSelection",
+    "domAttributes",
+    "formControls",
+    "downloadEvents",
+    "exclusiveLocalSave",
+    "fileReadBack",
+    "imageDecode",
+    "boundedWait",
+    "cancelOperation",
+    "stagedDownload",
+    "pngStructure",
+    "zipStructure",
+    "icoStructure",
+    "inertHtml",
+    "inertSvg",
+    "manifestReferences"
+  ],
+  "inputs": {
+    "file": {
+      "type": "authorizedLocalFile",
+      "count": 1,
+      "staticOnly": true,
+      "minBytes": 1,
+      "mimeTypes": [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "image/svg+xml"
+      ],
+      "maxBytes": 20971520,
+      "maxDimension": 8192,
+      "maxPixels": 16000000,
+      "svg": {
+        "maxBytes": 1048576,
+        "maxElements": 1500,
+        "maxDepth": 32,
+        "maxStyleLength": 32768,
+        "encoding": "utf-8",
+        "sanitization": "staticFaviconProfile"
+      }
+    }
+  },
+  "parameters": {
+    "output": {
+      "type": "enum",
+      "options": [
+        "zip",
+        "ico",
+        "html"
+      ],
+      "selectOne": true,
+      "default": "zip"
+    },
+    "fit": {
+      "type": "enum",
+      "default": "contain",
+      "options": [
+        {
+          "value": "contain",
+          "target": "fit-contain",
+          "readBack": "option-contain"
+        },
+        {
+          "value": "cover",
+          "target": "fit-cover",
+          "readBack": "option-cover"
+        }
+      ]
+    },
+    "padding": {
+      "type": "integer",
+      "unit": "percent",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 10
+    },
+    "background": {
+      "type": "enum",
+      "default": "transparent",
+      "options": [
+        {
+          "value": "transparent",
+          "target": "background-transparent",
+          "readBack": "option-transparent"
+        },
+        {
+          "value": "solid",
+          "target": "background-solid",
+          "readBack": "option-solid"
+        }
+      ]
+    },
+    "color": {
+      "type": "hexColor",
+      "normalized": "#rrggbb",
+      "opaque": true,
+      "digits": [
+        6
+      ],
+      "hash": "required",
+      "when": "solid",
+      "default": "#ffffff"
+    },
+    "name": {
+      "type": "text",
+      "when": "zip",
+      "encoding": "utf-8",
+      "lengthUnit": "utf16CodeUnits",
+      "singleLine": true,
+      "trim": true,
+      "empty": "localizedPlaceholder",
+      "escape": "jsonString",
+      "default": "",
+      "maxLength": 120
+    },
+    "shortName": {
+      "type": "text",
+      "when": "zip",
+      "encoding": "utf-8",
+      "lengthUnit": "utf16CodeUnits",
+      "singleLine": true,
+      "trim": true,
+      "empty": "localizedPlaceholder",
+      "escape": "jsonString",
+      "default": "",
+      "maxLength": 40
+    },
+    "themeColor": {
+      "type": "hexColor",
+      "normalized": "#rrggbb",
+      "opaque": true,
+      "digits": [
+        6
+      ],
+      "hash": "required",
+      "when": "zip",
+      "default": "#ffffff"
+    },
+    "backgroundColor": {
+      "type": "hexColor",
+      "normalized": "#rrggbb",
+      "opaque": true,
+      "digits": [
+        6
+      ],
+      "hash": "required",
+      "when": "zip",
+      "default": "#ffffff"
+    }
+  },
+  "steps": [
+    {
+      "action": "check_permissions",
+      "input": "file",
+      "output": "separateDirectory",
+      "budgets": [
+        "bytes",
+        "pixels",
+        "time",
+        "outputBytes",
+        "expandedBytes"
+      ]
+    },
+    {
+      "action": "navigate",
+      "redirects": false,
+      "timeoutMs": 45000
+    },
+    {
+      "action": "wait_for",
+      "state": "idle",
+      "require": [
+        "uniqueRoot",
+        "knownVersion",
+        "agentMode",
+        "noResult"
+      ],
+      "remember": [
+        "workspace",
+        "inputRevision",
+        "executionId"
+      ],
+      "timeoutMs": 30000
+    },
+    {
+      "action": "select_files",
+      "target": "source-file",
+      "input": "file",
+      "trigger": "automatic"
+    },
+    {
+      "action": "wait_for",
+      "state": "ready",
+      "whileState": [
+        "reading",
+        "processing"
+      ],
+      "timeoutMs": 90000,
+      "cancelTarget": "cancel",
+      "cancelWhile": "reading",
+      "require": [
+        "nextInputRevision",
+        "nextExecutionId",
+        "matchingExecutionRevision",
+        "matchingMime",
+        "matchingDimensions",
+        "noResult"
+      ],
+      "remember": [
+        "inputRevision",
+        "inputType",
+        "inputWidth",
+        "inputHeight",
+        "executionId"
+      ]
+    },
+    {
+      "action": "set_parameter",
+      "trigger": "onEffectiveChange",
+      "commit": "clickOption",
+      "require": [
+        "supportedOption",
+        "checkedOption"
+      ],
+      "parameter": "fit"
+    },
+    {
+      "action": "set_parameter",
+      "trigger": "onEffectiveChange",
+      "parameter": "padding",
+      "target": "padding",
+      "commit": "rangeInput"
+    },
+    {
+      "action": "set_parameter",
+      "trigger": "onEffectiveChange",
+      "commit": "clickOption",
+      "require": [
+        "supportedOption",
+        "checkedOption"
+      ],
+      "parameter": "background"
+    },
+    {
+      "action": "set_parameter",
+      "trigger": "onEffectiveChange",
+      "parameter": "color",
+      "target": "color",
+      "when": "solid",
+      "commit": "colorInput"
+    },
+    {
+      "action": "set_parameter",
+      "trigger": "onEffectiveChange",
+      "parameter": "name",
+      "target": "name",
+      "when": "zip",
+      "commit": "blur"
+    },
+    {
+      "action": "set_parameter",
+      "trigger": "onEffectiveChange",
+      "parameter": "shortName",
+      "target": "short-name",
+      "when": "zip",
+      "commit": "blur"
+    },
+    {
+      "action": "set_parameter",
+      "trigger": "onEffectiveChange",
+      "parameter": "themeColor",
+      "target": "theme-color",
+      "when": "zip",
+      "commit": "colorInput"
+    },
+    {
+      "action": "set_parameter",
+      "trigger": "onEffectiveChange",
+      "parameter": "backgroundColor",
+      "target": "background-color",
+      "when": "zip",
+      "commit": "colorInput"
+    },
+    {
+      "action": "verify",
+      "readBack": [
+        "effectiveFit",
+        "effectivePadding",
+        "effectiveBackground",
+        "effectiveManifestRevision"
+      ],
+      "whenApplicable": [
+        "effectiveColor",
+        "name",
+        "short-name",
+        "effectiveThemeColor",
+        "effectiveBackgroundColor"
+      ],
+      "require": [
+        "sameInputRevision",
+        "confirmedParameters"
+      ]
+    },
+    {
+      "action": "wait_for",
+      "state": "ready",
+      "whileState": "processing",
+      "timeoutMs": 90000,
+      "require": [
+        "sameInputRevision",
+        "latestExecutionId",
+        "matchingExecutionRevision",
+        "matchingAppliedParameters",
+        "noResult"
+      ]
+    },
+    {
+      "action": "verify",
+      "targets": [
+        "preview",
+        "download-zip",
+        "download-ico",
+        "download-html"
+      ],
+      "remember": [
+        "executionId"
+      ],
+      "readBack": [
+        "previewState",
+        "appliedFit",
+        "appliedPadding",
+        "appliedBackground",
+        "appliedManifestRevision"
+      ],
+      "require": [
+        "selectedExportOnly",
+        "matchingAppliedParameters"
+      ]
+    },
+    {
+      "action": "download",
+      "generate": true,
+      "targets": [
+        "download-zip",
+        "download-ico",
+        "download-html"
+      ],
+      "count": 1,
+      "listenBeforeClick": true,
+      "timeoutMs": 90000,
+      "require": [
+        "sameInputRevision",
+        "sameExecutionId",
+        "confirmedParameters",
+        "isolateUntilVerified",
+        "selectedExportOnly"
+      ]
+    },
+    {
+      "action": "wait_for",
+      "state": "completed",
+      "whileState": "processing",
+      "timeoutMs": 90000,
+      "require": [
+        "sameInputRevision",
+        "nextExecutionId",
+        "matchingExecutionRevision",
+        "matchingAppliedParameters"
+      ]
+    },
+    {
+      "action": "verify",
+      "targets": [
+        "result",
+        "download-zip",
+        "download-ico",
+        "download-html"
+      ],
+      "require": [
+        "selectedExportOnly"
+      ],
+      "matchRoot": [
+        "inputRevision",
+        "executionId",
+        "appliedFit",
+        "appliedPadding",
+        "appliedBackground",
+        "appliedManifestRevision",
+        "appliedThemeColor",
+        "appliedBackgroundColor",
+        "outputBytes",
+        "outcome"
+      ],
+      "whenApplicable": [
+        "appliedColor"
+      ]
+    },
+    {
+      "action": "verify_file",
+      "require": [
+        "downloadCompleted",
+        "matchingOutputBytes",
+        "selectedExportOnly",
+        "sourceIntact",
+        "exclusiveSave",
+        "diskReadBack"
+      ],
+      "zip": [
+        "zipStructureAndCrc",
+        "exactMembers",
+        "boundedExpansion",
+        "manifestReferences",
+        "inertSvgIfVector",
+        "verifyIcoAndHtml",
+        "decodedPngPixels"
+      ],
+      "ico": [
+        "icoDirectory",
+        "decodedDimensions",
+        "decodedPngPixels"
+      ],
+      "html": [
+        "inertLinkTags",
+        "matchingReferences"
+      ]
+    }
+  ],
+  "output": {
+    "type": "local-file",
+    "count": 1,
+    "overwrite": false,
+    "clipboard": false,
+    "outcomes": [
+      "zip",
+      "ico",
+      "html"
+    ],
+    "archive": {
+      "method": "store",
+      "maxExpandedBytes": 8388608,
+      "maxCompressionRatio": 1,
+      "maxNestedArchives": 0,
+      "png": {
+        "favicon-16x16.png": 16,
+        "favicon-32x32.png": 32,
+        "apple-touch-icon.png": 180,
+        "android-chrome-192x192.png": 192,
+        "android-chrome-512x512.png": 512,
+        "android-chrome-maskable-512x512.png": 512
+      },
+      "ico": [
+        16,
+        32,
+        48
+      ],
+      "files": [
+        "favicon.ico",
+        "site.webmanifest",
+        "favicon.html"
+      ],
+      "svgOnlyForVector": "favicon.svg",
+      "flatUniqueRegularFiles": true,
+      "execute": false
+    }
+  },
+  "stopOn": [
+    "permission_denied",
+    "missing_host_capability",
+    "resource_limit",
+    "invalid_recipe",
+    "unsupported_schema_version",
+    "unsupported_recipe_version",
+    "unsupported_tool",
+    "unsupported_locale",
+    "contract_version_mismatch",
+    "agent_mode_mismatch",
+    "unexpected_navigation",
+    "unexpected_network_request",
+    "ambiguous_target",
+    "invalid_input",
+    "parameter_mismatch",
+    "input_revision_changed",
+    "execution_mismatch",
+    "stale_result",
+    "cancelled",
+    "timeout",
+    "processing_failed",
+    "download_failed",
+    "output_collision",
+    "output_verification_failed"
+  ],
+  "onStop": {
+    "cancelIfProcessing": true,
+    "releaseTemporaryFiles": true,
+    "closeIsolatedContext": true,
+    "retry": false,
+    "deliver": false
+  }
+}

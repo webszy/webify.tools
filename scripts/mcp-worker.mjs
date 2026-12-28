@@ -123,7 +123,9 @@ async function connect(origin, mode) {
 }
 
 async function disabled(origin) {
-  const response = await fetch(endpoint(origin), { method: 'POST', body: '{}' })
+  // Disabled Workers reject before reading the body. Unread bytes can reset
+  // workerd's next proxy request. http.test.ts checks rejection with a body.
+  const response = await fetch(endpoint(origin), { method: 'POST' })
   assert.equal(response.status, 404)
   assert.equal((await response.json()).error.message, 'mcp_disabled')
   report.disabled = response.status
@@ -138,13 +140,19 @@ async function checkPage(origin, path, expected) {
   return html
 }
 
-async function enabled(origin) {
+async function checkCounters(origin, run) {
   async function counts() {
     const response = await fetch(origin + '/api/tool-stats')
     assert.equal(response.status, 200)
     return response.json()
   }
   const before = await counts()
+  const result = await run(origin)
+  assert.deepEqual(await counts(), before)
+  return result
+}
+
+async function enabled(origin) {
   const recipe = await connect(origin, 'auto')
   if (execute) {
     // Close the MCP client before generating any local file or choosing parameters.
@@ -154,7 +162,6 @@ async function enabled(origin) {
   }
   else {
     await connect(origin, 'legacy')
-    report.negative = await checkRejectedRequests(origin)
     const intro = JSDOM.fragment(await checkPage(origin, '/en/mcp')).querySelector('article.mcp-page')
     assert.equal(intro.querySelector('h1').textContent.trim(), 'Webify MCP Your AI agent. Your browser. Your files.')
     assert.equal(intro.querySelector('[data-mcp-prompt]').textContent, mcpPrompt)
@@ -164,12 +171,16 @@ async function enabled(origin) {
     assert.equal((await fetch(origin + '/api/me')).status, 404)
     report.pages = ['intro', 'normal', 'business-off']
   }
-  assert.deepEqual(await counts(), before)
-  report.countersUnchanged = true
 }
 
 if (!execute) await withLocalWorker(disabled)
-await withLocalWorker(enabled, { mcp: true })
+await withLocalWorker(origin => checkCounters(origin, enabled), { mcp: true })
+// The two SDK enumerations grow with the registry. Run the complete rejection
+// and concurrency suite in a fresh local Worker with the same rate limits.
+if (!execute) {
+  report.negative = await withLocalWorker(origin => checkCounters(origin, checkRejectedRequests), { mcp: true })
+}
+report.countersUnchanged = true
 const path = dir + (execute ? '/chain.json' : '/worker.json')
 await writeFile(path, JSON.stringify(report, null, 2) + '\n')
 console.log('MCP verification passed', path)

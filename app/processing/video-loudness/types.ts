@@ -1,7 +1,7 @@
 import type { ProbeSummary } from '../video-mute/probeVideo'
 import type { VideoEngine } from '../video-mute/ffmpegClient'
 
-export type LoudnessMode = 'increase' | 'decrease'
+export * from './constraints'
 export type LoudnessPhase = 'loading' | 'analyzing' | 'normalizing' | 'verifying'
 export type LoudnessErrorCode = 'cancelled' | 'unsupported' | 'empty' | 'too-large' | 'corrupt' | 'no-audio' | 'silent' | 'engine-failed' | 'analysis-failed' | 'process-failed' | 'output-invalid' | 'target-invalid' | 'direction' | 'too-long'
 export interface LoudnessMeasurement {
@@ -31,14 +31,6 @@ export interface LoudnessContext {
   onPhase?: (phase: LoudnessPhase) => void
 }
 export type LoudnessEngine = VideoEngine
-
-export const DEFAULT_TARGET_LUFS = -16
-export const TARGET_TRUE_PEAK = -1.5
-export const TARGET_LRA = 11
-export const MIN_TARGET_LUFS = -36
-export const MAX_TARGET_LUFS = -5
-export const DIRECTION_TOLERANCE_LU = 0.2
-export const MAX_DURATION_SECONDS = 600
 
 export class VideoLoudnessError extends Error {
   constructor(public readonly code: LoudnessErrorCode, options?: ErrorOptions) {

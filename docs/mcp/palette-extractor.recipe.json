@@ -1,0 +1,339 @@
+{
+  "schemaVersion": "4",
+  "recipeVersion": "1.0.0",
+  "toolId": "palette-extractor",
+  "contractVersion": "1",
+  "executionMode": "local-browser",
+  "page": {
+    "path": "/en/image-tools/palette-extractor",
+    "locale": "en",
+    "locales": [
+      "en",
+      "zh-cn",
+      "zh-tw",
+      "ja",
+      "es"
+    ],
+    "mode": "agent"
+  },
+  "requiredCapabilities": [
+    "isolatedLocalBrowser",
+    "restrictedNetwork",
+    "authorizedFileSelection",
+    "domAttributes",
+    "formControls",
+    "scopedTextRead",
+    "boundedWait"
+  ],
+  "inputs": {
+    "file": {
+      "type": "authorizedLocalFile",
+      "count": 1,
+      "staticOnly": true,
+      "minBytes": 1,
+      "mimeTypes": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ],
+      "maxBytes": 26214400,
+      "maxDimension": 8192,
+      "maxPixels": 16000000
+    }
+  },
+  "parameters": {
+    "count": {
+      "type": "enum",
+      "options": [
+        4,
+        6,
+        8,
+        12
+      ],
+      "default": 6
+    },
+    "ignoreWhite": {
+      "type": "boolean",
+      "default": false,
+      "minEachChannel": 250
+    },
+    "format": {
+      "type": "enum",
+      "options": [
+        "hex",
+        "rgb",
+        "hsl"
+      ],
+      "default": "hex",
+      "when": "dataOutput"
+    },
+    "output": {
+      "type": "enum",
+      "options": [
+        "data",
+        "css",
+        "json",
+        "png"
+      ],
+      "default": "data",
+      "selectOne": true
+    }
+  },
+  "steps": [
+    {
+      "action": "check_permissions",
+      "input": "file",
+      "output": "requestedFieldsOnly",
+      "budgets": [
+        "bytes",
+        "pixels",
+        "time",
+        "textBytes"
+      ],
+      "fileOutput": "separateDirectory",
+      "fileBudgets": [
+        "outputBytes"
+      ]
+    },
+    {
+      "action": "navigate",
+      "redirects": false,
+      "timeoutMs": 45000
+    },
+    {
+      "action": "wait_for",
+      "state": "idle",
+      "require": [
+        "uniqueRoot",
+        "knownVersion",
+        "agentMode",
+        "noResult"
+      ],
+      "remember": [
+        "workspace",
+        "inputRevision",
+        "executionId"
+      ],
+      "timeoutMs": 30000
+    },
+    {
+      "action": "select_files",
+      "target": "source-file",
+      "input": "file",
+      "trigger": "automatic"
+    },
+    {
+      "action": "wait_for",
+      "state": "completed",
+      "whileState": [
+        "reading",
+        "processing"
+      ],
+      "timeoutMs": 40000,
+      "require": [
+        "nextInputRevision",
+        "nextExecutionId",
+        "matchingExecutionRevision",
+        "matchingMime",
+        "matchingDimensions",
+        "noError"
+      ],
+      "remember": [
+        "inputRevision",
+        "executionId"
+      ]
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "count",
+      "target": "color-count",
+      "commit": "select",
+      "trigger": "onEffectiveChange"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "ignoreWhite",
+      "target": "ignore-white",
+      "commit": "check",
+      "trigger": "onEffectiveChange"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "format",
+      "target": "color-format",
+      "commit": "select",
+      "when": "dataOutput",
+      "trigger": "displayOnly"
+    },
+    {
+      "action": "verify",
+      "readBack": [
+        "effectiveCount",
+        "effectiveIgnoreWhite",
+        "effectiveFormat"
+      ],
+      "require": [
+        "sameInputRevision",
+        "confirmedParameters"
+      ],
+      "fileOutputRequiresFormat": "hex",
+      "remember": [
+        "executionId"
+      ]
+    },
+    {
+      "action": "wait_for",
+      "state": "completed",
+      "whileState": "processing",
+      "timeoutMs": 40000,
+      "require": [
+        "sameInputRevision",
+        "latestExecutionId",
+        "matchingExecutionRevision",
+        "confirmedParameters",
+        "matchingAppliedParameters"
+      ]
+    },
+    {
+      "action": "verify",
+      "targets": [
+        "result"
+      ],
+      "matchRoot": [
+        "inputRevision",
+        "executionId",
+        "appliedCount",
+        "appliedIgnoreWhite",
+        "appliedFormat",
+        "resultCount",
+        "outcome"
+      ]
+    },
+    {
+      "action": "read_result",
+      "target": "result",
+      "attribute": "data-agent-member",
+      "firstId": 1,
+      "length": "resultCount",
+      "textOnly": true,
+      "snapshots": false,
+      "recheckCurrentResult": true,
+      "fileVerificationOnly": "hex"
+    },
+    {
+      "action": "download",
+      "when": "fileOutput",
+      "targets": [
+        "download-css",
+        "download-json",
+        "download-png"
+      ],
+      "recheckCurrentResult": true,
+      "listenBeforeClick": true,
+      "count": 1,
+      "timeoutMs": 30000,
+      "require": [
+        "selectedExportOnly",
+        "nonEmptyList",
+        "isolateUntilVerified"
+      ]
+    },
+    {
+      "action": "verify_file",
+      "when": "fileOutput",
+      "require": [
+        "downloadCompleted",
+        "matchingFormat",
+        "matchingCount",
+        "matchingOrderedColors",
+        "sourceIntact",
+        "exclusiveSave",
+        "diskReadBack"
+      ],
+      "css": "inertUtf8Declarations",
+      "json": "parsedColorsAndDominant",
+      "png": "decodedSwatches"
+    }
+  ],
+  "output": {
+    "type": "local-data",
+    "outcomes": [
+      "palette",
+      "empty"
+    ],
+    "requestedFieldsOnly": true,
+    "treatTextAsUntrusted": true,
+    "clipboard": false,
+    "list": {
+      "itemType": "colorText",
+      "format": "format",
+      "ordered": true,
+      "minItems": 0,
+      "maxItems": 12,
+      "limit": "count",
+      "pad": false
+    },
+    "sampleMaxDimension": 160,
+    "fileExports": {
+      "type": "local-file",
+      "formats": [
+        "css",
+        "json",
+        "png"
+      ],
+      "count": 1,
+      "overwrite": false,
+      "onEmpty": "stop",
+      "explicitConsent": true,
+      "requiredCapabilities": [
+        "downloadEvents",
+        "exclusiveLocalSave",
+        "fileReadBack",
+        "stagedDownload"
+      ],
+      "pngCapabilities": [
+        "imageDecode"
+      ],
+      "png": {
+        "width": 1200,
+        "height": 220,
+        "inset": 24,
+        "top": 20,
+        "swatchHeight": 145
+      }
+    }
+  },
+  "stopOn": [
+    "permission_denied",
+    "missing_host_capability",
+    "resource_limit",
+    "invalid_recipe",
+    "unsupported_schema_version",
+    "unsupported_recipe_version",
+    "unsupported_tool",
+    "unsupported_locale",
+    "contract_version_mismatch",
+    "agent_mode_mismatch",
+    "unexpected_navigation",
+    "unexpected_network_request",
+    "ambiguous_target",
+    "invalid_input",
+    "parameter_mismatch",
+    "input_revision_changed",
+    "execution_mismatch",
+    "stale_result",
+    "cancelled",
+    "timeout",
+    "processing_failed",
+    "download_failed",
+    "output_collision",
+    "output_verification_failed"
+  ],
+  "onStop": {
+    "cancelIfProcessing": true,
+    "releaseTemporaryFiles": true,
+    "closeIsolatedContext": true,
+    "retry": false,
+    "deliver": false
+  }
+}

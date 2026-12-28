@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import TransformToolLayout, { type TransformStatus } from '~/components/tools/TransformToolLayout.vue'
 import TransformToolPage from '~/components/tools/TransformToolPage.vue'
+import { agentContractVersion, type AgentErrorCode, type AgentToolState } from '~/agent/contract'
+import { QR_DEBOUNCE_MS } from '~/processing/qr-generator/limits'
 import { ProcessingError } from '~/processing/errors'
 import { QR_PNG_SIZE, renderQr } from '~/processing/qr-generator/render'
 import { QR_TEXT_FILE_MAX_BYTES, applyTextareaEdit, readQrTextFile, sourceOffset, textareaValue } from '~/processing/qr-generator/text'
@@ -27,7 +29,13 @@ const reading = ref(false)
 const generating = ref(false)
 const result = shallowRef<{ png: Blob, svg: Blob, previewUrl: string }>()
 const previewOpen = ref(false)
-let fileRequest = 0
+const { mode, isAgentMode } = useAgentMode()
+const mounted = ref(false)
+const inputRevision = ref(0)
+const inputSource = ref<'text' | 'file'>()
+const executionId = ref(0)
+const executionRevision = ref<number>()
+const downloadFailed = ref(false)
 let timer: ReturnType<typeof setTimeout> | undefined
 let generation: AbortController | undefined
 const downloadTimers = new Map<string, ReturnType<typeof setTimeout>>()
@@ -37,6 +45,25 @@ const editorValue = computed({
   set: edited => replaceText(applyTextareaEdit(source.value, edited)),
 })
 const activeResult = computed(() => reading.value ? undefined : result.value)
+const agentError = computed<AgentErrorCode | undefined>(() => {
+  if (fileError.value) return fileError.value === 'readFailed' ? 'input_read_failed' : 'invalid_input'
+  if (generationError.value) return generationError.value === 'tooLong' || generationError.value === 'invalidText'
+    ? 'invalid_input' : 'processing_failed'
+  if (downloadFailed.value) return 'download_start_failed'
+  return undefined
+})
+const current = computed(() => !!activeResult.value && !agentError.value && executionRevision.value === inputRevision.value)
+const agentState = computed<AgentToolState>(() => {
+  if (!mounted.value) return 'mounting'
+  if (reading.value) return 'reading'
+  if (agentError.value) return 'error'
+  if (generating.value) return 'processing'
+  return current.value ? 'completed' : 'idle'
+})
+const resultBinding = computed(() => current.value ? {
+  'data-agent-input-source': inputSource.value, 'data-agent-input-revision': inputRevision.value,
+  'data-agent-execution-id': executionId.value, 'data-agent-outcome': 'qr',
+} : {})
 const previewItems = computed(() => activeResult.value ? [{ src: activeResult.value.previewUrl, alt: copy.value.previewAlt }] : [])
 const status = computed<TransformStatus>(() => reading.value || generating.value ? 'processing' : activeResult.value ? 'success' : 'idle')
 const previewMessage = computed(() => {
@@ -70,8 +97,22 @@ async function generate(value: string, signal: AbortSignal) {
   }
 }
 
-function replaceText(value: string) {
-  fileRequest++
+function beginInput(kind: 'text' | 'file') {
+  inputSource.value = kind
+  executionRevision.value = undefined
+  downloadFailed.value = false
+  // A rejected replacement can leave the old draft visible. Never restore
+  // its download contract or let a pending render publish in Agent Mode.
+  if (kind === 'file' && isAgentMode.value) {
+    resetGeneration()
+    generating.value = false
+    generationError.value = undefined
+  }
+  return ++inputRevision.value
+}
+
+function replaceText(value: string, fromSelection = false) {
+  if (!fromSelection) beginInput('text')
   reading.value = false
   fileError.value = undefined
   resetGeneration()
@@ -79,9 +120,11 @@ function replaceText(value: string) {
   source.value = value
   generating.value = value.length > 0
   if (!value) return
+  executionId.value++
+  executionRevision.value = inputRevision.value
   generation = new AbortController()
   const { signal } = generation
-  timer = setTimeout(() => { void generate(value, signal) }, 250)
+  timer = setTimeout(() => { void generate(value, signal) }, QR_DEBOUNCE_MS)
 }
 
 function pasteText(event: ClipboardEvent) {
@@ -105,16 +148,16 @@ function clear() {
 async function selectFile(files: File[]) {
   const file = files[0]
   if (!file) return
-  const request = ++fileRequest
+  const request = beginInput('file')
   reading.value = true
   fileError.value = undefined
   previewOpen.value = false
   try {
     const text = await readQrTextFile(file)
-    if (request === fileRequest) replaceText(text)
+    if (request === inputRevision.value) replaceText(text, true)
   }
   catch {
-    if (request === fileRequest) {
+    if (request === inputRevision.value) {
       reading.value = false
       fileError.value = 'readFailed'
     }
@@ -122,7 +165,7 @@ async function selectFile(files: File[]) {
 }
 
 function invalidFile({ code }: { code: 'type' | 'size' | 'count' }) {
-  fileRequest++
+  beginInput('file')
   reading.value = false
   fileError.value = code
 }
@@ -139,11 +182,12 @@ function releaseDownload(url: string) {
 }
 
 function download(format: QrFormat) {
-  const current = activeResult.value
-  if (!current) return
+  if (isAgentMode.value && !current.value) return
+  const images = activeResult.value
+  if (!images) return
   let url = ''
   try {
-    url = URL.createObjectURL(current[format])
+    url = URL.createObjectURL(images[format])
     const link = document.createElement('a')
     link.href = url
     link.download = `qr-code.${format}`
@@ -153,15 +197,24 @@ function download(format: QrFormat) {
     downloadTimers.set(url, setTimeout(() => releaseDownload(url), 60_000))
   }
   catch {
+    downloadFailed.value = true
     if (url) releaseDownload(url)
     toast.add({ title: copy.value.downloadFailed, color: 'error' })
   }
 }
 
-onBeforeUnmount(() => {
-  fileRequest++
+function releaseWorkspace() {
+  inputRevision.value++
+  mounted.value = false
   resetGeneration()
   for (const url of downloadTimers.keys()) releaseDownload(url)
+}
+onMounted(() => { mounted.value = true })
+onBeforeUnmount(releaseWorkspace)
+useAgentDocument(() => {
+  releaseWorkspace()
+  source.value = ''
+  if (editor.value) editor.value.value = ''
 })
 </script>
 
@@ -175,13 +228,21 @@ onBeforeUnmount(() => {
     <p class="qr-privacy">
       <UIcon name="i-lucide-shield-check" aria-hidden="true" />{{ copy.privacy }}
     </p>
-    <TransformToolLayout :input-label="copy.input" :output-label="copy.preview" :status="status">
+    <TransformToolLayout
+      :input-label="copy.input" :output-label="copy.preview" :status="status" agent-regions
+      data-agent-tool="qr-generator" :data-agent-version="agentContractVersion" :data-agent-mode="mode"
+      :data-agent-state="agentState" :data-agent-input-revision="inputRevision" :data-agent-input-source="inputSource"
+      :data-agent-execution-id="executionId" :data-agent-execution-revision="executionRevision"
+      :data-agent-error="agentError" :data-agent-reason="fileError ?? generationError"
+      v-bind="resultBinding"
+    >
       <template #input>
         <label class="sr-only" :for="editorId">{{ copy.input }}</label>
         <textarea
           :id="editorId"
           ref="editor"
           v-model="editorValue"
+          data-agent-id="editor"
           class="qr-editor"
           :placeholder="copy.placeholder"
           autocomplete="off"
@@ -195,18 +256,19 @@ onBeforeUnmount(() => {
       <template #input-meta>
         <div class="qr-actions">
           <FilePicker
+            :agent-ids="{ input: 'source-file', trigger: 'choose-file' }"
             accept=".txt"
             :max-file-size="QR_TEXT_FILE_MAX_BYTES"
             @select="selectFile"
             @invalid="invalidFile"
           >
-            <template #trigger="{ choose }">
-              <button type="button" class="tool-page-button tool-page-button-quiet" :aria-describedby="uploadHintId" @click="choose">
+            <template #trigger="{ choose, agentId }">
+              <button type="button" class="tool-page-button tool-page-button-quiet" :aria-describedby="uploadHintId" :data-agent-id="agentId" @click="choose">
                 <UIcon name="i-lucide-upload" aria-hidden="true" />{{ copy.upload }}
               </button>
             </template>
           </FilePicker>
-          <button type="button" class="tool-page-button tool-page-button-quiet" :disabled="!source && !reading && !fileError" @click="clear">
+          <button type="button" class="tool-page-button tool-page-button-quiet" :disabled="!source && !reading && !fileError" data-agent-id="clear" @click="clear">
             {{ t('common.clear') }}
           </button>
         </div>
@@ -215,7 +277,7 @@ onBeforeUnmount(() => {
       </template>
       <template #output>
         <div class="tool-page-stage">
-          <button v-if="activeResult" type="button" class="tool-page-zoom qr-preview" :aria-label="copy.enlarge" @click="openPreview">
+          <button v-if="activeResult" :data-agent-id="current ? 'result' : undefined" v-bind="resultBinding" type="button" class="tool-page-zoom qr-preview" :aria-label="copy.enlarge" @click="openPreview">
             <ImageLoader :src="activeResult.previewUrl" :alt="copy.previewAlt" fit="contain" />
           </button>
           <div v-else class="tool-page-placeholder">
@@ -227,10 +289,10 @@ onBeforeUnmount(() => {
       </template>
       <template #output-meta>
         <div class="qr-actions">
-          <button type="button" class="tool-page-button tool-page-button-primary" :disabled="!activeResult" @click="download('png')">
+          <button type="button" class="tool-page-button tool-page-button-primary" :data-agent-id="current ? 'download-png' : undefined" v-bind="resultBinding" :disabled="!activeResult || (isAgentMode && !current)" @click="download('png')">
             <UIcon name="i-lucide-download" aria-hidden="true" />{{ copy.downloadPng }}
           </button>
-          <button type="button" class="tool-page-button tool-page-button-quiet" :disabled="!activeResult" @click="download('svg')">
+          <button type="button" class="tool-page-button tool-page-button-quiet" :data-agent-id="current ? 'download-svg' : undefined" v-bind="resultBinding" :disabled="!activeResult || (isAgentMode && !current)" @click="download('svg')">
             {{ copy.downloadSvg }}
           </button>
         </div>
@@ -247,7 +309,7 @@ onBeforeUnmount(() => {
       </template>
     </TransformToolLayout>
 
-    <section class="qr-guide">
+    <section v-if="!isAgentMode" class="qr-guide">
       <h2>{{ content.howTitle }}</h2>
       <ol><li v-for="step in content.steps" :key="step">{{ step }}</li></ol>
       <h2>{{ content.inputsTitle }}</h2>
@@ -255,15 +317,15 @@ onBeforeUnmount(() => {
       <h2>{{ content.formatsTitle }}</h2>
       <p>{{ content.formatsBody }}</p>
     </section>
-    <ToolsFacts id="qr-generator" :omit="['how']" />
-    <section class="qr-guide">
+    <ToolsFacts v-if="!isAgentMode" id="qr-generator" :omit="['how']" />
+    <section v-if="!isAgentMode" class="qr-guide">
       <h2>{{ content.faqTitle }}</h2>
       <details v-for="item in content.faq" :key="item.question">
         <summary>{{ item.question }}</summary>
         <p>{{ item.answer }}</p>
       </details>
     </section>
-    <ToolsGuide id="qr-generator" />
+    <ToolsGuide v-if="!isAgentMode" id="qr-generator" />
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems" />
   </TransformToolPage>
 </template>

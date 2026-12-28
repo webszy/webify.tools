@@ -4,6 +4,11 @@ export const FAVICON_MAX_SVG_BYTES = 1024 * 1024
 export const FAVICON_MAX_PIXELS = 16_000_000
 export const FAVICON_MAX_SIDE = 8192
 export const MASKABLE_SAFE_RADIUS = 0.4
+export const ICO_SIZES = [16, 32, 48] as const
+export const FAVICON_PADDING = { min: 0, max: 30, step: 1, default: 10 } as const
+export const FAVICON_NAME_LIMITS = { name: 120, shortName: 40 } as const
+export const defaultManifest = { name: '', shortName: '', themeColor: '#ffffff', backgroundColor: '#ffffff' }
+export const FAVICON_SVG_LIMITS = { maxElements: 1500, maxDepth: 32, maxStyleLength: 32_768 } as const
 
 export const iconSizes = {
   'favicon-16x16.png': 16,
@@ -32,7 +37,7 @@ export interface ManifestSettings {
 
 export const defaultIconSettings: IconSettings = {
   fit: 'contain',
-  padding: 10,
+  padding: FAVICON_PADDING.default,
   background: 'transparent',
   color: '#ffffff',
 }
@@ -56,7 +61,7 @@ export function iconBackground(settings: IconSettings, kind: IconKind) {
 }
 
 export function iconPlacement(width: number, height: number, size: number, settings: IconSettings, kind: IconKind) {
-  const padding = Number.isFinite(settings.padding) ? Math.max(0, Math.min(settings.padding, 30)) / 100 : 0.1
+  const padding = Number.isFinite(settings.padding) ? Math.max(FAVICON_PADDING.min, Math.min(settings.padding, FAVICON_PADDING.max)) / 100 : FAVICON_PADDING.default / 100
   const inset = size * padding
   const side = size - inset * 2
   const cover = kind === 'regular' && settings.fit === 'cover'

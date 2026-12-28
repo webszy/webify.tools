@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import { agentContractVersion, type AgentErrorCode, type AgentToolState } from '~/agent/contract'
 import SpriteLightingPreview from '~/components/image/SpriteLightingPreview.vue'
 import { useSpriteNormalMap } from '~/composables/useSpriteNormalMap'
 import TransformToolPage from '~/components/tools/TransformToolPage.vue'
-import { MAX_SPRITE_BYTES, normalSliders } from '~/processing/sprite-normal-map/settings'
+import { MAX_SPRITE_BYTES, NORMAL_SLIDER_STEP, normalSliders } from '~/processing/sprite-normal-map/settings'
 
 definePageMeta({ layout: 'default', key: 'sprite-normal-map-generator' })
 const id = 'sprite-normal-map-generator'
@@ -12,8 +13,51 @@ const category = useCategoryCopy('image-tools')
 const copy = computed(() => messages.value.pages.spriteNormals)
 usePageSeo({ title: () => tool.value.seoTitle, description: () => tool.value.seoDescription })
 
-const { source, output, settings, sheet, frameWidth, frameHeight, reading, generating, error, settingsError,
-  select, clear, resetSettings, schedule, canDownload, download } = useSpriteNormalMap()
+const { source, output, settings, sheet, frame, frameWidth, frameHeight, reading, generating, error, settingsError,
+  selection, executionId, execution, select, clear, resetSettings, schedule, canDownload, download } = useSpriteNormalMap()
+
+const { mode, isAgentMode } = useAgentMode()
+const mounted = ref(false)
+onMounted(() => { mounted.value = true })
+useAgentDocument(clear)
+const agentError = computed<AgentErrorCode | undefined>(() => {
+  if (error.value === 'downloadFailed') return 'download_start_failed'
+  if (error.value === 'animated' || error.value === 'staticPng') return 'unsupported_format'
+  if (error.value === 'generationFailed' || error.value === 'wasmUnavailable') return 'processing_failed'
+  return error.value || settingsError.value ? 'invalid_input' : undefined
+})
+const agentState = computed<AgentToolState>(() => {
+  if (!mounted.value) return 'mounting'
+  if (reading.value) return 'reading'
+  if (agentError.value) return 'error'
+  if (!source.value) return 'idle'
+  if (generating.value) return 'processing'
+  return canDownload.value ? 'completed' : 'stale'
+})
+const current = computed(() => agentState.value === 'completed')
+const resultBinding = computed(() => {
+  if (!current.value || !output.value || !source.value) return {}
+  const { task, png, color, metadata } = output.value
+  const { strength, detail, smoothing, volume, directx, frame_width, frame_height } = task.options
+  return {
+    'data-agent-input-revision': task.revision,
+    'data-agent-execution-id': task.id,
+    'data-agent-applied-strength': strength,
+    'data-agent-applied-detail': detail,
+    'data-agent-applied-smoothing': smoothing,
+    'data-agent-applied-volume': volume,
+    'data-agent-applied-directx': directx,
+    'data-agent-applied-sheet': !!frame_width,
+    'data-agent-applied-frame-width': frame_width,
+    'data-agent-applied-frame-height': frame_height,
+    'data-agent-applied-columns': frame_width && source.value.width / frame_width,
+    'data-agent-applied-rows': frame_height && source.value.height / frame_height,
+    'data-agent-normal-bytes': png.size,
+    'data-agent-color-bytes': color?.size,
+    'data-agent-frames-bytes': metadata?.size,
+    'data-agent-outcome': frame_width ? 'sprite_sheet' : 'normal_map',
+  }
+})
 
 const accept = 'image/png,.png'
 const picker = useTemplateRef<HTMLElement>('picker')
@@ -73,9 +117,34 @@ async function removeImage() {
 </script>
 
 <template>
-  <TransformToolPage :title="copy.heading" :description="tool.description" :category-name="category.name" category-path="/image-tools">
+  <TransformToolPage
+    :title="copy.heading" :description="tool.description" :category-name="category.name" category-path="/image-tools"
+    data-agent-tool="sprite-normal-map-generator"
+    :data-agent-version="agentContractVersion"
+    :data-agent-mode="mode"
+    :data-agent-state="agentState"
+    :data-agent-error="agentError"
+    :data-agent-input-revision="selection"
+    :data-agent-execution-id="executionId"
+    :data-agent-execution-revision="execution?.revision"
+    :data-agent-input-type="source ? 'image/png' : undefined"
+    :data-agent-input-width="source?.width"
+    :data-agent-input-height="source?.height"
+    :data-agent-effective-strength="source && settings.strength"
+    :data-agent-effective-detail="source && settings.detail"
+    :data-agent-effective-smoothing="source && settings.smoothing"
+    :data-agent-effective-volume="source && settings.volume"
+    :data-agent-effective-directx="source && settings.directx"
+    :data-agent-effective-sheet="source && sheet"
+    :data-agent-effective-frame-width="frame?.frame_width"
+    :data-agent-effective-frame-height="frame?.frame_height"
+    :data-agent-effective-columns="frame && source ? source.width / frame.frame_width : undefined"
+    :data-agent-effective-rows="frame && source ? source.height / frame.frame_height : undefined"
+    v-bind="resultBinding"
+  >
     <div v-if="!source" ref="picker" class="sprite-entry">
       <FilePicker
+        :agent-ids="{ input: 'source-file', trigger: 'choose-file' }"
         :accept="accept"
         :max-file-size="MAX_SPRITE_BYTES"
         :primary-text="copy.drop"
@@ -98,11 +167,11 @@ async function removeImage() {
           </span>
         </div>
         <div class="sprite-actions">
-          <input ref="replacement" hidden type="file" :accept="accept" @change="replaceImage">
-          <button type="button" class="tool-page-button tool-page-button-quiet" @click="replacement?.click()">
+          <input ref="replacement" data-agent-id="replace-input" hidden type="file" :accept="accept" @change="replaceImage">
+          <button type="button" data-agent-id="replace" class="tool-page-button tool-page-button-quiet" @click="replacement?.click()">
             {{ t('common.replaceImage') }}
           </button>
-          <button type="button" class="tool-page-button tool-page-button-quiet" @click="removeImage">
+          <button type="button" data-agent-id="remove" class="tool-page-button tool-page-button-quiet" @click="removeImage">
             {{ copy.remove }}
           </button>
         </div>
@@ -112,7 +181,7 @@ async function removeImage() {
         <div class="sprite-previews">
           <label class="sprite-zoom">
             {{ copy.zoom }}
-            <select v-model.number="zoom">
+            <select v-model.number="zoom" data-agent-id="zoom">
               <option :value="0">{{ copy.fit }}</option>
               <option v-for="scale in [1, 2, 4]" :key="scale" :value="scale">
                 {{ scale.toLocaleString(htmlLang, { style: 'percent' }) }}
@@ -130,7 +199,7 @@ async function removeImage() {
           <section class="sprite-panel">
             <h2>{{ copy.normal }}</h2>
             <div class="sprite-stage">
-              <div v-if="output" class="sprite-pixels" :style="pixelStyle">
+              <div v-if="output" :data-agent-id="current ? 'result' : undefined" v-bind="resultBinding" class="sprite-pixels" :style="pixelStyle">
                 <ImageLoader :src="output.url" :alt="copy.normal" />
               </div>
               <p v-else class="sprite-placeholder">{{ copy.awaitingMap }}</p>
@@ -143,7 +212,7 @@ async function removeImage() {
                 v-if="output"
                 :file="source.file"
                 :normal="output.png"
-                :directx="output.directx"
+                :directx="output.task.options.directx"
                 :width="source.width"
                 :height="source.height"
                 :display-width="pixelSize.width"
@@ -158,42 +227,42 @@ async function removeImage() {
           <h2>{{ copy.settings }}</h2>
           <label v-for="{ key, min, max } in normalSliders" :key="key" class="sprite-control">
             <span>{{ copy[key] }} <span class="sprite-value">{{ localeNumber.format(settings[key]) }}</span></span>
-            <input v-model.number="settings[key]" type="range" :min="min" :max="max" step="0.05">
+            <input v-model.number="settings[key]" :data-agent-id="key" type="range" :min="min" :max="max" :step="NORMAL_SLIDER_STEP">
           </label>
           <label class="sprite-control">
             {{ copy.format }}
-            <select v-model="settings.directx">
+            <select v-model="settings.directx" data-agent-id="directx">
               <option :value="false">OpenGL</option>
               <option :value="true">DirectX</option>
             </select>
           </label>
           <fieldset class="sprite-sheet">
             <legend>
-              <label><input v-model="sheet" type="checkbox"> {{ copy.sheet }}</label>
+              <label><input v-model="sheet" data-agent-id="sheet" type="checkbox"> {{ copy.sheet }}</label>
             </legend>
             <div v-if="sheet" class="sprite-frames">
               <label class="sprite-control">
                 {{ copy.frameWidth }}
-                <input v-model="frameWidth" type="text" inputmode="numeric" :aria-invalid="settingsError === 'frameGrid'">
+                <input v-model="frameWidth" data-agent-id="frame-width" type="text" inputmode="numeric" :aria-invalid="settingsError === 'frameGrid'">
               </label>
               <label class="sprite-control">
                 {{ copy.frameHeight }}
-                <input v-model="frameHeight" type="text" inputmode="numeric" :aria-invalid="settingsError === 'frameGrid'">
+                <input v-model="frameHeight" data-agent-id="frame-height" type="text" inputmode="numeric" :aria-invalid="settingsError === 'frameGrid'">
               </label>
             </div>
           </fieldset>
           <p v-if="settingsError || error" class="sprite-error" role="alert">{{ t(`pages.spriteNormals.${settingsError || error}`) }}</p>
-          <button v-if="error && error !== 'downloadFailed' && !settingsError" type="button" class="tool-page-button tool-page-button-quiet" @click="schedule(0)">
+          <button v-if="error && error !== 'downloadFailed' && !settingsError" type="button" data-agent-id="retry" class="tool-page-button tool-page-button-quiet" @click="schedule(0)">
             {{ t('common.tryAgain') }}
           </button>
-          <button type="button" class="tool-page-button tool-page-button-quiet" @click="resetSettings">{{ copy.reset }}</button>
-          <button type="button" class="tool-page-button tool-page-button-primary" :disabled="!canDownload" @click="download('normal.png')">
+          <button type="button" data-agent-id="reset" class="tool-page-button tool-page-button-quiet" @click="resetSettings">{{ copy.reset }}</button>
+          <button type="button" :data-agent-id="current ? 'download-normal' : undefined" v-bind="resultBinding" class="tool-page-button tool-page-button-primary" :disabled="!canDownload" @click="download('normal.png')">
             <UIcon name="i-lucide-download" aria-hidden="true" />
             {{ output?.color ? copy.downloadAtlas : copy.downloadNormal }}
           </button>
           <template v-if="output?.color">
-            <button type="button" class="tool-page-button tool-page-button-quiet" :disabled="!canDownload" @click="download('color.png')">{{ copy.downloadColor }}</button>
-            <button type="button" class="tool-page-button tool-page-button-quiet" :disabled="!canDownload" @click="download('frames.json')">{{ copy.downloadFrames }}</button>
+            <button type="button" :data-agent-id="current ? 'download-color' : undefined" v-bind="resultBinding" class="tool-page-button tool-page-button-quiet" :disabled="!canDownload" @click="download('color.png')">{{ copy.downloadColor }}</button>
+            <button type="button" :data-agent-id="current ? 'download-frames' : undefined" v-bind="resultBinding" class="tool-page-button tool-page-button-quiet" :disabled="!canDownload" @click="download('frames.json')">{{ copy.downloadFrames }}</button>
           </template>
           <p class="sprite-local">{{ copy.local }}</p>
         </section>
@@ -201,8 +270,8 @@ async function removeImage() {
     </section>
     <p class="sprite-status" role="status">{{ status }}</p>
 
-    <ToolsFacts :id="id" :omit="['how']" />
-    <div class="sprite-guide">
+    <ToolsFacts v-if="!isAgentMode" :id="id" :omit="['how']" />
+    <div v-if="!isAgentMode" class="sprite-guide">
       <section>
         <h2>{{ copy.aboutTitle }}</h2>
         <p>{{ copy.about }}</p>
@@ -226,7 +295,7 @@ async function removeImage() {
         </details>
       </section>
     </div>
-    <ToolsGuide :id="id" :related-title="copy.related" />
+    <ToolsGuide v-if="!isAgentMode" :id="id" :related-title="copy.related" />
   </TransformToolPage>
 </template>
 

@@ -1,0 +1,386 @@
+{
+  "schemaVersion": "9",
+  "recipeVersion": "1.0.0",
+  "toolId": "video-frame-extractor",
+  "contractVersion": "1",
+  "executionMode": "local-browser",
+  "page": {
+    "path": "/en/video-tools/video-frame-extractor",
+    "locale": "en",
+    "locales": [
+      "en",
+      "zh-cn",
+      "zh-tw",
+      "ja",
+      "es"
+    ],
+    "mode": "agent"
+  },
+  "requiredCapabilities": [
+    "isolatedLocalBrowser",
+    "restrictedNetwork",
+    "authorizedFileSelection",
+    "domAttributes",
+    "formControls",
+    "downloadEvents",
+    "exclusiveLocalSave",
+    "fileReadBack",
+    "imageDecode",
+    "videoDecode",
+    "boundedWait",
+    "cancelOperation",
+    "stagedDownload",
+    "sourcePixelComparison",
+    "jpegVerification",
+    "artifactGroup",
+    "zipStructure"
+  ],
+  "inputs": {
+    "file": {
+      "type": "authorizedLocalFile",
+      "count": 1,
+      "minBytes": 1,
+      "browserDecodable": true,
+      "duration": "finitePositiveSeconds",
+      "mimeTypes": [
+        "video/*"
+      ],
+      "automaticExtraction": {
+        "mode": "count",
+        "frameCount": 10
+      }
+    }
+  },
+  "parameters": {
+    "mode": {
+      "type": "enum",
+      "options": [
+        {
+          "value": "count",
+          "target": "mode-count",
+          "readBack": "option-mode-count"
+        },
+        {
+          "value": "interval",
+          "target": "mode-interval",
+          "readBack": "option-mode-interval"
+        }
+      ],
+      "default": "count"
+    },
+    "frameCount": {
+      "type": "integer",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "default": 10,
+      "when": "count"
+    },
+    "intervalSeconds": {
+      "type": "decimal",
+      "min": 0.1,
+      "step": 0.1,
+      "precision": 1,
+      "default": 1,
+      "unit": "seconds",
+      "when": "interval"
+    },
+    "output": {
+      "type": "enum",
+      "options": [
+        "frames",
+        "zip"
+      ],
+      "required": true
+    },
+    "positions": {
+      "type": "list",
+      "when": "frames",
+      "min": 1,
+      "max": "plannedCount",
+      "minCount": 1,
+      "maxCount": 100,
+      "unique": true,
+      "order": "requested"
+    }
+  },
+  "steps": [
+    {
+      "action": "check_permissions",
+      "input": "file",
+      "output": "separateDirectory",
+      "budgets": [
+        "bytes",
+        "pixels",
+        "time",
+        "outputBytes",
+        "durationMs",
+        "sampleCount",
+        "expandedBytes"
+      ],
+      "require": [
+        "authorizeAutomaticExtraction",
+        "selectOutput",
+        "authorizeRequestedMembers"
+      ]
+    },
+    {
+      "action": "navigate",
+      "redirects": false,
+      "timeoutMs": 45000
+    },
+    {
+      "action": "wait_for",
+      "state": "idle",
+      "require": [
+        "uniqueRoot",
+        "knownVersion",
+        "agentMode",
+        "noResult",
+        "noServiceWorkerController",
+        "noServiceWorkerRegistration",
+        "emptyCacheStorage"
+      ],
+      "remember": [
+        "workspace",
+        "inputRevision",
+        "executionId"
+      ],
+      "timeoutMs": 30000
+    },
+    {
+      "action": "select_files",
+      "target": "source-file",
+      "input": "file"
+    },
+    {
+      "action": "wait_for",
+      "state": "completed",
+      "whileState": [
+        "reading",
+        "processing"
+      ],
+      "cancelTarget": "cancel",
+      "timeoutMs": 180000,
+      "require": [
+        "nextInputRevision",
+        "nextExecutionId",
+        "matchingExecutionRevision",
+        "matchingDimensions",
+        "matchingDuration",
+        "automaticDefaults"
+      ],
+      "cancelWhile": "processing",
+      "remember": [
+        "inputWidth",
+        "inputHeight",
+        "durationSeconds",
+        "executionId"
+      ]
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "mode",
+      "commit": "clickOption"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "frameCount",
+      "target": "count",
+      "when": "count",
+      "commit": "fill"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "intervalSeconds",
+      "target": "interval",
+      "when": "interval",
+      "commit": "fill"
+    },
+    {
+      "action": "verify",
+      "readBack": [
+        "effectiveMode",
+        "plannedCount"
+      ],
+      "whenApplicable": [
+        "effectiveFrameCount",
+        "effectiveIntervalSeconds"
+      ],
+      "require": [
+        "confirmedParameters",
+        "sameInputRevision",
+        "authorizedSamplePlan"
+      ],
+      "identicalDefaults": "reuseAutomaticResult"
+    },
+    {
+      "action": "click",
+      "target": "submit",
+      "count": 1,
+      "require": [
+        "sameInputRevision",
+        "sameExecutionId",
+        "confirmedParameters"
+      ],
+      "when": "changedSelection"
+    },
+    {
+      "action": "wait_for",
+      "state": "completed",
+      "whileState": "processing",
+      "cancelTarget": "cancel",
+      "timeoutMs": 180000,
+      "require": [
+        "sameInputRevision",
+        "nextExecutionId",
+        "matchingExecutionRevision",
+        "confirmedParameters",
+        "matchingAppliedParameters"
+      ],
+      "when": "changedSelection"
+    },
+    {
+      "action": "verify",
+      "targets": [
+        "result"
+      ],
+      "matchRoot": [
+        "inputRevision",
+        "executionId",
+        "outputCount",
+        "outputBytes",
+        "outcome",
+        "appliedMode",
+        "appliedTrigger"
+      ],
+      "whenApplicable": [
+        "appliedFrameCount",
+        "appliedIntervalSeconds"
+      ],
+      "require": [
+        "matchingAppliedParameters",
+        "matchingSampleTimes",
+        "matchingPlannedCount",
+        "requestedMembersOnly"
+      ],
+      "memberReadBack": [
+        "position",
+        "timestampSeconds",
+        "memberBytes"
+      ]
+    },
+    {
+      "action": "download",
+      "target": "download-{position}",
+      "recheckCurrentResult": true,
+      "listenBeforeClick": true,
+      "count": 1,
+      "timeoutMs": 30000,
+      "when": "frames",
+      "per": "requestedMember"
+    },
+    {
+      "action": "download",
+      "target": "download-zip",
+      "recheckCurrentResult": true,
+      "listenBeforeClick": true,
+      "count": 1,
+      "timeoutMs": 30000,
+      "when": "zip",
+      "require": [
+        "allFramesAuthorized"
+      ]
+    },
+    {
+      "action": "verify_file",
+      "require": [
+        "downloadCompleted",
+        "exclusiveSave",
+        "diskReadBack",
+        "matchingSignature",
+        "matchingMime",
+        "decodedDimensions",
+        "sourceIntact",
+        "matchingOutputBytes",
+        "matchingSampleTimes",
+        "matchingSourcePixels",
+        "exactRequestedSet",
+        "sameExecutionId",
+        "crossArtifactConsistency",
+        "totalOutputBudget",
+        "zipStructureIfArchive",
+        "matchingFrameNamesAndOrderIfArchive"
+      ]
+    }
+  ],
+  "output": {
+    "type": "local-file",
+    "count": "requestedMembersOrOneZip",
+    "members": {
+      "kind": "frame-{position}",
+      "target": "download-{position}",
+      "minCount": 1,
+      "maxCount": 100,
+      "mimeType": "image/jpeg"
+    },
+    "overwrite": false,
+    "outcome": "frames",
+    "maxTotalBytes": 67108864,
+    "sameExecution": true,
+    "beforeSave": "verifyEntireGroup",
+    "partialSave": "reportAndStop",
+    "frameAccurate": false,
+    "sourceDimensions": true,
+    "quality": 0.92,
+    "maxFrames": 100,
+    "sampling": {
+      "count": "evenlySpacedZeroThroughLast",
+      "one": "midpoint",
+      "interval": "multiplesFromZeroThroughLast",
+      "last": "durationMinusSmallerOfOneMillisecondOrOneThousandthDuration"
+    },
+    "archive": {
+      "compression": "store",
+      "maxExpandedBytes": 67108864,
+      "maxMembers": 100,
+      "nested": false,
+      "order": "ascendingPosition",
+      "filenames": "frame-NNN-[HHh]MMmSSsmmm.jpg",
+      "timestampRounding": "nearestMillisecond"
+    }
+  },
+  "stopOn": [
+    "permission_denied",
+    "missing_host_capability",
+    "resource_limit",
+    "invalid_recipe",
+    "unsupported_schema_version",
+    "unsupported_recipe_version",
+    "unsupported_tool",
+    "unsupported_locale",
+    "contract_version_mismatch",
+    "agent_mode_mismatch",
+    "unexpected_navigation",
+    "unexpected_network_request",
+    "ambiguous_target",
+    "invalid_input",
+    "parameter_mismatch",
+    "input_revision_changed",
+    "execution_mismatch",
+    "stale_result",
+    "cancelled",
+    "timeout",
+    "processing_failed",
+    "download_failed",
+    "output_collision",
+    "output_verification_failed"
+  ],
+  "onStop": {
+    "cancelIfProcessing": true,
+    "releaseTemporaryFiles": true,
+    "closeIsolatedContext": true,
+    "retry": false,
+    "deliver": false
+  }
+}

@@ -1,0 +1,10 @@
+export const MIB = 1024 * 1024
+export const PDF_BYTES = 50 * MIB
+export const PDF_PAGES = 100
+export const IMAGE_COUNT = 20
+export const IMAGE_BATCH_BYTES = 80 * MIB
+export const IMAGE_BATCH_PIXELS = 40_000_000
+export const OUTPUT_BYTES = 128 * MIB
+export const PDF_DPI = { standard: 150, high: 216, print: 300 } as const
+export const MAX_RASTER_SIDE = 4096
+export const MAX_RASTER_PIXELS = 14_000_000

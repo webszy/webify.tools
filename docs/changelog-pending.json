@@ -23,6 +23,46 @@
       "description": "Automated checks now compare recipes with page controls, processing limits, and output requirements. All six locally verified recipes keep their existing inputs and outputs.",
       "url": "/mcp",
       "type": "improved"
+    },
+    {
+      "id": "webify-mcp-special-image-formats",
+      "date": null,
+      "title": "Verified Webify MCP recipes for HEIC to JPG and slimdeer locally",
+      "description": "The HEIC recipe checks which image is converted and verifies its orientation. The slimdeer recipe checks JPEG and PNG output, compares APNG frames, timing and loop counts, and verifies that an unchanged file matches the original byte for byte.",
+      "url": "/mcp",
+      "type": "improved"
+    },
+    {
+      "id": "webify-mcp-sprite-favicon-svg",
+      "date": null,
+      "title": "Verified Webify MCP recipes for three more image tools locally",
+      "description": "The Sprite Normal Map Generator recipe checks that requested files come from the same run. The Favicon Generator recipe verifies ZIP contents and icon references. The SVG Optimizer recipe checks the exported SVG without running scripts or following links.",
+      "url": "/mcp",
+      "type": "improved"
+    },
+    {
+      "id": "webify-mcp-document-tools",
+      "date": null,
+      "title": "Verified Webify MCP recipes for seven document tools locally",
+      "description": "Image to PDF and three print tools now have recipes that check image order and page layout. Split PDF and PDF to Image verify requested pages across separate files and ZIP archives. Markdown to HTML checks fragments and full documents without running scripts or loading external resources.",
+      "url": "/mcp",
+      "type": "improved"
+    },
+    {
+      "id": "webify-mcp-metadata-text-calculator",
+      "date": null,
+      "title": "Verified Webify MCP recipes for five more tools locally",
+      "description": "Remove Metadata checks which image metadata was removed or preserved. Word Counter and File Word Counter report selected statistics. QR Generator verifies PNG and SVG codes by decoding them offline. Local LLM Hardware Calculator estimates memory needs or lists models that fit a given hardware configuration.",
+      "url": "/mcp",
+      "type": "improved"
+    },
+    {
+      "id": "webify-mcp-video-tools",
+      "date": null,
+      "title": "Verified Webify MCP recipes for five video tools locally",
+      "description": "Remove Audio from Video now clears the previous download if a replacement file is invalid. Video Contact Sheet Generator and Video Frame Extractor recipes verify sampled images and ZIP contents where applicable. Increase Video Volume and Decrease Video Volume recipes check loudness and true peak before delivery.",
+      "url": "/mcp",
+      "type": "improved"
     }
   ],
   "tokenRecords": [
@@ -69,6 +109,81 @@
         "input": 12232355,
         "output": 59369,
         "cached": 11902386
+      }
+    },
+    {
+      "id": "codex-mcp-phase824-special-image-formats-20261227",
+      "entryIds": [
+        "webify-mcp-special-image-formats"
+      ],
+      "agent": "Codex",
+      "model": "gpt-6.3-astra",
+      "reasoningEffort": "ultra",
+      "source": "Codex token_usage_record (main session and 3 subagents)",
+      "tokens": {
+        "input": 42530878,
+        "output": 85230,
+        "cached": 41962278
+      }
+    },
+    {
+      "id": "codex-mcp-phase825-multi-artifact-20261227",
+      "entryIds": [
+        "webify-mcp-sprite-favicon-svg"
+      ],
+      "agent": "Codex",
+      "model": "gpt-6.3-astra",
+      "reasoningEffort": "ultra",
+      "source": "Codex token_usage_record (main session and 3 subagents)",
+      "tokens": {
+        "input": 38336175,
+        "output": 101505,
+        "cached": 37580294
+      }
+    },
+    {
+      "id": "codex-mcp-phase83-document-tools-20261227",
+      "entryIds": [
+        "webify-mcp-document-tools"
+      ],
+      "agent": "Codex",
+      "model": "gpt-6.3-astra",
+      "reasoningEffort": "ultra",
+      "source": "Codex token_usage_record (main session and 3 subagents)",
+      "tokens": {
+        "input": 61587255,
+        "output": 148460,
+        "cached": 60701213
+      }
+    },
+    {
+      "id": "codex-mcp-phase84-metadata-text-calculator-20261227",
+      "entryIds": [
+        "webify-mcp-metadata-text-calculator"
+      ],
+      "agent": "Codex",
+      "model": "gpt-6.3-astra",
+      "reasoningEffort": "ultra",
+      "source": "Codex token_usage_record (main session and 3 subagents)",
+      "tokens": {
+        "input": 81711374,
+        "output": 156460,
+        "cached": 80824994
+      }
+    },
+    {
+      "id": "codex-mcp-phase85-video-tools-20261227",
+      "entryIds": [
+        "webify-mcp-video-tools"
+      ],
+      "agent": "Codex",
+      "model": "gpt-6.3-astra",
+      "reasoningEffort": "ultra",
+      "source": "Codex token_usage_record (main session and 3 subagents)",
+      "tokens": {
+        "input": 44039126,
+        "output": 101388,
+        "cached": 43390862
       }
     }
   ]

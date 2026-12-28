@@ -28,6 +28,7 @@ function checkServerPage(doc, { code, htmlLang }, messages, cards) {
   assert.equal(doc.querySelector('link[rel="canonical"]').href, canonicalOrigin() + localized)
   assert.deepEqual([...doc.querySelectorAll('link[hreflang]')].map(({ hreflang, href }) => ({ hreflang, href })),
     localeAlternates(canonicalOrigin(), '/mcp'))
+  assert.equal(doc.querySelector(`header nav a[href="${localized}"][aria-current="page"]`).textContent.trim(), 'MCP')
   assert.equal(doc.querySelector(`footer a[href="${localized}"]`).textContent.trim(), 'Webify MCP')
   const article = doc.querySelector('article.mcp-page')
   const text = selector => article.querySelector(selector).textContent.replace(/\s+/g, ' ').trim()
@@ -121,6 +122,7 @@ try {
         return Math.max(document.documentElement.scrollWidth - innerWidth, ...Array.from(elements, el => el.scrollWidth - el.clientWidth))
       })
       assert.ok(overflow <= 0, `${code} ${width}px overflows by ${overflow}px`)
+      await page.locator(`header nav a[href="${path}"]`).click({ trial: true })
       await page.locator('[data-copy-prompt]').click({ trial: true })
       report.layouts.push({ code, width, overflow })
       if (width === 1440 || width === 390) {

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { agentContractVersion, type AgentToolState } from '~/agent/contract'
 import TransformToolLayout from '~/components/tools/TransformToolLayout.vue'
 import TransformToolPage from '~/components/tools/TransformToolPage.vue'
 import { ProcessingError } from '~/processing/errors'
@@ -9,6 +10,7 @@ import { pageCanonicalUrl } from '~/utils/locale-seo'
 import { serializeStructuredData } from '~/utils/structured-data'
 
 const { t, tp, locale, htmlLang, messages } = useI18n()
+const { isAgentMode, mode } = useAgentMode()
 const tool = computed(() => messages.value.tools['markdown-to-html'])
 const category = useCategoryCopy('document-tools')
 const content = computed(() => tool.value.content)
@@ -21,7 +23,7 @@ const faqId = 'markdown-to-html-faq'
 
 usePageSeo({ title: () => tool.value.seoTitle, description: () => tool.value.seoDescription })
 useHead(() => ({
-  script: [{
+  script: isAgentMode.value ? [] : [{
     key: faqId,
     type: 'application/ld+json',
     textContent: serializeStructuredData({
@@ -53,7 +55,13 @@ type FileError = 'type' | 'size' | 'count' | 'read'
 type OutputError = 'size' | 'convert'
 type ActionError = 'copy' | 'download'
 
-const markdown = ref(ui.value.example)
+const mounted = ref(false)
+const inputRevision = ref(0)
+const inputSource = ref<'file' | 'text'>()
+const executionId = ref(0)
+const executionRevision = ref<number>()
+const cancelled = ref(false)
+const markdown = ref(isAgentMode.value ? '' : ui.value.example)
 const html = ref('')
 const tab = ref('code')
 const filename = ref('')
@@ -63,7 +71,27 @@ const fileError = ref<FileError>()
 const outputError = ref<OutputError>()
 const actionError = ref<ActionError>()
 const editorField = useTemplateRef<HTMLTextAreaElement>('editorField')
-const canExport = computed(() => Boolean(html.value) && !updating.value && !reading.value)
+// Normal mode retains its example and the previous draft on failed replacement.
+// Only a successful conversion of this input is eligible for agent delivery.
+const current = computed(() => inputRevision.value > 0 && executionRevision.value === inputRevision.value
+  && !reading.value && !updating.value && !fileError.value && !outputError.value && !cancelled.value && Boolean(html.value))
+const canExport = computed(() => Boolean(html.value) && !updating.value && !reading.value && (!isAgentMode.value || current.value))
+const agentError = computed(() => fileError.value || outputError.value === 'size' ? 'invalid_input'
+  : outputError.value ? 'processing_failed' : actionError.value === 'download' ? 'download_start_failed' : undefined)
+const agentState = computed<AgentToolState>(() => {
+  if (!mounted.value) return 'mounting'
+  if (reading.value) return 'reading'
+  if (cancelled.value) return 'cancelled'
+  if (agentError.value) return 'error'
+  if (updating.value) return 'processing'
+  return current.value ? 'completed' : 'idle'
+})
+const resultBinding = computed(() => agentState.value === 'completed' ? {
+  'data-agent-input-revision': inputRevision.value,
+  'data-agent-input-source': inputSource.value,
+  'data-agent-execution-id': executionId.value,
+  'data-agent-outcome': 'html',
+} : {})
 const tabs = computed(() => [
   { label: ui.value.code, value: 'code', icon: 'i-lucide-code-xml' },
   { label: t('common.preview'), value: 'preview', icon: 'i-lucide-eye' },
@@ -96,12 +124,28 @@ function stopReading() {
   reading.value = false
 }
 
+function invalidate(source: 'file' | 'text') {
+  inputRevision.value++
+  inputSource.value = source
+  executionRevision.value = undefined
+  cancelled.value = false
+  if (isAgentMode.value) {
+    clearTimeout(conversionTimer)
+    updating.value = false
+    html.value = ''
+    outputError.value = undefined
+  }
+}
+
 function updateInput(value: string, name = '') {
+  if (!name) invalidate('text')
   stopReading()
   fileError.value = undefined
   actionError.value = undefined
   filename.value = name
   markdown.value = value
+  // A reselected file may have identical text but still needs its own result.
+  scheduleConversion(value)
 }
 
 const editor = computed({
@@ -113,6 +157,7 @@ async function openFile(files: File[]) {
   const file = files[0]
   if (!file) return
 
+  invalidate('file')
   const generation = ++readGeneration
   reading.value = true
   fileError.value = undefined
@@ -131,6 +176,7 @@ async function openFile(files: File[]) {
 
 function rejectFile({ code }: { code: 'type' | 'size' | 'count' }) {
   stopReading()
+  invalidate('file')
   fileError.value = code
 }
 
@@ -141,6 +187,7 @@ function changeEditor(value: string) {
 
 function cancelRead() {
   stopReading()
+  cancelled.value = true
   editorField.value?.focus({ preventScroll: true })
 }
 
@@ -173,7 +220,7 @@ function convert(source: string) {
   }
 }
 
-watch(markdown, (source) => {
+function scheduleConversion(source: string) {
   clearTimeout(conversionTimer)
   outputError.value = undefined
   if (!source) {
@@ -182,11 +229,13 @@ watch(markdown, (source) => {
     return
   }
   updating.value = true
+  executionRevision.value = inputRevision.value
+  executionId.value++
   conversionTimer = setTimeout(() => convert(source), 180)
-}, { flush: 'sync' })
+}
 
 watch(() => ui.value.example, (example, previous) => {
-  if (markdown.value === previous && !filename.value && !reading.value) updateInput(example)
+  if (!isAgentMode.value && markdown.value === previous && !filename.value && !reading.value) updateInput(example)
 })
 
 async function copyHtml() {
@@ -233,23 +282,45 @@ function downloadHtml() {
   }
 }
 
-onMounted(() => convert(markdown.value))
-onBeforeUnmount(() => {
+onMounted(() => {
+  if (isAgentMode.value) updating.value = false
+  else convert(markdown.value)
+  mounted.value = true
+})
+function dispose() {
+  mounted.value = false
   disposed = true
+  if (isAgentMode.value) {
+    executionRevision.value = undefined
+    inputSource.value = undefined
+    markdown.value = ''
+    html.value = ''
+    filename.value = ''
+  }
   stopReading()
   clearTimeout(conversionTimer)
   for (const url of downloadTimers.keys()) releaseDownload(url)
-})
+}
+useAgentDocument(dispose)
+onBeforeUnmount(dispose)
 </script>
 
 <template>
-  <TransformToolPage class="markdown-tool" :title="content.heading" :description="tool.description" :category-name="category.name" category-path="/document-tools">
+  <TransformToolPage
+    class="markdown-tool"
+    :title="content.heading" :description="tool.description" :category-name="category.name" category-path="/document-tools"
+    data-agent-tool="markdown-to-html" :data-agent-mode="mode" :data-agent-version="agentContractVersion"
+    :data-agent-state="agentState" :data-agent-error="agentError"
+    :data-agent-input-revision="inputRevision" :data-agent-input-source="inputSource"
+    :data-agent-execution-id="executionId" :data-agent-execution-revision="executionRevision"
+    :data-agent-view="tab" v-bind="resultBinding"
+  >
     <TransformToolLayout :input-label="ui.editor" :output-label="ui.output" :status="reading || updating ? 'processing' : html ? 'ready' : 'idle'" :animate-ready="false">
       <template #input>
-        <FilePicker class="markdown-editor" :accept="MARKDOWN_FILE_ACCEPT" :max-file-size="MARKDOWN_MAX_BYTES" @select="openFile" @invalid="rejectFile">
-          <template #trigger="{ choose }">
+        <FilePicker class="markdown-editor" :agent-ids="{ input: 'source-file', trigger: 'choose-file' }" :accept="MARKDOWN_FILE_ACCEPT" :max-file-size="MARKDOWN_MAX_BYTES" @select="openFile" @invalid="rejectFile">
+          <template #trigger="{ choose, agentId }">
             <div class="markdown-editor-actions">
-              <button type="button" class="tool-page-button tool-page-button-quiet markdown-open" @click="choose">
+              <button type="button" class="tool-page-button tool-page-button-quiet markdown-open" :data-agent-id="agentId" @click="choose">
                 <UIcon name="i-lucide-folder-open" aria-hidden="true" />{{ ui.openFile }}
               </button>
               <button type="button" class="tool-page-button tool-page-button-quiet" @click="changeEditor(ui.example)">
@@ -265,6 +336,7 @@ onBeforeUnmount(() => {
               :id="editorId"
               ref="editorField"
               v-model="editor"
+              data-agent-id="editor"
               class="markdown-source"
               :aria-describedby="`${editorId}-hint ${editorId}-keys`"
               :placeholder="ui.placeholder"
@@ -286,7 +358,7 @@ onBeforeUnmount(() => {
         <p :id="`${editorId}-hint`">{{ fileHint }}</p>
         <div v-if="reading" class="markdown-read-status">
           <p role="status">{{ ui.reading }}</p>
-          <button type="button" class="tool-page-button tool-page-button-quiet" @click="cancelRead">{{ t('common.cancel') }}</button>
+          <button type="button" class="tool-page-button tool-page-button-quiet" data-agent-id="cancel" @click="cancelRead">{{ t('common.cancel') }}</button>
         </div>
         <p v-if="fileError" class="markdown-error" role="alert">{{ errorMessage(fileError) }}</p>
       </template>
@@ -300,7 +372,7 @@ onBeforeUnmount(() => {
           :ui="{ root: 'gap-0', list: 'markdown-tab-list', trigger: 'markdown-tab', content: 'markdown-tab-panel' }"
         >
           <template #content="{ item }">
-            <pre v-if="item.value === 'code' && html" class="markdown-code" tabindex="0" dir="ltr"><code>{{ html }}</code></pre>
+            <pre v-if="item.value === 'code' && html" class="markdown-code" tabindex="0" dir="ltr"><code :data-agent-id="current ? 'result' : undefined" data-agent-field="html" v-bind="resultBinding">{{ html }}</code></pre>
             <iframe v-else-if="preview" class="markdown-preview" :srcdoc="preview" :title="ui.previewTitle" sandbox="" referrerpolicy="no-referrer" />
             <p v-else class="markdown-empty" :role="outputError ? 'alert' : 'status'">{{ outputMessage }}</p>
           </template>
@@ -312,7 +384,7 @@ onBeforeUnmount(() => {
           <button type="button" class="tool-page-button tool-page-button-quiet" :disabled="!canExport" @click="copyHtml">
             <UIcon name="i-lucide-copy" aria-hidden="true" />{{ ui.copy }}
           </button>
-          <button type="button" class="tool-page-button markdown-download" :disabled="!canExport" @click="downloadHtml">
+          <button type="button" class="tool-page-button markdown-download" :data-agent-id="current ? 'download-html' : undefined" v-bind="resultBinding" :disabled="!canExport" @click="downloadHtml">
             <UIcon name="i-lucide-download" aria-hidden="true" />{{ ui.download }}
           </button>
         </div>
@@ -322,16 +394,16 @@ onBeforeUnmount(() => {
       </template>
     </TransformToolLayout>
 
-    <ToolsFacts id="markdown-to-html" :omit="['how']" />
+    <ToolsFacts v-if="!isAgentMode" id="markdown-to-html" :omit="['how']" />
 
-    <section class="markdown-guide">
+    <section v-if="!isAgentMode" class="markdown-guide">
       <h2>{{ content.howTitle }}</h2>
       <ol class="markdown-steps">
         <li v-for="step in content.steps" :key="step">{{ step }}</li>
       </ol>
     </section>
 
-    <section class="markdown-guide">
+    <section v-if="!isAgentMode" class="markdown-guide">
       <h2>{{ content.syntaxTitle }}</h2>
       <table class="markdown-syntax">
         <thead>
@@ -351,7 +423,7 @@ onBeforeUnmount(() => {
       </table>
     </section>
 
-    <section :id="faqId" class="markdown-guide">
+    <section v-if="!isAgentMode" :id="faqId" class="markdown-guide">
       <h2>{{ content.faqTitle }}</h2>
       <dl class="markdown-faq">
         <div v-for="item in content.faq" :key="item.question">

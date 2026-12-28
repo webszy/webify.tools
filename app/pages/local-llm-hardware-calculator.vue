@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { agentContractVersion, type AgentToolState } from '~/agent/contract'
+import { estimateAttributes } from '~/agent/tools/llm-results'
 import ToolStory from '~/components/tools/ToolStory.vue'
 import { readLlmNumber } from '~/composables/useLocalLlmHardwareCalculator'
 import { fitBadge } from '~/composables/useLocalLlmMemoryFormat'
@@ -11,6 +13,7 @@ import {
 import { pageCanonicalUrl } from '~/utils/locale-seo'
 import { serializeStructuredData } from '~/utils/structured-data'
 
+const { mode: pageMode, isAgentMode } = useAgentMode()
 const id = 'local-llm-hardware-calculator'
 const faqId = `${id}-faq`
 const route = useRoute()
@@ -21,7 +24,7 @@ const tool = computed(() => messages.value.tools[id])
 const content = computed(() => tool.value.content)
 const { copy, columns, rowValues, formatMemory, formatNumber } = useLocalLlmMemoryFormat()
 usePageSeo({ title: () => tool.value.seoTitle, description: () => tool.value.seoDescription })
-useHead(() => ({
+if (!isAgentMode.value) useHead(() => ({
   script: [{
     key: faqId,
     type: 'application/ld+json',
@@ -116,6 +119,52 @@ function hardwareError(field: typeof hardwareFields[ keyof typeof hardwareFields
   return total !== null && reserve !== null && reserve > total ? copy.value.errors.reserve : undefined
 }
 
+// The calculator is synchronous. A revision identifies a configuration, not
+// a worker invocation. Do not retain the configuration as a serialized string.
+const revision = ref(0)
+watch([
+  mode, hardwareType, hardwareInputs, contextPreset, customContext, cacheSetting,
+  keyPrecision, valuePrecision, overheadPercent, selectedModel, selectedQuantization,
+  customBillions, customAttention, customArchitecture, ggufOverride,
+  search, quantizationFilter, fitFilter, sort,
+], () => { revision.value++ }, { flush: 'sync' })
+
+const validModel = computed(() => {
+  if (!estimate.value?.weight) return false
+  if (preset.value) return true
+  if (customBillions.value !== '') {
+    const n = readLlmNumber(customBillions.value)
+    if (!inRange(n, customParameterRange) || Math.round(n * 1e9) / 1e9 !== n) return false
+  }
+  return customAttention.value !== 'full' || architectureFields.every(({ key, range }) => {
+    const n = readLlmNumber(customArchitecture[key])
+    return inRange(n, range) && Number.isSafeInteger(n)
+  })
+})
+const agentState = computed<AgentToolState>(() => {
+  if (!ready.value) return 'mounting'
+  if (!validSettings.value || (mode.value === 'model' && !validModel.value)) return 'error'
+  return 'completed'
+})
+const current = computed(() => agentState.value === 'completed')
+const resultBinding = computed(() => current.value ? {
+  'data-agent-input-revision': revision.value,
+  'data-agent-execution-id': revision.value,
+  'data-agent-calculation-mode': mode.value,
+  'data-agent-outcome': mode.value === 'model' ? 'estimate' : results.value.length ? 'models' : 'empty',
+  'data-agent-result-count': mode.value === 'model' ? 1 : results.value.length,
+} : {})
+const modelBinding = computed(() => {
+  if (!current.value || mode.value !== 'model' || !estimate.value) return {}
+  const n = readLlmNumber(customBillions.value)
+  return estimateAttributes(estimate.value, selectedModel.value, selectedQuantization.value,
+    preset.value?.parameterCount ?? (n === null ? undefined : Math.round(n * 1e9)))
+})
+useAgentDocument(() => {
+  ready.value = false
+  search.value = ''
+})
+
 const resultsTable = useTemplateRef('resultsTable')
 const modelHeading = useTemplateRef<HTMLHeadingElement>('modelHeading')
 const copyState = ref<'copied' | 'copyError'>()
@@ -150,28 +199,39 @@ async function copyResults() {
 </script>
 
 <template>
-  <ToolsTransformToolPage class="llm-page" :title="tool.name" :description="tool.description" :category-name="category.name" category-path="/developer-tools">
+  <ToolsTransformToolPage
+    class="llm-page" :title="tool.name" :description="tool.description" :category-name="category.name" category-path="/developer-tools"
+    :data-agent-tool="id" :data-agent-mode="pageMode" :data-agent-version="agentContractVersion"
+    :data-agent-state="agentState" :data-agent-error="agentState === 'error' ? 'invalid_input' : undefined"
+    :data-agent-input-revision="revision" :data-agent-execution-id="revision" :data-agent-execution-revision="revision"
+    :data-agent-calculation-mode="mode" v-bind="resultBinding"
+  >
     <p class="llm-local"><UIcon name="i-lucide-lock-keyhole" aria-hidden="true" />{{ t('common.processedLocally') }}</p>
     <UTabs
-      v-model="mode" :items="tabs" :aria-label="copy.mode" color="neutral" size="lg"
+      v-model="mode" data-agent-id="mode" :data-agent-value="mode" :items="tabs" :aria-label="copy.mode" color="neutral" size="lg"
       :ui="{ list: 'grid grid-cols-2 w-full sm:w-fit self-start overflow-x-clip', trigger: 'min-h-10 min-w-0', label: 'whitespace-normal text-center wrap-break-word', content: 'min-w-0' }"
     >
+      <template #default="{ item }"><span :data-agent-option="item.value">{{ item.label }}</span></template>
       <template #content="{ item }">
         <div class="llm-workbench">
           <div class="llm-panel llm-inputs">
             <section v-if="item.value === 'model'" aria-labelledby="llm-model-settings">
               <h2 id="llm-model-settings" ref="modelHeading" tabindex="-1">{{ copy.modelConfig }}</h2>
               <UFormField :label="copy.preset">
-                <USelect v-model="selectedModel" :items="presetOptions" :ui="selectUi" class="llm-select" />
+                <USelect v-model="selectedModel" data-agent-id="selectedModel" :data-agent-value="selectedModel" :items="presetOptions" :ui="selectUi" class="llm-select">
+                  <template #item-label="{ item: option }"><span :data-agent-option="option.value">{{ option.label }}</span></template>
+                </USelect>
               </UFormField>
               <UFormField v-if="!preset" :label="copy.parametersInput" :error="rangeError(customBillions, customParameterRange, { optional: ggufOverride !== '' })">
-                <UInput v-model.number="customBillions" type="number" v-bind="customParameterRange" step="any" inputmode="decimal" class="w-full" />
+                <UInput v-model.number="customBillions" data-agent-id="customBillions" type="number" v-bind="customParameterRange" step="any" inputmode="decimal" class="w-full" />
               </UFormField>
               <UFormField :label="copy.quantization">
-                <USelect v-model="selectedQuantization" :items="[...(preset?.supportedQuantizations ?? weightQuantizations)]" :ui="selectUi" class="llm-select" />
+                <USelect v-model="selectedQuantization" data-agent-id="selectedQuantization" :data-agent-value="selectedQuantization" :items="[...(preset?.supportedQuantizations ?? weightQuantizations)]" :ui="selectUi" class="llm-select">
+                  <template #item-label="{ item: option }"><span :data-agent-option="option">{{ option }}</span></template>
+                </USelect>
               </UFormField>
               <UFormField :label="copy.override" :help="copy.overrideHelp" :error="rangeError(ggufOverride, limits.override, { optional: true })">
-                <UInput v-model="ggufOverride" inputmode="decimal" maxlength="32" autocomplete="off" class="w-full" />
+                <UInput v-model="ggufOverride" data-agent-id="ggufOverride" inputmode="decimal" maxlength="32" autocomplete="off" class="w-full" />
               </UFormField>
               <details class="llm-advanced" :open="!preset">
                 <summary>{{ copy.advanced }} · {{ copy.architecture }}</summary>
@@ -183,14 +243,16 @@ async function copyResults() {
                 </dl>
                 <div v-else class="llm-advanced-fields">
                   <UFormField :label="copy.attention">
-                    <USelect v-model="customAttention" :items="attentionOptions" :ui="selectUi" class="llm-select" />
+                    <USelect v-model="customAttention" data-agent-id="customAttention" :data-agent-value="customAttention" :items="attentionOptions" :ui="selectUi" class="llm-select">
+                      <template #item-label="{ item: option }"><span :data-agent-option="option.value">{{ option.label }}</span></template>
+                    </USelect>
                   </UFormField>
                   <template v-if="customAttention === 'full'">
                     <UFormField
                       v-for="field in architectureFields" :key="field.key" :label="copy[field.label]"
                       :error="rangeError(customArchitecture[field.key], field.range, { whole: true })"
                     >
-                      <UInput v-model.number="customArchitecture[field.key]" type="number" v-bind="field.range" step="1" inputmode="numeric" class="w-full" />
+                      <UInput v-model.number="customArchitecture[field.key]" :data-agent-id="field.key" type="number" v-bind="field.range" step="1" inputmode="numeric" class="w-full" />
                     </UFormField>
                   </template>
                 </div>
@@ -200,10 +262,12 @@ async function copyResults() {
             <section aria-labelledby="llm-hardware-settings">
               <h2 id="llm-hardware-settings">{{ copy.hardwareConfig }}</h2>
               <UFormField :label="copy.hardware">
-                <USelect v-model="hardwareType" :items="hardwareOptions" :ui="selectUi" class="llm-select" />
+                <USelect v-model="hardwareType" data-agent-id="hardwareType" :data-agent-value="hardwareType" :items="hardwareOptions" :ui="selectUi" class="llm-select">
+                  <template #item-label="{ item: option }"><span :data-agent-option="option.value">{{ option.label }}</span></template>
+                </USelect>
               </UFormField>
               <UFormField v-for="field in hardwareFields[hardwareType]" :key="field" :label="copy[field]" :error="hardwareError(field)">
-                <UInput v-model.number="hardwareInputs[field]" type="number" v-bind="limits.memory" step="any" inputmode="decimal" class="w-full" />
+                <UInput v-model.number="hardwareInputs[field]" :data-agent-id="field" type="number" v-bind="limits.memory" step="any" inputmode="decimal" class="w-full" />
               </UFormField>
               <p v-if="hardwareNote" class="llm-note">{{ hardwareNote }}</p>
             </section>
@@ -211,21 +275,29 @@ async function copyResults() {
             <section aria-labelledby="llm-inference-settings">
               <h2 id="llm-inference-settings">{{ copy.inference }}</h2>
               <UFormField :label="copy.context">
-                <USelect v-model="contextPreset" :items="contextOptions" :ui="selectUi" class="llm-select" />
+                <USelect v-model="contextPreset" data-agent-id="contextPreset" :data-agent-value="contextPreset" :items="contextOptions" :ui="selectUi" class="llm-select">
+                  <template #item-label="{ item: option }"><span :data-agent-option="option.value">{{ option.label }}</span></template>
+                </USelect>
               </UFormField>
               <UFormField v-if="contextPreset === 'custom'" :label="copy.customContext" :error="rangeError(customContext, limits.context, { whole: true })">
-                <UInput v-model.number="customContext" type="number" v-bind="limits.context" step="1" inputmode="numeric" class="w-full" />
+                <UInput v-model.number="customContext" data-agent-id="customContext" type="number" v-bind="limits.context" step="1" inputmode="numeric" class="w-full" />
               </UFormField>
               <UFormField v-if="item.value === 'hardware'" :label="copy.cache">
-                <USelect v-model="cacheSetting" :items="cacheOptions" :ui="selectUi" class="llm-select" />
+                <USelect v-model="cacheSetting" data-agent-id="cacheSetting" :data-agent-value="cacheSetting" :items="cacheOptions" :ui="selectUi" class="llm-select">
+                  <template #item-label="{ item: option }"><span :data-agent-option="option.value">{{ option.label }}</span></template>
+                </USelect>
               </UFormField>
               <template v-if="item.value === 'model' || cacheSetting === 'advanced'">
                 <div class="llm-cache-fields">
                   <UFormField :label="copy.keyPrecision">
-                    <USelect v-model="keyPrecision" :items="[...cachePrecisions]" :ui="selectUi" class="llm-select" />
+                    <USelect v-model="keyPrecision" data-agent-id="keyPrecision" :data-agent-value="keyPrecision" :items="[...cachePrecisions]" :ui="selectUi" class="llm-select">
+                      <template #item-label="{ item: option }"><span :data-agent-option="option">{{ option }}</span></template>
+                    </USelect>
                   </UFormField>
                   <UFormField :label="copy.valuePrecision">
-                    <USelect v-model="valuePrecision" :items="[...cachePrecisions]" :ui="selectUi" class="llm-select" />
+                    <USelect v-model="valuePrecision" data-agent-id="valuePrecision" :data-agent-value="valuePrecision" :items="[...cachePrecisions]" :ui="selectUi" class="llm-select">
+                      <template #item-label="{ item: option }"><span :data-agent-option="option">{{ option }}</span></template>
+                    </USelect>
                   </UFormField>
                 </div>
                 <p class="llm-note">{{ copy.cacheHelp }}</p>
@@ -233,7 +305,7 @@ async function copyResults() {
               <div class="llm-overhead">
                 <div><label for="llm-overhead">{{ copy.overhead }}</label><output for="llm-overhead">{{ percent }}</output></div>
                 <input
-                  id="llm-overhead" v-model.number="overheadPercent" type="range"
+                  id="llm-overhead" v-model.number="overheadPercent" data-agent-id="overheadPercent" type="range"
                   v-bind="limits.overhead" step="1" :aria-valuetext="percent" aria-describedby="llm-overhead-help"
                 >
                 <p id="llm-overhead-help" class="llm-note">{{ copy.overheadHelp }}</p>
@@ -241,7 +313,7 @@ async function copyResults() {
             </section>
           </div>
 
-          <div class="llm-output">
+          <div class="llm-output" :data-agent-id="current ? 'result' : undefined" v-bind="{ ...resultBinding, ...modelBinding }">
             <section v-if="item.value === 'hardware'" class="llm-panel llm-results" aria-labelledby="llm-results-title" :aria-busy="!ready">
               <div class="llm-results-heading">
                 <div>
@@ -253,16 +325,22 @@ async function copyResults() {
 
               <div class="llm-filters">
                 <UFormField :label="copy.search">
-                  <UInput v-model="search" type="search" :placeholder="copy.searchPlaceholder" icon="i-lucide-search" maxlength="120" autocomplete="off" class="w-full" />
+                  <UInput v-model="search" data-agent-id="search" type="search" :placeholder="copy.searchPlaceholder" icon="i-lucide-search" maxlength="120" autocomplete="off" class="w-full" />
                 </UFormField>
                 <UFormField :label="copy.quantizationFilter">
-                  <USelect v-model="quantizationFilter" :items="quantizationOptions" :ui="selectUi" class="llm-select" />
+                  <USelect v-model="quantizationFilter" data-agent-id="quantizationFilter" :data-agent-value="quantizationFilter" :items="quantizationOptions" :ui="selectUi" class="llm-select">
+                    <template #item-label="{ item: option }"><span :data-agent-option="option.value">{{ option.label }}</span></template>
+                  </USelect>
                 </UFormField>
                 <UFormField :label="copy.fitFilter">
-                  <USelect v-model="fitFilter" :items="fitOptions" :ui="selectUi" class="llm-select" />
+                  <USelect v-model="fitFilter" data-agent-id="fitFilter" :data-agent-value="fitFilter" :items="fitOptions" :ui="selectUi" class="llm-select">
+                    <template #item-label="{ item: option }"><span :data-agent-option="option.value">{{ option.label }}</span></template>
+                  </USelect>
                 </UFormField>
                 <UFormField :label="copy.sort">
-                  <USelect v-model="sort" :items="sortOptions" :ui="selectUi" class="llm-select" />
+                  <USelect v-model="sort" data-agent-id="sort" :data-agent-value="sort" :items="sortOptions" :ui="selectUi" class="llm-select">
+                    <template #item-label="{ item: option }"><span :data-agent-option="option.value">{{ option.label }}</span></template>
+                  </USelect>
                 </UFormField>
               </div>
 
@@ -286,7 +364,7 @@ async function copyResults() {
                 <p class="llm-precision-note">{{ copy.precisionNote }}</p>
                 <div v-if="results.length" class="llm-toolbar">
                   <p role="status">{{ tp(`tools.${id}.ui.matches`, results.length) }}</p>
-                  <UButton type="button" icon="i-lucide-copy" color="neutral" variant="outline" @click="copyResults">{{ copy.copy }}</UButton>
+                  <UButton v-if="!isAgentMode" type="button" icon="i-lucide-copy" color="neutral" variant="outline" @click="copyResults">{{ copy.copy }}</UButton>
                 </div>
                 <p v-if="copyState" class="llm-copy-status" :role="copyState === 'copyError' ? 'alert' : 'status'">{{ copy[copyState] }}</p>
                 <LocalLlmHardwareResultsTable
@@ -325,9 +403,9 @@ async function copyResults() {
       </template>
     </UTabs>
 
-    <ToolStory :story="tool.story" class="llm-story" />
-    <ToolsFacts :id="id" :omit="['how']" />
-    <section class="llm-guide" aria-labelledby="llm-guide-title">
+    <ToolStory v-if="!isAgentMode" :story="tool.story" class="llm-story" />
+    <ToolsFacts v-if="!isAgentMode" :id="id" :omit="['how']" />
+    <section v-if="!isAgentMode" class="llm-guide" aria-labelledby="llm-guide-title">
       <h2 id="llm-guide-title">{{ content.guideTitle }}</h2>
       <ol><li v-for="step in content.steps" :key="step">{{ step }}</li></ol>
       <div v-for="section in content.sections" :key="section.title">
@@ -335,7 +413,7 @@ async function copyResults() {
         <p>{{ section.body }}</p>
       </div>
     </section>
-    <section :id="faqId" class="llm-guide" aria-labelledby="llm-faq-title">
+    <section v-if="!isAgentMode" :id="faqId" class="llm-guide" aria-labelledby="llm-faq-title">
       <h2 id="llm-faq-title">{{ content.faqTitle }}</h2>
       <dl><div v-for="item in content.faq" :key="item.question"><dt>{{ item.question }}</dt><dd>{{ item.answer }}</dd></div></dl>
     </section>

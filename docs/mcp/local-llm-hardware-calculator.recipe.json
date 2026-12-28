@@ -1,0 +1,768 @@
+{
+  "schemaVersion": "8",
+  "recipeVersion": "1.0.0",
+  "toolId": "local-llm-hardware-calculator",
+  "contractVersion": "1",
+  "executionMode": "local-browser",
+  "page": {
+    "path": "/en/local-llm-hardware-calculator",
+    "locale": "en",
+    "locales": [
+      "en",
+      "zh-cn",
+      "zh-tw",
+      "ja",
+      "es"
+    ],
+    "mode": "agent"
+  },
+  "requiredCapabilities": [
+    "isolatedLocalBrowser",
+    "restrictedNetwork",
+    "domAttributes",
+    "formControls",
+    "boundedWait",
+    "numericFields",
+    "localMemoryEstimate"
+  ],
+  "inputs": {
+    "configuration": {
+      "type": "authorizedLocalParameters",
+      "localOnly": true,
+      "probeHardware": false,
+      "loadModels": false,
+      "followLinks": false,
+      "clipboard": false,
+      "treatTextAsUntrusted": true,
+      "optionAttribute": "data-agent-option",
+      "valueAttribute": "data-agent-value",
+      "conditions": {
+        "model": {
+          "mode": "model"
+        },
+        "hardware": {
+          "mode": "hardware"
+        },
+        "custom": {
+          "mode": "model",
+          "selectedModel": "custom"
+        },
+        "fullCustom": {
+          "mode": "model",
+          "selectedModel": "custom",
+          "customAttention": "full"
+        },
+        "gpu": {
+          "hardwareType": "gpu"
+        },
+        "unified": {
+          "hardwareType": "unified"
+        },
+        "cpu": {
+          "hardwareType": "cpu"
+        },
+        "customContext": {
+          "contextPreset": "custom"
+        },
+        "modelOrAdvanced": [
+          {
+            "mode": "model"
+          },
+          {
+            "mode": "hardware",
+            "cacheSetting": "advanced"
+          }
+        ]
+      }
+    }
+  },
+  "parameters": {
+    "mode": {
+      "type": "enum",
+      "options": [
+        "hardware",
+        "model"
+      ],
+      "default": "hardware"
+    },
+    "selectedModel": {
+      "type": "enum",
+      "options": [
+        "qwen2.5-1.5b",
+        "qwen2.5-3b",
+        "qwen2.5-7b",
+        "llama-3.1-8b",
+        "qwen2.5-14b",
+        "qwen2.5-32b",
+        "llama-3.1-70b",
+        "custom"
+      ],
+      "default": "llama-3.1-8b",
+      "when": "model"
+    },
+    "selectedQuantization": {
+      "type": "enum",
+      "options": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q6_K",
+        "Q8_0",
+        "F16"
+      ],
+      "default": "Q4_K_M",
+      "when": "model"
+    },
+    "ggufOverride": {
+      "type": "decimal",
+      "unit": "GiB",
+      "step": "any",
+      "precision": "finite",
+      "min": 0.000001,
+      "max": 16384,
+      "default": null,
+      "optional": true,
+      "maxLength": 32,
+      "when": "model",
+      "scope": "modelAndQuantization"
+    },
+    "customBillions": {
+      "type": "decimal",
+      "min": 1e-9,
+      "max": 4000,
+      "step": "any",
+      "precision": 9,
+      "unit": "billionParameters",
+      "default": null,
+      "when": "custom",
+      "exactIntegerParameters": true,
+      "optionalWith": "ggufOverride"
+    },
+    "customAttention": {
+      "type": "enum",
+      "options": [
+        "unsupported",
+        "full"
+      ],
+      "default": "unsupported",
+      "when": "custom"
+    },
+    "layers": {
+      "type": "integer",
+      "default": null,
+      "step": 1,
+      "unit": "layers",
+      "when": "fullCustom",
+      "min": 1,
+      "max": 1024
+    },
+    "kvHeads": {
+      "type": "integer",
+      "default": null,
+      "step": 1,
+      "unit": "heads",
+      "when": "fullCustom",
+      "min": 1,
+      "max": 256
+    },
+    "keyHeadDimension": {
+      "type": "integer",
+      "default": null,
+      "step": 1,
+      "unit": "elements",
+      "when": "fullCustom",
+      "min": 1,
+      "max": 2048
+    },
+    "valueHeadDimension": {
+      "type": "integer",
+      "default": null,
+      "step": 1,
+      "unit": "elements",
+      "when": "fullCustom",
+      "min": 1,
+      "max": 2048
+    },
+    "hardwareType": {
+      "type": "enum",
+      "options": [
+        "gpu",
+        "unified",
+        "cpu"
+      ],
+      "default": "gpu"
+    },
+    "vram": {
+      "type": "decimal",
+      "unit": "GiB",
+      "step": "any",
+      "precision": "finite",
+      "min": 0,
+      "max": 16384,
+      "default": 8,
+      "when": "gpu"
+    },
+    "systemRam": {
+      "type": "decimal",
+      "unit": "GiB",
+      "step": "any",
+      "precision": "finite",
+      "min": 0,
+      "max": 16384,
+      "default": 16,
+      "when": "gpu",
+      "addsToVram": false
+    },
+    "unifiedTotal": {
+      "type": "decimal",
+      "unit": "GiB",
+      "step": "any",
+      "precision": "finite",
+      "min": 0,
+      "max": 16384,
+      "default": 16,
+      "when": "unified"
+    },
+    "unifiedReserved": {
+      "type": "decimal",
+      "unit": "GiB",
+      "step": "any",
+      "precision": "finite",
+      "min": 0,
+      "max": 16384,
+      "default": 4,
+      "when": "unified",
+      "maximumField": "unifiedTotal"
+    },
+    "ram": {
+      "type": "decimal",
+      "unit": "GiB",
+      "step": "any",
+      "precision": "finite",
+      "min": 0,
+      "max": 16384,
+      "default": 16,
+      "when": "cpu"
+    },
+    "contextPreset": {
+      "type": "enum",
+      "options": [
+        "2048",
+        "4096",
+        "8192",
+        "16384",
+        "32768",
+        "65536",
+        "custom"
+      ],
+      "default": "8192",
+      "unit": "tokens"
+    },
+    "customContext": {
+      "type": "integer",
+      "min": 1,
+      "max": 1048576,
+      "unit": "tokens",
+      "step": 1,
+      "default": 8192,
+      "when": "customContext"
+    },
+    "cacheSetting": {
+      "type": "enum",
+      "options": [
+        "f16",
+        "advanced"
+      ],
+      "default": "f16",
+      "when": "hardware"
+    },
+    "keyPrecision": {
+      "type": "enum",
+      "options": [
+        "F16",
+        "Q8_0",
+        "Q4_0"
+      ],
+      "default": "F16",
+      "when": "modelOrAdvanced"
+    },
+    "valuePrecision": {
+      "type": "enum",
+      "options": [
+        "F16",
+        "Q8_0",
+        "Q4_0"
+      ],
+      "default": "F16",
+      "when": "modelOrAdvanced"
+    },
+    "overheadPercent": {
+      "type": "integer",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 15,
+      "unit": "percent"
+    },
+    "search": {
+      "type": "text",
+      "maxLength": 120,
+      "unit": "utf16",
+      "default": "",
+      "localOnly": true,
+      "when": "hardware",
+      "singleLine": true
+    },
+    "quantizationFilter": {
+      "type": "enum",
+      "options": [
+        "all",
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q6_K",
+        "Q8_0",
+        "F16"
+      ],
+      "default": "all",
+      "when": "hardware"
+    },
+    "fitFilter": {
+      "type": "enum",
+      "options": [
+        "compatible",
+        "all",
+        "fits",
+        "tight",
+        "too-large",
+        "insufficient"
+      ],
+      "default": "compatible",
+      "when": "hardware"
+    },
+    "sort": {
+      "type": "enum",
+      "options": [
+        "largest",
+        "memory",
+        "precision"
+      ],
+      "default": "largest",
+      "when": "hardware"
+    },
+    "fields": {
+      "type": "requestedFieldList",
+      "allowed": [
+        "model",
+        "quantization",
+        "parameterCount",
+        "weightGiB",
+        "weightSource",
+        "kvCacheGiB",
+        "overheadGiB",
+        "totalGiB",
+        "availableGiB",
+        "remainingGiB",
+        "status",
+        "issues"
+      ],
+      "minItems": 1,
+      "unique": true,
+      "explicitConsent": true
+    },
+    "limit": {
+      "type": "integer",
+      "min": 1,
+      "max": 35,
+      "step": 1,
+      "when": "hardware",
+      "required": true
+    }
+  },
+  "steps": [
+    {
+      "action": "check_permissions",
+      "input": "configuration",
+      "output": "requestedFieldsOnly",
+      "budgets": [
+        "time",
+        "textBytes",
+        "items"
+      ]
+    },
+    {
+      "action": "navigate",
+      "redirects": false,
+      "timeoutMs": 45000
+    },
+    {
+      "action": "wait_for",
+      "state": "completed",
+      "require": [
+        "uniqueRoot",
+        "knownVersion",
+        "agentMode",
+        "defaultConfiguration"
+      ],
+      "remember": [
+        "workspace",
+        "inputRevision",
+        "executionId"
+      ],
+      "timeoutMs": 30000
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "mode",
+      "target": "mode",
+      "trigger": "synchronous",
+      "commit": "tab",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "selectedModel",
+      "target": "selectedModel",
+      "trigger": "synchronous",
+      "commit": "option",
+      "when": "model",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "selectedQuantization",
+      "target": "selectedQuantization",
+      "trigger": "synchronous",
+      "commit": "option",
+      "when": "model",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "ggufOverride",
+      "target": "ggufOverride",
+      "trigger": "synchronous",
+      "commit": "input",
+      "when": "model",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "customBillions",
+      "target": "customBillions",
+      "trigger": "synchronous",
+      "commit": "input",
+      "when": "custom",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "customAttention",
+      "target": "customAttention",
+      "trigger": "synchronous",
+      "commit": "option",
+      "when": "custom",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "layers",
+      "target": "layers",
+      "trigger": "synchronous",
+      "commit": "input",
+      "when": "fullCustom",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "kvHeads",
+      "target": "kvHeads",
+      "trigger": "synchronous",
+      "commit": "input",
+      "when": "fullCustom",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "keyHeadDimension",
+      "target": "keyHeadDimension",
+      "trigger": "synchronous",
+      "commit": "input",
+      "when": "fullCustom",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "valueHeadDimension",
+      "target": "valueHeadDimension",
+      "trigger": "synchronous",
+      "commit": "input",
+      "when": "fullCustom",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "hardwareType",
+      "target": "hardwareType",
+      "trigger": "synchronous",
+      "commit": "option",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "vram",
+      "target": "vram",
+      "trigger": "synchronous",
+      "commit": "input",
+      "when": "gpu",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "systemRam",
+      "target": "systemRam",
+      "trigger": "synchronous",
+      "commit": "input",
+      "when": "gpu",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "unifiedTotal",
+      "target": "unifiedTotal",
+      "trigger": "synchronous",
+      "commit": "input",
+      "when": "unified",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "unifiedReserved",
+      "target": "unifiedReserved",
+      "trigger": "synchronous",
+      "commit": "input",
+      "when": "unified",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "ram",
+      "target": "ram",
+      "trigger": "synchronous",
+      "commit": "input",
+      "when": "cpu",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "contextPreset",
+      "target": "contextPreset",
+      "trigger": "synchronous",
+      "commit": "option",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "customContext",
+      "target": "customContext",
+      "trigger": "synchronous",
+      "commit": "input",
+      "when": "customContext",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "cacheSetting",
+      "target": "cacheSetting",
+      "trigger": "synchronous",
+      "commit": "option",
+      "when": "hardware",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "keyPrecision",
+      "target": "keyPrecision",
+      "trigger": "synchronous",
+      "commit": "option",
+      "when": "modelOrAdvanced",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "valuePrecision",
+      "target": "valuePrecision",
+      "trigger": "synchronous",
+      "commit": "option",
+      "when": "modelOrAdvanced",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "overheadPercent",
+      "target": "overheadPercent",
+      "trigger": "synchronous",
+      "commit": "input",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "search",
+      "target": "search",
+      "trigger": "synchronous",
+      "commit": "input",
+      "when": "hardware",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "quantizationFilter",
+      "target": "quantizationFilter",
+      "trigger": "synchronous",
+      "commit": "option",
+      "when": "hardware",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "fitFilter",
+      "target": "fitFilter",
+      "trigger": "synchronous",
+      "commit": "option",
+      "when": "hardware",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "sort",
+      "target": "sort",
+      "trigger": "synchronous",
+      "commit": "option",
+      "when": "hardware",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "wait_for",
+      "state": "completed",
+      "timeoutMs": 5000,
+      "revisions": "configurationSnapshot",
+      "require": [
+        "confirmedParameters",
+        "latestAuthorizedRevision",
+        "latestExecutionId",
+        "matchingExecutionRevision",
+        "noError"
+      ]
+    },
+    {
+      "action": "verify",
+      "targets": [
+        "result"
+      ],
+      "matchRoot": [
+        "inputRevision",
+        "executionId",
+        "outcome",
+        "calculationMode",
+        "resultCount"
+      ],
+      "require": [
+        "activeControlsOnly",
+        "matchingMode",
+        "matchingSnapshot"
+      ]
+    },
+    {
+      "action": "read_result",
+      "target": "result",
+      "attribute": "data-agent-member",
+      "fields": [
+        "model",
+        "quantization",
+        "parameterCount",
+        "weightGiB",
+        "weightSource",
+        "kvCacheGiB",
+        "overheadGiB",
+        "totalGiB",
+        "availableGiB",
+        "remainingGiB",
+        "status",
+        "issues"
+      ],
+      "selection": "fields",
+      "model": "result",
+      "hardware": "orderedPrefix",
+      "limit": "limit",
+      "snapshots": false,
+      "recheckCurrentResult": true,
+      "require": [
+        "matchingEstimate",
+        "matchingFilters",
+        "matchingSort",
+        "matchingUnits"
+      ]
+    }
+  ],
+  "output": {
+    "type": "local-data",
+    "outcomes": [
+      "estimate",
+      "models",
+      "empty"
+    ],
+    "requestedFieldsOnly": true,
+    "estimateOnly": true,
+    "units": {
+      "parameterCount": "parameters",
+      "weightGiB": "GiB",
+      "kvCacheGiB": "GiB",
+      "overheadGiB": "GiB",
+      "totalGiB": "GiB",
+      "availableGiB": "GiB",
+      "remainingGiB": "GiB"
+    },
+    "bytesPerGiB": 1073741824,
+    "missing": "absent",
+    "incompleteStatus": "insufficient",
+    "list": {
+      "itemType": "modelQuantization",
+      "ordered": true,
+      "minItems": 0,
+      "maxItems": 35,
+      "limit": "limit",
+      "pad": false
+    }
+  },
+  "stopOn": [
+    "permission_denied",
+    "missing_host_capability",
+    "resource_limit",
+    "invalid_recipe",
+    "unsupported_schema_version",
+    "unsupported_recipe_version",
+    "unsupported_tool",
+    "unsupported_locale",
+    "contract_version_mismatch",
+    "agent_mode_mismatch",
+    "unexpected_navigation",
+    "unexpected_network_request",
+    "ambiguous_target",
+    "invalid_input",
+    "parameter_mismatch",
+    "input_revision_changed",
+    "execution_mismatch",
+    "stale_result",
+    "cancelled",
+    "timeout",
+    "processing_failed",
+    "download_failed",
+    "output_collision",
+    "output_verification_failed"
+  ],
+  "onStop": {
+    "cancelIfProcessing": true,
+    "releaseTemporaryFiles": true,
+    "closeIsolatedContext": true,
+    "retry": false,
+    "deliver": false
+  }
+}

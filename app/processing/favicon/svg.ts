@@ -2,7 +2,7 @@ import { generate, parse, walk, type CssNode } from 'css-tree'
 import { hasPotentialCssReference } from '../svg/css'
 import { assertSupportedXml } from '../svg/measure'
 import { sanitizeSvg } from '../svg/optimize'
-import { assertFaviconDimensions, FaviconError, iconBackground, iconPlacement, type IconSettings } from './model'
+import { assertFaviconDimensions, FAVICON_SVG_LIMITS, FaviconError, iconBackground, iconPlacement, type IconSettings } from './model'
 
 const SVG_NS = 'http://www.w3.org/2000/svg'
 const XLINK_NS = 'http://www.w3.org/1999/xlink'
@@ -57,15 +57,15 @@ function staticCss(source: string, sheet: boolean, scope = ''): string {
 
 function assertTreeBudget(svg: Document) {
   const elements = svg.getElementsByTagName('*')
-  if (elements.length > 1500) throw new FaviconError('complexSvg')
+  if (elements.length > FAVICON_SVG_LIMITS.maxElements) throw new FaviconError('complexSvg')
   let styleLength = 0
   for (const element of elements) {
     styleLength += element.getAttribute('style')?.length ?? 0
     if (element.localName === 'style') styleLength += element.textContent?.length ?? 0
-    if (styleLength > 32_768) throw new FaviconError('complexSvg')
+    if (styleLength > FAVICON_SVG_LIMITS.maxStyleLength) throw new FaviconError('complexSvg')
     let depth = 0
     for (let parent = element.parentElement; parent; parent = parent.parentElement) {
-      if (++depth > 32) throw new FaviconError('complexSvg')
+      if (++depth > FAVICON_SVG_LIMITS.maxDepth) throw new FaviconError('complexSvg')
     }
   }
 }

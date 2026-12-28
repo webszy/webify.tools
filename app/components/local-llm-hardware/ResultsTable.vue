@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { estimateAttributes } from '~/agent/tools/llm-results'
 import { fitBadge, type LocalLlmResultRow } from '~/composables/useLocalLlmMemoryFormat'
 import type { ModelPreset, WeightQuantization } from '~/processing/local-llm-hardware/engine'
 
@@ -44,7 +45,11 @@ defineExpose({ reveal })
       </thead>
       <tbody role="rowgroup">
         <template v-for="{ row, values } in displayed" :key="row.id">
-          <tr role="row" :data-model-row="row.id" :data-fit="row.estimate.status" :data-selected="row.quantization === selected || undefined">
+          <tr
+            role="row" :data-model-row="row.id" :data-fit="row.estimate.status" :data-selected="row.quantization === selected || undefined"
+            :data-agent-member="catalog ? row.id : undefined"
+            v-bind="catalog && row.model ? estimateAttributes(row.estimate, row.model.id, row.quantization, row.model.parameterCount) : {}"
+          >
             <td v-for="column in visibleColumns" :key="column" role="cell" :data-column="column">
               <span class="llm-cell-label" aria-hidden="true">{{ copy[column] }}</span>
               <button

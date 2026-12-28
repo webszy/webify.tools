@@ -1,6 +1,6 @@
 import { createZipArchive, type ZipEntry } from '../../utils/zip'
 import {
-  FaviconError, iconBackground, iconPlacement, iconSizes, opaqueColor,
+  FaviconError, ICO_SIZES, iconBackground, iconPlacement, iconSizes, opaqueColor,
   type IconFilename, type IconKind, type IconSettings, type ManifestSettings,
 } from './model'
 import type { FaviconSource } from './source'
@@ -11,8 +11,6 @@ export interface FaviconAssets {
   png: PngAssets
   ico: Blob
 }
-
-const ICO_SIZES = [16, 32, 48] as const
 
 function encodePng(canvas: HTMLCanvasElement, signal: AbortSignal): Promise<Blob> {
   signal.throwIfAborted()

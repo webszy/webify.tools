@@ -1,7 +1,8 @@
 /** Conservative v0 cap. Image tools have no shared byte limit. */
 export const SVG_MAX_BYTES = 5 * 1024 * 1024
 
-export type SvgPrecision = 'preserve' | 2 | 3 | 4 | 5
+export const svgPrecisionOptions = ['preserve', 2, 3, 4, 5] as const
+export type SvgPrecision = typeof svgPrecisionOptions[number]
 
 export interface SvgOptimizeOptions {
   precision: SvgPrecision
@@ -44,7 +45,7 @@ export interface SvgSizeReport {
   reductionRatio: number
 }
 
-const PRECISIONS = new Set<SvgPrecision>(['preserve', 2, 3, 4, 5])
+const PRECISIONS = new Set<SvgPrecision>(svgPrecisionOptions)
 
 /** DOCTYPE, DTD and entity declarations are unused and unsafe for this tool. */
 const PROHIBITED_XML = /<!DOCTYPE\b|<!ENTITY\b|<!ELEMENT\b|<!ATTLIST\b|<!NOTATION\b/i

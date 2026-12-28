@@ -1,0 +1,395 @@
+{
+  "schemaVersion": "4",
+  "recipeVersion": "1.0.0",
+  "toolId": "crop-image",
+  "contractVersion": "1",
+  "executionMode": "local-browser",
+  "page": {
+    "path": "/en/image-tools/crop-image",
+    "locale": "en",
+    "locales": [
+      "en",
+      "zh-cn",
+      "zh-tw",
+      "ja",
+      "es"
+    ],
+    "mode": "agent"
+  },
+  "requiredCapabilities": [
+    "isolatedLocalBrowser",
+    "restrictedNetwork",
+    "authorizedFileSelection",
+    "domAttributes",
+    "formControls",
+    "downloadEvents",
+    "exclusiveLocalSave",
+    "fileReadBack",
+    "imageDecode",
+    "boundedWait",
+    "stagedDownload",
+    "sourcePixelComparison"
+  ],
+  "inputs": {
+    "file": {
+      "type": "authorizedLocalFile",
+      "count": 1,
+      "staticOnly": true,
+      "minBytes": 1,
+      "mimeTypes": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ],
+      "maxDimension": 32767,
+      "maxPixels": 67108864
+    }
+  },
+  "parameters": {
+    "ratio": {
+      "type": "enum",
+      "default": "free",
+      "options": [
+        {
+          "value": "free",
+          "aspect": null,
+          "target": "ratio-free",
+          "readBack": "ratio-option-free"
+        },
+        {
+          "value": "square",
+          "aspect": 1,
+          "target": "ratio-square",
+          "readBack": "ratio-option-square"
+        },
+        {
+          "value": "fourThree",
+          "aspect": 1.3333333333333333,
+          "target": "ratio-fourThree",
+          "readBack": "ratio-option-fourThree"
+        },
+        {
+          "value": "sixteenNine",
+          "aspect": 1.7777777777777777,
+          "target": "ratio-sixteenNine",
+          "readBack": "ratio-option-sixteenNine"
+        },
+        {
+          "value": "nineSixteen",
+          "aspect": 0.5625,
+          "target": "ratio-nineSixteen",
+          "readBack": "ratio-option-nineSixteen"
+        }
+      ]
+    },
+    "rectangle": {
+      "type": "sourcePixelRectangle",
+      "required": true,
+      "explicitRegion": true,
+      "source": "decodedOrientedImage",
+      "origin": "topLeft",
+      "axes": "rightDown",
+      "unit": "pixels",
+      "fields": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "integerOnly": true,
+      "minOffset": 0,
+      "minEdge": 8,
+      "limitMinEdgeToSource": true,
+      "bounds": "exclusiveRightBottom",
+      "validateAfter": "allFields",
+      "onConflict": "stop",
+      "requireExactAspect": true
+    },
+    "format": {
+      "type": "enum",
+      "required": true,
+      "options": [
+        {
+          "value": "png",
+          "mimeType": "image/png",
+          "target": "format-png",
+          "readBack": "format-option-png",
+          "alpha": "preserve"
+        },
+        {
+          "value": "jpg",
+          "mimeType": "image/jpeg",
+          "target": "format-jpg",
+          "readBack": "format-option-jpg",
+          "alpha": "whiteBackground"
+        },
+        {
+          "value": "webp",
+          "mimeType": "image/webp",
+          "target": "format-webp",
+          "readBack": "format-option-webp",
+          "alpha": "preserve"
+        }
+      ]
+    },
+    "quality": {
+      "type": "integer",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "default": 90,
+      "whenMime": [
+        "image/jpeg",
+        "image/webp"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "action": "check_permissions",
+      "input": "file",
+      "output": "separateDirectory",
+      "budgets": [
+        "bytes",
+        "pixels",
+        "time",
+        "outputBytes"
+      ]
+    },
+    {
+      "action": "navigate",
+      "redirects": false,
+      "timeoutMs": 45000
+    },
+    {
+      "action": "wait_for",
+      "state": "idle",
+      "require": [
+        "uniqueRoot",
+        "knownVersion",
+        "agentMode",
+        "noResult"
+      ],
+      "remember": [
+        "workspace",
+        "inputRevision",
+        "executionId"
+      ],
+      "timeoutMs": 30000
+    },
+    {
+      "action": "select_files",
+      "target": "source-file",
+      "input": "file"
+    },
+    {
+      "action": "wait_for",
+      "state": "ready",
+      "require": [
+        "nextInputRevision",
+        "sameExecutionId",
+        "matchingMime",
+        "matchingDimensions",
+        "noResult"
+      ],
+      "remember": [
+        "inputType",
+        "inputWidth",
+        "inputHeight"
+      ],
+      "timeoutMs": 40000
+    },
+    {
+      "action": "verify",
+      "require": [
+        "explicitSourceRectangle",
+        "withinSourceBounds",
+        "matchingAspect",
+        "noRoundingOrClamping"
+      ]
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "ratio",
+      "commit": "clickOption",
+      "require": [
+        "supportedOption",
+        "checkedOption"
+      ]
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "rectangle.width",
+      "target": "crop-width",
+      "commit": "fill"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "rectangle.height",
+      "target": "crop-height",
+      "commit": "fill"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "rectangle.x",
+      "target": "crop-x",
+      "commit": "fill"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "rectangle.y",
+      "target": "crop-y",
+      "commit": "fill"
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "format",
+      "commit": "clickOption",
+      "require": [
+        "supportedOption",
+        "checkedOption"
+      ]
+    },
+    {
+      "action": "set_parameter",
+      "parameter": "quality",
+      "when": "lossyOutput",
+      "target": "quality",
+      "commit": "rangeInput",
+      "ifOmitted": "verifyDefault"
+    },
+    {
+      "action": "verify",
+      "targets": [
+        "preview",
+        "crop-region",
+        "download"
+      ],
+      "readBack": [
+        "effectiveX",
+        "effectiveY",
+        "effectiveWidth",
+        "effectiveHeight",
+        "effectiveRatio",
+        "effectiveFormat"
+      ],
+      "whenApplicable": [
+        "quality",
+        "effectiveQuality"
+      ],
+      "remember": [
+        "executionId"
+      ],
+      "require": [
+        "sameInputRevision",
+        "sameExecutionId",
+        "confirmedParameters",
+        "exactSourceRectangle",
+        "noResult"
+      ]
+    },
+    {
+      "action": "download",
+      "target": "download",
+      "generate": true,
+      "listenBeforeClick": true,
+      "count": 1,
+      "timeoutMs": 90000,
+      "require": [
+        "sameInputRevision",
+        "sameExecutionId",
+        "confirmedParameters",
+        "isolateUntilVerified"
+      ]
+    },
+    {
+      "action": "wait_for",
+      "state": "completed",
+      "whileState": "processing",
+      "timeoutMs": 90000,
+      "require": [
+        "sameInputRevision",
+        "nextExecutionId",
+        "matchingExecutionRevision",
+        "matchingAppliedParameters"
+      ]
+    },
+    {
+      "action": "verify",
+      "targets": [
+        "result",
+        "download"
+      ],
+      "matchRoot": [
+        "inputRevision",
+        "executionId",
+        "appliedX",
+        "appliedY",
+        "appliedWidth",
+        "appliedHeight",
+        "appliedRatio",
+        "appliedFormat",
+        "outputBytes",
+        "outcome"
+      ],
+      "whenApplicable": [
+        "appliedQuality"
+      ]
+    },
+    {
+      "action": "verify_file",
+      "require": [
+        "downloadCompleted",
+        "matchingSignature",
+        "matchingMime",
+        "matchingOutputBytes",
+        "decodedDimensions",
+        "matchingOrientedSourcePixels",
+        "matchingAlphaPolicy",
+        "sourceIntact",
+        "exclusiveSave",
+        "diskReadBack"
+      ]
+    }
+  ],
+  "output": {
+    "type": "local-file",
+    "count": 1,
+    "overwrite": false,
+    "outcome": "cropped",
+    "alpha": "asSelectedOption"
+  },
+  "stopOn": [
+    "permission_denied",
+    "missing_host_capability",
+    "resource_limit",
+    "invalid_recipe",
+    "unsupported_schema_version",
+    "unsupported_recipe_version",
+    "unsupported_tool",
+    "unsupported_locale",
+    "contract_version_mismatch",
+    "agent_mode_mismatch",
+    "unexpected_navigation",
+    "unexpected_network_request",
+    "ambiguous_target",
+    "invalid_input",
+    "parameter_mismatch",
+    "input_revision_changed",
+    "execution_mismatch",
+    "stale_result",
+    "cancelled",
+    "timeout",
+    "processing_failed",
+    "download_failed",
+    "output_collision",
+    "output_verification_failed"
+  ],
+  "onStop": {
+    "cancelIfProcessing": true,
+    "releaseTemporaryFiles": true,
+    "closeIsolatedContext": true,
+    "retry": false,
+    "deliver": false
+  }
+}

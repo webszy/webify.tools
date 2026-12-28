@@ -1,3 +1,5 @@
+import { MIN_CROP_EDGE } from './constraints'
+
 export interface CropRect {
   x: number
   y: number
@@ -20,7 +22,7 @@ function clamp(value: number, min: number, max: number) {
 
 export function minimumCropEdge(bounds: CropBounds) {
   if (bounds.width < 1 || bounds.height < 1) return 1
-  return Math.min(8, bounds.width, bounds.height)
+  return Math.min(MIN_CROP_EDGE, bounds.width, bounds.height)
 }
 
 export function fullCrop(bounds: CropBounds): CropRect {
@@ -156,6 +158,16 @@ export function outputCrop(rect: CropRect, bounds: CropBounds): CropRect {
   width = Math.max(1, width)
   height = Math.max(1, height)
   return { x, y, width, height }
+}
+
+// Explicit coordinates must survive the editor's export projection unchanged.
+// Unlike interactive drags, a precise request never authorizes a snap or clamp.
+export function isExactCrop(rect: CropRect, bounds: CropBounds, aspect: number | null) {
+  if (![rect.x, rect.y, rect.width, rect.height].every(Number.isSafeInteger)) return false
+  if (Math.min(rect.width, rect.height) < minimumCropEdge(bounds)) return false
+  if (aspect !== null && rect.width / rect.height !== aspect) return false
+  const output = outputCrop(rect, bounds)
+  return output.x === rect.x && output.y === rect.y && output.width === rect.width && output.height === rect.height
 }
 
 export function cropFilename(name: string, mimeType: 'image/jpeg' | 'image/png' | 'image/webp') {

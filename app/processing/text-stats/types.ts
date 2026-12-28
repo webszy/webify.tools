@@ -65,3 +65,7 @@ export const TEXT_STATS_METRIC_KEYS = [
 ] as const
 
 export type TextStatsMetricKey = typeof TEXT_STATS_METRIC_KEYS[number]
+
+// Editor scheduling thresholds, in UTF-16 code units.
+export const THROTTLE_THRESHOLD = 20_000
+export const LARGE_THROTTLE_THRESHOLD = 200_000

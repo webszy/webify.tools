@@ -88,7 +88,9 @@ ${svg(`
 }
 
 function launch() {
-  if (engine === 'firefox') return firefox.launch()
+  // Firefox uses the browser preference for SVGs embedded via <img>, even
+  // when the page emulates no-preference. Test reduced motion separately below.
+  if (engine === 'firefox') return firefox.launch({ firefoxUserPrefs: { 'ui.prefersReducedMotion': 0 } })
   if (engine === 'webkit') return webkit.launch()
   if (engine === 'edge' && !browserPath) return chromium.launch({ channel: 'msedge', args: chromeOptions().args })
   return chromium.launch(chromeOptions(browserPath))
@@ -245,15 +247,22 @@ async function verifyDownloaded(svgFile, htmlFile, cssFile) {
   })
   exported.set('/embedded.svg', { type: 'image/svg+xml', data: svgFile.data })
   exported.set('/embedded.html', { type: 'text/html', data: '<!doctype html><img alt="Animated SVG" src="/embedded.svg">' })
+  await standalone.emulateMedia({ reducedMotion: 'no-preference' })
   await standalone.goto(`${fixtureOrigin}/embedded.html`)
+  await standalone.bringToFront()
   const image = standalone.getByAltText('Animated SVG')
+  await image.evaluate(element => element.decode())
   const pixels = new Set()
-  for (let index = 0; index < 5; index++) {
-    const imageData = decode(await image.screenshot())
+  // Cover a full two-second fade after decode, sampling inside the blue
+  // rectangle in CSS pixels regardless of the runner's display scale.
+  for (let index = 0; index <= 10; index++) {
+    if (index) await standalone.waitForTimeout(200)
+    const imageData = decode(await image.screenshot({ scale: 'css' }))
+    assert.deepEqual([imageData.width, imageData.height], [240, 120])
     const offset = (imageData.width * 62 + 90) * imageData.channels
     pixels.add([...imageData.data.slice(offset, offset + 3)].join(','))
-    await standalone.waitForTimeout(180)
   }
+  report.embeddedPixelSamples = [...pixels]
   assert.ok(pixels.size > 1, 'SVG pixels change when loaded by an HTML image element')
   assert.ok(unexpected.every(url => url === `${fixtureOrigin}/embedded.svg`))
   await standalone.close()

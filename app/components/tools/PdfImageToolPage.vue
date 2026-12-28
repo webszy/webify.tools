@@ -2,6 +2,7 @@
 import TransformToolPage from './TransformToolPage.vue'
 
 const props = defineProps<{ id: 'pdf-to-image' | 'image-to-pdf' }>()
+const { isAgentMode } = useAgentMode()
 const { messages, localePath } = useI18n()
 const category = useCategoryCopy('document-tools')
 const tool = computed(() => messages.value.tools[props.id])
@@ -14,7 +15,7 @@ usePageSeo({ title: () => tool.value.seoTitle, description: () => tool.value.seo
     :title="tool.content.heading" :description="tool.description"
     :category-name="category.name" category-path="/document-tools"
   >
-    <div class="converter-switch">
+    <div v-if="!isAgentMode" class="converter-switch">
       <NuxtLink :to="localePath(`/document-tools/${other}`)" class="tool-page-button tool-page-button-quiet">
         <UIcon name="i-lucide-arrow-right-left" aria-hidden="true" />{{ messages.tools[other].name }}
       </NuxtLink>
@@ -24,8 +25,8 @@ usePageSeo({ title: () => tool.value.seoTitle, description: () => tool.value.seo
       <slot />
     </div>
 
-    <ToolsFacts :id="id" />
-    <section class="converter-faq">
+    <ToolsFacts v-if="!isAgentMode" :id="id" />
+    <section v-if="!isAgentMode" class="converter-faq">
       <h2>{{ tool.content.faqTitle }}</h2>
       <dl>
         <div v-for="entry in tool.content.faq" :key="entry.question">

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { agentContractVersion, type AgentErrorCode, type AgentToolState } from '~/agent/contract'
 import { formatBinaryBytes } from '~/processing/image-compression/image'
 import { isSupportedVideoSelection } from '~/processing/video-mute/accept'
 import { muteErrorKey, muteFailureCode, VideoMuteError, type MuteFailureCode } from '~/processing/video-mute/errors'
@@ -14,17 +15,24 @@ import { createMuteTasks, type MuteTask } from '~/processing/video-mute/task'
 // FFmpeg loads only after a video is chosen. The page render itself does not start it.
 definePageMeta({ layout: 'default' })
 const { t, localePath } = useI18n()
+const { mode, isAgentMode } = useAgentMode()
+const mounted = ref(false)
+const inputRevision = ref(0)
+type Execution = { id: number, inputRevision: number, videoStreamIndex: number }
+const execution = shallowRef<Execution>()
 const tool = useLocalizedTool('video-mute')
 const category = useCategoryCopy('video-tools')
 usePageSeo({
   title: () => tool.value.seoTitle,
   description: () => tool.value.seoDescription,
 })
-useBreadcrumbStructuredData(() => [
-  { name: t('common.home'), path: localePath('/') },
-  { name: category.value.name, path: localePath('/video-tools') },
-  { name: tool.value.name, path: localePath('/video-tools/video-mute') },
-])
+if (!isAgentMode.value) {
+  useBreadcrumbStructuredData(() => [
+    { name: t('common.home'), path: localePath('/') },
+    { name: category.value.name, path: localePath('/video-tools') },
+    { name: tool.value.name, path: localePath('/video-tools/video-mute') },
+  ])
+}
 
 const ACCEPT = 'video/mp4,video/webm,.mp4,.webm'
 
@@ -32,6 +40,8 @@ type AudioStatus = 'unchecked' | 'detected' | 'none' | 'unable'
 type Phase = 'idle' | 'loading-engine' | 'analyzing' | 'removing' | 'validating' | 'ready' | 'failed'
 type Operation = 'idle' | 'analyze' | 'remove'
 interface MuteResult {
+  task: Execution
+  durationMs: number
   /** Page-owned object URL of the validated output. Never the original file. */
   url: string
   name: string
@@ -46,7 +56,8 @@ const phase = ref<Phase>('idle')
 const operation = ref<Operation>('idle')
 const previewBroken = ref(false)
 const resultPreviewBroken = ref(false)
-const errorKey = ref('')
+const failure = ref<MuteFailureCode>()
+const errorKey = computed(() => failure.value ? muteErrorKey(failure.value) : '')
 const errorSize = ref('')
 const oversize = ref(false)
 const audioStatus = ref<AudioStatus>('unchecked')
@@ -111,24 +122,74 @@ const showVideo = computed(() => {
   return Boolean(previewUrl.value) && !previewBroken.value
 })
 
+const agentError = computed<AgentErrorCode | undefined>(() => {
+  switch (failure.value) {
+    case undefined: return probe.value?.audioCount === 0 ? 'invalid_input' : undefined
+    case 'cancelled': return undefined
+    case 'empty': case 'too-large': case 'no-video': return 'invalid_input'
+    case 'unsupported': case 'unsupported-codec': return 'unsupported_format'
+    case 'download-failed': return 'download_start_failed'
+    default: return probe.value ? 'processing_failed' : 'input_read_failed'
+  }
+})
+const validResult = computed(() => {
+  const task = result.value?.task
+  return task && task === execution.value && task.inputRevision === inputRevision.value
+    && task.videoStreamIndex === probe.value?.videoStreamIndex && operation.value === 'idle'
+})
+const agentState = computed<AgentToolState>(() => {
+  if (!mounted.value) return 'mounting'
+  if (agentError.value) return 'error'
+  if (failure.value === 'cancelled') return 'cancelled'
+  if (operation.value === 'analyze') return 'reading'
+  if (operation.value === 'remove') return 'processing'
+  if (validResult.value) return 'completed'
+  return probe.value ? 'ready' : 'idle'
+})
+const outputAttributes = computed(() => {
+  const current = result.value
+  if (agentState.value !== 'completed' || !current) return {}
+  return {
+    'data-agent-outcome': 'muted',
+    'data-agent-applied-video-stream-index': current.task.videoStreamIndex,
+    'data-agent-output-duration-ms': current.durationMs,
+    'data-agent-output-bytes': current.size,
+  }
+})
+const resultBinding = computed(() => ({
+  ...outputAttributes.value,
+  'data-agent-input-revision': result.value?.task.inputRevision,
+  'data-agent-execution-id': result.value?.task.id,
+}))
+
 function setError(code: MuteFailureCode) {
-  errorKey.value = muteErrorKey(code)
+  failure.value = code
   errorSize.value = code === 'too-large' ? formatBinaryBytes(byteLimit.value) : ''
 }
 
 function clearError() {
-  errorKey.value = ''
+  failure.value = undefined
   errorSize.value = ''
 }
 
+function revokeVideoUrl(url: string) {
+  // The keyed player can still be loading metadata until Vue replaces it.
+  const player = videoEl.value
+  if (player?.getAttribute('src') === url) {
+    player.pause()
+    player.removeAttribute('src')
+    player.load()
+  }
+  URL.revokeObjectURL(url)
+}
+
 function releasePreview() {
-  videoEl.value?.pause()
-  if (previewUrl.value) URL.revokeObjectURL(previewUrl.value)
+  if (previewUrl.value) revokeVideoUrl(previewUrl.value)
   previewUrl.value = ''
 }
 
 function releaseResult() {
-  if (result.value) URL.revokeObjectURL(result.value.url)
+  if (result.value) revokeVideoUrl(result.value.url)
   result.value = null
   resultPreviewBroken.value = false
   previewMode.value = 'original'
@@ -179,13 +240,17 @@ function applyProbe(summary: ProbeSummary) {
   containerHint.value = summary.container === 'webm' ? 'WebM' : 'MP4'
 }
 
-function publish(output: MuteOutput, originalName: string) {
+function publish(output: MuteOutput, originalName: string, task: Execution) {
+  if (task !== execution.value || task.inputRevision !== inputRevision.value) return
+  if (!output.summary.duration) throw new VideoMuteError('output-invalid')
   releaseResult()
   const container = output.summary.container
   const copy = new ArrayBuffer(output.bytes.byteLength)
   new Uint8Array(copy).set(output.bytes)
   const blob = new Blob([copy], { type: container === 'webm' ? 'video/webm' : 'video/mp4' })
   result.value = {
+    task,
+    durationMs: Math.round(output.summary.duration * 1000),
     url: URL.createObjectURL(blob),
     name: mutedDownloadName(originalName, container),
     size: blob.size,
@@ -195,7 +260,25 @@ function publish(output: MuteOutput, originalName: string) {
   phase.value = 'ready'
 }
 
+// Even a rejected replacement invalidates a running job and its delivery.
+// Keep the prior preview until a replacement passes the selection checks.
+function invalidateSelection() {
+  inputRevision.value++
+  const wasRunning = tasks.running
+  tasks.invalidate()
+  if (wasRunning) dropSession()
+  releaseResult()
+  clearError()
+  operation.value = 'idle'
+  phase.value = 'idle'
+  probe.value = null
+  audioStatus.value = 'unchecked'
+  audioCount.value = 0
+  progress.value = undefined
+}
+
 async function loadVideo(selected: File) {
+  invalidateSelection()
   if (!isSupportedVideoSelection(selected)) {
     setError('unsupported')
     return
@@ -206,18 +289,8 @@ async function loadVideo(selected: File) {
   }
   const limit = videoByteLimit(readDeviceHints())
   byteLimit.value = limit
-  const wasRunning = tasks.running
-  tasks.invalidate()
-  if (wasRunning) dropSession()
-  releaseResult()
-  clearError()
-  probe.value = null
-  audioStatus.value = 'unchecked'
-  audioCount.value = 0
   oversize.value = false
   previewBroken.value = false
-  progress.value = undefined
-  phase.value = 'idle'
   containerHint.value = undefined
   releasePreview()
   file.value = selected
@@ -273,6 +346,8 @@ async function removeAudio() {
   if (!source || !selected || source.audioCount < 1 || operation.value !== 'idle') return
   const task = tasks.start()
   if (!task) return
+  const snapshot = { id: (execution.value?.id ?? 0) + 1, inputRevision: inputRevision.value, videoStreamIndex: source.videoStreamIndex }
+  execution.value = snapshot
   clearError()
   releaseResult()
   operation.value = 'remove'
@@ -293,7 +368,7 @@ async function removeAudio() {
       if (next === 'validating') progress.value = undefined
     })
     if (!tasks.isCurrent(task.id)) return
-    publish(output, selected.name)
+    publish(output, selected.name, snapshot)
   }
   catch (error) {
     if (!tasks.isCurrent(task.id)) return
@@ -332,6 +407,7 @@ function onSelect(files: File[]) {
 }
 
 function onInvalid() {
+  invalidateSelection()
   setError('unsupported')
 }
 
@@ -359,9 +435,9 @@ function onPreviewError(event: Event) {
   if (src === previewUrl.value) previewBroken.value = true
 }
 
-function downloadResult() {
+function downloadResult(event: MouseEvent) {
   const current = result.value
-  if (!current) return
+  if (!current || !validResult.value || !(event.currentTarget instanceof HTMLButtonElement) || !event.currentTarget.isConnected) return
   try {
     const anchor = document.createElement('a')
     anchor.href = current.url
@@ -387,12 +463,43 @@ function reset() {
   phase.value = 'idle'
 }
 
+onMounted(() => {
+  byteLimit.value = videoByteLimit(readDeviceHints())
+  mounted.value = true
+})
+useAgentDocument(() => {
+  mounted.value = false
+  reset()
+})
 onBeforeUnmount(reset)
 </script>
 
 <template>
-  <div class="mute-tool">
-    <nav :aria-label="t('common.breadcrumb')" class="mute-breadcrumb">
+  <div
+    class="mute-tool"
+    data-agent-tool="video-mute"
+    :data-agent-version="agentContractVersion"
+    :data-agent-mode="mode"
+    :data-agent-state="agentState"
+    :data-agent-error="agentError"
+    :data-agent-failure="failure ?? (probe?.audioCount === 0 ? 'no-audio' : undefined)"
+    :data-agent-stage="operation !== 'idle' ? phase : undefined"
+    :data-agent-input-revision="inputRevision"
+    :data-agent-execution-id="execution?.id ?? 0"
+    :data-agent-execution-revision="execution?.inputRevision"
+    :data-agent-byte-limit="byteLimit"
+    :data-agent-input-type="probe ? 'video/' + probe.container : undefined"
+    :data-agent-input-width="probe?.width"
+    :data-agent-input-height="probe?.height"
+    :data-agent-duration-ms="probe?.duration ? Math.round(probe.duration * 1000) : undefined"
+    :data-agent-video-stream-index="probe?.videoStreamIndex"
+    :data-agent-video-count="probe?.videoCount"
+    :data-agent-audio-count="probe?.audioCount"
+    :data-agent-subtitle-count="probe?.subtitleCount"
+    :data-agent-data-count="probe?.dataCount"
+    v-bind="outputAttributes"
+  >
+    <nav v-if="!isAgentMode" :aria-label="t('common.breadcrumb')" class="mute-breadcrumb">
       <NuxtLink :to="localePath('/')">{{ t('common.home') }}</NuxtLink>
       <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
       <NuxtLink :to="localePath('/video-tools')">{{ category.name }}</NuxtLink>
@@ -401,11 +508,13 @@ onBeforeUnmount(reset)
     </nav>
     <header class="mute-heading">
       <ToolsPageTitle><h1>{{ tool.name }}</h1></ToolsPageTitle>
-      <p>{{ tool.description }}</p>
+      <AgentModeBar v-if="isAgentMode" />
+      <p v-else>{{ tool.description }}</p>
     </header>
 
     <div v-if="!file" class="mute-entrance">
       <FilePicker
+        :agent-ids="{ input: 'source-file', trigger: 'choose-file' }"
         :accept="ACCEPT"
         :primary-text="t('pages.mute.drop')"
         :secondary-text="t('pages.mute.browse')"
@@ -439,10 +548,10 @@ onBeforeUnmount(reset)
                 <span>{{ t('pages.mute.result') }}</span>
               </label>
             </div>
-            <button type="button" class="mute-button mute-button-quiet" @click="chooseReplacement">
+            <button type="button" class="mute-button mute-button-quiet" data-agent-id="replace" @click="chooseReplacement">
               <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />{{ t('pages.mute.change') }}
             </button>
-            <input ref="replaceInput" class="mute-replace-input" type="file" tabindex="-1" aria-hidden="true" :accept="ACCEPT" @change="onReplace">
+            <input ref="replaceInput" class="mute-replace-input" data-agent-id="replace-input" type="file" tabindex="-1" aria-hidden="true" :accept="ACCEPT" @change="onReplace">
           </div>
         </div>
 
@@ -510,19 +619,19 @@ onBeforeUnmount(reset)
         </dl>
         <p class="mute-hint">{{ t('pages.mute.audioNote') }}</p>
         <p v-if="statusLine" class="mute-note" role="status">{{ statusLine }}</p>
-        <button v-if="operation === 'analyze'" type="button" class="mute-button mute-button-quiet" data-action="cancel-processing" @click="cancelProcessing">
+        <button v-if="operation === 'analyze'" type="button" class="mute-button mute-button-quiet" data-action="cancel-processing" data-agent-id="cancel-read" @click="cancelProcessing">
           {{ t('common.cancel') }}
         </button>
 
         <hr class="mute-divider">
 
         <h2>{{ t('pages.mute.removeTitle') }}</h2>
-        <button type="button" class="mute-button mute-button-primary" data-action="remove-audio" :disabled="!canRemove" :aria-busy="showProcessing" @click="removeAudio">
+        <button type="button" class="mute-button mute-button-primary" data-action="remove-audio" data-agent-id="submit" :disabled="!canRemove" :aria-busy="showProcessing" @click="removeAudio">
           <UIcon name="i-lucide-volume-x" aria-hidden="true" />{{ t('pages.mute.remove') }}
         </button>
         <p v-if="removeHint" class="mute-note">{{ removeHint }}</p>
         <p v-if="probe && probe.videoCount > 1" class="mute-hint">{{ t('pages.mute.onlyFirstVideo') }}</p>
-        <button v-if="showRetry" type="button" class="mute-button mute-button-secondary" data-action="retry-engine" @click="retryAnalysis">
+        <button v-if="showRetry" type="button" class="mute-button mute-button-secondary" data-action="retry-engine" data-agent-id="retry" @click="retryAnalysis">
           {{ t('pages.mute.retry') }}
         </button>
 
@@ -542,12 +651,12 @@ onBeforeUnmount(reset)
       </p>
       <progress v-if="progress == null" class="mute-progress" :aria-label="t('pages.mute.progress')" />
       <progress v-else class="mute-progress" :value="progress" max="100" :aria-label="t('pages.mute.progress')" />
-      <button type="button" class="mute-button mute-button-quiet" data-action="cancel-processing" @click="cancelProcessing">
+      <button type="button" class="mute-button mute-button-quiet" data-action="cancel-processing" data-agent-id="cancel" @click="cancelProcessing">
         {{ t('common.cancel') }}
       </button>
     </section>
 
-    <section v-if="result" class="mute-card" aria-labelledby="mute-result-heading">
+    <section v-if="result" class="mute-card" aria-labelledby="mute-result-heading" :data-agent-id="agentState === 'completed' ? 'result' : undefined" v-bind="resultBinding">
       <div class="mute-card-heading">
         <h2 id="mute-result-heading">{{ t('pages.mute.resultTitle') }}</h2>
         <span class="mute-status">{{ t('pages.mute.resultAudio') }}</span>
@@ -567,13 +676,13 @@ onBeforeUnmount(reset)
           <dd>{{ result.format }}</dd>
         </div>
       </dl>
-      <button type="button" class="mute-button mute-button-primary" data-action="download-video" @click="downloadResult">
+      <button type="button" class="mute-button mute-button-primary" data-action="download-video" :data-agent-id="agentState === 'completed' ? 'download' : undefined" v-bind="resultBinding" @click="downloadResult">
         <UIcon name="i-lucide-download" aria-hidden="true" />{{ t('pages.mute.download') }}
       </button>
       <p class="mute-hint">{{ t('pages.mute.downloadNote') }}</p>
     </section>
-    <ToolsFacts id="video-mute" />
-    <ToolsGuide id="video-mute" />
+    <ToolsFacts v-if="!isAgentMode" id="video-mute" />
+    <ToolsGuide v-if="!isAgentMode" id="video-mute" />
   </div>
 </template>
 

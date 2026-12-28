@@ -7,6 +7,7 @@ import {
 export interface FaviconSource {
   image: HTMLImageElement
   file: File
+  mimeType: string
   width: number
   height: number
   transparency: boolean | null
@@ -145,7 +146,7 @@ export async function openFaviconSource(file: File, signal: AbortSignal): Promis
     assertFaviconDimensions(source.width, source.height)
     signal.throwIfAborted()
     const transparency = type === 'image/jpeg' ? false : sampleTransparency(source)
-    return { ...source, file, svg, transparency }
+    return { ...source, file, mimeType: safeFile.type, svg, transparency }
   }
   catch (cause) {
     source.dispose()

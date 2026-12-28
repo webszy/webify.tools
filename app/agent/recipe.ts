@@ -8,7 +8,29 @@ import { convertImageDefinition } from './tools/convert-image'
 import { exifViewerDefinition } from './tools/exif-viewer'
 import { mergePdfDefinition } from './tools/merge-pdf'
 import { resizeImageDefinition } from './tools/resize-image'
+import { videoMuteDefinition } from './tools/video-mute'
+import { videoContactSheetDefinition, videoFrameExtractorDefinition } from './tools/video-sampling'
+import { increaseVideoVolumeDefinition, decreaseVideoVolumeDefinition } from './tools/video-loudness'
 import { videoTrimmerDefinition } from './tools/video-trimmer'
+import { makePictureBlackAndWhiteDefinition } from './tools/make-picture-black-and-white'
+import { appIconAlphaRemoverDefinition } from './tools/app-icon-alpha-remover'
+import { compressImageToTargetSizeDefinition } from './tools/compress-image-to-target-size'
+import { paletteExtractorDefinition } from './tools/palette-extractor'
+import { cropImageDefinition } from './tools/crop-image'
+import { spriteNormalMapGeneratorDefinition } from './tools/sprite-normal-map-generator'
+import { faviconGeneratorDefinition } from './tools/favicon-generator'
+import { svgOptimizerDefinition } from './tools/svg-optimizer'
+import { heicToJpgDefinition } from './tools/heic-to-jpg'
+import { slimdeerDefinition } from './tools/compress-image-with-pngdeer'
+import { imageToPdfDefinition } from './tools/image-to-pdf'
+import { smartPrintDefinition } from './tools/smart-print'
+import { splitPdfDefinition } from './tools/split-pdf'
+import { pdfToImageDefinition } from './tools/pdf-to-image'
+import { markdownToHtmlDefinition } from './tools/markdown-to-html'
+import { removeMetadataDefinition } from './tools/remove-metadata'
+import { fileTextCountDefinition, wordCounterDefinition } from './tools/text-count'
+import { qrGeneratorDefinition } from './tools/qr-generator'
+import { localLlmHardwareCalculatorDefinition } from './tools/local-llm-hardware-calculator'
 import { downloadCurrent, imagePermissions, openAgentPage, selectSourceFile, submitParameters } from './steps'
 
 const definitions = {
@@ -17,6 +39,33 @@ const definitions = {
   'merge-pdf': mergePdfDefinition,
   'exif-viewer': exifViewerDefinition,
   'video-trimmer': videoTrimmerDefinition,
+  'video-mute': videoMuteDefinition,
+  'video-contact-sheet': videoContactSheetDefinition,
+  'video-frame-extractor': videoFrameExtractorDefinition,
+  'increase-video-volume': increaseVideoVolumeDefinition,
+  'decrease-video-volume': decreaseVideoVolumeDefinition,
+  'make-picture-black-and-white': makePictureBlackAndWhiteDefinition,
+  'app-icon-alpha-remover': appIconAlphaRemoverDefinition,
+  'compress-image-to-target-size': compressImageToTargetSizeDefinition,
+  'palette-extractor': paletteExtractorDefinition,
+  'crop-image': cropImageDefinition,
+  'sprite-normal-map-generator': spriteNormalMapGeneratorDefinition,
+  'favicon-generator': faviconGeneratorDefinition,
+  'svg-optimizer': svgOptimizerDefinition,
+  'heic-to-jpg': heicToJpgDefinition,
+  'compress-image-with-pngdeer': slimdeerDefinition,
+  'image-to-pdf': imageToPdfDefinition,
+  'smart-print': smartPrintDefinition,
+  'save-your-paper': smartPrintDefinition,
+  'chinese-homework-printer': smartPrintDefinition,
+  'split-pdf': splitPdfDefinition,
+  'pdf-to-image': pdfToImageDefinition,
+  'markdown-to-html': markdownToHtmlDefinition,
+  'remove-metadata': removeMetadataDefinition,
+  'word-counter': wordCounterDefinition,
+  'file-text-count': fileTextCountDefinition,
+  'qr-generator': qrGeneratorDefinition,
+  'local-llm-hardware-calculator': localLlmHardwareCalculatorDefinition,
 } as const satisfies Record<Exclude<AgentToolId, typeof compressionRegistration.toolId>, object>
 
 const origin = 'https://webify.tools'
@@ -150,7 +199,7 @@ function matches(value: unknown, expected: unknown): boolean {
     && Object.entries(expected).every(([key, rule]) => matches(field(value, key), rule))
 }
 
-export function validateExecutionRecipe(value: unknown, supportedSchemas: readonly string[] = ['1', '2']): Lookup {
+export function validateExecutionRecipe(value: unknown, supportedSchemas: readonly string[] = ['1', '2', '3', '4', '5', '6', '7', '8', '9']): Lookup {
   const schema = field(value, 'schemaVersion')
   const version = field(value, 'recipeVersion')
   const contract = field(value, 'contractVersion')

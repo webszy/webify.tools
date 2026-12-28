@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { centeredAspectCrop, cropFilename, fullCrop, initialCrop, outputCrop, resizeCrop, type CropRect } from './geometry'
+import { centeredAspectCrop, cropFilename, fullCrop, initialCrop, isExactCrop, outputCrop, resizeCrop, type CropRect } from './geometry'
 
 const bounds = { width: 400, height: 300 }
 
@@ -82,4 +82,15 @@ test('crop filenames follow the encoded format', () => {
   assert.equal(cropFilename('My Vacation.JPEG', 'image/jpeg'), 'My Vacation-cropped.jpg')
   assert.equal(cropFilename('..', 'image/png'), 'image-cropped.png')
   assert.equal(cropFilename('a<b>:c?.png', 'image/png'), 'a_b__c_-cropped.png')
+})
+
+test('explicit source pixels must be valid before export without clamping, rounding or ratio changes', () => {
+  const rect = { x: 80, y: 120, width: 320, height: 180 }
+  assert.equal(isExactCrop(rect, bounds, 16 / 9), true)
+  assert.equal(isExactCrop(rect, bounds, 4 / 3), false)
+  for (const change of [
+    { x: -1 }, { x: 81 }, { y: 121 }, { y: -1 }, { width: 0 }, { height: 7 }, { width: 7 },
+    { x: 1.5 }, { height: NaN }, { y: Infinity }, { width: 8.1 },
+  ]) assert.equal(isExactCrop({ ...rect, ...change }, bounds, null), false)
+  assert.equal(isExactCrop(fullCrop({ width: 3, height: 2 }), { width: 3, height: 2 }, null), true)
 })

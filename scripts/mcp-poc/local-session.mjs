@@ -85,7 +85,19 @@ async function preserved(file) {
   return info.isFile() && info.nlink === 1 && await realpath(file.path) === file.path && (await readFile(file.path)).equals(file.data)
 }
 
-export async function createLab() {
+export async function checkVideoIsolation(page) {
+  const state = await page.evaluate(async () => ({
+    controlled: Boolean(navigator.serviceWorker.controller),
+    registrations: (await navigator.serviceWorker.getRegistrations()).length,
+    storageAttempts: window.__videoStorageAttempts,
+    caches: (await caches.keys()).length,
+  }))
+  assert.ok(!state.controlled && !state.registrations, 'Existing service worker requires a new context')
+  assert.deepEqual(state, { controlled: false, registrations: 0, storageAttempts: 0, caches: 0 })
+  return state
+}
+
+export async function createLab({ reuseBuildAssets = false } = {}) {
   const root = await mkdtemp(join(await realpath(tmpdir()), 'webify-compression-'))
   const inputs = join(root, 'inputs')
   let browser
@@ -107,16 +119,56 @@ export async function createLab() {
     const offline = await browser.newContext({ offline: true, serviceWorkers: 'block' })
     const blank = await offline.newPage()
     const files = await generateImages(blank, inputs)
-    async function session({ width = 1440, height = 960, holdWorker = false, acceptDownloads = true, tool, agent = false, mockAnalytics = false, expectedPage, assets } = {}) {
+    // The two full-site matrices create hundreds of isolated contexts. Keep
+    // only public, immutable Nuxt bundles in the test process for this run.
+    const bundles = new Map()
+    // All contexts share one loopback Worker and Playwright's HTTP agent.
+    // Cap the whole lab, including simultaneous locale checks.
+    const waiting = []
+    let available = 4
+    async function session({ width = 1440, height = 960, deviceScaleFactor = 1, holdWorker = false, acceptDownloads = true, tool, agent = false, mockAnalytics = false, expectedPage, assets } = {}) {
       assert.ok(!agent || ((!tool || registration(tool.id)) && !mockAnalytics), 'Agent audit requires a registered tool without a mock tag')
       const output = await mkdtemp(join(root, 'output-'))
+      const sandboxPreview = tool?.id === 'markdown-to-html'
+      const auditVideo = agent && registration(tool?.id)?.schemaVersion === '9'
       const context = await browser.newContext({
-        viewport: { width, height }, reducedMotion: 'reduce', acceptDownloads, serviceWorkers: 'block',
+        viewport: { width, height }, deviceScaleFactor, reducedMotion: 'reduce', acceptDownloads,
+        ...(!sandboxPreview && !auditVideo && { serviceWorkers: 'block' }),
       })
+      if (auditVideo) {
+        // Fresh non-persistent profile. Count attempts even if the app catches
+        // a denied registration or only reads an existing offline cache.
+        await context.addInitScript(() => {
+          let attempts = 0
+          Object.defineProperty(window, '__videoStorageAttempts', { get: () => attempts })
+          for (const [api, names] of [[ServiceWorkerContainer, ['register']], [CacheStorage, ['has', 'open', 'delete', 'match']]]) {
+            for (const name of names) {
+              Object.defineProperty(api.prototype, name, {
+                value: async () => { attempts++; throw new Error('Offline storage denied') },
+                writable: false, configurable: false,
+              })
+            }
+          }
+        })
+      }
+      if (sandboxPreview) {
+        // Playwright's default blocker reads navigator.serviceWorker in every
+        // frame, which throws for an opaque sandbox. Block the registration
+        // method before page scripts without reading that protected property.
+        await context.addInitScript(() => {
+          if (typeof ServiceWorkerContainer !== 'undefined') {
+            Object.defineProperty(ServiceWorkerContainer.prototype, 'register', {
+              value: async () => { throw new Error('Service Worker registration denied') },
+              writable: false, configurable: false,
+            })
+          }
+        })
+      }
       const network = {
         local: 0, pixelBlocked: 0, popularityBlocked: 0, analyticsBlocked: 0, analyticsMocked: 0, socketBlocked: 0, adsBlocked: 0,
         rejected: 0, markerHits: 0, errors: 0, workerRequests: 0, wasmRequests: 0, uploads: 0, viteClient: false, httpAttempts: 0,
       }
+      context.on('serviceworker', () => { network.rejected++ })
       // Count attempts independently of the route handlers, including aborted requests.
       context.on('request', request => {
         if (/^https?:/.test(request.url())) network.httpAttempts++
@@ -125,10 +177,7 @@ export async function createLab() {
       const started = Promise.withResolvers()
       const preloads = []
       let armed = Boolean(tool)
-      const waiting = []
       let navigated = false
-      // Match the normal Chrome per-host HTTP/1 connection limit.
-      let available = 6
       await context.routeWebSocket('**/*', socket => {
         network.socketBlocked++
         const url = new URL(socket.url())
@@ -194,23 +243,50 @@ export async function createLab() {
           }
         }
         if (url.pathname.endsWith('.wasm')) network.wasmRequests++
+        const bundle = reuseBuildAssets && !agent && !request.isNavigationRequest()
+          && !url.search && !request.headers().range && !request.headers().authorization
+          && /^\/_nuxt\/[\w.-]+\.(?:js|css|webp)$/.test(url.pathname)
         if (available > 0) available--
         else await new Promise(resolve => waiting.push(resolve))
         let response
         let replied = false
         try {
-          // Do not reuse a keep-alive socket across gaps between user interactions.
+          const saved = bundle && bundles.get(url.pathname)
+          if (saved) {
+            replied = true
+            await route.fulfill(saved)
+            network.local++
+            network.buildAssetHits = (network.buildAssetHits ?? 0) + 1
+            return
+          }
+          // Reuse sockets during a burst of module imports. Ask the server
+          // to close the last connections as the queue drains.
           response = await route.fetch({
-            headers: { ...request.headers(), connection: 'close' },
+            headers: { ...request.headers(), connection: waiting.length ? 'keep-alive' : 'close' },
             maxRedirects: 0, maxRetries: 0, timeout: 30_000,
           })
-          replied = true
           if (!response.ok()) {
+            replied = true
             if (expectedPage && response.status() >= 300 && response.status() < 400) network.navigationBlocked = true
             if (tool && !tagged) console.error(tool.id, response.status(), url.pathname)
             network.errors++
             return await route.abort()
           }
+          if (bundle && response.status() === 200) {
+            const headers = response.headers()
+            const policy = headers['cache-control'] ?? ''
+            if (/\bpublic\b/i.test(policy) && /\bimmutable\b/i.test(policy)
+              && !/private|no-store|no-cache/i.test(policy) && !headers['set-cookie']
+              && (!headers.vary || /^accept-encoding$/i.test(headers.vary))) {
+              const body = await response.body()
+              const built = await readFile(join('.output/public', url.pathname))
+              assert.ok(body.equals(built), 'Worker returned a different Nuxt bundle')
+              // Playwright returns decoded bytes and supplies the new length.
+              for (const key of ['connection', 'transfer-encoding', 'content-encoding', 'content-length']) delete headers[key]
+              bundles.set(url.pathname, { status: 200, headers, body })
+            }
+          }
+          replied = true
           network.local++
           await route.fulfill({ response })
         }
@@ -234,10 +310,25 @@ export async function createLab() {
         }
       })
       const page = await context.newPage()
+      const previewChecks = []
       if (expectedPage) {
         context.on('page', () => { network.navigationBlocked = true })
         page.on('framenavigated', frame => {
-          if (frame !== page.mainFrame() || frame.url() !== expectedPage) network.navigationBlocked = true
+          if (frame === page.mainFrame() && frame.url() === expectedPage) return
+          if (tool?.id !== 'markdown-to-html' || frame.parentFrame() !== page.mainFrame() || frame.url() !== 'about:srcdoc') {
+            network.navigationBlocked = true
+            return
+          }
+          // Only the page's existing, opaque preview is permitted. Never navigate
+          // to a downloaded file. The request allowlist also applies to frames.
+          previewChecks.push(frame.frameElement().then(async element => {
+            const isolated = await element.evaluate(node =>
+              node.matches('[data-agent-tool="markdown-to-html"] iframe.markdown-preview[srcdoc][sandbox=""][referrerpolicy="no-referrer"]')
+              && node.srcdoc.includes("default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"))
+            if (!isolated) network.navigationBlocked = true
+            else network.sandboxPreviews = (network.sandboxPreviews ?? 0) + 1
+            await element.dispose()
+          }).catch(() => { network.navigationBlocked = true }))
         })
       }
       page.setDefaultTimeout(15000)
@@ -304,6 +395,7 @@ export async function createLab() {
       }
       function close() { return closing ??= shutdown() }
       async function finish() {
+        await Promise.all(previewChecks)
         checkSession()
         await close()
         checkNetwork()

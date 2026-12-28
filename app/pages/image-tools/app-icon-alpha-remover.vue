@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import { agentContractVersion, type AgentErrorCode, type AgentToolState } from '~/agent/contract'
 import ToolStory from '~/components/tools/ToolStory.vue'
 import { formatImageBytes } from '~/processing/image-compression/image'
+import { normalizeOpaqueHex } from '~/processing/png/composite'
+import { iconBackgrounds } from '~/processing/png/limits'
 import {
   PNG_MAX_BYTES,
   PngError,
@@ -20,16 +23,18 @@ const { t, localePath } = useI18n()
 const route = useRoute()
 const tool = useLocalizedTool('app-icon-alpha-remover')
 const category = useCategoryCopy('image-tools')
+const { mode, isAgentMode } = useAgentMode()
 usePageSeo({
   title: () => tool.value.seoTitle,
   description: () => tool.value.seoDescription,
 })
-useBreadcrumbStructuredData(() => [
+if (!isAgentMode.value) useBreadcrumbStructuredData(() => [
   { name: category.value.name, path: localePath('/image-tools') },
   { name: tool.value.name, path: route.path },
 ])
 
 type BackgroundChoice = 'white' | 'black' | 'custom'
+type EncodeTask = { id: number, revision: number, color: string }
 type AlphaStatus = 'notChecked' | 'detected' | 'transparency' | 'absent' | 'failed'
 type BusyPhase = '' | 'loading' | 'inspecting' | 'processing' | 'validating'
 
@@ -60,8 +65,8 @@ const width = ref(0)
 const height = ref(0)
 const error = ref('')
 const backgroundChoice = ref<BackgroundChoice>('white')
-const hexDraft = ref('#FFFFFF')
-const customColor = ref('#FFFFFF')
+const hexDraft = ref<string>(iconBackgrounds.white)
+const customColor = ref<string>(iconBackgrounds.white)
 const hexTouched = ref(false)
 const replaceInput = useTemplateRef<HTMLInputElement>('replaceInput')
 const busyPhase = ref<BusyPhase>('')
@@ -71,8 +76,10 @@ const pngInfo = shallowRef<PngInfo | null>(null)
 const transparentPixels = ref<boolean | null>(null)
 const outputSize = ref(0)
 
-let generation = 0
-let encodeToken = 0
+const mounted = ref(false)
+const generation = ref(0)
+const sourceRevision = ref<number>()
+const execution = shallowRef<EncodeTask>()
 let ownedUrl = ''
 let outputOwnedUrl = ''
 let sourceBitmap: ImageBitmap | null = null
@@ -83,11 +90,7 @@ let downloadTimer: ReturnType<typeof setTimeout> | undefined
 let downloadUrl = ''
 let loadController: AbortController | undefined
 
-const backgroundColor = computed(() => {
-  if (backgroundChoice.value === 'white') return '#FFFFFF'
-  if (backgroundChoice.value === 'black') return '#000000'
-  return customColor.value
-})
+const backgroundColor = computed(() => backgroundChoice.value === 'custom' ? customColor.value : iconBackgrounds[backgroundChoice.value])
 const hexInvalid = computed(() => {
   if (backgroundChoice.value !== 'custom' || normalizeOpaqueHex(hexDraft.value)) return false
   return hexTouched.value || /[^#0-9a-fA-F]/.test(hexDraft.value) || hexDraft.value.trim().length > 7
@@ -104,7 +107,46 @@ const phase = computed(() => {
   if (file.value) return 'workspace'
   return 'empty'
 })
-const downloadDisabled = computed(() => busyPhase.value !== '' || !resultReady.value || outputColor !== backgroundColor.value || !outputBytes)
+// A failed replacement can leave the old preview visible in the editor. It
+// never authorizes a new result, even if a later edit clears the error text.
+const currentSource = computed(() => sourceRevision.value === generation.value)
+const effectiveColor = computed(() => backgroundChoice.value === 'custom' ? normalizeOpaqueHex(hexDraft.value) : backgroundColor.value)
+const encodeColor = computed(() => isAgentMode.value ? effectiveColor.value : backgroundColor.value)
+const verified = computed(() => !busyPhase.value && resultReady.value && outputColor === backgroundColor.value && !!outputBytes)
+const agentError = computed<AgentErrorCode | undefined>(() => {
+  if (error.value === 'pages.alpha.downloadFailed') return 'download_start_failed'
+  if (error.value === 'pages.alpha.animated' || error.value === 'pages.alpha.unsupported') return 'unsupported_format'
+  if (error.value === 'pages.alpha.unreadable') return 'input_read_failed'
+  if (error.value && currentSource.value) return 'processing_failed'
+  if (error.value || !effectiveColor.value) return 'invalid_input'
+  return undefined
+})
+const agentState = computed<AgentToolState>(() => {
+  if (!mounted.value) return 'mounting'
+  if (busyPhase.value === 'loading' || busyPhase.value === 'inspecting') return 'reading'
+  if (agentError.value) return 'error'
+  if (!file.value) return 'idle'
+  if (!currentSource.value) return 'stale'
+  if (verified.value && execution.value?.revision === generation.value
+    && execution.value.color === outputColor && outputColor === effectiveColor.value) return 'completed'
+  return 'processing'
+})
+const current = computed(() => agentState.value === 'completed')
+const downloadDisabled = computed(() => isAgentMode.value ? !current.value : !verified.value)
+const resultBinding = computed(() => {
+  const task = execution.value
+  if (!current.value || !task) return {}
+  return {
+    'data-agent-input-revision': task.revision,
+    'data-agent-execution-id': task.id,
+    'data-agent-applied-color': task.color,
+    'data-agent-applied-width': width.value,
+    'data-agent-applied-height': height.value,
+    'data-agent-applied-format': 'image/png',
+    'data-agent-output-bytes': outputSize.value,
+    'data-agent-outcome': 'rgb_png',
+  }
+})
 const fileMeta = computed(() => file.value ? {
   name: file.value.name,
   dimensions: t('pages.alpha.dimensionsValue', { width: width.value, height: height.value }),
@@ -134,17 +176,6 @@ const alphaHintKey = computed(() => {
   if (alphaStatus.value === 'failed') return 'pages.alpha.hintFailed'
   return 'pages.alpha.alphaHint'
 })
-
-function normalizeOpaqueHex(value: string) {
-  const trimmed = value.trim()
-  const hex = trimmed.startsWith('#') ? trimmed : `#${trimmed}`
-  if (!/^#[0-9a-fA-F]{3}$/.test(hex) && !/^#[0-9a-fA-F]{6}$/.test(hex)) return
-  if (hex.length === 4) {
-    const [red, green, blue] = hex.slice(1)
-    return `#${red}${red}${green}${green}${blue}${blue}`.toUpperCase()
-  }
-  return hex.toUpperCase()
-}
 
 function isAcceptedPng(selected: File) {
   return selected.type.toLowerCase() === 'image/png' || selected.name.toLowerCase().endsWith('.png')
@@ -195,31 +226,38 @@ async function decodeBitmap(source: Blob) {
 
 function scheduleEncode(delay: number) {
   clearEncodeTimer()
-  const token = ++encodeToken
-  const color = backgroundColor.value
+  const color = encodeColor.value
+  const revision = sourceRevision.value
+  if (!color || revision === undefined || (isAgentMode.value && !currentSource.value)) return
+  // Allocate at scheduling time so a debounced change revokes the old task immediately.
+  const task = { id: (execution.value?.id ?? 0) + 1, revision, color }
+  execution.value = task
   encodeTimer = setTimeout(() => {
-    void runEncode(token, color)
+    void runEncode(task)
   }, delay)
 }
 
-async function runEncode(token: number, color: string) {
+async function runEncode(task: EncodeTask) {
   const bitmap = sourceBitmap
-  if (!bitmap || token !== encodeToken) return
+  const { color } = task
+  const active = () => task === execution.value && sourceBitmap === bitmap && color === encodeColor.value
+    && (!isAgentMode.value || task.revision === generation.value)
+  if (!bitmap || !active()) return
   busyPhase.value = 'processing'
   error.value = ''
   try {
     await nextTick()
     await new Promise(resolve => setTimeout(resolve, 0))
-    if (token !== encodeToken || sourceBitmap !== bitmap) return
+    if (!active()) return
     const rgb = compositeToRgb(bitmap, { backgroundColor: color })
-    if (token !== encodeToken || backgroundColor.value !== color) return
+    if (!active()) return
     busyPhase.value = 'validating'
     const encoded = encodeRgbPng(rgb)
     const validation = validateRgbPng(encoded, { width: rgb.width, height: rgb.height })
     if (!validation.valid || validation.colorType !== 2 || validation.bitDepth !== 8 || validation.hasTransparency) {
       throw new PngError('validation-failed', 'The RGB PNG did not pass validation.')
     }
-    if (token !== encodeToken || backgroundColor.value !== color) return
+    if (!active()) return
     const url = URL.createObjectURL(pngBlob(encoded))
     const previous = outputOwnedUrl
     outputOwnedUrl = url
@@ -231,18 +269,28 @@ async function runEncode(token: number, color: string) {
     if (previous && previous !== url) URL.revokeObjectURL(previous)
   }
   catch (cause) {
-    if (token !== encodeToken) return
+    if (!active()) return
     releaseOutput()
     error.value = errorKey(cause) || 'pages.alpha.encodeFailed'
   }
   finally {
-    if (token === encodeToken && (busyPhase.value === 'processing' || busyPhase.value === 'validating')) busyPhase.value = ''
+    if (execution.value === task && (busyPhase.value === 'processing' || busyPhase.value === 'validating')) busyPhase.value = ''
   }
 }
 
-async function readSelection(selected: File) {
-  const token = ++generation
+function beginSelection() {
+  generation.value++
   loadController?.abort()
+  if (isAgentMode.value) {
+    clearEncodeTimer()
+    releaseOutput()
+    busyPhase.value = ''
+  }
+  return generation.value
+}
+
+async function readSelection(selected: File) {
+  const token = beginSelection()
   const controller = new AbortController()
   loadController = controller
   busyPhase.value = 'loading'
@@ -250,13 +298,13 @@ async function readSelection(selected: File) {
   try {
     if (selected.size > PNG_MAX_BYTES) throw new PngError('too-large', 'This PNG is too large to process in the browser.')
     const bytes = new Uint8Array(await selected.arrayBuffer())
-    if (token !== generation || controller.signal.aborted) return
+    if (token !== generation.value || controller.signal.aborted) return
     busyPhase.value = 'inspecting'
     const info = inspectPng(bytes)
     assertPngBudget(info.width, info.height, selected.size)
     if (info.isAnimated) throw new PngError('animated', 'Animated PNG is unsupported.')
     const bitmap = await decodeBitmap(pngBlob(bytes))
-    if (token !== generation || controller.signal.aborted) {
+    if (token !== generation.value || controller.signal.aborted) {
       bitmap.close()
       return
     }
@@ -272,7 +320,7 @@ async function readSelection(selected: File) {
       bitmap.close()
       throw cause instanceof PngError ? cause : new PngError('decode-failed', 'Alpha detection failed.', { cause })
     }
-    if (token !== generation || controller.signal.aborted) {
+    if (token !== generation.value || controller.signal.aborted) {
       bitmap.close()
       return
     }
@@ -281,6 +329,7 @@ async function readSelection(selected: File) {
     const previousBitmap = sourceBitmap
     ownedUrl = url
     sourceBitmap = bitmap
+    sourceRevision.value = token
     previewUrl.value = url
     width.value = info.width
     height.value = info.height
@@ -296,12 +345,12 @@ async function readSelection(selected: File) {
     scheduleEncode(0)
   }
   catch (cause) {
-    if (token !== generation) return
+    if (token !== generation.value) return
     const key = errorKey(cause)
     if (key) error.value = key
   }
   finally {
-    if (token === generation && (busyPhase.value === 'loading' || busyPhase.value === 'inspecting')) busyPhase.value = ''
+    if (token === generation.value && (busyPhase.value === 'loading' || busyPhase.value === 'inspecting')) busyPhase.value = ''
   }
 }
 
@@ -311,6 +360,7 @@ function onSelect(files: File[]) {
 }
 
 function invalidSelection(payload: { code: 'type' | 'size' | 'count' }) {
+  if (isAgentMode.value) beginSelection()
   error.value = payload.code === 'size' ? 'pages.alpha.tooLarge' : 'pages.alpha.unsupported'
 }
 
@@ -325,11 +375,11 @@ function onReplace(event: Event) {
   input.value = ''
   if (!selected) return
   if (!isAcceptedPng(selected)) {
-    error.value = 'pages.alpha.unsupported'
+    invalidSelection({ code: 'type' })
     return
   }
   if (selected.size > PNG_MAX_BYTES) {
-    error.value = 'pages.alpha.tooLarge'
+    invalidSelection({ code: 'size' })
     return
   }
   void readSelection(selected)
@@ -384,44 +434,68 @@ function onColorPicker(event: Event) {
   hexTouched.value = false
 }
 
-watch(backgroundColor, () => {
+watch(encodeColor, () => {
   if (!sourceBitmap) return
   releaseOutput()
   scheduleEncode(250)
-})
+}, { flush: 'sync' })
 
-onBeforeUnmount(() => {
-  generation += 1
-  encodeToken += 1
+function dispose() {
+  mounted.value = false
+  generation.value++
   loadController?.abort()
   clearEncodeTimer()
+  releaseOutput()
   if (downloadTimer) clearTimeout(downloadTimer)
   if (downloadUrl) URL.revokeObjectURL(downloadUrl)
   downloadUrl = ''
   sourceBitmap?.close()
   sourceBitmap = null
   if (ownedUrl) URL.revokeObjectURL(ownedUrl)
-  if (outputOwnedUrl) URL.revokeObjectURL(outputOwnedUrl)
   ownedUrl = ''
-  outputOwnedUrl = ''
-  outputBytes = null
-})
+  previewUrl.value = ''
+  file.value = null
+}
+
+onMounted(() => { mounted.value = true })
+useAgentDocument(dispose)
+onBeforeUnmount(dispose)
 </script>
 
 <template>
-  <div class="alpha-tool" :data-phase="phase">
-    <nav :aria-label="t('common.breadcrumb')" class="alpha-breadcrumb">
+  <div
+    class="alpha-tool"
+    :data-phase="phase"
+    data-agent-tool="app-icon-alpha-remover"
+    :data-agent-version="agentContractVersion"
+    :data-agent-mode="mode"
+    :data-agent-state="agentState"
+    :data-agent-error="agentError"
+    :data-agent-input-revision="generation"
+    :data-agent-input-type="currentSource ? 'image/png' : undefined"
+    :data-agent-input-width="currentSource ? width : undefined"
+    :data-agent-input-height="currentSource ? height : undefined"
+    :data-agent-alpha-status="currentSource ? alphaStatus : undefined"
+    :data-agent-effective-background="currentSource ? backgroundChoice : undefined"
+    :data-agent-effective-color="currentSource ? effectiveColor : undefined"
+    :data-agent-execution-id="execution?.id ?? 0"
+    :data-agent-execution-revision="execution?.revision"
+    v-bind="resultBinding"
+  >
+    <nav v-if="!isAgentMode" :aria-label="t('common.breadcrumb')" class="alpha-breadcrumb">
       <NuxtLink :to="localePath('/image-tools')">{{ category.name }}</NuxtLink>
       <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
       <span aria-current="page">{{ tool.name }}</span>
     </nav>
     <header class="alpha-heading">
       <ToolsPageTitle><h1>{{ tool.name }}</h1></ToolsPageTitle>
-      <p>{{ tool.description }}</p>
+      <AgentModeBar v-if="isAgentMode" />
+      <p v-else>{{ tool.description }}</p>
     </header>
 
     <div v-if="!file" class="alpha-entry">
       <FilePicker
+        :agent-ids="{ input: 'source-file', trigger: 'choose-file' }"
         accept=".png,image/png"
         :primary-text="t('pages.alpha.drop')"
         :secondary-text="t('pages.alpha.browse')"
@@ -473,30 +547,31 @@ onBeforeUnmount(() => {
         <fieldset class="alpha-section">
           <legend>{{ t('pages.alpha.background') }}</legend>
           <div class="alpha-choices" role="radiogroup" :aria-label="t('pages.alpha.background')">
-            <label class="alpha-choice" :class="{ selected: backgroundChoice === 'white' }">
-              <input v-model="backgroundChoice" class="sr-only" type="radio" name="alpha-background" value="white">
+            <label data-agent-id="background-white" class="alpha-choice" :class="{ selected: backgroundChoice === 'white' }">
+              <input v-model="backgroundChoice" data-agent-id="option-white" class="sr-only" type="radio" name="alpha-background" value="white">
               <span class="alpha-choice-swatch" style="background: #ffffff" aria-hidden="true" />
               <span>{{ t('pages.alpha.white') }}</span>
             </label>
-            <label class="alpha-choice" :class="{ selected: backgroundChoice === 'black' }">
-              <input v-model="backgroundChoice" class="sr-only" type="radio" name="alpha-background" value="black">
+            <label data-agent-id="background-black" class="alpha-choice" :class="{ selected: backgroundChoice === 'black' }">
+              <input v-model="backgroundChoice" data-agent-id="option-black" class="sr-only" type="radio" name="alpha-background" value="black">
               <span class="alpha-choice-swatch alpha-choice-swatch-dark" style="background: #000000" aria-hidden="true" />
               <span>{{ t('pages.alpha.black') }}</span>
             </label>
-            <label class="alpha-choice" :class="{ selected: backgroundChoice === 'custom' }">
-              <input v-model="backgroundChoice" class="sr-only" type="radio" name="alpha-background" value="custom">
+            <label data-agent-id="background-custom" class="alpha-choice" :class="{ selected: backgroundChoice === 'custom' }">
+              <input v-model="backgroundChoice" data-agent-id="option-custom" class="sr-only" type="radio" name="alpha-background" value="custom">
               <span class="alpha-choice-swatch" :style="{ backgroundColor: customColor }" aria-hidden="true" />
               <span>{{ t('pages.alpha.custom') }}</span>
             </label>
           </div>
           <div v-if="backgroundChoice === 'custom'" class="alpha-custom">
             <label class="alpha-picker">
-              <input type="color" :value="customColor" :aria-label="t('pages.alpha.colorPicker')" @input="onColorPicker">
+              <input data-agent-id="color-picker" type="color" :value="customColor" :aria-label="t('pages.alpha.colorPicker')" @input="onColorPicker">
             </label>
             <label class="alpha-hex">
               <span>{{ t('pages.alpha.hexLabel') }}</span>
               <input
                 v-model="hexDraft"
+                data-agent-id="background-hex"
                 type="text"
                 inputmode="text"
                 spellcheck="false"
@@ -563,7 +638,7 @@ onBeforeUnmount(() => {
           <p v-if="busyPhase === 'inspecting'" class="alpha-reading" role="status">{{ t('pages.alpha.inspecting') }}</p>
           <p v-else-if="busyPhase === 'processing'" class="alpha-reading" role="status">{{ t('pages.alpha.processing') }}</p>
           <p v-else-if="busyPhase === 'validating'" class="alpha-reading" role="status">{{ t('pages.alpha.validating') }}</p>
-          <p v-else-if="resultReady" class="alpha-verified" role="status">
+          <p v-else-if="resultReady" :data-agent-id="current ? 'result' : undefined" v-bind="resultBinding" class="alpha-verified" role="status">
             <UIcon name="i-lucide-circle-check" aria-hidden="true" />{{ t('pages.alpha.resultReady') }}
           </p>
           <template v-if="resultReady">
@@ -581,15 +656,16 @@ onBeforeUnmount(() => {
             </dl>
           </template>
           <p v-else class="alpha-hint">{{ t('pages.alpha.outputNote') }}</p>
-          <button type="button" class="alpha-button alpha-button-primary" :disabled="downloadDisabled" :aria-describedby="resultReady ? undefined : 'alpha-download-note'" @click="downloadPng">
+          <button type="button" :data-agent-id="current ? 'download' : undefined" v-bind="resultBinding" class="alpha-button alpha-button-primary" :disabled="downloadDisabled" :aria-describedby="resultReady ? undefined : 'alpha-download-note'" @click="downloadPng">
             <UIcon name="i-lucide-download" aria-hidden="true" />{{ t('pages.alpha.download') }}
           </button>
           <p v-if="!resultReady" id="alpha-download-note" class="alpha-hint">{{ t('pages.alpha.downloadUnavailable') }}</p>
-          <button type="button" class="alpha-button alpha-button-quiet alpha-button-line" @click="changePng">
+          <button type="button" data-agent-id="replace" class="alpha-button alpha-button-quiet alpha-button-line" @click="changePng">
             <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />{{ t('pages.alpha.change') }}
           </button>
           <input
             ref="replaceInput"
+            data-agent-id="replace-input"
             class="alpha-replace-input"
             type="file"
             tabindex="-1"
@@ -604,9 +680,11 @@ onBeforeUnmount(() => {
         </section>
       </aside>
     </section>
-    <ToolStory :story="tool.story" class="alpha-story" />
-    <ToolsFacts id="app-icon-alpha-remover" />
-    <ToolsGuide id="app-icon-alpha-remover" />
+    <template v-if="!isAgentMode">
+      <ToolStory :story="tool.story" class="alpha-story" />
+      <ToolsFacts id="app-icon-alpha-remover" />
+      <ToolsGuide id="app-icon-alpha-remover" />
+    </template>
   </div>
 </template>
 

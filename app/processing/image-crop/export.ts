@@ -1,9 +1,9 @@
 import { ProcessingError, throwIfProcessingAborted } from '../errors'
 import type { ImageCompressionMimeType } from '../image-compression/types'
+import { MAX_CROP_DIMENSION, MAX_CROP_PIXELS } from './constraints'
 import { outputCrop, type CropBounds, type CropRect } from './geometry'
 
-export const MAX_CROP_DIMENSION = 32767
-export const MAX_CROP_PIXELS = 64 * 1024 * 1024
+export { MAX_CROP_DIMENSION, MAX_CROP_PIXELS } from './constraints'
 
 export function assertCropSourceSize(width: number, height: number) {
   if (!Number.isSafeInteger(width) || !Number.isSafeInteger(height) || width < 1 || height < 1) {

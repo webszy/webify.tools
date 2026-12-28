@@ -1,15 +1,54 @@
 <script setup lang="ts">
+import { agentContractVersion, type AgentErrorCode, type AgentToolState } from '~/agent/contract'
 import { formatBinaryBytes } from '~/processing/image-compression/image'
 import { formatVideoDuration } from '~/processing/video-mute/inspect'
-import type { LoudnessMode } from '~/processing/video-loudness/types'
+import { DEFAULT_TARGET_LUFS, MAX_TARGET_LUFS, MIN_TARGET_LUFS, TARGET_STEP_LUFS, type LoudnessMode } from '~/processing/video-loudness/types'
 
 const props = defineProps<{ mode: LoudnessMode }>()
+const toolId = computed(() => `${props.mode}-video-volume`)
+const { mode: pageMode, isAgentMode } = useAgentMode()
 const { t, htmlLang } = useI18n()
 const {
-  file, analysis, result, settingsChanged, sourceUrl, target, numericTarget, validTarget, phase, busy, error,
+  file, analysis, result, inputRevision, execution, settingsChanged, sourceUrl, target, numericTarget, validTarget, phase, busy, error,
   byteLimit, offlineReady, direction, expectedChange, canProcess, select, analyze, process, cancel, reset,
 } = useVideoLoudness(() => props.mode)
-const preset = ref('-16')
+const preset = ref(String(DEFAULT_TARGET_LUFS))
+const mounted = ref(false)
+const source = computed(() => analysis.value?.source)
+const agentError = computed<AgentErrorCode | undefined>(() => {
+  switch (error.value) {
+    case '': return analysis.value && !validTarget.value ? 'invalid_input' : undefined
+    case 'cancelled': return
+    case 'unsupported': return 'unsupported_format'
+    case 'empty': case 'too-large': case 'too-long': case 'no-audio': case 'silent': case 'corrupt':
+    case 'direction': case 'target-invalid': return 'invalid_input'
+    default: return analysis.value ? 'processing_failed' : 'input_read_failed'
+  }
+})
+const agentState = computed<AgentToolState>(() => {
+  if (!mounted.value) return 'mounting'
+  if (error.value === 'cancelled') return 'cancelled'
+  if (agentError.value) return 'error'
+  if (busy.value) return analysis.value ? 'processing' : 'reading'
+  if (result.value) return 'completed'
+  if (settingsChanged.value) return 'stale'
+  return analysis.value ? 'ready' : 'idle'
+})
+const applied = computed(() => execution.value?.inputRevision === inputRevision.value ? execution.value : undefined)
+const outcome = computed(() => result.value ? result.value.limited ? 'limited' : 'normalized' : undefined)
+const measurements = computed(() => result.value ? {
+  'data-agent-output-lufs': result.value.actual.inputI,
+  'data-agent-true-peak': result.value.actual.inputTP,
+  'data-agent-output-bytes': result.value.size,
+  'data-agent-outcome': outcome.value,
+} : {})
+const resultBinding = computed(() => result.value ? {
+  'data-agent-input-revision': result.value.task.inputRevision,
+  'data-agent-execution-id': result.value.task.id,
+  'data-agent-applied-direction': result.value.task.mode,
+  'data-agent-applied-target': result.value.target,
+  ...measurements.value,
+} : {})
 const sourcePlayer = useTemplateRef<HTMLVideoElement>('sourcePlayer')
 const resultPlayer = useTemplateRef<HTMLVideoElement>('resultPlayer')
 const replaceInput = useTemplateRef<HTMLInputElement>('replaceInput')
@@ -41,6 +80,7 @@ function replace(event: Event) {
   if (selected) pick([selected])
 }
 function invalid(event: { code: 'type' | 'size' | 'count' }) {
+  resetTool()
   error.value = event.code === 'size' ? 'too-large' : 'unsupported'
 }
 function choosePreset(event: Event) {
@@ -48,14 +88,52 @@ function choosePreset(event: Event) {
   if (preset.value !== 'custom') target.value = Number(preset.value)
 }
 function startProcess() { pauseBoth(); resultBroken.value = false; void process() }
-function resetTool() { pauseBoth(); reset(); preset.value = '-16'; sourceBroken.value = false; resultBroken.value = false }
+function resetTool() { pauseBoth(); reset(); preset.value = String(DEFAULT_TARGET_LUFS); sourceBroken.value = false; resultBroken.value = false }
+function guardDownload(event: MouseEvent) {
+  const current = result.value
+  if (!current || (isAgentMode.value && current.limited) || (event.currentTarget as HTMLAnchorElement).href !== current.url) {
+    event.preventDefault()
+  }
+}
+onMounted(() => { mounted.value = true })
+useAgentDocument(resetTool)
 onBeforeUnmount(pauseBoth)
 </script>
 
 <template>
-  <div class="loudness-tool" :data-mode="mode" :data-phase="phase" :data-busy="busy" :aria-busy="busy">
+  <div
+    class="loudness-tool" :data-mode="mode" :data-phase="phase" :data-busy="busy" :aria-busy="busy"
+    :data-agent-tool="toolId"
+    :data-agent-version="agentContractVersion"
+    :data-agent-mode="pageMode"
+    :data-agent-state="agentState"
+    :data-agent-stage="busy ? phase : undefined"
+    :data-agent-error="agentError"
+    :data-agent-issue="result?.limited ? 'target-missed' : error || (analysis && !validTarget ? 'target-invalid' : direction)"
+    :data-agent-byte-limit="byteLimit"
+    :data-agent-input-revision="inputRevision"
+    :data-agent-input-type="source ? 'video/' + source.container : undefined"
+    :data-agent-input-width="source?.width"
+    :data-agent-input-height="source?.height"
+    :data-agent-duration-ms="source?.duration ? Math.round(source.duration * 1000) : undefined"
+    :data-agent-video-count="source?.videoCount"
+    :data-agent-audio-count="source?.audioCount"
+    :data-agent-subtitle-count="source?.subtitleCount"
+    :data-agent-data-count="source?.dataCount"
+    :data-agent-video-stream-index="source?.videoStreamIndex"
+    :data-agent-audio-stream-index="analysis?.primaryAudioStreamIndex"
+    :data-agent-original-lufs="analysis?.measurement.inputI"
+    :data-agent-effective-direction="mode"
+    :data-agent-effective-target="validTarget ? numericTarget : undefined"
+    :data-agent-execution-id="execution?.id ?? 0"
+    :data-agent-execution-revision="execution?.inputRevision"
+    :data-agent-applied-target="applied?.target"
+    :data-agent-applied-direction="applied?.mode"
+    v-bind="measurements"
+  >
     <div v-if="!file" class="loudness-entrance">
       <FilePicker
+        :agent-ids="{ input: 'source-file', trigger: 'choose-file' }"
         accept="video/mp4,video/webm,.mp4,.webm"
         :max-file-size="byteLimit"
         :primary-text="copy('select')"
@@ -86,8 +164,8 @@ onBeforeUnmount(pauseBoth)
         </div>
         <div class="tool-page-file-row">
           <h3 translate="no" :title="file.name">{{ file.name }}</h3>
-          <button class="tool-page-button tool-page-button-quiet tool-page-file-action" type="button" data-action="replace" @click="replaceInput?.click()">{{ t('common.replaceVideo') }}</button>
-          <input ref="replaceInput" class="loudness-replace-input" type="file" accept="video/mp4,video/webm,.mp4,.webm" :aria-label="t('common.replaceVideo')" data-action="replace-input" @change="replace">
+          <button class="tool-page-button tool-page-button-quiet tool-page-file-action" type="button" data-action="replace" data-agent-id="replace" @click="replaceInput?.click()">{{ t('common.replaceVideo') }}</button>
+          <input ref="replaceInput" class="loudness-replace-input" type="file" accept="video/mp4,video/webm,.mp4,.webm" :aria-label="t('common.replaceVideo')" data-action="replace-input" data-agent-id="replace-input" @change="replace">
         </div>
         <p class="tool-page-file-meta">
           {{ formatBinaryBytes(file.size) }}<template v-if="duration"> · {{ copy('duration') }}: {{ duration }}</template>
@@ -104,7 +182,7 @@ onBeforeUnmount(pauseBoth)
         </dl>
         <fieldset :disabled="busy" class="loudness-settings">
           <label :for="`${settingsId}-preset`">{{ copy('targetLoudness') }}</label>
-          <select :id="`${settingsId}-preset`" :value="preset" data-setting="preset" @change="choosePreset">
+          <select :id="`${settingsId}-preset`" :value="preset" data-setting="preset" data-agent-id="preset" @change="choosePreset">
             <option value="-14">−14 LUFS</option>
             <option value="-16">−16 LUFS ({{ copy('default') }})</option>
             <option value="-23">−23 LUFS</option>
@@ -112,7 +190,7 @@ onBeforeUnmount(pauseBoth)
           </select>
           <template v-if="preset === 'custom'">
             <label :for="`${settingsId}-target`">{{ copy('customLabel') }}</label>
-            <input :id="`${settingsId}-target`" v-model="target" type="number" min="-36" max="-5" step="0.1" inputmode="decimal" :aria-invalid="!validTarget" :aria-describedby="`${settingsId}-range`" data-setting="target">
+            <input :id="`${settingsId}-target`" v-model="target" type="number" :min="MIN_TARGET_LUFS" :max="MAX_TARGET_LUFS" :step="TARGET_STEP_LUFS" inputmode="decimal" :aria-invalid="!validTarget" :aria-describedby="`${settingsId}-range`" data-setting="target" data-agent-id="target">
             <p :id="`${settingsId}-range`">{{ copy('range') }}</p>
           </template>
         </fieldset>
@@ -120,22 +198,22 @@ onBeforeUnmount(pauseBoth)
         <p class="loudness-hint">{{ copy('safety') }}</p>
         <p v-if="extraTracks && analysis" class="loudness-hint loudness-direction">{{ t('pages.loudness.extraTracks', { audio: analysis.source.audioCount, video: analysis.source.videoCount }) }}</p>
         <p class="loudness-hint">{{ copy('primaryTrack') }}</p>
-        <button type="submit" class="tool-page-button tool-page-button-primary loudness-process" :disabled="!canProcess" data-action="process">
+        <button type="submit" class="tool-page-button tool-page-button-primary loudness-process" :disabled="!canProcess" data-action="process" data-agent-id="submit">
           <UIcon :name="mode === 'increase' ? 'i-lucide-volume-2' : 'i-lucide-volume-1'" aria-hidden="true" />{{ copy(mode) }}
         </button>
-        <button v-if="!analysis && !busy" type="button" class="tool-page-button tool-page-button-quiet" data-action="retry" @click="analyze">{{ copy('retry') }}</button>
+        <button v-if="!analysis && !busy" type="button" class="tool-page-button tool-page-button-quiet" data-action="retry" data-agent-id="retry" @click="analyze">{{ copy('retry') }}</button>
       </form>
     </section>
 
     <div v-if="busy" class="loudness-status" role="status" aria-live="polite">
       <p>{{ copy(phase) }}</p>
       <progress :aria-label="copy('progress')" />
-      <button type="button" class="tool-page-button tool-page-button-quiet" data-action="cancel" @click="cancel">{{ t('common.cancel') }}</button>
+      <button type="button" class="tool-page-button tool-page-button-quiet" data-action="cancel" data-agent-id="cancel" @click="cancel">{{ t('common.cancel') }}</button>
     </div>
     <p v-if="errorText" class="loudness-error" :data-loudness-error="error" role="alert">{{ errorText }}</p>
     <p v-else-if="settingsChanged" class="loudness-hint" role="status">{{ t('common.processAgain') }}</p>
 
-    <section v-if="result" class="loudness-result" aria-labelledby="loudness-result-heading">
+    <section v-if="result" class="loudness-result" aria-labelledby="loudness-result-heading" data-agent-id="result" v-bind="resultBinding">
       <h2 id="loudness-result-heading">{{ copy('resultTitle') }}</h2>
       <div class="loudness-workspace">
         <div class="loudness-preview-column">
@@ -170,12 +248,16 @@ onBeforeUnmount(pauseBoth)
           <p class="loudness-hint">{{ copy('resultNote') }}</p>
           <p class="loudness-hint">{{ copy(result.normalization === 'dynamic' ? 'dynamic' : 'linear') }}</p>
           <p v-if="result.limited" class="loudness-direction loudness-hint" data-result-limited>{{ copy('limited') }}</p>
-          <a :href="result.url" :download="result.name" class="tool-page-button tool-page-button-primary loudness-process" data-action="download"><UIcon name="i-lucide-download" aria-hidden="true" />{{ copy('download') }}</a>
+          <a
+            v-if="!isAgentMode || !result.limited"
+            :href="result.url" :download="result.name" class="tool-page-button tool-page-button-primary loudness-process"
+            data-action="download" :data-agent-id="!result.limited ? 'download' : undefined" v-bind="resultBinding" @click="guardDownload"
+          ><UIcon name="i-lucide-download" aria-hidden="true" />{{ copy('download') }}</a>
         </div>
       </div>
     </section>
-    <button v-if="file && !busy" type="button" class="tool-page-button tool-page-button-quiet loudness-reset" data-action="reset" @click="resetTool">{{ copy('another') }}</button>
-    <p class="loudness-offline" :data-offline-ready="offlineReady">{{ copy(offlineReady ? 'offlineReady' : 'offlineNote') }}</p>
+    <button v-if="file && !busy" type="button" class="tool-page-button tool-page-button-quiet loudness-reset" data-action="reset" data-agent-id="reset" @click="resetTool">{{ copy('another') }}</button>
+    <p v-if="!isAgentMode" class="loudness-offline" :data-offline-ready="offlineReady">{{ copy(offlineReady ? 'offlineReady' : 'offlineNote') }}</p>
   </div>
 </template>
 

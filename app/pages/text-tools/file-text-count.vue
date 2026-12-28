@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { agentContractVersion, type AgentErrorCode, type AgentToolState } from '~/agent/contract'
 import {
   FILE_TEXT_METRIC_KEYS,
   fileTextCountCopy,
@@ -9,7 +10,18 @@ import { formatBinaryBytes } from '~/processing/image-compression/image'
 import { analyzeFileText, FILE_TEXT_MAX_BYTES, type FileTextPhase } from '~/processing/file-text/extract'
 import { FILE_TEXT_ACCEPT } from '~/processing/file-text/detect'
 import {
+  DOC_NO_TEXT_MESSAGE,
+  DOC_PASSWORD_MESSAGE,
+  DOC_UNREADABLE_MESSAGE,
+  DOCX_NO_TEXT_MESSAGE,
+  DOCX_PASSWORD_MESSAGE,
+  DOCX_UNREADABLE_MESSAGE,
+  EMPTY_FILE_MESSAGE,
+  FILE_READ_FAILED_MESSAGE,
   FILE_TOO_LARGE_MESSAGE,
+  PDF_NO_TEXT_MESSAGE,
+  PDF_PASSWORD_MESSAGE,
+  PDF_UNREADABLE_MESSAGE,
   UNSUPPORTED_FILE_MESSAGE,
 } from '~/processing/file-text/messages'
 import type { FileTextResult } from '~/processing/file-text/types'
@@ -20,22 +32,30 @@ const { t, locale, htmlLang, localePath } = useI18n()
 const tool = useLocalizedTool('file-text-count')
 const category = useCategoryCopy('text-tools')
 const userMessage = useUserMessage()
-useToolStats()
+const { mode, isAgentMode } = useAgentMode()
 
 usePageSeo({
   title: () => tool.value.seoTitle,
   description: () => tool.value.seoDescription,
 })
-useBreadcrumbStructuredData(() => [
-  { name: t('common.home'), path: localePath('/') },
-  { name: category.value.name, path: localePath('/text-tools') },
-  { name: tool.value.name, path: localePath('/text-tools/file-text-count') },
-])
+if (!isAgentMode.value) {
+  useToolStats()
+  useBreadcrumbStructuredData(() => [
+    { name: t('common.home'), path: localePath('/') },
+    { name: category.value.name, path: localePath('/text-tools') },
+    { name: tool.value.name, path: localePath('/text-tools/file-text-count') },
+  ])
+}
 
 const content = computed(() => fileTextCountCopy(locale.value))
 
 const file = shallowRef<File | null>(null)
-const result = shallowRef<FileTextResult | null>(null)
+const result = shallowRef<Omit<FileTextResult, 'text'> | null>(null)
+const mounted = ref(false)
+const inputRevision = ref(0)
+const executionId = ref(0)
+const executionRevision = ref<number>()
+const reason = ref<'empty' | 'no_text' | 'unreadable' | 'encrypted' | 'too_large' | 'unsupported' | 'read_failed' | 'invalid_input'>()
 const reading = ref(false)
 const statusVisible = ref(false)
 const phase = ref<FileTextPhase>('reading')
@@ -45,6 +65,35 @@ const statsHeadingId = useId()
 let controller: AbortController | undefined
 let generation = 0
 let statusTimer: ReturnType<typeof setTimeout> | undefined
+
+// Expose only a bounded reason, never an exception, source name or extracted text.
+function failureReason(message: string): typeof reason.value {
+  if (message === EMPTY_FILE_MESSAGE) return 'empty'
+  if ([PDF_NO_TEXT_MESSAGE, DOC_NO_TEXT_MESSAGE, DOCX_NO_TEXT_MESSAGE].includes(message)) return 'no_text'
+  if ([PDF_PASSWORD_MESSAGE, DOC_PASSWORD_MESSAGE, DOCX_PASSWORD_MESSAGE].includes(message)) return 'encrypted'
+  if ([PDF_UNREADABLE_MESSAGE, DOC_UNREADABLE_MESSAGE, DOCX_UNREADABLE_MESSAGE].includes(message)) return 'unreadable'
+  if (message === FILE_TOO_LARGE_MESSAGE) return 'too_large'
+  if (message === UNSUPPORTED_FILE_MESSAGE) return 'unsupported'
+  if (message === FILE_READ_FAILED_MESSAGE) return 'read_failed'
+  return 'invalid_input'
+}
+
+const agentError = computed<AgentErrorCode | undefined>(() => {
+  if (!reason.value) return undefined
+  if (reason.value === 'unsupported' || reason.value === 'encrypted') return 'unsupported_format'
+  return reason.value === 'read_failed' ? 'input_read_failed' : 'invalid_input'
+})
+const agentState = computed<AgentToolState>(() => {
+  if (!mounted.value) return 'mounting'
+  if (reading.value) return phase.value === 'reading' ? 'reading' : 'processing'
+  if (agentError.value) return 'error'
+  return result.value && inputRevision.value === executionRevision.value ? 'completed' : 'idle'
+})
+const resultBinding = computed(() => agentState.value === 'completed' ? {
+  'data-agent-input-revision': inputRevision.value,
+  'data-agent-execution-id': executionId.value,
+  'data-agent-outcome': 'stats',
+} : {})
 
 /** Real extraction phases, so the status line never invents progress. */
 const statusText = computed(() => {
@@ -70,6 +119,7 @@ const metricCards = computed(() => result.value
   ? FILE_TEXT_METRIC_KEYS.map((key: FileTextMetricKey) => ({
       key,
       ...content.value.metrics[key],
+      raw: result.value!.stats[key],
       value: formatNumber(result.value!.stats[key]),
     }))
   : [])
@@ -82,6 +132,9 @@ function clearStatusTimer() {
 
 function reset() {
   generation += 1
+  inputRevision.value++
+  executionRevision.value = undefined
+  reason.value = undefined
   controller?.abort()
   controller = undefined
   clearStatusTimer()
@@ -104,6 +157,8 @@ async function selectFile(files: File[]) {
   if (!selected) return
   reset()
   const token = generation
+  executionRevision.value = inputRevision.value
+  executionId.value++
   const current = new AbortController()
   controller = current
   file.value = selected
@@ -119,11 +174,13 @@ async function selectFile(files: File[]) {
     })
     // A replaced file's late result must not overwrite the current selection.
     if (token !== generation || current.signal.aborted) return
-    result.value = analyzed
+    const { format, stats, pageCount } = analyzed
+    result.value = { format, stats, pageCount }
   }
   catch (cause) {
     if (token !== generation || current.signal.aborted) return
     error.value = cause instanceof Error ? cause.message : ''
+    reason.value = failureReason(error.value)
     file.value = null
     result.value = null
   }
@@ -138,17 +195,29 @@ async function selectFile(files: File[]) {
 }
 
 function invalidSelection(selection: { code: 'type' | 'size' | 'count' }) {
+  reset()
+  reason.value = selection.code === 'type' ? 'unsupported' : selection.code === 'size' ? 'too_large' : 'invalid_input'
   // The picker already reports the "too many files" case inline.
   if (selection.code === 'count') return
   error.value = selection.code === 'size' ? FILE_TOO_LARGE_MESSAGE : UNSUPPORTED_FILE_MESSAGE
 }
 
+onMounted(() => { mounted.value = true })
+useAgentDocument(reset)
 onBeforeUnmount(reset)
 </script>
 
 <template>
-  <div class="ftc-tool">
-    <nav :aria-label="t('common.breadcrumb')" class="ftc-breadcrumb">
+  <div
+    class="ftc-tool" data-agent-tool="file-text-count"
+    :data-agent-version="agentContractVersion" :data-agent-mode="mode"
+    :data-agent-state="agentState" :data-agent-phase="reading ? phase : undefined"
+    :data-agent-error="agentError" :data-agent-reason="reason"
+    :data-agent-input-revision="inputRevision" :data-agent-input-format="result?.format"
+    :data-agent-execution-id="executionId" :data-agent-execution-revision="executionRevision"
+    v-bind="resultBinding"
+  >
+    <nav v-if="!isAgentMode" :aria-label="t('common.breadcrumb')" class="ftc-breadcrumb">
       <NuxtLink :to="localePath('/')">{{ t('common.home') }}</NuxtLink>
       <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
       <NuxtLink :to="localePath('/text-tools')">{{ category.name }}</NuxtLink>
@@ -158,11 +227,13 @@ onBeforeUnmount(reset)
 
     <header class="ftc-heading">
       <ToolsPageTitle><h1>{{ tool.name }}</h1></ToolsPageTitle>
-      <p>{{ tool.description }}</p>
+      <AgentModeBar v-if="isAgentMode" />
+      <p v-else>{{ tool.description }}</p>
     </header>
 
     <div v-if="!file" ref="pickerArea" class="ftc-entry">
       <FilePicker
+        :agent-ids="{ input: 'source-file', trigger: 'choose-file' }"
         :accept="FILE_TEXT_ACCEPT"
         :primary-text="content.drop"
         :max-file-size="FILE_TEXT_MAX_BYTES"
@@ -186,10 +257,10 @@ onBeforeUnmount(reset)
           <p v-else class="ftc-file-meta ftc-file-meta-quiet">{{ formatBinaryBytes(file.size) }}</p>
         </div>
         <div class="ftc-file-actions">
-          <button type="button" class="ftc-action" @click="replaceFile">
+          <button type="button" class="ftc-action" data-agent-id="replace" @click="replaceFile">
             <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />{{ content.replace }}
           </button>
-          <button type="button" class="ftc-action" @click="reset">
+          <button type="button" class="ftc-action" data-agent-id="reset" @click="reset">
             <UIcon name="i-lucide-eraser" aria-hidden="true" />{{ content.reset }}
           </button>
         </div>
@@ -200,34 +271,34 @@ onBeforeUnmount(reset)
         <UIcon name="i-lucide-circle-alert" aria-hidden="true" />{{ userMessage(error) }}
       </p>
 
-      <aside v-if="result" class="ftc-stats" :aria-labelledby="statsHeadingId">
+      <aside v-if="result" data-agent-id="result" v-bind="resultBinding" class="ftc-stats" :aria-labelledby="statsHeadingId">
         <h2 :id="statsHeadingId" class="ftc-stats-title">{{ content.statsTitle }}</h2>
 
         <div class="ftc-primary">
           <p class="ftc-primary-label">{{ content.totalLabel }}</p>
-          <p class="ftc-primary-value">{{ formatNumber(result.stats.totalWords) }}</p>
-          <p class="ftc-primary-hint">{{ content.totalHint }}</p>
+          <p class="ftc-primary-value" data-agent-field="totalWords" :data-agent-value="result.stats.totalWords">{{ formatNumber(result.stats.totalWords) }}</p>
+          <p class="ftc-primary-hint" data-agent-field="numericTokens" :data-agent-value="result.stats.numericTokens">{{ content.totalHint }}</p>
         </div>
 
         <div class="ftc-highlights">
           <div class="ftc-tile">
             <p class="ftc-tile-label">{{ content.charactersLabel }}</p>
-            <p class="ftc-tile-value">{{ formatNumber(result.stats.characters) }}</p>
+            <p class="ftc-tile-value" data-agent-field="characters" :data-agent-value="result.stats.characters">{{ formatNumber(result.stats.characters) }}</p>
           </div>
           <div class="ftc-tile">
             <p class="ftc-tile-label">{{ content.readingTimeLabel }}</p>
-            <p class="ftc-tile-value ftc-tile-time">{{ readingTime }}</p>
+            <p class="ftc-tile-value ftc-tile-time" data-agent-field="readingSeconds" :data-agent-value="result.stats.readingSeconds">{{ readingTime }}</p>
           </div>
           <div v-if="result.pageCount != null" class="ftc-tile">
             <p class="ftc-tile-label">{{ content.pagesLabel }}</p>
-            <p class="ftc-tile-value">{{ formatNumber(result.pageCount) }}</p>
+            <p class="ftc-tile-value" data-agent-field="pageCount" :data-agent-value="result.pageCount">{{ formatNumber(result.pageCount) }}</p>
           </div>
         </div>
 
         <dl class="ftc-grid">
           <div v-for="metric in metricCards" :key="metric.key" class="ftc-card">
             <dt class="ftc-card-label">{{ metric.label }}</dt>
-            <dd class="ftc-card-value">{{ metric.value }}</dd>
+            <dd class="ftc-card-value" :data-agent-field="metric.key" :data-agent-value="metric.raw">{{ metric.value }}</dd>
             <p class="ftc-card-hint">{{ metric.hint }}</p>
           </div>
         </dl>
@@ -238,19 +309,19 @@ onBeforeUnmount(reset)
       </aside>
     </section>
 
-    <section class="ftc-section">
+    <section v-if="!isAgentMode" class="ftc-section">
       <h2>{{ content.howToTitle }}</h2>
       <ol class="ftc-steps">
         <li v-for="step in content.howToSteps" :key="step">{{ step }}</li>
       </ol>
     </section>
 
-    <section class="ftc-section">
+    <section v-if="!isAgentMode" class="ftc-section">
       <h2>{{ content.howItWorksTitle }}</h2>
       <p v-for="paragraph in content.howItWorksParagraphs" :key="paragraph" class="ftc-paragraph">{{ paragraph }}</p>
     </section>
 
-    <section class="ftc-section">
+    <section v-if="!isAgentMode" class="ftc-section">
       <h2>{{ content.faqTitle }}</h2>
       <dl class="ftc-faq">
         <div v-for="item in content.faqItems" :key="item.question">
@@ -260,8 +331,8 @@ onBeforeUnmount(reset)
       </dl>
     </section>
 
-    <ToolsFacts id="file-text-count" :omit="['how']" />
-    <ToolsGuide id="file-text-count" :related-title="content.relatedTitle" />
+    <ToolsFacts v-if="!isAgentMode" id="file-text-count" :omit="['how']" />
+    <ToolsGuide v-if="!isAgentMode" id="file-text-count" :related-title="content.relatedTitle" />
   </div>
 </template>
 

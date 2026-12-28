@@ -1,13 +1,17 @@
 <script setup lang="ts">
+import { agentContractVersion, type AgentErrorCode, type AgentToolState } from '~/agent/contract'
 import { formatImageBytes } from '~/processing/image-compression/image'
 import {
   SVG_MAX_BYTES,
   SvgOptimizeError,
+  defaultSvgOptimizeOptions as defaults,
   optimizedSvgFilename,
+  svgPrecisionOptions,
   svgSizeReport,
   utf8Bytes,
   type SvgOptimizeErrorCode,
   type SvgOptimizeOptions,
+  type SvgPrecision,
 } from '~/processing/svg/measure'
 import type { SvgWindow } from '~/processing/svg/optimize'
 import { SvgOptimizeProcessor } from '~/processing/svg/processor'
@@ -15,6 +19,7 @@ import { SvgOptimizeProcessor } from '~/processing/svg/processor'
 definePageMeta({ layout: 'default' })
 
 const { t, htmlLang, localePath } = useI18n()
+const { mode, isAgentMode } = useAgentMode()
 const route = useRoute()
 const tool = useLocalizedTool('svg-optimizer')
 const category = useCategoryCopy('image-tools')
@@ -22,7 +27,7 @@ usePageSeo({
   title: () => tool.value.seoTitle,
   description: () => tool.value.seoDescription,
 })
-useBreadcrumbStructuredData(() => [
+if (!isAgentMode.value) useBreadcrumbStructuredData(() => [
   { name: category.value.name, path: localePath('/image-tools') },
   { name: tool.value.name, path: route.path },
 ])
@@ -31,7 +36,6 @@ useBreadcrumbStructuredData(() => [
 // markup. Code view is a text node. Do not assign source to innerHTML, v-html,
 // object, embed, iframe, or an inline SVG.
 const CODE_DISPLAY_LIMIT = 512 * 1024
-const precisionOptions = ['preserve', 2, 3, 4, 5] as const
 const errorKeys: Record<SvgOptimizeErrorCode, string> = {
   'too-large': 'pages.svg.tooLarge',
   unreadable: 'pages.svg.unreadable',
@@ -41,10 +45,11 @@ const errorKeys: Record<SvgOptimizeErrorCode, string> = {
   'optimize-failed': 'pages.svg.optimizeFailed',
 }
 
-type Precision = typeof precisionOptions[number]
 type SourceMode = 'original' | 'optimized'
 type ViewMode = 'preview' | 'code'
+type Optimization = { id: number, revision: number, options: SvgOptimizeOptions }
 type SvgOptimizationResult = {
+  task: Optimization
   originalSize: number
   optimizedSize: number
   /** Negative when the optimized file is larger than the original. */
@@ -65,10 +70,16 @@ const result = shallowRef<SvgOptimizationResult | null>(null)
 const sourceMode = ref<SourceMode>('original')
 const viewMode = ref<ViewMode>('preview')
 const checkerboard = ref(false)
-const precision = ref<Precision>('preserve')
-const multipass = ref(false)
-const removeMetadata = ref(false)
-const removeComments = ref(false)
+const precision = ref<SvgPrecision>(defaults.precision)
+const multipass = ref(defaults.multipass)
+const removeMetadata = ref(defaults.removeMetadata)
+const removeComments = ref(defaults.removeComments)
+const mounted = ref(false)
+const inputRevision = ref(0)
+const sourceRevision = ref<number>()
+const execution = shallowRef<Optimization>()
+const markupChanged = ref(false)
+const cancelled = ref(false)
 const reading = ref(false)
 const processing = ref(false)
 const error = ref('')
@@ -86,7 +97,47 @@ let activeController: AbortController | undefined
 const processor = new SvgOptimizeProcessor()
 
 const busy = computed(() => reading.value || processing.value)
-const canExport = computed(() => result.value != null && !busy.value)
+const currentSource = computed(() => sourceReady.value && sourceRevision.value === inputRevision.value)
+const agentError = computed<AgentErrorCode | undefined>(() => {
+  if (!error.value) return
+  if (error.value === 'pages.svg.downloadFailed') return 'download_start_failed'
+  if (error.value === 'pages.svg.unsupported') return 'unsupported_format'
+  if (error.value === errorKeys.unreadable) return 'input_read_failed'
+  if (currentSource.value) return 'processing_failed'
+  return 'invalid_input'
+})
+const agentState = computed<AgentToolState>(() => {
+  if (!mounted.value) return 'mounting'
+  if (reading.value) return 'reading'
+  if (agentError.value) return 'error'
+  if (cancelled.value) return 'cancelled'
+  if (!file.value) return 'idle'
+  if (processing.value) return 'processing'
+  const task = result.value?.task
+  if (!currentSource.value || !task || task !== execution.value || task.revision !== inputRevision.value) return 'stale'
+  const applied = task.options
+  return applied.precision === precision.value && applied.multipass === multipass.value
+    && applied.removeMetadata === removeMetadata.value && applied.removeComments === removeComments.value ? 'completed' : 'stale'
+})
+const current = computed(() => agentState.value === 'completed')
+const canExport = computed(() => isAgentMode.value ? current.value : result.value != null && !busy.value)
+const resultBinding = computed(() => {
+  const output = result.value
+  if (!current.value || !output) return {}
+  const { task, savedBytes } = output
+  return {
+    'data-agent-input-revision': task.revision,
+    'data-agent-execution-id': task.id,
+    'data-agent-applied-precision': task.options.precision,
+    'data-agent-applied-multipass': task.options.multipass,
+    'data-agent-applied-remove-metadata': task.options.removeMetadata,
+    'data-agent-applied-remove-comments': task.options.removeComments,
+    'data-agent-input-bytes': output.originalSize,
+    'data-agent-output-bytes': output.optimizedSize,
+    'data-agent-saved-bytes': savedBytes,
+    'data-agent-outcome': savedBytes > 0 ? 'smaller' : savedBytes < 0 ? 'larger' : 'same_size',
+  }
+})
 const optimizedCodeTooLarge = computed(() => {
   const code = result.value?.code
   return code != null && utf8Bytes(code) > CODE_DISPLAY_LIMIT
@@ -132,10 +183,10 @@ watch(result, (current, _previous, onCleanup) => {
 function resetOptions() {
   sourceMode.value = 'original'
   viewMode.value = 'preview'
-  precision.value = 'preserve'
-  multipass.value = false
-  removeMetadata.value = false
-  removeComments.value = false
+  precision.value = defaults.precision
+  multipass.value = defaults.multipass
+  removeMetadata.value = defaults.removeMetadata
+  removeComments.value = defaults.removeComments
   result.value = null
   processing.value = false
 }
@@ -190,15 +241,18 @@ function clearOriginalPreview() {
   previewUrl.value = ''
 }
 
-function commitResult(originalSize: number, code: string) {
-  const report = svgSizeReport(originalSize, utf8Bytes(code))
-  const url = URL.createObjectURL(new Blob([code], { type: 'image/svg+xml' }))
-  result.value = { ...report, code, previewUrl: url }
-}
-
-async function paintProcessing() {
+async function optimizeCurrent(markup: string, originalSize: number, token: number, signal: AbortSignal) {
+  const task = { id: (execution.value?.id ?? 0) + 1, revision: inputRevision.value, options: currentOptions() }
+  execution.value = task
+  cancelled.value = false
   processing.value = true
   await nextTick()
+  if (token !== generation) return
+  const code = await processor.process({ markup, options: task.options }, { signal })
+  if (token !== generation) return
+  const report = svgSizeReport(originalSize, utf8Bytes(code))
+  const url = URL.createObjectURL(new Blob([code], { type: 'image/svg+xml' }))
+  result.value = { ...report, task, code, previewUrl: url }
 }
 
 function startTask() {
@@ -210,12 +264,33 @@ function startTask() {
 function cancelOptimization() {
   generation += 1
   activeController?.abort()
+  cancelled.value = true
   reading.value = false
   processing.value = false
   suspendSettings = false
 }
 
+function releaseSource() {
+  file.value = null
+  result.value = null
+  sourceReady.value = false
+  preparedMarkup = ''
+  sourceText.value = ''
+  clearOriginalPreview()
+  clearCopyNotice()
+  releaseDownload()
+}
+
+function beginSelection() {
+  inputRevision.value++
+  cancelled.value = false
+  // Manual replacement retains the workspace until the next file is accepted.
+  // An agent must never be able to retry, copy or download that previous input.
+  if (isAgentMode.value) releaseSource()
+}
+
 async function loadSvg(selected: File) {
+  beginSelection()
   const token = ++generation
   const controller = startTask()
   error.value = ''
@@ -239,15 +314,13 @@ async function loadSvg(selected: File) {
     sourceText.value = tooLarge ? '' : raw
     codeTooLarge.value = tooLarge
     sourceReady.value = true
+    sourceRevision.value = inputRevision.value
+    markupChanged.value = sanitized !== raw
     preparedMarkup = sanitized
     setOriginalPreview(sanitized)
     committed = true
     reading.value = false
-    await paintProcessing()
-    if (token !== generation) return
-    const code = await processor.process({ markup: sanitized, options: currentOptions() }, { signal: controller.signal })
-    if (token !== generation) return
-    commitResult(selected.size, code)
+    await optimizeCurrent(sanitized, selected.size, token, controller.signal)
   }
   catch (cause) {
     if (token !== generation) return
@@ -272,11 +345,7 @@ async function reoptimize() {
   error.value = ''
   clearCopyNotice()
   try {
-    await paintProcessing()
-    if (token !== generation) return
-    const code = await processor.process({ markup, options: currentOptions() }, { signal: controller.signal })
-    if (token !== generation) return
-    commitResult(originalSize, code)
+    await optimizeCurrent(markup, originalSize, token, controller.signal)
   }
   catch (cause) {
     if (token !== generation) return
@@ -298,6 +367,8 @@ function onSelect(files: File[]) {
 }
 
 function invalidSelection(selection: { code: 'type' | 'size' | 'count' }) {
+  if (isAgentMode.value) cancelOptimization()
+  beginSelection()
   error.value = selection.code === 'size' ? 'pages.svg.tooLarge' : 'pages.svg.unsupported'
 }
 
@@ -312,7 +383,7 @@ function onReplace(event: Event) {
   input.value = ''
   if (!selected) return
   if (!isSvgFile(selected)) {
-    error.value = 'pages.svg.unsupported'
+    invalidSelection({ code: 'type' })
     return
   }
   void loadSvg(selected)
@@ -357,30 +428,53 @@ async function copyOptimized() {
   }
 }
 
-onBeforeUnmount(() => {
+function dispose() {
+  mounted.value = false
   generation += 1
   activeController?.abort()
   processor.dispose()
-  clearTimeout(copyTimer)
-  releaseDownload()
-  clearOriginalPreview()
-})
+  releaseSource()
+}
+
+onMounted(() => { mounted.value = true })
+useAgentDocument(dispose)
+onBeforeUnmount(dispose)
 </script>
 
 <template>
-  <div class="svg-tool">
-    <nav :aria-label="t('common.breadcrumb')" class="svg-breadcrumb">
+  <div
+    class="svg-tool"
+    data-agent-tool="svg-optimizer"
+    :data-agent-version="agentContractVersion"
+    :data-agent-mode="mode"
+    :data-agent-state="agentState"
+    :data-agent-error="agentError"
+    :data-agent-warning="currentSource && markupChanged ? 'input_markup_changed' : undefined"
+    :data-agent-input-revision="inputRevision"
+    :data-agent-input-type="currentSource ? 'image/svg+xml' : undefined"
+    :data-agent-input-bytes="currentSource ? file?.size : undefined"
+    :data-agent-execution-id="execution?.id ?? 0"
+    :data-agent-execution-revision="execution?.revision"
+    :data-agent-effective-precision="currentSource ? precision : undefined"
+    :data-agent-effective-multipass="currentSource ? multipass : undefined"
+    :data-agent-effective-remove-metadata="currentSource ? removeMetadata : undefined"
+    :data-agent-effective-remove-comments="currentSource ? removeComments : undefined"
+    v-bind="resultBinding"
+  >
+    <nav v-if="!isAgentMode" :aria-label="t('common.breadcrumb')" class="svg-breadcrumb">
       <NuxtLink :to="localePath('/image-tools')">{{ category.name }}</NuxtLink>
       <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
       <span aria-current="page">{{ tool.name }}</span>
     </nav>
     <header class="svg-heading">
       <ToolsPageTitle><h1>{{ tool.name }}</h1></ToolsPageTitle>
-      <p>{{ t('pages.svg.lead') }}</p>
+      <AgentModeBar v-if="isAgentMode" />
+      <p v-else>{{ t('pages.svg.lead') }}</p>
     </header>
 
     <div v-if="!file" class="svg-entry">
       <FilePicker
+        :agent-ids="{ input: 'source-file', trigger: 'choose-file' }"
         accept=".svg,image/svg+xml"
         :max-file-size="SVG_MAX_BYTES"
         :primary-text="t('pages.svg.optimize')"
@@ -403,11 +497,12 @@ onBeforeUnmount(() => {
       <div class="svg-preview-column">
         <div class="svg-file-row">
           <p class="svg-filename" translate="no" :title="file.name">{{ file.name }}</p>
-          <button type="button" class="svg-button svg-button-quiet svg-change" @click="changeSvg">
+          <button type="button" data-agent-id="replace" class="svg-button svg-button-quiet svg-change" @click="changeSvg">
             <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />{{ t('pages.svg.change') }}
           </button>
           <input
             ref="replaceInput"
+            data-agent-id="replace-input"
             class="svg-replace-input"
             type="file"
             hidden
@@ -474,8 +569,8 @@ onBeforeUnmount(() => {
             <div class="svg-precision">
               <p id="svg-precision-label">{{ t('pages.svg.precision') }}</p>
               <div class="svg-segments svg-precision-options" role="radiogroup" aria-labelledby="svg-precision-label">
-                <label v-for="option in precisionOptions" :key="option" class="svg-segment" :class="{ selected: precision === option }">
-                  <input v-model="precision" class="sr-only" type="radio" name="svg-precision" :value="option">
+                <label v-for="option in svgPrecisionOptions" :key="option" :data-agent-id="`precision-${option}`" class="svg-segment" :class="{ selected: precision === option }">
+                  <input v-model="precision" :data-agent-id="`option-${option}`" class="sr-only" type="radio" name="svg-precision" :value="option">
                   <span>{{ option === 'preserve' ? t('pages.svg.preservePrecision') : option }}</span>
                 </label>
               </div>
@@ -487,7 +582,7 @@ onBeforeUnmount(() => {
                 <span class="svg-switch-title">{{ t('pages.svg.multipass') }}</span>
                 <span class="svg-switch-body">{{ t('pages.svg.multipassBody') }}</span>
               </span>
-              <input v-model="multipass" type="checkbox" role="switch">
+              <input v-model="multipass" data-agent-id="multipass" type="checkbox" role="switch">
             </label>
 
             <label class="svg-switch">
@@ -495,7 +590,7 @@ onBeforeUnmount(() => {
                 <span class="svg-switch-title">{{ t('pages.svg.removeMetadata') }}</span>
                 <span class="svg-switch-body">{{ t('pages.svg.removeMetadataBody') }}</span>
               </span>
-              <input v-model="removeMetadata" type="checkbox" role="switch" aria-describedby="svg-metadata-hint">
+              <input v-model="removeMetadata" data-agent-id="remove-metadata" type="checkbox" role="switch" aria-describedby="svg-metadata-hint">
             </label>
             <p id="svg-metadata-hint" class="svg-hint">{{ t('pages.svg.metadataHint') }}</p>
 
@@ -504,7 +599,7 @@ onBeforeUnmount(() => {
                 <span class="svg-switch-title">{{ t('pages.svg.removeComments') }}</span>
                 <span class="svg-switch-body">{{ t('pages.svg.removeCommentsBody') }}</span>
               </span>
-              <input v-model="removeComments" type="checkbox" role="switch">
+              <input v-model="removeComments" data-agent-id="remove-comments" type="checkbox" role="switch">
             </label>
           </fieldset>
         </section>
@@ -515,7 +610,7 @@ onBeforeUnmount(() => {
             <UIcon v-if="processing" name="i-lucide-loader-circle" class="svg-spinner" aria-hidden="true" />
             {{ processing ? t('pages.svg.processing') : '' }}
           </p>
-          <dl class="svg-metrics">
+          <dl :data-agent-id="current ? 'result' : undefined" v-bind="resultBinding" class="svg-metrics">
             <div>
               <dt>{{ t('pages.svg.originalSize') }}</dt>
               <dd>{{ result ? formatImageBytes(result.originalSize) : '—' }}</dd>
@@ -534,13 +629,13 @@ onBeforeUnmount(() => {
             </div>
           </dl>
           <div class="svg-actions">
-            <button v-if="processing" type="button" class="svg-button svg-button-quiet svg-button-line" @click="cancelOptimization">
+            <button v-if="processing" type="button" data-agent-id="cancel" class="svg-button svg-button-quiet svg-button-line" @click="cancelOptimization">
               {{ t('common.cancel') }}
             </button>
-            <button v-else-if="!result" type="button" class="svg-button svg-button-primary" :disabled="busy" @click="reoptimize">
+            <button v-else-if="!result" type="button" data-agent-id="retry" class="svg-button svg-button-primary" :disabled="busy" @click="reoptimize">
               {{ t('pages.svg.optimize') }}
             </button>
-            <button type="button" class="svg-button svg-button-primary" :disabled="!canExport" @click="downloadOptimized">
+            <button type="button" :data-agent-id="current ? 'download' : undefined" v-bind="resultBinding" class="svg-button svg-button-primary" :disabled="!canExport" @click="downloadOptimized">
               <UIcon name="i-lucide-download" aria-hidden="true" />{{ t('pages.svg.download') }}
             </button>
             <button type="button" class="svg-button svg-button-quiet svg-button-line" :disabled="!canExport" @click="copyOptimized">
@@ -551,8 +646,8 @@ onBeforeUnmount(() => {
         </section>
       </aside>
     </section>
-    <ToolsFacts id="svg-optimizer" />
-    <ToolsGuide id="svg-optimizer" />
+    <ToolsFacts v-if="!isAgentMode" id="svg-optimizer" />
+    <ToolsGuide v-if="!isAgentMode" id="svg-optimizer" />
   </div>
 </template>
 

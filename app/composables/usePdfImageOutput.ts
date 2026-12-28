@@ -2,13 +2,29 @@ import { conversionError, type ConversionFile } from '~/processing/pdf-image/sha
 
 export function usePdfImageOutput() {
   const result = shallowRef<(Omit<ConversionFile, 'blob'> & { url: string, bytes: number }) | null>(null)
+  const inputRevision = ref(0)
+  const executionId = ref(0)
+  const executionRevision = ref<number>()
   const progress = ref({ done: 0, total: 0 })
   const busy = ref(false)
   const cancelled = ref(false)
   const exportError = ref<ReturnType<typeof conversionError> | ''>('')
   let controller: AbortController | undefined
 
+  function inputChanged() {
+    inputRevision.value++
+    clearOutput()
+  }
+
+  function guardDownload(event: MouseEvent) {
+    const link = event.currentTarget as HTMLAnchorElement
+    if (!result.value || link.href !== result.value.url || !link.isConnected
+      || busy.value || executionRevision.value !== inputRevision.value) event.preventDefault()
+  }
+
   function clearOutput() {
+    controller?.abort()
+    executionRevision.value = undefined
     if (result.value) URL.revokeObjectURL(result.value.url)
     result.value = null
     cancelled.value = false
@@ -19,6 +35,8 @@ export function usePdfImageOutput() {
     if (controller) return
     clearOutput()
     const current = new AbortController()
+    executionId.value++
+    executionRevision.value = inputRevision.value
     controller = current
     busy.value = true
     progress.value = { done: 0, total: 0 }
@@ -44,6 +62,7 @@ export function usePdfImageOutput() {
     cancelled.value = true
   }
 
-  onBeforeUnmount(() => { controller?.abort(); clearOutput() })
-  return { result, progress, busy, cancelled, exportError, clearOutput, runOutput, cancelOutput }
+  onBeforeUnmount(clearOutput)
+  return { inputRevision, executionId, executionRevision, inputChanged, guardDownload,
+    result, progress, busy, cancelled, exportError, clearOutput, runOutput, cancelOutput }
 }

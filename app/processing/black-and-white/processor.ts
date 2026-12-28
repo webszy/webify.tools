@@ -8,9 +8,9 @@ import { renderBlackAndWhite } from './render'
 export class BlackAndWhiteProcessor implements Processor<BlackAndWhiteInput, BlackAndWhiteResult> {
   private client?: WorkerClient<BlackAndWhiteInput, BlackAndWhiteResult>
 
-  async process(input: BlackAndWhiteInput, context: ProcessorContext = {}): Promise<BlackAndWhiteResult> {
+  async process(input: BlackAndWhiteInput, context: ProcessorContext = {}) {
     const { signal } = context
-    await inspectBlackAndWhiteFile(input.file, signal)
+    const { mimeType: sourceType } = await inspectBlackAndWhiteFile(input.file, signal)
     throwIfProcessingAborted(signal)
     let client: WorkerClient<BlackAndWhiteInput, BlackAndWhiteResult> | undefined
     const abort = () => client?.dispose()
@@ -23,7 +23,7 @@ export class BlackAndWhiteProcessor implements Processor<BlackAndWhiteInput, Bla
           try { client = new WorkerClient(new Worker(new URL('./black-and-white.worker.ts', import.meta.url), { type: 'module' })) }
           catch (cause) { throw new ProcessingError('worker-error', 'unsupported', { cause }) }
           this.client = client
-          return await client.run(input, { signal })
+          return { ...await client.run(input, { signal }), sourceType }
         }
         catch (cause) {
           throwIfProcessingAborted(signal)
@@ -34,7 +34,7 @@ export class BlackAndWhiteProcessor implements Processor<BlackAndWhiteInput, Bla
           if (this.client === client) this.client = undefined
         }
       }
-      return await renderBlackAndWhite(input, false, signal)
+      return { ...await renderBlackAndWhite(input, false, signal), sourceType }
     }
     finally {
       clearTimeout(timer)

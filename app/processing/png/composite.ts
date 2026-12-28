@@ -14,6 +14,14 @@ export function parseOpaqueHex(value: string): string | undefined {
   return hex.toUpperCase()
 }
 
+/** The icon editor also accepts shorthand. The compositor still requires six digits. */
+export function normalizeOpaqueHex(value: string) {
+  const trimmed = value.trim()
+  if (!/^#?[0-9a-fA-F]{3}$/.test(trimmed)) return parseOpaqueHex(trimmed)
+  const [red, green, blue] = trimmed.slice(-3)
+  return `#${red}${red}${green}${green}${blue}${blue}`.toUpperCase()
+}
+
 function sourceSize(image: CanvasImageSource) {
   if (typeof HTMLImageElement !== 'undefined' && image instanceof HTMLImageElement) {
     return { width: image.naturalWidth, height: image.naturalHeight }

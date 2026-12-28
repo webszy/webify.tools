@@ -1,18 +1,18 @@
 import { ProcessingError, throwIfProcessingAborted } from '../errors'
+import { QR_MAX_UTF16, QR_PNG_SIZE, QR_ERROR_CORRECTION } from './limits'
 
-export const QR_PNG_SIZE = 1024
-const MAX_NUMERIC_LENGTH = 5596
+export { QR_PNG_SIZE }
 const CAPACITY_ERROR = 'The amount of data is too big to be stored in a QR Code'
 const options = {
-  errorCorrectionLevel: 'M' as const,
+  errorCorrectionLevel: QR_ERROR_CORRECTION,
   margin: 4,
   color: { dark: '#000000', light: '#FFFFFF' },
-}
+} as const
 
 export async function renderQr(text: string, signal: AbortSignal): Promise<{ png: Blob, svg: Blob }> {
   if (import.meta.server) throw new ProcessingError('unsupported-format', 'canvasUnavailable')
   throwIfProcessingAborted(signal)
-  if (text.length > MAX_NUMERIC_LENGTH) throw new ProcessingError('invalid-input', 'tooLong')
+  if (text.length > QR_MAX_UTF16) throw new ProcessingError('invalid-input', 'tooLong')
   if (/[\uD800-\uDFFF]/u.test(text)) throw new ProcessingError('invalid-input', 'invalidText')
   const QRCode = await import('qrcode')
   throwIfProcessingAborted(signal)

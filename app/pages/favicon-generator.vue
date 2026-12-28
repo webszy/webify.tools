@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import ToolStory from '~/components/tools/ToolStory.vue'
-import { FAVICON_ACCEPT, FAVICON_MAX_BYTES, MASKABLE_SAFE_RADIUS } from '~/processing/favicon/model'
+import { FAVICON_ACCEPT, FAVICON_MAX_BYTES, FAVICON_NAME_LIMITS, FAVICON_PADDING, MASKABLE_SAFE_RADIUS } from '~/processing/favicon/model'
 
 const id = 'favicon-generator'
 const category = useCategoryCopy('image-tools')
@@ -10,6 +10,7 @@ const guide = computed(() => tool.value.content)
 usePageSeo({ title: () => tool.value.seoTitle, description: () => tool.value.seoDescription })
 
 const {
+  workspaceBinding, resultBinding, exported, state, canExport, invalidSelection, isAgentMode,
   copy, options, manifestOptions, siteName, shortName, source, preview, html, manifest, ready,
   reading, rendering, exporting, originalOpen, roundMask, readError, renderError, actionError,
   select, cancelReading, clear, downloadZip, downloadPart, copyCode, retryPreview,
@@ -46,11 +47,6 @@ function replaceImage() {
   picker.value?.querySelector<HTMLButtonElement>('button')?.click()
 }
 
-function invalidSelection({ code }: { code: 'type' | 'size' | 'count' }) {
-  cancelReading()
-  readError.value = source.value ? (code === 'size' ? 'size' : 'invalid') : undefined
-}
-
 async function clearImage() {
   clear()
   await nextTick()
@@ -64,9 +60,13 @@ function zoomOriginal(event: MouseEvent) {
 </script>
 
 <template>
-  <ToolsTransformToolPage :title="guide.heading" :description="tool.description" :category-name="category.name" category-path="/image-tools">
+  <ToolsTransformToolPage
+    data-agent-tool="favicon-generator" v-bind="workspaceBinding"
+    :title="guide.heading" :description="tool.description" :category-name="category.name" category-path="/image-tools"
+  >
     <div v-show="!source" ref="picker" class="favicon-entry">
       <FilePicker
+        :agent-ids="{ input: 'source-file', trigger: 'choose-file' }"
         :accept="FAVICON_ACCEPT" :max-file-size="FAVICON_MAX_BYTES" :primary-text="copy.pick" :detail-text="copy.formats"
         :trust-text="copy.privacy" @select="selectImage" @invalid="invalidSelection"
       />
@@ -74,7 +74,7 @@ function zoomOriginal(event: MouseEvent) {
 
     <div v-if="reading" class="favicon-read-status">
       <p role="status">{{ t('common.readingImage') }}</p>
-      <button type="button" class="tool-page-button tool-page-button-quiet" @click="cancelReading">{{ t('common.cancel') }}</button>
+      <button data-agent-id="cancel" type="button" class="tool-page-button tool-page-button-quiet" @click="cancelReading">{{ t('common.cancel') }}</button>
     </div>
     <p v-if="readError" class="tool-page-error" role="alert">{{ copy.errors[readError] }}</p>
 
@@ -83,23 +83,23 @@ function zoomOriginal(event: MouseEvent) {
         <h2 id="favicon-preview-title">{{ t('common.preview') }}</h2>
         <div class="favicon-original">
           <h3>{{ copy.original }}</h3>
-          <button type="button" class="favicon-stage" :aria-label="copy.zoom" @click="zoomOriginal">
+          <button data-agent-id="preview-source" type="button" class="favicon-stage" :aria-label="copy.zoom" @click="zoomOriginal">
             <ImageLoader :src="original[0]!.src" :alt="copy.original" />
           </button>
           <div class="tool-page-file-row">
             <h3 :title="source.file.name" data-favicon-filename>{{ source.file.name }}</h3>
-            <button ref="replaceButton" type="button" class="tool-page-button tool-page-button-quiet tool-page-file-action" @click="replaceImage">
+            <button ref="replaceButton" data-agent-id="replace" type="button" class="tool-page-button tool-page-button-quiet tool-page-file-action" @click="replaceImage">
               {{ t('common.replaceImage') }}
             </button>
           </div>
           <p class="tool-page-file-meta" data-favicon-source-meta>{{ source.width }} × {{ source.height }} · {{ fileSize }} · {{ alpha }}</p>
           <p v-if="lowResolution" class="favicon-notice" role="status">{{ copy.smallImage }}</p>
-          <button type="button" class="tool-page-button tool-page-button-quiet favicon-clear" @click="clearImage">
+          <button data-agent-id="reset" type="button" class="tool-page-button tool-page-button-quiet favicon-clear" @click="clearImage">
             <UIcon name="i-lucide-x" aria-hidden="true" />{{ t('common.clear') }}
           </button>
         </div>
 
-        <div v-if="preview" class="favicon-results">
+        <div v-if="preview" data-agent-id="preview" class="favicon-results">
           <div>
             <h3>{{ copy.tab }}</h3>
             <div class="favicon-tab-bar" :style="{ borderTopColor: manifestOptions.themeColor }">
@@ -133,7 +133,7 @@ function zoomOriginal(event: MouseEvent) {
           </div>
           <p class="favicon-muted favicon-app-name">{{ shortName }}</p>
           <label class="favicon-mask-toggle">
-            <input v-model="roundMask" type="checkbox">
+            <input v-model="roundMask" data-agent-id="round-mask" type="checkbox">
             {{ copy.simulateMask }}
           </label>
           <p class="favicon-muted">{{ copy.maskGuide }}</p>
@@ -147,34 +147,34 @@ function zoomOriginal(event: MouseEvent) {
           <fieldset class="favicon-choice">
             <legend>{{ copy.fit }}</legend>
             <div class="tool-page-segments">
-              <label class="tool-page-segment">
-                <input v-model="options.fit" type="radio" name="favicon-fit" value="contain"><span>{{ copy.contain }}</span>
+              <label data-agent-id="fit-contain" class="tool-page-segment">
+                <input v-model="options.fit" data-agent-id="option-contain" type="radio" name="favicon-fit" value="contain"><span>{{ copy.contain }}</span>
               </label>
-              <label class="tool-page-segment">
-                <input v-model="options.fit" type="radio" name="favicon-fit" value="cover"><span>{{ copy.cover }}</span>
+              <label data-agent-id="fit-cover" class="tool-page-segment">
+                <input v-model="options.fit" data-agent-id="option-cover" type="radio" name="favicon-fit" value="cover"><span>{{ copy.cover }}</span>
               </label>
             </div>
             <p class="favicon-muted">{{ options.fit === 'cover' ? copy.coverHelp : copy.containHelp }}</p>
           </fieldset>
           <div class="favicon-field">
             <label for="favicon-padding">{{ copy.padding }} <output for="favicon-padding">{{ paddingLabel }}</output></label>
-            <input id="favicon-padding" v-model.number="options.padding" type="range" min="0" max="30">
+            <input id="favicon-padding" v-model.number="options.padding" data-agent-id="padding" type="range" :min="FAVICON_PADDING.min" :max="FAVICON_PADDING.max" :step="FAVICON_PADDING.step">
           </div>
           <fieldset class="favicon-choice">
             <legend>{{ copy.background }}</legend>
             <div class="tool-page-segments">
-              <label class="tool-page-segment">
-                <input v-model="options.background" type="radio" name="favicon-background" value="transparent"><span>{{ copy.transparent }}</span>
+              <label data-agent-id="background-transparent" class="tool-page-segment">
+                <input v-model="options.background" data-agent-id="option-transparent" type="radio" name="favicon-background" value="transparent"><span>{{ copy.transparent }}</span>
               </label>
-              <label class="tool-page-segment">
-                <input v-model="options.background" type="radio" name="favicon-background" value="solid"><span>{{ copy.solid }}</span>
+              <label data-agent-id="background-solid" class="tool-page-segment">
+                <input v-model="options.background" data-agent-id="option-solid" type="radio" name="favicon-background" value="solid"><span>{{ copy.solid }}</span>
               </label>
             </div>
             <p v-if="options.background === 'transparent'" class="favicon-muted">{{ copy.opaqueFallback }}</p>
           </fieldset>
           <label v-if="options.background === 'solid'" class="favicon-color">
             {{ copy.backgroundColor }}
-            <input v-model="options.color" type="color">
+            <input v-model="options.color" data-agent-id="color" type="color">
           </label>
         </fieldset>
 
@@ -182,29 +182,29 @@ function zoomOriginal(event: MouseEvent) {
           <legend>{{ copy.manifestTitle }}</legend>
           <label class="favicon-field">
             {{ copy.websiteName }}
-            <input v-model="manifestOptions.name" type="text" maxlength="120" :placeholder="copy.defaultName">
+            <input v-model="manifestOptions.name" data-agent-id="name" type="text" :maxlength="FAVICON_NAME_LIMITS.name" :placeholder="copy.defaultName">
           </label>
           <label class="favicon-field">
             {{ copy.shortName }}
-            <input v-model="manifestOptions.shortName" type="text" maxlength="40" :placeholder="copy.defaultShortName">
+            <input v-model="manifestOptions.shortName" data-agent-id="short-name" type="text" :maxlength="FAVICON_NAME_LIMITS.shortName" :placeholder="copy.defaultShortName">
           </label>
-          <label class="favicon-color">{{ copy.themeColor }}<input v-model="manifestOptions.themeColor" type="color"></label>
-          <label class="favicon-color">{{ copy.manifestBackground }}<input v-model="manifestOptions.backgroundColor" type="color"></label>
+          <label class="favicon-color">{{ copy.themeColor }}<input v-model="manifestOptions.themeColor" data-agent-id="theme-color" type="color"></label>
+          <label class="favicon-color">{{ copy.manifestBackground }}<input v-model="manifestOptions.backgroundColor" data-agent-id="background-color" type="color"></label>
         </fieldset>
 
-        <section class="favicon-export" aria-labelledby="favicon-export-title">
+        <section :data-agent-id="state === 'completed' ? 'result' : undefined" v-bind="resultBinding" class="favicon-export" aria-labelledby="favicon-export-title">
           <h3 id="favicon-export-title">{{ copy.export }}</h3>
           <p class="favicon-muted" role="status" data-favicon-status>{{ exporting ? copy.packing : rendering ? copy.rendering : ready ? copy.ready : '' }}</p>
           <p v-if="renderError || actionError" class="tool-page-error" role="alert">{{ copy.errors[(renderError || actionError)!] }}</p>
-          <button v-if="renderError" class="tool-page-button tool-page-button-quiet" type="button" @click="retryPreview">{{ t('common.tryAgain') }}</button>
-          <button type="button" class="tool-page-button tool-page-button-primary favicon-download" :disabled="!ready || exporting" @click="downloadZip">
+          <button v-if="renderError" data-agent-id="retry" class="tool-page-button tool-page-button-quiet" type="button" @click="retryPreview">{{ t('common.tryAgain') }}</button>
+          <button data-agent-id="download-zip" v-bind="exported?.outcome === 'zip' ? resultBinding : {}" type="button" class="tool-page-button tool-page-button-primary favicon-download" :disabled="!canExport || exporting" @click="downloadZip">
             <UIcon name="i-lucide-download" aria-hidden="true" />{{ copy.downloadZip }}
           </button>
           <div class="favicon-export-actions">
-            <button type="button" class="tool-page-button" :disabled="!ready" @click="downloadPart('ico')">{{ copy.downloadIco }}</button>
-            <button type="button" class="tool-page-button" :disabled="!ready" @click="copyCode('html')">{{ copy.copyHtml }}</button>
-            <button type="button" class="tool-page-button" :disabled="!ready" @click="downloadPart('html')">{{ copy.downloadHtml }}</button>
-            <button type="button" class="tool-page-button" :disabled="!ready" @click="copyCode('manifest')">{{ copy.copyManifest }}</button>
+            <button data-agent-id="download-ico" v-bind="exported?.outcome === 'ico' ? resultBinding : {}" type="button" class="tool-page-button" :disabled="!canExport" @click="downloadPart('ico')">{{ copy.downloadIco }}</button>
+            <button v-if="!isAgentMode" type="button" class="tool-page-button" :disabled="!ready" @click="copyCode('html')">{{ copy.copyHtml }}</button>
+            <button data-agent-id="download-html" v-bind="exported?.outcome === 'html' ? resultBinding : {}" type="button" class="tool-page-button" :disabled="!canExport" @click="downloadPart('html')">{{ copy.downloadHtml }}</button>
+            <button v-if="!isAgentMode" type="button" class="tool-page-button" :disabled="!ready" @click="copyCode('manifest')">{{ copy.copyManifest }}</button>
           </div>
           <details v-if="preview" class="favicon-code" :open="actionError === 'clipboard' || undefined">
             <summary>{{ copy.viewCode }}</summary>
@@ -216,9 +216,9 @@ function zoomOriginal(event: MouseEvent) {
     </div>
 
     <ImagePreviewer v-model:open="originalOpen" :items="original" />
-    <ToolStory :story="tool.story" />
-    <ToolsFacts :id="id" :omit="['how']" />
-    <div class="favicon-guide">
+    <ToolStory v-if="!isAgentMode" :story="tool.story" />
+    <ToolsFacts v-if="!isAgentMode" :id="id" :omit="['how']" />
+    <div v-if="!isAgentMode" class="favicon-guide">
       <section>
         <h2>{{ guide.howTitle }}</h2>
         <ol><li v-for="step in guide.steps" :key="step">{{ step }}</li></ol>
@@ -234,7 +234,7 @@ function zoomOriginal(event: MouseEvent) {
         </div>
       </section>
     </div>
-    <ToolsGuide :id="id" :related-title="guide.related" />
+    <ToolsGuide v-if="!isAgentMode" :id="id" :related-title="guide.related" />
   </ToolsTransformToolPage>
 </template>
 

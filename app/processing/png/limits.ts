@@ -3,6 +3,7 @@ import { PngError } from './errors'
 export const PNG_MAX_BYTES = 10 * 1024 * 1024
 export const PNG_MAX_DIMENSION = 8192
 export const PNG_MAX_PIXELS = 16_000_000
+export const iconBackgrounds = { white: '#FFFFFF', black: '#000000' } as const
 
 export function assertPngBudget(width: number, height: number, byteLength: number) {
   if (!Number.isSafeInteger(byteLength) || byteLength < 0) {

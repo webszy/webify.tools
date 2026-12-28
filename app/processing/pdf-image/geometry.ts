@@ -1,6 +1,7 @@
+import { MAX_RASTER_PIXELS, MAX_RASTER_SIDE, PDF_DPI } from './limits'
 import { PdfImageError } from './shared'
 
-export const PDF_DPI = { standard: 150, high: 216, print: 300 } as const
+export { PDF_DPI }
 export type PdfResolution = keyof typeof PDF_DPI
 export type PaperSize = 'a4' | 'letter' | 'fit'
 export type PageMargin = 0 | 10
@@ -9,7 +10,7 @@ export function rasterScale(width: number, height: number, dpi: number) {
   if (![width, height].every(value => Number.isFinite(value) && value > 0)) throw new PdfImageError('invalidPdf')
   const target = dpi / 72
   // Keep under the per-canvas limits found on mobile Safari as well as desktop.
-  const scale = Math.min(target, 4096 / Math.max(width, height), Math.sqrt(14_000_000 / width / height))
+  const scale = Math.min(target, MAX_RASTER_SIDE / Math.max(width, height), Math.sqrt(MAX_RASTER_PIXELS / width / height))
   return { scale, reduced: scale < target }
 }
 

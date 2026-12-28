@@ -1,14 +1,15 @@
 <script setup lang="ts">
+import { agentContractVersion, type AgentErrorCode, type AgentToolState } from '~/agent/contract'
 import type { PreviewImage } from '~/components/image/types.ts'
 import ToolStory from '~/components/tools/ToolStory.vue'
 import TransformToolLayout, { type TransformStatus } from '~/components/tools/TransformToolLayout.vue'
 import TransformToolPage from '~/components/tools/TransformToolPage.vue'
 import { formatImageBytes, openCompressionImage } from '~/processing/image-compression/image.ts'
 import { checkPngdeerFile } from '~/processing/pngdeer/validation.ts'
-import type { CompressionImageMetadata } from '~/processing/image-compression/types.ts'
 
 definePageMeta({ layout: 'default' })
 const { t, localePath } = useI18n()
+const { mode, isAgentMode } = useAgentMode()
 const { localizedTools } = useLocalizedTools()
 const related = computed(() => localizedTools.value.filter(item => item.status === 'ready' && item.indexable && ['png-optimizer', 'compress-image', 'compress-image-to-target-size'].includes(item.id)))
 const tool = useLocalizedTool('compress-image-with-pngdeer')
@@ -21,17 +22,57 @@ usePageSeo({
 const userMessage = useUserMessage()
 
 const file = shallowRef<File | null>(null)
-const metadata = shallowRef<CompressionImageMetadata | null>(null)
+const metadata = shallowRef<Awaited<ReturnType<typeof checkPngdeerFile>> | null>(null)
 const previewUrl = ref('')
 const previewOpen = ref(false)
 const state = ref<'idle' | 'selected' | 'error'>('idle')
 const reading = ref(false)
 const error = ref('')
 const pickerArea = useTemplateRef<HTMLElement>('pickerArea')
-const { message, result, outputUrl, outputMeta, outputPreviewOpen, outputPreviewItems, processing, outputError, outputNotice, runTransform, cancelTransform, resetOutput, openOutputPreview, downloadImage } = usePngdeerOutput()
+const { message, result, outputUrl, outputMeta, outputPreviewOpen, outputPreviewItems, processing, outputError, outputNotice, runTransform, cancelTransform, resetOutput, openOutputPreview, downloadImage: downloadCurrent } = usePngdeerOutput()
 const localizedOutputItems = computed(() => outputPreviewItems.value.map(item => ({ ...item, alt: t('common.processedImage') })))
 let controller: AbortController | undefined
-let generation = 0
+const generation = ref(0)
+const mounted = ref(false)
+const execution = shallowRef<{ id: number, revision: number }>()
+const current = computed(() => {
+  const image = result.value
+  const source = metadata.value
+  return !!(image && source && execution.value?.revision === generation.value
+    && image.originalSize === file.value?.size && image.mimeType === source.mimeType
+    && image.width === source.width && image.height === source.height
+    && image.blob.type === source.mimeType && image.blob.size > 0
+    && (image.keptOriginal ? image.blob.size === image.originalSize : image.blob.size < image.originalSize))
+})
+const agentError = computed<AgentErrorCode | undefined>(() => {
+  if (error.value) return error.value === 'unsupportedJpeg' ? 'unsupported_format' : 'invalid_input'
+  if (outputError.value) return outputError.value === 'downloadFailed' ? 'download_start_failed' : 'processing_failed'
+  return undefined
+})
+const agentState = computed<AgentToolState>(() => {
+  if (!mounted.value) return 'mounting'
+  if (reading.value) return 'reading'
+  if (agentError.value) return 'error'
+  if (processing.value) return 'processing'
+  if (outputNotice.value === 'cancelled') return 'cancelled'
+  if (result.value) return current.value ? 'completed' : 'stale'
+  return metadata.value ? 'ready' : 'idle'
+})
+const resultBinding = computed(() => {
+  const task = execution.value
+  const image = result.value
+  if (!task || !image || agentState.value !== 'completed') return {}
+  return {
+    'data-agent-input-revision': task.revision,
+    'data-agent-execution-id': task.id,
+    'data-agent-applied-width': image.width,
+    'data-agent-applied-height': image.height,
+    'data-agent-applied-format': image.mimeType,
+    'data-agent-output-bytes': image.blob.size,
+    'data-agent-saved-bytes': image.originalSize - image.blob.size,
+    'data-agent-outcome': image.keptOriginal ? 'unchanged' : 'compressed',
+  }
+})
 
 const transformStatus = computed<TransformStatus>(() => processing.value ? 'processing' : result.value ? 'success' : metadata.value ? 'ready' : 'idle')
 const previewItems = computed<PreviewImage[]>(() => previewUrl.value && file.value && metadata.value ? [{
@@ -61,7 +102,7 @@ function openPreview(event: MouseEvent) {
 
 function reset() {
   resetOutput()
-  generation++
+  generation.value++
   controller?.abort()
   controller = undefined
   previewOpen.value = false
@@ -82,7 +123,7 @@ async function selectImage(files: File[]) {
   const selected = files[0]
   if (!selected) return
   reset()
-  const token = generation
+  const token = generation.value
   const current = new AbortController()
   controller = current
   file.value = selected
@@ -94,11 +135,11 @@ async function selectImage(files: File[]) {
     const preview = await openCompressionImage(selected, current.signal)
     const dimensions = { width: preview.width, height: preview.height }
     preview.dispose()
-    if (token !== generation || current.signal.aborted) return
+    if (token !== generation.value || current.signal.aborted) return
     metadata.value = { ...info, ...dimensions }
   }
   catch (cause) {
-    if (token !== generation || current.signal.aborted) return
+    if (token !== generation.value || current.signal.aborted) return
     const key = cause instanceof Error ? cause.message : 'invalid'
     error.value = ['invalid', 'tooLarge', 'unsupportedJpeg'].includes(key) ? key : 'invalid'
     file.value = null
@@ -106,7 +147,7 @@ async function selectImage(files: File[]) {
     state.value = 'error'
   }
   finally {
-    if (token === generation) {
+    if (token === generation.value) {
       reading.value = false
       controller = undefined
     }
@@ -119,12 +160,19 @@ function invalidSelection(selection: { code: 'type' | 'size' | 'count' }) {
   state.value = 'error'
 }
 
-
 async function optimizeImage() {
   if (!file.value || !metadata.value || reading.value || processing.value) return
+  execution.value = { id: (execution.value?.id ?? 0) + 1, revision: generation.value }
   await runTransform(file.value)
 }
 
+function downloadImage() {
+  if (!current.value || (isAgentMode.value && agentState.value !== 'completed')) return
+  downloadCurrent()
+}
+
+onMounted(() => { mounted.value = true })
+useAgentDocument(reset)
 onBeforeUnmount(reset)
 </script>
 
@@ -137,6 +185,21 @@ onBeforeUnmount(reset)
   >
     <p class="pngdeer-privacy">{{ t('pages.pngdeer.privacy') }}</p>
     <TransformToolLayout
+      agent-regions
+      data-agent-tool="compress-image-with-pngdeer"
+      :data-agent-version="agentContractVersion"
+      :data-agent-mode="mode"
+      :data-agent-state="agentState"
+      :data-agent-error="agentError"
+      :data-agent-input-revision="generation"
+      :data-agent-input-type="metadata?.mimeType"
+      :data-agent-input-animated="metadata?.isAnimated"
+      :data-agent-input-width="metadata?.width"
+      :data-agent-input-height="metadata?.height"
+      :data-agent-input-bytes="metadata ? file?.size : undefined"
+      :data-agent-execution-id="execution?.id ?? 0"
+      :data-agent-execution-revision="execution?.revision"
+      v-bind="resultBinding"
       :input-label="t('pages.compress.original')"
       :output-label="t('pages.pngdeer.outputLabel')"
       :status="transformStatus"
@@ -147,6 +210,7 @@ onBeforeUnmount(reset)
       <template #input>
         <div v-if="!file" ref="pickerArea" class="tool-page-picker">
           <FilePicker
+            :agent-ids="{ input: 'source-file', trigger: 'choose-file' }"
             accept="image/png,image/apng,image/jpeg,.png,.apng,.jpg,.jpeg"
             :primary-text="t('pages.pngdeer.drop')"
             :multiple="false"
@@ -157,7 +221,7 @@ onBeforeUnmount(reset)
           />
         </div>
         <div v-else class="tool-page-stage" :aria-busy="reading">
-          <button v-if="previewUrl" type="button" class="tool-page-zoom" :aria-label="t('common.previewOriginalNamed', { name: file.name })" @click="openPreview">
+          <button v-if="previewUrl" data-agent-id="preview-source" type="button" class="tool-page-zoom" :aria-label="t('common.previewOriginalNamed', { name: file.name })" @click="openPreview">
             <ImageLoader :src="previewUrl" :alt="t('common.originalPreview', { name: file.name })" fit="contain" />
           </button>
           <div v-else class="tool-page-placeholder"><p>{{ t('common.readingImage') }}</p></div>
@@ -167,7 +231,7 @@ onBeforeUnmount(reset)
         <template v-if="file">
           <div class="tool-page-file-row">
             <h3 :title="file.name">{{ file.name }}</h3>
-            <button type="button" class="tool-page-button tool-page-button-quiet tool-page-file-action" @click="replaceImage">
+            <button data-agent-id="replace" type="button" class="tool-page-button tool-page-button-quiet tool-page-file-action" @click="replaceImage">
               <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />{{ t('common.replaceImage') }}
             </button>
           </div>
@@ -177,7 +241,7 @@ onBeforeUnmount(reset)
       </template>
       <template #output>
         <div class="tool-page-stage" :aria-busy="processing">
-          <button v-if="outputUrl" type="button" class="tool-page-zoom" :aria-label="t('common.previewProcessed')" @click="openOutputPreview">
+          <button v-if="outputUrl" data-agent-id="preview" type="button" class="tool-page-zoom" :aria-label="t('common.previewProcessed')" @click="openOutputPreview">
             <ImageLoader :src="outputUrl" :alt="t('common.processedImage')" fit="contain" />
           </button>
           <div v-else class="tool-page-placeholder">
@@ -188,7 +252,7 @@ onBeforeUnmount(reset)
       </template>
       <template #output-meta>
         <p class="tool-page-file-meta">{{ outputMeta ? userMessage(outputMeta) : t('pages.pngdeer.waiting') }}</p>
-        <p v-if="result" class="tool-page-file-meta">{{ t('pages.pngdeer.saved', { size: formatImageBytes(result.originalSize - result.blob.size), percent: ((1 - result.blob.size / result.originalSize) * 100).toFixed(1) }) }}</p>
+        <p v-if="result" :data-agent-id="agentState === 'completed' ? 'result' : undefined" v-bind="resultBinding" class="tool-page-file-meta">{{ t('pages.pngdeer.saved', { size: formatImageBytes(result.originalSize - result.blob.size), percent: ((1 - result.blob.size / result.originalSize) * 100).toFixed(1) }) }}</p>
       </template>
       <template #controls>
         <form :aria-label="t('pages.pngdeer.settings')" @submit.prevent="optimizeImage">
@@ -202,11 +266,11 @@ onBeforeUnmount(reset)
               </div>
             </fieldset>
             <div class="tool-page-actions pngdeer-actions">
-              <button type="submit" class="tool-page-button tool-page-button-primary" :disabled="!metadata || reading || processing">
+              <button data-agent-id="submit" type="submit" class="tool-page-button tool-page-button-primary" :disabled="!metadata || reading || processing">
                 <UIcon name="i-lucide-shrink" aria-hidden="true" />{{ processing ? t('common.processing') : t('pages.pngdeer.action') }}
               </button>
-              <button v-if="processing" type="button" class="tool-page-button tool-page-button-quiet" @click="cancelTransform">{{ t('common.cancel') }}</button>
-              <button v-if="result" type="button" class="tool-page-button tool-page-button-quiet" @click="downloadImage">
+              <button v-if="processing" data-agent-id="cancel" type="button" class="tool-page-button tool-page-button-quiet" @click="cancelTransform">{{ t('common.cancel') }}</button>
+              <button v-if="result" :data-agent-id="agentState === 'completed' ? 'download' : undefined" v-bind="resultBinding" type="button" class="tool-page-button tool-page-button-quiet" @click="downloadImage">
                 <UIcon name="i-lucide-download" aria-hidden="true" />{{ t('common.download') }}
               </button>
             </div>
@@ -218,8 +282,8 @@ onBeforeUnmount(reset)
       </template>
     </TransformToolLayout>
 
-    <ToolStory :story="tool.story" />
-    <div class="pngdeer-content">
+    <ToolStory v-if="!isAgentMode" :story="tool.story" />
+    <div v-if="!isAgentMode" class="pngdeer-content">
       <section>
         <h2>{{ copy.faqTitle }}</h2>
         <template v-for="item in copy.faq" :key="item.question">
@@ -238,11 +302,11 @@ onBeforeUnmount(reset)
       </section>
       <section><p><a href="/vendor/pngdeer/LICENSE.txt" target="_blank" rel="noopener noreferrer">{{ copy.license }}</a></p><a href="/vendor/pngdeer/THIRD_PARTY_LICENSES.txt" target="_blank" rel="noopener noreferrer">{{ copy.licenses }}</a></section>
     </div>
-    <ToolsFacts id="compress-image-with-pngdeer" />
+    <ToolsFacts v-if="!isAgentMode" id="compress-image-with-pngdeer" />
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems" />
     <ImagePreviewer v-model:open="outputPreviewOpen" :items="localizedOutputItems">
       <template #actions>
-        <button type="button" :aria-label="t('common.download')" :title="t('common.download')" @click.stop="downloadImage">
+        <button :data-agent-id="agentState === 'completed' ? 'preview-download' : undefined" v-bind="resultBinding" type="button" :aria-label="t('common.download')" :title="t('common.download')" @click.stop="downloadImage">
           <UIcon name="i-lucide-download" aria-hidden="true" />
         </button>
       </template>

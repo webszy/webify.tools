@@ -31,6 +31,13 @@ async function visit(page, tool, code, agent = false) {
   assert.equal(doc.querySelectorAll('main h1').length, 1)
   assert.doesNotMatch(doc.querySelector('main h1').textContent, /MCP Ready/)
   assert.equal(doc.querySelectorAll('.mcp-ready-badge').length, Number(expected), url)
+  const root = doc.querySelector('[data-agent-tool]')
+  const mode = agent ? 'agent' : 'normal'
+  if (expected || agent) {
+    assert.equal(doc.querySelectorAll('[data-agent-tool]').length, 1, url)
+    assert.equal(root.dataset.agentTool, tool.id, url)
+    assert.equal(root.dataset.agentMode, mode, url)
+  }
   if (agent) {
     assert.equal(response.headers()['x-robots-tag'], 'noindex, nofollow')
     assert.equal(response.headers()['cache-control'], 'private, no-store, no-transform')
@@ -43,11 +50,16 @@ async function visit(page, tool, code, agent = false) {
     const badge = doc.querySelector(selector)
     assert.equal(badge.textContent.trim(), 'MCP Ready')
     assert.equal(badge.getAttribute('href'), buildLocalePath(code, '/mcp'))
-    assert.ok(!badge.target && !badge.hasAttribute('download') && !badge.closest('[data-agent-tool]'))
+    assert.ok(!badge.target && !badge.hasAttribute('download') && !badge.closest('[data-agent-id]'), url)
     assert.match(label, /MCP Ready/)
     assert.equal(badge.getAttribute('aria-label'), label)
     assert.equal(badge.title, label)
     const heading = doc.querySelector('main h1').parentElement
+    assert.equal(heading.tagName, 'HEADER', url)
+    assert.equal(badge.parentElement, heading, url)
+    // Some pages bind the contract to the whole page, others to the workspace below the title.
+    const pageRoot = root.matches('main > [data-agent-tool]') && heading.parentElement === root
+    assert.equal(badge.closest('[data-agent-tool]'), pageRoot ? root : null, url)
     const order = heading.querySelectorAll('h1, .mcp-ready-badge, p')
     assert.equal(order[0].tagName, 'H1')
     assert.equal(order[1], badge)
@@ -55,6 +67,10 @@ async function visit(page, tool, code, agent = false) {
   }
   await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__?.$nuxt?.isHydrating === false)
   assert.equal(await page.locator('.mcp-ready-badge').count(), Number(expected), url)
+  if (expected || agent) {
+    assert.equal(await page.locator(`[data-agent-tool="${tool.id}"][data-agent-mode="${mode}"]`).count(), 1, url)
+  }
+  if (agent) assert.equal(await page.locator(`a[href="${buildLocalePath(code, '/mcp')}"]`).count(), 0, url)
   report.visits.push({ path, agent, expected, status: registration(tool.id)?.status ?? 'unregistered' })
 }
 
@@ -134,8 +150,12 @@ try {
   await page.waitForURL(origin + buildLocalePath(defaultLocale, '/mcp'))
   report.navigation.push({ code: defaultLocale, method: 'Enter' })
 
-  for (const id of ['merge-pdf', 'video-contact-sheet', 'word-counter', 'document-viewer']) {
-    await visit(page, tools.find(tool => tool.id === id), defaultLocale)
+  const publicIds = new Set(listTools(defaultLocale, false).tools.map(card => card.toolId))
+  assert.ok(!publicIds.has('document-viewer'), 'An unsupported tool is needed as a negative control')
+  for (const id of new Set([...publicIds, 'merge-pdf', 'video-contact-sheet', 'word-counter', 'document-viewer'])) {
+    const tool = tools.find(item => item.id === id)
+    await visit(page, tool, defaultLocale)
+    if (publicIds.has(id)) await visit(page, tool, defaultLocale, true)
   }
   assert.deepEqual(report.errors, [])
   console.log(report.visits.length, 'SSR and hydrated pages,', report.layouts.length, 'layouts,', report.navigation.length, 'badge navigations passed')

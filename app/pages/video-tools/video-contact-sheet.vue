@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { AgentErrorCode, AgentToolState } from '~/agent/contract'
 import { formatImageBytes } from '~/processing/image-compression/image'
 import { ProcessingError } from '~/processing/errors'
 import type { ProcessingProgress } from '~/processing/types'
@@ -22,17 +23,20 @@ import {
 // All browser media work happens in user actions, never during SSR.
 definePageMeta({ layout: 'default' })
 const { t, tp, localePath } = useI18n()
+const { isAgentMode } = useAgentMode()
 const tool = useLocalizedTool('video-contact-sheet')
 const category = useCategoryCopy('video-tools')
 usePageSeo({
   title: () => tool.value.seoTitle,
   description: () => tool.value.seoDescription,
 })
-useBreadcrumbStructuredData(() => [
-  { name: t('common.home'), path: localePath('/') },
-  { name: category.value.name, path: localePath('/video-tools') },
-  { name: tool.value.name, path: localePath('/video-tools/video-contact-sheet') },
-])
+if (!isAgentMode.value) {
+  useBreadcrumbStructuredData(() => [
+    { name: t('common.home'), path: localePath('/') },
+    { name: category.value.name, path: localePath('/video-tools') },
+    { name: tool.value.name, path: localePath('/video-tools/video-contact-sheet') },
+  ])
+}
 
 const ACCEPT = 'video/mp4,video/webm,.mp4,.webm'
 /** Placeholder geometry: the timestamp strip is a fixed 24px row. */
@@ -152,8 +156,45 @@ const running = computed(() => generation.value === 'running')
 watch([layoutKey, exportFormat, () => exportFormat.value === 'jpg' ? quality.value : null], () => {
   if (running.value) cancelRun()
 }, { flush: 'sync' })
-const canGenerate = computed(() => stage.value === 'ready' && !running.value && !reading.value)
+const canGenerate = computed(() => stage.value === 'ready' && !running.value && !reading.value
+  && (!isAgentMode.value || !inputRejected.value))
 const canDownload = computed(() => Boolean(result.value) && !stale.value && !running.value)
+const inputRejected = ref(false)
+const agentError = computed<AgentErrorCode | undefined>(() => {
+  if (inputRejected.value) return 'invalid_input'
+  if (previewError.value) return 'input_read_failed'
+  if (generation.value === 'error') return 'processing_failed'
+  if (downloadError.value) return 'download_start_failed'
+  return undefined
+})
+const agentState = computed<AgentToolState>(() => {
+  if (reading.value) return 'reading'
+  if (agentError.value) return 'error'
+  if (!file.value) return 'idle'
+  if (running.value) return 'processing'
+  if (generation.value === 'cancelled') return 'cancelled'
+  if (stale.value) return 'stale'
+  return canDownload.value ? 'completed' : 'ready'
+})
+const parameters = computed(() => ({
+  frames: frameCount.value, columns: columns.value, spacing: spacing.value,
+  timestamps: showTimestamps.value, numbers: showNumbers.value, background: background.value,
+  format: exportFormat.value, quality: exportFormat.value === 'jpg' ? quality.value : undefined,
+}))
+// The normal page keeps its previous preview on failed replacement. Never
+// identify that preview as the newly selected video.
+const accepted = computed(() => reading.value || inputRejected.value ? null : metadata.value)
+const { revision, start, resultIdentity, samplingBinding } = useVideoSamplingContract(accepted, parameters, agentState, agentError, reset)
+const resultBinding = computed(() => resultIdentity.value && result.value
+  ? {
+      ...resultIdentity.value,
+      'data-agent-outcome': 'contact_sheet',
+      'data-agent-output-count': result.value.frames,
+      'data-agent-output-width': result.value.width,
+      'data-agent-output-height': result.value.height,
+      'data-agent-output-bytes': result.value.size,
+    }
+  : undefined)
 const completedFrames = computed(() => Math.min(frameCount.value, Math.round(progress.value * frameCount.value)))
 
 const phaseTitle = computed(() => t({
@@ -253,6 +294,7 @@ async function generate() {
   if (!selected || !info || !canGenerate.value) return
   // One run at a time: a second click, a new video or a settings change can
   // never let an older run publish over a newer one.
+  start()
   const token = ++runToken
   const current = new AbortController()
   runController?.abort()
@@ -304,7 +346,7 @@ async function generate() {
 
 function download() {
   const current = result.value
-  if (!current || !canDownload.value) return
+  if (!current || !canDownload.value || (isAgentMode.value && !resultBinding.value)) return
   try {
     const link = document.createElement('a')
     link.href = current.url
@@ -331,13 +373,12 @@ function commit(selected: File, info: VideoMetadata, detected: VideoContainer | 
   stage.value = 'ready'
 }
 
-async function loadVideo(selected: File) {
-  if (!isSupportedVideoSelection(selected)) {
-    error.value = 'pages.contactSheet.unsupported'
-    return
-  }
-  const token = ++loadToken
+function beginSelection() {
+  revision.value++
+  loadToken++
   controller?.abort()
+  controller = undefined
+  reading.value = false
   // Replacing the video always stops an in-flight sheet: its frames are gone.
   runToken++
   runController?.abort()
@@ -345,6 +386,13 @@ async function loadVideo(selected: File) {
   // The retained canvas belongs to the previous video, so it can never be reused.
   engine?.dispose()
   releaseResult()
+}
+
+async function loadVideo(selected: File) {
+  if (!isSupportedVideoSelection(selected)) return onInvalid()
+  beginSelection()
+  inputRejected.value = false
+  const token = loadToken
   const current = new AbortController()
   controller = current
   error.value = ''
@@ -379,6 +427,7 @@ async function loadVideo(selected: File) {
     }
     else {
       // A failed replacement must not discard the video that already works.
+      inputRejected.value = true
       error.value = key
     }
   }
@@ -396,6 +445,8 @@ function onSelect(files: File[]) {
 }
 
 function onInvalid() {
+  beginSelection()
+  inputRejected.value = true
   error.value = 'pages.contactSheet.unsupported'
 }
 
@@ -424,16 +475,10 @@ function onPreviewError(event: Event) {
 }
 
 function reset() {
-  loadToken++
-  runToken++
-  controller?.abort()
-  controller = undefined
-  runController?.abort()
-  runController = undefined
-  engine?.dispose()
+  beginSelection()
+  inputRejected.value = false
   engine = undefined
   releasePreview()
-  releaseResult()
   file.value = null
   metadata.value = null
   container.value = undefined
@@ -448,8 +493,12 @@ onBeforeUnmount(reset)
 </script>
 
 <template>
-  <div class="sheet-tool">
-    <nav :aria-label="t('common.breadcrumb')" class="sheet-breadcrumb">
+  <div
+    class="sheet-tool" data-agent-tool="video-contact-sheet" v-bind="{ ...samplingBinding, ...resultBinding }"
+    :data-agent-input-type="accepted ? 'video/' + container?.toLowerCase() : undefined"
+    :data-agent-stage="running ? phase : undefined"
+  >
+    <nav v-if="!isAgentMode" :aria-label="t('common.breadcrumb')" class="sheet-breadcrumb">
       <NuxtLink :to="localePath('/')">{{ t('common.home') }}</NuxtLink>
       <UIcon name="i-lucide-chevron-right" aria-hidden="true" />
       <NuxtLink :to="localePath('/video-tools')">{{ category.name }}</NuxtLink>
@@ -458,11 +507,13 @@ onBeforeUnmount(reset)
     </nav>
     <header class="sheet-heading">
       <ToolsPageTitle><h1>{{ tool.name }}</h1></ToolsPageTitle>
-      <p>{{ t('pages.contactSheet.lead') }}</p>
+      <AgentModeBar v-if="isAgentMode" />
+      <p v-else>{{ t('pages.contactSheet.lead') }}</p>
     </header>
 
     <div v-if="!file" class="sheet-entrance">
       <FilePicker
+        :agent-ids="{ input: 'source-file', trigger: 'choose-file' }"
         :accept="ACCEPT"
         :primary-text="t('pages.contactSheet.drop')"
         :secondary-text="t('pages.contactSheet.browse')"
@@ -494,7 +545,7 @@ onBeforeUnmount(reset)
           </div>
         </div>
 
-        <div class="sheet-stage" :class="{ 'sheet-stage-video': view === 'video' }">
+        <div class="sheet-stage" :data-agent-id="resultBinding ? 'result' : undefined" v-bind="resultBinding" :class="{ 'sheet-stage-video': view === 'video' }">
           <div v-if="stage === 'loading'" class="sheet-stage-status" role="status">
             <UIcon class="sheet-spinner" name="i-lucide-loader-circle" aria-hidden="true" />
             <span>{{ t('pages.contactSheet.reading') }}</span>
@@ -556,7 +607,7 @@ onBeforeUnmount(reset)
         <div v-if="running" class="sheet-card sheet-progress-card" role="status" aria-live="polite">
           <div class="sheet-progress-head">
             <h2>{{ phaseTitle }}</h2>
-            <button type="button" class="sheet-button sheet-button-quiet" @click="cancelRun">
+            <button type="button" class="sheet-button sheet-button-quiet" data-agent-id="cancel" @click="cancelRun">
               <UIcon name="i-lucide-circle-stop" aria-hidden="true" />{{ t('common.cancel') }}
             </button>
           </div>
@@ -603,7 +654,7 @@ onBeforeUnmount(reset)
             <button type="button" class="sheet-button sheet-button-quiet" :disabled="reading" :aria-busy="reading" @click="chooseReplacement">
               <UIcon name="i-lucide-arrow-left-right" aria-hidden="true" />{{ t('pages.contactSheet.change') }}
             </button>
-            <input ref="replaceInput" class="sheet-replace-input" type="file" tabindex="-1" aria-hidden="true" :accept="ACCEPT" @change="onReplace">
+            <input ref="replaceInput" data-agent-id="replace-input" class="sheet-replace-input" type="file" tabindex="-1" aria-hidden="true" :accept="ACCEPT" @change="onReplace">
           </div>
           <dl class="sheet-info-list">
             <div class="sheet-info-wide">
@@ -636,8 +687,8 @@ onBeforeUnmount(reset)
         <fieldset class="sheet-field">
           <legend>{{ t('pages.contactSheet.framesTitle') }}</legend>
           <div class="sheet-segmented">
-            <label v-for="count in CONTACT_SHEET_FRAME_COUNTS" :key="count" :class="{ selected: frameCount === count }">
-              <input v-model="frameCount" class="sr-only" type="radio" name="contact-sheet-frames" :value="count" :aria-label="tp('common.frameCount', count)">
+            <label v-for="count in CONTACT_SHEET_FRAME_COUNTS" :key="count" :data-agent-id="`frames-${count}`" :class="{ selected: frameCount === count }">
+              <input v-model="frameCount" :data-agent-id="`option-frames-${count}`" class="sr-only" type="radio" name="contact-sheet-frames" :value="count" :aria-label="tp('common.frameCount', count)">
               <span aria-hidden="true">{{ count }}</span>
             </label>
           </div>
@@ -646,8 +697,8 @@ onBeforeUnmount(reset)
         <fieldset class="sheet-field">
           <legend>{{ t('pages.contactSheet.columnsTitle') }}</legend>
           <div class="sheet-segmented">
-            <label v-for="count in CONTACT_SHEET_COLUMN_COUNTS" :key="count" :class="{ selected: columns === count }">
-              <input v-model="columns" class="sr-only" type="radio" name="contact-sheet-columns" :value="count" :aria-label="tp('pages.contactSheet.columnsCount', count)">
+            <label v-for="count in CONTACT_SHEET_COLUMN_COUNTS" :key="count" :data-agent-id="`columns-${count}`" :class="{ selected: columns === count }">
+              <input v-model="columns" :data-agent-id="`option-columns-${count}`" class="sr-only" type="radio" name="contact-sheet-columns" :value="count" :aria-label="tp('pages.contactSheet.columnsCount', count)">
               <span aria-hidden="true">{{ count }}</span>
             </label>
           </div>
@@ -662,18 +713,18 @@ onBeforeUnmount(reset)
         </div>
 
         <div class="sheet-field">
-          <label class="sheet-switch">
+          <label data-agent-id="timestamps" class="sheet-switch">
             <span class="sheet-field-label">{{ t('pages.contactSheet.timestamps') }}</span>
-            <input v-model="showTimestamps" class="sr-only" type="checkbox" role="switch">
+            <input v-model="showTimestamps" data-agent-id="option-timestamps" class="sr-only" type="checkbox" role="switch">
             <span class="sheet-switch-track" aria-hidden="true" />
           </label>
           <p class="sheet-hint">{{ t('pages.contactSheet.timestampsNote') }}</p>
         </div>
 
         <div class="sheet-field">
-          <label class="sheet-switch">
+          <label data-agent-id="numbers" class="sheet-switch">
             <span class="sheet-field-label">{{ t('pages.contactSheet.numbers') }}</span>
-            <input v-model="showNumbers" class="sr-only" type="checkbox" role="switch">
+            <input v-model="showNumbers" data-agent-id="option-numbers" class="sr-only" type="checkbox" role="switch">
             <span class="sheet-switch-track" aria-hidden="true" />
           </label>
           <p class="sheet-hint">{{ t('pages.contactSheet.numbersNote') }}</p>
@@ -685,8 +736,8 @@ onBeforeUnmount(reset)
             <span class="sheet-slider-value">{{ t('pages.contactSheet.spacingValue', { value: spacing }) }}</span>
           </div>
           <input
-            id="contact-sheet-spacing"
-            v-model.number="spacing"
+            id="contact-sheet-spacing" v-model.number="spacing"
+            data-agent-id="spacing"
             class="sheet-slider"
             type="range"
             min="0"
@@ -700,13 +751,13 @@ onBeforeUnmount(reset)
         <fieldset class="sheet-field">
           <legend>{{ t('pages.contactSheet.background') }}</legend>
           <div class="sheet-segmented">
-            <label :class="{ selected: background === 'black' }">
-              <input v-model="background" class="sr-only" type="radio" name="contact-sheet-background" value="black" :aria-label="t('pages.contactSheet.backgroundBlack')">
+            <label data-agent-id="background-black" :class="{ selected: background === 'black' }">
+              <input v-model="background" class="sr-only" type="radio" data-agent-id="option-background-black" name="contact-sheet-background" value="black" :aria-label="t('pages.contactSheet.backgroundBlack')">
               <span class="sheet-swatch sheet-swatch-black" aria-hidden="true" />
               <span aria-hidden="true">{{ t('pages.contactSheet.backgroundBlack') }}</span>
             </label>
-            <label :class="{ selected: background === 'white' }">
-              <input v-model="background" class="sr-only" type="radio" name="contact-sheet-background" value="white" :aria-label="t('pages.contactSheet.backgroundWhite')">
+            <label data-agent-id="background-white" :class="{ selected: background === 'white' }">
+              <input v-model="background" class="sr-only" type="radio" data-agent-id="option-background-white" name="contact-sheet-background" value="white" :aria-label="t('pages.contactSheet.backgroundWhite')">
               <span class="sheet-swatch sheet-swatch-white" aria-hidden="true" />
               <span aria-hidden="true">{{ t('pages.contactSheet.backgroundWhite') }}</span>
             </label>
@@ -720,12 +771,12 @@ onBeforeUnmount(reset)
         <fieldset class="sheet-field">
           <legend>{{ t('pages.contactSheet.formatTitle') }}</legend>
           <div class="sheet-segmented">
-            <label :class="{ selected: exportFormat === 'png' }">
-              <input v-model="exportFormat" class="sr-only" type="radio" name="contact-sheet-format" value="png" aria-label="PNG">
+            <label data-agent-id="format-png" :class="{ selected: exportFormat === 'png' }">
+              <input v-model="exportFormat" class="sr-only" type="radio" data-agent-id="option-format-png" name="contact-sheet-format" value="png" aria-label="PNG">
               <span aria-hidden="true">PNG</span>
             </label>
-            <label :class="{ selected: exportFormat === 'jpg' }">
-              <input v-model="exportFormat" class="sr-only" type="radio" name="contact-sheet-format" value="jpg" aria-label="JPG">
+            <label data-agent-id="format-jpg" :class="{ selected: exportFormat === 'jpg' }">
+              <input v-model="exportFormat" class="sr-only" type="radio" data-agent-id="option-format-jpg" name="contact-sheet-format" value="jpg" aria-label="JPG">
               <span aria-hidden="true">JPG</span>
             </label>
           </div>
@@ -737,8 +788,8 @@ onBeforeUnmount(reset)
             <span class="sheet-slider-value">{{ t('pages.contactSheet.qualityValue', { value: quality }) }}</span>
           </div>
           <input
-            id="contact-sheet-quality"
-            v-model.number="quality"
+            id="contact-sheet-quality" v-model.number="quality"
+            data-agent-id="quality"
             class="sheet-slider"
             type="range"
             min="40"
@@ -773,11 +824,11 @@ onBeforeUnmount(reset)
         </div>
 
         <div class="sheet-actions">
-          <button type="button" class="sheet-button sheet-button-primary" :disabled="!canGenerate" :aria-busy="running" @click="generate">
+          <button type="button" class="sheet-button sheet-button-primary" :disabled="!canGenerate" :aria-busy="running" data-agent-id="submit" @click="generate">
             <UIcon name="i-lucide-layout-grid" aria-hidden="true" />{{ running ? t('pages.contactSheet.generating') : t('pages.contactSheet.generate') }}
           </button>
           <p id="contact-sheet-generate-note" class="sheet-hint">{{ t('pages.contactSheet.generateNote') }}</p>
-          <button type="button" class="sheet-button sheet-button-secondary" :disabled="!canDownload" aria-describedby="contact-sheet-download-note" @click="download">
+          <button type="button" class="sheet-button sheet-button-secondary" :disabled="!canDownload" aria-describedby="contact-sheet-download-note" :data-agent-id="resultBinding ? 'download' : undefined" v-bind="resultBinding" @click="download">
             <UIcon name="i-lucide-download" aria-hidden="true" />{{ t('pages.contactSheet.download') }}
           </button>
           <p id="contact-sheet-download-note" class="sheet-hint">{{ t(downloadHint) }}</p>
@@ -788,8 +839,8 @@ onBeforeUnmount(reset)
         </div>
       </aside>
     </section>
-    <ToolsFacts id="video-contact-sheet" />
-    <ToolsGuide id="video-contact-sheet" />
+    <ToolsFacts v-if="!isAgentMode" id="video-contact-sheet" />
+    <ToolsGuide v-if="!isAgentMode" id="video-contact-sheet" />
     <ImagePreviewer v-model:open="previewOpen" :items="previewItems" />
   </div>
 </template>

@@ -130,5 +130,599 @@
       "name": "Recortador de videos",
       "description": "Recorta videos directamente en tu navegador. Sin subir archivos."
     }
+  },
+  "make-picture-black-and-white": {
+    "en": {
+      "name": "Make Picture Black and White",
+      "description": "Convert a still JPEG, PNG or WebP image to black and white online. Free, private, and processed entirely in your browser."
+    },
+    "zh-cn": {
+      "name": "图片转黑白",
+      "description": "在线将图片转换为黑白，免费保护隐私，全部在浏览器本地处理。"
+    },
+    "zh-tw": {
+      "name": "圖片轉黑白",
+      "description": "線上將圖片轉換為黑白，免費且保護隱私，全程在瀏覽器本機處理。"
+    },
+    "ja": {
+      "name": "画像を白黒に変換",
+      "description": "画像を無料で白黒に変換。プライバシーを守り、すべてブラウザー内で処理します。"
+    },
+    "es": {
+      "name": "Convertir imagen a blanco y negro",
+      "description": "Convierte imágenes a blanco y negro gratis, con privacidad y procesamiento íntegro en tu navegador."
+    }
+  },
+  "app-icon-alpha-remover": {
+    "en": {
+      "name": "App Icon Alpha Remover",
+      "description": "Remove alpha channels from PNG app icons. Create opaque RGB PNG files directly in your browser."
+    },
+    "zh-cn": {
+      "name": "去除应用图标透明通道",
+      "description": "移除 PNG 应用图标中的 Alpha 通道，在浏览器中生成不透明的 RGB PNG。"
+    },
+    "zh-tw": {
+      "name": "移除 App 圖示透明通道",
+      "description": "移除 PNG App 圖示中的 Alpha 通道，在瀏覽器中產生不透明的 RGB PNG。"
+    },
+    "ja": {
+      "name": "アプリアイコンのアルファを削除",
+      "description": "PNG アプリアイコンからアルファチャンネルを削除し、不透明な RGB PNG をブラウザで作成します。"
+    },
+    "es": {
+      "name": "Quitar alfa de iconos de app",
+      "description": "Quita el canal alfa de los iconos PNG y crea archivos PNG RGB opacos directamente en el navegador."
+    }
+  },
+  "compress-image-to-target-size": {
+    "en": {
+      "name": "Compress Image to Target Size",
+      "description": "Compress a JPEG, PNG, or WebP image to a file size you choose, such as 100 KB or 200 KB."
+    },
+    "zh-cn": {
+      "name": "压缩图片到指定大小",
+      "description": "把 JPEG、PNG 或 WebP 压缩到你指定的文件大小，例如 100 KB 或 200 KB。"
+    },
+    "zh-tw": {
+      "name": "壓縮圖片到指定大小",
+      "description": "把 JPEG、PNG 或 WebP 壓縮到你指定的檔案大小，例如 100 KB 或 200 KB。"
+    },
+    "ja": {
+      "name": "指定サイズへ画像を圧縮",
+      "description": "JPEG、PNG、WebP を 100 KB や 200 KB など指定したファイルサイズへ圧縮します。"
+    },
+    "es": {
+      "name": "Comprimir imagen a un tamaño",
+      "description": "Comprime un JPEG, PNG o WebP al tamaño de archivo que indiques, como 100 KB o 200 KB."
+    }
+  },
+  "palette-extractor": {
+    "en": {
+      "name": "Palette Extractor",
+      "description": "Find the main colors in a photo or graphic and turn them into a palette."
+    },
+    "zh-cn": {
+      "name": "图片配色提取",
+      "description": "从照片或图形中找出主要颜色，自动生成调色板。"
+    },
+    "zh-tw": {
+      "name": "圖片配色擷取",
+      "description": "找出照片或圖形的主要顏色，自動建立調色盤。"
+    },
+    "ja": {
+      "name": "画像の配色抽出",
+      "description": "写真やイラストの主な色を見つけ、カラーパレットを作成します。"
+    },
+    "es": {
+      "name": "Extractor de paletas",
+      "description": "Encuentra los colores principales de una imagen y crea una paleta."
+    }
+  },
+  "crop-image": {
+    "en": {
+      "name": "Crop Image",
+      "description": "Crop images to a free area or a fixed aspect ratio in your browser."
+    },
+    "zh-cn": {
+      "name": "裁剪图片",
+      "description": "在浏览器中按自由区域或固定比例裁剪图片。"
+    },
+    "zh-tw": {
+      "name": "裁切圖片",
+      "description": "在瀏覽器中依自由區域或固定比例裁切圖片。"
+    },
+    "ja": {
+      "name": "画像をトリミング",
+      "description": "ブラウザで、自由な範囲または固定比率に画像をトリミングできます。"
+    },
+    "es": {
+      "name": "Recortar imagen",
+      "description": "Recorta imágenes en una zona libre o con una proporción fija, directamente en el navegador."
+    }
+  },
+  "sprite-normal-map-generator": {
+    "en": {
+      "name": "Sprite Normal Map Generator",
+      "description": "Turn a PNG sprite or sprite sheet into a normal map. Tune the surface relief, move a light across the sprite, and export at the original pixel size."
+    },
+    "zh-cn": {
+      "name": "精灵图法线贴图生成器",
+      "description": "将 PNG 精灵图或精灵图集转换为法线贴图。调整表面起伏，拖动光源预览，并按原始像素尺寸导出。"
+    },
+    "zh-tw": {
+      "name": "精靈圖法線貼圖產生器",
+      "description": "將 PNG 精靈圖或精靈圖集轉為法線貼圖。調整表面起伏、拖曳光源預覽，並以原始像素尺寸匯出。"
+    },
+    "ja": {
+      "name": "スプライト法線マップ生成",
+      "description": "PNG スプライトやスプライトシートから法線マップを生成します。凹凸を調整し、光源を動かして確認し、元の解像度で書き出せます。"
+    },
+    "es": {
+      "name": "Generador de mapas de normales para sprites",
+      "description": "Crea un mapa de normales a partir de un sprite o una hoja de sprites PNG. Ajusta el relieve, mueve la luz y exporta el resultado al tamaño original."
+    }
+  },
+  "favicon-generator": {
+    "en": {
+      "name": "Favicon Generator",
+      "description": "Turn one image into website favicons, an Apple Touch Icon, and PWA icons. Preview them and download a ready-to-use ZIP."
+    },
+    "zh-cn": {
+      "name": "Favicon 生成器",
+      "description": "用一张图片制作网站图标、Apple 主屏幕图标和 PWA 图标，预览后下载完整 ZIP 文件包。"
+    },
+    "zh-tw": {
+      "name": "Favicon 產生器",
+      "description": "用一張圖片製作網站圖示、Apple 主畫面圖示和 PWA 圖示，預覽後下載完整 ZIP 檔案。"
+    },
+    "ja": {
+      "name": "ファビコン作成ツール",
+      "description": "1枚の画像からファビコン、Appleのホーム画面アイコン、PWAアイコンを作成。プレビューしてまとめてZIPでダウンロードできます。"
+    },
+    "es": {
+      "name": "Generador de favicons",
+      "description": "Crea favicons, un icono para la pantalla de inicio de Apple e iconos PWA con una sola imagen. Revisa la vista previa y descarga el ZIP."
+    }
+  },
+  "svg-optimizer": {
+    "en": {
+      "name": "SVG Optimizer",
+      "description": "Compress SVG files in your browser. Compare previews and code, choose precision, and download the result."
+    },
+    "zh-cn": {
+      "name": "SVG 优化",
+      "description": "在浏览器中压缩 SVG 文件。对比预览和代码，选择数值精度，再下载优化结果。"
+    },
+    "zh-tw": {
+      "name": "SVG 最佳化",
+      "description": "在瀏覽器中壓縮 SVG 檔案。比較預覽與程式碼、選擇數值精度，再下載最佳化結果。"
+    },
+    "ja": {
+      "name": "SVG 最適化",
+      "description": "ブラウザで SVG を圧縮します。プレビューやコードを比較し、数値の精度を選んでダウンロードできます。"
+    },
+    "es": {
+      "name": "Optimizador de SVG",
+      "description": "Comprime archivos SVG en tu navegador. Compara las vistas previas y el código, elige la precisión y descarga el resultado."
+    }
+  },
+  "heic-to-jpg": {
+    "en": {
+      "name": "HEIC to JPG",
+      "description": "Convert HEIC images to JPG directly in your browser."
+    },
+    "zh-cn": {
+      "name": "HEIC 转 JPG",
+      "description": "在浏览器中把 HEIC 图片转为 JPG。"
+    },
+    "zh-tw": {
+      "name": "HEIC 轉 JPG",
+      "description": "在瀏覽器中直接將 HEIC 圖片轉為 JPG。"
+    },
+    "ja": {
+      "name": "HEIC を JPG に",
+      "description": "HEIC 画像をブラウザで JPG に変換できます。"
+    },
+    "es": {
+      "name": "HEIC a JPG",
+      "description": "Convierte imágenes HEIC a JPG directamente en tu navegador."
+    }
+  },
+  "compress-image-with-pngdeer": {
+    "en": {
+      "name": "Compress Images with slimdeer",
+      "description": "Automatically compress images with the open-source slimdeer engine, directly in your browser."
+    },
+    "zh-cn": {
+      "name": "使用 slimdeer 压缩图片",
+      "description": "使用开源 slimdeer 引擎，在浏览器中自动压缩图片。"
+    },
+    "zh-tw": {
+      "name": "使用 slimdeer 壓縮圖片",
+      "description": "使用開放原始碼的 slimdeer 引擎，直接在瀏覽器中自動壓縮圖片。"
+    },
+    "ja": {
+      "name": "slimdeer で画像を圧縮",
+      "description": "オープンソースの slimdeer を使い、ブラウザー上で画像を自動圧縮します。"
+    },
+    "es": {
+      "name": "Comprimir imágenes con slimdeer",
+      "description": "Comprime imágenes automáticamente en tu navegador con el motor de código abierto slimdeer."
+    }
+  },
+  "image-to-pdf": {
+    "en": {
+      "name": "Image to PDF",
+      "description": "Combine JPG, PNG, and WebP images into one PDF directly in your browser. Free, private, and no uploads required."
+    },
+    "zh-cn": {
+      "name": "图片转 PDF",
+      "description": "直接在浏览器中将 JPG、PNG 和 WebP 合并为一个 PDF。免费、本地处理，无需上传。"
+    },
+    "zh-tw": {
+      "name": "圖片轉 PDF",
+      "description": "直接在瀏覽器中將 JPG、PNG 和 WebP 合併為一份 PDF。免費、本機處理，無需上傳。"
+    },
+    "ja": {
+      "name": "画像を PDF に変換",
+      "description": "JPG、PNG、WebP の画像をブラウザーで一つの PDF にまとめます。無料で、アップロードは不要です。"
+    },
+    "es": {
+      "name": "Imagen a PDF",
+      "description": "Combina imágenes JPG, PNG y WebP en un PDF directamente en tu navegador. Gratis y sin subir archivos."
+    }
+  },
+  "smart-print": {
+    "en": {
+      "name": "Print Multiple Images on One Page",
+      "description": "Arrange multiple images on A4 pages, optimize layouts, and save paper. All processed locally in your browser."
+    },
+    "zh-cn": {
+      "name": "多张图片拼版打印",
+      "description": "在 A4 页面上编排多张图片，优化布局、节省纸张，全部在浏览器本地处理。"
+    },
+    "zh-tw": {
+      "name": "多張圖片拼版列印",
+      "description": "在 A4 頁面上編排多張圖片，調整配置、節省紙張，全部在瀏覽器本機處理。"
+    },
+    "ja": {
+      "name": "複数の画像を1ページに配置",
+      "description": "複数の画像を A4 に配置し、レイアウトを調整して紙を節約。すべてブラウザー内で処理します。"
+    },
+    "es": {
+      "name": "Imprimir varias imágenes en una página",
+      "description": "Organiza varias imágenes en páginas A4, optimiza el diseño y ahorra papel. Todo se procesa localmente en el navegador."
+    }
+  },
+  "save-your-paper": {
+    "en": {
+      "name": "Save Paper When Printing Images",
+      "description": "Try different layouts for the same set of images. The A4 preview shows how many pages you’ll print and how much space each picture gets."
+    },
+    "zh-cn": {
+      "name": "图片节纸打印",
+      "description": "同一组照片或截图，换一种排法要用几页纸？切换每页张数，对照 A4 预览里的页数和图片大小，再决定怎么打。"
+    },
+    "zh-tw": {
+      "name": "圖片省紙列印",
+      "description": "同一批相片或螢幕截圖，不同排法會用掉幾頁？切換每頁張數，在 A4 預覽中比較頁數和圖片大小，再決定怎麼印。"
+    },
+    "ja": {
+      "name": "写真をまとめて用紙を節約",
+      "description": "同じ写真やスクリーンショットでも、並べ方によって必要なページ数が変わります。A4のプレビューで枚数と細部の見やすさを比べてから印刷できます。"
+    },
+    "es": {
+      "name": "Ahorra papel al imprimir imágenes",
+      "description": "Prueba distintas distribuciones con las mismas fotos o capturas. La vista previa en A4 muestra cuántas páginas ocuparán y a qué tamaño quedará cada imagen."
+    }
+  },
+  "chinese-homework-printer": {
+    "en": {
+      "name": "Print Chinese Homework Photos",
+      "description": "Turn photos of Chinese worksheets, reading passages and handwritten exercises into an A4 PDF. Put the questions in order and check the size of the characters before printing."
+    },
+    "zh-cn": {
+      "name": "语文作业照片打印",
+      "description": "把阅读材料、习题和手写作业的照片按题号排好，转正横着拍的页面。打印前，先在 A4 预览里看看汉字笔画和拼音声调是否清楚。"
+    },
+    "zh-tw": {
+      "name": "國語作業照片列印",
+      "description": "將課文、習作與生字練習的照片依題號排好，把橫著拍的頁面轉正。列印前，先在 A4 預覽裡確認國字筆畫與注音符號的大小。"
+    },
+    "ja": {
+      "name": "中国語の宿題写真を印刷",
+      "description": "中国語の読解問題や漢字の書き取りを撮った写真を、問題の順にまとめます。横向きの写真を回転し、漢字の線やピンインの声調記号をA4のプレビューで確認できます。"
+    },
+    "es": {
+      "name": "Imprimir fotos de deberes de chino",
+      "description": "Reúne fotos de lecturas, fichas y ejercicios escritos a mano en un PDF A4. Ordena las preguntas y comprueba el tamaño de los caracteres y de los tonos del pinyin antes de imprimir."
+    }
+  },
+  "split-pdf": {
+    "en": {
+      "name": "Split PDF",
+      "description": "Split a PDF by page or custom ranges."
+    },
+    "zh-cn": {
+      "name": "拆分 PDF",
+      "description": "按页或自定义范围拆分 PDF。"
+    },
+    "zh-tw": {
+      "name": "分割 PDF",
+      "description": "依頁面或自訂範圍分割 PDF。"
+    },
+    "ja": {
+      "name": "PDF を分割",
+      "description": "ページ単位、または範囲を指定して PDF を分割します。"
+    },
+    "es": {
+      "name": "Dividir PDF",
+      "description": "Divide un PDF por páginas o por rangos personalizados."
+    }
+  },
+  "pdf-to-image": {
+    "en": {
+      "name": "PDF to Image",
+      "description": "Convert PDF pages to PNG or JPG images directly in your browser. Free, private, and no uploads required."
+    },
+    "zh-cn": {
+      "name": "PDF 转图片",
+      "description": "直接在浏览器中将 PDF 页面转换为 PNG 或 JPG 图片。免费、本地处理，无需上传。"
+    },
+    "zh-tw": {
+      "name": "PDF 轉圖片",
+      "description": "直接在瀏覽器中將 PDF 頁面轉為 PNG 或 JPG 圖片。免費、本機處理，無需上傳。"
+    },
+    "ja": {
+      "name": "PDF を画像に変換",
+      "description": "PDF のページをブラウザーで PNG または JPG に変換できます。無料で、ファイルのアップロードは不要です。"
+    },
+    "es": {
+      "name": "PDF a imagen",
+      "description": "Convierte páginas de PDF a PNG o JPG directamente en tu navegador. Gratis y sin subir archivos."
+    }
+  },
+  "markdown-to-html": {
+    "en": {
+      "name": "Markdown to HTML",
+      "description": "Turn Markdown into HTML in your browser with a live preview, copyable code, and an HTML file you can download."
+    },
+    "zh-cn": {
+      "name": "Markdown 转 HTML",
+      "description": "在浏览器中把 Markdown 转成 HTML，实时预览，复制代码或下载完整网页文件。"
+    },
+    "zh-tw": {
+      "name": "Markdown 轉 HTML",
+      "description": "在瀏覽器中將 Markdown 轉成 HTML，即時預覽、複製原始碼或下載完整網頁檔案。"
+    },
+    "ja": {
+      "name": "Markdown を HTML に変換",
+      "description": "ブラウザーで Markdown を HTML に変換し、リアルタイムで確認できます。コードのコピーや HTML ファイルの保存もできます。"
+    },
+    "es": {
+      "name": "Markdown a HTML",
+      "description": "Convierte Markdown a HTML en tu navegador, con vista previa en vivo y opciones para copiar el código o descargar el archivo."
+    }
+  },
+  "remove-metadata": {
+    "en": {
+      "name": "Remove Metadata",
+      "description": "Remove metadata from images directly in your browser."
+    },
+    "zh-cn": {
+      "name": "移除元数据",
+      "description": "在浏览器中移除图片元数据。"
+    },
+    "zh-tw": {
+      "name": "移除中繼資料",
+      "description": "在瀏覽器中直接移除圖片中繼資料。"
+    },
+    "ja": {
+      "name": "メタデータを削除",
+      "description": "画像のメタデータをブラウザで削除できます。"
+    },
+    "es": {
+      "name": "Quitar metadatos",
+      "description": "Quita los metadatos de las imágenes directamente en tu navegador."
+    }
+  },
+  "word-counter": {
+    "en": {
+      "name": "Free Online Word Counter",
+      "description": "Count words, characters, sentences, paragraphs, and reading time instantly. Free, private, and processed entirely in your browser."
+    },
+    "zh-cn": {
+      "name": "免费在线字数统计器",
+      "description": "免费在线统计中文汉字、英文单词、字符数、句子、段落和阅读时间。支持中英文混合文本，所有内容均在浏览器本地处理。"
+    },
+    "zh-tw": {
+      "name": "免費線上字數統計器",
+      "description": "免費線上統計中文字數、英文字詞、字元數、句子、段落與閱讀時間。支援中英混合文字，所有內容都在瀏覽器本機處理。"
+    },
+    "ja": {
+      "name": "無料オンライン文字数カウンター",
+      "description": "単語数、文字数、文、段落、読了時間をその場で数えます。無料でプライベート、すべてブラウザ内で処理されます。"
+    },
+    "es": {
+      "name": "Contador de palabras en línea gratis",
+      "description": "Cuenta palabras, caracteres, oraciones, párrafos y tiempo de lectura al instante. Gratis, privado y procesado por completo en tu navegador."
+    }
+  },
+  "file-text-count": {
+    "en": {
+      "name": "File Word Counter",
+      "description": "Count words and characters in PDF, DOC, DOCX, TXT, and Markdown files directly in your browser. Free, private, and no upload required."
+    },
+    "zh-cn": {
+      "name": "文件字数统计",
+      "description": "直接在浏览器中统计 PDF、DOC、DOCX、TXT 和 Markdown 文件的字数与字符数。免费、私密，文件无需上传。"
+    },
+    "zh-tw": {
+      "name": "檔案字數統計",
+      "description": "直接在瀏覽器中統計 PDF、DOC、DOCX、TXT 與 Markdown 檔案的字數與字元數。免費、私密，檔案無需上傳。"
+    },
+    "ja": {
+      "name": "ファイル文字数カウント",
+      "description": "PDF、DOC、DOCX、TXT、Markdown ファイルの単語数と文字数をブラウザ内で数えます。無料でプライベート、アップロードは不要です。"
+    },
+    "es": {
+      "name": "Contador de palabras de archivos",
+      "description": "Cuenta palabras y caracteres en archivos PDF, DOC, DOCX, TXT y Markdown directamente en tu navegador. Gratis, privado y sin subir archivos."
+    }
+  },
+  "qr-generator": {
+    "en": {
+      "name": "QR Generator",
+      "description": "Turn text, URLs, or UTF-8 TXT files into static black and white QR codes in your browser."
+    },
+    "zh-cn": {
+      "name": "二维码生成器",
+      "description": "在浏览器中将文本、网址或 UTF-8 TXT 文件生成黑白静态二维码。"
+    },
+    "zh-tw": {
+      "name": "QR Code 產生器",
+      "description": "在瀏覽器中將文字、網址或 UTF-8 TXT 檔案轉成黑白靜態 QR Code。"
+    },
+    "ja": {
+      "name": "QRコード作成",
+      "description": "テキスト、URL、UTF-8のTXTファイルから、白黒の静的QRコードをブラウザーで作成できます。"
+    },
+    "es": {
+      "name": "Generador de códigos QR",
+      "description": "Convierte texto, URL o archivos TXT en UTF-8 en códigos QR estáticos en blanco y negro desde tu navegador."
+    }
+  },
+  "local-llm-hardware-calculator": {
+    "en": {
+      "name": "Local LLM Hardware Calculator",
+      "description": "Find local LLMs that fit your GPU, unified memory, or system RAM. Estimate GGUF weights, KV cache, and runtime headroom in your browser."
+    },
+    "zh-cn": {
+      "name": "本地大模型硬件计算器",
+      "description": "查看独显、统一内存或系统内存能容纳哪些本地大模型。直接在浏览器中估算 GGUF 权重、KV 缓存和运行时预留。"
+    },
+    "zh-tw": {
+      "name": "本機大型語言模型硬體計算器",
+      "description": "查詢獨立顯示卡、統一記憶體或系統記憶體可容納哪些本機模型。直接在瀏覽器中估算 GGUF 權重、KV 快取及執行階段預留空間。"
+    },
+    "ja": {
+      "name": "ローカル LLM ハードウェア計算機",
+      "description": "GPU、ユニファイドメモリ、システム RAM に収まるローカル LLM を探せます。GGUF の重み、KV キャッシュ、実行時の追加メモリをブラウザで見積もります。"
+    },
+    "es": {
+      "name": "Calculadora de hardware para LLM locales",
+      "description": "Encuentra qué LLM locales caben en tu GPU, memoria unificada o RAM. Estima los pesos GGUF, la caché KV y el margen de ejecución en el navegador."
+    }
+  },
+  "video-mute": {
+    "en": {
+      "name": "Remove Audio from Video",
+      "description": "Remove audio tracks from an MP4 or WebM video in your browser without re-encoding the picture."
+    },
+    "zh-cn": {
+      "name": "去除视频音轨",
+      "description": "在浏览器中移除 MP4 或 WebM 视频的音轨，不重新编码画面。"
+    },
+    "zh-tw": {
+      "name": "移除影片音軌",
+      "description": "在瀏覽器中移除 MP4 或 WebM 影片的音軌，不重新編碼畫面。"
+    },
+    "ja": {
+      "name": "動画から音声を削除",
+      "description": "MP4 または WebM の音声トラックを、映像を再エンコードせずブラウザで削除します。"
+    },
+    "es": {
+      "name": "Quitar el audio de un vídeo",
+      "description": "Quita las pistas de audio de un vídeo MP4 o WebM en el navegador, sin recodificar la imagen."
+    }
+  },
+  "video-contact-sheet": {
+    "en": {
+      "name": "Video Contact Sheet Generator",
+      "description": "Arrange evenly spaced frames from an MP4 or WebM in one image, with optional timestamps."
+    },
+    "zh-cn": {
+      "name": "视频分镜图生成器",
+      "description": "从 MP4 或 WebM 等间隔截取画面，拼成一张可附时间戳的图片。"
+    },
+    "zh-tw": {
+      "name": "影片分鏡表產生器",
+      "description": "以等間隔擷取 MP4 或 WebM 影片影格，排成一張可附時間標記的圖片。"
+    },
+    "ja": {
+      "name": "動画コンタクトシート生成ツール",
+      "description": "MP4 または WebM のフレームを等間隔で抽出し、時刻を添えられる一覧画像にまとめます。"
+    },
+    "es": {
+      "name": "Generador de hojas de contactos de vídeo",
+      "description": "Organiza fotogramas de un MP4 o WebM en una sola imagen, con muestras a intervalos regulares y marcas de tiempo opcionales."
+    }
+  },
+  "video-frame-extractor": {
+    "en": {
+      "name": "Video Frame Extractor",
+      "description": "Extract still frames from a video directly in your browser."
+    },
+    "zh-cn": {
+      "name": "视频帧提取",
+      "description": "在浏览器中从视频提取静帧。"
+    },
+    "zh-tw": {
+      "name": "影片影格擷取",
+      "description": "在瀏覽器中直接從影片擷取靜態影格。"
+    },
+    "ja": {
+      "name": "動画フレーム抽出",
+      "description": "動画から静止画をブラウザで抽出できます。"
+    },
+    "es": {
+      "name": "Extractor de fotogramas de vídeo",
+      "description": "Extrae fotogramas fijos de un vídeo directamente en tu navegador."
+    }
+  },
+  "increase-video-volume": {
+    "en": {
+      "name": "Increase Video Volume Online",
+      "description": "Make quiet videos louder with LUFS-based volume normalization. Adjust audio locally in your browser without uploading your video."
+    },
+    "zh-cn": {
+      "name": "在线提高视频音量",
+      "description": "通过 LUFS 响度归一化让声音较小的视频更响。在浏览器中本地调整音频，无需上传视频。"
+    },
+    "zh-tw": {
+      "name": "線上提高影片音量",
+      "description": "透過 LUFS 響度正規化讓聲音較小的影片更響。在瀏覽器中本機調整音訊，無需上傳影片。"
+    },
+    "ja": {
+      "name": "動画の音量をオンラインで上げる",
+      "description": "LUFS に基づくラウドネス正規化で、小さな動画音声を聞きやすくします。動画をアップロードせず、ブラウザ内で調整できます。"
+    },
+    "es": {
+      "name": "Subir el volumen de un vídeo online",
+      "description": "Haz que los vídeos con poco volumen se oigan mejor mediante normalización LUFS. Ajusta el audio en tu navegador sin subir el vídeo."
+    }
+  },
+  "decrease-video-volume": {
+    "en": {
+      "name": "Decrease Video Volume Online",
+      "description": "Reduce loud video audio with LUFS-based normalization. Set a target loudness and process your video privately in your browser."
+    },
+    "zh-cn": {
+      "name": "在线降低视频音量",
+      "description": "使用 LUFS 归一化降低过响的视频音频。设置目标响度，在浏览器中私密处理视频。"
+    },
+    "zh-tw": {
+      "name": "線上降低影片音量",
+      "description": "使用 LUFS 正規化降低過響的影片音訊。設定目標響度，在瀏覽器中私密處理影片。"
+    },
+    "ja": {
+      "name": "動画の音量をオンラインで下げる",
+      "description": "LUFS ノーマライズで大きすぎる動画音声を抑えます。目標ラウドネスを設定し、ブラウザ内でプライバシーを保って処理できます。"
+    },
+    "es": {
+      "name": "Bajar el volumen de un vídeo online",
+      "description": "Reduce el audio demasiado alto mediante normalización LUFS. Establece una sonoridad objetivo y procesa el vídeo de forma privada en tu navegador."
+    }
   }
 }

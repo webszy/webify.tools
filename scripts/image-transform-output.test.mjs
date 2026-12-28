@@ -6,6 +6,7 @@ import ts from 'typescript'
 import { ref, shallowRef, computed, watch, effectScope } from 'vue'
 import { parse } from 'vue/compiler-sfc'
 import { compressionQuality } from '../app/processing/image-compression/constraints.ts'
+import { heifContainerType, transformEncoderQuality } from '../app/processing/image-transform/constraints.ts'
 
 const source = await readFile(new URL('../app/composables/useImageTransformOutput.ts', import.meta.url), 'utf8')
 const compiled = ts.transpileModule(source.replace(/^import .*$/gm, '').replace('export function', 'function'), {
@@ -245,6 +246,9 @@ function previewSession(t, process) {
     },
     useTemplateRef: () => ref(null),
     definePageMeta() {}, useSeoMeta() {}, useHead() {}, onBeforeUnmount() {},
+    heifContainerType, transformEncoderQuality,
+    useAgentMode: () => ({ isAgentMode: ref(false), mode: ref('normal') }),
+    useAgentDocument() {}, onMounted: callback => callback(),
     useRuntimeConfig: () => ({ public: { siteUrl: 'http://localhost:3001' } }),
     useI18n: () => ({ t: (path) => path, tp: (path, count) => String(count), htmlLang: { value: 'en' }, localePath: (path) => `/en${path}` }),
     usePageSeo() {},

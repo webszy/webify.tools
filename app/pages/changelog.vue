@@ -237,7 +237,20 @@ usePageSeo({ title: () => t('changelog.seoTitle'), description: () => t('changel
 .calendar-weekdays,
 .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .calendar-weekdays abbr { padding-block: .35rem .65rem; text-align: center; text-decoration: none; font-size: .75rem; color: var(--color-on-surface-variant); }
-.calendar-grid { gap: 1px; overflow: hidden; background: var(--color-outline-variant); border: 1px solid var(--color-outline-variant); border-radius: .875rem; }
+.calendar-grid {
+  --grid-radius: .875rem;
+  --cell-radius: calc(var(--grid-radius) - 1px);
+  gap: 1px;
+  overflow: hidden;
+  background: var(--color-outline-variant);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--grid-radius);
+}
+/* Follow the grid's inner edge so it doesn't clip the selection ring. */
+.calendar-day:first-child { border-top-left-radius: var(--cell-radius); }
+.calendar-day:nth-child(7) { border-top-right-radius: var(--cell-radius); }
+.calendar-day:nth-last-child(7) { border-bottom-left-radius: var(--cell-radius); }
+.calendar-day:last-child { border-bottom-right-radius: var(--cell-radius); }
 .calendar-day,
 .calendar-blank { min-height: clamp(4rem, 8.5vw, 7rem); background: var(--color-surface-container-lowest); }
 .calendar-blank { background: var(--color-surface-container-low); }

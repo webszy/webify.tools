@@ -171,8 +171,26 @@ try {
   pass('Large CSV, 8-sheet XLSX including hidden/very-hidden sheets, and 2,000-paragraph DOCX export/reopen without main-thread stall')
 
   await pick('cancel.txt', 'ordinary text '.repeat(130000))
-  await page.locator('form button[type=submit]').click()
-  await page.locator('.scan-actions button[type=button]').click()
+  // Hold only the first worker script while Playwright waits for the Cancel
+  // button to settle. A fast scan can otherwise finish before the click.
+  const workerEntry = url => url.origin === origin && /\/redaction\.worker(?:-[\w-]+\.js|\.ts)$/.test(url.pathname)
+  const resume = Promise.withResolvers()
+  await context.route(workerEntry, async route => {
+    await resume.promise
+    await route.continue()
+  }, { times: 1 })
+  try {
+    await Promise.all([
+      page.waitForRequest(request => workerEntry(new URL(request.url()))),
+      page.locator('form button[type=submit]').click(),
+    ])
+    await state('scanning')
+    assert.equal(await page.evaluate(() => globalThis.__phase3.workers.size), 1)
+    await page.locator('.scan-actions button[type=button]').click()
+    await state('error')
+    assert.equal(await page.evaluate(() => globalThis.__phase3.workers.size), 0)
+  }
+  finally { resume.resolve() }
   await page.locator('form button[type=submit]').click()
   await state('review'); await apply(); await reset()
   pass('Immediate cancel/rescan completes without a stale cleanup terminating the new Worker')
