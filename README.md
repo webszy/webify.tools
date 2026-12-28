@@ -8,7 +8,7 @@ Webify 是一组面向日常工作的浏览器工具。文件转换、分析、�
 
 ## 从干净检出开始
 
-使用 Node.js 24.18.0 和 pnpm 11.24.0，与 CI 一致。Node 允许范围及包管理器版本见 [package.json](package.json)。保留 `pnpm-workspace.yaml` 与 `patches/`。
+使用 Node.js 24.18.0 和 [package.json](package.json) 中 `packageManager` 指定的 pnpm 版本，与 CI 一致。保留 `pnpm-workspace.yaml` 与 `patches/`。
 
 ```sh
 pnpm install --frozen-lockfile
