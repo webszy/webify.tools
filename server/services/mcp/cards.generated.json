@@ -724,5 +724,27 @@
       "name": "Bajar el volumen de un vídeo online",
       "description": "Reduce el audio demasiado alto mediante normalización LUFS. Establece una sonoridad objetivo y procesa el vídeo de forma privada en tu navegador."
     }
+  },
+  "audio-trimmer": {
+    "en": {
+      "name": "Audio Trimmer",
+      "description": "Cut a clip or remove a section from a recording in your browser."
+    },
+    "zh-cn": {
+      "name": "音频剪辑",
+      "description": "在浏览器中截取音频片段，或删除录音中不需要的部分。"
+    },
+    "zh-tw": {
+      "name": "音訊剪輯",
+      "description": "在瀏覽器中擷取音訊片段，或刪除錄音中不需要的部分。"
+    },
+    "ja": {
+      "name": "音声トリミング",
+      "description": "ブラウザで音声の一部を切り出したり、録音の不要な部分を削除したりできます。"
+    },
+    "es": {
+      "name": "Recortador de audio",
+      "description": "Extrae un fragmento o elimina una parte de una grabación en tu navegador."
+    }
   }
 }

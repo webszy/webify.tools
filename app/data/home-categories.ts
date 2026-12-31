@@ -13,6 +13,7 @@ export const homeCategories = [
   { id: 'image', url: '/image-tools' },
   { id: 'document', url: '/document-tools' },
   { id: 'video', url: '/video-tools' },
+  { id: 'audio', url: '/audio-tools' },
   { id: 'privacy', url: '/privacy-tools' },
   { id: 'others', url: null },
 ] as const

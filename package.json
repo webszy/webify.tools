@@ -41,7 +41,7 @@
     "test:png": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/png/*.test.ts",
     "test:png:browser": "node --test scripts/png-composite.browser.test.mjs",
     "test:components": "node --test scripts/file-image-components.test.mjs scripts/image-preview-components.test.mjs",
-    "test:recipe": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/agent/recipe.test.ts",
+    "test:recipe": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/processing/audio-trimmer/*.test.ts app/agent/recipe.test.ts",
     "test:mcp": "node --experimental-transform-types --import ./scripts/alias-register.mjs --test app/agent/*.test.ts server/services/mcp/*.test.ts scripts/mcp-poc/*.test.mjs",
     "test:mcp:worker": "node --experimental-transform-types --import ./scripts/alias-register.mjs scripts/mcp-worker.mjs",
     "test:mcp:multi": "node --experimental-transform-types --import ./scripts/alias-register.mjs scripts/mcp-poc/multi-tool.e2e.mjs",

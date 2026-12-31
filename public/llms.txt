@@ -62,6 +62,11 @@ Use available tools without signing in or creating an account.
 - [Increase Video Volume Online](https://webify.tools/en/video-tools/increase-video-volume): Make quiet videos louder with LUFS-based volume normalization. Adjust audio locally in your browser without uploading your video.
 - [Decrease Video Volume Online](https://webify.tools/en/video-tools/decrease-video-volume): Reduce loud video audio with LUFS-based normalization. Set a target loudness and process your video privately in your browser.
 
+## Audio Tools
+
+- [Audio Tools](https://webify.tools/en/audio-tools): Edit audio clips and recordings locally in your browser.
+- [Audio Trimmer](https://webify.tools/en/audio-trimmer): Cut a clip or remove a section from a recording in your browser.
+
 ## Privacy Tools
 
 - [Privacy Tools](https://webify.tools/en/privacy-tools): Hide sensitive information and clean private data before you share your files.

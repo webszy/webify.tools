@@ -80,6 +80,10 @@ Technical behavior is shared across locales. Each inventory entry below uses the
 - [Increase Video Volume Online](https://webify.tools/en/video-tools/increase-video-volume): Make quiet videos louder with LUFS-based volume normalization. Adjust audio locally in your browser without uploading your video.
 - [Decrease Video Volume Online](https://webify.tools/en/video-tools/decrease-video-volume): Reduce loud video audio with LUFS-based normalization. Set a target loudness and process your video privately in your browser.
 
+### Audio Tools
+
+- [Audio Trimmer](https://webify.tools/en/audio-trimmer): Cut a clip or remove a section from a recording in your browser.
+
 ### Privacy Tools
 
 - [Sensitive Text Redactor](https://webify.tools/en/privacy-tools/sensitive-text-redactor): Detect and redact sensitive information locally before sharing text. Review matches, keep false positives, and add your own redaction ranges.
@@ -113,9 +117,9 @@ The homepage also lists these ideas without an available tool registration or wo
 
 ## Public page inventory
 
-295 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
+305 unique canonical public URLs. Coverage exactly matches the local sitemap source; no sitemap entries are excluded.
 
-### English (en) — 59 pages
+### English (en) — 61 pages
 
 #### General Information
 
@@ -618,6 +622,12 @@ Explore the Webify tools available to your AI agent.
 - Canonical URL: [https://webify.tools/en/video-tools](https://webify.tools/en/video-tools)
 - Title: Video Tools | Webify.tools
 - Description: Extract frames, create thumbnails and contact sheets, and remove audio from videos in your browser.
+
+##### Audio Tools
+
+- Canonical URL: [https://webify.tools/en/audio-tools](https://webify.tools/en/audio-tools)
+- Title: Audio Tools | Webify.tools
+- Description: Edit audio clips and recordings locally in your browser.
 
 ##### Privacy Tools
 
@@ -2462,6 +2472,28 @@ The first H.264 video stream in MP4 or VP8/VP9 stream in WebM is copied. Only th
 - [Increase Video Volume Online](https://webify.tools/en/video-tools/increase-video-volume): Raise the measured loudness when the source is too quiet.
 - [Remove Audio from Video](https://webify.tools/en/video-tools/video-mute): Remove the audio tracks entirely when delivering a silent video.
 
+#### Audio Tools
+
+##### Audio Trimmer
+
+- Canonical URL: [https://webify.tools/en/audio-trimmer](https://webify.tools/en/audio-trimmer)
+- Title: Trim Audio Online – Cut MP3, WAV and M4A Files | Webify
+- Description: Select a clip on the waveform or remove a pause from a recording. Adjust volume, add fades and download an MP3, WAV or M4A without uploading your audio.
+
+- Status: Available
+- Category: Audio Tools
+- Purpose: Cut a clip or remove a section from a recording in your browser.
+- Input formats: One MP3, PCM WAV or AAC M4A with one mono or stereo track (8–96 kHz). Up to 200 MiB on desktop and 100 MiB on mobile.
+- Output: One MP3 or AAC M4A at 48 kHz with a target bitrate of 128–320 kbps, or a 16-bit WAV at the source sample rate. The same size cap applies to the output.
+- How to use: Choose an audio file. Drag the handles or enter times in HH:MM:SS.mmm. Keep the selection or remove it to join the remaining parts. Choose a format, export, listen and download.
+- Limitations: Preview plays the original cuts approximately. Check volume and fades in the export. Each fade lasts one second or half the clip if shorter. Boosting can distort sound. Re-encoding can change quality and duration. Long files may exceed memory or time limits.
+
+**File privacy:** Selected files are read and processed in this browser tab. Their contents are not uploaded. Current tools need no account. An internet connection is needed to load pages and any processing resources not already cached.
+
+###### Related tools
+
+- [Video Trimmer](https://webify.tools/en/video-trimmer): Working with a video instead? Cut the picture and its soundtrack together.
+
 #### Privacy Tools
 
 ##### Sensitive Text Redactor
@@ -2972,7 +3004,7 @@ No. Webify prepares commands and scripts. You run them in your own terminal.
 
 No. The package list and connection fields are processed in this browser tab.
 
-### 简体中文 (zh-cn) — 59 pages
+### 简体中文 (zh-cn) — 61 pages
 
 #### General Information
 
@@ -3475,6 +3507,12 @@ Webify MCP 提供操作指引，文件由你的浏览器处理。
 - Canonical URL: [https://webify.tools/zh-cn/video-tools](https://webify.tools/zh-cn/video-tools)
 - Title: 视频工具 | Webify.tools
 - Description: 在浏览器中提取视频帧、生成缩略图和分镜图，并移除视频声音。
+
+##### 音频工具
+
+- Canonical URL: [https://webify.tools/zh-cn/audio-tools](https://webify.tools/zh-cn/audio-tools)
+- Title: 音频工具 | Webify.tools
+- Description: 在浏览器本地编辑音频片段和录音。
 
 ##### 隐私工具
 
@@ -5319,6 +5357,28 @@ LUFS 用于衡量一段时间内感知到的响度。−16 LUFS 比 −24 LUFS �
 - [在线提高视频音量](https://webify.tools/zh-cn/video-tools/increase-video-volume): 源视频太轻时，提高实测响度。
 - [去除视频音轨](https://webify.tools/zh-cn/video-tools/video-mute): 交付无声视频时，彻底移除音轨。
 
+#### 音频工具
+
+##### 音频剪辑
+
+- Canonical URL: [https://webify.tools/zh-cn/audio-trimmer](https://webify.tools/zh-cn/audio-trimmer)
+- Title: 在线音频剪辑 – 截取 MP3、WAV 和 M4A 片段 | Webify
+- Description: 在波形上选择片段，或删除录音中的停顿。可调节音量、添加淡入淡出并下载 MP3、WAV 或 M4A，全程无需上传音频。
+
+- Status: Available
+- Category: 音频工具
+- Purpose: 在浏览器中截取音频片段，或删除录音中不需要的部分。
+- 输入格式: 单个 MP3、PCM WAV 或 AAC 编码的 M4A 文件，包含一条单声道或立体声音轨（8–96 kHz）。电脑端上限 200 MiB，移动端 100 MiB。
+- 输出结果: 导出一个 48 kHz 的 MP3 或 AAC 编码的 M4A 文件，目标码率为 128–320 kbps。也可按原采样率导出 16 位 WAV。输出与输入的大小上限相同。
+- 使用方法: 选择音频，拖动控制柄或按 HH:MM:SS.mmm 输入时间。保留选区，或删除选区并拼接剩余部分。选择格式并导出，试听后下载。
+- 限制: 剪辑试听使用原音频近似跳转，音量和淡入淡出效果请在导出后确认。淡入、淡出各持续 1 秒，短片段则各不超过总时长的一半。增大音量可能失真，重新编码可能改变音质和时长。长音频可能超时或超出设备内存。
+
+**文件隐私:** 所选文件在当前浏览器标签页中读取和处理，文件内容不会上传。当前工具无需账户。加载页面及尚未缓存的处理资源需要联网。
+
+###### 相关工具
+
+- [视频裁剪](https://webify.tools/zh-cn/video-trimmer): 如果原文件是视频，可一起剪辑画面和声音。
+
 #### 隐私工具
 
 ##### 敏感文本脱敏
@@ -5829,7 +5889,7 @@ ADB 可以更改电视的运行状态。请确认目标设备，核对软件包�
 
 不会。软件包列表和连接信息都在当前浏览器标签页中处理。
 
-### 繁體中文 (zh-tw) — 59 pages
+### 繁體中文 (zh-tw) — 61 pages
 
 #### General Information
 
@@ -6332,6 +6392,12 @@ Webify MCP 提供操作說明，檔案由你的瀏覽器處理。
 - Canonical URL: [https://webify.tools/zh-tw/video-tools](https://webify.tools/zh-tw/video-tools)
 - Title: 影片工具 | Webify.tools
 - Description: 在瀏覽器中擷取影片影格、製作縮圖與分鏡表，並移除影片聲音。
+
+##### 音訊工具
+
+- Canonical URL: [https://webify.tools/zh-tw/audio-tools](https://webify.tools/zh-tw/audio-tools)
+- Title: 音訊工具 | Webify.tools
+- Description: 直接在瀏覽器中編輯音訊片段與錄音。
 
 ##### 隱私工具
 
@@ -8176,6 +8242,28 @@ LUFS 用於衡量一段時間內感知到的響度。−16 LUFS 比 −24 LUFS �
 - [線上提高影片音量](https://webify.tools/zh-tw/video-tools/increase-video-volume): 原始影片聲音太小時，提高實測響度。
 - [移除影片音軌](https://webify.tools/zh-tw/video-tools/video-mute): 需要交付無聲影片時，完全移除音軌。
 
+#### 音訊工具
+
+##### 音訊剪輯
+
+- Canonical URL: [https://webify.tools/zh-tw/audio-trimmer](https://webify.tools/zh-tw/audio-trimmer)
+- Title: 線上音訊剪輯 – 擷取 MP3、WAV 與 M4A 片段 | Webify
+- Description: 在波形上選取片段，或刪除錄音中的停頓。可調整音量、加入淡入淡出效果，並下載 MP3、WAV 或 M4A，無須上傳音檔。
+
+- Status: Available
+- Category: 音訊工具
+- Purpose: 在瀏覽器中擷取音訊片段，或刪除錄音中不需要的部分。
+- 輸入格式: 一個 MP3、PCM WAV 或採用 AAC 編碼的 M4A 檔案，含一條單聲道或立體聲音軌（8–96 kHz）。電腦上限為 200 MiB，行動裝置為 100 MiB。
+- 輸出結果: 匯出一個 48 kHz 的 MP3 或 AAC 編碼的 M4A，目標位元率為 128–320 kbps。也可依原取樣率匯出 16 位元 WAV。輸出和輸入的大小上限相同。
+- 使用方法: 選擇音檔，拖曳控制柄或以 HH:MM:SS.mmm 輸入時間。保留選取範圍，或刪除該範圍並接合剩餘片段。選擇格式並匯出，試聽後下載。
+- 限制: 試聽時以原音檔近似定位，請在匯出後確認音量與淡入淡出效果。淡入和淡出各持續 1 秒，較短的片段則各不超過全長的一半。提高音量可能失真，重新編碼可能改變音質和長度。長音檔可能逾時或超出裝置記憶體。
+
+**檔案隱私:** 所選檔案在目前的瀏覽器分頁中讀取和處理，檔案內容不會上傳。目前工具不需要帳戶。載入頁面及尚未快取的處理資源需要連線。
+
+###### 相關工具
+
+- [影片裁剪](https://webify.tools/zh-tw/video-trimmer): 若原始檔是影片，可一起剪輯畫面與聲音。
+
 #### 隱私工具
 
 ##### 敏感文字遮蔽
@@ -8686,7 +8774,7 @@ ADB 可以改變電視的運作方式。請確認目標裝置，核對套件風�
 
 不會。套件清單與連線欄位都在目前的瀏覽器分頁內處理。
 
-### 日本語 (ja) — 59 pages
+### 日本語 (ja) — 61 pages
 
 #### General Information
 
@@ -9189,6 +9277,12 @@ AI エージェントが利用できる Webify のツールをご覧ください
 - Canonical URL: [https://webify.tools/ja/video-tools](https://webify.tools/ja/video-tools)
 - Title: 動画ツール | Webify.tools
 - Description: 動画のフレーム抽出、サムネイルやコンタクトシートの作成、音声の削除をブラウザで行えます。
+
+##### 音声ツール
+
+- Canonical URL: [https://webify.tools/ja/audio-tools](https://webify.tools/ja/audio-tools)
+- Title: 音声ツール | Webify.tools
+- Description: ブラウザ内で音声クリップや録音を編集できます。
 
 ##### プライバシーツール
 
@@ -11033,6 +11127,28 @@ MP4 の最初の H.264 映像、または WebM の最初の VP8/VP9 映像をコ
 - [動画の音量をオンラインで上げる](https://webify.tools/ja/video-tools/increase-video-volume): 元の音が小さい場合にラウドネスを上げます。
 - [動画から音声を削除](https://webify.tools/ja/video-tools/video-mute): 無音の動画が必要な場合に音声トラックをすべて削除します。
 
+#### 音声ツール
+
+##### 音声トリミング
+
+- Canonical URL: [https://webify.tools/ja/audio-trimmer](https://webify.tools/ja/audio-trimmer)
+- Title: オンライン音声カット – MP3・WAV・M4A をトリミング | Webify
+- Description: 波形から音声を切り出したり、録音の無音部分を選んで削除したりできます。音量やフェードを調整し、アップロードせずに MP3、WAV、M4A で保存できます。
+
+- Status: Available
+- Category: 音声ツール
+- Purpose: ブラウザで音声の一部を切り出したり、録音の不要な部分を削除したりできます。
+- 入力形式: MP3、PCM WAV、AAC 形式の M4A のいずれか 1 ファイル。モノラルまたはステレオの 1 トラック（8–96 kHz）に対応。パソコンは 200 MiB、モバイルは 100 MiB までです。
+- 出力: 48 kHz の MP3 または AAC 形式の M4A（目標ビットレート 128–320 kbps）、または元のサンプルレートの 16 ビット WAV を 1 ファイル出力します。容量の上限は入力と同じです。
+- 使い方: 音声を選び、ハンドルをドラッグするか HH:MM:SS.mmm で時刻を入力します。選択範囲を残すか、削除して前後をつなげます。形式を選んで書き出し、試聴してからダウンロードします。
+- 制限: 試聴は元の音声を使うため、位置にずれが生じます。音量とフェードは書き出し後に確認してください。各フェードは 1 秒または全体の半分のうち短い方です。音量を上げると音が割れる場合があります。再エンコードで音質や長さが変わることがあり、長い録音ではメモリや処理時間の上限に達することがあります。
+
+**ファイルのプライバシー:** 選択したファイルは、このブラウザタブ内で読み込み、処理します。内容はアップロードされません。現在のツールはアカウント不要です。ページや未キャッシュの処理用リソースを読み込むにはインターネット接続が必要です。
+
+###### 関連ツール
+
+- [動画トリミング](https://webify.tools/ja/video-trimmer): 動画の場合は、映像と音声をまとめてカットできます。
+
 #### プライバシーツール
 
 ##### 機密テキストのマスキング
@@ -11543,7 +11659,7 @@ ADB に再接続し、対応する復元スクリプトを実行すると選択�
 
 アップロードされません。パッケージ一覧と接続情報は、このブラウザーのタブ内で処理します。
 
-### Español (es) — 59 pages
+### Español (es) — 61 pages
 
 #### General Information
 
@@ -12046,6 +12162,12 @@ Descubre las herramientas de Webify que puede usar tu agente de IA.
 - Canonical URL: [https://webify.tools/es/video-tools](https://webify.tools/es/video-tools)
 - Title: Herramientas de vídeo | Webify.tools
 - Description: Extrae fotogramas, crea miniaturas y hojas de contacto, y elimina el audio de tus vídeos en el navegador.
+
+##### Herramientas de audio
+
+- Canonical URL: [https://webify.tools/es/audio-tools](https://webify.tools/es/audio-tools)
+- Title: Herramientas de audio | Webify.tools
+- Description: Edita clips de audio y grabaciones en tu navegador.
 
 ##### Herramientas de privacidad
 
@@ -13889,6 +14011,28 @@ Se copia el primer vídeo H.264 de un MP4 o VP8/VP9 de un WebM. Solo el audio pr
 
 - [Subir el volumen de un vídeo online](https://webify.tools/es/video-tools/increase-video-volume): Eleva la sonoridad medida cuando el original suena demasiado bajo.
 - [Quitar el audio de un vídeo](https://webify.tools/es/video-tools/video-mute): Elimina por completo las pistas de audio para entregar un vídeo silencioso.
+
+#### Herramientas de audio
+
+##### Recortador de audio
+
+- Canonical URL: [https://webify.tools/es/audio-trimmer](https://webify.tools/es/audio-trimmer)
+- Title: Recortar audio online – Corta MP3, WAV y M4A | Webify
+- Description: Selecciona un fragmento en la onda o elimina una pausa de una grabación. Ajusta el volumen, añade fundidos y descarga un MP3, WAV o M4A sin subir el audio.
+
+- Status: Available
+- Category: Herramientas de audio
+- Purpose: Extrae un fragmento o elimina una parte de una grabación en tu navegador.
+- Formatos de entrada: Un MP3, WAV PCM o M4A con AAC de una pista mono o estéreo (8–96 kHz). Hasta 200 MiB en ordenador y 100 MiB en móvil.
+- Resultado: Un MP3 o M4A con AAC a 48 kHz con una tasa de bits objetivo de 128–320 kbps, o un WAV de 16 bits con la frecuencia de muestreo original. El límite de tamaño es el mismo que para la entrada.
+- Cómo usar: Elige un audio. Arrastra los controles o escribe los tiempos en HH:MM:SS.mmm. Conserva la selección o elimínala para unir el resto. Elige el formato, exporta, escucha y descarga.
+- Limitaciones: La vista previa usa el original y los cortes son aproximados. Comprueba el volumen y los fundidos al exportar. Cada fundido dura un segundo o la mitad del clip si es más corto. Subir el volumen puede causar distorsión. La recodificación puede cambiar la calidad y la duración. Las grabaciones largas pueden superar los límites de tiempo o memoria.
+
+**Privacidad de los archivos:** Los archivos seleccionados se leen y procesan en esta pestaña del navegador. Su contenido no se sube. Las herramientas actuales no requieren cuenta. Se necesita conexión para cargar páginas y recursos de procesamiento que aún no estén en la caché.
+
+###### Herramientas relacionadas
+
+- [Recortador de videos](https://webify.tools/es/video-trimmer): Si partes de un vídeo, recorta la imagen y el sonido a la vez.
 
 #### Herramientas de privacidad
 

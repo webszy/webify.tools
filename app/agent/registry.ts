@@ -7,7 +7,7 @@ type Registration = {
   agentMode: boolean
   contractVersion: typeof agentContractVersion
   recipeVersion: string
-  schemaVersion: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9'
+  schemaVersion: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10'
   status: Compatibility
 }
 
@@ -50,6 +50,7 @@ export const agentRegistry = [
   { ...common, toolId: 'video-frame-extractor', schemaVersion: '9', status: 'production_verified' },
   { ...common, toolId: 'increase-video-volume', schemaVersion: '9', status: 'production_verified' },
   { ...common, toolId: 'decrease-video-volume', schemaVersion: '9', status: 'production_verified' },
+  { ...common, toolId: 'audio-trimmer', schemaVersion: '10', status: 'locally_verified' },
 ] as const satisfies readonly Registration[]
 
 export type AgentToolId = typeof agentRegistry[number]['toolId']

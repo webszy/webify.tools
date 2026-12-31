@@ -176,7 +176,7 @@ test('extended recipes bind each ordered program and explicitly reject unsupport
     assert.deepEqual(validateExecutionRecipe(recipe, ['1']), { ok: false, error: 'unsupported_schema_version' })
     assert.deepEqual(validateExecutionRecipe({ ...recipe, schemaVersion: '1' }), { ok: false, error: 'unsupported_schema_version' })
     // Check the host support boundary and every possible downgrade separately.
-    const previous = ['1', '2', '3', '4', '5', '6', '7', '8'].slice(0, Number(schemaVersion) - 1)
+    const previous = ['1', '2', '3', '4', '5', '6', '7', '8', '9'].slice(0, Number(schemaVersion) - 1)
     assert.deepEqual(validateExecutionRecipe(recipe, previous), { ok: false, error: 'unsupported_schema_version' })
     for (const older of previous) {
       assert.deepEqual(validateExecutionRecipe({ ...recipe, schemaVersion: older }), { ok: false, error: 'unsupported_schema_version' })
@@ -196,7 +196,7 @@ test('extended recipes bind each ordered program and explicitly reject unsupport
   }
 })
 
-test('schemas 2–9 reject changes to tool-specific business and privacy constraints', () => {
+test('schemas 2–10 reject changes to tool-specific business and privacy constraints', () => {
   for (const [id, from, to] of [
     ['heic-to-jpg', '"firstDecoderImage"', '"primaryImage"'],
     ['heic-to-jpg', '"allImages":false', '"allImages":true'],
@@ -271,6 +271,9 @@ test('schemas 2–9 reject changes to tool-specific business and privacy constra
     ['increase-video-volume', '"missed":"stop"', '"missed":"deliver"'],
     ['decrease-video-volume', '"maxTruePeakDBTP":-1.5', '"maxTruePeakDBTP":0'],
     ['decrease-video-volume', '"independentLoudness"', '"matchingFilename"'],
+    ['audio-trimmer', '"matchingRetainedAudio"', '"matchingDuration"'],
+    ['audio-trimmer', '"pcm_s16le"', '"pcm_u8"'],
+    ['audio-trimmer', '"cancelTarget":"cancel"', '"cancelTarget":"submit"'],
     ['video-trimmer', '"milliseconds"', '"seconds"'],
     ['video-trimmer', '"cancelTarget":"cancel"', '"cancelTarget":"submit"'],
     ['video-trimmer', '"frameAccurate":false', '"frameAccurate":true'],

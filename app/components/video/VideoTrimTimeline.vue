@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { formatTime, moveWindow, type TimeRange, type TrimAction } from '~/processing/video-trimmer/range'
 
-const props = defineProps<{ duration: number, current: number, action: TrimAction, fixed: boolean, disabled: boolean }>()
+const props = defineProps<{ duration: number, current: number, action: TrimAction, fixed: boolean, disabled: boolean, label?: string }>()
 const range = defineModel<TimeRange>({ required: true })
 const emit = defineEmits<{ seek: [time: number] }>()
 const { t } = useI18n()
@@ -60,13 +60,14 @@ onBeforeUnmount(end)
 </script>
 
 <template>
-  <div class="trim-timeline" :class="{ removing: action === 'remove', disabled }" :aria-label="t('pages.trimmer.timeline')">
+  <div class="trim-timeline" :class="{ removing: action === 'remove', disabled }" :aria-label="label ?? t('pages.trimmer.timeline')">
     <div class="timeline-labels"><span>{{ formatTime(0) }}</span><span>{{ formatTime(duration) }}</span></div>
     <div ref="track" class="timeline-track" data-timeline @pointermove="move" @pointerup="end" @pointercancel="end" @lostpointercapture="end">
       <div class="timeline-rail" @pointerdown="seek">
         <i v-for="tick in 9" :key="tick" aria-hidden="true" :style="{ left: `${tick * 10}%` }" />
       </div>
       <div class="timeline-window" :style="{ left: `${left}%`, width: `${right - left}%` }" aria-hidden="true" @pointerdown="begin($event, 'window')" />
+      <slot />
       <span class="timeline-playhead" :style="{ left: `${Math.min(100, Math.max(0, current / duration * 100))}%` }" aria-hidden="true" />
       <button
         type="button" class="timeline-handle start" role="slider" :disabled="disabled"

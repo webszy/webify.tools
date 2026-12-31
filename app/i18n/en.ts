@@ -14,6 +14,7 @@ import { documentMetadataCopy } from './document-metadata'
 import { fieldExtractorCopy } from './document-field-extractor'
 import { markdownToHtmlCopy } from './markdown-to-html'
 import { videoLoudnessCopy } from './video-loudness'
+import { audioCopy } from './audio-trimmer'
 import { videoTrimmerCopy } from './video-trimmer'
 import { svgAnimationCopy } from './svg-animation'
 import { qrGeneratorCopy } from './qr-generator'
@@ -298,6 +299,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       short: 'Text',
       hint: 'Words and characters',
     },
+    'audio-tools': audioCopy['en'].category,
     'video-tools': {
       name: 'Video Tools',
       description: 'Extract frames, create thumbnails and contact sheets, and remove audio from videos in your browser.',
@@ -338,6 +340,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
       short: 'Document',
       hint: 'Merge and split PDFs',
     },
+    audio: audioCopy['en'].category,
     video: {
       name: 'Video Tools',
       description: 'Extract frames, create thumbnails and contact sheets, and remove audio from videos in your browser.',
@@ -389,6 +392,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     'qr-generator': qrGeneratorCopy.en,
     'local-llm-hardware-calculator': localLlmHardwareCopy.en,
     'android-tv-debloat': androidTvDebloatCopy.en,
+    'audio-trimmer': audioCopy['en'].tool,
     'video-trimmer': videoTrimmerCopy['en'].tool,
     'favicon-generator': faviconCopy.en.tool,
     'sensitive-text-redactor': sensitiveRedactorCopy['en'].text,
@@ -1001,6 +1005,7 @@ Redactions are rasterized into the exported image. Cover all sensitive areas and
     pdfImage: pdfImageUi['en'],
     smartPrint: smartPrintCopy.en.ui,
     blackWhite: blackAndWhiteCopy.en.ui,
+    audioTrim: audioCopy['en'].ui,
     trimmer: videoTrimmerCopy['en'].ui,
     favicon: faviconCopy.en.ui,
     redaction: sensitiveRedactorCopy['en'].ui,

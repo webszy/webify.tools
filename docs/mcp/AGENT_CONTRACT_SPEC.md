@@ -290,6 +290,12 @@ Agent 文档初始为空，普通页示例没有授权结果身份。`editor` �
 
 共享工作区以 `effective-direction` 区分入口。读取包括原音频分析，核对 `audio-stream-index`、`original-lufs` 和 `preset`，自定义时填写 `target`。方向冲突、已达目标、非法值、静音或引擎失败时读取 `issue`，不提交无效设置。结果绑定 `applied-direction`、`applied-target`、`output-lufs`、`true-peak` 和实际字节数。只有 `normalized` 可进入受检下载。`completed` 且 `outcome=limited` 表示已测量但未达标，报告 `target-missed` 和读数，Agent 页面不提供下载。普通模式仍保留原有受限结果提示和操作。
 
+### 7.30 Audio Trimmer
+
+[音频剪辑](../../app/pages/audio-trimmer.vue)使用同一份本地文件与导出状态。先确认隔离环境及根节点的 `byte-limit`，再用 `source-file` 选择一个授权文件。读取最长 60 秒，导出最长 180 秒，两阶段均可用 `cancel` 终止。Agent 模式省略波形分析。读取后检查 `input-type`、`duration-ms`、输入代次和原执行编号。
+
+使用 `start`、`end` 输入时间，选择 `action-keep` 或 `action-remove`，通过 `format` 选择 WAV。核对 `effective-start-ms`、`effective-end-ms`、`effective-action`、`effective-format`、`effective-gain=100`、两项淡入淡出均关闭且无适用码率。仅提交一次。完成后在根、`result` 与 `download` 核对应用值、编号、代次、`output-duration-ms`、`output-bytes` 和 `outcome=trimmed`。更改输出设置、无效草稿、替换或重置会立即撤销结果。播放、缩放与切换语言不撤销结果。
+
 ## 8. Result Contract
 
 压缩页的 `compressed` 表示实际提供的文件严格小于输入。`unchanged` 表示提供原始文件，可能保留原有元数据，也可能与输入同名。若要求缩小体积，需另报目标未达成。
@@ -318,7 +324,7 @@ Agent 文档初始为空，普通页示例没有授权结果身份。`editor` �
 
 ## 12. Versioning
 
-DOM 契约均为 v1，单工具 Recipe 均为 `1.0.0`。Compress Image 沿用 Schema 1，Phase 7 五项使用 Schema 2，第 7.6–7.8 节三项使用 Schema 3，第 7.9–7.10 节使用 Schema 4，第 7.11–7.13 节使用 Schema 5，第 7.14–7.15 节使用 Schema 6，第 7.16–7.20 节使用 Schema 7，第 7.21–7.25 节使用 Schema 8，第 7.26–7.29 节使用 Schema 9。宿主遇到不支持的 Schema 必须报告不兼容。DOM 版本独立于应用、MCP、Recipe Schema 和单工具 Recipe。保留现有语义的可选扩展可沿用 v1。删除或改名必要控件、改变状态或编号语义、改变参数和交付约定，须同步评估升级版本、元数据、测试和文档。禁止回退到猜测文案或 CSS 位置。
+DOM 契约均为 v1，单工具 Recipe 均为 `1.0.0`。Compress Image 沿用 Schema 1，Phase 7 五项使用 Schema 2，第 7.6–7.8 节三项使用 Schema 3，第 7.9–7.10 节使用 Schema 4，第 7.11–7.13 节使用 Schema 5，第 7.14–7.15 节使用 Schema 6，第 7.16–7.20 节使用 Schema 7，第 7.21–7.25 节使用 Schema 8，第 7.26–7.29 节使用 Schema 9，第 7.30 节使用 Schema 10。宿主遇到不支持的 Schema 必须报告不兼容。DOM 版本独立于应用、MCP、Recipe Schema 和单工具 Recipe。保留现有语义的可选扩展可沿用 v1。删除或改名必要控件、改变状态或编号语义、改变参数和交付约定，须同步评估升级版本、元数据、测试和文档。禁止回退到猜测文案或 CSS 位置。
 
 ## 13. Security Constraints
 

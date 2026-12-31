@@ -4,6 +4,7 @@ export const toolCategories = [
   { slug: 'document-tools' },
   { slug: 'text-tools' },
   { slug: 'video-tools' },
+  { slug: 'audio-tools' },
   { slug: 'privacy-tools' },
   { slug: 'metadata-tools' },
   { slug: 'developer-tools' },

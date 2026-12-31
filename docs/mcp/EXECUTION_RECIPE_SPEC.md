@@ -1,6 +1,6 @@
 # Webify Execution Recipe · Schema 1–9
 
-**Discover remotely. Execute locally.** 注册表包括一份 Schema 1、五份 Schema 2、三份 Schema 3、两份 Schema 4、三份 Schema 5、两份 Schema 6、七份 Schema 7、五份 Schema 8 和五份 Schema 9 定义。项目内的纯查询不需要文件、浏览器、网络、数据库或登录。[Remote MCP Server](REMOTE_MCP_SERVER_SPEC.md) 复用这项查询，并按环境与验收状态筛选可发现的工具。
+**Discover remotely. Execute locally.** 注册表包括一份 Schema 1、五份 Schema 2、三份 Schema 3、两份 Schema 4、三份 Schema 5、两份 Schema 6、七份 Schema 7、五份 Schema 8、五份 Schema 9 和一份 Schema 10 定义。项目内的纯查询不需要文件、浏览器、网络、数据库或登录。[Remote MCP Server](REMOTE_MCP_SERVER_SPEC.md) 复用这项查询，并按环境与验收状态筛选可发现的工具。
 
 [完整 JSON 示例](compress-image.recipe.json) · [类型、定义和校验器](../../app/agent/recipe.ts) · [Agent Contract v1](AGENT_CONTRACT_SPEC.md) · [单图验收](PHASE_4_EXECUTION_RECIPE_REPORT.md) · [六工具验收](PHASE_7_MULTI_TOOL_RECIPE_REPORT.md)
 
@@ -27,7 +27,7 @@ if (found.ok) {
 
 两个接口返回判别联合 `{ ok: true, recipe }` 或 `{ ok: false, error }`。[站点工具](../../app/data/tools.ts)须为可用的本地处理工具，并在 [Agent 注册表](../../app/agent/registry.ts)中显式启用。禁止从 ready、分类、URL 或文件存在推导。进程内查询可读 `implemented` 候选以便验收。MCP 列举和查询使用相同的可见性规则，本地可开放 `locally_verified`，生产仅开放 `production_verified`。`disabled`、未适配及当前环境未开放的 ID 不可经 MCP 获取。进程内 Lookup 遇到未知工具返回 `unsupported_tool`，未知语言返回 `unsupported_locale`。MCP 另以 `unknown_tool` 区分未注册的站点工具。查询只接受工具 ID 与语言，不把用户实参、文件路径或执行数据作为发现参数。
 
-`schemaVersion` 决定宿主能理解的数据类型和动作，`recipeVersion` 固定单工具的步骤、约束和交付策略，`contractVersion` 对应页面稳定属性。三者独立、精确匹配。Compress Image 保留 `"1"`、`"1.0.0"`、`"1"` 和原 JSON。第 9 节的五项使用 Schema 2，第 10 节的三项使用 Schema 3，第 11 节的两项使用 Schema 4，第 12 节的三项使用 Schema 5，第 13 节的两项使用 Schema 6，第 14 节的七项使用 Schema 7，第 15 节的五项使用 Schema 8，第 16 节的五项使用 Schema 9，均为 Recipe `1.0.0` 和 Contract `1`。历史 `0.2.0-poc` 仅保留为对照。
+`schemaVersion` 决定宿主能理解的数据类型和动作，`recipeVersion` 固定单工具的步骤、约束和交付策略，`contractVersion` 对应页面稳定属性。三者独立、精确匹配。Compress Image 保留 `"1"`、`"1.0.0"`、`"1"` 和原 JSON。第 9 节的五项使用 Schema 2，第 10 节的三项使用 Schema 3，第 11 节的两项使用 Schema 4，第 12 节的三项使用 Schema 5，第 13 节的两项使用 Schema 6，第 14 节的七项使用 Schema 7，第 15 节的五项使用 Schema 8，第 16 节的五项使用 Schema 9，第 17 节使用 Schema 10，均为 Recipe `1.0.0` 和 Contract `1`。历史 `0.2.0-poc` 仅保留为对照。
 
 宿主调用 `validateExecutionRecipe(value, supportedSchemas)` 时传入自己实际支持的版本列表。当前校验器默认识别 `['1', '2', '3', '4', '5', '6', '7', '8', '9']`。例如旧宿主传 `['1', '2']`，收到 Schema 3 时在导航和选文件前返回 `unsupported_schema_version`。声明的 Schema 与注册工具不匹配时同样停止。禁止改写版本、忽略新动作或用其他工具代办。即使版本可识别，仍须逐项具备该工具的宿主能力。
 
@@ -35,7 +35,7 @@ if (found.ok) {
 
 本版每个工具版本只有一条允许的序列。TypeScript 类型 `ExecutionRecipe`、`RecipeStep` 和 `RecipeAction` 来自同一份定义。运行时按语言和已批准的工具生成预期结构，逐字段检查完整 JSON 值。对象键顺序无关，数组的元素、长度和次序固定。不接受缺失或多余键、类型转换、非数据属性、稀疏数组、自定义原型、循环或替代流程。校验通过后返回全新的标准数据，避免保留调用方引用或暴露元数据引用。只向校验器传递解析后的 JSON 数据，不加载可执行模块。
 
-以下字段表和第 4–6 节保留 Schema 1 的 Compress Image 流程。Schema 2–9 复用顶层结构、授权和停止原则，分别见第 9–16 节。
+以下字段表和第 4–6 节保留 Schema 1 的 Compress Image 流程。Schema 2–10 复用顶层结构、授权和停止原则，分别见第 9–17 节。
 
 | 必填字段 | 约束 |
 | --- | --- |
@@ -315,3 +315,11 @@ Schema 4 的严格定义只允许一次任务选择一种输出，无法表达�
 3. [移除音轨](video-mute.recipe.json)只复制第一条有效非封面视频，移除全部音频。[提高音量](increase-video-volume.recipe.json)和[降低音量](decrease-video-volume.recipe.json)复制同类视频，仅处理第一条默认音轨或首音轨。先把本地探测结果与页面比对，逐索引确认额外轨道移除授权。响度输出还会移除章节及全局元数据。实际文件须解码，核对容器、轨道、视频压缩数据、尺寸与时长。调整后另测方向、目标误差及真峰值。`limited` 只能报告读数与限制，禁止按达标结果交付。
 4. [视频联系表](video-contact-sheet.recipe.json)按等分区间中点采样，按行排列，质量只适用于 JPEG。用现有布局规则核对画布、间距、标签、背景和源帧对应关系。[帧提取](video-frame-extractor.recipe.json)在授权的首批自动提取 10 帧后，默认设置复用该编号，否则改参并只手动提交一次。单帧取中点，多帧按计数覆盖起点至安全末点，间隔模式从零开始。两者均不承诺逐帧精确。
 5. 帧输出为原尺寸 JPEG。仅按请求顺序展开唯一的 1 基 `position`，验证成员时间、字节、图像和同批次编号。全批授权才可选 STORE ZIP，按位置升序核对安全路径、名称、CRC、个数和每张图。文件组合和归档解压总量分别受 64 MiB 宿主上限及实际预算约束。整批暂存验证后逐件排他写入并读回，部分写入需报告实际状态，不能声称原子提交。
+
+## 17. Schema 10 的音频剪辑
+
+[Audio Trimmer](audio-trimmer.recipe.json) 增加 `audioDecode` 和按原顺序核对保留采样的要求。仅支持 1–9 的宿主必须拒绝。沿用第 16 节的浏览器隔离与第 10 节的下载暂存，按[页面契约](AGENT_CONTRACT_SPEC.md#730-audio-trimmer)执行。
+
+- 一份本地 MP3、PCM WAV 或 AAC M4A，单音轨、单声道或立体声。先核对实际容器、编码、采样率、时长及文件和输出预算。上限取宿主和页面中较小者。
+- 整数毫秒区间为左闭右开。显式选择 `keep` 保留区间或 `remove` 删除区间并顺序衔接前后部分。禁止空结果。使用 `targets` 中与选项同位置的单选控件，核对固定增益及淡入淡出设置。
+- 仅交付原采样率和声道数的 16 位 PCM WAV。下载后独立解析、解码并核对保留的内容、接点、时长（容差 100 毫秒）、字节数与原件完整性。无法确认时停止。普通页面还可选择的有损编码和音效不在此版本授权范围内。

@@ -13,6 +13,16 @@ export interface ChangelogEntry {
 
 export const changelogEntries: readonly ChangelogEntry[] = [
   {
+    id: 'audio-trimmer',
+    date: '2026-12-31',
+    title: 'Trim audio in your browser',
+    titleKey: 'changelog.audioTrimmer',
+    description: 'Keep a clip or remove a section from an MP3, WAV or M4A file. Edit locally with files up to 200 MB on desktop or 100 MB on mobile.',
+    descriptionKey: 'changelog.audioTrimmerDescription',
+    url: '/audio-trimmer',
+    type: 'new',
+  },
+  {
     id: 'webify-mcp-landing-page',
     date: '2026-12-27',
     title: 'Set up Webify MCP with one prompt',

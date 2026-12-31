@@ -105,6 +105,11 @@ async function run(origin) {
     checkVideoHost()
     for (const name of ['videoProbe', 'streamCopyVerification', 'loudnessMeasurement']) capabilities.add(name)
   }
+  if (ids.includes('audio-trimmer')) {
+    const { checkAudioHost } = await import('./audio-recipe.mjs')
+    checkAudioHost()
+    capabilities.add('audioDecode')
+  }
   const lab = await createLab()
   report.browser = lab.browser.version()
   async function trial(id, exercise, { normal = false, outputKind, deviceScaleFactor = 1 } = {}) {
@@ -116,7 +121,7 @@ async function run(origin) {
     assert.equal(nav.action, 'navigate')
     const calculator = id === 'local-llm-hardware-calculator'
     assert.equal(idle.state, calculator ? 'completed' : 'idle')
-    assert.ok(['2', '3', '4', '5', '6', '7', '8', '9'].includes(recipe.schemaVersion))
+    assert.ok(['2', '3', '4', '5', '6', '7', '8', '9', '10'].includes(recipe.schemaVersion))
     assert.ok(recipe.requiredCapabilities.every(name => capabilities.has(name)), 'missing_host_capability')
     // Only the locally authorized branch grants file capabilities.
     const files = recipe.output.fileExports
@@ -141,7 +146,8 @@ async function run(origin) {
     const { page, output, mode, network } = session
     const record = { id, mode, outputKind, deviceScaleFactor, network, downloads: [] }
     report.trials.push(record)
-    const video = recipe.schemaVersion === '9'
+    const audio = recipe.schemaVersion === '10'
+    const video = recipe.schemaVersion === '9' || audio
     const frames = id === 'video-frame-extractor'
     const privateInput = !normal && (recipe.schemaVersion === '8' || video)
     if (video && !normal) {
@@ -149,7 +155,7 @@ async function run(origin) {
       network.ffmpegWasm = 0
       page.on('worker', worker => {
         const url = new URL(worker.url())
-        const prefix = frames ? '/_nuxt/video-frame.worker-' : '/_nuxt/worker-'
+        const prefix = audio ? '/_nuxt/audio.worker-' : frames ? '/_nuxt/video-frame.worker-' : '/_nuxt/worker-'
         if (url.origin !== origin || !url.pathname.startsWith(prefix) || !assets.has(url.pathname) || url.search || url.hash) network.rejected++
         network.mediaWorkers++
       })
@@ -417,7 +423,7 @@ async function run(origin) {
         assert.equal(network.socketBlocked, 0)
         if (video) {
           record.isolation = await checkVideoIsolation(page)
-          const engine = recipe.requiredCapabilities.includes('videoProbe')
+          const engine = audio || recipe.requiredCapabilities.includes('videoProbe')
           assert.equal(network.ffmpegWasm > 0, engine)
           assert.equal(network.mediaWorkers > 0, engine || frames)
         }
@@ -504,6 +510,7 @@ async function run(origin) {
     if (ids.includes('app-icon-alpha-remover')) await (await import('./alpha-icon.mjs')).runAlphaIcon(trial)
     if (ids.includes('compress-image-to-target-size')) await (await import('./target-size.mjs')).runTargetSize(trial)
     if (ids.includes('exif-viewer')) await (await import('./exif-recipe.mjs')).runExif(trial)
+    if (ids.includes('audio-trimmer')) await (await import('./audio-recipe.mjs')).runAudio(trial)
     if (ids.includes('video-trimmer')) await (await import('./video-recipe.mjs')).runVideo(trial)
     if (ids.includes('merge-pdf')) await (await import('./merge-recipe.mjs')).runMerge(trial)
     if (ids.includes('resize-image') || ids.includes('convert-image')) await (await import('./image-recipes.mjs')).runImages(trial)

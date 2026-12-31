@@ -14,6 +14,7 @@ import { documentMetadataCopy } from './document-metadata'
 import { fieldExtractorCopy } from './document-field-extractor'
 import { markdownToHtmlCopy } from './markdown-to-html'
 import { videoLoudnessCopy } from './video-loudness'
+import { audioCopy } from './audio-trimmer'
 import { videoTrimmerCopy } from './video-trimmer'
 import { svgAnimationCopy } from './svg-animation'
 import { qrGeneratorCopy } from './qr-generator'
@@ -292,6 +293,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       short: 'Texto',
       hint: 'Palabras y caracteres',
     },
+    'audio-tools': audioCopy['es'].category,
     'video-tools': {
       name: 'Herramientas de vídeo',
       description: 'Extrae fotogramas, crea miniaturas y hojas de contacto, y elimina el audio de tus vídeos en el navegador.',
@@ -330,6 +332,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
       short: 'Documentos',
       hint: 'Une y divide PDF',
     },
+    audio: audioCopy['es'].category,
     video: {
       name: 'Herramientas de vídeo',
       description: 'Extrae fotogramas, crea miniaturas y hojas de contacto, y elimina el audio de tus vídeos en el navegador.',
@@ -381,6 +384,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     'qr-generator': qrGeneratorCopy.es,
     'local-llm-hardware-calculator': localLlmHardwareCopy.es,
     'android-tv-debloat': androidTvDebloatCopy.es,
+    'audio-trimmer': audioCopy['es'].tool,
     'video-trimmer': videoTrimmerCopy['es'].tool,
     'favicon-generator': faviconCopy.es.tool,
     'sensitive-text-redactor': sensitiveRedactorCopy['es'].text,
@@ -993,6 +997,7 @@ Las censuras se rasterizan en la imagen exportada. Cubre todas las áreas sensib
     pdfImage: pdfImageUi['es'],
     smartPrint: smartPrintCopy.es.ui,
     blackWhite: blackAndWhiteCopy.es.ui,
+    audioTrim: audioCopy['es'].ui,
     trimmer: videoTrimmerCopy['es'].ui,
     favicon: faviconCopy.es.ui,
     redaction: sensitiveRedactorCopy['es'].ui,

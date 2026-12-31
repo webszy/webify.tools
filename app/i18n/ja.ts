@@ -14,6 +14,7 @@ import { documentMetadataCopy } from './document-metadata'
 import { fieldExtractorCopy } from './document-field-extractor'
 import { markdownToHtmlCopy } from './markdown-to-html'
 import { videoLoudnessCopy } from './video-loudness'
+import { audioCopy } from './audio-trimmer'
 import { videoTrimmerCopy } from './video-trimmer'
 import { svgAnimationCopy } from './svg-animation'
 import { qrGeneratorCopy } from './qr-generator'
@@ -294,6 +295,7 @@ export const messages = {
       short: 'テキスト',
       hint: '単語数と文字数',
     },
+    'audio-tools': audioCopy['ja'].category,
     'video-tools': {
       name: '動画ツール',
       description: '動画のフレーム抽出、サムネイルやコンタクトシートの作成、音声の削除をブラウザで行えます。',
@@ -332,6 +334,7 @@ export const messages = {
       short: 'ドキュメント',
       hint: 'PDF の結合と分割',
     },
+    audio: audioCopy['ja'].category,
     video: {
       name: '動画ツール',
       description: '動画のフレーム抽出、サムネイルやコンタクトシートの作成、音声の削除をブラウザで行えます。',
@@ -383,6 +386,7 @@ export const messages = {
     'qr-generator': qrGeneratorCopy.ja,
     'local-llm-hardware-calculator': localLlmHardwareCopy.ja,
     'android-tv-debloat': androidTvDebloatCopy.ja,
+    'audio-trimmer': audioCopy['ja'].tool,
     'video-trimmer': videoTrimmerCopy['ja'].tool,
     'favicon-generator': faviconCopy.ja.tool,
     'sensitive-text-redactor': sensitiveRedactorCopy['ja'].text,
@@ -995,6 +999,7 @@ export const messages = {
     pdfImage: pdfImageUi['ja'],
     smartPrint: smartPrintCopy.ja.ui,
     blackWhite: blackAndWhiteCopy.ja.ui,
+    audioTrim: audioCopy['ja'].ui,
     trimmer: videoTrimmerCopy['ja'].ui,
     favicon: faviconCopy.ja.ui,
     redaction: sensitiveRedactorCopy['ja'].ui,

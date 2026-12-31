@@ -14,6 +14,7 @@ import { documentMetadataCopy } from './document-metadata'
 import { fieldExtractorCopy } from './document-field-extractor'
 import { markdownToHtmlCopy } from './markdown-to-html'
 import { videoLoudnessCopy } from './video-loudness'
+import { audioCopy } from './audio-trimmer'
 import { videoTrimmerCopy } from './video-trimmer'
 import { svgAnimationCopy } from './svg-animation'
 import { qrGeneratorCopy } from './qr-generator'
@@ -294,6 +295,7 @@ export const messages = {
       short: '文本',
       hint: '字数与字符',
     },
+    'audio-tools': audioCopy['zh-cn'].category,
     'video-tools': {
       name: '视频工具',
       description: '在浏览器中提取视频帧、生成缩略图和分镜图，并移除视频声音。',
@@ -332,6 +334,7 @@ export const messages = {
       short: '文档',
       hint: '合并和拆分 PDF',
     },
+    audio: audioCopy['zh-cn'].category,
     video: {
       name: '视频工具',
       description: '在浏览器中提取视频帧、生成缩略图和分镜图，并移除视频声音。',
@@ -383,6 +386,7 @@ export const messages = {
     'qr-generator': qrGeneratorCopy['zh-cn'],
     'local-llm-hardware-calculator': localLlmHardwareCopy['zh-cn'],
     'android-tv-debloat': androidTvDebloatCopy['zh-cn'],
+    'audio-trimmer': audioCopy['zh-cn'].tool,
     'video-trimmer': videoTrimmerCopy['zh-cn'].tool,
     'favicon-generator': faviconCopy['zh-cn'].tool,
     'sensitive-text-redactor': sensitiveRedactorCopy['zh-cn'].text,
@@ -995,6 +999,7 @@ export const messages = {
     pdfImage: pdfImageUi['zh-cn'],
     smartPrint: smartPrintCopy['zh-cn'].ui,
     blackWhite: blackAndWhiteCopy['zh-cn'].ui,
+    audioTrim: audioCopy['zh-cn'].ui,
     trimmer: videoTrimmerCopy['zh-cn'].ui,
     favicon: faviconCopy['zh-cn'].ui,
     redaction: sensitiveRedactorCopy['zh-cn'].ui,

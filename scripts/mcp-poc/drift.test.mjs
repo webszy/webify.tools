@@ -47,7 +47,7 @@ import { buildLocalePath } from '../../app/utils/locale.ts'
 // independently, even when someone updates the JSON example at the same time.
 const v1 = ['check_permissions', 'navigate', 'wait_for', 'select_files', 'set_parameter', 'verify', 'click', 'download', 'verify_file']
 const v2 = [...v1, 'confirm_order', 'read_result']
-const actions = { 1: v1, 2: v2, 3: v2, 4: v2, 5: v2, 6: v2, 7: v2, 8: v2, 9: v2 }
+const actions = { 1: v1, 2: v2, 3: v2, 4: v2, 5: v2, 6: v2, 7: v2, 8: v2, 9: v2, 10: v2 }
 
 function includes(actual, ...required) {
   for (const key of required) assert.ok(actual.includes(key), 'missing ' + key)
@@ -90,8 +90,8 @@ function audit({ toolId, schemaVersion, inputs, steps, requiredCapabilities, out
   else assert.equal(steps[3].input, input)
   assert.equal(names.filter(name => name === 'select_files').length, noFile ? 0 : 1)
   const frames = toolId === 'video-frame-extractor'
-  if (schemaVersion === '9') {
-    includes(requiredCapabilities, 'videoDecode', 'boundedWait', 'stagedDownload', 'cancelOperation')
+  if (schemaVersion === '9' || schemaVersion === '10') {
+    includes(requiredCapabilities, schemaVersion === '9' ? 'videoDecode' : 'audioDecode', 'boundedWait', 'stagedDownload', 'cancelOperation')
     includes(steps[2].require, 'noServiceWorkerController', 'noServiceWorkerRegistration', 'emptyCacheStorage')
   }
   const palette = toolId === 'palette-extractor'

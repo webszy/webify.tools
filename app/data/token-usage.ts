@@ -17,6 +17,15 @@ export interface TokenRecord {
 
 export const tokenRecords: readonly TokenRecord[] = [
   {
+    id: 'audio-trimmer-20261230-01',
+    entryIds: ['audio-trimmer'],
+    agent: 'Codex',
+    model: 'gpt-6.3-astra',
+    reasoningEffort: 'high',
+    source: 'Codex token_usage_record (development task delta through 2026-12-30 23:31:51 Asia/Shanghai)',
+    tokens: { input: 14_664_756, output: 42_056, cached: 14_484_476 },
+  },
+  {
     id: 'codex-story-batch02-shared-20261228',
     entryIds: ['video-contact-sheet-story', 'screenshot-redactor-story', 'document-field-extractor-story', 'face-blur-story', 'remove-metadata-story'],
     agent: 'Codex',

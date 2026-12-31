@@ -11,6 +11,7 @@ import { resizeImageDefinition } from './tools/resize-image'
 import { videoMuteDefinition } from './tools/video-mute'
 import { videoContactSheetDefinition, videoFrameExtractorDefinition } from './tools/video-sampling'
 import { increaseVideoVolumeDefinition, decreaseVideoVolumeDefinition } from './tools/video-loudness'
+import { audioTrimmerDefinition } from './tools/audio-trimmer'
 import { videoTrimmerDefinition } from './tools/video-trimmer'
 import { makePictureBlackAndWhiteDefinition } from './tools/make-picture-black-and-white'
 import { appIconAlphaRemoverDefinition } from './tools/app-icon-alpha-remover'
@@ -38,6 +39,7 @@ const definitions = {
   'convert-image': convertImageDefinition,
   'merge-pdf': mergePdfDefinition,
   'exif-viewer': exifViewerDefinition,
+  'audio-trimmer': audioTrimmerDefinition,
   'video-trimmer': videoTrimmerDefinition,
   'video-mute': videoMuteDefinition,
   'video-contact-sheet': videoContactSheetDefinition,
@@ -199,7 +201,7 @@ function matches(value: unknown, expected: unknown): boolean {
     && Object.entries(expected).every(([key, rule]) => matches(field(value, key), rule))
 }
 
-export function validateExecutionRecipe(value: unknown, supportedSchemas: readonly string[] = ['1', '2', '3', '4', '5', '6', '7', '8', '9']): Lookup {
+export function validateExecutionRecipe(value: unknown, supportedSchemas: readonly string[] = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']): Lookup {
   const schema = field(value, 'schemaVersion')
   const version = field(value, 'recipeVersion')
   const contract = field(value, 'contractVersion')

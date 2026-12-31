@@ -63,6 +63,7 @@ export const workflowGuides = {
       'svg-optimizer': 'Inspect and simplify an SVG logo before using it as the icon source.',
       'resize-image': 'Prepare a raster asset at a particular size for a custom icon workflow.',
     } },
+    'audio-trimmer': { related: { 'video-trimmer': 'Working with a video instead? Cut the picture and its soundtrack together.' } },
     'video-trimmer': { related: {
       'video-mute': 'Strip the audio tracks from a compatible clip before sharing it silently.',
       'video-thumbnail': 'Turn a representative frame from the trimmed clip into a cover image.',
@@ -138,6 +139,7 @@ export const workflowGuides = {
       'svg-optimizer': '把 SVG 标志用作图标源文件前，先检查并精简它。',
       'resize-image': '自定义图标需要特定像素尺寸时，可先调整位图素材。',
     } },
+    'audio-trimmer': { related: { 'video-trimmer': '如果原文件是视频，可一起剪辑画面和声音。' } },
     'video-trimmer': { related: {
       'video-mute': '分享静音片段前，移除受支持视频中的音轨。',
       'video-thumbnail': '从剪好的片段中选择一帧制作封面。',
@@ -213,6 +215,7 @@ export const workflowGuides = {
       'svg-optimizer': '將 SVG 標誌用作圖示來源前，先檢查並簡化它。',
       'resize-image': '自訂圖示需特定像素尺寸時，可先調整點陣圖。',
     } },
+    'audio-trimmer': { related: { 'video-trimmer': '若原始檔是影片，可一起剪輯畫面與聲音。' } },
     'video-trimmer': { related: {
       'video-mute': '分享靜音片段前，移除支援影片中的音軌。',
       'video-thumbnail': '從裁剪後的片段取出代表性影格做封面。',
@@ -288,6 +291,7 @@ export const workflowGuides = {
       'svg-optimizer': 'アイコンの元にする SVG ロゴを確認し、ファイルを簡素化します。',
       'resize-image': '用途に合わせたピクセル数にラスター画像を調整します。',
     } },
+    'audio-trimmer': { related: { 'video-trimmer': '動画の場合は、映像と音声をまとめてカットできます。' } },
     'video-trimmer': { related: {
       'video-mute': '対応するクリップを無音で共有できるよう、音声トラックを削除します。',
       'video-thumbnail': '切り出したクリップから代表的なフレームを選び、表紙画像を作ります。',
@@ -363,6 +367,7 @@ export const workflowGuides = {
       'svg-optimizer': 'Revisa y simplifica un logotipo SVG antes de usarlo como origen del icono.',
       'resize-image': 'Prepara una imagen ráster a un tamaño concreto para tu icono.',
     } },
+    'audio-trimmer': { related: { 'video-trimmer': 'Si partes de un vídeo, recorta la imagen y el sonido a la vez.' } },
     'video-trimmer': { related: {
       'video-mute': 'Quita las pistas de audio de un clip compatible antes de compartirlo en silencio.',
       'video-thumbnail': 'Crea una portada con un fotograma representativo del clip recortado.',

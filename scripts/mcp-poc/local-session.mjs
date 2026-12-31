@@ -130,7 +130,7 @@ export async function createLab({ reuseBuildAssets = false } = {}) {
       assert.ok(!agent || ((!tool || registration(tool.id)) && !mockAnalytics), 'Agent audit requires a registered tool without a mock tag')
       const output = await mkdtemp(join(root, 'output-'))
       const sandboxPreview = tool?.id === 'markdown-to-html'
-      const auditVideo = agent && registration(tool?.id)?.schemaVersion === '9'
+      const auditVideo = agent && ['9', '10'].includes(registration(tool?.id)?.schemaVersion)
       const context = await browser.newContext({
         viewport: { width, height }, deviceScaleFactor, reducedMotion: 'reduce', acceptDownloads,
         ...(!sandboxPreview && !auditVideo && { serviceWorkers: 'block' }),

@@ -35,7 +35,7 @@ export function pageStructuredData(options: {
     return {
       '@context': 'https://schema.org', '@type': 'WebApplication', '@id': `${url}#application`,
       name: copy.name, description: copy.description, url, inLanguage,
-      applicationCategory: ['image-tools', 'video-tools'].includes(tool.category) ? 'MultimediaApplication' : 'UtilitiesApplication',
+      applicationCategory: ['image-tools', 'video-tools', 'audio-tools'].includes(tool.category) ? 'MultimediaApplication' : 'UtilitiesApplication',
       isPartOf: { '@id': websiteId },
     }
   }

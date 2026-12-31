@@ -1,0 +1,117 @@
+export const audioCopy = {
+  en: {
+    category: { name: 'Audio Tools', short: 'Audio', hint: 'Trim recordings', description: 'Edit audio clips and recordings locally in your browser.' },
+    tool: {
+      name: 'Audio Trimmer', description: 'Cut a clip or remove a section from a recording in your browser.',
+      detail: 'Trim and fade', badge: '', keywords: 'audio cutter trim mp3 wav m4a podcast voice memo fade',
+      seoTitle: 'Trim Audio Online – Cut MP3, WAV and M4A Files | Webify',
+      seoDescription: 'Select a clip on the waveform or remove a pause from a recording. Adjust volume, add fades and download an MP3, WAV or M4A without uploading your audio.',
+      facts: {
+        input: 'One MP3, PCM WAV or AAC M4A with one mono or stereo track (8–96 kHz). Up to 200 MiB on desktop and 100 MiB on mobile.',
+        output: 'One MP3 or AAC M4A at 48 kHz with a target bitrate of 128–320 kbps, or a 16-bit WAV at the source sample rate. The same size cap applies to the output.',
+        how: 'Choose an audio file. Drag the handles or enter times in HH:MM:SS.mmm. Keep the selection or remove it to join the remaining parts. Choose a format, export, listen and download.',
+        limitations: 'Preview plays the original cuts approximately. Check volume and fades in the export. Each fade lasts one second or half the clip if shorter. Boosting can distort sound. Re-encoding can change quality and duration. Long files may exceed memory or time limits.',
+      },
+    },
+    ui: {
+      select: 'Choose audio', zoom: 'Waveform zoom', limit: 'Up to {size}', timeline: 'Audio timeline', loop: 'Loop preview', export: 'Export audio', result: 'Edited audio',
+      gain: 'Volume', fadeIn: 'Fade in', fadeOut: 'Fade out', bitrate: 'Bitrate', preview: 'Preview cuts', effects: 'Listen to the export to check volume and fades.',
+      reading: 'Checking audio…', drawing: 'Building waveform. You can edit now.', exporting: 'Exporting audio…', noWave: 'Waveform unavailable. You can still use the timeline.',
+      size: 'Choose a file up to {size}.', input: 'Cannot read this file. Choose a valid MP3, PCM WAV or AAC M4A.', failed: 'Export failed. Try a shorter clip or another format.',
+      outputSize: 'The export may be too large. Shorten the clip or choose a lower bitrate.', range: 'Enter valid times within the recording and keep some audio.',
+      timeout: 'Processing timed out. Try a shorter file or clip.', engine: 'Cannot load the audio engine. Check your connection and browser support.', playback: 'This browser cannot play the selected audio.',
+    },
+  },
+  'zh-cn': {
+    category: { name: '音频工具', short: '音频', hint: '剪辑录音', description: '在浏览器本地编辑音频片段和录音。' },
+    tool: {
+      name: '音频剪辑', description: '在浏览器中截取音频片段，或删除录音中不需要的部分。',
+      detail: '剪辑与淡入淡出', badge: '', keywords: '在线音频剪辑 音频裁剪 MP3 剪切 WAV M4A 播客 录音 淡入淡出',
+      seoTitle: '在线音频剪辑 – 截取 MP3、WAV 和 M4A 片段 | Webify',
+      seoDescription: '在波形上选择片段，或删除录音中的停顿。可调节音量、添加淡入淡出并下载 MP3、WAV 或 M4A，全程无需上传音频。',
+      facts: {
+        input: '单个 MP3、PCM WAV 或 AAC 编码的 M4A 文件，包含一条单声道或立体声音轨（8–96 kHz）。电脑端上限 200 MiB，移动端 100 MiB。',
+        output: '导出一个 48 kHz 的 MP3 或 AAC 编码的 M4A 文件，目标码率为 128–320 kbps。也可按原采样率导出 16 位 WAV。输出与输入的大小上限相同。',
+        how: '选择音频，拖动控制柄或按 HH:MM:SS.mmm 输入时间。保留选区，或删除选区并拼接剩余部分。选择格式并导出，试听后下载。',
+        limitations: '剪辑试听使用原音频近似跳转，音量和淡入淡出效果请在导出后确认。淡入、淡出各持续 1 秒，短片段则各不超过总时长的一半。增大音量可能失真，重新编码可能改变音质和时长。长音频可能超时或超出设备内存。',
+      },
+    },
+    ui: {
+      select: '选择音频', zoom: '波形缩放', limit: '最大 {size}', timeline: '音频时间轴', loop: '循环试听', export: '导出音频', result: '剪辑结果',
+      gain: '音量', fadeIn: '淡入', fadeOut: '淡出', bitrate: '码率', preview: '试听剪辑', effects: '导出后可试听音量和淡入淡出效果。',
+      reading: '正在检查音频…', drawing: '正在生成波形，现在就可以剪辑。', exporting: '正在导出音频…', noWave: '波形不可用，仍可使用时间轴剪辑。',
+      size: '请选择不超过 {size} 的文件。', input: '无法读取此文件。请选择有效的 MP3、PCM WAV 或 AAC 编码的 M4A。', failed: '导出失败，请缩短片段或更换格式。',
+      outputSize: '导出文件可能过大，请缩短片段或降低码率。', range: '请输入录音范围内的有效时间，并至少保留一段音频。',
+      timeout: '处理超时，请尝试更短的音频或片段。', engine: '无法加载音频引擎，请检查网络和浏览器支持情况。', playback: '此浏览器无法播放所选音频。',
+    },
+  },
+  'zh-tw': {
+    category: { name: '音訊工具', short: '音訊', hint: '剪輯錄音', description: '直接在瀏覽器中編輯音訊片段與錄音。' },
+    tool: {
+      name: '音訊剪輯', description: '在瀏覽器中擷取音訊片段，或刪除錄音中不需要的部分。',
+      detail: '剪輯與淡入淡出', badge: '', keywords: '線上音訊剪輯 音檔裁切 MP3 WAV M4A Podcast 錄音 淡入淡出',
+      seoTitle: '線上音訊剪輯 – 擷取 MP3、WAV 與 M4A 片段 | Webify',
+      seoDescription: '在波形上選取片段，或刪除錄音中的停頓。可調整音量、加入淡入淡出效果，並下載 MP3、WAV 或 M4A，無須上傳音檔。',
+      facts: {
+        input: '一個 MP3、PCM WAV 或採用 AAC 編碼的 M4A 檔案，含一條單聲道或立體聲音軌（8–96 kHz）。電腦上限為 200 MiB，行動裝置為 100 MiB。',
+        output: '匯出一個 48 kHz 的 MP3 或 AAC 編碼的 M4A，目標位元率為 128–320 kbps。也可依原取樣率匯出 16 位元 WAV。輸出和輸入的大小上限相同。',
+        how: '選擇音檔，拖曳控制柄或以 HH:MM:SS.mmm 輸入時間。保留選取範圍，或刪除該範圍並接合剩餘片段。選擇格式並匯出，試聽後下載。',
+        limitations: '試聽時以原音檔近似定位，請在匯出後確認音量與淡入淡出效果。淡入和淡出各持續 1 秒，較短的片段則各不超過全長的一半。提高音量可能失真，重新編碼可能改變音質和長度。長音檔可能逾時或超出裝置記憶體。',
+      },
+    },
+    ui: {
+      select: '選擇音檔', zoom: '波形縮放', limit: '上限 {size}', timeline: '音訊時間軸', loop: '循環試聽', export: '匯出音檔', result: '剪輯結果',
+      gain: '音量', fadeIn: '淡入', fadeOut: '淡出', bitrate: '位元率', preview: '試聽剪輯', effects: '匯出後可試聽音量與淡入淡出效果。',
+      reading: '正在檢查音檔…', drawing: '正在產生波形，現在就可以剪輯。', exporting: '正在匯出音檔…', noWave: '無法顯示波形，仍可使用時間軸剪輯。',
+      size: '請選擇不超過 {size} 的檔案。', input: '無法讀取檔案。請選擇有效的 MP3、PCM WAV 或採用 AAC 編碼的 M4A。', failed: '匯出失敗，請縮短片段或改用其他格式。',
+      outputSize: '匯出的檔案可能過大，請縮短片段或降低位元率。', range: '請輸入錄音範圍內的有效時間，並保留至少一段音訊。',
+      timeout: '處理逾時，請改用較短的音檔或片段。', engine: '無法載入音訊引擎，請檢查網路連線與瀏覽器支援情形。', playback: '此瀏覽器無法播放所選音檔。',
+    },
+  },
+  ja: {
+    category: { name: '音声ツール', short: '音声', hint: '録音をカット', description: 'ブラウザ内で音声クリップや録音を編集できます。' },
+    tool: {
+      name: '音声トリミング', description: 'ブラウザで音声の一部を切り出したり、録音の不要な部分を削除したりできます。',
+      detail: 'カットとフェード', badge: '', keywords: '音声カット トリミング MP3 WAV M4A ポッドキャスト 録音 フェード',
+      seoTitle: 'オンライン音声カット – MP3・WAV・M4A をトリミング | Webify',
+      seoDescription: '波形から音声を切り出したり、録音の無音部分を選んで削除したりできます。音量やフェードを調整し、アップロードせずに MP3、WAV、M4A で保存できます。',
+      facts: {
+        input: 'MP3、PCM WAV、AAC 形式の M4A のいずれか 1 ファイル。モノラルまたはステレオの 1 トラック（8–96 kHz）に対応。パソコンは 200 MiB、モバイルは 100 MiB までです。',
+        output: '48 kHz の MP3 または AAC 形式の M4A（目標ビットレート 128–320 kbps）、または元のサンプルレートの 16 ビット WAV を 1 ファイル出力します。容量の上限は入力と同じです。',
+        how: '音声を選び、ハンドルをドラッグするか HH:MM:SS.mmm で時刻を入力します。選択範囲を残すか、削除して前後をつなげます。形式を選んで書き出し、試聴してからダウンロードします。',
+        limitations: '試聴は元の音声を使うため、位置にずれが生じます。音量とフェードは書き出し後に確認してください。各フェードは 1 秒または全体の半分のうち短い方です。音量を上げると音が割れる場合があります。再エンコードで音質や長さが変わることがあり、長い録音ではメモリや処理時間の上限に達することがあります。',
+      },
+    },
+    ui: {
+      select: '音声を選択', zoom: '波形の拡大率', limit: '最大 {size}', timeline: '音声タイムライン', loop: '繰り返し試聴', export: '音声を書き出す', result: '編集後の音声',
+      gain: '音量', fadeIn: 'フェードイン', fadeOut: 'フェードアウト', bitrate: 'ビットレート', preview: 'カットを試聴', effects: '音量とフェードは書き出し後に試聴できます。',
+      reading: '音声を確認中…', drawing: '波形を作成中です。すでに編集できます。', exporting: '音声を書き出し中…', noWave: '波形を表示できません。タイムラインは使用できます。',
+      size: '{size} 以下のファイルを選択してください。', input: '読み込めません。有効な MP3、PCM WAV、AAC 形式の M4A を選択してください。', failed: '書き出せません。短い範囲や別の形式をお試しください。',
+      outputSize: '出力が大きすぎます。範囲を短くするか、ビットレートを下げてください。', range: '録音内の正しい時刻を入力し、音声の一部を残してください。',
+      timeout: '処理時間を超えました。短い音声か範囲をお試しください。', engine: '音声エンジンを読み込めません。接続とブラウザの対応状況をご確認ください。', playback: 'このブラウザでは選択した音声を再生できません。',
+    },
+  },
+  es: {
+    category: { name: 'Herramientas de audio', short: 'Audio', hint: 'Recorta grabaciones', description: 'Edita clips de audio y grabaciones en tu navegador.' },
+    tool: {
+      name: 'Recortador de audio', description: 'Extrae un fragmento o elimina una parte de una grabación en tu navegador.',
+      detail: 'Recorte y fundidos', badge: '', keywords: 'cortar audio recortar MP3 WAV M4A pódcast grabación fundido',
+      seoTitle: 'Recortar audio online – Corta MP3, WAV y M4A | Webify',
+      seoDescription: 'Selecciona un fragmento en la onda o elimina una pausa de una grabación. Ajusta el volumen, añade fundidos y descarga un MP3, WAV o M4A sin subir el audio.',
+      facts: {
+        input: 'Un MP3, WAV PCM o M4A con AAC de una pista mono o estéreo (8–96 kHz). Hasta 200 MiB en ordenador y 100 MiB en móvil.',
+        output: 'Un MP3 o M4A con AAC a 48 kHz con una tasa de bits objetivo de 128–320 kbps, o un WAV de 16 bits con la frecuencia de muestreo original. El límite de tamaño es el mismo que para la entrada.',
+        how: 'Elige un audio. Arrastra los controles o escribe los tiempos en HH:MM:SS.mmm. Conserva la selección o elimínala para unir el resto. Elige el formato, exporta, escucha y descarga.',
+        limitations: 'La vista previa usa el original y los cortes son aproximados. Comprueba el volumen y los fundidos al exportar. Cada fundido dura un segundo o la mitad del clip si es más corto. Subir el volumen puede causar distorsión. La recodificación puede cambiar la calidad y la duración. Las grabaciones largas pueden superar los límites de tiempo o memoria.',
+      },
+    },
+    ui: {
+      select: 'Elegir audio', zoom: 'Zoom de la onda', limit: 'Hasta {size}', timeline: 'Línea de tiempo de audio', loop: 'Repetir vista previa', export: 'Exportar audio', result: 'Audio editado',
+      gain: 'Volumen', fadeIn: 'Fundido de entrada', fadeOut: 'Fundido de salida', bitrate: 'Tasa de bits', preview: 'Escuchar cortes', effects: 'Escucha el archivo exportado para comprobar el volumen y los fundidos.',
+      reading: 'Comprobando el audio…', drawing: 'Generando la onda. Ya puedes editar.', exporting: 'Exportando el audio…', noWave: 'La onda no está disponible. Puedes usar la línea de tiempo.',
+      size: 'Elige un archivo de hasta {size}.', input: 'No se puede leer. Elige un MP3, WAV PCM o M4A con AAC válido.', failed: 'No se pudo exportar. Prueba un fragmento más corto u otro formato.',
+      outputSize: 'La salida puede ser demasiado grande. Acorta el clip o reduce la tasa de bits.', range: 'Introduce tiempos válidos dentro de la grabación y conserva parte del audio.',
+      timeout: 'Se agotó el tiempo. Prueba un archivo o un fragmento más corto.', engine: 'No se pudo cargar el motor de audio. Comprueba la conexión y el navegador.', playback: 'Este navegador no puede reproducir el audio seleccionado.',
+    },
+  },
+}
