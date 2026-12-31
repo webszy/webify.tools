@@ -533,7 +533,7 @@ Webify MCP provides the instructions. Your browser processes the files.
 - **Agent-optimized** — Structured execution recipes help your agent operate tools with less unnecessary exploration.
 - **Human & AI, same tools** — Both humans and AI agents use the same Webify tools and processing capabilities.
 
-###### Supported Tools (33)
+###### Supported Tools (34)
 
 Explore the Webify tools available to your AI agent.
 
@@ -578,6 +578,10 @@ Explore the Webify tools available to your AI agent.
 - [Remove Audio from Video](https://webify.tools/en/video-tools/video-mute) — Remove audio tracks from an MP4 or WebM video in your browser without re-encoding the picture.
 - [Increase Video Volume Online](https://webify.tools/en/video-tools/increase-video-volume) — Make quiet videos louder with LUFS-based volume normalization. Adjust audio locally in your browser without uploading your video.
 - [Decrease Video Volume Online](https://webify.tools/en/video-tools/decrease-video-volume) — Reduce loud video audio with LUFS-based normalization. Set a target loudness and process your video privately in your browser.
+
+**Audio Tools (1)**
+
+- [Audio Trimmer](https://webify.tools/en/audio-trimmer) — Cut a clip or remove a section from a recording in your browser.
 
 **Privacy Tools (1)**
 
@@ -3418,7 +3422,7 @@ Webify MCP 提供操作指引，文件由你的浏览器处理。
 - **为智能体优化** — 智能体可以按照明确的步骤操作工具，减少在页面上反复摸索的时间。
 - **人与 AI 共用同一套工具** — 你和 AI 智能体使用相同的 Webify 工具和处理功能。
 
-###### 支持的工具 (33)
+###### 支持的工具 (34)
 
 查看你的 AI 智能体可以使用的 Webify 工具。
 
@@ -3463,6 +3467,10 @@ Webify MCP 提供操作指引，文件由你的浏览器处理。
 - [去除视频音轨](https://webify.tools/zh-cn/video-tools/video-mute) — 在浏览器中移除 MP4 或 WebM 视频的音轨，不重新编码画面。
 - [在线提高视频音量](https://webify.tools/zh-cn/video-tools/increase-video-volume) — 通过 LUFS 响度归一化让声音较小的视频更响。在浏览器中本地调整音频，无需上传视频。
 - [在线降低视频音量](https://webify.tools/zh-cn/video-tools/decrease-video-volume) — 使用 LUFS 归一化降低过响的视频音频。设置目标响度，在浏览器中私密处理视频。
+
+**音频工具 (1)**
+
+- [音频剪辑](https://webify.tools/zh-cn/audio-trimmer) — 在浏览器中截取音频片段，或删除录音中不需要的部分。
 
 **隐私工具 (1)**
 
@@ -6303,7 +6311,7 @@ Webify MCP 提供操作說明，檔案由你的瀏覽器處理。
 - **為代理程式最佳化** — 代理程式可以依照明確的步驟操作工具，減少在頁面上反覆摸索的時間。
 - **人與 AI 共用同一套工具** — 你和 AI 代理程式都能使用相同的 Webify 工具和處理功能。
 
-###### 支援的工具 (33)
+###### 支援的工具 (34)
 
 查看你的 AI 代理程式可以使用的 Webify 工具。
 
@@ -6348,6 +6356,10 @@ Webify MCP 提供操作說明，檔案由你的瀏覽器處理。
 - [移除影片音軌](https://webify.tools/zh-tw/video-tools/video-mute) — 在瀏覽器中移除 MP4 或 WebM 影片的音軌，不重新編碼畫面。
 - [線上提高影片音量](https://webify.tools/zh-tw/video-tools/increase-video-volume) — 透過 LUFS 響度正規化讓聲音較小的影片更響。在瀏覽器中本機調整音訊，無需上傳影片。
 - [線上降低影片音量](https://webify.tools/zh-tw/video-tools/decrease-video-volume) — 使用 LUFS 正規化降低過響的影片音訊。設定目標響度，在瀏覽器中私密處理影片。
+
+**音訊工具 (1)**
+
+- [音訊剪輯](https://webify.tools/zh-tw/audio-trimmer) — 在瀏覽器中擷取音訊片段，或刪除錄音中不需要的部分。
 
 **隱私工具 (1)**
 
@@ -9188,7 +9200,7 @@ Webify MCP が手順を案内し、お使いのブラウザーがファイルを
 - **エージェント向けの操作手順** — 手順が明確なので、エージェントがページ内で操作方法を探す手間を減らせます。
 - **人と AI が同じツールを利用** — AI エージェントも、あなたと同じ Webify のツールと処理機能を使えます。
 
-###### 対応ツール (33)
+###### 対応ツール (34)
 
 AI エージェントが利用できる Webify のツールをご覧ください。
 
@@ -9233,6 +9245,10 @@ AI エージェントが利用できる Webify のツールをご覧ください
 - [動画から音声を削除](https://webify.tools/ja/video-tools/video-mute) — MP4 または WebM の音声トラックを、映像を再エンコードせずブラウザで削除します。
 - [動画の音量をオンラインで上げる](https://webify.tools/ja/video-tools/increase-video-volume) — LUFS に基づくラウドネス正規化で、小さな動画音声を聞きやすくします。動画をアップロードせず、ブラウザ内で調整できます。
 - [動画の音量をオンラインで下げる](https://webify.tools/ja/video-tools/decrease-video-volume) — LUFS ノーマライズで大きすぎる動画音声を抑えます。目標ラウドネスを設定し、ブラウザ内でプライバシーを保って処理できます。
+
+**音声ツール (1)**
+
+- [音声トリミング](https://webify.tools/ja/audio-trimmer) — ブラウザで音声の一部を切り出したり、録音の不要な部分を削除したりできます。
 
 **プライバシーツール (1)**
 
@@ -12073,7 +12089,7 @@ Webify MCP proporciona las instrucciones. Tu navegador procesa los archivos.
 - **Diseñado para agentes** — Las instrucciones paso a paso ayudan a tu agente a usar las herramientas sin tener que explorar toda la página.
 - **Las mismas herramientas para personas e IA** — Tanto tú como tu agente de IA podéis usar las mismas herramientas y funciones de Webify.
 
-###### Herramientas compatibles (33)
+###### Herramientas compatibles (34)
 
 Descubre las herramientas de Webify que puede usar tu agente de IA.
 
@@ -12118,6 +12134,10 @@ Descubre las herramientas de Webify que puede usar tu agente de IA.
 - [Quitar el audio de un vídeo](https://webify.tools/es/video-tools/video-mute) — Quita las pistas de audio de un vídeo MP4 o WebM en el navegador, sin recodificar la imagen.
 - [Subir el volumen de un vídeo online](https://webify.tools/es/video-tools/increase-video-volume) — Haz que los vídeos con poco volumen se oigan mejor mediante normalización LUFS. Ajusta el audio en tu navegador sin subir el vídeo.
 - [Bajar el volumen de un vídeo online](https://webify.tools/es/video-tools/decrease-video-volume) — Reduce el audio demasiado alto mediante normalización LUFS. Establece una sonoridad objetivo y procesa el vídeo de forma privada en tu navegador.
+
+**Herramientas de audio (1)**
+
+- [Recortador de audio](https://webify.tools/es/audio-trimmer) — Extrae un fragmento o elimina una parte de una grabación en tu navegador.
 
 **Herramientas de privacidad (1)**
 

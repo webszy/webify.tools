@@ -46,3 +46,12 @@ pnpm test:llms
 首次静态契约测试失败（退出码 1），改用独立的单选控件 ID。首次回环候选测试使用了错误的 canonical（退出码 1），显式传入构建站点后通过。首次多语言测试发现切换语言丢失结果（退出码 1），给页面设置稳定 key。首页入口测试过早点击 SSR 控件（退出码 1），改为等待客户端挂载。日志和退出码保留在 `.cache/audio-review/`。
 
 移动端为桌面 Chrome 触屏模拟。未实测真机、系统级峰值内存、所有格式的整段大文件重编码或独立第三方 Agent。未运行远程 CI 和生产验收。
+
+## 2026-12-31 正式页面复验
+
+经授权发布页面后，在 [b53014a](https://github.com/webszy/webify.tools/commit/b53014a5bbc533ca9202e73cc9f7a1a8cee2235d) 的 [常规 CI](https://github.com/webszy/webify.tools/actions/runs/52975642599) 通过版本上复验。线上构建为 `4b6861d8-c93e-44d9-826a-e415b0f23f93`，Worker 为 `2f785b85-e7d3-4dc0-82c0-c323e4cd561f`。此时五语生产目录仍为 33 项。
+
+- 在正式域名的 Agent 页面用本机 Chrome 执行 Schema 10 的操作步骤，复用 [音频验证器](../../scripts/mcp-poc/audio-recipe.mjs)和[暂存交付检查](../../scripts/mcp-poc/staged-download.mjs)。保留和删除 1 至 3 秒分别导出 2 秒 WAV，解码后各 96000 个采样与预期一致。改回参数、错误替换均无旧结果，取消时 Worker 关闭。未观察到文件上传或 Agent 统计请求。记录见 `.cache/audio-release/b53014a/smoke-215718.log`。
+- 正式普通页面上的 200 MiB 桌面和 100 MiB 触屏模拟 WAV 均通过末段裁剪、独立解码、超出一字节拒绝和取消检查。首次测试误用仅限回环的 Chrome 代理选项，导航失败（退出码 1）。改用生产测试的 Chrome 配置，保留请求限制并拦截统计后通过（退出码 0）。记录见 `.cache/e2e/audio-trimmer-rFl81Z/report.json`。
+- 据此将该工具标为 `production_verified`。公开后需再核对五语目录、直查、徽章和正式返回的 Recipe，页面复验不替代这一步。
+- 首轮线上检查在浏览器用例通过后，将已上线的 33 项 LLMS 与工作区准备发布的 34 项 LLMS 对比，版本不一致（退出码 1）。改为对照实际发布包，校验其与提交的摘要一致后，两份线上 LLMS、305 个站点地图 URL 组成的清单中新增的 10 个地址、五语分类、工具和 12 月 31 日更新日志通过（退出码 0）。见 `.cache/audio-release/b53014a/live-discovery.log`。

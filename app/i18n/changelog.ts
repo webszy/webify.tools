@@ -3,7 +3,7 @@ import type { DeepString } from './translate'
 
 const en = {
   audioTrimmer: 'Trim audio in your browser',
-  audioTrimmerDescription: 'Keep a clip or remove a section from an MP3, WAV or M4A file. Edit locally with files up to 200 MB on desktop or 100 MB on mobile.',
+  audioTrimmerDescription: 'Keep a clip or remove a section from an MP3, WAV or M4A file. Edit locally with files up to 200 MB on desktop or 100 MB on mobile. Webify MCP can guide an agent through exporting a WAV file.',
   mcpSetup: 'Set up Webify MCP with one prompt',
   mcpSetupDescription: 'Copy the connection prompt for your AI agent, see how files are processed in your browser, and browse the tools available through Webify MCP.',
   mcpBadge: 'Added an MCP Ready badge to supported tools',
@@ -78,7 +78,7 @@ export const changelogCopy = {
   en,
   'zh-cn': {
     audioTrimmer: '在线剪辑音频',
-    audioTrimmerDescription: '在浏览器本地剪辑 MP3、WAV 或 M4A 音频，可保留选段或删除选段。电脑端单个文件最大 200 MB，移动端最大 100 MB。',
+    audioTrimmerDescription: '在浏览器本地剪辑 MP3、WAV 或 M4A 音频，可保留选段或删除选段。电脑端单个文件最大 200 MB，移动端最大 100 MB。支持通过 Webify MCP 引导智能体导出 WAV 文件。',
     mcpSetup: '用一句提示词连接 Webify MCP',
     mcpSetupDescription: '在介绍页复制连接提示词，粘贴到 AI 智能体的对话框中。你也可以了解文件如何在浏览器本地处理，并查看支持的工具。',
     mcpBadge: '为支持的工具添加 MCP Ready 徽章',
@@ -150,7 +150,7 @@ export const changelogCopy = {
   },
   'zh-tw': {
     audioTrimmer: '線上剪輯音訊',
-    audioTrimmerDescription: '在瀏覽器本機剪輯 MP3、WAV 或 M4A 音訊，可保留或刪除選取的片段。電腦版單一檔案上限為 200 MB，行動版為 100 MB。',
+    audioTrimmerDescription: '在瀏覽器本機剪輯 MP3、WAV 或 M4A 音訊，可保留或刪除選取的片段。電腦版單一檔案上限為 200 MB，行動版為 100 MB。支援透過 Webify MCP 引導 AI 代理程式匯出 WAV 檔案。',
     mcpSetup: '用一句提示詞連接 Webify MCP',
     mcpSetupDescription: '在介紹頁複製連線提示詞，貼到 AI 智慧代理的對話框中。你也可以瞭解檔案如何在瀏覽器本機處理，並查看支援的工具。',
     mcpBadge: '為支援的工具加入 MCP Ready 徽章',
@@ -222,7 +222,7 @@ export const changelogCopy = {
   },
   ja: {
     audioTrimmer: 'ブラウザーで音声をカット',
-    audioTrimmerDescription: 'MP3、WAV、M4A の音声を端末上で編集し、選択した区間を残すか削除できます。ファイルの上限はパソコンで 200 MB、モバイル端末で 100 MB です。',
+    audioTrimmerDescription: 'MP3、WAV、M4A の音声を端末上で編集し、選択した区間を残すか削除できます。ファイルの上限はパソコンで 200 MB、モバイル端末で 100 MB です。Webify MCP を通じて、AI エージェントが WAV ファイルの書き出し手順を取得できます。',
     mcpSetup: 'ひとつのプロンプトで Webify MCP に接続',
     mcpSetupDescription: 'AI エージェント用の接続プロンプトをコピーできます。ブラウザー内でファイルを処理する仕組みや、対応ツールの一覧も確認できます。',
     mcpBadge: '対応ツールに MCP Ready バッジを追加',
@@ -294,7 +294,7 @@ export const changelogCopy = {
   },
   es: {
     audioTrimmer: 'Recorta audio en el navegador',
-    audioTrimmerDescription: 'Conserva o elimina un fragmento de un archivo MP3, WAV o M4A en tu dispositivo. El límite por archivo es de 200 MB en ordenador y 100 MB en móvil.',
+    audioTrimmerDescription: 'Conserva o elimina un fragmento de un archivo MP3, WAV o M4A en tu dispositivo. El límite por archivo es de 200 MB en ordenador y 100 MB en móvil. Con Webify MCP, tu agente puede obtener instrucciones para exportar un archivo WAV.',
     mcpSetup: 'Conecta tu agente a Webify MCP con un solo mensaje',
     mcpSetupDescription: 'Copia el mensaje de conexión para tu agente de IA, descubre cómo se procesan los archivos en tu navegador y consulta las herramientas disponibles.',
     mcpBadge: 'Añadimos la insignia MCP Ready a las herramientas compatibles',

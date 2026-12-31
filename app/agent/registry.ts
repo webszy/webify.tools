@@ -50,7 +50,7 @@ export const agentRegistry = [
   { ...common, toolId: 'video-frame-extractor', schemaVersion: '9', status: 'production_verified' },
   { ...common, toolId: 'increase-video-volume', schemaVersion: '9', status: 'production_verified' },
   { ...common, toolId: 'decrease-video-volume', schemaVersion: '9', status: 'production_verified' },
-  { ...common, toolId: 'audio-trimmer', schemaVersion: '10', status: 'locally_verified' },
+  { ...common, toolId: 'audio-trimmer', schemaVersion: '10', status: 'production_verified' },
 ] as const satisfies readonly Registration[]
 
 export type AgentToolId = typeof agentRegistry[number]['toolId']
